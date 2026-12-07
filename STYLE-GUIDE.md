@@ -87,10 +87,12 @@
 │   ├── structure.tex             \declarechapter、\declareunit、\theoryrole、\declareexam
 │   ├── main.tex                  \makecover \maketableofcontents \frontchapter … \includeunit …
 │   └── proofs.tex …              K 类定理的证明（\registerproofs）
-└── Exercises/ExerciseNN/content.tex    以 \unit{NN} 开始
+└── Exercises/ExerciseNN/content.tex    单独编译的三行之间，以 \unit{NN} 开始
 ```
 
 作业册入口与合订本相同，正文为 `\input{book/main}`。`book/main.tex` 用 `\includeunit{NN}{Exercises/ExerciseNN/content}` 逐个收入单元，所属章在首次出现时自动开章页。
+
+每个单元文件在开头的注释之后写 `\documentclass[teacher]{mmsunit}`（两班的书加 `MMS1` 或 `MMS2`）与 `\begin{document}`，末行写 `\end{document}`，于是单独打开即可编译这一单元（Overleaf 上点 Recompile），连同其章与本册的编号；成册时 `\includeunit`、`\inputunit` 跳过这三行。这三行由 `Template/tools/unit_entries.py` 写入，不要手改，只有 `teacher`/`student` 可换。
 
 ## 三、设计语言
 
@@ -225,6 +227,8 @@ $7$ & $2$ & $1\enspace5$\\
 \declareexam{01}[20/填空,10/选择,50/解答]{80}{122}{3月6日}
 
 % Exercises/Exercise03/content.tex
+\documentclass[teacher]{mmsunit}  % 单独编译本单元（成册时跳过）
+\begin{document}
 \unit{03}
 \begin{definition}[标题]\label{…} … \end{definition}     % 定义 3.1
 \begin{theorem}[标题]\label{…} … \end{theorem}            % 定理 3.1（axiom、corollary 同）
@@ -232,6 +236,7 @@ $7$ & $2$ & $1\enspace5$\\
 \begin{example} … \end{example}  \begin{solution} … \end{solution}
 \begin{exercise} … \end{exercise}  \begin{hint} … \end{hint}  \begin{solution} … \end{solution}
 \answertable                       % 教师版：本单元的答案速查
+\end{document}
 ```
 
 K 类定理的证明写在 `theoremproof{label}` 中，以 `\registerproofs{book/proofs}` 收入书末“定理证明”。习题以 `\label{task:key}` 标记，引用写“第~\ref{task:key}~题”。前言与说明用 `\frontchapter{标题}` 与 `aside`。

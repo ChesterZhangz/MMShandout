@@ -11,6 +11,7 @@
 %   \begin{chapterpage}{n}{figure}{caption} paragraphs \end{chapterpage}
 %                                     the rest of that page (book/module-pages.tex)
 %   \includeunit{number}{file}        opens its chapter if needed, inputs file
+%   \inputunit{file}                  inputs a unit file without the chapter
 %   \unit{number}                     the title block of a unit (in its file)
 %   \lesson{label}{title}{teacher pdf}{student pdf}   a compiled lesson
 % Workbook material
@@ -151,8 +152,8 @@
 \newcommand{\mms@unitnum}{}
 \newcommand{\mms@unitprefix}{0}
 \newcommand{\mms@unittitle}{}
-% \booklabels{file}: a unit compiled by itself (the teacher.tex or student.tex
-% in its folder) takes the numbers of the labels outside it from file, the
+% \booklabels{file}: a unit compiled by itself (its content.tex, or the
+% teacher.tex or student.tex in its folder) takes the numbers of the labels outside it from file, the
 % \newlabel lines of the whole book that build.sh writes after each build; a
 % label the unit sets itself keeps its own number.
 \newcommand{\mms@readbooklabels}[1]{%
@@ -161,15 +162,36 @@
     \InputIfFileExists{#1}{}{\PackageWarning{mms}{No book labels #1: run build.sh}}%
   \endgroup}
 \NewDocumentCommand{\booklabels}{m}{\AtBeginDocument{\mms@readbooklabels{#1}}}
-\NewDocumentCommand{\includeunit}{m m}{%
-  \ifcsdef{mms@unitchapter@#1}{}{\PackageError{mms}{Unit #1 is not declared}{Add \string\declareunit{#1} to book/structure.tex.}}%
-  \IfFileExists{#2}{}{\PackageError{mms}{Unit #1: file #2 not found}{}}%
+% A unit file compiles by itself: it begins \documentclass[teacher]{mmsunit}
+% \begin{document} and ends \end{document} (mmsunit.cls). \inputunit{file}
+% reads it into the book: \documentclass passes over its options and class,
+% and the two lines of the document become a group around the unit.
+\def\mms@skipclass[#1]#2{}
+\NewDocumentCommand{\inputunit}{m}{%
+  \let\mms@bookclass\documentclass
+  \let\mms@bookdocument\document
+  \let\mms@bookenddocument\enddocument
+  \def\documentclass{\@ifnextchar[\mms@skipclass{\mms@skipclass[]}}%
+  \def\document{}\def\enddocument{}%
+  \input{#1}%
+  \let\documentclass\mms@bookclass
+  \let\document\mms@bookdocument
+  \let\enddocument\mms@bookenddocument}
+% The chapter of unit #1: opened if it is not the current one, else a new
+% page when units break pages.
+\newcommand{\mms@unitchapter}[1]{%
   \ifnum\csuse{mms@unitchapter@#1}=\mms@currentchapter\relax
     \ifmms@unitbreak\clearpage\fi
   \else
     \beginchapter{\csuse{mms@unitchapter@#1}}%
-  \fi
-  \input{#2}}
+  \fi}
+% True in a unit compiled by itself (mmsunit.cls): \unit opens the chapter.
+\newif\ifmms@unitalone
+\NewDocumentCommand{\includeunit}{m m}{%
+  \ifcsdef{mms@unitchapter@#1}{}{\PackageError{mms}{Unit #1 is not declared}{Add \string\declareunit{#1} to book/structure.tex.}}%
+  \IfFileExists{#2}{}{\PackageError{mms}{Unit #1: file #2 not found}{}}%
+  \mms@unitchapter{#1}%
+  \inputunit{#2}}
 \ExplSyntaxOn
 \cs_new_protected:Npn \mms@setunitprefix #1
   {
@@ -180,6 +202,7 @@
 \ExplSyntaxOff
 \NewDocumentCommand{\unit}{m}{%
   \ifcsdef{mms@unittitle@#1}{}{\PackageError{mms}{Unit #1 is not declared}{Add \string\declareunit{#1} to book/structure.tex.}}%
+  \ifmms@unitalone\global\mms@unitalonefalse\mms@unitchapter{#1}\fi
   \gdef\mms@unitnum{#1}\mms@setunitprefix{#1}%
   \xdef\mms@unittitle{\csuse{mms@unittitle@#1}}%
   \setcounter{example}{0}\setcounter{exercise}{0}\setcounter{section}{0}%

@@ -55,6 +55,15 @@ MANUAL_CHECKS = [
 BLOCK_ORDER = ["hint", "approach", "thinkmap", "analysis", "solution", "proof", "remark"]
 
 
+# The lines with which a unit file compiles by itself (styles/mmsunit.cls):
+# blanked before a unit is checked, so that offsets and lines are kept.
+UNIT_ALONE = re.compile(r"^(?:\\documentclass\[[^\]\n]*\]\{mmsunit\}[^\n]*|\\begin\{document\}|\\end\{document\})[ \t]*$", re.M)
+
+
+def without_unit_alone(text):
+    return UNIT_ALONE.sub(lambda m: " " * len(m.group()), text)
+
+
 def uncomment(text):
     # Preserve offsets and lines for ownership and adjacent provenance checks.
     return re.sub(r"(?<!\\)%[^\n]*", lambda m: " " * len(m.group()), text)
@@ -126,7 +135,8 @@ class Checker:
 
     def read(self, relative):
         try:
-            return (self.root / relative).read_text(encoding="utf-8")
+            text = (self.root / relative).read_text(encoding="utf-8")
+            return without_unit_alone(text) if str(relative).endswith("content.tex") else text
         except (OSError, UnicodeError) as exc:
             self.errors.append(f"{relative}: cannot read source ({exc})")
             return ""

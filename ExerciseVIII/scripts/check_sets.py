@@ -99,6 +99,8 @@ def items(src):
 def check_set(nn, errors, seen, used, totals, maybe=frozenset()):
     d = os.path.join(ROOT, 'Exercises', f'Set{nn}')
     src = open(os.path.join(d, 'content.tex'), encoding='utf-8').read()
+    # The lines with which the set compiles by itself (styles/mmsunit.cls).
+    src = re.sub(r'^(?:\\documentclass\[[^\]\n]*\]\{mmsunit\}[^\n]*|\\(?:begin|end)\{document\})[ \t]*\n', '', src, flags=re.M)
     err = lambda msg: errors.append(f'Set{nn}: {msg}')
     if not src.startswith('% !FRR editorial-standard: 2026-07'):
         err('missing editorial-standard header')
