@@ -74,6 +74,8 @@
 %               labels, numbers, running heads
 %   commentary  LXGW WenKai: the teacher's voice (点评、注意、思路、提示)
 %   display     Songti SC Bold: the title on a cover
+% Where these macOS fonts are missing (Overleaf), the Fandol fonts of TeX Live
+% stand in, named by file so that TeX finds them on any installation.
 \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
 \setmainfont{texgyrepagella}[Extension=.otf,UprightFont={*-regular},
   ItalicFont={*-italic},BoldFont={*-bold},BoldItalicFont={*-bolditalic}]
@@ -86,8 +88,8 @@
   \setCJKmainfont{Songti SC}[UprightFont={* Regular},BoldFont={* Bold}]
   \newCJKfontfamily\mmsDisplay{Songti SC}[UprightFont={* Bold}]
 }{%
-  \setCJKmainfont{FandolSong-Regular}[BoldFont={FandolSong-Bold}]
-  \newCJKfontfamily\mmsDisplay{FandolSong-Bold}
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont={FandolSong-Bold.otf}]
+  \newCJKfontfamily\mmsDisplay{FandolSong-Bold.otf}
 }
 % The sans faces are scaled to the Songti body, so that a label character is
 % as large as a text character (Scale=MatchLowercase would shrink them).
@@ -106,9 +108,9 @@
     \newfontfamily\mms@latinsans{Heiti SC}[UprightFont={* Light},BoldFont={* Medium},Scale=\mms@cjkscale]
     \newfontfamily\mms@latinsansbold{Heiti SC}[UprightFont={* Medium},Scale=\mms@cjkscale]
   }{%
-    \setCJKsansfont{FandolHei-Regular}[BoldFont={FandolHei-Bold}]
-    \newCJKfontfamily\mms@cjksans{FandolHei-Regular}[BoldFont={FandolHei-Bold}]
-    \newCJKfontfamily\mms@cjksansbold{FandolHei-Bold}
+    \setCJKsansfont{FandolHei-Regular.otf}[BoldFont={FandolHei-Bold.otf}]
+    \newCJKfontfamily\mms@cjksans{FandolHei-Regular.otf}[BoldFont={FandolHei-Bold.otf}]
+    \newCJKfontfamily\mms@cjksansbold{FandolHei-Bold.otf}
     \newfontfamily\mms@latinsans{texgyreheros}[Extension=.otf,UprightFont={*-regular},BoldFont={*-bold}]
     \newfontfamily\mms@latinsansbold{texgyreheros}[Extension=.otf,UprightFont={*-bold}]
   }%

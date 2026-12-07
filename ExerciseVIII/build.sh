@@ -26,22 +26,26 @@ build_one() {
   printf '%s\n' "$work_dir/$output_name.pdf"
 }
 
+# write_labels <aux> <out>: the \newlabel lines of a whole book, for a unit
+# compiled by itself (its teacher.tex or student.tex, \booklabels in mms-book.sty).
+write_labels() {
+  { printf '%s\n' '% The labels of the whole book, written by build.sh after each build: a unit' \
+      '% compiled by itself takes from here the numbers of the labels outside it.'
+    grep '^\\newlabel' "$1" || true; } >"$2"
+}
 book() { # book <student|teacher>
   if [[ "$1" == teacher ]]; then
     build_one teacher Teacher.tex "ExerciseVIII-课后作业-教师版" yes
+    write_labels "$project_root/build/teacher/ExerciseVIII-课后作业-教师版.aux" "$project_root/book/labels-teacher.tex"
   else
     build_one student Student.tex "ExerciseVIII-课后作业-学生版" yes
+    write_labels "$project_root/build/student/ExerciseVIII-课后作业-学生版.aux" "$project_root/book/labels-student.tex"
   fi
 }
 
-# unit <NN> <student|teacher>: one set, in an entry file of build/unit-NN-<edition>.
-unit() {
-  local dir="$project_root/build/unit-$1-$2"
-  mkdir -p "$dir"
-  printf '%s\n' '\documentclass[11pt,oneside,fontset=none]{ctexbook}' \
-    "\\usepackage[$2]{mms}" '\input{book/config}' '\begin{document}' \
-    "\\includeunit{$1}{Exercises/Set$1/content}" '\end{document}' >"$dir/entry.tex"
-  build_one "unit-$1-$2" "$dir/entry.tex" "Set$1-$2" no
+# unit <NN> <student|teacher>: one set by itself (a preview, not published).
+unit() { # from the entry in the folder of the set (Template/tools/unit_entries.py)
+  build_one "unit-$1-$2" "Exercises/Set$1/$2.tex" "Set$1-$2" no
 }
 
 case "${1:-all}" in

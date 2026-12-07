@@ -151,6 +151,16 @@
 \newcommand{\mms@unitnum}{}
 \newcommand{\mms@unitprefix}{0}
 \newcommand{\mms@unittitle}{}
+% \booklabels{file}: a unit compiled by itself (the teacher.tex or student.tex
+% in its folder) takes the numbers of the labels outside it from file, the
+% \newlabel lines of the whole book that build.sh writes after each build; a
+% label the unit sets itself keeps its own number.
+\newcommand{\mms@readbooklabels}[1]{%
+  \begingroup
+    \def\newlabel##1##2{\@ifundefined{r@##1}{\global\@namedef{r@##1}{##2}}{}}%
+    \InputIfFileExists{#1}{}{\PackageWarning{mms}{No book labels #1: run build.sh}}%
+  \endgroup}
+\NewDocumentCommand{\booklabels}{m}{\AtBeginDocument{\mms@readbooklabels{#1}}}
 \NewDocumentCommand{\includeunit}{m m}{%
   \ifcsdef{mms@unitchapter@#1}{}{\PackageError{mms}{Unit #1 is not declared}{Add \string\declareunit{#1} to book/structure.tex.}}%
   \IfFileExists{#2}{}{\PackageError{mms}{Unit #1: file #2 not found}{}}%

@@ -45,6 +45,8 @@ bash 2026Fall/build.sh
 
 各作业册有自己的 `build.sh`，入口为 `MMS1-Teacher.tex` 等（或 `Teacher.tex`、`Student.tex`），正文为 `book/main.tex`，结构见 `STYLE-GUIDE.md` 第二节。
 
+每一单元的文件夹里另有 `teacher.tex` 与 `student.tex`，只编译这一单元，用本册的导言区；单元外的定义、定理编号取自 `book/labels-*.tex`，由 `build.sh` 每次成册后写出。新增单元后运行 `python3 Template/tools/unit_entries.py` 生成这两个入口；本地预览一单元用 `bash ExerciseVII/build.sh unit MMS1 06 student` 或 `bash ExerciseVIII/build.sh unit 05 teacher`，PDF 在 `build/unit-…/`。
+
 ## 新建学期
 
 ```bash
@@ -57,6 +59,15 @@ bash Template/new-semester.sh 2027Fall 2027年秋季 一轮复习 一轮复习�
 2. 在 `Lessons/LessonNN/` 写各课（入口格式见 `Lessons/README.md`）；
 3. 在 `book/units-MMS1.tex`、`book/units-MMS2.tex` 按模块列出课次；
 4. 运行 `bash <学期>/build.sh`。
+
+## Overleaf
+
+整个文件夹作为一个 Overleaf 项目（Menu → Compiler 选 XeLaTeX）。打开要改的那一个文件，点 Recompile，只编译这一个文件，不必更改主文档：
+
+- 一课：`2026Fall/Lessons/Lesson08/mms1-teacher.tex` 等；
+- 作业一单元：`ExerciseVII/Exercises/Exercise06/teacher.tex`、`ExerciseVIII/Exercises/Set05/student.tex`、`ExerciseVI/Exercises/Exercise0101/student.tex` 等。
+
+根目录的 `latexmkrc` 让 Overleaf 像 `build.sh` 一样，找到所在项目（向上最近的含 `build.sh` 的文件夹）与 `styles/`。Overleaf 上没有 macOS 字体，正文改用 Fandol 字体，Fandol 缺的字（如 ExerciseVIII 的“臑”“瞭”）显示为空白；印刷版仍在本机用 `build.sh` 编译。整册编译时间长，可能超过 Overleaf 免费版的编译时限。
 
 ## 环境
 

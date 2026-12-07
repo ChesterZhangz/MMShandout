@@ -27,22 +27,28 @@ build_one() {
   printf '%s\n' "$work_dir/$output_name.pdf"
 }
 
+# write_labels <aux> <out>: the \newlabel lines of a whole book, for a unit
+# compiled by itself (its teacher.tex or student.tex, \booklabels in mms-book.sty).
+write_labels() {
+  { printf '%s\n' '% The labels of the whole book, written by build.sh after each build: a unit' \
+      '% compiled by itself takes from here the numbers of the labels outside it.'
+    grep '^\\newlabel' "$1" || true; } >"$2"
+}
 book() { # book <MMS1|MMS2> <student|teacher>
   local class="$1" edition="$2" label entry
   if [[ "$edition" == teacher ]]; then label=教师版; entry="$class-Teacher.tex"
   else label=学生版; entry="$class-Student.tex"; fi
   build_one "$class-$edition" "$entry" "ExerciseVII-$class-课后作业-$label" yes
+  write_labels "$project_root/build/$class-$edition/ExerciseVII-$class-课后作业-$label.aux" \
+    "$project_root/book/labels-$class-$edition.tex"
 }
 
-# unit <MMS1|MMS2> <NN> [student|teacher]: one Exercise (a preview, not published).
+# unit <MMS1|MMS2> <NN> [student|teacher]: one Exercise (a preview, not published),
+# from the entry in its folder (Template/tools/unit_entries.py).
 unit() {
-  local class="$1" nn="$2" edition="${3:-teacher}" dir="$project_root/build/unit-$1-$2-${3:-teacher}"
+  local class="$1" nn="$2" edition="${3:-teacher}"
   local folder=Exercises; [[ "$class" == MMS2 ]] && folder=Exercises-MMS2
-  mkdir -p "$dir"
-  printf '%s\n' '\documentclass[11pt,oneside,fontset=none]{ctexbook}' \
-    "\\usepackage[$edition]{mms}" "\\MMSSetup{class=$class}" '\input{book/config}' \
-    '\begin{document}' "\\includeunit{$nn}{$folder/Exercise$nn/content}" '\end{document}' >"$dir/entry.tex"
-  build_one "unit-$class-$nn-$edition" "$dir/entry.tex" "$class-Exercise$nn-$edition" no
+  build_one "unit-$class-$nn-$edition" "$folder/Exercise$nn/$edition.tex" "$class-Exercise$nn-$edition" no
 }
 
 case "${1:-all}" in
