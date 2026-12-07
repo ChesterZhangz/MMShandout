@@ -74,8 +74,8 @@
 %               labels, numbers, running heads
 %   commentary  LXGW WenKai: the teacher's voice (点评、注意、思路、提示)
 %   display     Songti SC Bold: the title on a cover
-% Where these macOS fonts are missing (Overleaf), the Fandol fonts of TeX Live
-% stand in, named by file so that TeX finds them on any installation.
+% Where these macOS fonts are missing (Overleaf), fonts of TeX Live stand in
+% (Fandol; WenKai GB Lite), named by file so that TeX finds them anywhere.
 \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
 \setmainfont{texgyrepagella}[Extension=.otf,UprightFont={*-regular},
   ItalicFont={*-italic},BoldFont={*-bold},BoldItalicFont={*-bolditalic}]
@@ -84,24 +84,36 @@
   \IfFontExistsTF{STIX Two Math}{\setmathfont{STIX Two Math}[range={"2ACB,"2ACC,"25B2-"25B5,"25BC-"25BF}]}{}%
 }{%
   \IfFontExistsTF{STIX Two Math}{\setmathfont{STIX Two Math}}{\setmathfont{Latin Modern Math}}}
-\IfFontExistsTF{Songti SC}{%
+% \mms@iffonts{font,font,...}{true}{false}: every face a branch uses must exist,
+% not only its family (Overleaf has LXGW WenKai without its Medium weight).
+\newcommand{\mms@iffonts}[3]{%
+  \def\mms@fontsok{1}%
+  \@for\mms@font:=#1\do{\IfFontExistsTF{\mms@font}{}{\def\mms@fontsok{0}}}%
+  \ifnum\mms@fontsok=1 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+  {#2}{#3}}
+\mms@iffonts{Songti SC Regular,Songti SC Bold}{%
   \setCJKmainfont{Songti SC}[UprightFont={* Regular},BoldFont={* Bold}]
   \newCJKfontfamily\mmsDisplay{Songti SC}[UprightFont={* Bold}]
 }{%
   \setCJKmainfont{FandolSong-Regular.otf}[BoldFont={FandolSong-Bold.otf}]
   \newCJKfontfamily\mmsDisplay{FandolSong-Bold.otf}
+  % Fandol lacks some characters (臑 瞭); LXGW Neo ZhiSong of TeX Live has them.
+  \mms@iffonts{LXGWNeoZhiSong.ttf}{%
+    \xeCJKsetup{AutoFallBack=true}%
+    \setCJKfallbackfamilyfont{\CJKrmdefault}{LXGWNeoZhiSong.ttf}%
+    \setCJKfallbackfamilyfont{mmsDisplay}{LXGWNeoZhiSong.ttf}}{}%
 }
 % The sans faces are scaled to the Songti body, so that a label character is
 % as large as a text character (Scale=MatchLowercase would shrink them).
 \newcommand{\mms@cjkscale}{0.9664}
-\IfFontExistsTF{Hiragino Sans GB W3}{%
+\mms@iffonts{Hiragino Sans GB W3,Hiragino Sans GB W6,Hiragino Sans W3,Hiragino Sans W6}{%
   \setCJKsansfont{Hiragino Sans GB}[UprightFont={* W3},BoldFont={* W6},Scale=\mms@cjkscale]
   \newCJKfontfamily\mms@cjksans{Hiragino Sans GB}[UprightFont={* W3},BoldFont={* W6},Scale=\mms@cjkscale]
   \newCJKfontfamily\mms@cjksansbold{Hiragino Sans GB}[UprightFont={* W6},Scale=\mms@cjkscale]
   \newfontfamily\mms@latinsans{Hiragino Sans}[UprightFont={* W3},BoldFont={* W6},Scale=\mms@cjkscale]
   \newfontfamily\mms@latinsansbold{Hiragino Sans}[UprightFont={* W6},Scale=\mms@cjkscale]
 }{%
-  \IfFontExistsTF{Heiti SC}{%
+  \mms@iffonts{Heiti SC Light,Heiti SC Medium}{%
     \setCJKsansfont{Heiti SC}[UprightFont={* Light},BoldFont={* Medium},Scale=\mms@cjkscale]
     \newCJKfontfamily\mms@cjksans{Heiti SC}[UprightFont={* Light},BoldFont={* Medium},Scale=\mms@cjkscale]
     \newCJKfontfamily\mms@cjksansbold{Heiti SC}[UprightFont={* Medium},Scale=\mms@cjkscale]
@@ -113,17 +125,29 @@
     \newCJKfontfamily\mms@cjksansbold{FandolHei-Bold.otf}
     \newfontfamily\mms@latinsans{texgyreheros}[Extension=.otf,UprightFont={*-regular},BoldFont={*-bold}]
     \newfontfamily\mms@latinsansbold{texgyreheros}[Extension=.otf,UprightFont={*-bold}]
+    \mms@iffonts{LXGWNeoXiHei.ttf}{%
+      \xeCJKsetup{AutoFallBack=true}%
+      \setCJKfallbackfamilyfont{\CJKsfdefault}{LXGWNeoXiHei.ttf}%
+      \setCJKfallbackfamilyfont{mms@cjksans}{LXGWNeoXiHei.ttf}%
+      \setCJKfallbackfamilyfont{mms@cjksansbold}{LXGWNeoXiHei.ttf}}{}%
   }%
 }
 \newcommand{\mmsSans}{\mms@latinsans\mms@cjksans}
 \newcommand{\mmsSansBold}{\mms@latinsansbold\mms@cjksansbold}
-\IfFontExistsTF{LXGW WenKai}{%
+% The commentary: LXGW WenKai with its Medium weight; else its regular weight,
+% or the WenKai GB Lite of TeX Live (lxgw-fonts), emboldened by xeCJK; else
+% Fandol Kai.
+\mms@iffonts{LXGW WenKai,LXGW WenKai Medium}{%
   \newCJKfontfamily\mmsKai{LXGW WenKai}[BoldFont={LXGW WenKai Medium},Scale=\mms@cjkscale]
 }{%
-  \IfFontExistsTF{LXGWWenKai-Regular.ttf}{%
-    \newCJKfontfamily\mmsKai{LXGWWenKai-Regular.ttf}[Scale=\mms@cjkscale]
+  \mms@iffonts{LXGW WenKai}{%
+    \newCJKfontfamily\mmsKai{LXGW WenKai}[AutoFakeBold=2,Scale=\mms@cjkscale]
   }{%
-    \newCJKfontfamily\mmsKai{FandolKai-Regular.otf}
+    \mms@iffonts{LXGWWenKaiGBLite-Regular.ttf}{%
+      \newCJKfontfamily\mmsKai{LXGWWenKaiGBLite-Regular.ttf}[AutoFakeBold=2,Scale=\mms@cjkscale]
+    }{%
+      \newCJKfontfamily\mmsKai{FandolKai-Regular.otf}[AutoFakeBold=2]
+    }%
   }%
 }
 % ① ②, Ⅰ Ⅱ and ★ ☆ come from the CJK font.

@@ -62,7 +62,9 @@ bash Template/new-semester.sh 2027Fall 2027年秋季 一轮复习 一轮复习�
 
 ## Overleaf
 
-整个文件夹作为一个 Overleaf 项目（Menu → Compiler 选 XeLaTeX）。打开要改的那一个文件，点 Recompile（或 Cmd+S），右边只显示这一个文件编出的 PDF，不必更改主文档：
+每个项目（2026Fall、2027Winter、ExerciseVI、ExerciseVII、ExerciseVIII）各作一个 Overleaf 项目：`python3 Template/tools/overleaf_zips.py` 从最近一次提交写出 `output/overleaf/<项目>.zip`，只含编译所需的 TeX 文件、`styles/` 与 `latexmkrc`。整个 MMSHandout 的可编辑文本超过 Overleaf 每个项目 7 MB 的上限（报 Project too large），所以要分开。在 Overleaf 上 New Project → Upload Project 上传，Menu → Compiler 选 XeLaTeX。
+
+打开要改的那一个文件，点 Recompile（或 Cmd+S），右边只显示这一个文件编出的 PDF，不必更改主文档：
 
 - 讲义一课：直接打开它的内容源，例如 `2026Fall/Lessons/Lesson08/mms1-content.tex`，边改边编译；
 - 作业一单元：直接打开它的 `content.tex`，例如 `ExerciseVII/Exercises/Exercise06/content.tex`。
@@ -71,7 +73,7 @@ bash Template/new-semester.sh 2027Fall 2027年秋季 一轮复习 一轮复习�
 
 在 PDF 上双击，左边跳到对应的源码行。
 
-根目录的 `latexmkrc` 让 Overleaf 像 `build.sh` 一样，找到所在项目（向上最近的含 `build.sh` 的文件夹）与 `styles/`。Overleaf 上没有 macOS 字体，正文改用 Fandol 字体，Fandol 缺的字（如 ExerciseVIII 的“臑”“瞭”）显示为空白；印刷版仍在本机用 `build.sh` 编译。整册编译时间长，可能超过 Overleaf 免费版的编译时限。
+根目录的 `latexmkrc` 让 Overleaf 像 `build.sh` 一样，找到所在项目（向上最近的含 `build.sh` 的文件夹）与 `styles/`。Overleaf 上没有 macOS 字体，宋体、黑体改用 Fandol，楷体仍用霞鹜文楷，但 Overleaf 只有常规字重，粗体由 xeCJK 加粗（没有文楷时用 TeX Live 的文楷 GB 轻便版）；Fandol 缺的字（如“臑”“瞭”）由 TeX Live 的霞鹜新致宋、新晰黑补上；印刷版仍在本机用 `build.sh` 编译。整册编译时间长，可能超过 Overleaf 免费版的编译时限。
 
 ## 环境
 
