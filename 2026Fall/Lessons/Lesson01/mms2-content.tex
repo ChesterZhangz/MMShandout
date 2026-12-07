@@ -2,6 +2,8 @@
 % 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
 % 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
 % 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+\documentclass[mms2-teacher]{mmslesson}% 单独编译本课；改 teacher 为 student 即学生版
+\begin{document}
 
 \maketitle
 
@@ -732,3 +734,4 @@ $f\left(x\right)=-\left(x-3\right)^2+m+9$，由二次函数的单调性，$f\lef
 
 若要求同一个 $x_1$ 使 $f\left(x_1\right)\leq g\left(x_0\right)$ 对任意 $x_0$ 成立，则化为 $f$ 的最小值不大于 $g$ 的最小值，即 $m\leq8$；量词次序不同，条件不同．
 \end{remark}
+\end{document}

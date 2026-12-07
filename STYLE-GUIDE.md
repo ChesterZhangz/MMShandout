@@ -50,11 +50,11 @@
 \MMSSetup{palette=fall-1, class=MMS1, number=第一课, title=集合结构与量词推理, short title=集合与量词}
 \input{Lessons/Lesson01/figures.tex}
 \begin{document}
-\input{Lessons/Lesson01/mms1-content.tex}
+\inputcontent{Lessons/Lesson01/mms1-content.tex}
 \end{document}
 ```
 
-内容源以 `\maketitle` 开始，其后是可选的 `preface`，再是各板块。作业单入口与讲义相同，`\usepackage{mms}` 不写版别，构建脚本以 `\def\MMSTeacher{}` 编译教师版（答案版）；`series=课后作业`，`number=作业 11`。
+内容源在开头的注释之后写 `\documentclass[mms1-teacher]{mmslesson}` 与 `\begin{document}`，末行写 `\end{document}`，于是单独打开即可编译这一课（Overleaf 上点 Recompile），与入口 `mms1-teacher.tex` 编出的相同：`mmslesson.cls` 读入所指入口的导言区；入口用 `\inputcontent` 读内容源，跳过这三行。改为 `mms1-student` 即学生版。这三行由 `Template/tools/standalone.py` 写入。其后内容源以 `\maketitle` 开始，再是可选的 `preface` 与各板块。作业单入口与讲义相同，`\usepackage{mms}` 不写版别，构建脚本以 `\def\MMSTeacher{}` 编译教师版（答案版）；`series=课后作业`，`number=作业 11`。
 
 合订本入口：
 
@@ -92,7 +92,7 @@
 
 作业册入口与合订本相同，正文为 `\input{book/main}`。`book/main.tex` 用 `\includeunit{NN}{Exercises/ExerciseNN/content}` 逐个收入单元，所属章在首次出现时自动开章页。
 
-每个单元文件在开头的注释之后写 `\documentclass[teacher]{mmsunit}`（两班的书加 `MMS1` 或 `MMS2`）与 `\begin{document}`，末行写 `\end{document}`，于是单独打开即可编译这一单元（Overleaf 上点 Recompile），连同其章与本册的编号；成册时 `\includeunit`、`\inputunit` 跳过这三行。这三行由 `Template/tools/unit_entries.py` 写入，不要手改，只有 `teacher`/`student` 可换。
+每个单元文件在开头的注释之后写 `\documentclass[teacher]{mmsunit}`（两班的书加 `MMS1` 或 `MMS2`）与 `\begin{document}`，末行写 `\end{document}`，于是单独打开即可编译这一单元（Overleaf 上点 Recompile），连同其章与本册的编号；成册时 `\includeunit`、`\inputcontent` 跳过这三行。这三行由 `Template/tools/standalone.py` 写入，不要手改，只有 `teacher`/`student` 可换。
 
 ## 三、设计语言
 

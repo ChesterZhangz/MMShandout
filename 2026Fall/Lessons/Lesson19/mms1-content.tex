@@ -2,6 +2,8 @@
 % 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
 % 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
 % 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+\documentclass[mms1-teacher]{mmslesson}% 单独编译本课；改 teacher 为 student 即学生版
+\begin{document}
 
 \maketitle
 
@@ -816,3 +818,4 @@ $$\sum_{i=1}^ma_i\geq4\times1+2\times2+\left(3+4+\cdots+98\right)+2\times99+4\ti
 \begin{remark}
 估计从最小值入手：含 $1$ 的两项之和最小，能与之相等的组合只有少数几种，从而限制 $1$ 与 $2$ 的重数；最大值一端由对称性得出．
 \end{remark}
+\end{document}

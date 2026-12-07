@@ -44,7 +44,7 @@ book() { # book <MMS1|MMS2> <student|teacher>
 }
 
 # unit <MMS1|MMS2> <NN> [student|teacher]: one Exercise (a preview, not published),
-# from the entry in its folder (Template/tools/unit_entries.py).
+# from the entry in its folder (Template/tools/standalone.py).
 unit() {
   local class="$1" nn="$2" edition="${3:-teacher}"
   local folder=Exercises; [[ "$class" == MMS2 ]] && folder=Exercises-MMS2

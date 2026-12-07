@@ -3,6 +3,8 @@
 % 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
 % 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
 % 题干后的 approach（【方法】）只在教师版显示。
+\documentclass[mms1-teacher]{mmslesson}% 单独编译本课；改 teacher 为 student 即学生版
+\begin{document}
 
 \maketitle
 
@@ -910,3 +912,4 @@ $$
 \begin{remark}
 下界由切线不等式 $f\left(x\right)\geq1+f'\left(0\right)x$ 得到，上界由 $f\left(x\right)\leq1+f'\left(0\right)x+\dfrac{10}9x^2$ 得到，二者的主项相同，$\ln P_n-\dfrac13\ln\left(n+1\right)$ 有界（数值上趋于约 $0.928$），$a$ 的最大值等于 $f'\left(0\right)=\dfrac13$．
 \end{remark}
+\end{document}

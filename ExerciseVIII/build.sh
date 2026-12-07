@@ -44,7 +44,7 @@ book() { # book <student|teacher>
 }
 
 # unit <NN> <student|teacher>: one set by itself (a preview, not published).
-unit() { # from the entry in the folder of the set (Template/tools/unit_entries.py)
+unit() { # from the entry in the folder of the set (Template/tools/standalone.py)
   build_one "unit-$1-$2" "Exercises/Set$1/$2.tex" "Set$1-$2" no
 }
 

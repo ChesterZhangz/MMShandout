@@ -3,6 +3,8 @@
 % 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
 % 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
 % 题干后的 approach（【方法】）只在教师版显示。
+\documentclass[mms1-teacher]{mmslesson}% 单独编译本课；改 teacher 为 student 即学生版
+\begin{document}
 
 \maketitle
 
@@ -1002,3 +1004,4 @@ $x_0\in M$ 表示 $f\left(x_0\right)$ 是 $f\left(x\right)$ 在 $\left(-\infty,x
 
 B 中构造的函数在 $x=-1$ 处不连续；$x<-1$ 时改取 $f\left(x\right)=-1+\dfrac{x+1}{x^2}$，得到的连续函数同样满足 $M=\left[-1,1\right]$ 且在 $x=2$ 处取到最大值：对 $x_0\leq-2$ 取 $x=2x_0$，对 $-2<x_0<-1$ 取 $x=\dfrac{x_0}{-1-x_0}$，都有 $x<x_0$ 且 $f\left(x\right)\geq f\left(x_0\right)$．
 \end{remark}
+\end{document}

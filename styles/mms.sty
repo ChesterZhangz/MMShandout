@@ -1257,6 +1257,25 @@
 \newcommand{\xpath}{\item[{\color{mmsAccent}定路}]}
 \newcommand{\xcheck}{\item[{\color{mmsMain}检验}]}
 
+% ================================================================ content files
+% A content file compiles by itself: a lesson's mms1-content.tex begins
+% \documentclass[mms1-teacher]{mmslesson} \begin{document} (mmslesson.cls), a
+% workbook unit's content.tex \documentclass[teacher]{mmsunit} \begin{document}
+% (mmsunit.cls), and both end \end{document}. \inputcontent{file} reads such a
+% file into its entry or book: \documentclass passes over its options and
+% class, and the two lines of the document become a group around the content.
+\def\mms@skipclass[#1]#2{}
+\NewDocumentCommand{\inputcontent}{m}{%
+  \let\mms@outerclass\documentclass
+  \let\mms@outerdocument\document
+  \let\mms@outerenddocument\enddocument
+  \def\documentclass{\@ifnextchar[\mms@skipclass{\mms@skipclass[]}}%
+  \def\document{}\def\enddocument{}%
+  \input{#1}%
+  \let\documentclass\mms@outerclass
+  \let\document\mms@outerdocument
+  \let\enddocument\mms@outerenddocument}
+
 % ================================================================ layout
 \@ifundefined{chapter}{\RequirePackage{mms-article}}{\RequirePackage{mms-book}}
 \endinput

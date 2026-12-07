@@ -2,6 +2,8 @@
 % 一份源码同时生成学生版与教师版；题源清单见本目录 SOURCES.md。
 % 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
 % 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+\documentclass[mms1-teacher]{mmslesson}% 单独编译本课；改 teacher 为 student 即学生版
+\begin{document}
 
 \maketitle
 
@@ -928,3 +930,4 @@ $\triangle P_nP_{n+1}P_{n+2}$ 与 $\triangle P_{n+1}P_{n+2}P_{n+3}$ 有公共底
 
 第（3）问化为两条直线平行，由同底等高得面积相等；由三角形面积的坐标公式计算得 $S_n=\dfrac{2\left(q-1\right)^3\left(q+1\right)}{q^2}$，与 $n$ 无关．
 \end{remark}
+\end{document}

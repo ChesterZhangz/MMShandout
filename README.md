@@ -45,7 +45,7 @@ bash 2026Fall/build.sh
 
 各作业册有自己的 `build.sh`，入口为 `MMS1-Teacher.tex` 等（或 `Teacher.tex`、`Student.tex`），正文为 `book/main.tex`，结构见 `STYLE-GUIDE.md` 第二节。
 
-每一单元的 `content.tex` 可以单独编译：开头在注释之后有 `\documentclass[teacher]{mmsunit}`（ExerciseVII 另写 `MMS1` 或 `MMS2`）与 `\begin{document}`，结尾是 `\end{document}`；成册时这三行被跳过（`styles/mmsunit.cls`，`mms-book.sty` 的 `\inputunit`）。把 `teacher` 改为 `student` 即编学生版，不影响成册。文件夹里另有 `teacher.tex` 与 `student.tex`，分别编译这一单元的两版。单元外的定义、定理编号取自 `book/labels-*.tex`，由 `build.sh` 每次成册后写出。新增单元后运行 `python3 Template/tools/unit_entries.py`，补上这三行与两个入口；本地预览一单元用 `bash ExerciseVII/build.sh unit MMS1 06 student` 或 `bash ExerciseVIII/build.sh unit 05 teacher`，PDF 在 `build/unit-…/`。
+每一单元的 `content.tex` 可以单独编译：开头在注释之后有 `\documentclass[teacher]{mmsunit}`（ExerciseVII 另写 `MMS1` 或 `MMS2`）与 `\begin{document}`，结尾是 `\end{document}`；成册时这三行被跳过（`styles/mmsunit.cls`，`mms.sty` 的 `\inputcontent`）。把 `teacher` 改为 `student` 即编学生版，不影响成册。文件夹里另有 `teacher.tex` 与 `student.tex`，分别编译这一单元的两版。单元外的定义、定理编号取自 `book/labels-*.tex`，由 `build.sh` 每次成册后写出。新增单元后运行 `python3 Template/tools/standalone.py`，补上这三行与两个入口；本地预览一单元用 `bash ExerciseVII/build.sh unit MMS1 06 student` 或 `bash ExerciseVIII/build.sh unit 05 teacher`，PDF 在 `build/unit-…/`。
 
 ## 新建学期
 
@@ -64,8 +64,10 @@ bash Template/new-semester.sh 2027Fall 2027年秋季 一轮复习 一轮复习�
 
 整个文件夹作为一个 Overleaf 项目（Menu → Compiler 选 XeLaTeX）。打开要改的那一个文件，点 Recompile（或 Cmd+S），右边只显示这一个文件编出的 PDF，不必更改主文档：
 
-- 作业一单元：直接打开它的 `content.tex`，例如 `ExerciseVII/Exercises/Exercise06/content.tex`，边改边编译；默认教师版，`\documentclass` 那一行的 `teacher` 改为 `student` 即学生版；
-- 一课：`2026Fall/Lessons/Lesson08/mms1-teacher.tex` 等。
+- 讲义一课：直接打开它的内容源，例如 `2026Fall/Lessons/Lesson08/mms1-content.tex`，边改边编译；
+- 作业一单元：直接打开它的 `content.tex`，例如 `ExerciseVII/Exercises/Exercise06/content.tex`。
+
+两者默认教师版，开头 `\documentclass` 那一行的 `teacher` 改为 `student` 即学生版，不影响成册。也可以打开入口 `mms1-teacher.tex`、`student.tex` 等编译。
 
 在 PDF 上双击，左边跳到对应的源码行。
 

@@ -4,12 +4,12 @@
 %   \begin{document}
 % and ends with \end{document}: on Overleaf, Recompile in that file shows the
 % unit alone, with the preamble of its book and its chapter; in the book,
-% \includeunit and \inputunit pass over those lines (mms-book.sty).
+% \includeunit and \inputcontent pass over those lines (mms.sty).
 %
 % Options: teacher or student (the edition); in a book of two classes, the
 % class (MMS1 or MMS2). The numbers of the labels outside the unit come from
 % book/labels-[CLASS-]EDITION.tex, which build.sh writes after each build.
-% Template/tools/unit_entries.py writes the lines into every unit file.
+% Template/tools/standalone.py writes the lines into every unit file.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{mmsunit}[2026/12/06 MMS one unit of a workbook by itself]
 \newcommand{\mmsunit@edition}{teacher}
