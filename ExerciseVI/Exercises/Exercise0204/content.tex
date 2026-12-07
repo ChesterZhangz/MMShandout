@@ -1,0 +1,142 @@
+\unit{0204}
+
+\begin{exercise}[2021届建平中学高三冲刺模拟卷3·T10]
+给定正整数 $n$ 和正实数 $b$．在满足 $a_1-a_{n+1}^2=b$ 的无穷等差数列 $\left\{a_n\right\}$ 中，当 $a_{n+1}=$\blank{$\dfrac32$} 时，$a_{n+1}+a_{n+2}+\cdots+a_{2n+1}$ 取得最大值．
+\end{exercise}
+\begin{solution}
+设 $x=a_{n+1}$，则 $a_{2n+1}=2x-a_1$，且 $a_1=b+x^2$．
+
+所求的和为 $\dfrac{n+1}{2}\left(3x-a_1\right)=\dfrac{n+1}{2}\left(3x-x^2-b\right)$．
+
+任意实数 $x$ 均可由首项 $b+x^2$、公差 $\dfrac{x-b-x^2}{n}$ 的数列实现，该二次式在 $x=\dfrac32$ 时取得最大值．
+\end{solution}
+
+\begin{exercise}[2023届延安中学高三三模·T12]
+等差数列 $a_1,a_2,\ldots,a_n$ 满足 $\displaystyle\sum_{i=1}^{n}|a_i+t|=2023$（$t=0,1,2,3,4$），则项数 $n$ 的最大值为\blank{$44$}．
+\end{exercise}
+\begin{solution}
+由 $|a_i|+|a_i+4|\geq2|a_i+2|$ 且三组和相同，每个 $i$ 均取等号，故所有 $a_i$ 都在 $\left(-\infty,-4\right]\cup\left[0,+\infty\right)$ 中．
+
+从 $t=0$ 到 $t=4$，前一类的每项绝对值减少 $4$，后一类增加 $4$．总和不变，说明两类各有 $m$ 项，$n=2m$．
+
+按从小到大排列，设相邻项的差为 $d>0$．中间两项分居两类，故 $d\geq4$．
+
+从两端向内配对求绝对值之和，得 $2023=d\left[\left(2m-1\right)+\left(2m-3\right)+\cdots+1\right]=dm^2\geq4m^2$，所以 $m\leq22$．
+
+取 $44$ 项，公差为 $\dfrac{2023}{22^2}>4$，让中间两项的平均数为 $-2$．此时两类各 $22$ 项，五组和均为 $2023$，故 $n$ 的最大值为 $44$．
+\end{solution}
+
+\begin{exercise}[2023届大同中学高三三模·T14]
+设等差数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$．若 $S_2<S_3<0$，选出所有正确的结论．
+\begin{choices}(1)
+\task $S_2$ 是 $\left\{S_n\right\}$ 的最小项
+\task $a_2-a_1<0$
+\task $a_2+a_3<0$
+\task $a_4>\sqrt{a_3a_5}$
+\end{choices}
+\end{exercise}
+\begin{solution}
+由 $a_3=S_3-S_2>0$ 与 $3a_2=S_3<0$ 得 $a_2<0<a_3$，公差 $d=a_3-a_2>0$．
+
+A 正确．$S_2-S_1=a_2<0$，且当 $n\geq 2$ 时，$S_{n+1}-S_n=a_{n+1}\geq a_3>0$．
+
+B 错误．$a_2-a_1=d>0$．
+
+C 错误．取 $a_1=-4$、$d=3$，则 $S_2=-5<S_3=-3<0$，但 $a_2+a_3=1>0$．
+
+D 正确．$a_3$、$a_5$ 均为正数且不相等，由基本不等式得 $a_4=\dfrac{a_3+a_5}2>\sqrt{a_3a_5}$．
+
+故选 A、D．
+\end{solution}
+
+\begin{exercise}[2021届建平中学高三冲刺模拟卷3·T6]
+等比数列 $\left\{a_n\right\}$ 满足 $a_1+a_3=10$、$a_2+a_4=5$．设 $P_n=a_1a_2\cdots a_n$．求 $P_n$ 的最大值及取到最大值的所有正整数 $n$．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+设公比为 $q$．由 $a_2+a_4=q\left(a_1+a_3\right)$ 得 $q=\dfrac12$，进而 $a_1=\dfrac{10}{1+q^2}=8$．
+
+各项均为正数，且 $\dfrac{P_{n+1}}{P_n}=a_{n+1}$．前四项为 $8$、$4$、$2$、$1$，从第 $5$ 项起均小于 $1$．
+
+所以 $P_1<P_2<P_3=P_4$，从第 $4$ 项起严格递减．最大值为 $P_3=P_4=64$，在 $n=3,4$ 时取到．
+\end{solution}
+
+\begin{exercise}[2024届延安中学高三9月月考·T17]
+已知 $t\in\mathbb{R}$，数列 $\left\{a_n\right\}$、$\left\{b_n\right\}$ 满足 $a_1=1$、$b_1=0$，且对任意正整数 $n$，有 $4a_{n+1}=3a_n-b_n+t$，$4b_{n+1}=3b_n-a_n-t$．
+\begin{parts}
+\item 证明数列 $\left\{a_n+b_n\right\}$ 是等比数列．\answerspace{7}
+\item 若数列 $\left\{a_n\right\}$ 严格递增，求 $t$ 的取值范围．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 令 $s_n=a_n+b_n$，将两式相加，得 $4s_{n+1}=2s_n$．又 $s_1=1$，所以 $\left\{s_n\right\}$ 是首项为 $1$、公比为 $\dfrac12$ 的等比数列，$s_n=2^{1-n}$．
+
+\item 令 $d_n=a_n-b_n$，将两式相减，得 $4d_{n+1}=4d_n+2t$，所以 $d_{n+1}-d_n=\dfrac t2$．
+
+由于 $a_n=\dfrac{s_n+d_n}{2}$，故 $a_{n+1}-a_n=\dfrac t4-\dfrac1{2^{n+1}}$．
+
+当 $n=1$ 时，此差取最小值 $\dfrac{t-1}{4}$．因此，对所有正整数 $n$ 均有 $a_{n+1}-a_n>0$ 当且仅当 $t>1$，所求范围为 $\left(1,+\infty\right)$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024届七宝中学高三上期中·T17]
+设等差数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$，已知 $S_5=85$，$a_6=7a_1$．
+\begin{parts}
+\item 求 $a_n$ 和 $S_n$．\answerspace{7}
+\item 设 $b_n=\dfrac5{a_na_{n+1}}$．若对任意 $n\in\mathbb{N}^*$ 都有 $k>\displaystyle\sum_{i=1}^{n}b_i$，求 $k$ 的取值范围．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 设公差为 $d$，由 $5\left(a_1+2d\right)=85$ 和 $a_1+5d=7a_1$，解得 $a_1=5$，$d=6$．
+
+故 $a_n=6n-1$，$S_n=\dfrac{n\left(5+6n-1\right)}2=3n^2+2n$．
+
+\item 由于 $a_{i+1}-a_i=6$，故 $b_i=\dfrac56\left(\dfrac1{a_i}-\dfrac1{a_{i+1}}\right)$．
+
+相加得 $\displaystyle\sum_{i=1}^n b_i=\dfrac16-\dfrac5{6\left(6n+5\right)}$．该和始终小于 $\dfrac16$，且可以任意接近 $\dfrac16$．
+
+因此 $k\in\left[\dfrac16,+\infty\right)$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024届大同中学高三上期中·T17]
+等差数列 $\left\{a_n\right\}$ 与等比数列 $\left\{b_n\right\}$ 满足 $a_1=b_1=2$，$b_3=a_7=a_2+a_4$．记 $S_n$、$T_n$ 分别为两数列的前 $n$ 项和．
+\begin{parts}
+\item 求 $a_n$ 及 $\left\{b_n\right\}$ 的所有可能公比．\answerspace{7}
+\item 若 $\left\{b_n\right\}$ 的公比为正，用数学归纳法证明 $b_n>a_n$ 对每个 $n\geq2$ 均成立，并比较 $S_n$ 与 $T_n$．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 设公差为 $d$，则 $2+6d=\left(2+d\right)+\left(2+3d\right)$，得 $d=1$ 和 $a_n=n+1$．
+
+设公比为 $q$，由 $2q^2=b_3=a_7=8$ 得 $q=\pm2$，两值均符合条件．
+
+\item 当 $q>0$ 时，$b_n=2^n$．当 $n=2$ 时，$b_2=4>a_2=3$．
+
+若 $k\geq2$ 时有 $2^k>k+1$，则 $2^{k+1}>2\left(k+1\right)>k+2$．由数学归纳法，$b_n>a_n$ 对每个 $n\geq2$ 成立．
+
+首项相同，其余项逐项严格大于，因此 $T_1=S_1$，且 $T_n>S_n$（$n\geq2$）．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2023届南洋模范高三三模·T16]
+设等差数列 $\left\{a_n\right\}$、$\left\{b_n\right\}$ 的前 $n$ 项和分别是 $S_n$、$T_n$，且 $\left\{a_n\right\}$ 的公差不为 $0$．已知方程 $2023x^2-S_{2023}x+T_{2023}=0$ 有实数解．在 $i=1,2,\ldots,2023$ 对应的 $2023$ 个方程 $x^2-a_ix+b_i=0$ 中，至少有多少个方程有实数解？说明理由．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+设 $m=1012$，则 $S_{2023}=2023a_m$、$T_{2023}=2023b_m$．原方程除以 $2023$ 可知，$a_m^2-4b_m\geq0$．
+
+令 $d$、$e$ 分别为两数列的公差，令 $j=i-m$．判别式为 $a_i^2-4b_i=d^2j^2+\left(2a_md-4e\right)j+a_m^2-4b_m$．
+
+若 $2a_md-4e\geq0$，则所有 $j\geq0$ 均使判别式非负．若 $2a_md-4e<0$，则所有 $j\leq0$ 均使判别式非负．因此至少有 $1012$ 个方程有实数解．
+
+取 $a_i=i$、$b_i=\dfrac{1011i+1012}{4}$，则判别式为 $\left(i-1012\right)\left(i+1\right)$，当且仅当 $i\geq1012$ 时非负．此时中项判别式为 $0$，满足原方程有实数解的条件，故最少为 $1012$ 个．
+\end{solution}
+
+\answertable

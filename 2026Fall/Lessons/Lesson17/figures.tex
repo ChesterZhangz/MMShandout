@@ -1,0 +1,387 @@
+% 第十七课图形（两个班共用）。坐标由所注方程算出（scratchpad 中的 figcoords.py 复算），
+% 除注明者外横纵单位一致。曲线一律用 plot 按方程描点，不手绘。
+
+% ---------------------------------------------------------------- MMS1
+
+% MMS1 例2：φ(t)=e^t/(4(t-1))（t>1），最小值 φ(2)=e^2/4≈1.8473；
+% 直线 a=2.5 与图像交于 t≈1.4093、t≈2.9914；φ(1.29)≈3.132，φ(3.3)≈2.947。
+\newcommand{\FigLxviiPhiCT}{%
+\begin{tikzpicture}[scale=.56]
+\draw[mms/axis] (-.25,0)--(3.8,0) node[right] {$t$};
+\draw[mms/axis] (0,-.25)--(0,3.5) node[above] {$y$};
+\draw[mms/guide] (1,-.1)--(1,3.4);
+\draw[mms/curve,domain=1.29:3.3,samples=80] plot (\x,{exp(\x)/(4*(\x-1))});
+\draw[mms/curve2] (0,2.5)--(3.6,2.5) node[right] {$y=a$};
+\draw[mms/guide] (2,0)--(2,1.8473)--(0,1.8473);
+\node[mms/point] at (2,1.8473) {};
+\node[mms/point] at (1.4093,2.5) {}; \node[mms/point] at (2.9914,2.5) {};
+\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$};
+\node[left] at (0,1.8473) {$\frac{\mathrm e^2}4$};
+\node[below left] at (0,0) {$O$};
+\node[above] at (3.3,2.947) {$y=\varphi\left(t\right)$};
+\end{tikzpicture}}
+
+% MMS1 例3（1）：m=2 时切点横坐标满足 t^3-3t^2=-2，三根 1-√3≈-0.7321、1、1+√3≈2.7321，
+% 关于 t=1 对称；y=t^3-3t^2 在 t=0 处极大值 0，t=2 处极小值 -4。
+\newcommand{\FigLxviiTangentRoots}{%
+\begin{tikzpicture}[scale=.52]
+\draw[mms/axis] (-1.6,0)--(3.9,0) node[right] {$t$};
+\draw[mms/axis] (0,-4.6)--(0,2.4) node[above] {$y$};
+\draw[mms/curve,domain=-1.12:3.22,samples=80] plot (\x,{\x*\x*\x-3*\x*\x});
+\draw[mms/curve2] (-1.5,-2)--(3.7,-2) node[right] {$y=-2$};
+\foreach \t in {-0.7321,1,2.7321} \node[mms/point] at (\t,-2) {};
+\draw[mms/guide] (1,0)--(1,-2) (-0.7321,0)--(-0.7321,-2) (2.7321,0)--(2.7321,-2);
+\node[above] at (1,0) {$1$};
+\node[above left] at (-0.7321,0) {$t_1$}; \node[above left] at (2.7321,0) {$t_3$};
+\node[right] at (3.22,2.29) {$y=t^3-3t^2$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例3（2）：φ(t)=(t^2+t+1)e^{-t}，在 (-∞,0] 上严格减，[0,1] 上严格增，[1,+∞) 上严格减；
+% φ(-1)=e≈2.718，φ(0)=1，φ(1)=3/e≈1.1036，φ(-1.05)≈3.008，φ(5)≈0.209。
+% 直线 y=1.05 与图像交于 t≈-0.2660、0.4268、1.5564。
+\newcommand{\FigLxviiPhiPerp}{%
+\begin{tikzpicture}[scale=.72]
+\draw[mms/axis] (-1.6,0)--(5.4,0) node[right] {$t$};
+\draw[mms/axis] (0,-.25)--(0,3.4) node[above] {$y$};
+\draw[mms/curve,domain=-1.05:5,samples=100] plot (\x,{(\x*\x+\x+1)*exp(-\x)});
+\draw[mms/guide] (-1,0)--(-1,2.7183)--(0,2.7183);
+\draw[mms/guide] (1,0)--(1,1.1036);
+\draw[mms/curve2] (-1.4,1.05)--(5.2,1.05) node[above left] {$y=n$};
+\foreach \t in {-0.2660,0.4268,1.5564} \node[mms/point] at (\t,1.05) {};
+\node[mms/point] at (-1,2.7183) {}; \node[mms/point] at (1,1.1036) {};
+\node[below] at (-1,0) {$-1$}; \node[below] at (1,0) {$1$};
+\node[right] at (0,2.7183) {$\mathrm e$};
+\node[above right] at (1,1.1036) {$\frac3{\mathrm e}$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例5（2）解法二：r(x)=x^2/(2(x-1))（x>1），最小值 r(2)=2；
+% 直线 y=a（a=3）与图像交于 x=3∓√3≈1.2679、4.7321；r(1.17)≈4.026，r(5.2)≈3.219。
+\newcommand{\FigLxviiRx}{%
+\begin{tikzpicture}[scale=.5]
+\draw[mms/axis] (-.3,0)--(5.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,4.5) node[above] {$y$};
+\draw[mms/guide] (1,-.1)--(1,4.3);
+\draw[mms/curve,domain=1.17:5.2,samples=80] plot (\x,{\x*\x/(2*(\x-1))});
+\draw[mms/curve2] (0,3)--(5.6,3) node[above left] {$y=a$};
+\draw[mms/guide] (2,0)--(2,2)--(0,2);
+\node[mms/point] at (2,2) {};
+\node[mms/point] at (1.2679,3) {}; \node[mms/point] at (4.7321,3) {};
+\draw[mms/guide] (1.2679,3)--(1.2679,0) (4.7321,3)--(4.7321,0);
+\draw[mms/segment] (1.2679,0)--(4.7321,0);
+\node[below] at (1.2679,0) {$x_1$}; \node[below] at (4.7321,0) {$x_2$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例4（2）：g(x)=cos x+2x，x∈[-0.3,7.6]；直线 y=2x+1 与图像切于 x=0、2π≈6.2832，
+% 直线 y=2x-1 切于 x=π≈3.1416；曲线夹在两直线之间。
+% 横轴 1 单位 = 0.42 cm，纵轴 1 单位 = 0.21 cm：直线斜率为 2，等单位时图形过高，故纵轴压缩一半。
+\newcommand{\FigLxviiKTangent}{%
+\begin{tikzpicture}[x=.42cm,y=.21cm]
+\draw[mms/axis] (-1.3,0)--(8.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-3.5)--(0,17.5) node[above] {$y$};
+\draw[mms/line] (-.3,.4)--(7.6,16.2) node[above] {$y=2x+1$};
+\draw[mms/line] (0,-1)--(7.6,14.2) node[right] {$y=2x-1$};
+\draw[mms/curve,domain=-.3:7.6,samples=150] plot (\x,{cos(\x r)+2*\x});
+\node[mms/point] at (0,1) {}; \node[mms/point] at (6.2832,13.5664) {};
+\node[mms/point] at (3.1416,5.2832) {};
+\draw[mms/guide] (3.1416,0)--(3.1416,5.2832) (6.2832,0)--(6.2832,13.5664);
+\node[below] at (3.1416,0) {$\pi$}; \node[below] at (6.2832,0) {$2\pi$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例6：u(x)=1/x+2x，x∈[1/2,2]；u(1/2)=3，最小值 u(√2/2)=2√2≈2.8284，u(2)=9/2；
+% 直线 y=2k（k=2，即 y=4）与图像在 [√2/2,2] 上交于 x1=1+√2/2≈1.7071，(x1,2] 上 u(x)>4。
+\newcommand{\FigLxviiUx}{%
+\begin{tikzpicture}[scale=.62]
+\draw[mms/axis] (-.3,0)--(2.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,5.4) node[above] {$y$};
+\draw[mms/curve,domain=.5:2,samples=80] plot (\x,{1/\x+2*\x});
+\draw[mms/guide] (.5,0)--(.5,3) (2,0)--(2,4.5);
+\draw[mms/guide] (0,4.5)--(2.5,4.5) node[above right] {$y=\frac92$};
+\draw[mms/curve2] (0,4)--(2.5,4) node[below right] {$y=2k$};
+\draw[mms/guide] (1.7071,0)--(1.7071,4);
+\draw[mms/segment] (1.7071,0)--(2,0);
+\node[mms/point] at (1.7071,4) {}; \node[mms/point] at (2,4.5) {}; \node[mms/point] at (.7071,2.8284) {};
+\node[below] at (.5,0) {$\frac12$}; \node[below] at (2,0) {$2$};
+\node[below left] at (1.75,0) {$x_1$};
+\node[left] at (0,2.8284) {$2\sqrt2$};
+\draw[mms/guide] (0,2.8284)--(.7071,2.8284);
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例7：a=1 时 f(x)=-x^2+x（x≤1），f(x)=x-1（x>1）；
+% 极大值点 x=1/2（f=1/4），极小值点 x=1（f=0，不可导）；f(-0.55)=-0.8525，f(2.1)=1.1。
+\newcommand{\FigLxviiPiecewise}{%
+\begin{tikzpicture}[scale=1.15]
+\draw[mms/axis] (-.75,0)--(2.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-.95)--(0,1.3) node[above] {$y$};
+\draw[mms/curve,domain=-.55:1,samples=50] plot (\x,{-\x*\x+\x});
+\draw[mms/curve] (1,0)--(2.1,1.1);
+\draw[mms/guide] (.5,0)--(.5,.25);
+\node[mms/point] at (.5,.25) {}; \node[mms/point] at (1,0) {};
+\node[below] at (.5,0) {$\frac12$}; \node[below right] at (1,0) {$1$};
+\node[above left] at (0,0) {$O$};
+\node[above left] at (2.1,1.1) {$y=x-1$};
+\node[left] at (-.58,-.86) {$y=-x^2+x$};
+\end{tikzpicture}}
+
+% MMS1 例8：g(x)=|(x-2)^3-ax| 在 [0,6] 上。
+% 纵轴 1 单位 = 0.06 cm，横轴 1 单位 = 0.5 cm：函数值可达 40，横纵等单位时图形过高，故纵轴压缩。
+% a=4：f(0)=-8，f(2-s)≈-4.921，f(2+s)≈-11.079（s=2/√3≈1.1547），f(6)=40，最大值在 x=6 处取得。
+\newcommand{\FigLxviiAbsFour}{%
+\begin{tikzpicture}[x=.5cm,y=.06cm]
+\draw[mms/axis] (-.3,0)--(6.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-3)--(0,47) node[above] {$y$};
+\draw[mms/curve,domain=0:6,samples=120] plot (\x,{abs((\x-2)^3-4*\x)});
+\draw[mms/guide] (0,40)--(6,40)--(6,0);
+\node[mms/point] at (6,40) {};
+\node[left] at (0,40) {$40$}; \node[below] at (6,0) {$6$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+% a=12：f(0)=-8，f(4)=-40（极小值），f(6)=-8，最大值在 x=4 处取得。
+\newcommand{\FigLxviiAbsTwelve}{%
+\begin{tikzpicture}[x=.5cm,y=.06cm]
+\draw[mms/axis] (-.3,0)--(6.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-3)--(0,47) node[above] {$y$};
+\draw[mms/curve,domain=0:6,samples=120] plot (\x,{abs((\x-2)^3-12*\x)});
+\draw[mms/guide] (0,40)--(4,40)--(4,0);
+\node[mms/point] at (4,40) {};
+\node[left] at (0,40) {$40$}; \node[below] at (4,0) {$4$}; \node[below] at (6,0) {$6$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例9：h(x)=(x+1)(1+ln(x+1))/x（x>0），极小值点 x0≈2.1462（x0-1=ln(x0+1)），
+% 最小值 h(x0)=x0+1≈3.1462；h(0.35)≈5.015，h(8)≈3.597。
+\newcommand{\FigLxviiHiddenZero}{%
+\begin{tikzpicture}[scale=.38]
+\draw[mms/axis] (-.3,0)--(8.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,5.6) node[above] {$y$};
+\draw[mms/curve,domain=.35:8,samples=100] plot (\x,{(\x+1)*(1+ln(\x+1))/\x});
+\draw[mms/guide] (0,3)--(8.3,3) (0,4)--(8.3,4);
+\draw[mms/guide] (2.1462,0)--(2.1462,3.1462);
+\node[mms/point] at (2.1462,3.1462) {};
+\node[left] at (0,3) {$3$}; \node[left] at (0,4) {$4$};
+\node[below] at (2.1462,0) {$x_0$};
+\node[below left] at (0,0) {$O$};
+\node[right] at (.55,5.1) {$y=h\left(x\right)$};
+\end{tikzpicture}}
+
+% MMS1 例10：k=1/2 时 g(x)=3x^2(x-1)^2+1，两个极小值 g(0)=g(1)=1，极大值 g(1/2)=19/16=1.1875；
+% g(±0.38 端点)：g(-0.38)=g(1.38)≈1.8233。
+\newcommand{\FigLxviiQuartic}{%
+\begin{tikzpicture}[scale=1.25]
+\draw[mms/axis] (-.45,0)--(1.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-.1)--(0,2.0) node[above] {$y$};
+\draw[mms/curve,domain=-.38:1.38,samples=80] plot (\x,{3*\x*\x*(\x-1)*(\x-1)+1});
+\draw[mms/guide] (-.45,1)--(1.5,1) node[below right] {$y=1$};
+\draw[mms/guide] (-.45,1.1875)--(1.5,1.1875) node[above right] {$y=\frac{19}{16}$};
+\draw[mms/guide] (1,0)--(1,1) (.5,0)--(.5,1.1875);
+\node[mms/point] at (0,1) {}; \node[mms/point] at (1,1) {}; \node[mms/point] at (.5,1.1875) {};
+\node[below] at (1,0) {$1$}; \node[below] at (.5,0) {$\frac12$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例11：h(c)=(1-c)/K(c)，K(c)=1-c+(c+1)ln c，c∈(0,1)；
+% h(0.02)≈-0.326，h(0.1)≈-0.551，h(0.3)≈-0.809，h(0.5)≈-0.926，h(0.9)≈-0.998；c→1 时 h(c)→-1（取不到）。
+\newcommand{\FigLxviiHc}{%
+\begin{tikzpicture}[scale=1.5]
+\draw[mms/axis] (-.1,0)--(1.25,0) node[right] {$c$};
+\draw[mms/axis] (0,-1.2)--(0,.2) node[above] {$y$};
+\draw[mms/curve,domain=.02:.995,samples=120] plot (\x,{(1-\x)/(1-\x+(\x+1)*ln(\x))});
+\draw[mms/guide] (0,-1)--(1.15,-1);
+\draw[mmsMuted,line width=.4pt] (1,.04)--(1,-.04);
+\node[mms/open point] at (1,-1) {};
+\node[above=1pt] at (1,0) {$1$}; \node[left] at (0,-1) {$-1$};
+\node[below left] at (0,0) {$O$};
+\node[right] at (.3,-.5) {$y=h\left(c\right)$};
+\end{tikzpicture}}
+
+% MMS1 例13（2）：a=-2 时 h(t)=2at^3-3at^2=-4t^3+6t^2，极小值 h(0)=0，极大值 h(1)=-a=2；
+% 直线 y=1 与图像交于 t=(1-√3)/2≈-0.3660、1/2、(1+√3)/2≈1.3660；h(-0.55)≈2.481，h(1.6)≈-1.024。
+\newcommand{\FigLxviiThreeTangent}{%
+\begin{tikzpicture}[scale=.72]
+\draw[mms/axis] (-.9,0)--(2,0) node[right] {$t$};
+\draw[mms/axis] (0,-1.2)--(0,2.8) node[above] {$y$};
+\draw[mms/curve,domain=-.55:1.6,samples=80] plot (\x,{-4*\x*\x*\x+6*\x*\x});
+\draw[mms/curve2] (-.8,1)--(1.9,1) node[right] {$y=1$};
+\foreach \t in {-0.3660,0.5,1.3660} \node[mms/point] at (\t,1) {};
+\draw[mms/guide] (1,0)--(1,2)--(0,2);
+\node[mms/point] at (1,2) {};
+\node[below] at (1,0) {$1$}; \node[above right] at (0,2) {$-a$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS2
+
+% MMS2 例2：y=(2x)^{2x}（x>0），最小值点 x=1/(2e)≈0.1839，最小值 e^{-1/e}≈0.6922；
+% x→0 时 y→1；y(0.85)=1.7^{1.7}≈2.465。
+\newcommand{\FigLxviiPowExp}{%
+\begin{tikzpicture}[scale=1.5]
+\draw[mms/axis] (-.15,0)--(1.15,0) node[right] {$x$};
+\draw[mms/axis] (0,-.15)--(0,2.75) node[above] {$y$};
+\draw[mms/curve,domain=.004:.85,samples=120] plot (\x,{exp(2*\x*ln(2*\x))});
+\draw[mms/guide] (.1839,0)--(.1839,.6922)--(0,.6922);
+\node[mms/point] at (.1839,.6922) {};
+\node[mms/open point] at (0,1) {};
+\node[left] at (0,1) {$1$};
+\node[left] at (0,.6922) {$\mathrm e^{-\frac1{\mathrm e}}$};
+\node[below] at (.1839,0) {$\frac1{2\mathrm e}$};
+\node[below left] at (0,0) {$O$};
+\node[right] at (.85,2.465) {$y=\left(2x\right)^{2x}$};
+\end{tikzpicture}}
+
+% MMS2 例3：y=x^3/3，P(2,8/3)，过 P 的两条切线：在 P 处 y=4x-16/3，在 T(-1,-1/3) 处 y=x+2/3。
+\newcommand{\FigLxviiThroughP}{%
+\begin{tikzpicture}[scale=.62]
+\draw[mms/axis] (-2.6,0)--(3.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-3.4)--(0,4.6) node[above] {$y$};
+\draw[mms/curve,domain=-2.1:2.4,samples=80] plot (\x,{\x*\x*\x/3});
+\draw[mms/line] (.5,-3.3333)--(2.45,4.4667) node[above] {$y=4x-\frac{16}3$};
+\draw[mms/curve2] (-2.5,-1.8333)--(3,3.6667) node[right] {$y=x+\frac23$};
+\node[mms/point] at (2,2.6667) {}; \node[mms/point] at (-1,-.3333) {};
+\node[right] at (2,2.4) {$P$}; \node[below right] at (-1,-.3333) {$T$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例4（1）：圆心 (3,0)、半径 √5≈2.2361 的圆与 y=x^2 在 (1,1) 处有公共切线 y=2x-1。
+\newcommand{\FigLxviiOneLineCircle}{%
+\begin{tikzpicture}[scale=.78]
+\draw[mms/axis] (-1.6,0)--(5.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.6)--(0,3.6) node[above] {$y$};
+\draw[mms/curve,domain=-1.5:1.85,samples=60] plot (\x,{\x*\x});
+\draw[mms/curve2] (3,0) circle (2.2361);
+\draw[mms/line] (-.5,-2)--(2.3,3.6);
+\draw[mms/guide] (3,0)--(1,1);
+\node[mms/point] at (1,1) {}; \node[mms/point] at (3,0) {};
+\node[above left] at (1,1) {$\left(1,1\right)$}; \node[below] at (3,0) {$\left(a,0\right)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+% MMS2 例4（2）：f(x)=x^2+2x+a（a=1/2-ln2/2≈0.1534）与 g(x)=ln(x+1) 在 P(√2/2-1,ln(√2/2))≈(-0.2929,-0.3466)
+% 处有公共切线，斜率 √2≈1.4142，切线 y=√2(x+0.2929)-0.3466 过 (-1.1,-1.4880)、(0.6,0.9162)。
+\newcommand{\FigLxviiOneLineLog}{%
+\begin{tikzpicture}[scale=1.42]
+\draw[mms/axis] (-1.25,0)--(1.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.75)--(0,1.6) node[above] {$y$};
+\draw[mms/guide] (-1,-1.7)--(-1,1.5);
+\draw[mms/curve,domain=-1.25:.42,samples=60] plot (\x,{\x*\x+2*\x+.1534});
+\draw[mms/curve2,domain=-.82:1.3,samples=60] plot (\x,{ln(\x+1)});
+\draw[mms/line] (-1.1,-1.4880)--(.6,.9162);
+\node[mms/point] at (-.2929,-.3466) {};
+\node[below right] at (-.2929,-.3466) {$P$};
+\node[above left] at (0,0) {$O$};
+\node[right] at (1.3,.83) {$y=g\left(x\right)$};
+\node[right] at (.42,1.17) {$y=f\left(x\right)$};
+\end{tikzpicture}}
+
+% MMS2 例5（题图）：f(x)=(x^4/4+x^3-x^2/2-3x)/4+1，f'(x)=(x+3)(x+1)(x-1)/4；
+% 极小值 f(-3)=f(1)=0.4375，极大值 f(-1)=1.4375；f(-4.15)≈2.630，f(1.95)≈1.820。
+\newcommand{\FigLxviiGraphF}{%
+\begin{tikzpicture}[scale=.5]
+\draw[mms/axis] (-4.6,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,3.1) node[above] {$y$};
+\draw[mms/curve,domain=-4.15:1.95,samples=100] plot (\x,{(\x*\x*\x*\x/4+\x*\x*\x-\x*\x/2-3*\x)/4+1});
+\draw[mms/guide] (-3,0)--(-3,.4375) (-1,0)--(-1,1.4375) (1,0)--(1,.4375);
+\node[below] at (-3,0) {$-3$}; \node[below] at (-1,0) {$-1$}; \node[below] at (1,0) {$1$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例9（题图）：y=xf'(x)=x(x^2-4)/2，零点 -2、0、2；极值点 ±2/√3≈±1.1547，极值 ±1.5396；
+% y(±2.35)=±1.789（奇函数）。
+\newcommand{\FigLxviiXfprime}{%
+\begin{tikzpicture}[scale=.72]
+\draw[mms/axis] (-2.8,0)--(2.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-2)--(0,2.1) node[above] {$y$};
+\draw[mms/curve,domain=-2.35:2.35,samples=80] plot (\x,{\x*(\x*\x-4)/2});
+\node[above left] at (-2,0) {$-2$}; \node[below right] at (2,0) {$2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例8 解法二：p(x)=2x-x^2，最大值 p(1)=1；直线 y=a（a=0.36）与抛物线交于 x=1∓0.8，
+% 即 x1=0.2、x2=1.8；在 x1 处 p(x)-a 由负变正（极小值点），在 x2 处由正变负（极大值点）。
+\newcommand{\FigLxviiParab}{%
+\begin{tikzpicture}[scale=1.05]
+\draw[mms/axis] (-.7,0)--(2.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.75)--(0,1.5) node[above] {$y$};
+\draw[mms/curve,domain=-.3:2.3,samples=60] plot (\x,{2*\x-\x*\x});
+\draw[mms/curve2] (-.6,.36)--(2.6,.36) node[above left] {$y=a$};
+\draw[mms/guide] (-.6,1)--(2.6,1) node[right] {$y=1$};
+\draw[mms/guide] (.2,0)--(.2,.36) (1.8,0)--(1.8,.36);
+\node[mms/point] at (.2,.36) {}; \node[mms/point] at (1.8,.36) {};
+\node[below] at (.2,0) {$x_1$}; \node[below] at (1.8,0) {$x_2$};
+\node[above left,inner sep=1pt] at (0,0) {$O$};
+\node[right] at (1.1,1.32) {$y=2x-x^2$};
+\end{tikzpicture}}
+% a=1 时 y=(x^2+1)e^{-x}，y'=-(x-1)^2e^{-x}≤0，严格减，x=1 处导数为零（y=2/e≈0.7358）但无极值；y(-0.6)≈2.4779。
+\newcommand{\FigLxviiExtremaOne}{%
+\begin{tikzpicture}[scale=.75]
+\draw[mms/axis] (-.9,0)--(5.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,2.6) node[above] {$y$};
+\draw[mms/curve,domain=-.6:5,samples=80] plot (\x,{(\x*\x+1)*exp(-\x)});
+\draw[mms/guide] (1,0)--(1,.7358);
+\node[mms/point] at (1,.7358) {};
+\node[below] at (1,0) {$1$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例10：a=1 时 f(x)=e^x-x 与 g(x)=x-ln x 的最小值均为 1，分别在 x=0、x=1 处取得；
+% f(-1.6)≈1.802，f(1.3)≈2.369，g(0.18)≈1.895，g(3)≈1.901。
+\newcommand{\FigLxviiSameMin}{%
+\begin{tikzpicture}[scale=.85]
+\draw[mms/axis] (-1.9,0)--(3.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,2.8) node[above] {$y$};
+\draw[mms/curve,domain=-1.6:1.3,samples=80] plot (\x,{exp(\x)-\x});
+\draw[mms/curve2,domain=.18:3,samples=80] plot (\x,{\x-ln(\x)});
+\draw[mms/guide] (-1.7,1)--(3.2,1);
+\draw[mms/guide] (1,0)--(1,1);
+\node[mms/point] at (0,1) {}; \node[mms/point] at (1,1) {};
+\node[below] at (1,0) {$1$};
+\node[below left] at (0,0) {$O$};
+\node[left] at (-1.1,2.05) {$y=f\left(x\right)$};
+\node[right] at (2.55,2.05) {$y=g\left(x\right)$};
+\end{tikzpicture}}
+
+% MMS2 例12 解法二：q(u)=3u-2u^3（u≠0），极小值 q(-1/√2)=-√2，极大值 q(1/√2)=√2≈1.4142；
+% 原点 (0,0) 处 u=0 被排除；q(±1.5)=∓2.25。
+\newcommand{\FigLxviiQu}{%
+\begin{tikzpicture}[scale=.82]
+\draw[mms/axis] (-2,0)--(2.1,0) node[right] {$u$};
+\draw[mms/axis] (0,-2.4)--(0,2.5) node[above] {$y$};
+\draw[mms/curve,domain=-1.5:1.5,samples=80] plot (\x,{3*\x-2*\x*\x*\x});
+\draw[mms/guide] (-1.9,1.4142)--(2,1.4142) node[right] {$y=\sqrt2$};
+\draw[mms/guide] (-1.9,-1.4142)--(2,-1.4142) node[right] {$y=-\sqrt2$};
+\node[mms/open point] at (0,0) {};
+\node[mms/point] at (.7071,1.4142) {}; \node[mms/point] at (-.7071,-1.4142) {};
+\node[left] at (-1.52,2.25) {$y=q\left(u\right)$};
+\end{tikzpicture}}
+
+% MMS2 例13：F(x)=x^3-x^2-x，极大值 F(-1/3)=5/27≈0.1852，极小值 F(1)=-1；
+% F(-1.2)=-1.968，F(1.9)=1.349。
+\newcommand{\FigLxviiFm}{%
+\begin{tikzpicture}[scale=1.1]
+\draw[mms/axis] (-1.5,0)--(2.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.1)--(0,1.6) node[above] {$y$};
+\draw[mms/curve,domain=-1.2:1.9,samples=80] plot (\x,{\x*\x*\x-\x*\x-\x});
+\draw[mms/guide] (2.1,.1852)--(-1.4,.1852) node[left] {$y=\frac5{27}$};
+\draw[mms/guide] (2.1,-1)--(-1.4,-1) node[left] {$y=-1$};
+\draw[mms/curve2] (2.1,-.4)--(-1.4,-.4) node[left] {$y=m$};
+\node[mms/point] at (-.3333,.1852) {}; \node[mms/point] at (1,-1) {};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例14（3）：s(x)=x^2 ln x/(x^2-1)，x∈(0,1)；s(0.2)≈0.0671，s(0.5)≈0.2310，
+% s(0.8)≈0.3967，s(0.95)≈0.4748；x→1 时 s(x)→1/2（取不到）。
+\newcommand{\FigLxviiSx}{%
+\begin{tikzpicture}[scale=3.6]
+\draw[mms/axis] (-.06,0)--(1.18,0) node[right] {$x$};
+\draw[mms/axis] (0,-.06)--(0,.68) node[above] {$y$};
+\draw[mms/curve,domain=.03:.995,samples=100] plot (\x,{\x*\x*ln(\x)/(\x*\x-1)});
+\draw[mms/guide] (0,.5)--(1.1,.5);
+\draw[mms/guide] (1,0)--(1,.5);
+\node[mms/open point] at (1,.5) {};
+\node[left] at (0,.5) {$\frac12$}; \node[below] at (1,0) {$1$};
+\node[below left] at (0,0) {$O$};
+\node[above] at (.45,.25) {$y=s\left(x\right)$};
+\end{tikzpicture}}

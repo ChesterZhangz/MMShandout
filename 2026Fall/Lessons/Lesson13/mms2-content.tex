@@ -1,0 +1,839 @@
+% 第十三课 韦达定理：非对称结构、三点共线与数列综合（MMS2）
+% 一份源码同时生成学生版与教师版；题源清单见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+
+\maketitle
+
+\section{对称结构与非对称结构}
+
+设直线与曲线的两个交点的横坐标为 $x_1$、$x_2$（或纵坐标为 $y_1$、$y_2$）．交换 $x_1$、$x_2$ 后不变的式子称为两根的\term{对称式}，可由 $x_1+x_2$、$x_1x_2$ 表示；交换后改变的式子称为\term{非对称式}．
+
+比值关系 $\overrightarrow{AP}=\lambda\overrightarrow{PB}$ 化为对应坐标之比：$P$ 在 $x$ 轴上时比较纵坐标，$y_1=-\lambda y_2$．
+
+\begin{conclusion}[比值关系与非对称式]\label{c13:asym}
+\begin{points}
+\item 配凑对称式：若 $y_1=\mu y_2$（$y_2\neq0$），则 $\dfrac{\left(y_1+y_2\right)^2}{y_1y_2}=\mu+\dfrac1\mu+2$．
+\item 和积互化：由韦达定理，两根之和与两根之积都是同一参数的函数，消去参数得到 $2x_1x_2=c\left(x_1+x_2\right)$ 一类关系；以此代换非对称式中的积（或和），使所求式化简．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+$\dfrac{\left(y_1+y_2\right)^2}{y_1y_2}=\dfrac{\left(\mu+1\right)^2y_2^2}{\mu y_2^2}=\mu+\dfrac1\mu+2$．
+\end{derivation}
+
+\begin{explanation}
+比值化为坐标之比时，比较已知点的坐标为零或已知的那一个坐标，分母最简：例 2 中 $Q$ 的纵坐标为零，比较纵坐标得 $\lambda_i=\dfrac{y_P}{y_i}-1$，条件 $\lambda_1+\lambda_2=-3$ 化为对称式；例 3 中 $P$、$Q$ 的纵坐标已知，比较纵坐标时所设直线 $x=n\left(y-1\right)$ 包含斜率不存在的直线．
+
+两个非对称式的和或差可能是对称式：例 3 中 $\lambda$、$\mu$ 各自不对称，$\lambda-\mu-1$ 通分后分子为 $2x_Ax_B-x_Q\left(x_A+x_B\right)$．
+
+判断是否为定值时，先由特殊位置（如直线为 $y$ 轴）求出候选值，再证明所求式与候选值之差为零．
+
+过焦点的弦被焦点分成的比，也可由焦半径公式表示为一个交点坐标的函数（例 1 解法二中 $\lambda=\dfrac3{5-2x_2}$），不必设直线，范围由 $x_2\in\left[-a,a\right]$ 一次得到．
+\end{explanation}
+
+\begin{attention}
+$\mu+\dfrac1\mu$ 的值不能区分 $\mu$ 与 $\dfrac1\mu$，求 $\lambda$ 的范围时须由点的位置确定 $\lambda$ 的符号．
+
+所设直线 $x=ty+n$ 不含与 $x$ 轴重合的直线，须单独检验；例 1 中 $\lambda$ 的端点值 $3$、$\dfrac13$ 恰由 $x$ 轴取到．
+\end{attention}
+
+\importance{3}
+% 题源ID：L13-MMS2-E01；类别：原创；精确路径：—；题号：—；范围：焦点弦上的定比，配凑 λ+1/λ 与焦半径公式两种方法，含与 x 轴重合的直线．
+\begin{example}[][56mm][\FigLxiiiFocalRatio]
+已知椭圆 $\Gamma\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 的右焦点为 $F$，过 $F$ 的直线 $l$ 与 $\Gamma$ 交于 $A$、$B$ 两点，且 $\overrightarrow{AF}=\lambda\overrightarrow{FB}$．求实数 $\lambda$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 所求 $\lambda$ 由 $A$、$B$ 两点相对 $F$ 的位置之比确定；$F$ 在 $x$ 轴上，比较纵坐标得 $y_1=-\lambda y_2$．
+\xtry 设 $l\colon x=ty+1$，与椭圆联立，由求根公式求出 $y_1$、$y_2$，再作比．
+\xstuck 两根都含 $\sqrt{t^2+1}$，比值的范围不易求；$\lambda$ 是两根的非对称式，韦达定理不能直接表示．
+\xturn 将 $\lambda$ 放进对称式：$\dfrac{\left(y_1+y_2\right)^2}{y_1y_2}=-\lambda-\dfrac1\lambda+2$；或由焦半径公式以 $B$ 的横坐标表示 $\lambda$，不设直线．
+\xpath \map{$\lambda$ 的范围\from\paths{\ok{配凑：$\lambda+\dfrac1\lambda-2\in\left[0,\dfrac43\right)$}（解法一）\\[2pt]\ok{焦半径：$\lambda=\dfrac3{5-2x_2}$，$x_2\in\left[-2,2\right]$}（解法二）}}
+\xcheck $x=ty+1$ 不含 $x$ 轴，$l$ 与 $x$ 轴重合时 $\lambda=3$ 或 $\dfrac13$，两个端点由此取到；$\lambda=1$ 对应通径．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$F\left(1,0\right)$ 在椭圆内部，$F$ 在线段 $AB$ 上，所以 $\lambda>0$．
+
+设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$．
+
+\method{解法一（韦达定理与配凑）}按 $l$ 是否与 $x$ 轴重合分类：
+\begin{branches}
+\item[$l$ 与 $x$ 轴重合时：]$A$、$B$ 为 $\left(-2,0\right)$、$\left(2,0\right)$．
+
+$A\left(-2,0\right)$ 时，$\overrightarrow{AF}=\left(3,0\right)$，$\overrightarrow{FB}=\left(1,0\right)$，$\lambda=3$；$A\left(2,0\right)$ 时，$\lambda=\dfrac13$．
+\item[$l$ 不与 $x$ 轴重合时：]设 $l\colon x=ty+1$，代入 $3x^2+4y^2=12$，得
+$$
+\left(3t^2+4\right)y^2+6ty-9=0 .
+$$
+由韦达定理，$y_1+y_2=-\dfrac{6t}{3t^2+4}$，$y_1y_2=-\dfrac9{3t^2+4}$．
+
+比较 $\overrightarrow{AF}=\lambda\overrightarrow{FB}$ 的纵坐标，$y_1=-\lambda y_2$．
+
+由\mbox{结论~\ref{c13:asym}（1）}，
+$$
+-\lambda-\frac1\lambda+2=\frac{\left(y_1+y_2\right)^2}{y_1y_2}=-\frac{4t^2}{3t^2+4} ,
+$$
+即 $\lambda+\dfrac1\lambda-2=\dfrac43-\dfrac{16}{3\left(3t^2+4\right)}\in\left[0,\dfrac43\right)$．
+
+所以 $2\leq\lambda+\dfrac1\lambda<\dfrac{10}3$，解得 $\dfrac13<\lambda<3$．
+\end{branches}
+
+\result{两种情形合并，$\lambda$ 的取值范围是 $\left[\dfrac13,3\right]$．}
+
+\method{解法二（焦半径公式）}比较 $\overrightarrow{AF}=\lambda\overrightarrow{FB}$ 的横坐标，$1-x_1=\lambda\left(x_2-1\right)$．
+
+由椭圆的焦半径公式，$\left\lvert AF\right\rvert=2-\dfrac{x_1}2$，$\left\lvert FB\right\rvert=2-\dfrac{x_2}2$，由 $\left\lvert AF\right\rvert=\lambda\left\lvert FB\right\rvert$，得 $4-x_1=\lambda\left(4-x_2\right)$．
+
+两式相减，$3=\lambda\left(5-2x_2\right)$，即
+$$
+\lambda=\frac3{5-2x_2} .
+$$
+$B$ 取遍椭圆上的点时，$x_2$ 取遍 $\left[-2,2\right]$，$5-2x_2$ 取遍 $\left[1,9\right]$．
+
+\result{所以 $\lambda$ 的取值范围是 $\left[\dfrac13,3\right]$．}
+\end{solution}
+
+\begin{remark}
+解法一由 $y_1=-\lambda y_2$ 配凑对称式，$\lambda$ 的端点值由单独计算的 $x$ 轴取到；解法二将 $\lambda$ 表示为 $B$ 的横坐标的函数，不必设直线．
+
+$\lambda=1$ 对应通径．
+\end{remark}
+
+\importance{3}
+% 题源ID：L13-MMS2-E02；类别：规范化整理；精确路径：素材/2021一模/112-2021闵行一模.pdf；题号：T20；范围：取原第（3）问，直接给出由原第（1）问条件确定的椭圆方程，删去原第（1）（2）问，向量关系与设问不变．
+\begin{example}[2021闵行一模·T20（3）][70mm]
+已知椭圆 $\Gamma\colon\dfrac{x^2}{12}+\dfrac{y^2}4=1$．直线 $l$ 与 $x$ 轴的正半轴和 $y$ 轴分别交于点 $Q$、$P$，与椭圆 $\Gamma$ 相交于 $M$、$N$ 两点，各点互不重合，且满足 $\overrightarrow{PM}=\lambda_1\overrightarrow{MQ}$，$\overrightarrow{PN}=\lambda_2\overrightarrow{NQ}$．若 $\lambda_1+\lambda_2=-3$，求证：直线 $l$ 恒过定点，并求此定点的坐标．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $P$、$Q$ 是 $l$ 与两条坐标轴的交点，$\lambda_1$、$\lambda_2$ 由 $M$、$N$ 分 $PQ$ 的比确定；所求定点与 $l$ 的两个截距有关．
+\xtry 比较横坐标：$\lambda_1=\dfrac{x_1}{x_Q-x_1}$，$\lambda_2=\dfrac{x_2}{x_Q-x_2}$，通分后代入韦达定理．
+\xstuck 分母是 $\left(x_Q-x_1\right)\left(x_Q-x_2\right)$，通分后的式子含 $x_Q$ 的二次项，运算量大．
+\xturn 改为比较纵坐标：$P$ 在 $y$ 轴上而 $Q$ 的纵坐标为零，$\lambda_i=\dfrac{y_P}{y_i}-1$，分母只有 $y_i$，条件化为对称式 $y_P\left(y_1+y_2\right)=-y_1y_2$．
+\xpath \map{设直线 $l$\from\paths{\ok{斜截式 $y=kx+p$}\so$p^2=4k^2$，由 $-\dfrac pk>0$ 定号\\[2pt]\ok{横截距为参数 $x=ny+s$}\so$s=2$，定点即 $Q$\\\no{设 $M$、$N$ 的坐标}{条件与 $P$、$Q$ 有关，须再写直线方程}}}
+\xcheck $\left(2,0\right)$ 在椭圆内部，$l$ 与椭圆总有两个交点，且 $y_1y_2\neq0$，推导中的除法成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$l$ 与 $x$ 轴、$y$ 轴各有一个交点且两交点不重合，$l$ 的斜率存在且不为零，$l$ 不过原点．
+
+设 $M\left(x_1,y_1\right)$、$N\left(x_2,y_2\right)$．
+
+$M$、$N$ 都异于 $Q$，而 $l$ 上纵坐标为零的点只有 $Q$，故 $y_1\neq0$，$y_2\neq0$．
+
+由向量的坐标运算，比较 $\overrightarrow{PM}=\lambda_1\overrightarrow{MQ}$ 的纵坐标，$y_1-y_P=-\lambda_1y_1$，所以 $\lambda_1=\dfrac{y_P}{y_1}-1$；交换 $M$、$N$ 的位置，同理 $\lambda_2=\dfrac{y_P}{y_2}-1$．
+
+由 $\lambda_1+\lambda_2=-3$，得
+$$
+y_P\left(y_1+y_2\right)=-y_1y_2 .
+$$
+
+\method{解法一（斜截式方程）}设 $l\colon y=kx+p$（$k\neq0$，$p\neq0$），则 $P\left(0,p\right)$，$Q\left(-\dfrac pk,0\right)$，$-\dfrac pk>0$．
+
+将 $x=\dfrac{y-p}k$ 代入 $x^2+3y^2=12$，得 $\left(1+3k^2\right)y^2-2py+p^2-12k^2=0$，由韦达定理，$y_1+y_2=\dfrac{2p}{1+3k^2}$，$y_1y_2=\dfrac{p^2-12k^2}{1+3k^2}$．
+
+代入上式，得 $p^2=4k^2$．
+
+由 $-\dfrac pk>0$，$p=-2k$，$l\colon y=k\left(x-2\right)$．
+
+\result{所以直线 $l$ 恒过定点 $\left(2,0\right)$．}
+
+\method{解法二（以横截距为参数）}设 $l\colon x=ny+s$（$n\neq0$，$s>0$），则 $Q\left(s,0\right)$，$y_P=-\dfrac sn$．
+
+代入 $x^2+3y^2=12$，得 $\left(n^2+3\right)y^2+2nsy+s^2-12=0$，由韦达定理，$y_1+y_2=-\dfrac{2ns}{n^2+3}$，$y_1y_2=\dfrac{s^2-12}{n^2+3}$．
+
+代入上式，得 $2s^2=12-s^2$，$s=2$．
+
+$\left(2,0\right)$ 在椭圆内部，直线 $l$ 与椭圆总有两个交点，且 $y_1y_2=\dfrac{-8}{n^2+3}\neq0$，以上推导成立．
+
+\result{所以直线 $l$ 恒过定点 $\left(2,0\right)$．}
+
+\centerfigure{\FigLxiiiLineFixedQ}{$\lambda_1+\lambda_2=-3$ 时，直线 $l$ 过定点 $\left(2,0\right)$}
+\end{solution}
+
+\begin{remark}
+解法二以横截距 $s$ 为参数，所求定点即 $Q\left(s,0\right)$；解法一须由 $p^2=4k^2$ 及符号条件整理出 $y=k\left(x-2\right)$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L13-MMS2-E03；类别：规范化整理；精确路径：素材/2022一模/136-2022金山一模.pdf；题号：T20；范围：取原第（3）问，删去原第（1）（2）问，问句改为“判断……”的指令，仅统一符号和排版．
+\begin{example}[2022金山一模·T20（3）][76mm][\FigLxiiiHarmonic]
+已知点 $P\left(0,1\right)$ 在椭圆 $C\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 内，点 $Q$ 在直线 $y=3$ 上，直线 $PQ$ 与椭圆交于 $A$、$B$ 两点，且 $B$ 位于 $P$、$Q$ 之间．设 $\overrightarrow{AP}=\lambda\overrightarrow{PB}$，$\overrightarrow{AB}=\mu\overrightarrow{BQ}$，判断 $\lambda-\mu$ 是否为定值，并说明理由．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $\lambda$、$\mu$ 都由共线点的位置之比给出，$P$、$Q$ 的纵坐标 $1$、$3$ 已知；问题是判断定值，可先由特殊位置确定候选值．
+\xtry 取 $PQ$ 为 $y$ 轴：$\lambda=2+\sqrt3$，$\mu=\sqrt3+1$，$\lambda-\mu=1$，候选定值为 $1$．再比较横坐标，$\lambda=-\dfrac{x_A}{x_B}$，$\mu=\dfrac{x_B-x_A}{x_Q-x_B}$．
+\xstuck $\lambda$、$\mu$ 各自是 $x_A$、$x_B$ 的非对称式，分别代入韦达定理无法化简．
+\xturn 证明 $\lambda-\mu-1=0$：通分后分子为 $2x_Ax_B-x_Q\left(x_A+x_B\right)$，是对称式；由韦达定理消去 $k$ 得和积关系．
+\xpath \map{$\lambda-\mu-1=0$\from{}分子为零\from\paths{\ok{横坐标：$2x_Ax_B=x_Q\left(x_A+x_B\right)$}（解法一）\\[2pt]\ok{纵坐标：$y_Ay_B-2\left(y_A+y_B\right)+3=0$}（解法二）\\[2pt]\no{分别求出 $x_A$、$x_B$}{含根式}}}
+\xcheck 解法一须单独计算斜率不存在的直线，解法二的 $x=n\left(y-1\right)$ 包含该直线；$x_B\neq0$，$x_Q\neq x_B$，分母不为零．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（比较横坐标）}按直线 $PQ$ 的斜率是否存在分类：
+\begin{branches}
+\item[$PQ$ 的斜率不存在时：]$Q\left(0,3\right)$，$B\left(0,\sqrt3\right)$，$A\left(0,-\sqrt3\right)$．
+
+比较纵坐标，$\lambda=\dfrac{1+\sqrt3}{\sqrt3-1}=2+\sqrt3$，$\mu=\dfrac{2\sqrt3}{3-\sqrt3}=\sqrt3+1$，$\lambda-\mu=1$．
+\item[$PQ$ 的斜率存在时：]设 $PQ\colon y=kx+1$，由 $PQ$ 与直线 $y=3$ 相交知 $k\neq0$，$x_Q=\dfrac2k$．
+
+代入 $3x^2+4y^2=12$，得 $\left(3+4k^2\right)x^2+8kx-8=0$，由韦达定理，$x_A+x_B=-\dfrac{8k}{3+4k^2}$，$x_Ax_B=-\dfrac8{3+4k^2}$，消去 $k$，得和积关系
+$$
+2x_Ax_B=x_Q\left(x_A+x_B\right) .
+$$
+$B$ 异于 $P$、$Q$，$x_B\neq0$，$x_Q\neq x_B$．
+
+比较横坐标，$\lambda=-\dfrac{x_A}{x_B}$，$\mu=\dfrac{x_B-x_A}{x_Q-x_B}$．
+
+于是
+$$
+\lambda-\mu-1=\frac{-x_A\left(x_Q-x_B\right)-x_B\left(x_B-x_A\right)-x_B\left(x_Q-x_B\right)}{x_B\left(x_Q-x_B\right)}=\frac{2x_Ax_B-x_Q\left(x_A+x_B\right)}{x_B\left(x_Q-x_B\right)}=0 .
+$$
+\end{branches}
+
+\result{所以 $\lambda-\mu=1$，为定值．}
+
+\method{解法二（比较纵坐标）}$PQ$ 不与 $x$ 轴平行，设 $PQ\colon x=n\left(y-1\right)$，$n=0$ 对应斜率不存在的直线．
+
+比较纵坐标，$\lambda=\dfrac{1-y_A}{y_B-1}$，$\mu=\dfrac{y_B-y_A}{3-y_B}$，通分整理得
+$$
+\lambda-\mu-1=\frac{2\left[y_Ay_B-2\left(y_A+y_B\right)+3\right]}{\left(y_B-1\right)\left(3-y_B\right)} .
+$$
+代入 $3x^2+4y^2=12$，得 $\left(3n^2+4\right)y^2-6n^2y+3n^2-12=0$，由韦达定理，$y_Ay_B-2\left(y_A+y_B\right)+3=\dfrac{3n^2-12-12n^2+3\left(3n^2+4\right)}{3n^2+4}=0$．
+
+\result{所以 $\lambda-\mu=1$，为定值．}
+\end{solution}
+
+\begin{remark}
+解法二比较纵坐标，$P$、$Q$ 的纵坐标已知，斜率不存在的直线包含在 $x=n\left(y-1\right)$ 中，无须分类．
+
+取 $k=\dfrac12$，$A\left(-2,0\right)$，$B\left(1,\dfrac32\right)$，$Q\left(4,3\right)$，$\lambda=2$，$\mu=1$，可检验结果．
+\end{remark}
+
+\section{三点共线与直线过定点}
+
+\begin{conclusion}[三点共线与直线的截距]\label{c13:line}
+\begin{points}
+\item $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$、$C\left(x_3,y_3\right)$ 三点共线，当且仅当 $\left(x_2-x_1\right)\left(y_3-y_1\right)-\left(x_3-x_1\right)\left(y_2-y_1\right)=0$；直线 $AB$、$AC$ 的斜率存在时，当且仅当 $k_{AB}=k_{AC}$．
+\item 过两点 $\left(x_1,y_1\right)$、$\left(x_2,y_2\right)$（$y_1\neq y_2$）的直线与 $x$ 轴交点的横坐标为 $\dfrac{x_1y_2-x_2y_1}{y_2-y_1}$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+由向量共线的坐标条件，$\overrightarrow{AB}$ 与 $\overrightarrow{AC}$ 共线当且仅当 $\left(x_2-x_1\right)\left(y_3-y_1\right)-\left(x_3-x_1\right)\left(y_2-y_1\right)=0$．
+
+在直线的两点式 $\dfrac{y-y_1}{y_2-y_1}=\dfrac{x-x_1}{x_2-x_1}$ 中令 $y=0$，得（2）．
+\end{derivation}
+
+\begin{explanation}
+所求是直线与坐标轴的交点时，用（2）写出截距，比写出直线方程简便（例 4、例 5）．
+
+对称点 $M'\left(x_1,-y_1\right)$ 与 $N\left(x_2,y_2\right)$ 连线的横截距为 $\dfrac{x_1y_2+x_2y_1}{y_1+y_2}$，以 $y_i=kx_i+t$ 代入后化为对称式；不设直线时，由 $M$、$N$ 都在椭圆上，两个截距之积的分子、分母由平方差约简（例 5 解法二）．
+\end{explanation}
+
+\begin{attention}
+分母（如 $y_1+y_2$、$x_1-x_2$）须说明不为零；斜率为零、斜率不存在的直线可能使所设点不存在或重合，须单独讨论．
+\end{attention}
+
+\importance{3}
+% 题源ID：L13-MMS2-E04；类别：规范化整理；精确路径：素材/2021二模/082-2021长宁二模.pdf；题号：T20；范围：取原第（3）问，删去原第（1）（2）问，明确 MN 与 y 轴交于一点、M′ 与 N 不同．
+\begin{example}[2021长宁二模·T20（3）][66mm]
+已知双曲线 $\Gamma\colon y^2-\dfrac{x^2}3=1$ 的上焦点为 $F$，$M$、$N$ 是 $\Gamma$ 上不同的两点．设直线 $MN$ 与 $y$ 轴交于点 $Q\left(0,q\right)$，点 $M$ 关于 $y$ 轴的对称点为 $M'$，且 $M'\neq N$．若 $M'$、$F$、$N$ 三点共线，求证：$q$ 为定值．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 共线条件涉及 $M$ 的对称点 $M'$、焦点 $F\left(0,2\right)$ 与 $N$；所求 $q$ 是直线 $MN$ 的纵截距．
+\xtry 设 $MN\colon y=kx+q$，由 $\overrightarrow{FM'}\parallel\overrightarrow{FN}$ 写出 $x_2\left(y_1-2\right)+x_1\left(y_2-2\right)=0$，代入韦达定理．
+\xstuck 条件含 $x_2y_1+x_1y_2$ 一类交叉项，不是 $x_1$、$x_2$ 的对称式，韦达定理不能直接代入．
+\xturn 以 $y_i=kx_i+q$ 代入，交叉项化为 $2kx_1x_2$，条件化为对称式；也可设过焦点的直线 $M'N$，由两点式写出 $q$．
+\xpath \map{$q$\from\paths{\ok{$2kx_1x_2+\left(q-2\right)\left(x_1+x_2\right)=0$}（解法一）\\[2pt]\ok{$q=\dfrac{2ks_1s_2}{s_1+s_2}+2$}（解法二，$M'N\colon y=kx+2$）}}
+\xcheck $k=0$ 时 $N=M'$，与题设矛盾，故 $k\neq0$，可约去得 $q=\dfrac12$；即直线 $MN$ 过定点 $\left(0,\dfrac12\right)$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由 $c^2=1+3$，$F\left(0,2\right)$．
+
+设 $M\left(x_1,y_1\right)$，$N\left(x_2,y_2\right)$，$M'\left(-x_1,y_1\right)$．
+
+\method{解法一（设所求直线）}直线 $MN$ 与 $y$ 轴交于一点，其斜率存在，设 $MN\colon y=kx+q$．
+
+$k=0$ 时 $N=M'$，与题设矛盾，所以 $k\neq0$．
+
+由\mbox{结论~\ref{c13:line}（1）}，$\overrightarrow{FM'}=\left(-x_1,y_1-2\right)$ 与 $\overrightarrow{FN}=\left(x_2,y_2-2\right)$ 共线，$x_2\left(y_1-2\right)+x_1\left(y_2-2\right)=0$．
+
+以 $y_i=kx_i+q$ 代入，得
+$$
+2kx_1x_2+\left(q-2\right)\left(x_1+x_2\right)=0 .
+$$
+将 $MN$ 的方程代入 $3y^2-x^2=3$，得 $\left(3k^2-1\right)x^2+6kqx+3q^2-3=0$，$3k^2-1\neq0$，由韦达定理，$x_1+x_2=-\dfrac{6kq}{3k^2-1}$，$x_1x_2=\dfrac{3\left(q^2-1\right)}{3k^2-1}$．
+
+代入上式，得 $6k\left(q^2-1\right)-6kq\left(q-2\right)=6k\left(2q-1\right)=0$．
+
+\result{由 $k\neq0$，$q=\dfrac12$，为定值．}
+
+\method{解法二（设过焦点的直线）}直线 $M'N$ 若为 $y$ 轴，则 $M$、$N$ 都在 $y$ 轴上，与题设矛盾．
+
+设 $M'N\colon y=kx+2$；$k=0$ 时 $N$ 与 $M'$ 关于 $y$ 轴对称，$N=M$，所以 $k\neq0$．
+
+记 $s_1=-x_1$，$s_2=x_2$，$M'$、$N$ 的横坐标为 $s_1$、$s_2$；$MN$ 与 $y$ 轴交于一点，$s_1+s_2\neq0$．
+
+由直线的两点式，
+$$
+q=\frac{s_2y_1+s_1y_2}{s_1+s_2}=\frac{2ks_1s_2}{s_1+s_2}+2 .
+$$
+将 $y=kx+2$ 代入 $3y^2-x^2=3$，得 $\left(3k^2-1\right)x^2+12kx+9=0$，由韦达定理，$s_1+s_2=-\dfrac{12k}{3k^2-1}$，$s_1s_2=\dfrac9{3k^2-1}$．
+
+\result{所以 $q=2k\cdot\dfrac9{-12k}+2=\dfrac12$，为定值．}
+
+\centerfigure{\FigLxiiiFocalChordQ}{$M'$、$F$、$N$ 共线时，直线 $MN$ 过定点 $Q\left(0,\frac12\right)$}
+\end{solution}
+
+\begin{remark}
+$q$ 为定值，即直线 $MN$ 过定点 $\left(0,\dfrac12\right)$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L13-MMS2-E05；类别：规范化整理；精确路径：素材/2021一模/117-2021松江一模.pdf；题号：T20；范围：取原第（3）问，直接给出由原第（1）问条件（右焦点 (2,0)，长轴长为短轴长的 √2 倍）确定的椭圆方程，补明 O 为坐标原点．
+\begin{example}[2021松江一模·T20（3）][62mm][\FigLxiiiReflectChord]
+已知椭圆 $\Gamma\colon\dfrac{x^2}8+\dfrac{y^2}4=1$，直线 $l\colon y=kx+t$（$k\neq0$）交 $\Gamma$ 于不同的两点 $M$、$N$，点 $M$ 关于 $x$ 轴的对称点为 $M'$，直线 $MN$、$M'N$ 分别与 $x$ 轴相交于 $P$、$Q$ 两点，$O$ 为坐标原点．求证：$\left\lvert OP\right\rvert\cdot\left\lvert OQ\right\rvert$ 为定值．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $P$、$Q$ 都在 $x$ 轴上，$M'$ 与 $M$ 关于 $x$ 轴对称；所求是两个横截距之积．
+\xtry $x_P=-\dfrac tk$；由两点式 $x_Q=\dfrac{x_1y_2+x_2y_1}{y_1+y_2}$，代入韦达定理．
+\xstuck $x_Q$ 的分子 $x_1y_2+x_2y_1$ 不是 $x_1$、$x_2$ 的对称式，不能直接代入．
+\xturn 以 $y_i=kx_i+t$ 代入，分子、分母都化为对称式；或不设直线，两个截距相乘，分母为 $y_2^2-y_1^2$，由点在椭圆上约简．
+\xpath \map{$x_Px_Q$\from\paths{\ok{韦达定理：$x_Q=-\dfrac{8k}t$}（解法一）\\[2pt]\ok{设点法：$\dfrac{x_1^2y_2^2-x_2^2y_1^2}{y_2^2-y_1^2}$}\from$x_i^2=8-2y_i^2$（解法二）}}
+\xcheck $y_1\neq y_2$，$y_1+y_2\neq0$，$t\neq0$，两个截距都存在；$x_Px_Q=8=a^2$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $M\left(x_1,y_1\right)$，$N\left(x_2,y_2\right)$，则 $M'\left(x_1,-y_1\right)$．
+
+由 $k\neq0$，$y_1\neq y_2$；直线 $M'N$ 与 $x$ 轴相交，$y_2\neq-y_1$．
+
+\method{解法一（韦达定理）}由 $k\neq0$，$P\left(-\dfrac tk,0\right)$．
+
+将 $y=kx+t$ 代入 $x^2+2y^2=8$，得 $\left(1+2k^2\right)x^2+4ktx+2t^2-8=0$，由韦达定理，$x_1+x_2=-\dfrac{4kt}{1+2k^2}$，$x_1x_2=\dfrac{2t^2-8}{1+2k^2}$．
+
+由\mbox{结论~\ref{c13:line}（2）}，$Q$ 的横坐标为
+$$
+x_Q=\frac{x_1y_2+x_2y_1}{y_1+y_2}=\frac{2kx_1x_2+t\left(x_1+x_2\right)}{k\left(x_1+x_2\right)+2t} .
+$$
+由韦达定理，分子为 $\dfrac{2k\left(2t^2-8\right)-4kt^2}{1+2k^2}=-\dfrac{16k}{1+2k^2}$，分母为 $\dfrac{-4k^2t+2t\left(1+2k^2\right)}{1+2k^2}=\dfrac{2t}{1+2k^2}$．
+
+分母不为零，$t\neq0$，所以 $x_Q=-\dfrac{8k}t$．
+
+\result{所以 $\left\lvert OP\right\rvert\cdot\left\lvert OQ\right\rvert=\left\lvert-\dfrac tk\right\rvert\cdot\left\lvert-\dfrac{8k}t\right\rvert=8$，为定值．}
+
+\method{解法二（设点法）}由\mbox{结论~\ref{c13:line}（2）}，直线 $MN$、$M'N$ 与 $x$ 轴交点的横坐标分别为
+$$
+x_P=\frac{x_1y_2-x_2y_1}{y_2-y_1},\qquad x_Q=\frac{x_1y_2+x_2y_1}{y_2+y_1} ,
+$$
+所以 $x_Px_Q=\dfrac{x_1^2y_2^2-x_2^2y_1^2}{y_2^2-y_1^2}$．
+
+$M$、$N$ 在 $\Gamma$ 上，$x_i^2=8-2y_i^2$（$i=1,2$），分子为 $\left(8-2y_1^2\right)y_2^2-\left(8-2y_2^2\right)y_1^2=8\left(y_2^2-y_1^2\right)$，于是 $x_Px_Q=8$．
+
+\result{所以 $\left\lvert OP\right\rvert\cdot\left\lvert OQ\right\rvert=8$，为定值．}
+\end{solution}
+
+\begin{remark}
+解法一适用于直线方程已知的情形；解法二只用 $M$、$N$ 在椭圆上，两个截距之积由平方差约简，结论对椭圆的任一不与坐标轴平行的弦成立．
+
+$x_Px_Q=8=a^2$：若 $l$ 过定点 $\left(p,0\right)$（$p\neq0$），则 $M'N$ 过定点 $\left(\dfrac8p,0\right)$．
+\end{remark}
+
+\section{定点与定值}
+
+\begin{conclusion}[定值与直线过定点]\label{c13:const}
+\begin{points}
+\item 定值：分式 $\dfrac{\alpha s+\beta}{\gamma s+\delta}$（$\gamma\neq0$）在 $s$ 取无穷多个值时恒为常数，当且仅当 $\alpha\delta=\beta\gamma$．
+\item 斜率之和为定值、垂直等条件化为 $m=sk+r$ 时，直线 $y=kx+m$ 过定点 $\left(-s,r\right)$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+设 $\dfrac{\alpha s+\beta}{\gamma s+\delta}=c$ 对无穷多个 $s$ 成立，则 $\left(\alpha-c\gamma\right)s+\left(\beta-c\delta\right)=0$ 对无穷多个 $s$ 成立，$\alpha=c\gamma$，$\beta=c\delta$，从而 $\alpha\delta=\beta\gamma$；反之，取 $c=\dfrac\alpha\gamma$ 即可．
+\end{derivation}
+
+\begin{explanation}
+垂直条件 $\overrightarrow{AM}\cdot\overrightarrow{AN}=0$ 代入韦达定理后是 $k$、$m$ 的二次齐次式，因式分解得两组解，其中一组对应过已知点 $A$ 的直线（例 6 中 $m=-2k$），须舍去；以 $AM$ 的斜率 $s$ 为参数时，由已知根求出 $M$，以 $-\dfrac1s$ 代换 $s$ 得到 $N$，不产生增根．
+
+所求定值含待定的点时，将数量积化为 $\dfrac{\alpha s+\beta}{\gamma s+\delta}$ 的形式，由系数成比例求出待定的量（例 7）．
+
+待定的是直线或点的位置时，可先由特殊位置求出候选值：例 8 中取 $l$ 为 $x$ 轴，由 $k_{AM}+k_{AN}=-1=2k_{AC}$ 得 $x_0=4$，再对一般位置证明．
+\end{explanation}
+
+\begin{attention}
+由参数关系 $\left(7m+2k\right)\left(m+2k\right)=0$ 一类方程得到两组解时，须逐一检验对应的直线是否满足题设（如是否经过已知顶点）；求得定值后，须检验斜率不存在或与 $x$ 轴重合的直线．
+\end{attention}
+
+\importance{3}
+% 题源ID：L13-MMS2-E06；类别：规范化整理；精确路径：素材/2021二模/079-2021ğĈĈÖĥŝÄ£.pdf（2021黄浦二模）；题号：T20；范围：取原第（3）问，直接给出由原第（2）问确定的椭圆方程 x²/4+y²/3=1，仅统一符号和排版．
+\begin{example}[2021黄浦二模·T20（3）][62mm][\FigLxiiiRightVertex]
+已知椭圆 $C\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 的右顶点为 $A$．直线 $l\colon y=kx+m$ 与椭圆 $C$ 交于 $M$、$N$ 两点（$M$、$N$ 与椭圆的左、右顶点不重合），且以线段 $MN$ 为直径的圆经过点 $A$．求证：直线 $l$ 必经过定点，并求出定点的坐标．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 以 $MN$ 为直径的圆过 $A$，即 $\overrightarrow{AM}\cdot\overrightarrow{AN}=0$；所求定点由 $k$、$m$ 的关系确定．
+\xtry 设 $l\colon y=kx+m$，代入韦达定理，数量积为零化为 $7m^2+16km+4k^2=0$．
+\xstuck 这是 $k$、$m$ 的二次齐次式，因式分解后有两组解，不能断定哪一组给出所求定点．
+\xturn 两组解逐一检验：$m=-2k$ 时 $l$ 过点 $A$，与题设矛盾．
+\xpath \map{\casesplit{因式分解所得的两组解}{\when{$m=-2k$}{$l$ 过 $A$，舍去}\\\when{$m=-\dfrac{2k}7$}{$l$ 过定点 $\left(\dfrac27,0\right)$}}}
+\xcheck $m=-\dfrac{2k}7$ 时 $\Delta>0$，且 $k\neq0$；另一路为设点法：以 $AM$ 的斜率 $s$ 为参数，由已知根 $2$ 求 $M$，以 $-\dfrac1s$ 代换得 $N$，先由 $s^2=1$ 得候选点，再证明共线．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$A\left(2,0\right)$．
+
+设 $M\left(x_1,y_1\right)$，$N\left(x_2,y_2\right)$．
+
+\method{解法一（韦达定理）}将 $y=kx+m$ 代入 $3x^2+4y^2=12$，得
+$$
+\left(3+4k^2\right)x^2+8kmx+4m^2-12=0 ,
+$$
+由判别式，$4k^2+3-m^2>0$．
+
+由韦达定理，$x_1+x_2=-\dfrac{8km}{3+4k^2}$，$x_1x_2=\dfrac{4m^2-12}{3+4k^2}$．
+
+$A$ 异于 $M$、$N$，由第九课结论（向量条件的坐标化），条件等价于 $\overrightarrow{AM}\cdot\overrightarrow{AN}=0$，即
+$$
+\left(1+k^2\right)x_1x_2+\left(km-2\right)\left(x_1+x_2\right)+m^2+4=0 .
+$$
+代入韦达定理，整理得 $\dfrac{7m^2+16km+4k^2}{3+4k^2}=0$，即 $\left(7m+2k\right)\left(m+2k\right)=0$．
+
+\begin{branches}
+\item[$m=-2k$ 时：]$l\colon y=k\left(x-2\right)$ 过点 $A$，$A$ 为 $M$、$N$ 之一，与题设矛盾．
+\item[$m=-\dfrac{2k}7$ 时：]$l\colon y=k\left(x-\dfrac27\right)$，由\mbox{结论~\ref{c13:const}（2）}，过定点 $\left(\dfrac27,0\right)$．
+
+此时 $4k^2+3-m^2>0$ 成立；$k=0$ 时 $l$ 为 $x$ 轴，与题设矛盾，故 $k\neq0$，$l$ 不过左、右顶点．
+\end{branches}
+
+\result{所以直线 $l$ 经过定点 $\left(\dfrac27,0\right)$．}
+
+\method{解法二（设点法）}$M$、$N$ 都不是顶点，$AM\perp AN$，所以直线 $AM$、$AN$ 的斜率存在且不为零．
+
+设 $AM\colon y=s\left(x-2\right)$（$s\neq0$），代入 $3x^2+4y^2=12$，得 $\left(3+4s^2\right)x^2-16s^2x+16s^2-12=0$，它有一根为 $2$，由韦达定理（两根之积），
+$$
+x_M=\frac{8s^2-6}{3+4s^2},\qquad y_M=s\left(x_M-2\right)=-\frac{12s}{3+4s^2} .
+$$
+$AN$ 的斜率为 $-\dfrac1s$，以 $-\dfrac1s$ 代换 $s$，得 $x_N=\dfrac{8-6s^2}{3s^2+4}$，$y_N=\dfrac{12s}{3s^2+4}$．
+
+$s$ 与 $-s$ 对应的图形关于 $x$ 轴对称，定点若存在，必在 $x$ 轴上．
+\begin{branches}
+\item[$s^2=1$ 时：]$x_M=x_N=\dfrac27$，直线 $MN$ 为 $x=\dfrac27$，故候选定点为 $K\left(\dfrac27,0\right)$．
+\item[$s^2\neq1$ 时：]由斜率公式，
+$$
+k_{KM}=\frac{-\frac{12s}{3+4s^2}}{\frac{8s^2-6}{3+4s^2}-\frac27}=-\frac{7s}{4\left(s^2-1\right)},\qquad k_{KN}=\frac{\frac{12s}{3s^2+4}}{\frac{8-6s^2}{3s^2+4}-\frac27}=-\frac{7s}{4\left(s^2-1\right)} ,
+$$
+由\mbox{结论~\ref{c13:line}（1）}，$M$、$N$、$K$ 三点共线，直线 $l$ 经过点 $\left(\dfrac27,0\right)$．
+\end{branches}
+
+\result{所以直线 $l$ 经过定点 $\left(\dfrac27,0\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一中垂直条件化为 $k$、$m$ 的二次齐次式，因式分解后的两组解须逐一检验，$m=-2k$ 对应过点 $A$ 的直线；解法二以 $AM$ 的斜率为参数，由已知根 $2$ 求出 $M$，以 $-\dfrac1s$ 代换 $s$ 得到 $N$，不必检验增根，但须先由特殊位置得到候选点．
+\end{remark}
+
+\importance{2}
+% 题源ID：L13-MMS2-E07；类别：规范化整理；精确路径：素材/2022一模/135-2022松江一模.pdf；题号：T20；范围：取原第（3）问，直接给出由原第（1）问条件确定的双曲线方程，补明两个交点不同，问句改为“判断……”的指令．
+\begin{example}[2022松江一模·T20（3）][62mm]
+已知双曲线 $\Gamma\colon\dfrac{x^2}2-y^2=1$，过点 $\left(1,0\right)$ 的直线 $l$ 与双曲线 $\Gamma$ 交于不同的两点 $M$、$N$．判断是否存在 $x$ 轴上的定点 $P$，使得 $\overrightarrow{PM}\cdot\overrightarrow{PN}$ 为定值．若存在，求出点 $P$ 的坐标及该定值；若不存在，说明理由．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $P\left(p,0\right)$ 与定值都待定；$\overrightarrow{PM}\cdot\overrightarrow{PN}$ 须对一切过 $\left(1,0\right)$ 的直线取同一个值．
+\xtry 取 $x$ 轴与另一条特殊直线，分别计算数量积，令两值相等求 $p$．
+\xstuck 两条直线只给出必要条件，还须对一般直线证明，计算重复．
+\xturn 保留 $p$ 为参数，设 $l\colon x=ty+1$，以 $s=t^2$ 为变量，数量积化为 $\dfrac{\left(2p-3\right)s-1}{s-2}+\left(1-p\right)^2$．
+\xpath \map{与 $s$ 无关\from{}系数成比例\from$\left(2p-3\right)\cdot\left(-2\right)=-1$\so$p=\dfrac74$，定值 $\dfrac{17}{16}$}
+\xcheck $s$ 取遍 $\left(1,2\right)\cup\left(2,+\infty\right)$，取无穷多个值；$x$ 轴不含在 $x=ty+1$ 中，其值 $p^2-2=\dfrac{17}{16}$，结果相同．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $P\left(p,0\right)$．
+\begin{branches}
+\item[$l$ 为 $x$ 轴时：]$M$、$N$ 为 $\left(\pm\sqrt2,0\right)$，由数量积的坐标运算，$\overrightarrow{PM}\cdot\overrightarrow{PN}=p^2-2$．
+\item[$l$ 不是 $x$ 轴时：]设 $l\colon x=ty+1$，代入 $x^2-2y^2=2$，得
+$$
+\left(t^2-2\right)y^2+2ty-1=0 ,
+$$
+须 $t^2\neq2$，且由判别式 $\Delta=8\left(t^2-1\right)>0$，得 $t^2>1$．
+
+由韦达定理，$y_1+y_2=-\dfrac{2t}{t^2-2}$，$y_1y_2=-\dfrac1{t^2-2}$．
+
+由数量积的坐标运算，
+$$
+\overrightarrow{PM}\cdot\overrightarrow{PN}=\left(t^2+1\right)y_1y_2+t\left(1-p\right)\left(y_1+y_2\right)+\left(1-p\right)^2=\frac{\left(2p-3\right)t^2-1}{t^2-2}+\left(1-p\right)^2 .
+$$
+\end{branches}
+
+以 $s=t^2$ 为参数，$s$ 取遍 $\left(1,2\right)\cup\left(2,+\infty\right)$．
+
+由\mbox{结论~\ref{c13:const}（1）}，$\dfrac{\left(2p-3\right)s-1}{s-2}$ 为常数当且仅当 $\left(2p-3\right)\cdot\left(-2\right)=-1$，即 $p=\dfrac74$，此时该分式恒等于 $\dfrac12$，$\overrightarrow{PM}\cdot\overrightarrow{PN}=\dfrac12+\dfrac9{16}=\dfrac{17}{16}$．
+
+$l$ 为 $x$ 轴时，$p^2-2=\dfrac{17}{16}$，结果相同．
+
+\result{所以存在定点 $P\left(\dfrac74,0\right)$，使 $\overrightarrow{PM}\cdot\overrightarrow{PN}=\dfrac{17}{16}$ 为定值．}
+\end{solution}
+
+\begin{remark}
+待定点 $P$ 的坐标作为参数保留在表达式中，定值的要求化为分子、分母的对应系数成比例．
+
+所设直线 $x=ty+1$ 不含 $x$ 轴，$x$ 轴对应的值须单独计算并与定值比较．
+\end{remark}
+
+\importance{2}
+% 题源ID：L13-MMS2-E08；类别：规范化整理；精确路径：素材/2023一模/151-2023金山一模.pdf；题号：T20；范围：取原第（3）问，代入该问条件 a=2、b=√3，问句改为“判断……”的指令，仅统一符号和排版．
+\begin{example}[2023金山一模·T20（3）][62mm][\FigLxiiiArithSlopes]
+已知椭圆 $\Gamma\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 的右焦点为 $F_2$，过 $F_2$ 且倾斜角为 $\dfrac\pi2$ 的直线与 $\Gamma$ 在 $x$ 轴上方的交点记作 $A$．若动直线 $l$ 也过点 $F_2$ 且与椭圆 $\Gamma$ 交于 $M$、$N$ 两点（均不同于 $A$），判断是否存在定直线 $l_0\colon x=x_0$，使得动直线 $l$ 与 $l_0$ 的交点 $C$ 满足直线 $AM$、$AC$、$AN$ 的斜率总是成等差数列．若存在，求常数 $x_0$ 的值；若不存在，说明理由．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 三个斜率成等差数列即 $2k_{AC}=k_{AM}+k_{AN}$，须对一切 $k$ 成立；$M$、$N$、$C$ 都在 $l\colon y=k\left(x-1\right)$ 上．
+\xtry 由斜率公式写出 $k_{AM}+k_{AN}$，两个分式通分后代入韦达定理．
+\xstuck 通分后分子含 $x_1x_2$、$x_1+x_2$ 与 $k$ 的乘积，展开后运算量大．
+\xturn $M$ 在 $l$ 上，$y_1=k\left(x_1-1\right)$，分离常数得 $k_{AM}=k-\dfrac3{2\left(x_1-1\right)}$；$C$ 也在 $l$ 上，$k_{AC}$ 有同样的形式．
+\xpath \map{$2k_{AC}=k_{AM}+k_{AN}$\from\need{$k_{AM}+k_{AN}=2k-1$\from$\dfrac1{x_1-1}+\dfrac1{x_2-1}$，韦达定理\\$k_{AC}=k-\dfrac3{2\left(x_0-1\right)}$}\so$x_0=4$}
+\xcheck $x_0=1$ 时 $C=F_2$，$AC$ 的斜率不存在，舍去；$x=4$ 是椭圆的右准线．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$F_2\left(1,0\right)$，$A\left(1,\dfrac32\right)$．
+
+$l$ 的斜率不存在时 $l$ 过点 $A$，不合题意，设 $l\colon y=k\left(x-1\right)$．
+
+代入 $3x^2+4y^2=12$，得
+$$
+\left(3+4k^2\right)x^2-8k^2x+4k^2-12=0 ,
+$$
+由韦达定理，$x_1+x_2=\dfrac{8k^2}{3+4k^2}$，$x_1x_2=\dfrac{4k^2-12}{3+4k^2}$．
+
+$M$、$N$ 的横坐标都不等于 $1$，由斜率公式，$k_{AM}=\dfrac{k\left(x_1-1\right)-\frac32}{x_1-1}=k-\dfrac3{2\left(x_1-1\right)}$，所以
+$$
+k_{AM}+k_{AN}=2k-\frac32\cdot\frac{\left(x_1+x_2\right)-2}{x_1x_2-\left(x_1+x_2\right)+1}=2k-\frac32\cdot\frac{-6}{-9}=2k-1 .
+$$
+
+\begin{branches}
+\item[$x_0=1$ 时：]$C=F_2$，直线 $AC$ 的斜率不存在，不合题意．
+\item[$x_0\neq1$ 时：]$C\left(x_0,k\left(x_0-1\right)\right)$，$k_{AC}=k-\dfrac3{2\left(x_0-1\right)}$．
+
+三个斜率成等差数列，当且仅当 $2k_{AC}=k_{AM}+k_{AN}$，即
+$$
+2k-\frac3{x_0-1}=2k-1 ,
+$$
+对一切 $k$ 成立当且仅当 $x_0=4$．
+\end{branches}
+
+\result{所以存在定直线 $l_0\colon x=4$．}
+\end{solution}
+
+\begin{remark}
+直线 $x=4$ 是椭圆的右准线 $x=\dfrac{a^2}c$；对过 $F_2$ 的任一直线，$k_{AM}+k_{AN}=2k_{AC}$．
+\end{remark}
+
+\section{面积与范围}
+
+\begin{conclusion}[面积的表示与范围]\label{c13:area}
+\begin{points}
+\item 联立所得一元二次方程的二次项系数为 $\alpha$、判别式为 $\Delta$ 时，$\left\lvert x_1-x_2\right\rvert=\dfrac{\sqrt\Delta}{\left\lvert\alpha\right\rvert}$，弦长 $\left\lvert AB\right\rvert=\sqrt{1+k^2}\,\left\lvert x_1-x_2\right\rvert$．
+\item 直线 $AB$ 过 $x$ 轴上的点 $P$ 时，以 $OP$ 为公共底边分割三角形，$S_{\triangle OAB}=\dfrac12\left\lvert OP\right\rvert\cdot\left\lvert y_1-y_2\right\rvert$；对角线互相垂直的四边形的面积等于两条对角线长之积的一半．
+\item 求范围：由判别式与题设确定参数的范围；换元后由基本不等式或函数的单调性求值域，并检验取等条件．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+由一元二次方程的求根公式，$\left\lvert x_1-x_2\right\rvert=\dfrac{\sqrt\Delta}{\left\lvert\alpha\right\rvert}$．
+
+$\triangle OAB$ 被 $x$ 轴分为以 $OP$ 为公共底边的两个三角形，高之和为 $\left\lvert y_1-y_2\right\rvert$．
+
+四边形被一条对角线分为两个三角形，另一条对角线垂直于它时，两个三角形的高之和等于另一条对角线的长．
+\end{derivation}
+
+\begin{explanation}
+面积常化为 $\dfrac{\sqrt{\text{一次式}}}{\text{一次式}}$：令根式为 $u$ 后化为 $\dfrac c{au+\frac bu}$，在 $u$ 的范围内由单调性求最值．
+
+参数的范围由判别式与题设（交点在线段上、在某一支上）共同确定，取交集；例 11 中“$C$ 在线段 $PQ$ 内部”给出的范围比判别式条件更强．
+\end{explanation}
+
+\begin{attention}
+基本不等式的等号成立条件不在 $u$ 的范围内时，所得界取不到，须改用函数的单调性；求得参数后须检验 $\Delta>0$．
+\end{attention}
+
+\importance{2}
+% 题源ID：L13-MMS2-E09；类别：规范化整理；精确路径：素材/2023二模/01-2023杨浦二模.pdf；题号：T20；范围：取原第（2）问．
+\begin{example}[2023杨浦二模·T20（2）][50mm]
+已知椭圆 $C\colon\dfrac{x^2}{4a^2}+\dfrac{y^2}{3a^2}=1$（$a>0$），直线 $l\colon x+y-4=0$ 与椭圆交于不同的两点 $A$、$B$，$O$ 为坐标原点．若 $\triangle ABO$ 的面积为 $\dfrac{48}7$，求 $a$ 的值．
+\end{example}
+
+\begin{solution}
+将 $y=4-x$ 代入 $3x^2+4y^2=12a^2$，得 $7x^2-32x+64-12a^2=0$．
+
+由判别式 $\Delta=336a^2-768>0$，得 $a^2>\dfrac{16}7$．
+
+由\mbox{结论~\ref{c13:area}（1）}，$\left\lvert AB\right\rvert=\sqrt2\cdot\dfrac{\sqrt\Delta}7$；由点到直线的距离公式，原点到 $l$ 的距离为 $\dfrac4{\sqrt2}=2\sqrt2$．
+
+由三角形面积公式，
+$$
+S_{\triangle ABO}=\frac12\cdot\frac{\sqrt2\sqrt\Delta}7\cdot2\sqrt2=\frac{2\sqrt\Delta}7=\frac{48}7 ,
+$$
+所以 $\sqrt\Delta=24$，$336a^2-768=576$，$a^2=4$，满足 $a^2>\dfrac{16}7$．
+
+\result{又 $a>0$，所以 $a=2$．}
+\end{solution}
+
+\begin{remark}
+椭圆方程含参数时，判别式条件 $a^2>\dfrac{16}7$ 限制了参数的取值，由面积求得 $a^2$ 后须检验．
+\end{remark}
+
+\importance{3}
+% 题源ID：L13-MMS2-E10；类别：规范化整理；精确路径：素材/2022二模/1437-青浦区高三二模（2022.06）.pdf；题号：T20；范围：取原第（2）问．
+\begin{example}[2022青浦二模·T20（2）][56mm]
+已知椭圆 $\Gamma\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 的右焦点为 $F$，过 $F$ 的直线 $l$ 交 $\Gamma$ 于 $A$、$B$ 两点，$l$ 与 $x$ 轴不重合，$O$ 为坐标原点．求 $\triangle AOB$ 面积的最大值．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$l$ 过 $x$ 轴上的定点 $F$，$O$ 也在 $x$ 轴上}{以 $OF$ 为公共底边分割，$S=\dfrac12\left\lvert OF\right\rvert\cdot\left\lvert y_1-y_2\right\rvert$；设 $l\colon x=ty+1$，不须讨论斜率不存在．}
+
+\map{\goal{求 $3u+\frac1u$（$u\geq1$）的最小值}\from\paths{\ok{函数的单调性：在 $\left[1,+\infty\right)$ 上严格增}\\\no{基本不等式}{等号条件 $u=\frac{\sqrt3}3\notin\left[1,+\infty\right)$}}}
+\end{thinkmap}
+
+\begin{solution}
+$F\left(1,0\right)$．
+
+$l$ 与 $x$ 轴不重合，设 $l\colon x=ty+1$，代入 $3x^2+4y^2=12$，得
+$$
+\left(3t^2+4\right)y^2+6ty-9=0 ,
+$$
+判别式 $\Delta=144\left(t^2+1\right)>0$．
+
+由\mbox{结论~\ref{c13:area}（1）}（2），
+$$
+S_{\triangle AOB}=\frac12\left\lvert OF\right\rvert\cdot\left\lvert y_1-y_2\right\rvert=\frac12\cdot\frac{12\sqrt{t^2+1}}{3t^2+4}=\frac{6\sqrt{t^2+1}}{3t^2+4} .
+$$
+
+令 $u=\sqrt{t^2+1}$，则 $u\geq1$，$S=\dfrac6{3u+\frac1u}$．
+
+记 $g\left(u\right)=3u+\dfrac1u$，当 $1\leq u_1<u_2$ 时，由单调性的定义，$g\left(u_2\right)-g\left(u_1\right)=\left(u_2-u_1\right)\left(3-\dfrac1{u_1u_2}\right)>0$，$g\left(u\right)$ 在 $\left[1,+\infty\right)$ 上严格增，最小值为 $g\left(1\right)=4$．
+
+\result{所以当 $u=1$，即 $t=0$（$l\colon x=1$）时，$\triangle AOB$ 的面积取得最大值 $\dfrac32$．}
+\end{solution}
+
+\begin{remark}
+若对 $3u+\dfrac1u$ 用基本不等式，得 $3u+\dfrac1u\geq2\sqrt3$，但等号成立的条件 $u=\dfrac{\sqrt3}3$ 不在 $\left[1,+\infty\right)$ 内，上界 $\dfrac{\sqrt3}2$ 取不到．
+\end{remark}
+
+\importance{2}
+% 题源ID：L13-MMS2-E11；类别：规范化整理；精确路径：素材/2021二模/081-2021徐汇二模.pdf；题号：T20；范围：取原第（2）问．
+\begin{example}[2021徐汇二模·T20（2）][62mm][\FigLxiiiQuadPAQB]
+已知椭圆 $\dfrac{x^2}6+\dfrac{y^2}3=1$ 上有两点 $P\left(-2,1\right)$、$Q\left(2,-1\right)$．斜率为 $2$ 的直线 $l$ 与椭圆交于 $A$、$B$ 两点，与线段 $PQ$ 交于点 $C$，且 $C$ 异于 $P$、$Q$．求四边形 $PAQB$ 面积的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$l$ 的斜率 $2$ 与 $PQ$ 的斜率 $-\dfrac12$ 之积为 $-1$}{$l\perp PQ$，四边形的对角线互相垂直，$S=\dfrac12\left\lvert PQ\right\rvert\cdot\left\lvert AB\right\rvert$，只有 $\left\lvert AB\right\rvert$ 随 $m$ 变化．}
+
+\cue{特征：$C$ 在线段 $PQ$ 内部}{由 $-2<x_C<2$ 得 $-5<m<5$，此范围比判别式给出的 $m^2<27$ 更强，取交集．}
+\end{thinkmap}
+
+\begin{solution}
+直线 $PQ\colon y=-\dfrac12x$，$\left\lvert PQ\right\rvert=2\sqrt5$．
+
+$l$ 的斜率为 $2$，$2\times\left(-\dfrac12\right)=-1$，所以 $l\perp PQ$．
+
+设 $l\colon y=2x+m$．
+
+由 $2x+m=-\dfrac12x$，$C$ 的横坐标 $x_C=-\dfrac{2m}5$．
+
+$C$ 在线段 $PQ$ 内部，$-2<x_C<2$，即 $-5<m<5$．
+
+此时 $C$ 在椭圆内部，从而在弦 $AB$ 上，四边形 $PAQB$ 的两条对角线互相垂直．
+
+将 $l$ 的方程代入 $x^2+2y^2=6$，得 $9x^2+8mx+2m^2-6=0$，判别式 $\Delta=216-8m^2$，$-5<m<5$ 时 $\Delta>0$．
+
+由\mbox{结论~\ref{c13:area}（1）}（2），
+$$
+S=\frac12\left\lvert PQ\right\rvert\cdot\left\lvert AB\right\rvert=\frac12\cdot2\sqrt5\cdot\sqrt5\cdot\frac{\sqrt{216-8m^2}}9=\frac{5\sqrt{216-8m^2}}9 .
+$$
+由 $m^2\in\left[0,25\right)$，得 $216-8m^2\in\left(16,216\right]$．
+
+\result{所以 $S\in\left(\dfrac{20}9,\dfrac{10\sqrt6}3\right]$，最大值在 $m=0$ 时取得．}
+\end{solution}
+
+\begin{remark}
+$m$ 的范围由“$C$ 在线段 $PQ$ 内部”确定，比判别式给出的 $m^2<27$ 更强；求范围时须综合全部条件，取各条件所确定范围的交集．
+\end{remark}
+
+\section{与数列结合的解析几何问题}
+
+\begin{conclusion}[点列与数列]\label{c13:seq}
+\begin{points}
+\item 点列：过 $P_n$ 的直线与曲线的另一个交点，由两根之和（或积）用 $P_n$ 的坐标表示，得到坐标的递推关系．
+\item 过点 $\left(c,0\right)$ 且不与 $x$ 轴平行的直线与抛物线 $y^2=2px$ 交于 $\left(x_1,y_1\right)$、$\left(x_2,y_2\right)$，则 $y_1y_2=-2pc$．
+\item 公比 $q$ 满足 $0<\left\lvert q\right\rvert<1$ 的无穷等比数列各项和为 $\dfrac{a_1}{1-q}$，即 $\lim\limits_{n\to\infty}\left(a_1+a_2+\cdots+a_n\right)=\dfrac{a_1}{1-q}$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+将 $x=sy+c$ 代入 $y^2=2px$，得 $y^2-2psy-2pc=0$，由韦达定理，$y_1y_2=-2pc$．
+
+等比数列前 $n$ 项和 $\dfrac{a_1\left(1-q^n\right)}{1-q}$，$\left\lvert q\right\rvert<1$ 时 $q^n\to0$．
+\end{derivation}
+
+\begin{explanation}
+直线过 $x$ 轴上的定点时，由（2）一步写出另一个交点的纵坐标，不必联立，也不必单独讨论斜率不存在的弦（例 13）；两条直线依次过 $\left(c_1,0\right)$、$\left(c_2,0\right)$ 时，$y_{n+1}=\dfrac{c_2}{c_1}y_n$．
+
+面积数列用三角形面积的坐标公式 $\dfrac12\left\lvert x_1y_2-x_2y_1\right\rvert$，以 $x_n=\dfrac{y_n^2}{2p}$ 代入后只含 $y_n$．
+\end{explanation}
+
+\begin{attention}
+由两根之积递推须 $y_n\neq0$（$y_n=0$ 时直线与 $x$ 轴重合，与抛物线只有一个交点）；由 $y_1\neq0$ 及数学归纳法说明各项不为零，这也是判断等比数列所需的条件．
+\end{attention}
+
+\importance{3}
+% 题源ID：L13-MMS2-E12；类别：规范化整理；精确路径：素材/2025二模/15-2025静安二模.pdf；题号：T20；范围：保留原题三问；第（3）问的弦 AC、BD 与四边形 ABCD 改记为 MN、PQ 与四边形 MPNQ，避免与题干中的 A_i、B_i 重名；B_i 位于 x 轴的哪一侧由原题图给出，不影响结论．
+\begin{example}[2025静安二模·T20][90mm][\FigLxiiiTriangles]
+如图，在直角坐标平面 $xOy$ 中，$\triangle A_iB_iA_{i+1}$（$i=1,2,\cdots,n,\cdots$）为正三角形，且满足 $\overrightarrow{OA_1}=\left(-\dfrac14,0\right)$，$\overrightarrow{A_iA_{i+1}}=\left(2i-1,0\right)$．
+\begin{parts}
+\item 求点 $A_n$ 的横坐标 $x_n$ 关于正整数 $n$ 的表达式；
+\item 求证：点 $B_1$、$B_2$、$\cdots$、$B_n$、$\cdots$ 都在抛物线 $\Gamma\colon y^2=3x$ 上；
+\item 过抛物线 $\Gamma$ 的焦点 $F$ 作两条互相垂直的弦 $MN$ 和 $PQ$，求四边形 $MPNQ$ 面积的最小值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （3）两条焦点弦互相垂直，四边形 $MPNQ$ 的对角线互相垂直，$S=\dfrac12\left\lvert MN\right\rvert\cdot\left\lvert PQ\right\rvert$．
+\xtry 设 $MN$ 的斜率为 $k$，由弦长公式 $\sqrt{1+k^2}\left\lvert x_1-x_2\right\rvert$ 计算 $\left\lvert MN\right\rvert$．
+\xstuck 弦长公式须开方，另一条弦再算一次，乘积含两个根式．
+\xturn 焦点弦由抛物线的定义 $\left\lvert MN\right\rvert=x_1+x_2+p$ 只用两根之和；两条弦的垂直关系由参数代换表达．
+\xpath \map{两条弦长\from\paths{\ok{$x=ty+\dfrac34$：$\left\lvert MN\right\rvert=3\left(t^2+1\right)$}\so{}以 $-\dfrac1t$ 代换\\[2pt]\ok{倾斜角：$\left\lvert MN\right\rvert=\dfrac3{\sin^2\alpha}$}\so{}以 $\alpha+\dfrac\pi2$ 代换}}
+\xcheck $S=\dfrac92\left(2+t^2+\dfrac1{t^2}\right)\geq18$，等号在 $t^2=1$ 时取得，此时两条弦都存在．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由向量的加法及等差数列的前 $n$ 项和公式，$n\geq2$ 时
+$$
+x_n=-\frac14+\sum_{i=1}^{n-1}\left(2i-1\right)=\left(n-1\right)^2-\frac14 ,
+$$
+$n=1$ 时也成立．
+
+\result{所以 $x_n=\left(n-1\right)^2-\dfrac14$．}
+\item $\triangle A_nB_nA_{n+1}$ 是边长为 $2n-1$ 的正三角形，$B_n$ 在 $A_nA_{n+1}$ 的垂直平分线上，横坐标为 $\dfrac{x_n+x_{n+1}}2=\left(n-\dfrac12\right)^2$，纵坐标的平方为 $\dfrac34\left(2n-1\right)^2=3\left(n-\dfrac12\right)^2$．
+
+\result{所以 $B_n$ 的坐标满足 $y^2=3x$，在抛物线 $\Gamma$ 上．}
+\item $F\left(\dfrac34,0\right)$，$p=\dfrac32$；两条弦都不与 $x$ 轴平行且互相垂直，斜率都存在且不为零．
+
+由\mbox{结论~\ref{c13:area}（2）}，$S=\dfrac12\left\lvert MN\right\rvert\cdot\left\lvert PQ\right\rvert$．
+
+\method{解法一（韦达定理）}设 $MN\colon x=ty+\dfrac34$（$t\neq0$），代入 $y^2=3x$，得 $y^2-3ty-\dfrac94=0$，由韦达定理，$y_1+y_2=3t$．
+
+由抛物线的定义，$\left\lvert MN\right\rvert=x_1+x_2+p=t\left(y_1+y_2\right)+3=3\left(t^2+1\right)$；以 $-\dfrac1t$ 代换 $t$，$\left\lvert PQ\right\rvert=3\left(\dfrac1{t^2}+1\right)$．
+
+由基本不等式，$S=\dfrac92\left(2+t^2+\dfrac1{t^2}\right)\geq18$，当且仅当 $t^2=1$ 时取等号．
+
+\result{所以四边形 $MPNQ$ 面积的最小值为 $18$．}
+
+\method{解法二（抛物线的定义）}设射线 $FM$ 与 $x$ 轴正方向所成的角为 $\alpha$．
+
+由抛物线的定义，$\left\lvert MF\right\rvert=x_M+\dfrac34=\dfrac32+\left\lvert MF\right\rvert\cos\alpha$，所以 $\left\lvert MF\right\rvert=\dfrac{3/2}{1-\cos\alpha}$；以 $\alpha+\pi$ 代换 $\alpha$，$\left\lvert NF\right\rvert=\dfrac{3/2}{1+\cos\alpha}$，$\left\lvert MN\right\rvert=\dfrac3{\sin^2\alpha}$．
+
+以 $\alpha+\dfrac\pi2$ 代换 $\alpha$，$\left\lvert PQ\right\rvert=\dfrac3{\cos^2\alpha}$，所以
+$$
+S=\frac9{2\sin^2\alpha\cos^2\alpha}=\frac{18}{\sin^22\alpha}\geq18 ,
+$$
+当且仅当 $\sin^22\alpha=1$，即 $\alpha=\dfrac\pi4$ 或 $\dfrac{3\pi}4$ 时取等号．
+
+\result{所以四边形 $MPNQ$ 面积的最小值为 $18$．}
+
+\centerfigure{\FigLxiiiFocalAngle}{$\left\lvert MF\right\rvert=\left\lvert MM'\right\rvert$；$\alpha=\frac\pi4$ 时两条焦点弦关于 $x$ 轴对称，面积最小}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（3）问的解法一以 $t$ 为参数，由代换得到另一条弦长；解法二以倾斜角为参数，垂直关系化为角相差 $\dfrac\pi2$，两条焦点弦的长度由同一个角表示．
+\end{remark}
+
+\importance{2}
+% 题源ID：L13-MMS2-E13；类别：原创；精确路径：—；题号：—；范围：过 x 轴上两个定点交替作弦生成抛物线上的点列，由两根之积得到等比数列，求三角形面积之和的极限．
+\begin{example}[][80mm][\FigLxiiiParabolaChain]
+已知抛物线 $\Gamma\colon y^2=4x$ 的焦点为 $F$，点 $A\left(2,0\right)$，$P_1\left(4,4\right)$．对正整数 $n$，设直线 $P_nA$ 与 $\Gamma$ 的另一个交点为 $Q_n$，直线 $Q_nF$ 与 $\Gamma$ 的另一个交点为 $P_{n+1}$．记 $P_n$ 的坐标为 $\left(x_n,y_n\right)$，$O$ 为坐标原点．
+\begin{parts}
+\item 求证：数列 $\left\{y_n\right\}$ 是等比数列，并求 $y_n$；
+\item 记 $\triangle OP_nP_{n+1}$ 的面积为 $S_n$，求 $\lim\limits_{n\to\infty}\left(S_1+S_2+\cdots+S_n\right)$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+（1）\cue{特征：直线 $P_nA$、$Q_nF$ 都过 $x$ 轴上的定点}{过 $\left(c,0\right)$ 的弦两端点纵坐标之积为 $-4c$，$y_{Q_n}=-\dfrac8{y_n}$，$y_{n+1}=-\dfrac4{y_{Q_n}}$，得到 $y_{n+1}$ 与 $y_n$ 的比．}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $F\left(1,0\right)$，$p=2$．
+
+\method{解法一（韦达定理）}若 $y_n\neq0$，直线 $P_nA$ 不与 $x$ 轴平行，由\mbox{结论~\ref{c13:seq}（2）}（$c=2$），$Q_n$ 的纵坐标为 $-\dfrac8{y_n}\neq0$；直线 $Q_nF$ 也不与 $x$ 轴平行，由\mbox{结论~\ref{c13:seq}（2）}（$c=1$），
+$$
+y_{n+1}=\frac{-4}{-\frac8{y_n}}=\frac{y_n}2 .
+$$
+
+由 $y_1=4\neq0$ 及数学归纳法，$y_n\neq0$ 对一切 $n$ 成立，且 $y_{n+1}=\dfrac12y_n$．
+
+\result{所以 $\left\{y_n\right\}$ 是首项为 $4$、公比为 $\dfrac12$ 的等比数列，$y_n=4\cdot\left(\dfrac12\right)^{n-1}=2^{3-n}$．}
+
+\method{解法二（设点法）}设 $\Gamma$ 上两点 $\left(\dfrac{a^2}4,a\right)$、$\left(\dfrac{b^2}4,b\right)$（$a\neq b$）的连线过点 $\left(c,0\right)$．
+
+由三点共线的条件（\mbox{结论~\ref{c13:line}（1）}），
+$$
+\left(\frac{a^2}4-c\right)b-\left(\frac{b^2}4-c\right)a=\frac{\left(a-b\right)\left(ab+4c\right)}4=0 ,
+$$
+由 $a\neq b$，得 $ab=-4c$．
+
+取 $c=2$，得 $Q_n$ 的纵坐标为 $-\dfrac8{y_n}$；取 $c=1$，得 $y_{n+1}=\dfrac{-4}{-\frac8{y_n}}=\dfrac{y_n}2$．
+
+以下同解法一．
+
+\result{所以 $\left\{y_n\right\}$ 是首项为 $4$、公比为 $\dfrac12$ 的等比数列，$y_n=4\cdot\left(\dfrac12\right)^{n-1}=2^{3-n}$．}
+\item $x_n=\dfrac{y_n^2}4$．
+
+由三角形面积的坐标公式及 $y_{n+1}=\dfrac12y_n>0$，
+$$
+S_n=\frac12\left\lvert x_ny_{n+1}-x_{n+1}y_n\right\rvert=\frac18y_ny_{n+1}\left(y_n-y_{n+1}\right)=\frac{y_n^3}{32}=2\left(\frac18\right)^{n-1} .
+$$
+$\left\{S_n\right\}$ 是首项为 $2$、公比为 $\dfrac18$ 的等比数列，由\mbox{结论~\ref{c13:seq}（3）}，
+$$
+\lim_{n\to\infty}\left(S_1+S_2+\cdots+S_n\right)=\frac2{1-\frac18}=\frac{16}7 .
+$$
+
+\result{所以 $\lim\limits_{n\to\infty}\left(S_1+S_2+\cdots+S_n\right)=\dfrac{16}7$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+过 $x$ 轴上的点 $\left(c,0\right)$ 的弦，两端点纵坐标之积为 $-4c$：解法一由直线与抛物线联立后的韦达定理得到，解法二由抛物线上的点的坐标设法与三点共线的条件得到，不必设直线，也不必单独考虑斜率不存在的弦．
+
+一般地，两个定点为 $\left(c_1,0\right)$、$\left(c_2,0\right)$ 时，公比为 $\dfrac{c_2}{c_1}$．
+
+$P_2\left(1,2\right)$ 是通径的端点，$S_1=\dfrac12\left\lvert4\cdot2-1\cdot4\right\rvert=2$，与通项一致．
+\end{remark}

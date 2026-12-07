@@ -1,0 +1,819 @@
+% 第八课 几何约束与圆锥曲线（MMS1）
+% 一份源码同时生成学生版与教师版；题源清单见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{圆锥曲线的定义与焦点三角形}
+
+\begin{conclusion}[定义与基本量]\label{l8:def}
+\begin{points}
+\item \term{椭圆}：$\left\lvert PF_1\right\rvert+\left\lvert PF_2\right\rvert=2a$（$2a>\left\lvert F_1F_2\right\rvert=2c$）；$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>b>0$），$a^2=b^2+c^2$，$0<e<1$．
+\item \term{双曲线}：$\left\lvert\left\lvert PF_1\right\rvert-\left\lvert PF_2\right\rvert\right\rvert=2a$（$0<2a<2c$）；$\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$），$c^2=a^2+b^2$，$e>1$，渐近线为 $y=\pm\dfrac bax$．
+\item \term{抛物线}：$\left\lvert PF\right\rvert=d$（$d$ 为 $P$ 到准线的距离）；$y^2=2px$（$p>0$），焦点 $\left(\dfrac p2,0\right)$，准线 $x=-\dfrac p2$，$e=1$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[焦点三角形]\label{l8:tri}
+设 $P$ 在椭圆或双曲线上且不在直线 $F_1F_2$ 上，$\angle F_1PF_2=\theta$，$\left\lvert PF_1\right\rvert=r_1$，$\left\lvert PF_2\right\rvert=r_2$，$\triangle F_1PF_2$ 的面积为 $S$．
+\begin{points}
+\item 椭圆：$r_1r_2=\dfrac{2b^2}{1+\cos\theta}$，$S=b^2\tan\dfrac\theta2$；
+\item 双曲线：$r_1r_2=\dfrac{2b^2}{1-\cos\theta}$，$S=\dfrac{b^2}{\tan\frac\theta2}$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigFocalTriangle}{焦点三角形的面积由顶角 $\theta$ 与 $b$ 确定}
+
+\begin{derivation}
+由椭圆的定义，$r_1+r_2=2a$．
+
+在 $\triangle F_1PF_2$ 中，由余弦定理，
+$$
+4c^2=r_1^2+r_2^2-2r_1r_2\cos\theta=\left(r_1+r_2\right)^2-2r_1r_2\left(1+\cos\theta\right)=4a^2-2r_1r_2\left(1+\cos\theta\right) ,
+$$
+故 $r_1r_2=\dfrac{2b^2}{1+\cos\theta}$．
+
+由三角形的面积公式及二倍角公式，$S=\dfrac12r_1r_2\sin\theta=\dfrac{b^2\sin\theta}{1+\cos\theta}=b^2\tan\dfrac\theta2$．
+
+对双曲线，由 $\left\lvert r_1-r_2\right\rvert=2a$，$4c^2=\left(r_1-r_2\right)^2+2r_1r_2\left(1-\cos\theta\right)=4a^2+2r_1r_2\left(1-\cos\theta\right)$，得 $r_1r_2=\dfrac{2b^2}{1-\cos\theta}$，$S=\dfrac{b^2\sin\theta}{1-\cos\theta}=\dfrac{b^2}{\tan\frac\theta2}$．
+\end{derivation}
+
+\begin{explanation}
+焦点三角形中，曲线的定义给出 $r_1+r_2$（或 $\left\lvert r_1-r_2\right\rvert$），余弦定理含 $r_1^2+r_2^2$ 与 $r_1r_2$；以 $r_1r_2$ 为整体，两式联立即求出 $r_1r_2$ 与面积，无须分别求出 $r_1$、$r_2$．
+
+共焦点的椭圆与双曲线在交点处有公共的焦点三角形，两个面积公式给出同一个面积．
+\end{explanation}
+
+\begin{attention}
+双曲线上的点 $P$ 所在的支决定 $r_1-r_2$ 的符号：$P$ 在右支上时 $r_1-r_2=2a$，在左支上时 $r_2-r_1=2a$．
+
+$P$ 在直线 $F_1F_2$ 上时三角形退化，结论~\ref{l8:tri} 不适用．
+
+由方程求出的焦半径须在可取的范围内：椭圆上的点到一个焦点的距离属于 $\left[a-c,a+c\right]$；双曲线右支上的点到右焦点的距离不小于 $c-a$，到左焦点的距离不小于 $c+a$．
+
+不在范围内的解舍去．
+\end{attention}
+
+\importance{3}
+% 题源ID：L08-MMS1-E01；类别：规范化整理；精确路径：素材/2023二模/07-2023虹口二模.pdf；题号：T11；范围：保留原题，补充精确 TikZ 题图（左焦点及其连线仅在教师版画出），仅统一符号和排版．
+\begin{example}[2023虹口二模·T11][44mm][\FigSymmetricFoci]
+过原点的直线 $l$ 与双曲线 $C\colon\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的左、右两支分别交于 $M$、$N$ 两点，$F\left(2,0\right)$ 为 $C$ 的右焦点．若 $\overrightarrow{FM}\cdot\overrightarrow{FN}=0$，且 $\left\lvert\overrightarrow{FM}\right\rvert+\left\lvert\overrightarrow{FN}\right\rvert=2\sqrt5$，则双曲线 $C$ 的方程为\blank{$\dfrac{x^2}3-y^2=1$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $F\left(2,0\right)$ 给出 $c=2$；$M$、$N$ 关于原点对称，$FM\perp FN$，$\left\lvert FM\right\rvert+\left\lvert FN\right\rvert=2\sqrt5$ 是两点到同一焦点的距离之和．
+\xtry 对 $M$ 用双曲线的定义求 $a$．
+\xstuck 定义涉及 $M$ 到两个焦点的距离，而 $\left\lvert FN\right\rvert$ 是 $N$ 的焦半径，定义无从使用．
+\xturn 引入左焦点 $F'$：$O$ 同时平分 $MN$ 与 $FF'$，四边形 $MFNF'$ 为平行四边形，又 $\angle MFN=90^\circ$，故为矩形，$\left\lvert FN\right\rvert=\left\lvert F'M\right\rvert$，两条距离都化为 $M$ 的焦半径．
+\xpath \map{$\left(r_1-r_2\right)^2=4a^2$\from\need{$r_1+r_2=2\sqrt5$\\$r_1^2+r_2^2=16$（$\angle F'MF=90^\circ$）}\so$2r_1r_2=4$，$a^2=3$}
+坐标途径：由斜边上的中线，$\left\lvert OM\right\rvert=2$，$M$ 在圆 $x^2+y^2=4$ 上，求出 $M$ 后代入双曲线方程．
+\xcheck 坐标途径得 $a^2=3$ 或 $a^2=5$，由 $a<c=2$ 舍去 $a^2=5$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$c=2$，记左焦点为 $F'\left(-2,0\right)$．
+
+双曲线与直线 $l$ 都关于原点 $O$ 中心对称，故 $M$ 关于 $O$ 的对称点在 $C$ 的右支上且在 $l$ 上；直线 $l$ 与 $C$ 至多有两个公共点，所以该对称点即为 $N$，$O$ 是 $MN$ 的中点．
+
+\method{解法一（焦点三角形）}$O$ 也是 $FF'$ 的中点．
+
+四边形 $MFNF'$ 的对角线 $MN$、$FF'$ 互相平分，故它是平行四边形；又 $\angle MFN=90^\circ$，所以它是矩形．
+
+由矩形的性质，$\left\lvert FN\right\rvert=\left\lvert F'M\right\rvert$，$\angle F'MF=90^\circ$．
+
+设 $\left\lvert MF\right\rvert=r_1$，$\left\lvert MF'\right\rvert=r_2$．
+
+$M$ 在左支上，由双曲线的定义，$r_1-r_2=2a$；由题设，$r_1+r_2=\left\lvert FM\right\rvert+\left\lvert FN\right\rvert=2\sqrt5$；在 $\mathrm{Rt}\triangle F'MF$ 中，由勾股定理，$r_1^2+r_2^2=\left\lvert FF'\right\rvert^2=16$．
+
+于是
+$$
+2r_1r_2=\left(r_1+r_2\right)^2-\left(r_1^2+r_2^2\right)=4,\qquad \left(r_1-r_2\right)^2=\left(r_1^2+r_2^2\right)-2r_1r_2=12 ,
+$$
+得 $2a=2\sqrt3$，$a^2=3$，$b^2=c^2-a^2=1$．
+
+\method{解法二（坐标法）}在 $\mathrm{Rt}\triangle MFN$ 中，$O$ 是斜边 $MN$ 的中点，由直角三角形斜边上的中线等于斜边的一半，$\left\lvert OM\right\rvert=\left\lvert OF\right\rvert=2$．
+
+设 $M\left(x_0,y_0\right)$，则 $N\left(-x_0,-y_0\right)$，$x_0^2+y_0^2=4$．
+
+由两点间的距离公式，
+$$
+\left\lvert FM\right\rvert^2=\left(x_0-2\right)^2+y_0^2=8-4x_0,\qquad \left\lvert FN\right\rvert^2=\left(x_0+2\right)^2+y_0^2=8+4x_0 .
+$$
+
+由 $\left\lvert FM\right\rvert+\left\lvert FN\right\rvert=2\sqrt5$，两边平方得 $16+2\sqrt{64-16x_0^2}=20$，故 $x_0^2=\dfrac{15}4$，$y_0^2=\dfrac14$．
+
+$M$ 在双曲线上，且 $b^2=4-a^2$，代入得
+$$
+\frac{15}{4a^2}-\frac1{4\left(4-a^2\right)}=1 ,
+$$
+即 $a^4-8a^2+15=0$，$a^2=3$ 或 $a^2=5$．
+
+由 $a^2<c^2=4$，得 $a^2=3$，$b^2=1$．
+
+\result{所以双曲线 $C$ 的方程为 $\dfrac{x^2}3-y^2=1$．}
+\end{solution}
+
+\begin{remark}
+解法一由中心对称得到矩形，将 $\left\lvert FN\right\rvert$ 化为 $M$ 的焦半径，以 $r_1r_2$ 为整体运算，计算量小；解法二由斜边上的中线得到 $M$ 在圆 $x^2+y^2=4$ 上，以坐标表示两条距离，不依赖矩形，但须解关于 $a^2$ 的方程，并由 $a<c$ 取舍．
+
+求得 $r_1r_2=2$ 后，亦可由\mbox{结论~\ref{l8:tri}（2）}，$\theta=90^\circ$ 时 $r_1r_2=2b^2$，得 $b^2=1$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS1-E02；类别：规范化整理；精确路径：素材/2023一模/139-2023崇明一模.pdf；题号：T12；范围：保留原题，仅统一符号和排版．
+\begin{example}[2023崇明一模·T12][62mm][\FigCommonFoci]
+已知椭圆 $\Gamma_1$ 与双曲线 $\Gamma_2$ 的离心率互为倒数，且它们有共同的左、右焦点 $F_1$、$F_2$．若 $P$ 是 $\Gamma_1$ 与 $\Gamma_2$ 在第一象限的交点，且 $\angle F_1PF_2=\dfrac\pi6$，则 $\Gamma_2$ 的离心率为\blank{$2+\sqrt3$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：椭圆与双曲线共焦点，$P$ 为公共点，顶角 $\angle F_1PF_2$ 已知}{$\triangle F_1PF_2$ 同为两条曲线的焦点三角形：由两个定义解出 $r_1=a_1+a_2$，$r_2=a_1-a_2$ 后用余弦定理；或令两个面积公式相等．离心率互为倒数给出 $a_1=ce$，$a_2=\dfrac ce$，方程化为 $e$ 的方程．}
+\end{thinkmap}
+
+\begin{solution}
+设 $\Gamma_2$ 的离心率为 $e$（$e>1$），则 $\Gamma_1$ 的离心率为 $\dfrac1e$．
+
+记共同的半焦距为 $c$，椭圆的长半轴长为 $a_1$，双曲线的实半轴长为 $a_2$，则 $a_1=ce$，$a_2=\dfrac ce$．
+
+\method{解法一（余弦定理）}设 $\left\lvert PF_1\right\rvert=r_1$，$\left\lvert PF_2\right\rvert=r_2$．
+
+$P$ 在第一象限，位于双曲线的右支上，由椭圆与双曲线的定义，$r_1+r_2=2a_1$，$r_1-r_2=2a_2$，解得 $r_1=a_1+a_2$，$r_2=a_1-a_2$．
+
+在 $\triangle F_1PF_2$ 中，由余弦定理，
+$$
+4c^2=r_1^2+r_2^2-2r_1r_2\cos\frac\pi6=2\left(a_1^2+a_2^2\right)-\sqrt3\left(a_1^2-a_2^2\right)=\left(2-\sqrt3\right)a_1^2+\left(2+\sqrt3\right)a_2^2 .
+$$
+
+两边同除以 $c^2$，并代入 $\dfrac{a_1}c=e$，$\dfrac{a_2}c=\dfrac1e$，得 $\left(2-\sqrt3\right)e^2+\dfrac{2+\sqrt3}{e^2}=4$，即
+$$
+\left(2-\sqrt3\right)e^4-4e^2+\left(2+\sqrt3\right)=0 .
+$$
+
+此为关于 $e^2$ 的一元二次方程，判别式为 $16-4\left(2-\sqrt3\right)\left(2+\sqrt3\right)=12$，由求根公式，$e^2=\dfrac{4\pm2\sqrt3}{2\left(2-\sqrt3\right)}=\dfrac{2\pm\sqrt3}{2-\sqrt3}$．
+
+取负号得 $e^2=1$，与 $e>1$ 矛盾；取正号得 $e^2=\dfrac{2+\sqrt3}{2-\sqrt3}=\left(2+\sqrt3\right)^2$．
+
+\method{解法二（等面积法）}记椭圆、双曲线的虚半轴长分别为 $b_1$、$b_2$，则
+$$
+b_1^2=a_1^2-c^2=c^2\left(e^2-1\right),\qquad b_2^2=c^2-a_2^2=\frac{c^2\left(e^2-1\right)}{e^2} .
+$$
+
+$\triangle F_1PF_2$ 同为两条曲线的焦点三角形，由结论~\ref{l8:tri}，其面积 $S=b_1^2\tan\dfrac\pi{12}=\dfrac{b_2^2}{\tan\frac\pi{12}}$，故 $b_2^2=b_1^2\tan^2\dfrac\pi{12}$．
+
+由两角差的正切公式，$\tan\dfrac\pi{12}=\tan\left(\dfrac\pi4-\dfrac\pi6\right)=2-\sqrt3$，于是
+$$
+\frac{c^2\left(e^2-1\right)}{e^2}=c^2\left(e^2-1\right)\left(2-\sqrt3\right)^2 .
+$$
+
+由 $e>1$，$e^2-1>0$，约去得 $e^2=\dfrac1{\left(2-\sqrt3\right)^2}=\left(2+\sqrt3\right)^2$．
+
+\result{因此 $e=2+\sqrt3$．}
+\end{solution}
+
+\begin{remark}
+解法一由两个定义求出两条焦半径，再用余弦定理，所得的四次方程须舍去增根 $e^2=1$；解法二以同一个焦点三角形的两种面积表达式列式，因式 $e^2-1$ 可约去，计算量小．
+
+对一般的顶角 $\theta$，由解法一的计算，$4c^2=4a_1^2\sin^2\dfrac\theta2+4a_2^2\cos^2\dfrac\theta2$，两边同除以 $4c^2$，得
+$$
+\frac{\sin^2\frac\theta2}{e_1^2}+\frac{\cos^2\frac\theta2}{e_2^2}=1 ,
+$$
+其中 $e_1$、$e_2$ 分别为椭圆、双曲线的离心率；$\theta=\dfrac\pi2$ 时，$\dfrac1{e_1^2}+\dfrac1{e_2^2}=2$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS1-E03；类别：规范化整理；精确路径：素材/2023一模/140-2023虹口一模.pdf；题号：T12；范围：保留原四个结论与填序号设问，仅统一符号和排版．
+\begin{example}[2023虹口一模·T12][62mm][\FigHyperbolaChord]
+已知双曲线 $C\colon\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的左、右焦点分别为 $F_1$、$F_2$，过 $F_2$ 的直线与双曲线的右支交于 $A$、$B$ 两点．若 $\left\lvert AF_1\right\rvert=2\left\lvert AF_2\right\rvert$，且 $\angle AF_1F_2=\angle F_1BF_2$，给出下列四个结论：
+\begin{statements}
+\item 双曲线 $C$ 的离心率为 $2$；
+\item 双曲线 $C$ 的一条渐近线的斜率为 $\sqrt2$；
+\item $\left\lvert AB\right\rvert=6a$；
+\item $\triangle AF_1F_2$ 的面积为 $\sqrt{15}a^2$．
+\end{statements}
+其中所有正确结论的序号是\blank{①④}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 由距离比与双曲线的定义，$\left\lvert AF_2\right\rvert=2a$，$\left\lvert AF_1\right\rvert=4a$；四个结论都取决于 $c$ 与 $a$ 的关系，还须由等角条件得出一个方程．
+\xtry 在 $\triangle AF_1F_2$ 与 $\triangle BF_1F_2$ 中分别用余弦定理表示两个等角的余弦，令其相等．
+\xstuck 两个余弦含 $\left\lvert BF_1\right\rvert$、$\left\lvert BF_2\right\rvert$ 与 $c$，未知量多，所得等式繁．
+\xturn $F_2$ 在线段 $AB$ 上，$\angle F_1AF_2=\angle F_1AB$ 是公共角，与已知的一组等角合用，得 $\triangle AF_1F_2\backsim\triangle ABF_1$，对应边成比例．
+\xpath \map{$\left\lvert AB\right\rvert=2\left\lvert AF_1\right\rvert=8a$，$\left\lvert BF_1\right\rvert=4c$\so$\left\lvert BF_2\right\rvert=4c-2a$\so$8a=2a+\left(4c-2a\right)$，$c=2a$}
+\xcheck 对应顶点依据等角确定：$F_1\to B$，$F_2\to F_1$，比例式随之确定；再逐条判断四个结论．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$A$ 在右支上，由双曲线的定义，$\left\lvert AF_1\right\rvert-\left\lvert AF_2\right\rvert=2a$，又 $\left\lvert AF_1\right\rvert=2\left\lvert AF_2\right\rvert$，故 $\left\lvert AF_2\right\rvert=2a$，$\left\lvert AF_1\right\rvert=4a$．
+
+$F_2$ 在右支所围区域的内部，过 $F_2$ 的直线与右支的两个交点分别位于 $F_2$ 的两侧，故 $F_2$ 在线段 $AB$ 上，$\angle F_1AF_2=\angle F_1AB$．
+
+又 $\angle AF_1F_2=\angle F_1BA$，由相似三角形的判定定理（两角分别相等），
+$$
+\triangle AF_1F_2\backsim\triangle ABF_1 ,
+$$
+对应顶点为 $A\to A$，$F_1\to B$，$F_2\to F_1$．
+
+\centerfigure{\FigSimilarFocal}{$\triangle AF_1F_2\backsim\triangle ABF_1$：两组等角分别在 $F_1$、$B$ 与公共顶点 $A$}
+
+由相似三角形的性质（对应边成比例），
+$$
+\frac{\left\lvert AF_2\right\rvert}{\left\lvert AF_1\right\rvert}=\frac{\left\lvert AF_1\right\rvert}{\left\lvert AB\right\rvert}=\frac{\left\lvert F_1F_2\right\rvert}{\left\lvert BF_1\right\rvert}=\frac12 ,
+$$
+得 $\left\lvert AB\right\rvert=2\left\lvert AF_1\right\rvert=8a$，$\left\lvert BF_1\right\rvert=2\left\lvert F_1F_2\right\rvert=4c$．
+
+$B$ 也在右支上，由双曲线的定义，$\left\lvert BF_2\right\rvert=\left\lvert BF_1\right\rvert-2a=4c-2a$．
+
+由 $\left\lvert AB\right\rvert=\left\lvert AF_2\right\rvert+\left\lvert BF_2\right\rvert$，得 $8a=2a+4c-2a$，即 $c=2a$．
+
+逐条判断：
+\begin{statements}
+\item $e=\dfrac ca=2$，正确．
+\item $b^2=c^2-a^2=3a^2$，渐近线的斜率为 $\pm\sqrt3$，错误．
+\item $\left\lvert AB\right\rvert=8a$，错误．
+\item 在 $\triangle AF_1F_2$ 中，$\left\lvert AF_1\right\rvert=4a=2c=\left\lvert F_1F_2\right\rvert$，该三角形为等腰三角形．
+
+由等腰三角形的性质（三线合一），底边 $AF_2$ 上的高平分底边；由勾股定理，高为 $\sqrt{\left(4a\right)^2-a^2}=\sqrt{15}a$，面积为 $\dfrac12\cdot2a\cdot\sqrt{15}a=\sqrt{15}a^2$，正确．
+\end{statements}
+
+\result{所以正确结论的序号是①④．}
+\end{solution}
+
+\begin{remark}
+相似三角形的对应顶点须依据相等的角确定：等角 $\angle AF_1F_2$ 与 $\angle F_1BA$ 的顶点 $F_1$ 与 $B$ 对应，公共角的顶点 $A$ 与 $A$ 对应；对应顶点确定后，对应边的比例式随之确定．
+
+比例式 $\left\lvert AF_1\right\rvert^2=\left\lvert AF_2\right\rvert\cdot\left\lvert AB\right\rvert$ 也可由切割线定理得到：$\angle AF_1F_2=\angle F_1BF_2$ 表明 $AF_1$ 与 $\triangle F_1F_2B$ 的外接圆相切．
+\end{remark}
+
+\section{焦半径的坐标形式}
+
+曲线上一点与焦点的连线段称为\term{焦半径}．
+
+\begin{conclusion}[焦半径的坐标形式]\label{l8:coord}
+\begin{points}
+\item 椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 上的点 $P\left(x_0,y_0\right)$：$\left\lvert PF_1\right\rvert=a+ex_0$，$\left\lvert PF_2\right\rvert=a-ex_0$；
+\item 抛物线 $y^2=2px$ 上的点 $P\left(x_0,y_0\right)$：$\left\lvert PF\right\rvert=x_0+\dfrac p2$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+设 $P\left(x_0,y_0\right)$ 在椭圆上，则 $y_0^2=b^2-\dfrac{b^2}{a^2}x_0^2$，于是
+$$
+\left\lvert PF_1\right\rvert^2=\left(x_0+c\right)^2+y_0^2=\frac{c^2}{a^2}x_0^2+2cx_0+a^2=\left(a+\frac ca x_0\right)^2 .
+$$
+由 $\left\lvert x_0\right\rvert\leq a$ 及 $0<e<1$，得 $a+ex_0>0$，故 $\left\lvert PF_1\right\rvert=a+ex_0$；由椭圆的定义，$\left\lvert PF_2\right\rvert=2a-\left\lvert PF_1\right\rvert=a-ex_0$．
+
+由抛物线的定义，抛物线 $y^2=2px$ 上的点到焦点的距离等于它到准线 $x=-\dfrac p2$ 的距离 $x_0+\dfrac p2$．
+\end{derivation}
+
+\begin{explanation}
+坐标形式将焦半径化为横坐标的一次式：$x_0$ 取遍 $\left[-a,a\right]$ 时，椭圆的焦半径 $a-ex_0$ 取遍 $\left[a-c,a+c\right]$；抛物线上的点到焦点的距离随 $x_0$ 的增大而增大．
+
+条件中出现焦半径之比、之和，或焦半径与其他距离的关系时，以 $x_0$ 为变量列式．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L08-MMS1-E04；类别：规范化整理；精确路径：素材/2023二模/04-2023闵行二模.pdf；题号：T11；范围：保留原题，仅统一符号和排版．
+\begin{example}[2023闵行二模·T11][50mm][\FigCircleFocus]
+已知抛物线 $C_1\colon y^2=8x$，圆 $C_2\colon\left(x-2\right)^2+y^2=1$，点 $M\left(4,0\right)$．若点 $P$、$Q$ 分别在 $C_1$、$C_2$ 上运动，且 $\left\lvert PM\right\rvert=\left\lvert PQ\right\rvert$，则点 $P$ 的横坐标的取值范围是\blank{$\left[\dfrac76,\dfrac{15}2\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $P$ 在抛物线上，$Q$ 在圆上，两个动点；圆心 $\left(2,0\right)$ 是抛物线的焦点 $F$．所求为 $P$ 的横坐标 $t$ 的范围．
+\xtry 设 $Q$ 的坐标，由 $\left\lvert PQ\right\rvert=\left\lvert PM\right\rvert$ 列方程．
+\xstuck 两个动点、四个变量，所得方程刻画不了“存在 $Q$”这一要求，求不出 $t$ 的范围．
+\xturn 固定 $P$，问题是“圆上存在 $Q$”：圆上的动点化归为圆心，$\left\lvert PQ\right\rvert$ 取遍 $\left[\left\lvert PF\right\rvert-1,\left\lvert PF\right\rvert+1\right]$，存在性化为 $\left\lvert PM\right\rvert$ 属于该区间；$F$ 是焦点，$\left\lvert PF\right\rvert$ 用焦半径的坐标形式．
+\xpath \map{$t+1\leq\sqrt{t^2+16}\leq t+3$\from\need{$\left\lvert PF\right\rvert=t+2$\\$\left\lvert PM\right\rvert^2=t^2+16$}}
+\xcheck 端点 $t=\dfrac{15}2$、$t=\dfrac76$ 分别对应 $Q$ 在线段 $PF$ 上、在 $PF$ 的延长线上，均可取到．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+抛物线的焦点为 $F\left(2,0\right)$，即圆 $C_2$ 的圆心，圆的半径为 $1$．
+
+设 $P\left(t,y_0\right)$，则 $y_0^2=8t$，$t\geq0$．
+
+由\mbox{结论~\ref{l8:coord}（2）}，$\left\lvert PF\right\rvert=t+2$；由两点间的距离公式，
+$$
+\left\lvert PM\right\rvert^2=\left(t-4\right)^2+y_0^2=t^2-8t+16+8t=t^2+16 .
+$$
+
+由 $\left\lvert PF\right\rvert=t+2>1$，$P$ 在圆外；由三角形的三边关系，$Q$ 在圆上运动时，$\left\lvert PQ\right\rvert$ 的最小值为 $\left\lvert PF\right\rvert-1=t+1$（$Q$ 在线段 $PF$ 上），最大值为 $\left\lvert PF\right\rvert+1=t+3$（$Q$ 在 $PF$ 的延长线上），且 $\left\lvert PQ\right\rvert$ 连续变化，取遍二者之间的一切值．
+
+故存在 $Q$ 使 $\left\lvert PQ\right\rvert=\left\lvert PM\right\rvert$，当且仅当
+$$
+t+1\leq\sqrt{t^2+16}\leq t+3 .
+$$
+
+各项均为正数，两边平方：由 $t^2+2t+1\leq t^2+16$，得 $t\leq\dfrac{15}2$；由 $t^2+16\leq t^2+6t+9$，得 $t\geq\dfrac76$．
+
+\figurepair{\FigNearPoint}{$t=\frac{15}2$：$\left\lvert PM\right\rvert=\left\lvert PF\right\rvert-1$，$Q$ 在线段 $PF$ 上}{\FigFarPoint}{$t=\frac76$：$\left\lvert PM\right\rvert=\left\lvert PF\right\rvert+1$，$Q$ 在 $PF$ 的延长线上}
+
+\result{所以点 $P$ 的横坐标的取值范围是 $\left[\dfrac76,\dfrac{15}2\right]$．}
+\end{solution}
+
+\begin{remark}
+圆上的动点化归为圆心：圆外一点到圆上各点的距离取遍 $\left[d-r,d+r\right]$，其中 $d$ 为该点到圆心的距离．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS1-E05；类别：原创；精确路径：—；题号：—；范围：以焦半径的坐标形式将焦点三角形的面积与两条焦半径之积之比化为横坐标的函数，求取值范围；独立求解并验算．
+\begin{example}[][40mm]
+已知椭圆 $C\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 的左、右焦点分别为 $F_1$、$F_2$，点 $P$ 在 $C$ 上且不在 $x$ 轴上，$\triangle PF_1F_2$ 的面积为 $S$，则 $\dfrac S{\left\lvert PF_1\right\rvert\cdot\left\lvert PF_2\right\rvert}$ 的取值范围是\blank{$\left(0,\dfrac{\sqrt3}4\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{目标：$\frac S{r_1r_2}$ 化为一个变量}\from\paths{\ok{坐标形式：$r_1r_2=4-\frac{x_0^2}4$，$S=\left\lvert y_0\right\rvert$，化为 $x_0$ 的函数}（解法一）\\[2pt]\ok{$\frac S{r_1r_2}=\frac12\sin\theta$，求顶角 $\theta$ 的范围}（解法二）\\[2pt]\no{角度形式分别表示 $r_1$、$r_2$}{两条焦半径的方向角不同，引入两个变量}}}
+
+\map{\goal{$\frac{2\sqrt3s}{12+s^2}$（$s=\sqrt{4-x_0^2}\in\left(0,2\right]$）的范围}\from\paths{\ok{化为 $\frac{2\sqrt3}{s+\frac{12}s}$，由单调性}\\[2pt]\no{基本不等式 $s+\frac{12}s\geq4\sqrt3$}{等号在 $s=2\sqrt3$，不在 $\left(0,2\right]$ 内}}}
+\end{thinkmap}
+
+\begin{solution}
+$a=2$，$b=\sqrt3$，$c=1$，$e=\dfrac12$，$F_1\left(-1,0\right)$，$F_2\left(1,0\right)$．
+
+设 $P\left(x_0,y_0\right)$，$-2<x_0<2$，$y_0\neq0$，$\left\lvert PF_1\right\rvert=r_1$，$\left\lvert PF_2\right\rvert=r_2$．
+
+\method{解法一（焦半径的坐标形式）}由\mbox{结论~\ref{l8:coord}（1）}，$r_1=2+\dfrac{x_0}2$，$r_2=2-\dfrac{x_0}2$，$r_1r_2=\dfrac{16-x_0^2}4$．
+
+由三角形的面积公式，$S=\dfrac12\left\lvert F_1F_2\right\rvert\cdot\left\lvert y_0\right\rvert=\left\lvert y_0\right\rvert$，又 $y_0^2=3\left(1-\dfrac{x_0^2}4\right)=\dfrac34\left(4-x_0^2\right)$．
+
+记 $s=\sqrt{4-x_0^2}$，则 $s\in\left(0,2\right]$，$S=\dfrac{\sqrt3}2s$，$r_1r_2=\dfrac{12+s^2}4$，
+$$
+\frac S{r_1r_2}=\frac{2\sqrt3s}{12+s^2}=\frac{2\sqrt3}{s+\frac{12}s} .
+$$
+
+函数 $y=s+\dfrac{12}s$ 在 $\left(0,2\sqrt3\right]$ 上严格减，故在 $\left(0,2\right]$ 上严格减，取值范围为 $\left[8,+\infty\right)$（$s=2$ 时取 $8$，$s\to0$ 时趋于 $+\infty$）．
+
+所以 $\dfrac S{r_1r_2}\in\left(0,\dfrac{\sqrt3}4\right]$，$s=2$，即 $P$ 为短轴的端点时取最大值．
+
+\method{解法二（焦点三角形）}记 $\angle F_1PF_2=\theta$，由三角形的面积公式，$\dfrac S{r_1r_2}=\dfrac12\sin\theta$．
+
+由椭圆的定义，$r_1+r_2=4$；在 $\triangle PF_1F_2$ 中，由余弦定理，
+$$
+\cos\theta=\frac{\left(r_1+r_2\right)^2-2r_1r_2-4c^2}{2r_1r_2}=\frac6{r_1r_2}-1 .
+$$
+
+由基本不等式，$r_1r_2\leq\left(\dfrac{r_1+r_2}2\right)^2=4$，当且仅当 $r_1=r_2$，即 $P$ 为短轴的端点时取等号，故 $\cos\theta\geq\dfrac12$，$0<\theta\leq\dfrac\pi3$．
+
+由\mbox{结论~\ref{l8:coord}（1）}，$r_1r_2=4-\dfrac{x_0^2}4$ 随 $\left\lvert x_0\right\rvert$ 连续变化，$\left\lvert x_0\right\rvert\to2$ 时趋于 $3$，$\cos\theta$ 趋于 $1$，$\theta$ 取遍 $\left(0,\dfrac\pi3\right]$，$\sin\theta$ 取遍 $\left(0,\dfrac{\sqrt3}2\right]$．
+
+\result{所以 $\dfrac S{\left\lvert PF_1\right\rvert\cdot\left\lvert PF_2\right\rvert}$ 的取值范围是 $\left(0,\dfrac{\sqrt3}4\right]$．}
+\end{solution}
+
+\begin{remark}
+解法一由坐标形式将目标化为 $x_0$ 的函数，基本不等式的等号 $s=2\sqrt3$ 不在 $s$ 的范围内，改用函数的单调性；解法二将目标化为顶角的正弦，由基本不等式得到顶角的最大值．
+
+一般地，椭圆的焦点三角形的顶角在短轴的端点处最大，此时 $\cos\theta=1-2e^2$．
+\end{remark}
+
+\section{焦半径的角度形式与焦点弦}
+
+过焦点的弦称为\term{焦点弦}，它由两条方向相反的焦半径组成．
+
+\begin{conclusion}[焦半径的角度形式]\label{l8:polar}
+记射线 $F_1P$（或 $F_2P$、$FP$）与 $x$ 轴正方向所成的角为 $\theta$．
+\begin{points}
+\item 椭圆：$\left\lvert PF_1\right\rvert=\dfrac{b^2}{a-c\cos\theta}$，$\left\lvert PF_2\right\rvert=\dfrac{b^2}{a+c\cos\theta}$；过 $F_1$ 的焦点弦 $AB$ 满足 $\dfrac1{\left\lvert AF_1\right\rvert}+\dfrac1{\left\lvert BF_1\right\rvert}=\dfrac{2a}{b^2}$．
+\item 抛物线 $y^2=2px$：$\left\lvert PF\right\rvert=\dfrac p{1-\cos\theta}$；过焦点 $F$、倾斜角为 $\alpha$ 的焦点弦 $AB$ 满足 $\left\lvert AB\right\rvert=\dfrac{2p}{\sin^2\alpha}$．
+\item 双曲线：已知焦半径所在射线的方向时，在 $\triangle PF_1F_2$ 中由余弦定理与双曲线的定义列出关于该焦半径的一次方程．
+\end{points}
+\end{conclusion}
+
+\figurepair{\FigEllipseChord}{焦点弦由两条反向的焦半径组成}{\FigParabolaRadius}{抛物线的焦半径等于到准线的距离}
+
+\begin{derivation}
+设 $P$ 在椭圆上且不在 $x$ 轴上，射线 $F_1P$ 的方向角为 $\theta$，$\left\lvert PF_1\right\rvert=r$，则 $\left\lvert PF_2\right\rvert=2a-r$．
+
+在 $\triangle PF_1F_2$ 中，由余弦定理，
+$$
+\left(2a-r\right)^2=r^2+4c^2-4cr\cos\theta ,
+$$
+整理得 $r\left(a-c\cos\theta\right)=a^2-c^2=b^2$．
+
+$P$ 在 $x$ 轴上时，$\theta=0$ 或 $\pi$，$r=a+c$ 或 $a-c$，该式仍成立．
+
+以 $\theta+\pi$ 代替 $\theta$，得反向的焦半径 $r'=\dfrac{b^2}{a+c\cos\theta}$；两式取倒数后相加，得 $\dfrac1r+\dfrac1{r'}=\dfrac{2a}{b^2}$．
+
+对右焦点 $F_2$，在 $\triangle PF_1F_2$ 中对顶点 $F_2$ 应用余弦定理，作相同的计算，得 $\left\lvert PF_2\right\rvert=\dfrac{b^2}{a+c\cos\theta}$．
+
+对抛物线 $y^2=2px$，点 $P$ 到准线的距离为 $\dfrac p2+x_0$，而 $x_0=\dfrac p2+r\cos\theta$，由抛物线的定义，$r=p+r\cos\theta$，故 $r=\dfrac p{1-\cos\theta}$．
+
+以 $\theta+\pi$ 代替 $\theta$，得反向的焦半径 $\dfrac p{1+\cos\theta}$，两者之和为 $\dfrac{2p}{1-\cos^2\theta}=\dfrac{2p}{\sin^2\theta}$，$\sin^2\theta$ 等于直线 $AB$ 的倾斜角的正弦的平方．
+
+对双曲线，例如 $P$ 在右支上、射线 $F_1P$ 的方向角为 $\theta$ 时，由 $\left\lvert PF_2\right\rvert=r-2a$ 及余弦定理，$\left(r-2a\right)^2=r^2+4c^2-4cr\cos\theta$，得 $r=\dfrac{b^2}{c\cos\theta-a}$；其他情形由所在的支确定 $\left\lvert PF_2\right\rvert=r\pm2a$ 中的符号．
+\end{derivation}
+
+\begin{explanation}
+坐标形式与角度形式的取舍：条件给出点的横坐标、横坐标的范围或两条焦半径之和时，用坐标形式；条件给出角、斜率、平行或焦半径之比时，用角度形式，不求点的坐标．
+
+椭圆或抛物线的焦点弦被焦点分成的两段之比为 $\lambda$（$\lambda>1$）时，由角度形式，椭圆中 $\dfrac{a+c\cos\theta}{a-c\cos\theta}=\lambda$，即 $e\left\lvert\cos\theta\right\rvert=\dfrac{\lambda-1}{\lambda+1}$，其中 $\theta$ 为弦所在直线与焦点所在的对称轴所成的角；抛物线中同样有 $\left\lvert\cos\theta\right\rvert=\dfrac{\lambda-1}{\lambda+1}$（$e=1$）．
+
+由 $\left\lvert\cos\theta\right\rvert\leq1$，椭圆存在这样的焦点弦当且仅当 $e\geq\dfrac{\lambda-1}{\lambda+1}$．
+
+例如抛物线的焦点弦满足 $\left\lvert AF\right\rvert=2\left\lvert BF\right\rvert$ 时，$\cos\theta=\dfrac13$，$\sin^2\theta=\dfrac89$，弦长 $\dfrac{2p}{\sin^2\theta}=\dfrac{9p}4$．
+\end{explanation}
+
+\begin{attention}
+$\theta$ 是射线的方向角，取值于 $\left[0,2\pi\right)$；焦点弦的另一条焦半径以 $\theta+\pi$ 代入．
+
+两条焦半径分别以两个焦点为端点时，不能对同一焦点应用焦点弦的倒数和公式．
+\end{attention}
+
+\importance{2}
+% 题源ID：L08-MMS1-E06；类别：规范化整理；精确路径：素材/2024二模/03-2024长宁二模.pdf；题号：T10；范围：保留原题，补充仅在教师版出现的精确 TikZ 图，仅统一符号和排版．
+\begin{example}[2024长宁二模·T10][40mm][\aux{\FigFocalAngle}]
+已知抛物线 $\Gamma\colon y^2=4x$ 的焦点为 $F$，准线为 $l$，点 $M$ 在 $\Gamma$ 上，点 $N$ 在 $l$ 上，$MN\perp l$，$\angle NFM=30^\circ$，则点 $M$ 的横坐标为\blank{$\dfrac13$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$MN\perp l$，$M$ 在抛物线上}{由抛物线的定义，$\left\lvert MF\right\rvert=\left\lvert MN\right\rvert$，$\triangle MNF$ 为等腰三角形，底角为 $30^\circ$；由 $MN\parallel FK$ 得 $\angle NFK=30^\circ$，射线 $FM$ 的方向角为 $120^\circ$，可用焦半径的角度形式，也可在两个直角三角形中逐步求边．}
+\end{thinkmap}
+
+\begin{solution}
+$F\left(1,0\right)$，$l\colon x=-1$，记 $l$ 与 $x$ 轴的交点为 $K\left(-1,0\right)$，则 $\left\lvert FK\right\rvert=2$．
+
+抛物线、焦点与准线均关于 $x$ 轴对称，关于 $x$ 轴作对称变换不改变题设条件与点 $M$ 的横坐标，故不妨设 $M$ 在 $x$ 轴上方．
+
+由抛物线的定义，$\left\lvert MF\right\rvert=\left\lvert MN\right\rvert$；由等腰三角形的性质（等边对等角），$\angle MNF=\angle MFN=30^\circ$．
+
+$MN\perp l$，$FK\perp l$，由平面内垂直于同一条直线的两条直线互相平行，$MN\parallel FK$；$M$、$K$ 位于直线 $NF$ 的两侧，由两直线平行的性质（内错角相等），$\angle NFK=\angle MNF=30^\circ$．
+
+\method{解法一（几何法）}在 $\mathrm{Rt}\triangle NKF$ 中，由锐角三角函数的定义，$\left\lvert NF\right\rvert=\dfrac{\left\lvert FK\right\rvert}{\cos30^\circ}=\dfrac4{\sqrt3}$．
+
+在等腰三角形 $MNF$ 中，取底边 $NF$ 的中点 $H$，由等腰三角形的性质（三线合一），$MH\perp NF$，于是
+$$
+\left\lvert MN\right\rvert=\frac{\left\lvert NH\right\rvert}{\cos30^\circ}=\frac{2/\sqrt3}{\sqrt3/2}=\frac43 .
+$$
+
+\result{由\mbox{结论~\ref{l8:coord}（2）}，$x_M+1=\left\lvert MF\right\rvert=\left\lvert MN\right\rvert=\dfrac43$，所以 $x_M=\dfrac13$．}
+
+\method{解法二（焦半径的角度形式）}射线 $FN$ 在 $\angle MFK$ 的内部，$\angle MFK=\angle MFN+\angle NFK=60^\circ$，故射线 $FM$ 与 $x$ 轴正方向所成的角 $\theta=120^\circ$．
+
+由\mbox{结论~\ref{l8:polar}（2）}，$p=2$，
+$$
+\left\lvert MF\right\rvert=\frac p{1-\cos120^\circ}=\frac2{3/2}=\frac43 .
+$$
+
+\result{由\mbox{结论~\ref{l8:coord}（2）}，$x_M=\left\lvert MF\right\rvert-1=\dfrac13$．}
+\end{solution}
+
+\begin{remark}
+解法一在两个直角三角形中逐步求出 $\left\lvert NF\right\rvert$、$\left\lvert MN\right\rvert$；解法二将角的条件化为射线 $FM$ 的方向角，由角度形式一步求出焦半径．
+
+已知焦半径的方向时，宜用角度形式，无须求点的坐标．
+\end{remark}
+
+\importance{3}
+% 题源ID：L08-MMS1-E07；类别：规范化整理；精确路径：素材/2023二模/14-2023ÇàĈÖĥŝÄ£.pdf；题号：T11；范围：保留原题，仅统一符号和排版．
+\begin{example}[2023青浦二模·T11][46mm][\FigParallelRadii]
+已知椭圆 $C\colon\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>b>0$）的左、右焦点分别为 $F_1$、$F_2$，点 $M$、$N$ 在椭圆 $C$ 上．若 $F_1M\parallel F_2N$，且 $\left\lvert F_2N\right\rvert:\left\lvert F_2M\right\rvert:\left\lvert F_1M\right\rvert=1:2:3$，则椭圆 $C$ 的离心率为\blank{$\dfrac{\sqrt{10}}5$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 两条平行的焦半径 $F_1M$、$F_2N$ 分别以两个焦点为端点；由比值与椭圆的定义，$2a=\left\lvert F_1M\right\rvert+\left\lvert F_2M\right\rvert=5t$．
+\xtry 对 $F_1M$、$F_2N$ 用焦点弦的倒数和公式．
+\xstuck 倒数和公式要求两条焦半径以同一焦点为端点且方向相反；此处端点不同，两者同向还是反向也未确定．
+\xturn 由椭圆的中心对称性，$F_2N$ 关于原点的对称线段 $F_1N'$ 以 $F_1$ 为端点，且与 $\overrightarrow{F_2N}$ 反向；由长度 $t\neq3t$ 排除 $\overrightarrow{F_2N}$ 与 $\overrightarrow{F_1M}$ 反向的情形后，$MN'$ 是过 $F_1$ 的焦点弦．
+\xpath \map{$\frac1{3t}+\frac1t=\frac{2a}{b^2}=\frac{5t}{b^2}$\so$b^2=\frac{15}4t^2$，$a^2=\frac{25}4t^2$\so$e^2=\frac25$}
+\xcheck 不作对称时，以同一方向角 $\theta$ 的角度形式表示 $\left\lvert F_1M\right\rvert$、$\left\lvert F_2N\right\rvert$，取倒数相加，得同一方程．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $\left\lvert F_2N\right\rvert=t$，则 $\left\lvert F_2M\right\rvert=2t$，$\left\lvert F_1M\right\rvert=3t$．
+
+由椭圆的定义，$2a=\left\lvert F_1M\right\rvert+\left\lvert F_2M\right\rvert=5t$．
+
+\method{解法一（中心对称）}设 $N$ 关于原点 $O$ 的对称点为 $N'$，由椭圆的中心对称性，$N'$ 在椭圆上．
+
+$F_1$、$F_2$ 也关于原点对称，故
+$$
+\overrightarrow{F_1N'}=\overrightarrow{ON'}-\overrightarrow{OF_1}=-\overrightarrow{ON}+\overrightarrow{OF_2}=-\overrightarrow{F_2N} ,
+$$
+所以 $\left\lvert F_1N'\right\rvert=\left\lvert F_2N\right\rvert=t$，且 $\overrightarrow{F_1N'}$ 与 $\overrightarrow{F_2N}$ 反向．
+
+\centerfigure{\FigParallelSymmetric}{$F_2N$ 关于原点的对称线段为 $F_1N'$，$MN'$ 是焦点弦}
+
+若 $\overrightarrow{F_2N}$ 与 $\overrightarrow{F_1M}$ 反向，则 $\overrightarrow{F_1N'}$ 与 $\overrightarrow{F_1M}$ 同向．
+
+$F_1$ 在椭圆内部，以 $F_1$ 为端点的射线与椭圆只有一个交点，于是 $N'=M$，与 $\left\lvert F_1N'\right\rvert=t\neq3t=\left\lvert F_1M\right\rvert$ 矛盾．
+
+所以 $\overrightarrow{F_2N}$ 与 $\overrightarrow{F_1M}$ 同向，$\overrightarrow{F_1N'}$ 与 $\overrightarrow{F_1M}$ 反向，$MN'$ 是过 $F_1$ 的焦点弦．
+
+由\mbox{结论~\ref{l8:polar}（1）}中焦点弦的倒数和，$\dfrac1{\left\lvert F_1M\right\rvert}+\dfrac1{\left\lvert F_1N'\right\rvert}=\dfrac{2a}{b^2}$，即
+$$
+\frac1{3t}+\frac1t=\frac{5t}{b^2} .
+$$
+
+\method{解法二（焦半径的角度形式）}设射线 $F_1M$ 的方向角为 $\theta$，由\mbox{结论~\ref{l8:polar}（1）}，$\left\lvert F_1M\right\rvert=\dfrac{b^2}{a-c\cos\theta}$．
+
+若 $\overrightarrow{F_2N}$ 与 $\overrightarrow{F_1M}$ 反向，则射线 $F_2N$ 的方向角为 $\theta+\pi$，$\left\lvert F_2N\right\rvert=\dfrac{b^2}{a+c\cos\left(\theta+\pi\right)}=\dfrac{b^2}{a-c\cos\theta}=\left\lvert F_1M\right\rvert$，与 $t\neq3t$ 矛盾．
+
+所以二者同向，射线 $F_2N$ 的方向角也为 $\theta$，
+$$
+\left\lvert F_1M\right\rvert=\frac{b^2}{a-c\cos\theta},\qquad \left\lvert F_2N\right\rvert=\frac{b^2}{a+c\cos\theta} .
+$$
+
+两式取倒数后相加，消去 $\theta$，得 $\dfrac1{3t}+\dfrac1t=\dfrac{2a}{b^2}=\dfrac{5t}{b^2}$．
+
+两种解法得到同一方程，解得 $b^2=\dfrac{15}4t^2$．
+
+\result{又 $a^2=\dfrac{25}4t^2$，故 $c^2=a^2-b^2=\dfrac{10}4t^2$，$e^2=\dfrac{c^2}{a^2}=\dfrac25$，$e=\dfrac{\sqrt{10}}5$．}
+\end{solution}
+
+\begin{remark}
+解法一由中心对称将 $F_2N$ 移至 $F_1$，化为同一焦点的焦点弦，适用于两条焦半径分别属于两个焦点的情形；解法二不作对称，由同一方向角表示两条焦半径，取倒数相加消去 $\theta$．
+
+两种解法都须先由长度比排除两条焦半径反向的情形．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS1-E08；类别：原创；精确路径：—；题号：—；范围：抛物线焦点弦的长度与 △OAB 的面积由倾斜角表示，焦半径之比确定倾斜角；独立求解并验算．
+\begin{example}[][44mm]
+已知抛物线 $\Gamma\colon y^2=2px$（$p>0$）的焦点为 $F$，过 $F$ 的直线与 $\Gamma$ 交于 $A$、$B$ 两点，$O$ 为坐标原点．若 $\left\lvert AF\right\rvert=2\left\lvert BF\right\rvert$，且 $\triangle OAB$ 的面积为 $\dfrac{3\sqrt2}2$，则 $\left\lvert AB\right\rvert=$\blank{$\dfrac92$}．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{$\left\lvert AB\right\rvert$ 由 $p$ 与直线 $AB$ 的方向确定}\from\paths{\ok{角度形式：比值定 $\theta$，$\left\lvert AB\right\rvert=\frac{2p}{\sin^2\theta}$，面积定 $p$}（解法一）\\[2pt]\ok{坐标：$y_A=-2y_B$，$y_Ay_B=-p^2$}（解法二）\\[2pt]\no{设 $y=k\left(x-\frac p2\right)$ 联立}{$p$、$k$ 都未知，比例条件是两根的非对称式}}}
+\end{thinkmap}
+
+\begin{solution}
+$F\left(\dfrac p2,0\right)$，$\left\lvert OF\right\rvert=\dfrac p2$．
+
+\method{解法一（焦半径的角度形式）}设射线 $FA$ 与 $x$ 轴正方向所成的角为 $\theta$，则射线 $FB$ 的方向角为 $\theta+\pi$．
+
+由\mbox{结论~\ref{l8:polar}（2）}，$\left\lvert AF\right\rvert=\dfrac p{1-\cos\theta}$，$\left\lvert BF\right\rvert=\dfrac p{1+\cos\theta}$．
+
+由 $\left\lvert AF\right\rvert=2\left\lvert BF\right\rvert$，$1+\cos\theta=2\left(1-\cos\theta\right)$，得 $\cos\theta=\dfrac13$，$\sin^2\theta=\dfrac89$，$\sin\theta=\dfrac{2\sqrt2}3$（$\theta$ 与 $\theta+\pi$ 中取上半平面的一个，正弦值的绝对值相同）．
+
+所以 $\left\lvert AB\right\rvert=\left\lvert AF\right\rvert+\left\lvert BF\right\rvert=\dfrac{2p}{\sin^2\theta}=\dfrac{9p}4$．
+
+$O$ 到直线 $AB$ 的距离 $d=\left\lvert OF\right\rvert\sin\theta=\dfrac{\sqrt2p}3$，由三角形的面积公式，
+$$
+S_{\triangle OAB}=\frac12\cdot\frac{9p}4\cdot\frac{\sqrt2p}3=\frac{3\sqrt2p^2}8=\frac{3\sqrt2}2 ,
+$$
+得 $p=2$．
+
+\method{解法二（坐标法）}直线 $AB$ 不与 $x$ 轴平行，设为 $x=ty+\dfrac p2$，代入 $y^2=2px$，得 $y^2-2pty-p^2=0$，由韦达定理，$y_Ay_B=-p^2$．
+
+$A$、$F$、$B$ 共线，$F$ 在线段 $AB$ 上且 $y_F=0$，故 $\dfrac{\left\lvert AF\right\rvert}{\left\lvert BF\right\rvert}=\dfrac{\left\lvert y_A\right\rvert}{\left\lvert y_B\right\rvert}$，且 $y_A$、$y_B$ 异号，所以 $y_A=-2y_B$．
+
+于是 $-2y_B^2=-p^2$，$y_B^2=\dfrac{p^2}2$，$y_A^2=2p^2$，$x_A=\dfrac{y_A^2}{2p}=p$，$x_B=\dfrac p4$．
+
+由\mbox{结论~\ref{l8:coord}（2）}，$\left\lvert AB\right\rvert=\left(x_A+\dfrac p2\right)+\left(x_B+\dfrac p2\right)=\dfrac{9p}4$．
+
+由三角形的面积公式，$S_{\triangle OAB}=\dfrac12\left\lvert OF\right\rvert\cdot\left\lvert y_A-y_B\right\rvert=\dfrac12\cdot\dfrac p2\cdot\dfrac{3p}{\sqrt2}=\dfrac{3\sqrt2p^2}8=\dfrac{3\sqrt2}2$，得 $p=2$．
+
+\centerfigure{\FigFocalChordRatio}{$p=2$：$\left\lvert AF\right\rvert=2\left\lvert BF\right\rvert$ 时 $\cos\theta=\frac13$，$\left\lvert AB\right\rvert=\frac{2p}{\sin^2\theta}=\frac92$}
+
+\result{所以 $\left\lvert AB\right\rvert=\dfrac{9\cdot2}4=\dfrac92$．}
+\end{solution}
+
+\begin{remark}
+解法一由焦半径之比求出方向角，弦长与面积都是 $\theta$ 的函数；解法二以纵坐标之比表示焦半径之比，再由两根之积求出交点．
+
+一般地，过抛物线 $y^2=2px$ 的焦点、倾斜角为 $\alpha$ 的弦满足 $\left\lvert AB\right\rvert=\dfrac{2p}{\sin^2\alpha}$，$S_{\triangle OAB}=\dfrac{p^2}{2\sin\alpha}$．
+\end{remark}
+
+\importance{1}
+% 题源ID：L08-MMS1-E09；类别：规范化整理；精确路径：素材/2022二模/1438-长宁区高三二模（2022.06）.pdf；题号：T11；范围：保留原题（求渐近线方程），补充仅在教师版出现的精确 TikZ 图，仅统一符号和排版．
+\begin{example}[2022长宁二模·T11][44mm][\aux{\FigIsoscelesFocus}]
+已知双曲线 $C\colon\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的左、右焦点分别为 $F_1$、$F_2$，过 $F_2$ 且斜率为 $-\dfrac{\sqrt5}2$ 的直线与双曲线 $C$ 的左支交于点 $A$．若 $\left(\overrightarrow{F_1F_2}+\overrightarrow{F_1A}\right)\cdot\overrightarrow{F_2A}=0$，则双曲线 $C$ 的渐近线方程为\blank{$y=\pm2\sqrt2x$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\left(\overrightarrow{F_1F_2}+\overrightarrow{F_1A}\right)\cdot\overrightarrow{F_2A}=0$，且 $\overrightarrow{F_2A}=\overrightarrow{F_1A}-\overrightarrow{F_1F_2}$}{数量积化为 $\left\lvert F_1A\right\rvert^2-\left\lvert F_1F_2\right\rvert^2=0$，$\triangle AF_1F_2$ 是以 $F_1$ 为顶点的等腰三角形；焦半径 $AF_2$ 的方向由斜率确定，$\cos\angle AF_2F_1=\dfrac23$，由三线合一或余弦定理列 $a$、$c$ 的方程．}
+\end{thinkmap}
+
+\begin{solution}
+由向量的线性运算，$\overrightarrow{F_2A}=\overrightarrow{F_1A}-\overrightarrow{F_1F_2}$；由数量积的运算律，
+$$
+\left(\overrightarrow{F_1F_2}+\overrightarrow{F_1A}\right)\cdot\left(\overrightarrow{F_1A}-\overrightarrow{F_1F_2}\right)=\left\lvert\overrightarrow{F_1A}\right\rvert^2-\left\lvert\overrightarrow{F_1F_2}\right\rvert^2=0 ,
+$$
+故 $\left\lvert F_1A\right\rvert=\left\lvert F_1F_2\right\rvert=2c$．
+
+$A$ 在左支上，由双曲线的定义，$\left\lvert AF_2\right\rvert=\left\lvert AF_1\right\rvert+2a=2c+2a$．
+
+$A$ 在左支上，横坐标小于 $c$；直线 $AF_2$ 的斜率为负，故 $A$ 位于 $F_2$ 的左上方，$\angle AF_2F_1$ 是锐角，且 $\tan\angle AF_2F_1=\dfrac{\sqrt5}2$．
+
+由同角三角函数的基本关系，$\cos\angle AF_2F_1=\dfrac1{\sqrt{1+\frac54}}=\dfrac23$．
+
+\method{解法一（三线合一）}取底边 $AF_2$ 的中点 $H$，由等腰三角形的性质（三线合一），$F_1H\perp AF_2$，$\left\lvert HF_2\right\rvert=c+a$．
+
+在 $\mathrm{Rt}\triangle F_1HF_2$ 中，由锐角三角函数的定义，
+$$
+\cos\angle AF_2F_1=\frac{\left\lvert HF_2\right\rvert}{\left\lvert F_1F_2\right\rvert}=\frac{c+a}{2c}=\frac23 ,
+$$
+得 $c=3a$．
+
+\method{解法二（余弦定理）}以焦半径 $r=\left\lvert AF_2\right\rvert$ 为未知量，由双曲线的定义，$\left\lvert AF_1\right\rvert=r-2a$．
+
+在 $\triangle AF_1F_2$ 中，由余弦定理，
+$$
+\left(r-2a\right)^2=r^2+4c^2-2\cdot r\cdot2c\cdot\frac23 ,
+$$
+整理得 $r=\dfrac{3\left(c^2-a^2\right)}{2c-3a}$．
+
+又 $r=2c+2a$，于是 $\left(2c+2a\right)\left(2c-3a\right)=3\left(c-a\right)\left(c+a\right)$，约去 $c+a$，得 $2\left(2c-3a\right)=3\left(c-a\right)$，即 $c=3a$．
+
+于是 $b^2=c^2-a^2=8a^2$，$\dfrac ba=2\sqrt2$．
+
+满足条件的双曲线存在：取 $a=1$，$c=3$，直线 $y=-\dfrac{\sqrt5}2\left(x-3\right)$ 与 $x^2-\dfrac{y^2}8=1$ 联立，得 $27x^2+30x-77=0$，左支上的交点为 $A\left(-\dfrac73,\dfrac{8\sqrt5}3\right)$，$\left\lvert F_1A\right\rvert=\sqrt{\dfrac49+\dfrac{320}9}=6=\left\lvert F_1F_2\right\rvert$，题设条件成立；一般的 $a$ 由各点坐标同乘以 $a$ 得到．
+
+\result{所以双曲线 $C$ 的渐近线方程为 $y=\pm2\sqrt2x$．}
+\end{solution}
+
+\begin{remark}
+对任意向量 $\vec u$、$\vec v$，$\left(\vec u+\vec v\right)\cdot\left(\vec u-\vec v\right)=\left\lvert\vec u\right\rvert^2-\left\lvert\vec v\right\rvert^2$，以一点为起点的两个向量之和与差的数量积为零，等价于两向量的模相等．
+
+解法一由等腰三角形的三线合一得到底角的余弦，运算最少；解法二由余弦定理与定义求出焦半径 $\left\lvert AF_2\right\rvert$ 关于 $a$、$c$ 的表达式，不依赖等腰条件，与\mbox{结论~\ref{l8:polar}（3）}的方法一致．
+\end{remark}
+
+\section{离心率的值与范围}
+
+\begin{conclusion}[离心率]\label{l8:ecc}
+\begin{points}
+\item 求离心率的值：由几何条件列出关于 $a$、$b$、$c$ 的等式，由 $a$、$b$、$c$ 的关系消去 $b$，得到关于 $a$、$c$ 的\term{齐次方程}，两边同除以 $a$ 的最高次幂，化为关于 $e$ 的方程．
+\item 椭圆上的点到中心的距离取遍 $\left[b,a\right]$；双曲线上的点到中心的距离取遍 $\left[a,+\infty\right)$．
+\item 过双曲线左焦点 $F_1$ 的直线与右支有公共点，当且仅当该直线的斜率存在且 $\left\lvert k\right\rvert<\dfrac ba$；此时直线与左、右两支各有一个公共点．过右焦点 $F_2$ 的直线与左支的情形相同．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+设 $P\left(x_0,y_0\right)$ 在椭圆上，则 $\left\lvert OP\right\rvert^2=x_0^2+b^2-\dfrac{b^2}{a^2}x_0^2=b^2+e^2x_0^2$，由 $0\leq x_0^2\leq a^2$ 得 $b\leq\left\lvert OP\right\rvert\leq a$；设 $P$ 在双曲线上，则 $\left\lvert OP\right\rvert^2=x_0^2+\dfrac{b^2}{a^2}x_0^2-b^2=e^2x_0^2-b^2$，由 $x_0^2\geq a^2$ 得 $\left\lvert OP\right\rvert\geq a$．
+
+设过 $F_1\left(-c,0\right)$ 的直线为 $y=k\left(x+c\right)$，代入 $b^2x^2-a^2y^2=a^2b^2$，得
+$$
+\left(b^2-a^2k^2\right)x^2-2a^2ck^2x-a^2\left(c^2k^2+b^2\right)=0 .
+$$
+当 $b^2-a^2k^2>0$ 时，由韦达定理，两根之积为负，直线与左、右两支各有一个交点；当 $b^2-a^2k^2<0$ 时，两根之积为正、两根之和为负，实根均为负数；当 $b^2-a^2k^2=0$ 时，方程为一次方程，其根为负数．
+
+后两种情形下直线与右支没有交点．
+
+斜率不存在的直线 $x=-c$ 与右支也没有交点．
+
+由双曲线关于 $y$ 轴的对称性，得过右焦点的直线的情形．
+\end{derivation}
+
+\begin{explanation}
+求离心率的取值范围，须由曲线上点的位置或直线与曲线的位置关系建立关于 $a$、$b$、$c$ 的不等式；“曲线上存在点满足某条件”化为“某个量的取值范围包含给定的值”．
+\end{explanation}
+
+\begin{attention}
+所得的范围须与 $0<e<1$（椭圆）或 $e>1$（双曲线）取交集．
+
+不等式能否取等号，由对应的点或直线能否取到确定：椭圆上存在点 $P$ 使 $PF_1\perp PF_2$ 当且仅当 $c\geq b$，$c=b$ 时 $P$ 为短轴的端点，$e=\dfrac{\sqrt2}2$ 可取；过左焦点的直线与右支相交要求 $\left\lvert k\right\rvert<\dfrac ba$，$\left\lvert k\right\rvert=\dfrac ba$ 的直线只与左支有一个公共点，等号不能取．
+\end{attention}
+
+\importance{2}
+% 题源ID：L08-MMS1-E10；类别：规范化整理；精确路径：素材/2025一模/05-2025虹口一模.pdf；题号：T10；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025虹口一模·T10][52mm][\aux{\FigCofocalParabola}]
+已知双曲线 $C_1\colon\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的左、右焦点分别为 $F_1$、$F_2$，以 $F_2$ 为焦点的抛物线 $C_2\colon y^2=2px$（$p>0$）与双曲线 $C_1$ 在第一象限交于点 $P$．若 $\angle PF_1F_2=\dfrac\pi4$，则双曲线 $C_1$ 的离心率为\blank{$\sqrt2+1$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：抛物线以双曲线的右焦点 $F_2$ 为焦点}{$\dfrac p2=c$，准线 $x=-c$ 经过 $F_1$，$\left\lvert PF_2\right\rvert$ 化为 $P$ 到准线的距离；$\angle PF_1F_2=\dfrac\pi4$ 又给出直线 $F_1P\colon y=x+c$，与抛物线联立可求 $P$．两条焦半径求出后，由双曲线的定义得 $e$．}
+\end{thinkmap}
+
+\begin{solution}
+设 $F_1\left(-c,0\right)$，$F_2\left(c,0\right)$．
+
+抛物线的焦点为 $F_2$，故 $\dfrac p2=c$，$C_2\colon y^2=4cx$，准线为 $x=-c$，经过 $F_1$．
+
+\method{解法一（几何法）}过 $P$ 作准线的垂线，垂足为 $H$，由抛物线的定义，$\left\lvert PF_2\right\rvert=\left\lvert PH\right\rvert$．
+
+由 $PH\parallel F_1F_2$ 及两直线平行的性质（内错角相等），$\angle F_1PH=\angle PF_1F_2=\dfrac\pi4$．
+
+在 $\mathrm{Rt}\triangle PHF_1$ 中，由锐角三角函数的定义，$\left\lvert PH\right\rvert=\left\lvert PF_1\right\rvert\cos\dfrac\pi4$，即 $\left\lvert PF_2\right\rvert=\dfrac{\sqrt2}2\left\lvert PF_1\right\rvert$．
+
+记 $\left\lvert PF_1\right\rvert=m$．
+
+在 $\triangle PF_1F_2$ 中，由余弦定理，
+$$
+\frac{m^2}2=m^2+4c^2-2\sqrt2cm ,
+$$
+即 $\left(m-2\sqrt2c\right)^2=0$，故 $m=2\sqrt2c$，$\left\lvert PF_2\right\rvert=2c$．
+
+\method{解法二（坐标法）}$P$ 在第一象限且 $\angle PF_1F_2=\dfrac\pi4$，直线 $F_1P$ 的斜率为 $1$，方程为 $y=x+c$．
+
+代入 $y^2=4cx$，得 $\left(x+c\right)^2=4cx$，即 $\left(x-c\right)^2=0$，所以 $P\left(c,2c\right)$．
+
+于是 $PF_2\perp x$ 轴，$\left\lvert PF_2\right\rvert=2c$；由勾股定理，$\left\lvert PF_1\right\rvert=\sqrt{4c^2+4c^2}=2\sqrt2c$．
+
+$P$ 在双曲线的右支上，由双曲线的定义，$2a=\left\lvert PF_1\right\rvert-\left\lvert PF_2\right\rvert=\left(2\sqrt2-2\right)c$，所以
+$$
+e=\frac ca=\frac1{\sqrt2-1}=\sqrt2+1 .
+$$
+
+\result{故双曲线 $C_1$ 的离心率为 $\sqrt2+1$．}
+\end{solution}
+
+\begin{remark}
+抛物线与双曲线共焦点时，抛物线的准线经过双曲线的另一个焦点，$\left\lvert PF_2\right\rvert$ 化为点 $P$ 到准线的距离．
+
+解法一在直角三角形与焦点三角形中求两条焦半径；解法二由角的条件写出直线 $F_1P$ 的方程，与抛物线联立，所得重根表明 $F_1P$ 与抛物线相切，$P$ 的坐标随之确定，计算量更小．
+\end{remark}
+
+\importance{3}
+% 题源ID：L08-MMS1-E11；类别：规范化整理；精确路径：素材/2025二模/06-2025普陀二模.pdf；题号：T15；范围：保留原选择题与四个选项，补充仅在教师版出现的精确 TikZ 图，仅统一符号和排版．
+\begin{example}[2025普陀二模·T15][36mm][\aux{\FigTangentAsymptote}]
+设 $a>0$，$b>0$，点 $M\left(x_0,y_0\right)$，$O$ 是坐标原点，$\left\lvert OM\right\rvert=a$，$F$ 是双曲线 $\Gamma\colon\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ 的左焦点．若直线 $l\colon x_0x+y_0y=a^2$ 经过点 $F$，且与双曲线 $\Gamma$ 的右支在第一象限内交于点 $P$，则双曲线 $\Gamma$ 的离心率的一个可能的值是\choice{$\mathrm D$}
+\begin{choices}
+\task $\dfrac{\sqrt5}2$
+\task $\dfrac{\sqrt6}2$
+\task $\dfrac{\sqrt7}2$
+\task $\dfrac{\sqrt{11}}2$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $\left\lvert OM\right\rvert=a$，$l\colon x_0x+y_0y=a^2$ 是圆 $x^2+y^2=a^2$ 在 $M$ 处的切线，且过左焦点 $F$；所求为离心率满足的不等式．
+\xtry 联立 $l$ 与 $\Gamma$，由交点位于第一象限列不等式．
+\xstuck 方程含 $x_0$、$y_0$、$a$、$b$，判别式与根的符号的讨论繁．
+\xturn 过左焦点的直线与右支是否相交，只取决于其斜率与渐近线斜率的比较（\mbox{结论~\ref{l8:ecc}（3）}），先求 $l$ 的斜率．
+\xpath \map{$\frac ab<\frac ba$\from\need{$k=\frac ab$\from\need{$x_0=-\frac{a^2}c$（$F\in l$）\\$y_0=\frac{ab}c$（$x_0^2+y_0^2=a^2$，$k>0$）}\\[2pt]$\left\lvert k\right\rvert<\frac ba$（与右支相交）}}
+\xcheck 得 $e>\sqrt2$；四个选项中只有 $\dfrac{\sqrt{11}}2$ 满足，且此时交点的纵坐标为正，位于第一象限．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$F\left(-c,0\right)$ 在 $l$ 上，故 $-cx_0=a^2$，$x_0=-\dfrac{a^2}c$．
+
+由 $x_0^2+y_0^2=a^2$，得 $y_0^2=a^2-\dfrac{a^4}{c^2}=\dfrac{a^2b^2}{c^2}$．
+
+$P$ 在第一象限，$F$ 在 $x$ 轴的负半轴上，所以直线 $l$ 的斜率为正．
+
+$l$ 的斜率为 $-\dfrac{x_0}{y_0}=\dfrac{a^2}{cy_0}$，故 $y_0>0$，$y_0=\dfrac{ab}c$，斜率 $k=\dfrac ab$．
+
+由\mbox{结论~\ref{l8:ecc}（3）}，过左焦点的直线与右支有公共点，当且仅当其斜率的绝对值小于 $\dfrac ba$；此时该公共点的横坐标为正，纵坐标 $k\left(x+c\right)>0$，位于第一象限．
+
+所以 $\dfrac ab<\dfrac ba$，即 $b^2>a^2$，$c^2-a^2>a^2$，$e^2>2$，$e>\sqrt2$．
+
+四个选项中，$\left(\dfrac{\sqrt5}2\right)^2$、$\left(\dfrac{\sqrt6}2\right)^2$、$\left(\dfrac{\sqrt7}2\right)^2$ 均小于 $2$，只有 $\left(\dfrac{\sqrt{11}}2\right)^2=\dfrac{11}4>2$．
+
+\result{选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+$x_0x+y_0y=a^2$ 是圆 $x^2+y^2=a^2$ 在点 $M$ 处的切线，$l$ 即由左焦点向该圆所作的切线，切线长为 $b$，斜率为 $\dfrac ab$．
+
+不等关系来自位置条件“直线与右支相交”，即直线的斜率与渐近线的斜率比较．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS1-E12；类别：规范化整理；精确路径：素材/2022二模/1440-浦东新区高三二模（2022.06）.pdf；题号：T10；范围：保留原题，仅统一符号和排版．
+\begin{example}[2022浦东二模·T10][36mm]
+已知双曲线 $\dfrac{x^2}4-\dfrac{y^2}{b^2}=1$（$b>0$）的右焦点为 $F$．若双曲线上存在关于原点 $O$ 对称的两点 $P$、$Q$，使 $\overrightarrow{FP}\cdot\overrightarrow{FQ}=4$，则 $b$ 的取值范围为\blank{$\left[2,+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$P$、$Q$ 关于原点对称，$O$ 是 $PQ$ 的中点}{由极化恒等式，$\overrightarrow{FP}\cdot\overrightarrow{FQ}=\left\lvert OF\right\rvert^2-\left\lvert OP\right\rvert^2$，条件化为 $\left\lvert OP\right\rvert=b$；坐标运算得同一条件 $x_0^2+y_0^2=b^2$．}
+
+\map{\goal{要判断 $P$ 是否存在}\from$\left\lvert OP\right\rvert=b$ 可取到\from$\left\lvert OP\right\rvert$ 取遍 $\left[2,+\infty\right)$}
+\end{thinkmap}
+
+\begin{solution}
+$a=2$，$c^2=4+b^2$，$F\left(c,0\right)$．
+
+\method{解法一（极化恒等式）}$O$ 是线段 $PQ$ 的中点，由向量的线性运算，$\overrightarrow{FP}+\overrightarrow{FQ}=2\overrightarrow{FO}$，$\overrightarrow{FP}-\overrightarrow{FQ}=\overrightarrow{QP}=2\overrightarrow{OP}$．
+
+由极化恒等式，
+$$
+\overrightarrow{FP}\cdot\overrightarrow{FQ}=\frac14\left[\left(2\overrightarrow{FO}\right)^2-\left(2\overrightarrow{OP}\right)^2\right]=\left\lvert OF\right\rvert^2-\left\lvert OP\right\rvert^2=c^2-\left\lvert OP\right\rvert^2 .
+$$
+条件化为 $\left\lvert OP\right\rvert^2=c^2-4=b^2$，即 $\left\lvert OP\right\rvert=b$．
+
+\centerfigure{\FigPolarHyperbola}{$\overrightarrow{FP}\cdot\overrightarrow{FQ}=\left\lvert OF\right\rvert^2-\left\lvert OP\right\rvert^2$，$P$ 在圆 $x^2+y^2=b^2$ 上（$b=3$）}
+
+由\mbox{结论~\ref{l8:ecc}（2）}，双曲线上的点到中心的距离取遍 $\left[2,+\infty\right)$．
+
+所以满足条件的点 $P$ 存在（此时 $Q$ 为 $P$ 关于 $O$ 的对称点，在双曲线上且异于 $P$），当且仅当 $b\geq2$．
+
+\method{解法二（坐标法）}设 $P\left(x_0,y_0\right)$，则 $Q\left(-x_0,-y_0\right)$．
+
+由数量积的坐标运算，
+$$
+\overrightarrow{FP}\cdot\overrightarrow{FQ}=\left(x_0-c\right)\left(-x_0-c\right)+y_0\cdot\left(-y_0\right)=c^2-x_0^2-y_0^2=4 ,
+$$
+即 $x_0^2+y_0^2=b^2$．
+
+又 $x_0^2=4+\dfrac{4y_0^2}{b^2}$，代入得
+$$
+y_0^2\left(1+\frac4{b^2}\right)=b^2-4 .
+$$
+
+该方程有实数解 $y_0$ 当且仅当 $b^2-4\geq0$，此时由 $x_0^2=4+\dfrac{4y_0^2}{b^2}$ 得到双曲线上的点 $P$，$Q\left(-x_0,-y_0\right)$ 也在双曲线上且异于 $P$．
+
+所以 $b\geq2$．
+
+\result{因此 $b$ 的取值范围为 $\left[2,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+对椭圆作同样的处理：由极化恒等式，$\overrightarrow{PF_1}\cdot\overrightarrow{PF_2}=\left\lvert OP\right\rvert^2-c^2$，椭圆上存在点 $P$ 使 $PF_1\perp PF_2$，当且仅当 $c\in\left[b,a\right]$，即 $e\geq\dfrac{\sqrt2}2$．
+\end{remark}

@@ -1,0 +1,48 @@
+% mms-article.sty -- the page of a single document: one lesson handout or one
+% homework sheet (ctexart). Loaded by mms.sty; never load it directly.
+%
+%   \maketitle                        the title block from \MMSSetup
+%   \begin{preface}[width]{figure}{caption} text \end{preface}
+%                                     a short preface beside a figure
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mms-article}[2026/12/06 MMS single document]
+
+\renewcommand{\mms@headleft}{MMS\enspace\mms@series\quad\mms@number\enspace\mms@short}
+\ifmms@bound
+  \fancyfoot{}
+\else
+  \fancyfoot[C]{\small\mmsSans\color{mmsMuted}\thepage\,/\,\pageref{LastPage}}
+\fi
+\fancypagestyle{plain}{}
+% The PDF title takes the short title, which carries no mathematics.
+\AtBeginDocument{\hypersetup{pdftitle={\mms@class\ \mms@number\ \mms@short\ \mms@edition},pdfauthor={Mareate}}}
+
+\RenewDocumentCommand{\maketitle}{}{%
+  \thispagestyle{fancy}%
+  \mms@titleblock{\mms@number}{\mms@title}%
+    {\mms@class\mms@dot\mms@edition\mms@dot\mms@term\mms@series}}
+
+% The preface of a lesson: two or three paragraphs on the left, a figure of
+% the lesson's main line on the right; no tint, a hairline below.
+\newsavebox{\mms@prefacefig}
+\newlength{\mms@prefacewidth}
+\NewDocumentEnvironment{preface}{O{.37\linewidth} m m +b}{%
+  \par\noindent
+  {\mmsSansBold\fontsize{12}{16}\selectfont\color{mmsMain}前言}\hspace{.7em}%
+  {\color{mmsAccent}\rule[.3em]{14mm}{.7pt}}\par\nobreak\vspace{4pt}%
+  \setlength{\mms@prefacewidth}{#1}\sbox{\mms@prefacefig}{#2}%
+  \noindent
+  \begin{minipage}[c]{\dimexpr\linewidth-\mms@prefacewidth-6mm\relax}%
+    \setlength{\parindent}{2em}\setlength{\parskip}{3pt plus 1pt}%
+    \indent #4\par
+  \end{minipage}\hfill
+  \begin{minipage}[c]{\mms@prefacewidth}\centering
+    \ifdim\wd\mms@prefacefig>\mms@prefacewidth\relax
+      \resizebox{\mms@prefacewidth}{!}{\usebox{\mms@prefacefig}}%
+    \else\usebox{\mms@prefacefig}\fi\par
+    \vspace{3pt}{\small\color{mmsMuted}#3\par}%
+  \end{minipage}\par
+  \nointerlineskip\vspace{7pt}%
+  \noindent{\color{mmsRule}\rule{\linewidth}{.4pt}}\par
+  \vspace{2pt}}{}
+\endinput

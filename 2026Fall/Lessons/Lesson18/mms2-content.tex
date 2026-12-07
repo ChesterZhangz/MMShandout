@@ -1,0 +1,711 @@
+% 第十八课 导数的本质与凹凸性（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见 Lessons/Lesson18/SOURCES.md，验算见 checks/verify_mms2.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+
+\maketitle
+
+\section{平均变化率与瞬时变化率}
+
+函数 $y=f\left(x\right)$ 从 $x_0$ 到 $x_0+\Delta x$ 的\term{平均变化率} $\dfrac{\Delta y}{\Delta x}=\dfrac{f\left(x_0+\Delta x\right)-f\left(x_0\right)}{\Delta x}$ 是割线的斜率．$\Delta x\to0$ 时平均变化率的极限称为 $f\left(x\right)$ 在 $x=x_0$ 处的\term{导数}（瞬时变化率），记作 $f'\left(x_0\right)$．
+
+\centerfigure{\FigLxviiiSecant}{割线 $PQ$ 的斜率为平均变化率；$Q$ 沿曲线趋于 $P$ 时，割线的极限位置为切线}
+
+\begin{conclusion}[导数的定义与意义]\label{c18b:def}
+\begin{points}
+\item $f'\left(x_0\right)=\lim\limits_{\Delta x\to0}\dfrac{f\left(x_0+\Delta x\right)-f\left(x_0\right)}{\Delta x}$；若 $f'\left(x_0\right)$ 存在，$k$ 为非零常数，则 $\lim\limits_{\Delta x\to0}\dfrac{f\left(x_0+k\Delta x\right)-f\left(x_0\right)}{\Delta x}=kf'\left(x_0\right)$．
+\item 几何意义：$f'\left(x_0\right)$ 是曲线 $y=f\left(x\right)$ 在点 $\left(x_0,f\left(x_0\right)\right)$ 处切线的斜率．物理意义：位移 $s\left(t\right)$ 的导数 $s'\left(t\right)$ 为瞬时速度；量 $Q\left(t\right)$ 的导数 $Q'\left(t\right)$ 为 $Q$ 随时间的瞬时变化率．
+\item 若 $V\left(t\right)=F\left(h\left(t\right)\right)$，则 $V'\left(t\right)=F'\left(h\left(t\right)\right)\cdot h'\left(t\right)$．
+\item 若 $f\left(x\right)$ 是偶函数（奇函数），则 $f'\left(x\right)$ 是奇函数（偶函数）；若 $f\left(a+x\right)+f\left(a-x\right)=2b$ 对一切 $x$ 成立，则 $f'\left(a+x\right)=f'\left(a-x\right)$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c18b:def}（1）}：令 $h=k\Delta x$，则 $\dfrac{f\left(x_0+k\Delta x\right)-f\left(x_0\right)}{\Delta x}=k\cdot\dfrac{f\left(x_0+h\right)-f\left(x_0\right)}h\to kf'\left(x_0\right)$．
+
+\mbox{结论~\ref{c18b:def}（3）}：$\dfrac{\Delta V}{\Delta t}=\dfrac{\Delta F}{\Delta h}\cdot\dfrac{\Delta h}{\Delta t}$，令 $\Delta t\to0$ 即得，此为复合函数的求导法则．
+
+\mbox{结论~\ref{c18b:def}（4）}：对恒等式两边求导，由 $f\left(-x\right)=f\left(x\right)$ 得 $-f'\left(-x\right)=f'\left(x\right)$；由 $f\left(a+x\right)+f\left(a-x\right)=2b$ 得 $f'\left(a+x\right)-f'\left(a-x\right)=0$．
+\end{derivation}
+
+\begin{explanation}
+由导数的定义求极限：将所求极限化为 $\dfrac{f\left(x_0+u\right)-f\left(x_0\right)}u$（$u\to0$）与常数的乘积或若干项的和．
+
+瞬时变化率问题：写出所求量与时间的函数关系（或与中间变量的关系），对时间求导．
+\end{explanation}
+
+\begin{attention}
+分子中两个函数值的自变量之差须与分母一致，例如 $\lim\limits_{\Delta x\to0}\dfrac{f\left(x_0+\Delta x\right)-f\left(x_0-\Delta x\right)}{\Delta x}=2f'\left(x_0\right)$．
+\end{attention}
+
+\importance{2}
+% 题源ID：L18-MMS2-E01；类别：原创；精确路径：—；题号：—；范围：由导数的定义判断四种差商极限的值．
+\begin{example}[][36mm]
+设函数 $y=f\left(x\right)$ 在 $x=1$ 处可导，且 $f'\left(1\right)=2$．下列四个极限中，值等于 $4$ 的个数为\choice{$\mathrm B$}
+\begin{statements}
+\item $\lim\limits_{\Delta x\to0}\frac{f\left(1+2\Delta x\right)-f\left(1\right)}{\Delta x}$；
+\item $\lim\limits_{\Delta x\to0}\frac{f\left(1+\Delta x\right)-f\left(1-\Delta x\right)}{\Delta x}$；
+\item $\lim\limits_{\Delta x\to0}\frac{f\left(1+\Delta x\right)-f\left(1\right)}{\left(1+\Delta x\right)^2-1}$；
+\item $\lim\limits_{\Delta x\to0}\frac{f\left(1-\Delta x\right)-f\left(1\right)}{2\Delta x}$．
+\end{statements}
+\begin{choices}
+\task $1$
+\task $2$
+\task $3$
+\task $4$
+\end{choices}
+\end{example}
+
+\begin{solution}
+由导数的定义与\mbox{结论~\ref{c18b:def}（1）}，逐个化为 $\dfrac{f\left(1+u\right)-f\left(1\right)}u$（$u\to0$）的形式．
+\begin{statements}
+\item 极限为 $2f'\left(1\right)=4$．
+\item $\dfrac{f\left(1+\Delta x\right)-f\left(1-\Delta x\right)}{\Delta x}=\dfrac{f\left(1+\Delta x\right)-f\left(1\right)}{\Delta x}+\dfrac{f\left(1-\Delta x\right)-f\left(1\right)}{-\Delta x}$，极限为 $f'\left(1\right)+f'\left(1\right)=4$．
+\item $\left(1+\Delta x\right)^2-1=\Delta x\left(2+\Delta x\right)$，原式 $=\dfrac{f\left(1+\Delta x\right)-f\left(1\right)}{\Delta x}\cdot\dfrac1{2+\Delta x}$，极限为 $\dfrac{f'\left(1\right)}2=1$．
+\item $\dfrac{f\left(1-\Delta x\right)-f\left(1\right)}{2\Delta x}=-\dfrac12\cdot\dfrac{f\left(1-\Delta x\right)-f\left(1\right)}{-\Delta x}$，极限为 $-\dfrac12f'\left(1\right)=-1$．
+\end{statements}
+
+\result{值等于 $4$ 的有①②，共 $2$ 个，选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+③的分母是函数 $y=x^2$ 的增量，结果为 $\dfrac{f'\left(1\right)}{\left(x^2\right)'\big|_{x=1}}$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L18-MMS2-E02；类别：原题；精确路径：素材/2024二模/11-2024ÇàĈÖĥŝÄ£.pdf（卷头：上海市青浦区2024届高三二模数学试卷）；题号：T11；范围：保留原题与原题图的数据，题图按原图重绘；原卷答案 $\frac{40}{3\pi}$．
+\begin{example}[2024青浦二模·T11][40mm][\FigLxviiiCup]
+如图，某酒杯上半部分的形状为倒立的圆锥，杯深 $8\,\mathrm{cm}$，上口宽 $6\,\mathrm{cm}$，若以 $30\,\mathrm{cm^3/s}$ 的速度匀速往杯中注水，当水深为 $4\,\mathrm{cm}$ 时，酒杯中水升高的瞬时变化率 $v=$\blank{$\dfrac{40}{3\pi}$}$\mathrm{cm/s}$．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：体积随时间匀速增加，所求是水深关于时间的瞬时变化率}{由相似三角形得 $V=\dfrac{3\pi}{64}h^3$，又 $V=30t$；求出 $h\left(t\right)$ 再求导（解法一），或两边对 $t$ 求导得 $\dfrac{9\pi}{64}h^2\cdot h'\left(t\right)=30$（解法二）．}
+\end{thinkmap}
+
+\begin{solution}
+设注水 $t\,\mathrm s$ 时水深为 $h\,\mathrm{cm}$，水面半径为 $r\,\mathrm{cm}$．
+
+由相似三角形，$\dfrac rh=\dfrac38$，水的体积 $V=\dfrac13\pi r^2h=\dfrac{3\pi}{64}h^3$；又 $V=30t$．
+
+\method{解法一（求出函数再求导）}$h\left(t\right)=\left(\dfrac{640t}\pi\right)^{\frac13}$，$h'\left(t\right)=\dfrac13\left(\dfrac{640}\pi\right)^{\frac13}t^{-\frac23}=\dfrac{h\left(t\right)}{3t}$．
+
+$h=4$ 时 $V=3\pi$，$t=\dfrac\pi{10}$．
+
+\result{所以 $v=h'\left(t\right)=\dfrac4{3\cdot\frac\pi{10}}=\dfrac{40}{3\pi}$．}
+
+\method{解法二（复合函数求导）}由 $\dfrac{3\pi}{64}h^3\left(t\right)=30t$，两边对 $t$ 求导，由\mbox{结论~\ref{c18b:def}（3）}，$\dfrac{9\pi}{64}h^2\left(t\right)\cdot h'\left(t\right)=30$．
+
+$h=4$ 时 $\dfrac{9\pi}4h'\left(t\right)=30$．
+
+\result{所以 $v=h'\left(t\right)=\dfrac{40}{3\pi}$．}
+\end{solution}
+
+\begin{remark}
+解法二不必解出 $h\left(t\right)$．
+
+$V'\left(h\right)=\dfrac{9\pi}{64}h^2=\pi r^2$ 为水面面积，故 $h'\left(t\right)=\dfrac{30}{\pi r^2}$：水面越大，水面升高越慢．
+
+$h=4$ 时 $r=\dfrac32$，与上面的结果一致．
+\end{remark}
+
+\importance{2}
+% 题源ID：L18-MMS2-E03；类别：规范化整理；精确路径：素材/2024二模/16-2024奉贤二模.pdf；题号：T21（3）；范围：保留题设与第（3）问，删去第（1）（2）问；“试判断……请说明理由”改为“判断……说明理由”．
+\begin{example}[2024奉贤二模·T21（3）][60mm]
+已知定义域为 $\R$ 的函数 $y=f\left(x\right)$，其图像是连续的曲线，且存在定义域也为 $\R$ 的导函数 $y=f'\left(x\right)$．若函数 $y=f\left(x\right)$ 是奇函数，且满足 $f\left(x\right)+f\left(2-x\right)=3$，判断 $f'\left(x+2\right)=f'\left(2-x\right)$ 对任意的实数 $x$ 是否恒成立，并说明理由．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $f\left(x\right)$ 没有解析式，只知是奇函数且 $f\left(x\right)+f\left(2-x\right)=3$；所问是导函数的关系 $f'\left(x+2\right)=f'\left(2-x\right)$．
+\xtry 求出 $f\left(x\right)$ 的解析式再求导．
+\xstuck 满足条件的函数不唯一，如 $\dfrac32x$ 与 $\dfrac32x+\dfrac3{10}\sin\pi x$，解析式求不出．
+\xturn 对两个恒等式两边求导，得到 $f'$ 的两个关系（解法一），或由导数的定义以增量之间的关系代换（解法二）；再以 $x+2$ 代换 $x$ 拼接．
+\xpath \map{\need{$f'\left(2-x\right)=f'\left(x\right)$\\$f'\left(-x\right)=f'\left(x\right)$}\so$f'\left(x+2\right)=f'\left(-x\right)=f'\left(x\right)=f'\left(2-x\right)$}
+\xcheck 等式对任意实数 $x$ 恒成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（对恒等式求导）}$f\left(x\right)+f\left(2-x\right)=3$ 两边求导，由复合函数的求导法则，$f'\left(x\right)-f'\left(2-x\right)=0$，即 $f'\left(2-x\right)=f'\left(x\right)$．
+
+由\mbox{结论~\ref{c18b:def}（4）}，$f\left(x\right)$ 是奇函数，$f'\left(x\right)$ 是偶函数．
+
+以 $x+2$ 代换 $f'\left(2-x\right)=f'\left(x\right)$ 中的 $x$，得 $f'\left(-x\right)=f'\left(x+2\right)$．
+
+于是 $f'\left(x+2\right)=f'\left(-x\right)=f'\left(x\right)=f'\left(2-x\right)$．
+
+\method{解法二（导数的定义）}由 $f\left(2-x-\Delta x\right)=3-f\left(x+\Delta x\right)$ 与 $f\left(2-x\right)=3-f\left(x\right)$，
+$$
+f'\left(2-x\right)=\lim_{\Delta x\to0}\frac{f\left(2-x-\Delta x\right)-f\left(2-x\right)}{-\Delta x}=\lim_{\Delta x\to0}\frac{f\left(x+\Delta x\right)-f\left(x\right)}{\Delta x}=f'\left(x\right) .
+$$
+以 $f\left(-x-\Delta x\right)=-f\left(x+\Delta x\right)$ 代替上式中的关系，同理得 $f'\left(-x\right)=f'\left(x\right)$．
+
+其余同解法一．
+
+\centerfigure{\FigLxviiiCenterSym}{$f\left(x\right)=\frac32x+\frac3{10}\sin\pi x$：关于原点与点 $C\left(1,\frac32\right)$ 对称的点处的切线互相平行}
+
+\result{所以 $f'\left(x+2\right)=f'\left(2-x\right)$ 对任意的实数 $x$ 恒成立．}
+\end{solution}
+
+\begin{remark}
+图像关于点 $\left(a,b\right)$ 对称时，两个对称点处的切线关于该点对称，斜率相等，故 $f'\left(x\right)$ 的图像关于直线 $x=a$ 对称．
+
+本题 $f'\left(x\right)$ 的图像关于直线 $x=0$ 与 $x=1$ 都对称，从而 $f'\left(x\right)$ 以 $2$ 为周期．
+\end{remark}
+
+\section{凹凸性与三次函数的对称中心}
+
+设函数 $f\left(x\right)$ 在区间 $I$ 上可导．若 $f'\left(x\right)$ 在 $I$ 上严格增，则称 $f\left(x\right)$ 在 $I$ 上为\term{下凸函数}；若 $f'\left(x\right)$ 在 $I$ 上严格减，则称 $f\left(x\right)$ 在 $I$ 上为\term{上凸函数}．
+
+$f'\left(x\right)$ 的导数 $f''\left(x\right)$ 称为\term{二阶导数}．$f''\left(x\right)>0$（$x\in I$）时 $f\left(x\right)$ 在 $I$ 上为下凸函数；$f''\left(x\right)<0$ 时为上凸函数．
+
+\begin{conclusion}[下凸函数的性质]\label{c18b:convex}
+设 $f\left(x\right)$ 在区间 $I$ 上可导，且 $f'\left(x\right)$ 在 $I$ 上严格增．
+\begin{points}
+\item 对任意 $x_0$、$x\in I$，$f\left(x\right)\geq f\left(x_0\right)+f'\left(x_0\right)\left(x-x_0\right)$，等号当且仅当 $x=x_0$．
+\item 对常数 $d>0$，$f\left(x+d\right)-f\left(x\right)$ 关于 $x$ 严格增．
+\item 对 $x_1<x_2$（$x_1$、$x_2\in I$），$f\left(\dfrac{x_1+x_2}2\right)<\dfrac{f\left(x_1\right)+f\left(x_2\right)}2$．
+\item $f'\left(x\right)$ 严格减时，以上不等式反向．
+\end{points}
+\end{conclusion}
+
+\figurepair{\FigLxviiiConvexTangent}{下凸函数的图像在切线上方}{\FigLxviiiConvexChord}{下凸函数的图像在弦下方}
+
+\begin{conclusion}[拐点与三次函数]\label{c18b:cubic}
+\begin{points}
+\item 若 $f''\left(x\right)$ 在 $x_0$ 的两侧异号，则称点 $\left(x_0,f\left(x_0\right)\right)$ 为\term{拐点}；曲线在拐点处的切线穿过曲线．
+\item 三次函数 $f\left(x\right)=ax^3+bx^2+cx+d$（$a\neq0$）的拐点横坐标为 $x_0=-\dfrac b{3a}$，图像关于点 $\left(x_0,f\left(x_0\right)\right)$ 中心对称．曲线在点 $\left(x_1,f\left(x_1\right)\right)$ 处的切线与曲线的另一个公共点的横坐标为 $-\dfrac ba-2x_1$；只有 $x_1=x_0$ 时，切线与曲线只有一个公共点．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c18b:convex}（1）}：记 $\varphi\left(x\right)=f\left(x\right)-f\left(x_0\right)-f'\left(x_0\right)\left(x-x_0\right)$，$\varphi'\left(x\right)=f'\left(x\right)-f'\left(x_0\right)$ 在 $x_0$ 左侧为负、右侧为正，$\varphi\left(x\right)\geq\varphi\left(x_0\right)=0$．（2）：$\left[f\left(x+d\right)-f\left(x\right)\right]'=f'\left(x+d\right)-f'\left(x\right)>0$．（3）：记 $m=\dfrac{x_1+x_2}2$，$u\left(t\right)=f\left(m+t\right)+f\left(m-t\right)$，$u'\left(t\right)=f'\left(m+t\right)-f'\left(m-t\right)>0$（$t>0$），$u\left(\dfrac{x_2-x_1}2\right)>u\left(0\right)$．
+
+\mbox{结论~\ref{c18b:cubic}（2）}：$f\left(x\right)$ 与切线方程之差 $\varphi\left(x\right)$ 是三次多项式，$\varphi\left(x_1\right)=\varphi'\left(x_1\right)=0$，故 $\varphi\left(x\right)=a\left(x-x_1\right)^2\left(x-r\right)$，比较 $x^2$ 的系数得 $-a\left(2x_1+r\right)=b$，$r=-\dfrac ba-2x_1$．
+\end{derivation}
+
+\begin{explanation}
+判断凹凸性：求 $f''\left(x\right)$ 的符号，或说明 $f'\left(x\right)$ 的单调性．
+
+凹凸性用于比较中点处的函数值与端点函数值的平均数、比较弦的斜率与切线的斜率、证明形如 $f\left(s+t\right)>f\left(s\right)+f\left(t\right)$ 的不等式．
+\end{explanation}
+
+\begin{attention}
+结论~\ref{c18b:convex} 只在 $f'\left(x\right)$ 保持严格增的同一区间内成立；$f''\left(x\right)\geq0$ 且只在个别点处为零时，$f'\left(x\right)$ 仍严格增．
+\end{attention}
+
+\importance{2}
+% 题源ID：L18-MMS2-E04；类别：原创；精确路径：—；题号：—；范围：三次曲线的切线与曲线的公共点个数，拐点与对称中心．
+\begin{example}[][32mm]
+已知函数 $f\left(x\right)=x^3+ax^2+bx$（$a$、$b\in\R$）．若曲线 $y=f\left(x\right)$ 在点 $\left(1,f\left(1\right)\right)$ 处的切线与该曲线有且只有一个公共点，则 $a=$\blank{$-3$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：切线与三次曲线只有一个公共点，切点是 $\varphi\left(x\right)=f\left(x\right)-f\left(1\right)-f'\left(1\right)\left(x-1\right)$ 的二重零点}{$\varphi\left(x\right)=\left(x-1\right)^2\left(x-r\right)$，比较 $x^2$ 的系数得 $r=-a-2$，只有一个公共点要求 $r=1$（解法一）；或由只有拐点处的切线满足条件，令拐点横坐标 $-\dfrac a3=1$（解法二）．}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（因式分解）}记 $\varphi\left(x\right)=f\left(x\right)-f\left(1\right)-f'\left(1\right)\left(x-1\right)$，它是 $x^3$ 的系数为 $1$ 的三次多项式．
+
+由 $\varphi\left(1\right)=0$，$\varphi\left(x\right)=\left(x-1\right)\psi\left(x\right)$；由 $\varphi'\left(x\right)=\psi\left(x\right)+\left(x-1\right)\psi'\left(x\right)$ 及 $\varphi'\left(1\right)=0$ 得 $\psi\left(1\right)=0$．
+
+故 $\varphi\left(x\right)=\left(x-1\right)^2\left(x-r\right)$，比较 $x^2$ 的系数，$-\left(2+r\right)=a$，$r=-a-2$．
+
+切线与曲线只有一个公共点，当且仅当方程 $\varphi\left(x\right)=0$ 只有解 $x=1$，即 $r=1$．
+
+\result{所以 $a=-3$．}
+
+\method{解法二（拐点）}由结论~\ref{c18b:cubic}，只有拐点处的切线与三次曲线只有一个公共点．
+
+$f''\left(x\right)=6x+2a$，拐点横坐标为 $-\dfrac a3$．
+
+\result{令 $-\dfrac a3=1$，得 $a=-3$．}
+
+\centerfigure{\FigLxviiiCubicTangent}{$a=-3$，$b=3$：拐点 $\left(1,1\right)$ 处的切线 $y=1$ 穿过曲线；$x=1.6$ 处的切线与曲线另交于 $x=-0.2$ 处}
+\end{solution}
+
+\begin{remark}
+$b$ 只改变一次项，不影响 $\varphi\left(x\right)$ 的二次项系数，故答案与 $b$ 无关．
+
+$a=-3$ 时曲线关于拐点 $\left(1,f\left(1\right)\right)$ 中心对称，拐点两侧的图像分居切线的两侧．
+\end{remark}
+
+\importance{3}
+% 题源ID：L18-MMS2-E05；类别：规范化整理；精确路径：素材/2025一模/13-2025青浦一模.pdf；题号：T21（2）；范围：原题 $g(x)=f(x)+2\ln x$，$f(x)=\mathrm e^{x-1}-2\ln x+x$，今直接写出 $g(x)=\mathrm e^{x-1}+x$（$x>0$）；删去第（1）（3）问；所问不变．
+\begin{example}[2025青浦一模·T21（2）][70mm]
+设函数 $g\left(x\right)=\mathrm e^{x-1}+x$，$x>0$．函数 $y=g\left(x\right)$ 的图像上是否存在三点 $A$、$B$、$C$，使得它们的横坐标成等差数列，且直线 $AC$ 的斜率等于 $y=g\left(x\right)$ 在点 $B$ 处的切线的斜率？若存在，求出所有满足条件的点 $B$ 的坐标；若不存在，说明理由．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 横坐标成等差数列，设为 $m-d$、$m$、$m+d$（$d>0$）；条件化为 $\mathrm e^d-\mathrm e^{-d}=2d$，与 $m$ 无关．
+\xtry 解方程 $\mathrm e^d-\mathrm e^{-d}=2d$．
+\xstuck 超越方程，没有初等解法．
+\xturn 不必解出，只须判断有无正根：构造 $h\left(d\right)=\mathrm e^d-\mathrm e^{-d}-2d$，由单调性判断符号（解法一）；或由 $g'\left(x\right)$ 的导函数严格增，用中点处的凸性不等式（解法二）．
+\xpath \map{$h'\left(d\right)=\mathrm e^d+\mathrm e^{-d}-2>0$，$h\left(0\right)=0$\so$h\left(d\right)>0$（$d>0$）\so$k_{AC}>g'\left(m\right)$}
+\xcheck 对一切 $m$、$d$ 都有 $k_{AC}\neq g'\left(m\right)$，满足条件的三点不存在．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+交换 $A$、$C$ 不改变直线 $AC$，不妨设 $A$、$B$、$C$ 的横坐标依次为 $m-d$、$m$、$m+d$，$d>0$，$m-d>0$．
+
+则
+$$
+k_{AC}=\frac{g\left(m+d\right)-g\left(m-d\right)}{2d}=\mathrm e^{m-1}\cdot\frac{\mathrm e^d-\mathrm e^{-d}}{2d}+1,\qquad g'\left(m\right)=\mathrm e^{m-1}+1 .
+$$
+
+\method{解法一（构造函数）}$k_{AC}=g'\left(m\right)\iff\mathrm e^d-\mathrm e^{-d}=2d$．
+
+记 $h\left(d\right)=\mathrm e^d-\mathrm e^{-d}-2d$，$d\geq0$．
+
+由基本不等式，$d>0$ 时 $h'\left(d\right)=\mathrm e^d+\mathrm e^{-d}-2>0$，$h\left(d\right)$ 在 $\left[0,+\infty\right)$ 上严格增，$h\left(d\right)>h\left(0\right)=0$，故 $k_{AC}>g'\left(m\right)$．
+
+\method{解法二（导函数的凹凸性）}记 $\psi\left(d\right)=g\left(m+d\right)-g\left(m-d\right)-2dg'\left(m\right)$，则 $\psi\left(0\right)=0$，$\psi'\left(d\right)=g'\left(m+d\right)+g'\left(m-d\right)-2g'\left(m\right)$．
+
+$g'\left(x\right)=\mathrm e^{x-1}+1$ 的导函数 $\mathrm e^{x-1}$ 严格增，由\mbox{结论~\ref{c18b:convex}（3）}（对 $g'\left(x\right)$ 使用），$g'\left(m+d\right)+g'\left(m-d\right)>2g'\left(m\right)$，$\psi'\left(d\right)>0$，$\psi\left(d\right)>0$，即 $k_{AC}>g'\left(m\right)$．
+
+\centerfigure{\FigLxviiiSinh}{$d>0$ 时，曲线 $y=\mathrm e^d-\mathrm e^{-d}$ 在其切线 $y=2d$ 的上方}
+
+\result{所以满足条件的三点不存在．}
+\end{solution}
+
+\begin{remark}
+二次函数的弦的斜率等于中点处切线的斜率；当导函数 $g'\left(x\right)$ 为下凸函数时，弦的斜率大于中点处切线的斜率．
+\end{remark}
+
+\importance{2}
+% 题源ID：L18-MMS2-E06；类别：规范化整理；精确路径：素材/2024一模/168-2024奉贤一模.pdf；题号：T21（3）；范围：保留“$\Sigma$ 增函数”的定义与函数 $g(x)=\mathrm e^x\ln(1+x)$，删去“由切线方程 $y=x$ 求 $x_0$”的部分，只保留证明 $g(x)$ 是“$\Sigma$ 增函数”；删去第（1）（2）问．
+\begin{example}[2024奉贤一模·T21（3）][70mm]
+若函数 $y=f\left(x\right)$ 满足：对任意的实数 $s$、$t\in\left(0,+\infty\right)$，有 $f\left(s+t\right)>f\left(s\right)+f\left(t\right)$ 恒成立，则称函数 $y=f\left(x\right)$ 为“$\Sigma$ 增函数”．设 $g\left(x\right)=\mathrm e^x\ln\left(1+x\right)$，证明：函数 $y=g\left(x\right)$ 是“$\Sigma$ 增函数”．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 要证 $g\left(s+t\right)>g\left(s\right)+g\left(t\right)$ 对一切正数 $s$、$t$ 成立，且 $g\left(0\right)=0$．
+\xtry 代入解析式作差．
+\xstuck $\mathrm e^{s+t}\ln\left(1+s+t\right)$ 不能与另两项合并，无法判断符号．
+\xturn 固定 $t$，视为 $s$ 的函数 $\varphi\left(s\right)=g\left(s+t\right)-g\left(s\right)-g\left(t\right)$，$\varphi\left(0\right)=0$，只须 $\varphi$ 严格增，即 $g'$ 严格增（解法一）；或证过原点的弦的斜率 $\dfrac{g\left(x\right)}x$ 严格增（解法二）．
+\xpath \map{$g''\left(x\right)>0$\so$\varphi'\left(s\right)=g'\left(s+t\right)-g'\left(s\right)>0$\so$\varphi\left(s\right)>\varphi\left(0\right)=0$}
+\xcheck $x\geq0$ 时 $g''\left(x\right)=\mathrm e^x\left[\ln\left(1+x\right)+\dfrac{2x+1}{\left(1+x\right)^2}\right]>0$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$g'\left(x\right)=\mathrm e^x\left[\ln\left(1+x\right)+\dfrac1{1+x}\right]$，
+$$
+g''\left(x\right)=\mathrm e^x\left[\ln\left(1+x\right)+\frac2{1+x}-\frac1{\left(1+x\right)^2}\right]=\mathrm e^x\left[\ln\left(1+x\right)+\frac{2x+1}{\left(1+x\right)^2}\right] .
+$$
+$x\geq0$ 时 $\ln\left(1+x\right)\geq0$，$\dfrac{2x+1}{\left(1+x\right)^2}>0$，故 $g''\left(x\right)>0$，$g'\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格增．
+
+\method{解法一（构造函数）}固定 $t>0$，记 $\varphi\left(s\right)=g\left(s+t\right)-g\left(s\right)-g\left(t\right)$，$s\geq0$．
+
+$\varphi\left(0\right)=-g\left(0\right)=0$，由\mbox{结论~\ref{c18b:convex}（2）}，$\varphi'\left(s\right)=g'\left(s+t\right)-g'\left(s\right)>0$，$\varphi\left(s\right)$ 严格增，$s>0$ 时 $\varphi\left(s\right)>0$，即 $g\left(s+t\right)>g\left(s\right)+g\left(t\right)$．
+
+\method{解法二（过原点的弦的斜率）}记 $k\left(x\right)=\dfrac{g\left(x\right)}x$，$x>0$，$k'\left(x\right)=\dfrac{r\left(x\right)}{x^2}$，$r\left(x\right)=xg'\left(x\right)-g\left(x\right)$．
+
+$r\left(0\right)=0$，$r'\left(x\right)=xg''\left(x\right)>0$（$x>0$），故 $r\left(x\right)>0$，$k\left(x\right)$ 严格增．
+
+于是 $k\left(s\right)<k\left(s+t\right)$，$k\left(t\right)<k\left(s+t\right)$，
+$$
+g\left(s\right)+g\left(t\right)=s\,k\left(s\right)+t\,k\left(t\right)<\left(s+t\right)k\left(s+t\right)=g\left(s+t\right) .
+$$
+
+\result{所以函数 $y=g\left(x\right)$ 是“$\Sigma$ 增函数”．}
+\end{solution}
+
+\begin{remark}
+两种方法都用到 $g\left(0\right)=0$ 与 $g'\left(x\right)$ 严格增：解法一说明增量 $g\left(s+t\right)-g\left(s\right)$ 随 $s$ 增大；解法二说明原点与图像上点的连线的斜率随横坐标增大．
+\end{remark}
+
+\section{切线不等式与放缩}
+
+下凸函数的图像在其任一切线的上方，上凸函数的图像在其任一切线的下方．以函数在某点处的切线代替函数，得到函数值的一次式估计．
+
+\begin{conclusion}[常用的切线不等式]\label{c18b:tan}
+\begin{points}
+\item $\mathrm e^x\geq x+1$（$x\in\R$），等号当且仅当 $x=0$；$\ln x\leq x-1$（$x>0$），等号当且仅当 $x=1$．
+\item $\mathrm e^x\geq\mathrm ex$（等号当且仅当 $x=1$）；$\ln x\geq1-\dfrac1x$（$x>0$，等号当且仅当 $x=1$）．
+\item 设 $a_k>0$（$k=1,2,\cdots,n$），则 $\ln\left(a_1a_2\cdots a_n\right)\leq\left(a_1+a_2+\cdots+a_n\right)-n$，等号当且仅当 $a_k$ 全为 $1$．
+\end{points}
+\end{conclusion}
+
+\figurepair{\FigLxviiiExpTangent}{$\mathrm e^x\geq x+1$，等号当且仅当 $x=0$}{\FigLxviiiLnTangent}{$\ln x\leq x-1$，等号当且仅当 $x=1$}
+
+\begin{derivation}
+记 $\varphi\left(x\right)=\mathrm e^x-x-1$，$\varphi'\left(x\right)=\mathrm e^x-1$，$\varphi\left(x\right)$ 的最小值为 $\varphi\left(0\right)=0$；$x>0$ 时以 $\ln x$ 代换 $x$ 得 $\ln x\leq x-1$．
+
+以 $x-1$ 代换 $\mathrm e^x\geq x+1$ 中的 $x$，以 $\dfrac1x$ 代换 $\ln x\leq x-1$ 中的 $x$，得（2）．
+
+对 $\ln a_k\leq a_k-1$ 求和，得（3）．
+\end{derivation}
+
+\begin{explanation}
+式中同时含有指数（或对数）式与一次式、等号在特殊点处成立时，在该点作切线放缩，再检验等号能否取到．
+\end{explanation}
+
+\begin{attention}
+多次放缩时各步等号成立的条件须相容；不相容时所得不等式为严格不等式．
+
+例~7 中 $x_1$、$x_2$ 相互独立，两个等号可同时成立，最小值 $2$ 可取到；若改为同一变量，由 $\mathrm e^x\geq x+1$ 与 $\ln x\leq x-1$ 得 $\mathrm e^x-\ln x\geq2$，两个等号分别在 $x=0$、$x=1$ 处成立，不能同时取到，$2$ 不是最小值．
+\end{attention}
+
+\importance{3}
+% 题源ID：L18-MMS2-E07；类别：原题；精确路径：素材/2024二模/04-2024闵行二模.pdf；题号：T11；范围：保留原题；原卷答案 $(-\infty,2)$．
+\begin{example}[2024闵行二模·T11][32mm]
+对于任意的 $x_1$、$x_2\in\R$，且 $x_2>0$，不等式 $\left\lvert\mathrm e^{x_1}-x_1\right\rvert+\left\lvert\ln x_2-x_2\right\rvert>a$ 恒成立，则实数 $a$ 的取值范围为\blank{$\left(-\infty,2\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$x_1$、$x_2$ 相互独立，$\mathrm e^{x_1}-x_1$ 与 $x_2-\ln x_2$ 正是切线不等式两边之差}{恒成立化为 $a$ 小于两个最小值之和：由切线不等式，等号在 $x_1=0$、$x_2=1$ 处取得（解法一），或分别求导求最小值（解法二）．}
+
+\map{\goal{不等式恒成立}\from$a<$ 左边的最小值\from\need{$\mathrm e^{x_1}-x_1$ 的最小值 $1$\\$x_2-\ln x_2$ 的最小值 $1$}\so$a<2$}
+\end{thinkmap}
+
+\begin{solution}
+两个绝对值中的变量相互独立，所给不等式恒成立，当且仅当 $a$ 小于两个绝对值的最小值之和．
+
+\method{解法一（切线不等式）}由\mbox{结论~\ref{c18b:tan}（1）}，$\mathrm e^{x_1}-x_1\geq1$，等号当且仅当 $x_1=0$；$x_2-\ln x_2\geq1$，等号当且仅当 $x_2=1$．
+
+故所给左边 $=\left(\mathrm e^{x_1}-x_1\right)+\left(x_2-\ln x_2\right)\geq2$，等号在 $x_1=0$，$x_2=1$ 时取到，最小值为 $2$．
+
+\method{解法二（导数求最值）}记 $p\left(x\right)=\mathrm e^x-x$，$p'\left(x\right)=\mathrm e^x-1$，$p\left(x\right)$ 的最小值为 $p\left(0\right)=1$；记 $q\left(x\right)=x-\ln x$，$q'\left(x\right)=1-\dfrac1x$，$q\left(x\right)$ 的最小值为 $q\left(1\right)=1$．
+
+两式均为正，和的最小值为 $2$．
+
+\centerfigure{\FigLxviiiGaps}{曲线 $y=\mathrm e^x$、$y=\ln x$ 到直线 $y=x$ 的竖直距离的最小值都为 $1$}
+
+\result{所以 $a<2$，$a$ 的取值范围为 $\left(-\infty,2\right)$．}
+\end{solution}
+
+\begin{remark}
+左边的最小值 $2$ 能取到，而所给不等号为“$>$”，故 $a=2$ 不满足．
+\end{remark}
+
+\importance{2}
+% 题源ID：L18-MMS2-E08；类别：规范化整理；精确路径：素材/2024一模/164-2024普陀一模.pdf；题号：T21（3）；范围：保留“$H(t)$ 数列”的定义与第（3）问；原卷 PDF 中“$n\geq1$”的不等号字形缺失，据题意补写；“试比较……的大小”改为“判断……的大小关系”；删去第（1）（2）问．
+\begin{example}[2024普陀一模·T21（3）][70mm]
+若存在常数 $t$，使得数列 $\left\{a_n\right\}$ 满足 $a_{n+1}-a_1a_2a_3\cdots a_n=t$（$n\geq1$，$n\in\N$），则称数列 $\left\{a_n\right\}$ 为“$H\left(t\right)$ 数列”．若数列 $\left\{a_n\right\}$ 是“$H\left(t\right)$ 数列”，$S_n$ 为数列 $\left\{a_n\right\}$ 的前 $n$ 项和，$a_1>1$，$t>0$，判断 $\ln a_n$ 与 $a_n-1$ 的大小关系，并证明 $t>S_{n+1}-S_n-\mathrm e^{S_n-n}$．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 所证不等式含 $\mathrm e^{S_n-n}$ 与 $S_{n+1}-S_n=a_{n+1}$；由定义 $a_{n+1}=t+a_1a_2\cdots a_n$，所证即 $a_1a_2\cdots a_n<\mathrm e^{S_n-n}$．
+\xtry 求出 $a_n$ 后逐项计算．
+\xstuck 递推式含前 $n$ 项之积，通项不能求出．
+\xturn 积与和通过对数联系：两边取对数，所证化为 $\sum\ln a_k<\sum\left(a_k-1\right)$，可由前半问的 $\ln a_n<a_n-1$ 逐项相加得到．
+\xpath \map{$a_k>1$（数学归纳法）\so$\ln a_k<a_k-1$\so$\sum\ln a_k<S_n-n$\so$a_1a_2\cdots a_n<\mathrm e^{S_n-n}$}
+\xcheck $t=a_{n+1}-a_1a_2\cdots a_n>S_{n+1}-S_n-\mathrm e^{S_n-n}$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+先证明 $a_n>1$．
+
+$a_1>1$；若 $a_1,a_2,\cdots,a_n$ 都大于 $1$，则 $a_1a_2\cdots a_n>1$，$a_{n+1}=t+a_1a_2\cdots a_n>1$．
+
+由数学归纳法，$a_n>1$ 对一切正整数 $n$ 成立．
+
+由\mbox{结论~\ref{c18b:tan}（1）}，$\ln a_n\leq a_n-1$，等号当且仅当 $a_n=1$．
+
+\result{故 $\ln a_n<a_n-1$．}
+
+由对数的运算法则与上式，
+$$
+\ln\left(a_1a_2\cdots a_n\right)=\sum_{k=1}^n\ln a_k<\sum_{k=1}^n\left(a_k-1\right)=S_n-n ,
+$$
+由指数函数的单调性，$a_1a_2\cdots a_n<\mathrm e^{S_n-n}$．
+
+于是 $S_{n+1}-S_n=a_{n+1}=t+a_1a_2\cdots a_n<t+\mathrm e^{S_n-n}$．
+
+\result{所以 $t>S_{n+1}-S_n-\mathrm e^{S_n-n}$．}
+\end{solution}
+
+\begin{remark}
+不等号严格的依据是 $a_k>1$，切线不等式 $\ln x\leq x-1$ 的等号不成立．
+\end{remark}
+
+\section{构造函数解抽象不等式与比较大小}
+
+若函数的导数满足某个关系式，可将关系式化为某个\term{辅助函数}的导数的符号，由该函数的单调性解不等式或比较大小．
+
+\begin{conclusion}[常用的构造]\label{c18b:build}
+\begin{points}
+\item $\left[\dfrac{f\left(x\right)}{\mathrm e^x}\right]'=\dfrac{f'\left(x\right)-f\left(x\right)}{\mathrm e^x}$，$\left[\mathrm e^xf\left(x\right)\right]'=\mathrm e^x\left[f'\left(x\right)+f\left(x\right)\right]$．
+\item $x>0$ 时，$\left[xf\left(x\right)\right]'=xf'\left(x\right)+f\left(x\right)$，$\left[\dfrac{f\left(x\right)}x\right]'=\dfrac{xf'\left(x\right)-f\left(x\right)}{x^2}$．
+\item 若 $F'\left(x\right)=0$ 对区间 $I$ 内的一切 $x$ 成立，则 $F\left(x\right)$ 在 $I$ 上为常数；若 $F\left(x\right)$ 在 $I$ 上严格单调，则 $F\left(x_1\right)=F\left(x_2\right)\iff x_1=x_2$．
+\item 比较 $a^b$ 与 $b^a$（$a$、$b>0$）：$a^b>b^a\iff b\ln a>a\ln b\iff\dfrac{\ln a}a>\dfrac{\ln b}b$，化为函数 $y=\dfrac{\ln x}x$ 在两点处的函数值的比较．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+条件为 $f'\left(x\right)$ 与 $f\left(x\right)$ 组成的不等式、所求为抽象函数的不等式时，由条件中 $f'\left(x\right)$ 与 $f\left(x\right)$ 的组合选取构造（$f'-f$ 对应 $\dfrac f{\mathrm e^x}$，$xf'+f$ 对应 $xf$，$xf'-f$ 对应 $\dfrac fx$）；判断所构造函数的单调性；由已知的函数值确定基准点；将所求不等式化为所构造函数在两点处的函数值的比较．
+\end{explanation}
+
+\begin{attention}
+所求不等式的两边须同时化为所构造函数的值；换元后须写出新变量的取值范围．
+\end{attention}
+
+\importance{3}
+% 题源ID：L18-MMS2-E09；类别：原创；精确路径：—；题号：—；范围：由 $f'(x)<f(x)$ 构造 $\frac{f(x)}{\mathrm e^x}$ 解抽象不等式．
+\begin{example}[][32mm]
+已知定义在 $\R$ 上的函数 $f\left(x\right)$ 的导函数为 $f'\left(x\right)$，且 $f'\left(x\right)<f\left(x\right)$ 对任意 $x\in\R$ 成立，$f\left(1\right)=\mathrm e$，则不等式 $f\left(\ln x\right)<x$ 的解集为\blank{$\left(\mathrm e,+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f'\left(x\right)<f\left(x\right)$，且 $f\left(1\right)=\mathrm e=\mathrm e^1$}{构造 $g\left(x\right)=\dfrac{f\left(x\right)}{\mathrm e^x}$，严格减且 $g\left(1\right)=1$；令 $u=\ln x$，不等式化为 $g\left(u\right)<g\left(1\right)$（解法一）；也可用满足条件的特殊函数 $\left(2-x\right)\mathrm e^x$ 检验（解法二）．}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（构造函数）}记 $g\left(x\right)=\dfrac{f\left(x\right)}{\mathrm e^x}$，由\mbox{结论~\ref{c18b:build}（1）}，$g'\left(x\right)=\dfrac{f'\left(x\right)-f\left(x\right)}{\mathrm e^x}<0$，$g\left(x\right)$ 在 $\R$ 上严格减，$g\left(1\right)=1$．
+
+不等式中 $x>0$．
+
+令 $u=\ln x$，则 $x=\mathrm e^u$，$f\left(\ln x\right)<x\iff f\left(u\right)<\mathrm e^u\iff g\left(u\right)<g\left(1\right)\iff u>1\iff x>\mathrm e$．
+
+\result{所以解集为 $\left(\mathrm e,+\infty\right)$．}
+
+\method{解法二（特殊函数检验）}$f\left(x\right)=\left(2-x\right)\mathrm e^x$ 满足 $f\left(x\right)-f'\left(x\right)=\mathrm e^x>0$，$f\left(1\right)=\mathrm e$．
+
+此时 $f\left(\ln x\right)<x\iff x\left(2-\ln x\right)<x\iff\ln x>1$，与解法一的结果一致．
+\end{solution}
+
+\begin{remark}
+所求不等式的右边 $x=\mathrm e^{\ln x}$，两边同除以 $\mathrm e^{\ln x}$ 化为 $g\left(\ln x\right)<g\left(1\right)$．
+
+特殊函数只给出答案的候选，解答题须用解法一．
+\end{remark}
+
+\importance{3}
+% 题源ID：L18-MMS2-E10；类别：规范化整理；精确路径：素材/2023一模/142-2023嘉定一模.pdf；题号：T21；范围：保留原题三问；“并请推广”改为“并推广”，其余仅统一符号和排版．
+\begin{example}[2023嘉定一模·T21][95mm]
+已知 $f\left(x\right)=\dfrac{\ln x}x$．
+\begin{parts}
+\item 求函数 $y=f\left(x\right)$ 的导数，并证明：函数 $y=f\left(x\right)$ 在 $\left[\mathrm e,+\infty\right)$ 上是严格减函数（常数 $\mathrm e$ 为自然对数的底）；
+\item 根据（1），判断并证明 $89^{99}$ 与 $99^{89}$ 的大小关系，并推广至一般的结论（无须证明）；
+\item 已知 $a$、$b$ 是正整数，$a<b$，$a^b=b^a$，求证：$a=2$，$b=4$ 是满足条件的唯一一组值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （3）$a^b=b^a$ 即 $\dfrac{\ln a}a=\dfrac{\ln b}b$，$f\left(a\right)=f\left(b\right)$；由（1），$f\left(x\right)$ 在 $\left[\mathrm e,+\infty\right)$ 上严格减．
+\xtry 逐个检验 $a$、$b$ 的取值．
+\xstuck $b$ 无上界，不能穷举．
+\xturn 先确定较小的 $a$：若 $a\geq3$，则 $a$、$b$ 同在减区间内，$f\left(a\right)>f\left(b\right)$，矛盾，故 $a\leq2$；再由 $a$ 确定 $b$．
+\xpath \map{\casesplit{$a$ 的取值}{\when{$a=1$}{$b=1$，与 $a<b$ 矛盾}\\\when{$a=2$}{$f\left(b\right)=f\left(2\right)=f\left(4\right)$，$b$、$4\in\left[\mathrm e,+\infty\right)$\so$b=4$}}}
+\xcheck $2^4=4^2$，且由 $f$ 在 $\left[\mathrm e,+\infty\right)$ 上严格减，$b$ 唯一．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $f'\left(x\right)=\dfrac{1-\ln x}{x^2}$．
+
+$x\geq\mathrm e$ 时 $1-\ln x\leq0$，且只在 $x=\mathrm e$ 处为 $0$．
+
+\result{所以 $f\left(x\right)$ 在 $\left[\mathrm e,+\infty\right)$ 上是严格减函数．}
+\item \method{解法一（构造函数）}由 $\mathrm e<89<99$ 及（1），$f\left(89\right)>f\left(99\right)$，即 $\dfrac{\ln89}{89}>\dfrac{\ln99}{99}$，两边乘以 $89\times99$ 得 $99\ln89>89\ln99$．
+
+\result{由对数函数的单调性，$89^{99}>99^{89}$．}
+
+\method{解法二（切线不等式）}由 $1+x<\mathrm e^x$（$x\neq0$），
+$$
+\frac{99^{89}}{89^{89}}=\left(1+\frac{10}{89}\right)^{89}<\left(\mathrm e^{\frac{10}{89}}\right)^{89}=\mathrm e^{10}<89^{10} ,
+$$
+\result{所以 $99^{89}<89^{99}$．}
+
+\result{推广：若 $\mathrm e\leq a<b$，则 $a^b>b^a$．}
+\item $a^b=b^a\iff b\ln a=a\ln b\iff f\left(a\right)=f\left(b\right)$．
+
+$0<x<\mathrm e$ 时 $f'\left(x\right)>0$，$f\left(x\right)$ 在 $\left(0,\mathrm e\right]$ 上严格增．
+
+若 $a\geq3$，则 $\mathrm e<a<b$，由（1），$f\left(a\right)>f\left(b\right)$，矛盾．
+
+所以 $a=1$ 或 $a=2$．
+
+\begin{branches}
+\item[$a=1$ 时：]$1^b=b$，得 $b=1$，与 $a<b$ 矛盾．
+\item[$a=2$ 时：]$b\geq3$，$f\left(b\right)=f\left(2\right)=\dfrac{\ln2}2=\dfrac{\ln4}4=f\left(4\right)$；$b$ 与 $4$ 都属于 $\left[\mathrm e,+\infty\right)$，$f\left(x\right)$ 在其上严格减，故 $b=4$．
+\end{branches}
+
+\centerfigure{\FigLxviiiLnOverX}{$f\left(2\right)=f\left(4\right)$：直线 $y=\frac{\ln2}2$ 与曲线 $y=\frac{\ln x}x$ 只交于 $x=2$ 与 $x=4$ 处}
+
+\result{所以 $a=2$，$b=4$ 是满足条件的唯一一组值．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$a^b$ 与 $b^a$ 的比较化为同一函数 $\dfrac{\ln x}x$ 在 $a$、$b$ 处的函数值的比较，依据\mbox{结论~\ref{c18b:build}（4）}．
+\end{remark}
+
+\importance{2}
+% 题源ID：L18-MMS2-E11；类别：规范化整理；精确路径：素材/2025二模/14-2025ÇàĈÖĥŝÄ£.pdf（卷头：上海市青浦区2025届高三二模数学试卷）；题号：T21（1）（2）；范围：保留“自导函数”的定义与第（1）（2）问，删去“共轭互导函数”的定义与第（3）问；题设引语改述为一句性质，“请判断”改为“判断”．
+\begin{example}[2025青浦二模·T21（1）（2）][75mm]
+函数的导函数有如下性质：若函数 $y=\varphi\left(x\right)$ 的导函数 $\varphi'\left(x\right)=0$，则 $\varphi\left(x\right)=c$（实数 $c$ 为常数）．已知函数 $y=f\left(x\right)$ 的定义域是 $\R$，导函数为 $y=f'\left(x\right)$．若 $f'\left(x\right)=f\left(x\right)$，则称 $y=f\left(x\right)$ 是“自导函数”．
+\begin{parts}
+\item 判断函数 $y=\mathrm e^{ax+b}$（$a$、$b\in\R$，$a\neq0$）是否是“自导函数”，并说明理由；
+\item 若函数 $y=f\left(x\right)$ 是“自导函数”，且满足 $f\left(0\right)=1$，求证：$f\left(x\right)f\left(-x\right)=1$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（2）特征：题设给出“导数为零的函数是常数”，所证为 $f\left(x\right)f\left(-x\right)$ 恒等于 $1$}{构造 $h\left(x\right)=f\left(x\right)f\left(-x\right)$，由 $f'=f$ 得 $h'\left(x\right)=0$，再由 $h\left(0\right)=1$ 定值（解法一）；或证 $\dfrac{f\left(x\right)}{\mathrm e^x}$ 为常数，求出 $f\left(x\right)=\mathrm e^x$（解法二）．}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $\left(\mathrm e^{ax+b}\right)'=a\mathrm e^{ax+b}$．
+
+它等于 $\mathrm e^{ax+b}$ 对一切 $x$ 成立，当且仅当 $a=1$．
+
+\result{所以 $a=1$ 时 $y=\mathrm e^{ax+b}$ 是“自导函数”，$a\neq1$ 时不是．}
+\item \method{解法一（构造乘积）}记 $h\left(x\right)=f\left(x\right)f\left(-x\right)$，由复合函数的求导法则，
+$$
+h'\left(x\right)=f'\left(x\right)f\left(-x\right)-f\left(x\right)f'\left(-x\right)=f\left(x\right)f\left(-x\right)-f\left(x\right)f\left(-x\right)=0 ,
+$$
+由所给性质，$h\left(x\right)=h\left(0\right)=f^2\left(0\right)=1$．
+
+\result{所以 $f\left(x\right)f\left(-x\right)=1$．}
+
+\method{解法二（求出解析式）}记 $k\left(x\right)=\dfrac{f\left(x\right)}{\mathrm e^x}$，由\mbox{结论~\ref{c18b:build}（1）}，$k'\left(x\right)=\dfrac{f'\left(x\right)-f\left(x\right)}{\mathrm e^x}=0$，故 $k\left(x\right)=k\left(0\right)=1$，$f\left(x\right)=\mathrm e^x$．
+
+\result{所以 $f\left(x\right)f\left(-x\right)=\mathrm e^x\mathrm e^{-x}=1$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+两种解法都构造导数为零的函数：解法一证明所求恒等式，解法二先确定 $f\left(x\right)=\mathrm e^x$，说明满足 $f'\left(x\right)=f\left(x\right)$，$f\left(0\right)=1$ 的函数只有 $\mathrm e^x$．
+\end{remark}
+
+\section{割线斜率与导数}
+
+\term{割线的斜率}与导数相互确定：导数是割线斜率的极限，割线斜率的范围由导数的范围限定．
+
+\begin{conclusion}[割线斜率与导数]\label{c18b:secant}
+设 $f\left(x\right)$、$g\left(x\right)$ 在区间 $I$ 上可导，$k$ 为常数．
+\begin{points}
+\item 对任意 $x_1<x_2$（$x_1$、$x_2\in I$），$\dfrac{f\left(x_2\right)-f\left(x_1\right)}{x_2-x_1}\leq k$，当且仅当 $f\left(x\right)-kx$ 在 $I$ 上单调不增，当且仅当 $f'\left(x\right)\leq k$ 对一切 $x\in I$ 成立；将“$\leq$”改为“$\geq$”，“单调不增”改为“单调不减”，结论同样成立．
+\item 对任意 $x_1$、$x_2\in I$，$\left\lvert g\left(x_1\right)-g\left(x_2\right)\right\rvert\leq f\left(x_2\right)-f\left(x_1\right)$（$x_1<x_2$）当且仅当 $f\left(x\right)-g\left(x\right)$ 与 $f\left(x\right)+g\left(x\right)$ 在 $I$ 上都单调不减，当且仅当 $f'\left(x\right)\geq\left\lvert g'\left(x\right)\right\rvert$ 对一切 $x\in I$ 成立．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c18b:secant}（1）}：割线斜率不超过 $k$ 即 $\left[f\left(x_2\right)-kx_2\right]-\left[f\left(x_1\right)-kx_1\right]\leq0$；由导数的定义，$f'\left(x\right)$ 是割线斜率的极限，故 $f'\left(x\right)\leq k$；反之 $\left[f\left(x\right)-kx\right]'\leq0$ 推出 $f\left(x\right)-kx$ 单调不增．
+
+\mbox{结论~\ref{c18b:secant}（2）}：$\left\lvert g\left(x_1\right)-g\left(x_2\right)\right\rvert\leq f\left(x_2\right)-f\left(x_1\right)$ 拆为 $\pm\left[g\left(x_2\right)-g\left(x_1\right)\right]\leq f\left(x_2\right)-f\left(x_1\right)$ 两个不等式，各自由（1）的方法处理．
+\end{derivation}
+
+\begin{explanation}
+条件含有 $\dfrac{f\left(x_1\right)-f\left(x_2\right)}{x_1-x_2}$ 与常数的大小关系，或两个函数增量的大小关系时，去分母、移项，使不等式两边分别只含 $x_1$ 或 $x_2$，化为所构造函数的单调性，再由导数的符号求参数．
+\end{explanation}
+
+\begin{attention}
+由割线斜率的条件推出的导数不等式是非严格的；含绝对值的条件须拆为两个不等式．
+\end{attention}
+
+\importance{3}
+% 题源ID：L18-MMS2-E12；类别：原题；精确路径：素材/2025一模/02-2025松江一模.pdf；题号：T21（1）（2）；范围：保留题设与第（1）（2）问，删去第（3）问，仅统一符号和排版．
+\begin{example}[2025松江一模·T21（1）（2）][85mm]
+定义在 $D$ 上的函数 $y=f\left(x\right)$，若对任意不同的两点 $A\left(x_1,f\left(x_1\right)\right)$、$B\left(x_2,f\left(x_2\right)\right)$（$x_1<x_2$）都存在 $x_0\in\left(x_1,x_2\right)$，使得函数 $y=f\left(x\right)$ 在 $x_0$ 处的切线 $l$ 与直线 $AB$ 平行，则称函数 $y=f\left(x\right)$ 在 $D$ 上处处相依，其中 $l$ 称为直线 $AB$ 的相依切线，$\left(x_1,x_2\right)$ 为函数 $y=f\left(x\right)$ 在 $x_0$ 的相依区间．已知 $f\left(x\right)=-\left(a+1\right)x^2+ax$．
+\begin{parts}
+\item 当 $a=2$ 时，函数 $F\left(x\right)=x^3+f\left(x\right)$ 在 $\R$ 上处处相依，证明：导函数 $y=F'\left(x\right)$ 在 $\left(0,1\right)$ 上有零点；
+\item 若函数 $G\left(x\right)=\ln x+\dfrac{f\left(x\right)}{x^2}$ 在 $\left(0,+\infty\right)$ 上处处相依，且对任意实数 $m$、$n$，$m>n>0$，都有 $\dfrac{G\left(m\right)-G\left(n\right)}{m-n}\leq1$ 恒成立，求实数 $a$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）割线斜率 $\dfrac{G\left(m\right)-G\left(n\right)}{m-n}\leq1$ 对一切 $m>n>0$ 成立，须化为关于导数的条件．
+\xtry 写出 $G\left(x\right)$ 后计算割线斜率．
+\xstuck 割线斜率含 $m$、$n$ 两个变量，不能化为单变量函数的最值．
+\xturn 构造 $\varphi\left(x\right)=G\left(x\right)-x$，割线条件即 $\varphi$ 单调不增，等价于 $G'\left(x\right)\leq1$（解法一）；或令 $m\to n^+$ 得必要性，由处处相依得充分性（解法二）．
+\xpath \map{$\frac1x-\frac a{x^2}\leq1$（$x>0$）\so$a\geq x-x^2$ 恒成立（分离参数）\so$a\geq\frac14$}
+\xcheck $x-x^2$ 的最大值 $\dfrac14$ 在 $x=\dfrac12$ 处取到，$a=\dfrac14$ 可取．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $a=2$ 时 $F\left(x\right)=x^3-3x^2+2x=x\left(x-1\right)\left(x-2\right)$，$F\left(0\right)=F\left(1\right)=0$．
+
+取 $A\left(0,0\right)$，$B\left(1,0\right)$，直线 $AB$ 的斜率为 $0$．
+
+由处处相依，存在 $x_0\in\left(0,1\right)$，使 $F\left(x\right)$ 在 $x_0$ 处的切线与 $AB$ 平行，即 $F'\left(x_0\right)=0$．\result{所以 $F'\left(x\right)$ 在 $\left(0,1\right)$ 上有零点（$x_0=1-\dfrac{\sqrt3}3$）．}
+
+\centerfigure{\FigLxviiiCubicRolle}{$F\left(0\right)=F\left(1\right)=0$：弦的斜率为 $0$，相依切线水平}
+\item $G\left(x\right)=\ln x-\left(a+1\right)+\dfrac ax$，$x>0$，$G'\left(x\right)=\dfrac1x-\dfrac a{x^2}$．
+
+\method{解法一（构造函数）}记 $\varphi\left(x\right)=G\left(x\right)-x$．
+
+对 $m>n>0$，$\dfrac{G\left(m\right)-G\left(n\right)}{m-n}\leq1\iff\varphi\left(m\right)\leq\varphi\left(n\right)$，故条件等价于 $\varphi\left(x\right)$ 在 $\left(0,+\infty\right)$ 上单调不增．
+
+由\mbox{结论~\ref{c18b:secant}（1）}，等价于 $\varphi'\left(x\right)=G'\left(x\right)-1\leq0$ 对一切 $x>0$ 成立，即 $x-a\leq x^2$，$a\geq x-x^2$．
+
+$x-x^2$ 的最大值为 $\dfrac14$（$x=\dfrac12$），所以 $a\geq\dfrac14$．
+
+\method{解法二（导数的定义）}必要性：任取 $x>0$，令 $n=x$，$m\to x$（$m>x$），由导数的定义，$G'\left(x\right)=\lim\limits_{m\to x^+}\dfrac{G\left(m\right)-G\left(x\right)}{m-x}\leq1$．
+
+充分性：若 $G'\left(x\right)\leq1$ 对一切 $x>0$ 成立，由处处相依，对 $m>n>0$ 存在 $x_0\in\left(n,m\right)$ 使 $\dfrac{G\left(m\right)-G\left(n\right)}{m-n}=G'\left(x_0\right)\leq1$．
+
+所以条件等价于 $G'\left(x\right)\leq1$ 对一切 $x>0$ 成立，同解法一得 $a\geq\dfrac14$．
+
+\result{所以 $a$ 的取值范围是 $\left[\dfrac14,+\infty\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+可导函数都处处相依（拉格朗日中值定理），题设将这一事实作为条件给出，为解法二的充分性提供依据．
+
+$a=\dfrac14$ 时 $G'\left(x\right)-1=-\dfrac{\left(2x-1\right)^2}{4x^2}\leq0$，只在 $x=\dfrac12$ 处为零，满足条件．
+\end{remark}
+
+\importance{2}
+% 题源ID：L18-MMS2-E13；类别：规范化整理；精确路径：素材/2024一模/160-2024长宁一模.pdf；题号：T21（1）（2）；范围：原卷 PDF 中定义式的不等号字形缺失，据第（1）问与原卷解答（$a\geq1$）补写为“$\geq$”；删去第（3）问．
+\begin{example}[2024长宁一模·T21（1）（2）][80mm]
+若函数 $y=f\left(x\right)$ 与 $y=g\left(x\right)$ 满足：对任意 $x_1$、$x_2\in\R$，都有 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert\geq\left\lvert g\left(x_1\right)-g\left(x_2\right)\right\rvert$，则称函数 $y=f\left(x\right)$ 是函数 $y=g\left(x\right)$ 的“约束函数”．已知函数 $y=f\left(x\right)$ 是函数 $y=g\left(x\right)$ 的“约束函数”．
+\begin{parts}
+\item 若 $f\left(x\right)=x^2$，判断函数 $y=g\left(x\right)$ 的奇偶性，并说明理由；
+\item 若 $f\left(x\right)=ax+x^3$（$a>0$），$g\left(x\right)=\sin x$，求实数 $a$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）$f\left(x\right)=ax+x^3$ 严格增，条件化为 $\left\lvert\sin x_1-\sin x_2\right\rvert\leq f\left(x_2\right)-f\left(x_1\right)$（$x_1<x_2$）．
+\xtry 两边平方去绝对值．
+\xstuck 平方后含 $x_1x_2$ 的交叉项，不能化为单变量函数．
+\xturn 将绝对值不等式拆为两个不等式：$f-\sin x$、$f+\sin x$ 都单调不减，化为导数条件 $a+3x^2\geq\left\lvert\cos x\right\rvert$（解法一）；或取 $x_1=0$、$x_2=h\to0$，由导数的定义得必要条件（解法二）．
+\xpath \map{必要：取 $x=0$\so$a\geq1$\so{}充分：$a+3x^2\geq1\geq\left\lvert\cos x\right\rvert$}
+\xcheck $a$ 的取值范围是 $\left[1,+\infty\right)$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 对任意 $x_1\in\R$，取 $x_2=-x_1$，则 $0=\left\lvert x_1^2-x_2^2\right\rvert\geq\left\lvert g\left(x_1\right)-g\left(-x_1\right)\right\rvert$，故 $g\left(-x_1\right)=g\left(x_1\right)$；$g\left(x\right)$ 的定义域 $\R$ 关于原点对称．\result{所以 $g\left(x\right)$ 为偶函数．}
+\item $a>0$ 时 $f'\left(x\right)=a+3x^2>0$，$f\left(x\right)$ 严格增．
+
+\method{解法一（构造单调函数）}交换 $x_1$、$x_2$ 不改变条件，不妨设 $x_1<x_2$，则 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert=f\left(x_2\right)-f\left(x_1\right)$，条件化为
+$$
+f\left(x_2\right)-f\left(x_1\right)\geq\sin x_2-\sin x_1\quad\text{且}\quad f\left(x_2\right)-f\left(x_1\right)\geq\sin x_1-\sin x_2 ,
+$$
+即 $f\left(x\right)-\sin x$ 与 $f\left(x\right)+\sin x$ 在 $\R$ 上都单调不减．
+
+由\mbox{结论~\ref{c18b:secant}（2）}，等价于 $a+3x^2\geq\left\lvert\cos x\right\rvert$ 对一切 $x$ 成立．
+
+取 $x=0$ 得 $a\geq1$；反之 $a\geq1$ 时 $a+3x^2\geq1\geq\left\lvert\cos x\right\rvert$．
+
+所以 $a\geq1$．
+
+\method{解法二（导数的定义）}取 $x_1=0$，$x_2=h\neq0$，则 $\left\lvert\dfrac{f\left(h\right)-f\left(0\right)}h\right\rvert\geq\left\lvert\dfrac{\sin h-\sin0}h\right\rvert$．
+
+令 $h\to0$，由导数的定义，$\left\lvert f'\left(0\right)\right\rvert\geq\left\lvert\cos0\right\rvert$，即 $a\geq1$．
+
+充分性同解法一．\result{所以 $a$ 的取值范围为 $\left[1,+\infty\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法二只在 $x=0$ 处取极限，得到必要条件 $a\geq1$；充分性须对一切 $x$ 验证 $a+3x^2\geq\left\lvert\cos x\right\rvert$．
+\end{remark}

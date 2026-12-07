@@ -1,0 +1,1012 @@
+% 第二课 不等式与最值：边界、构造与证明（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+
+\maketitle
+
+\section{一元二次不等式与根的分布}
+
+设 $f\left(x\right)=ax^2+bx+c$（$a>0$），$\Delta=b^2-4ac$．
+
+\begin{conclusion}[一元二次不等式的解集]\label{l2c1:quad}
+\begin{points}
+\item $\Delta>0$ 时，记方程 $f\left(x\right)=0$ 的两根为 $x_1<x_2$，$f\left(x\right)<0$ 的解集为 $\left(x_1,x_2\right)$，$f\left(x\right)>0$ 的解集为 $\left(-\infty,x_1\right)\cup\left(x_2,+\infty\right)$；$\Delta=0$ 时，$f\left(x\right)>0$ 的解集为 $\left\{x\mathrel{}\middle|\mathrel{}x\neq-\dfrac b{2a}\right\}$，$f\left(x\right)<0$ 无解；$\Delta<0$ 时，$f\left(x\right)>0$ 的解集为 $\R$．
+\item 含参数的不等式依次讨论：最高次项系数是否为零及其符号；各根的大小；题设对解集的要求（整数解、端点位置等）．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[一元二次方程根的分布（$a>0$）]\label{l2c1:root}
+\begin{points}
+\item 两根都在 $\left(m,n\right)$ 内 $\iff$ $\Delta\geq0$，$m<-\dfrac b{2a}<n$，$f\left(m\right)>0$，$f\left(n\right)>0$；要求两根不等时，以 $\Delta>0$ 代替 $\Delta\geq0$．
+\item 方程在 $\left[k,+\infty\right)$ 上有根 $\iff$ $f\left(k\right)\leq0$，或 $f\left(k\right)>0$ 且 $\Delta\geq0$，$-\dfrac b{2a}>k$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigRootsInterval}{两根都在 $\left(m,n\right)$ 内：对称轴在区间内，顶点不高于 $x$ 轴，端点处函数值为正}
+
+\begin{derivation}
+\begin{points}
+\item 若两根 $x_1\leq x_2$ 都在 $\left(m,n\right)$ 内，则 $\Delta\geq0$，对称轴 $x=\dfrac{x_1+x_2}2$ 在 $\left(m,n\right)$ 内，且 $m$、$n$ 都在 $\left[x_1,x_2\right]$ 之外，故 $f\left(m\right)>0$，$f\left(n\right)>0$．
+
+反之，若这四个条件成立，则 $f\left(-\dfrac b{2a}\right)=-\dfrac{\Delta}{4a}\leq0$，$f$ 在 $\left[m,-\dfrac b{2a}\right]$ 上单调递减，在 $\left[-\dfrac b{2a},n\right]$ 上单调递增，由零点存在定理，两段上各有一根（$\Delta=0$ 时为同一个根）．
+\item $f\left(k\right)\leq0$ 时 $\Delta\geq0$ 且 $x_1\leq k\leq x_2$，较大的根属于 $\left[k,+\infty\right)$．
+
+$f\left(k\right)>0$ 时 $k$ 在 $\left[x_1,x_2\right]$ 之外，$\left[k,+\infty\right)$ 上有根当且仅当两根都大于 $k$，即 $\Delta\geq0$ 且对称轴在 $k$ 的右侧．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+含参二次不等式能因式分解时，先写出两根再比较大小，不必讨论判别式．
+
+方程 $\left(kx-k^2-1\right)\left(x-2\right)=0$（$k\neq0$）的两根为 $2$ 与 $k+\dfrac1k$．
+
+根不能用参数简单表示时，再用\mbox{结论~\ref{l2c1:root}}的判别式、对称轴与端点函数值．
+
+整数解问题：先取与已知根相邻的整数代入，得到参数的必要条件，再在所得范围内证明其余整数都满足要求．
+\end{explanation}
+
+\begin{attention}
+省去对称轴条件，两根可能同在区间的一侧；省去判别式，方程可能没有实根．
+
+解集为开区间时端点不属于解集，整数解问题中与端点相等的整数须单独检验．
+
+系数为整数时，端点处的函数值 $f\left(-1\right)$、$f\left(0\right)$ 等也是整数，严格不等式 $f\left(-1\right)>0$ 可加强为 $f\left(-1\right)\geq1$，整数系数的条件由此进入根的分布的不等式．
+\end{attention}
+
+\importance{3}
+% 题源ID：L02-MMS1-E01；类别：原题；精确路径：素材/2022二模/1437-青浦区高三二模（2022.06）.pdf；题号：T10；范围：保留原题条件与设问，仅统一符号和排版．
+\begin{example}[2022青浦二模·T10][36mm]
+若命题“存在整数 $x$，使不等式 $\left(kx-k^2-1\right)\left(x-2\right)<0$ 成立”是假命题，则实数 $k$ 的取值范围是\blank{$\left[\dfrac{3-\sqrt5}2,\dfrac{3+\sqrt5}2\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：存在性命题为假，左边是两个一次因式之积，一根为 $2$}{化为否定：解集 $S$ 不含整数；另一根 $r=k+\frac1k$ 由 $k$ 确定，不等式关于 $k$ 是二次的，不宜分离参数．}
+
+\map{解法一：\casesplit{ $k$ 的符号与两根 $r$、$2$ 的大小}{\when{$k\leq0$}{$S\supseteq\left(2,+\infty\right)$，含整数 $3$，舍去}\\\when{$k>0$}{$r\geq2$，$S=\left(2,r\right)$ 或 $\varnothing$，须 $r\leq3$}}}
+
+\map{解法二：\need{必要性：取与根 $2$ 相邻的整数 $x=3$\so$k^2-3k+1\leq0$\\[2pt]充分性：$2\leq r\leq3$\so{}整数 $x\leq2$ 与 $x\geq3$ 都满足}}
+\end{thinkmap}
+
+\begin{solution}
+原命题为假，等价于其否定为真：对任意整数 $x$，
+$$
+\left(kx-k^2-1\right)\left(x-2\right)\geq0 ,
+$$
+即不等式 $\left(kx-k^2-1\right)\left(x-2\right)<0$ 的解集 $S$ 中不含整数．
+
+\method{解法一（分类讨论）}按 $k$ 分类求解集．
+
+$k\neq0$ 时，记 $r=\dfrac{k^2+1}k=k+\dfrac1k$，不等式化为 $k\left(x-r\right)\left(x-2\right)<0$．
+\begin{branches}
+\item[$k=0$ 时：]不等式为 $-\left(x-2\right)<0$，$S=\left(2,+\infty\right)$，含整数 $3$，不合题意．
+\item[$k<0$ 时：]$r<0<2$，两边同除以 $k$，得 $\left(x-r\right)\left(x-2\right)>0$，$S=\left(-\infty,r\right)\cup\left(2,+\infty\right)$，含整数 $3$，不合题意．
+\item[$k>0$ 时：]由基本不等式，$r=k+\dfrac1k\geq2$，等号成立当且仅当 $k=1$．
+
+两边同除以 $k$，得 $\left(x-r\right)\left(x-2\right)<0$．
+
+$r=2$ 时 $S=\varnothing$，符合题意；$r>2$ 时 $S=\left(2,r\right)$，它不含整数当且仅当 $3\notin\left(2,r\right)$，即 $r\leq3$．
+\end{branches}
+
+所以 $k>0$ 时，条件等价于 $k+\dfrac1k\leq3$，即 $k^2-3k+1\leq0$，解得 $\dfrac{3-\sqrt5}2\leq k\leq\dfrac{3+\sqrt5}2$，此区间包含于 $\left(0,+\infty\right)$．
+
+\result{所以 $k$ 的取值范围是 $\left[\dfrac{3-\sqrt5}2,\dfrac{3+\sqrt5}2\right]$．}
+
+\centerfigure{\FigRootR}{$r=k+\tfrac1k\leq3$ 当且仅当 $k_1\leq k\leq k_2$，其中 $k_{1,2}=\tfrac{3\mp\sqrt5}2$}
+
+\method{解法二（先必要后充分）}先由特殊值得必要条件，再证充分性．
+
+必要性．
+
+取 $x=3$，得 $3k-k^2-1\geq0$，即 $k^2-3k+1\leq0$，$\dfrac{3-\sqrt5}2\leq k\leq\dfrac{3+\sqrt5}2$．
+
+充分性．
+
+设 $k$ 在上述范围内，则 $k>0$，由基本不等式及 $k^2-3k+1\leq0$，$r=k+\dfrac1k$ 满足 $2\leq r\leq3$．
+
+对任意整数 $x$：
+\begin{branches}
+\item[$x\leq2$ 时：]$x-r\leq0$，$x-2\leq0$，故 $k\left(x-r\right)\left(x-2\right)\geq0$；
+\item[$x\geq3$ 时：]$x-r\geq0$，$x-2>0$，故 $k\left(x-r\right)\left(x-2\right)\geq0$．
+\end{branches}
+
+\result{综上，$k$ 的取值范围是 $\left[\dfrac{3-\sqrt5}2,\dfrac{3+\sqrt5}2\right]$．}
+\end{solution}
+
+\begin{remark}
+解法一依次按 $k$ 的符号、两根 $r$ 与 $2$ 的大小、开区间 $\left(2,r\right)$ 中的整数分类；解法二取与根 $2$ 相邻的整数 $x=3$ 得到必要条件，再证明充分性，分类较少．
+
+$r=3$ 时 $3$ 不属于开区间 $S$，故端点 $\dfrac{3\pm\sqrt5}2$ 可以取到．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS1-E02；类别：改编；精确路径：素材/2021二模/084-2021浦东二模.pdf；题号：T12；范围：原填空题改为解答题；题干写明“允许 x1=x2”（与原参考答案 9 一致）作为第（1）问，增设第（2）问“两根不等”．
+\begin{example}[2021浦东二模·T12][80mm]
+已知 $a$、$b$、$c$ 为正整数，关于 $x$ 的方程 $ax^2+bx+c=0$ 有两个实根 $x_1$、$x_2$（允许 $x_1=x_2$），且 $\left\lvert x_1\right\rvert<1$，$\left\lvert x_2\right\rvert<1$．
+\begin{parts}
+\item 求 $a+b+c$ 的最小值；
+\item 若 $x_1\neq x_2$，求 $a+b+c$ 的最小值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 系数都是正整数，两根都在 $\left(-1,1\right)$ 内；求 $a+b+c$ 的最小值，须先证下界、再构造取等．
+\xtry 由韦达定理，两根同负，条件化为两根都在 $\left(-1,0\right)$ 内，得 $c<a$；由判别式得 $b\geq2\sqrt{ac}$．
+\xstuck 这些条件不能排除 $a=2$，$b=3$，$c=1$（此时 $x=-1$ 为一根），得不到 $a$ 的下界．
+\xturn 整数条件尚未使用：$f\left(-1\right)=a-b+c>0$ 且为整数，故 $f\left(-1\right)\geq1$；同样 $c=f\left(0\right)\geq1$．
+\xpath \map{$a+c\geq b+1\geq2\sqrt{ac}+1$\so$\left(\sqrt a-\sqrt c\right)^2\geq1$\so$\sqrt a\geq\sqrt c+1\geq2$，$a\geq4$}
+
+解法二以两根式写出 $c\cdot f\left(-1\right)\leq\frac{a^2}{16}$，同样得到 $a\geq4$．
+\xcheck 由 $b\geq2\sqrt{ac}\geq4$ 得 $a+b+c\geq9$，$\left(a,b,c\right)=\left(4,4,1\right)$ 取等；两根不等时各不等号严格，$a\geq5$，$b\geq5$，$\left(5,5,1\right)$ 取到 $11$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $f\left(x\right)=ax^2+bx+c$，$a>0$．
+
+由韦达定理，$x_1+x_2=-\dfrac ba<0$，$x_1x_2=\dfrac ca>0$，故两根都是负数，条件等价于两根都在 $\left(-1,0\right)$ 内．
+
+先求 $a$ 的下界．
+
+\method{解法一（根的分布与判别式）}由\mbox{结论~\ref{l2c1:root}（1）}，$f\left(-1\right)=a-b+c>0$；$a-b+c$ 为整数，故 $a+c\geq b+1$．
+
+又 $0<x_1x_2<1$，即 $c<a$．
+
+由判别式 $\Delta=b^2-4ac\geq0$，得 $b\geq2\sqrt{ac}$．
+
+于是 $a+c\geq2\sqrt{ac}+1$，即 $\left(\sqrt a-\sqrt c\right)^2\geq1$．
+
+由 $c<a$ 知 $\sqrt a-\sqrt c>0$，故 $\sqrt a\geq\sqrt c+1\geq2$，$a\geq4$．
+
+若 $x_1\neq x_2$，则 $\Delta>0$，上述不等号均为严格，$\sqrt a>\sqrt c+1\geq2$，$a\geq5$．
+
+\method{解法二（两根式）}由 $f\left(x\right)=a\left(x-x_1\right)\left(x-x_2\right)$，得
+$$
+c=f\left(0\right)=ax_1x_2,\qquad f\left(-1\right)=a\left(1+x_1\right)\left(1+x_2\right) .
+$$
+$c$ 与 $f\left(-1\right)$ 都是正整数，故 $c\geq1$，$f\left(-1\right)\geq1$．
+
+两式相乘，
+$$
+1\leq c\cdot f\left(-1\right)=a^2\left[\left(-x_1\right)\left(1+x_1\right)\right]\left[\left(-x_2\right)\left(1+x_2\right)\right] .
+$$
+由 $-1<x_i<0$ 及基本不等式，$\left(-x_i\right)\left(1+x_i\right)\leq\left(\dfrac{-x_i+1+x_i}2\right)^2=\dfrac14$，等号成立当且仅当 $x_i=-\dfrac12$．
+
+故 $1\leq\dfrac{a^2}{16}$，$a\geq4$．
+
+若 $x_1\neq x_2$，两个等号不能同时成立，$a^2>16$，$a\geq5$．
+
+\centerfigure{\FigTwoRootsInt}{$a=b=5$，$c=1$：两根在 $\left(-1,0\right)$ 内，$f\left(-1\right)=f\left(0\right)=1$}
+
+再求 $b$ 的下界并验证可以取到．
+\begin{parts}
+\item 由 $\Delta\geq0$，$b\geq2\sqrt{ac}\geq2\sqrt{4\times1}=4$，又 $c\geq1$，所以 $a+b+c\geq9$．
+
+$a=4$，$b=4$，$c=1$ 时，方程 $4x^2+4x+1=0$ 的两根均为 $-\dfrac12$，满足条件．
+
+\result{所以 $a+b+c$ 的最小值为 $9$．}
+\item 由 $\Delta>0$，$b>2\sqrt{ac}\geq2\sqrt5>4$，$b$ 为整数，故 $b\geq5$；又 $c\geq1$，所以 $a+b+c\geq11$．
+
+$a=5$，$b=5$，$c=1$ 时，$\Delta=5>0$，两根为 $\dfrac{-5\pm\sqrt5}{10}$；由 $0<\sqrt5<5$，两根都在 $\left(-1,0\right)$ 内，满足条件．
+
+\result{所以 $a+b+c$ 的最小值为 $11$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一由整数条件将 $f\left(-1\right)>0$ 加强为 $f\left(-1\right)\geq1$，再与判别式结合；解法二将 $f\left(0\right)$、$f\left(-1\right)$ 写成两根式，二者之积不超过 $\dfrac{a^2}{16}$，$a$ 的下界与两根是否相等一并得出．
+
+两问只在判别式是否取等上不同，题设中“两个实根”是否允许相等须写明．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS1-E03；类别：原题；精确路径：素材/2021一模/109-2021普陀一模.pdf；题号：T12；范围：保留原题．
+\begin{example}[2021普陀一模·T12][45mm][\aux{\FigLineFamily}]
+设 $b$、$c$ 均为实数，若函数 $f\left(x\right)=x+\dfrac bx+c$ 在区间 $\left[1,+\infty\right)$ 上有零点，则 $b^2+c^2$ 的取值范围是\blank{$\left[\dfrac12,+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$b^2+c^2$ 是点 $\left(b,c\right)$ 到原点距离的平方；零点条件 $x_0^2+cx_0+b=0$ 关于 $b$、$c$ 是一次的}{在以 $b$、$c$ 为坐标的平面内确定点 $\left(b,c\right)$ 的范围，再求它到原点的距离．}
+
+\map{\goal{点 $\left(b,c\right)$ 的范围}\from\paths{\ok{根的分布：按 $g\left(1\right)$ 的符号写出区域}（解法一）\\[2pt]\ok{固定零点 $x_0$：点在直线 $l_{x_0}$ 上，再对 $x_0$ 求最小}（解法二）\\[2pt]\no{分离参数}{$b=-x^2-cx$ 仍含 $c$}}}
+
+\map{\goal{范围为 $\left[\frac12,+\infty\right)$}\from\need{$b^2+c^2\geq\frac12$\from{}原点到直线 $b+c+1=0$ 的距离的平方\\[2pt]每个值都可取到\from$\left(b,c\right)=\left(-\frac12+s,-\frac12-s\right)$，$s\geq0$}}
+\end{thinkmap}
+
+\begin{solution}
+$x>0$ 时，$f\left(x\right)=0\iff x^2+cx+b=0$．
+
+记 $g\left(x\right)=x^2+cx+b$，题设即方程 $g\left(x\right)=0$ 在 $\left[1,+\infty\right)$ 上有根．
+
+\method{解法一（根的分布）}由\mbox{结论~\ref{l2c1:root}（2）}，方程 $g\left(x\right)=0$ 在 $\left[1,+\infty\right)$ 上有根，当且仅当 $g\left(1\right)=1+b+c\leq0$，或者 $g\left(1\right)>0$ 且 $\Delta=c^2-4b\geq0$，$-\dfrac c2>1$．
+\begin{branches}
+\item[$g\left(1\right)\leq0$ 时：]在以 $b$ 为横坐标、$c$ 为纵坐标的平面内，点 $\left(b,c\right)$ 在直线 $b+c+1=0$ 上或位于不含原点的一侧．
+
+由点到直线的距离公式，原点到该直线的距离为 $\dfrac{\sqrt2}2$，故 $b^2+c^2\geq\dfrac12$，等号在垂足 $\left(-\dfrac12,-\dfrac12\right)$ 处取到．
+\item[$g\left(1\right)>0$ 时：]$c<-2$，$b^2+c^2>4$．
+\end{branches}
+
+所以 $b^2+c^2\geq\dfrac12$．
+
+\method{解法二（以零点为参数）}$f$ 在 $\left[1,+\infty\right)$ 上有零点，当且仅当存在 $x_0\geq1$，使 $b+x_0c+x_0^2=0$．
+
+$x_0$ 固定时，点 $\left(b,c\right)$ 在直线 $l_{x_0}\colon b+x_0c+x_0^2=0$ 上（右图），由点到直线的距离公式，原点到 $l_{x_0}$ 的距离为 $\dfrac{x_0^2}{\sqrt{1+x_0^2}}$，故 $b^2+c^2\geq\dfrac{x_0^4}{1+x_0^2}$．
+
+令 $u=1+x_0^2$，则 $u\geq2$，$\dfrac{x_0^4}{1+x_0^2}=\dfrac{\left(u-1\right)^2}u=u+\dfrac1u-2$．
+
+由 $y=u+\dfrac1u$ 在 $\left[1,+\infty\right)$ 上单调递增，${u+\dfrac1u-2\geq2+\dfrac12-2=\dfrac12}$，等号成立当且仅当 $u=2$，即 $x_0=1$．
+
+所以 $b^2+c^2\geq\dfrac12$．
+
+下面证明每个不小于 $\dfrac12$ 的值都能取到．
+
+取 $\left(b,c\right)=\left(-\dfrac12+s,-\dfrac12-s\right)$（$s\geq0$），则 $b+c+1=0$，$f\left(1\right)=0$，且 $b^2+c^2=\dfrac12+2s^2$ 取遍 $\left[\dfrac12,+\infty\right)$ 中的每一个值．
+
+\result{所以 $b^2+c^2$ 的取值范围是 $\left[\dfrac12,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一由根的分布写出 $\left(b,c\right)$ 所在的区域，再求原点到区域的距离；解法二对每个零点 $x_0$ 求原点到直线 $l_{x_0}$ 的距离，再对 $x_0$ 求最小值．
+
+两种解法都将平方和化为点到原点距离的平方．
+
+解法二中 $u+\dfrac1u$ 的最小值点 $u=1$ 不在 $\left[2,+\infty\right)$ 内，故用单调性．
+\end{remark}
+
+\section{绝对值不等式与绝对值的最值}
+
+$\left\lvert x-a\right\rvert$ 表示数轴上点 $x$ 与点 $a$ 的距离．
+
+\begin{conclusion}[三角不等式]\label{l2c1:tri}
+对任意实数 $a$、$b$，$\left\lvert\left\lvert a\right\rvert-\left\lvert b\right\rvert\right\rvert\leq\left\lvert a\pm b\right\rvert\leq\left\lvert a\right\rvert+\left\lvert b\right\rvert$，其中 $\left\lvert a+b\right\rvert=\left\lvert a\right\rvert+\left\lvert b\right\rvert\iff ab\geq0$，$\left\lvert a-b\right\rvert=\left\lvert a\right\rvert+\left\lvert b\right\rvert\iff ab\leq0$．
+\end{conclusion}
+
+\begin{conclusion}[绝对值的最大值的最小值]\label{l2c1:minmax}
+\begin{points}
+\item 若 $g\left(x\right)$ 在 $D$ 上的最小值为 $m$、最大值为 $M$，则对任意实数 $b$，$\max\limits_{x\in D}\left\lvert g\left(x\right)+b\right\rvert\geq\dfrac{M-m}2$，等号成立当且仅当 $b=-\dfrac{M+m}2$．
+\item $\left\lvert px+q\right\rvert\leq k$ 对 $x\in\left[s,t\right]$ 恒成立，当且仅当它在 $x=s$ 与 $x=t$ 处成立．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigMinMax}{$b=-\dfrac{M+m}2$ 时 $g\left(x\right)+b$ 的值关于 $0$ 对称，$\left\lvert g\left(x\right)+b\right\rvert$ 的最大值最小}
+
+\begin{derivation}
+绝对值的最大值的最小值：$g\left(x\right)+b$ 的值都在 $\left[m+b,M+b\right]$ 内且取到两个端点，故
+$$
+\max_{x\in D}\left\lvert g\left(x\right)+b\right\rvert=\max\left\{\left\lvert m+b\right\rvert,\left\lvert M+b\right\rvert\right\} .
+$$
+由三角不等式，
+$$
+\max\left\{\left\lvert m+b\right\rvert,\left\lvert M+b\right\rvert\right\}\geq\frac{\left\lvert M+b\right\rvert+\left\lvert m+b\right\rvert}2\geq\frac{\left(M+b\right)-\left(m+b\right)}2=\frac{M-m}2,
+$$
+两处等号同时成立当且仅当 $\left\lvert M+b\right\rvert=\left\lvert m+b\right\rvert$ 且 $\left(M+b\right)\left(m+b\right)\leq0$，即 $b=-\dfrac{M+m}2$．
+
+一次函数在闭区间上的值介于两个端点的函数值之间，由此得\mbox{结论~\ref{l2c1:minmax}（2）}．
+\end{derivation}
+
+\begin{explanation}
+“存在参数 $a$，使含绝对值的不等式对 $x\in D$ 恒成立”而求另一个量的最值，有两种处理．
+
+特殊点与构造：在 $D$ 的端点、绝对值内式子的零点处取值，各得 $a$ 的一个限制；特殊点须选在使限制方向相反的位置（一处给出 $a$ 的上界，另一处给出下界），两个限制无公共解时得出所求量的界；再取临界值并构造 $a$，分段验证．
+
+分离参数：化为 $L\left(x\right)\leq a\leq U\left(x\right)$，条件为 $L\left(x\right)$ 的最大值不超过 $U\left(x\right)$ 的最小值；计算较多，但同时得到 $a$ 的全部可取值．
+\end{explanation}
+
+\begin{attention}
+三角不等式的取等条件 $ab\geq0$ 包含两数同为非正的情形，须逐一判断．
+
+由特殊点得到的只是必要条件，构造参数后须分段验证不等式在整个区间上成立．
+\end{attention}
+
+\importance{2}
+% 题源ID：L02-MMS1-E04；类别：原题；精确路径：素材/2023二模/11-2023长宁二模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2023长宁二模·T10][36mm]
+若对任意 $x\in\left[1,2\right]$，均有 $\left\lvert x^2-a\right\rvert+\left\lvert x+a\right\rvert=\left\lvert x^2+x\right\rvert$，则实数 $a$ 的取值范围为\blank{$\left[-1,1\right]$}．
+\end{example}
+
+\begin{solution}
+先对固定的 $x\in\left[1,2\right]$ 求等式成立的条件．
+
+$\left(x^2-a\right)+\left(x+a\right)=x^2+x$．
+
+\method{解法一（三角不等式取等）}由结论~\ref{l2c1:tri}，等式对 $x$ 成立当且仅当 $\left(x^2-a\right)\left(x+a\right)\geq0$．
+
+若 $x^2-a\leq0$ 且 $x+a\leq0$，则 $a\geq x^2\geq1$ 且 $a\leq-x\leq-1$，矛盾．
+
+故 $\left(x^2-a\right)\left(x+a\right)\geq0$ 当且仅当 $x^2-a\geq0$ 且 $x+a\geq0$，即 $-x\leq a\leq x^2$．
+
+\method{解法二（数轴上的距离）}等式即 $\left\lvert a-x^2\right\rvert+\left\lvert a-\left(-x\right)\right\rvert=\left\lvert x^2-\left(-x\right)\right\rvert$：点 $a$ 到点 $x^2$ 与到点 $-x$ 的距离之和等于这两点间的距离，当且仅当点 $a$ 在以 $-x$、$x^2$ 为端点的线段上．
+
+由 $-x<x^2$，条件为 $-x\leq a\leq x^2$．
+
+所以题设等价于 $-x\leq a\leq x^2$ 对任意 $x\in\left[1,2\right]$ 成立，即
+$$
+a\geq\max_{1\leq x\leq2}\left(-x\right)=-1\quad\text{且}\quad a\leq\min_{1\leq x\leq2}x^2=1 .
+$$
+
+\centerfigure{\FigSegments}{各线段 $\left[-x,x^2\right]$（$1\leq x\leq2$）的公共部分为 $\left[-1,1\right]$}
+
+\result{故 $a$ 的取值范围为 $\left[-1,1\right]$．}
+\end{solution}
+
+\begin{remark}
+解法一由取等条件 $uv\geq0$ 出发，须排除两数同为非正的情形；解法二将三个绝对值看作数轴上的距离，取等条件即点在线段上，不必讨论符号．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS1-E05；类别：原题；精确路径：素材/2021一模/111-2021徐汇一模.pdf；题号：T11；范围：保留原题．
+\begin{example}[2021徐汇一模·T11][45mm][\aux{\FigRegionUV}]
+已知函数 $f\left(x\right)=ax+b$（其中 $a$、$b\in\R$）满足：对任意的 $x\in\left[0,1\right]$，有 $\left\lvert f\left(x\right)\right\rvert\leq1$，则 $\left(2a+1\right)\left(2b+1\right)$ 的最小值是\blank{$-9$}．
+\end{example}
+
+\begin{solution}
+由\mbox{结论~\ref{l2c1:minmax}（2）}，条件等价于 $\left\lvert f\left(0\right)\right\rvert\leq1$ 且 $\left\lvert f\left(1\right)\right\rvert\leq1$，即 $\left\lvert b\right\rvert\leq1$，$\left\lvert a+b\right\rvert\leq1$．
+
+\method{解法一（换元法）}换元后按符号分类．
+
+令 $u=2a+1$，$v=2b+1$，则 $b=\dfrac{v-1}2$，$a+b=\dfrac{u+v}2-1$，约束化为
+$$
+-1\leq v\leq3,\qquad 0\leq u+v\leq4,
+$$
+它表示以 $\left(1,-1\right)$、$\left(5,-1\right)$、$\left(1,3\right)$、$\left(-3,3\right)$ 为顶点的平行四边形区域（右图）．
+\begin{branches}
+\item[$u$、$v$ 同号或其中有一个为 $0$ 时：]$uv\geq0$．
+\item[$u<0<v$ 时：]由 $u+v\geq0$ 得 $0<-u\leq v$，又 $v\leq3$，故 $uv=-\left(-u\right)v\geq-v^2\geq-9$，等号成立当且仅当 $u=-v$ 且 $v=3$，即 $\left(u,v\right)=\left(-3,3\right)$．
+\item[$u>0>v$ 时：]由 $v\geq-1$ 得 $0<-v\leq1$，又 $u\leq4-v\leq5$，故 $uv=-u\left(-v\right)\geq-5$．
+\end{branches}
+
+综上，$uv\geq-9$，等号在 $u=-3$，$v=3$，即 $a=-2$，$b=1$ 时成立．
+
+\method{解法二（以端点值为变量）}记 $p=f\left(0\right)=b$，$q=f\left(1\right)=a+b$，则 $p$、$q\in\left[-1,1\right]$，$a=q-p$，
+$$
+\left(2a+1\right)\left(2b+1\right)=\left(2q-2p+1\right)\left(2p+1\right) .
+$$
+固定 $p$，右边是 $q$ 的一次函数或常数，最小值在 $q=1$ 或 $q=-1$ 处取得．
+
+\begin{branches}
+\item[$2p+1\geq0$ 时：]取 $q=-1$，最小值为 $-\left(2p+1\right)^2\geq-9$，等号成立当且仅当 $p=1$．
+\item[$-1\leq p<-\dfrac12$ 时：]$2p+1<0$，取 $q=1$，最小值为 $\left(3-2p\right)\left(2p+1\right)=-4p^2+4p+3$，它在 $\left[-1,-\dfrac12\right)$ 上单调递增，最小值为 $-5$．
+\end{branches}
+
+所以最小值为 $-9$，在 $p=1$，$q=-1$，即 $a=-2$，$b=1$ 时取到．
+
+此时 $f\left(x\right)=-2x+1$ 在 $\left[0,1\right]$ 上的值由 $1$ 递减至 $-1$，满足条件．
+
+\result{所以 $\left(2a+1\right)\left(2b+1\right)$ 的最小值是 $-9$．}
+\end{solution}
+
+\begin{remark}
+解法一在参数平面内按符号分类放缩，等值线 $uv=-9$ 是双曲线，最小值在顶点 $\left(-3,3\right)$ 处取得；解法二以两个端点值为变量，约束化为正方形 $\left[-1,1\right]\times\left[-1,1\right]$，目标关于 $q$ 是一次的，最小值在边界上取得，分类较少．
+\end{remark}
+
+\importance{3}
+% 题源ID：L02-MMS1-E06；类别：规范化整理；精确路径：素材/2024一模/160-2024长宁一模.pdf；题号：T12；范围：原卷“M_t(a,b)”与“a/2+1”之间的关系符号未能显示，依参考答案 1/3 确定为“≥”；其余保留原题．
+\begin{example}[2024长宁一模·T12][45mm]
+设 $f\left(x\right)=\left\lvert\log_2x+ax+b\right\rvert$（$a>0$），记函数 $y=f\left(x\right)$ 在区间 $\left[t,t+1\right]$（$t>0$）上的最大值为 $M_t\left(a,b\right)$．若对任意 $b\in\R$，都有 $M_t\left(a,b\right)\geq\dfrac a2+1$，则实数 $t$ 的最大值为\blank{$\dfrac13$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$b$ 只在绝对值内作平移，条件对任意 $b$ 成立}{化为 $M_t\left(a,b\right)$ 关于 $b$ 的最小值不小于 $\frac a2+1$；由结论~\ref{l2c1:minmax}（1），这一最小值是 $g\left(x\right)=\log_2x+ax$ 的最大值与最小值之差的一半，不必按 $b$ 分类．}
+
+\map{\goal{目标：$t$ 的最大值}\from$\frac{g\left(t+1\right)-g\left(t\right)}2\geq\frac a2+1$\from\need{$g$ 单调递增，最值在区间端点\\[2pt]$a$ 相消：$\log_2\left(1+\frac1t\right)\geq2$}}
+\end{thinkmap}
+
+\begin{solution}
+记 $g\left(x\right)=\log_2x+ax$．
+
+$y=\log_2x$ 与 $y=ax$（$a>0$）在 $\left(0,+\infty\right)$ 上均单调递增，故 $g$ 在 $\left[t,t+1\right]$ 上单调递增，最小值为 $g\left(t\right)$，最大值为 $g\left(t+1\right)$．
+
+由\mbox{结论~\ref{l2c1:minmax}（1）}，对任意 $b\in\R$，$M_t\left(a,b\right)\geq\dfrac{g\left(t+1\right)-g\left(t\right)}2$，且 $b=-\dfrac{g\left(t\right)+g\left(t+1\right)}2$ 时取等号．
+
+所以“对任意 $b\in\R$，$M_t\left(a,b\right)\geq\dfrac a2+1$”等价于
+$$
+\frac{g\left(t+1\right)-g\left(t\right)}2\geq\frac a2+1 .
+$$
+
+而 $g\left(t+1\right)-g\left(t\right)=\log_2\dfrac{t+1}t+a$，上式化为 $\log_2\left(1+\dfrac1t\right)\geq2$，即 $1+\dfrac1t\geq4$．
+
+由 $t>0$，得 $0<t\leq\dfrac13$．
+
+\result{所以 $t$ 的最大值为 $\dfrac13$．}
+\end{solution}
+
+\begin{remark}
+“对任意 $b$，最大值不小于某数”等价于“最大值关于 $b$ 的最小值不小于该数”．
+
+由\mbox{结论~\ref{l2c1:minmax}（1）}，这一最小值只与 $g$ 的最大值与最小值之差有关，参数 $a$ 在两边相消．
+\end{remark}
+
+\importance{3}
+% 题源ID：L02-MMS1-E07；类别：原题；精确路径：素材/2022一模/133-2022嘉定一模.pdf；题号：T16；范围：保留原题与四个选项．
+\begin{example}[2022嘉定一模·T16][40mm]
+若存在实数 $a$，使得当 $x\in\left[0,m\right]$（$m>0$）时，都有 $\left\lvert2x-1\right\rvert+\left\lvert x^2-a\right\rvert\leq4$，则实数 $m$ 的最大值为\choice{$\mathrm C$}
+\begin{choices}
+\task $1$
+\task $\dfrac32$
+\task $2$
+\task $\dfrac52$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 求 $m$ 的最大值；条件为“存在 $a$，使不等式对一切 $x\in\left[0,m\right]$ 成立”，参数 $a$ 只出现在第二个绝对值中．
+\xtry 按 $x^2-a$ 的符号去绝对值，分段求 $h\left(x\right)$ 的最大值，再令其不超过 $4$．
+\xstuck 零点 $\sqrt a$ 随 $a$ 变化，它与 $\frac12$、$m$ 的位置关系组合出多种情形，$a$ 与 $m$ 两个未知量同时出现，无法逐段整理．
+\xturn 先求界：在区间端点 $x=0$、$x=m$ 处取值，各得 $a$ 的一个限制；两个限制无公共解时，这样的 $m$ 不满足要求．
+\xpath \map{$x=0$：$a\leq3$\qquad$x=m$：$a\geq m^2+2m-5$\so$m^2+2m-5\leq3$\so$m\leq2$}
+\xcheck 取 $m=2$，$a=3$，按 $\frac12$、$\sqrt3$ 分段验证 $h\left(x\right)\leq4$（解法一）；分离参数得 $\max L=\min U=3$，$a=3$ 是唯一可取的值（解法二）．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $h\left(x\right)=\left\lvert2x-1\right\rvert+\left\lvert x^2-a\right\rvert$．
+
+\method{解法一（特殊点与构造）}必要性．
+
+设 $m>2$，且存在 $a$ 使 $h\left(x\right)\leq4$ 对 $x\in\left[0,m\right]$ 成立．
+
+取 $x=0$，得 $1+\left\lvert a\right\rvert\leq4$，$a\leq3$；取 $x=m$，由 $2m-1>0$，得 $m^2-a\leq4-\left(2m-1\right)$，$a\geq m^2+2m-5>3$，矛盾．
+
+所以 $m\leq2$．
+
+充分性．
+
+取 $m=2$，$a=3$，按绝对值内式子的零点 $\dfrac12$、$\sqrt3$ 分段：
+\begin{branches}
+\item[$0\leq x\leq\dfrac12$ 时：]$h\left(x\right)=\left(1-2x\right)+\left(3-x^2\right)=4-2x-x^2\leq4$；
+\item[$\dfrac12<x\leq\sqrt3$ 时：]$h\left(x\right)=\left(2x-1\right)+\left(3-x^2\right)=3-\left(x-1\right)^2\leq3$；
+\item[$\sqrt3<x\leq2$ 时：]$h\left(x\right)=\left(2x-1\right)+\left(x^2-3\right)=\left(x+1\right)^2-5\leq\left(2+1\right)^2-5=4$．
+\end{branches}
+
+故 $h\left(x\right)\leq4$ 对 $x\in\left[0,2\right]$ 成立．
+
+\method{解法二（分离参数）}$h\left(x\right)\leq4\iff\left\lvert x^2-a\right\rvert\leq4-\left\lvert2x-1\right\rvert\iff L\left(x\right)\leq a\leq U\left(x\right)$，其中
+$$
+L\left(x\right)=x^2+\left\lvert2x-1\right\rvert-4,\qquad U\left(x\right)=x^2-\left\lvert2x-1\right\rvert+4 .
+$$
+存在 $a$ 使 $L\left(x\right)\leq a\leq U\left(x\right)$ 对一切 $x\in\left[0,m\right]$ 成立，当且仅当 $L\left(x\right)$ 在 $\left[0,m\right]$ 上的最大值不超过 $U\left(x\right)$ 在 $\left[0,m\right]$ 上的最小值．
+
+按 $\left\lvert2x-1\right\rvert$ 的零点分段：
+\begin{branches}
+\item[$0\leq x\leq\dfrac12$ 时：]$U\left(x\right)=x^2+2x+3\geq3$，$L\left(x\right)=\left(x-1\right)^2-4\leq-3$；
+\item[$x>\dfrac12$ 时：]$U\left(x\right)=\left(x-1\right)^2+4\geq4$，$L\left(x\right)=x^2+2x-5$ 单调递增．
+\end{branches}
+故 $U\left(x\right)$ 的最小值为 $U\left(0\right)=3$；$L\left(x\right)$ 的最大值为 $\max\left\{-3,m^2+2m-5\right\}$（$m\geq\dfrac12$）或 $-3$（$m<\dfrac12$）．
+
+条件化为 $m^2+2m-5\leq3$，即 $\left(m+4\right)\left(m-2\right)\leq0$，得 $m\leq2$；$m=2$ 时 $a$ 只能取 $3$．
+
+\centerfigure{\FigBand}{$m=2$：$L\left(x\right)\leq3\leq U\left(x\right)$，$a=3$ 是唯一可取的值}
+
+所以 $m$ 的最大值为 $2$．
+
+\result{故选 C．}
+\end{solution}
+
+\begin{remark}
+特殊点只给出必要条件，须构造 $a$ 并分段验证；分离参数将存在性问题化为“下界函数的最大值不超过上界函数的最小值”，同时得到唯一可取的 $a$．
+
+$m=2$、$a=3$ 时，$h\left(0\right)=h\left(2\right)=4$，两个端点条件同时取等．
+\end{remark}
+
+\section{基本不等式与多元条件最值}
+
+对 $a>0$，$b>0$，$\dfrac{a+b}2$ 称为 $a$、$b$ 的\term{算术平均数}，$\sqrt{ab}$ 称为 $a$、$b$ 的\term{几何平均数}．
+
+\begin{conclusion}[基本不等式与函数 $y=x+\dfrac kx$]\label{l2c1:am}
+\begin{points}
+\item $a>0$，$b>0$ 时，$a+b\geq2\sqrt{ab}$，等号成立当且仅当 $a=b$；对任意实数 $a$、$b$，$a^2+b^2\geq2ab$，$ab\leq\left(\dfrac{a+b}2\right)^2$．
+\item 各项为正时，积为定值则和有最小值，和为定值则积有最大值；最值在等号能够取到时取得．
+\item $k>0$ 时，$y=x+\dfrac kx$ 在 $\left(0,\sqrt k\right]$ 上单调递减，在 $\left[\sqrt k,+\infty\right)$ 上单调递增；自变量的范围不含 $\sqrt k$ 时，由单调性求最值．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[多元条件最值]\label{l2c1:multi}
+\begin{points}
+\item \term{和积转化}：实数 $x$、$y$ 满足 $x+y=s$，$xy=p$，当且仅当它们是方程 $z^2-sz+p=0$ 的两根；这样的实数存在当且仅当 $s^2\geq4p$，均为正数还须 $s>0$，$p>0$．
+\item 几何意义：$\sqrt{\left(x-x_0\right)^2+\left(y-y_0\right)^2}$ 是点 $\left(x,y\right)$ 与 $\left(x_0,y_0\right)$ 的距离，$\left\lvert y\right\rvert$ 是点 $\left(x,y\right)$ 到 $x$ 轴的距离．
+\item \term{数量积不等式}：$\vec u\cdot\vec v\leq\left\lvert\vec u\right\rvert\,\left\lvert\vec v\right\rvert$，即 $x_1x_2+y_1y_2\leq\sqrt{x_1^2+y_1^2}\cdot\sqrt{x_2^2+y_2^2}$，等号成立当且仅当 $\vec u$、$\vec v$ 同向或其中有零向量．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+按目标与约束的形式选方法：约束与目标都是对称式（如 $a+b+c=0$ 与 $abc$）时，以和积转化消去两个变量，主元的范围由判别式非负确定；目标含 $\sqrt{\left(x-x_0\right)^2+\left(y-y_0\right)^2}$ 时，化为距离；目标是两个因式之积时，先展开，以反复出现的整体（如 $mn$）为新变量．
+
+消元与换元：由约束解出一个变量代入目标，剩余变量的范围由原约束确定；以整体为新变量时，须求出新变量的范围．
+
+点 $P$ 在定直线 $l$ 上时，$P$ 到直线 $l'$ 的距离等于 $P$ 到 $l'$ 关于 $l$ 的对称直线的距离．
+
+使用数量积不等式时，取 $\vec v$ 使 $\vec u\cdot\vec v$ 能由约束化为常数．
+\end{explanation}
+
+\begin{attention}
+等号成立的条件须满足全部约束；对两个因式分别使用基本不等式时，两个等号条件可能不能同时成立．
+
+求取值范围时，还须说明中间的每个值都能取到．
+\end{attention}
+
+\importance{3}
+% 题源ID：L02-MMS1-E08；类别：原题；精确路径：素材/2021二模/084-2021浦东二模.pdf；题号：T11；范围：保留原题．
+\begin{example}[2021浦东二模·T11][45mm]
+已知 $a$、$b$、$m$、$n$ 均为正实数，且满足 $2021a+2020b-ab=0$，$m+n=8\left(\dfrac{2020}a+\dfrac{2021}b\right)$，则 $\left(m+\dfrac1m\right)\left(n+\dfrac1n\right)$ 的取值范围为\blank{$\left[2\sqrt{65}-2,+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 第一个约束两边同除以 $ab$，得 $\frac{2020}a+\frac{2021}b=1$，故 $m+n=8$；所求为 $m$、$n$ 的乘积式的取值范围．
+\xtry 对两个因子分别用基本不等式：$m+\frac1m\geq2$，$n+\frac1n\geq2$，得下界 $4$．
+\xstuck 两个等号要求 $m=n=1$，与 $m+n=8$ 矛盾，$4$ 取不到；代入 $n=8-m$ 又化为四次分式，值域难求．
+\xturn 展开目标，由 $m^2+n^2=64-2mn$，目标只依赖 $t=mn$：$t+\frac{65}t-2$．
+\xpath \map{\goal{$t+\frac{65}t-2$ 的值域}\from\need{$t$ 取遍 $\left(0,16\right]$\from{}和积转化（结论~\ref{l2c1:multi}（1））\\[2pt]$t=\sqrt{65}\in\left(0,16\right]$ 时取最小值；$t\to0$ 时无上界}}
+\xcheck 最小值 $2\sqrt{65}-2$ 在 $mn=\sqrt{65}$ 时取到；$y=t+\frac{65}t$ 在 $\left(0,\sqrt{65}\right]$ 上连续且单调递减，大于最小值的每个值都能取到．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由 $2021a+2020b=ab$，两边同除以 $ab$，得 $\dfrac{2021}b+\dfrac{2020}a=1$，故 $m+n=8$．
+
+由 $m^2+n^2=\left(m+n\right)^2-2mn=64-2mn$，
+$$
+\left(m+\frac1m\right)\left(n+\frac1n\right)=mn+\frac{m^2+n^2+1}{mn}=mn+\frac{65}{mn}-2 .
+$$
+
+令 $t=mn$．
+
+由基本不等式，$t\leq\left(\dfrac{m+n}2\right)^2=16$，又 $t>0$．
+
+反之，对每个 $t\in\left(0,16\right]$，由\mbox{结论~\ref{l2c1:multi}（1）}，方程 $z^2-8z+t=0$ 的判别式 $64-4t\geq0$，两根之和为 $8$、之积为 $t$，均为正数，可作为 $m$、$n$．
+
+故 $t$ 的取值范围是 $\left(0,16\right]$．
+
+由基本不等式，$t+\dfrac{65}t\geq2\sqrt{65}$，等号成立当且仅当 $t=\sqrt{65}$，而 $\sqrt{65}\in\left(0,16\right]$，故最小值 $2\sqrt{65}-2$ 可以取到．
+
+由\mbox{结论~\ref{l2c1:am}（3）}，$y=t+\dfrac{65}t$ 在 $\left(0,\sqrt{65}\right]$ 上连续且单调递减，且 $t$ 趋于 $0$ 时 $\dfrac{65}t$ 无上界，故 $t+\dfrac{65}t$ 取遍 $\left[2\sqrt{65},+\infty\right)$．
+
+\result{所以所求取值范围为 $\left[2\sqrt{65}-2,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+$m=n=4$ 时，目标为 $\dfrac{289}{16}$，大于 $2\sqrt{65}-2$．
+
+若对两个因子分别用基本不等式，$m+\dfrac1m\geq2$ 的等号要求 $m=1$，与 $n+\dfrac1n\geq2$ 的等号 $n=1$ 及 $m+n=8$ 不能同时成立．
+
+展开后目标只依赖 $t=mn$，等号条件为 $t=\sqrt{65}$，须检验它在 $t$ 的范围内．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS1-E09；类别：原题；精确路径：素材/2023二模/08-2023ğĈĈÖĥŝÄ£.pdf（2023黄浦二模）；题号：T12；范围：保留原题．
+\begin{example}[2023黄浦二模·T12][40mm]
+已知实数 $a$、$b$、$c$ 满足 $a+b+c=0$ 与 $a^2-bc=3$，则 $abc$ 的取值范围为\blank{$\left[-2,2\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：两个条件都能写成 $b+c$、$bc$ 关于 $a$ 的表达式}{和积转化：$b$、$c$ 是方程 $z^2+az+a^2-3=0$ 的两根，由判别式得主元 $a$ 的范围，$abc$ 化为 $a$ 的三次函数 $a^3-3a$，再求其在该范围上的值域．}
+\end{thinkmap}
+
+\begin{solution}
+由条件，$b+c=-a$，$bc=a^2-3$．
+
+由\mbox{结论~\ref{l2c1:multi}（1）}，实数 $b$、$c$ 存在当且仅当方程 $z^2+az+a^2-3=0$ 的判别式 $a^2-4\left(a^2-3\right)=12-3a^2\geq0$，即 $-2\leq a\leq2$．
+
+于是 $abc=a\left(a^2-3\right)=a^3-3a$，问题化为求 $\varphi\left(a\right)=a^3-3a$ 在 $\left[-2,2\right]$ 上的值域．
+
+\method{解法一（作差比较）}作差并因式分解，
+$$
+a^3-3a-2=\left(a+1\right)^2\left(a-2\right)\leq0,\qquad a^3-3a+2=\left(a-1\right)^2\left(a+2\right)\geq0,
+$$
+故 $-2\leq\varphi\left(a\right)\leq2$；$\varphi\left(-1\right)=2$，$\varphi\left(1\right)=-2$．
+
+对 $-2<k<2$，$\varphi\left(-1\right)-k>0>\varphi\left(1\right)-k$，由零点存在定理，存在 $a\in\left(-1,1\right)$ 使 $\varphi\left(a\right)=k$．
+
+\method{解法二（三角换元）}令 $a=2\cos\theta$，$\theta\in\left[0,\pi\right]$，则 $a$ 取遍 $\left[-2,2\right]$．
+
+由三倍角公式 $\cos3\theta=4\cos^3\theta-3\cos\theta$，
+$$
+\varphi\left(a\right)=8\cos^3\theta-6\cos\theta=2\cos3\theta .
+$$
+$3\theta$ 取遍 $\left[0,3\pi\right]$，$\cos3\theta$ 取遍 $\left[-1,1\right]$，故 $\varphi\left(a\right)$ 的值域为 $\left[-2,2\right]$．
+
+\centerfigure{\FigCubic}{$\varphi\left(a\right)=a^3-3a$ 在 $\left[-2,2\right]$ 上的值域为 $\left[-2,2\right]$}
+
+\result{所以 $abc$ 的取值范围为 $\left[-2,2\right]$．}
+\end{solution}
+
+\begin{remark}
+由两数的和与积确定两数，存在的条件是判别式非负，由此得到主元 $a$ 的范围．
+
+解法一以候选最值作差并因式分解，再由零点存在定理说明中间的值都能取到；解法二由 $a$ 的范围 $\left[-2,2\right]$ 设 $a=2\cos\theta$，三倍角公式将三次式化为余弦函数，值域一步得出．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS1-E10；类别：原题；精确路径：素材/2023一模/145-2023徐汇一模.pdf；题号：T12；范围：保留原题．
+\begin{example}[2023徐汇一模·T12][45mm][\aux{\FigReflection}]
+已知正实数 $a$、$b$ 满足 $3a+2b=6$，则 ${b+\sqrt{a^2+b^2-2b+1}}$ 的最小值为\blank{$\dfrac{29}{13}$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 约束 $3a+2b=6$（$a>0$，$b>0$）表示一条线段，目标是一次式 $b$ 与根式之和．
+\xtry 代入 $b=3-\frac32a$，化为一元函数 $3-\frac32a+\sqrt{\frac{13}4a^2-6a+4}$，$0<a<2$．
+\xstuck 一次式与根式之和的最小值须移项平方，化为含参数的二次方程讨论判别式，计算繁琐．
+\xturn 根式是点 $P\left(a,b\right)$ 与 $F\left(0,1\right)$ 的距离，$b$ 是 $P$ 到 $x$ 轴的距离：化为线段 $AB$ 上的点到 $x$ 轴与到定点 $F$ 的距离之和．
+\xpath 以 $l\colon3x+2y-6=0$ 为对称轴，将到 $x$ 轴的距离化为到对称直线 $m$ 的距离（$H$ 为 $P$ 在 $m$ 上的射影）：
+
+\map{$b+\left\lvert PF\right\rvert=\left\lvert PH\right\rvert+\left\lvert PF\right\rvert\geq\left\lvert FH\right\rvert\geq d\left(F,m\right)=\frac{29}{13}$}
+\xcheck 取等点 $P\left(\frac{24}{13},\frac3{13}\right)$ 在线段 $AB$ 内；解法二取 $\vec v=\left(12,5\right)$ 用数量积不等式，系数来自 $m$ 的法向量 $\left(12,-5\right)$，等号条件即 $FH\perp m$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $P\left(a,b\right)$，直线 $l\colon3x+2y-6=0$ 与 $x$ 轴交于 $A\left(2,0\right)$，与 $y$ 轴交于 $B\left(0,3\right)$，则 $P$ 在线段 $AB$ 上且不与端点重合．
+
+设 $F\left(0,1\right)$，则 $\sqrt{a^2+b^2-2b+1}=\left\lvert PF\right\rvert$，$b$ 为 $P$ 到 $x$ 轴的距离．
+
+\method{解法一（对称转化）}求 $x$ 轴关于 $l$ 的对称直线 $m$．
+
+设原点 $O$ 关于 $l$ 的对称点为 $O'\left(x',y'\right)$，由 $OO'\perp l$ 及线段 $OO'$ 的中点在 $l$ 上，得
+$$
+\frac{y'}{x'}=\frac23,\qquad\frac{3x'}2+y'-6=0,
+$$
+解得 $O'\left(\dfrac{36}{13},\dfrac{24}{13}\right)$．
+
+$m$ 过 $A\left(2,0\right)$ 与 $O'$，方程为 $12x-5y-24=0$．
+
+关于 $l$ 的对称保持 $P$ 不动，且将 $x$ 轴变为 $m$，故 $P$ 到 $x$ 轴的距离等于 $P$ 到 $m$ 的距离．
+
+设 $P$ 在 $m$ 上的射影为 $H$，则
+$$
+b+\left\lvert PF\right\rvert=\left\lvert PH\right\rvert+\left\lvert PF\right\rvert\geq\left\lvert FH\right\rvert\geq d,
+$$
+其中 $d$ 为 $F$ 到 $m$ 的距离．
+
+由点到直线的距离公式，$d=\dfrac{\left\lvert-5-24\right\rvert}{\sqrt{12^2+5^2}}=\dfrac{29}{13}$．
+
+两处等号成立当且仅当 $FH\perp m$ 且 $P$ 在线段 $FH$ 上．
+
+过 $F$ 且垂直于 $m$ 的直线为 $5x+12y-12=0$，它与 $l$ 交于 $P\left(\dfrac{24}{13},\dfrac3{13}\right)$，与 $m$ 交于 $H\left(\dfrac{348}{169},\dfrac{24}{169}\right)$．
+
+$P$ 的纵坐标 $\dfrac{39}{169}$ 介于 $F$、$H$ 的纵坐标之间，$P$ 在线段 $FH$ 上．
+
+\result{所以所求最小值为 $\dfrac{29}{13}$．}
+
+\method{解法二（数量积不等式）}取 $\vec u=\left(a,1-b\right)$，$\vec v=\left(12,5\right)$，由\mbox{结论~\ref{l2c1:multi}（3）}，$\vec u\cdot\vec v\leq\left\lvert\vec u\right\rvert\,\left\lvert\vec v\right\rvert$，即
+$$
+13\sqrt{a^2+\left(b-1\right)^2}\geq12a+5\left(1-b\right) .
+$$
+于是，由 $3a+2b=6$，
+$$
+b+\sqrt{a^2+\left(b-1\right)^2}\geq b+\frac{12a+5-5b}{13}=\frac{4\left(3a+2b\right)+5}{13}=\frac{29}{13} .
+$$
+等号成立当且仅当 $\vec u$ 与 $\vec v$ 同向，即 $\left(a,1-b\right)=\left(12s,5s\right)$（$s>0$）．
+
+代入 $3a+2b=6$，得 $s=\dfrac2{13}$，$a=\dfrac{24}{13}>0$，$b=\dfrac3{13}>0$，满足条件．
+
+\result{所以所求最小值为 $\dfrac{29}{13}$．}
+\end{solution}
+
+\begin{remark}
+解法一以 $l$ 为对称轴，将到 $x$ 轴的距离转化为到对称直线 $m$ 的距离，两段距离之和的最小值为定点到直线的距离；解法二中 $\vec u\cdot\vec v=12a-5\left(b-1\right)$，向量 $\left(12,-5\right)$ 是直线 $m$ 的法向量，等号条件即 $FH\perp m$．
+
+解法二须先确定系数 $\left(12,5\right)$，解法一给出了这一系数的来源．
+
+两种解法最后都须检验取等的点在线段 $AB$ 的内部．
+\end{remark}
+
+\section{恒成立与最佳常数}
+
+使 $F\geq kG$（$G>0$）对全部允许的变量成立的最大常数 $k$ 称为\term{最佳常数}．
+
+\begin{conclusion}[恒成立与最佳常数]\label{l2c1:best}
+\begin{points}
+\item $\left\lvert h\left(x\right)-a\right\rvert\leq k\left(x\right)$ 恒成立，当且仅当 $a$ 不小于 $h\left(x\right)-k\left(x\right)$ 的最大值，且不大于 $h\left(x\right)+k\left(x\right)$ 的最小值．
+\item 最佳常数等于 $\dfrac FG$ 的最小值；$\dfrac FG$ 无最小值时，等于 $\dfrac FG$ 能任意接近而取不到的下界．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+求最佳常数时，先化为 $k\leq\dfrac FG$，再减元、换元求 $\dfrac FG$ 的最小值或下界．
+
+$\dfrac FG$ 为零次齐次式（各变量同乘正数时值不变）时，可令某一变量为 $1$，减少变量个数．
+
+$F$、$G$ 关于两个变量对称时，先算两变量相等处的值作为候选，再按这一取等点拆项，使各次使用基本不等式的等号同时成立；候选值是否为最小值须经证明．
+\end{explanation}
+
+\begin{attention}
+$k_0$ 为最佳常数须证两点：$\dfrac FG\geq k_0$ 恒成立；存在变量使 $\dfrac FG=k_0$，或对任意 $k>k_0$ 存在变量使 $\dfrac FG<k$．
+
+分段函数的每一段都须检验等号点是否属于该段，再比较各段的最值．
+\end{attention}
+
+\importance{3}
+% 题源ID：L02-MMS1-E11；类别：规范化整理；精确路径：素材/2023一模/143-2023普陀一模.pdf；题号：T12；范围：原卷不等号未能显示，依参考答案 (−∞,3√2+5] 确定为“≥”；其余保留原题．
+\begin{example}[2023普陀一模·T12][45mm]
+设 $a_1$、$a_2$、$a_3$ 均为正数且 $a_1^2+a_2^2=a_3^2$，则使得不等式 $\dfrac1{a_1}+\dfrac1{a_2}+{\dfrac1{a_3}\geq\dfrac k{a_1+a_2+a_3}}$ 总成立的 $k$ 的取值范围为\blank{$\left(-\infty,5+3\sqrt2\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 求使不等式恒成立的 $k$，即 $k$ 不大于 $F=\left(\frac1{a_1}+\frac1{a_2}+\frac1{a_3}\right)\left(a_1+a_2+a_3\right)$ 的最小值；$F$ 为零次齐次式．
+\xtry 展开 $F=3+\sum\left(\frac{a_i}{a_j}+\frac{a_j}{a_i}\right)$，对三组分别用基本不等式，得 $F\geq9$．
+\xstuck 等号要求 $a_1=a_2=a_3$，与 $a_1^2+a_2^2=a_3^2$ 矛盾，$9$ 取不到，不是最小值．
+\xturn 先用约束：由齐次性设 $a_3=1$，约束化为 $x^2+y^2=1$（$x=a_1$，$y=a_2$）；$F$ 关于 $x$、$y$ 对称，以 $p=x+y\in\left(1,\sqrt2\right]$ 为变量．
+\xpath \map{\goal{$F=q+\frac2q+4$ 的最小值}（$q=p-1\in\left(0,\sqrt2-1\right]$）\from\paths{\ok{单调性：$q+\frac2q$ 在 $\left(0,\sqrt2\right]$ 上递减}\\\no{基本不等式}{等号 $q=\sqrt2$ 不在范围内}}}
+\xcheck 最小值 $5+3\sqrt2$ 在 $x=y=\frac{\sqrt2}2$ 时取到；解法二按这一取等点拆项，四次基本不等式的等号同时成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$a_1+a_2+a_3>0$，原不等式等价于 $k\leq F$，其中 $F=\left(\dfrac1{a_1}+\dfrac1{a_2}+\dfrac1{a_3}\right)\left(a_1+a_2+a_3\right)$．
+
+由\mbox{结论~\ref{l2c1:best}（2）}，先求 $F$ 的最小值．
+
+各数同乘以正数 $\lambda$ 时 $F$ 不变，故可设 $a_3=1$，记 $x=a_1$，$y=a_2$，则 $x>0$，$y>0$，$x^2+y^2=1$．
+
+\method{解法一（和积转化）}令 $p=x+y$，则 $p^2=1+2xy>1$；由基本不等式，$2xy\leq x^2+y^2=1$，得 $p^2\leq2$．
+
+故 $1<p\leq\sqrt2$，$xy=\dfrac{p^2-1}2$，
+$$
+F=\left(\frac{x+y}{xy}+1\right)\left(x+y+1\right)=\left(\frac{2p}{p^2-1}+1\right)\left(p+1\right)=\frac{p^2+2p-1}{p-1}.
+$$
+
+令 $q=p-1\in\left(0,\sqrt2-1\right]$，则 $F=\dfrac{q^2+4q+2}q=q+\dfrac2q+4$．
+
+由\mbox{结论~\ref{l2c1:am}（3）}，$y=q+\dfrac2q$ 在 $\left(0,\sqrt2\right]$ 上单调递减，而 $\left(0,\sqrt2-1\right]\subseteq\left(0,\sqrt2\right]$，故
+$$
+F\geq\left(\sqrt2-1\right)+\frac2{\sqrt2-1}+4=5+3\sqrt2,
+$$
+等号成立当且仅当 $q=\sqrt2-1$，即 $p=\sqrt2$，$x=y=\dfrac{\sqrt2}2$．
+
+\method{解法二（拆项配凑）}展开得
+$$
+F=3+\left(\frac xy+\frac yx\right)+\left(x+y\right)+\left(\frac1x+\frac1y\right).
+$$
+由基本不等式及 $2xy\leq x^2+y^2=1$，
+$$
+\frac xy+\frac yx\geq2,\qquad x+\frac1{2x}\geq\sqrt2,\qquad y+\frac1{2y}\geq\sqrt2,\qquad \frac1{2x}+\frac1{2y}\geq\frac1{\sqrt{xy}}\geq\sqrt2 .
+$$
+四个不等式的等号都在 $x=y=\dfrac{\sqrt2}2$ 时成立，相加得 $F\geq3+2+3\sqrt2=5+3\sqrt2$．
+
+所以 $F$ 的最小值为 $5+3\sqrt2$，在 $a_1=a_2=\dfrac{\sqrt2}2a_3$ 时取到．
+
+\result{故 $k$ 的取值范围为 $\left(-\infty,5+3\sqrt2\right]$．}
+\end{solution}
+
+\begin{remark}
+解法一由齐次性减元后，以 $p=x+y$ 为变量化为一元函数；$q+\dfrac2q\geq2\sqrt2$ 的等号要求 $q=\sqrt2$，不在 $\left(0,\sqrt2-1\right]$ 内，故改用单调性．
+
+解法二先由对称性确定取等点 $x=y=\dfrac{\sqrt2}2$，再按这一点拆项，使各次使用基本不等式的等号同时成立．
+
+$F$ 的最小值能取到，区间的右端点闭．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS1-E12；类别：规范化整理；精确路径：素材/2022一模/124-2022青浦一模.pdf；题号：T11；范围：原卷不等号未能显示，依参考答案 [−47/16,2] 确定为“≥”；其余保留原题．
+\begin{example}[2022青浦一模·T11][45mm]
+已知函数 $f\left(x\right)=\begin{cases}x^2-x+3,&x\leq1,\\x+\dfrac2x,&x>1,\end{cases}$ 设 $a\in\R$，若关于 $x$ 的不等式 $f\left(x\right)\geq\left\lvert\dfrac x2+a\right\rvert$ 在 $\R$ 上恒成立，则 $a$ 的取值范围是\blank{$\left[-\dfrac{47}{16},2\right]$}．
+\end{example}
+
+\begin{solution}
+不等式等价于 $-f\left(x\right)\leq\dfrac x2+a\leq f\left(x\right)$，即
+$$
+-f\left(x\right)-\frac x2\leq a\leq f\left(x\right)-\frac x2 .
+$$
+由\mbox{结论~\ref{l2c1:best}（1）}，条件为：$a$ 不小于 $-f\left(x\right)-\dfrac x2$ 的最大值，且不大于 $f\left(x\right)-\dfrac x2$ 的最小值．
+
+分段求之．
+\begin{branches}
+\item[$x\leq1$ 时：]
+$$
+f\left(x\right)-\frac x2=\left(x-\frac34\right)^2+\frac{39}{16}\geq\frac{39}{16},\qquad -f\left(x\right)-\frac x2=-\left(x-\frac14\right)^2-\frac{47}{16}\leq-\frac{47}{16},
+$$
+等号分别在 $x=\dfrac34$、$x=\dfrac14$ 处取得，均满足 $x\leq1$．
+\item[$x>1$ 时：]由基本不等式，$f\left(x\right)-\dfrac x2=\dfrac x2+\dfrac2x\geq2$，等号成立当且仅当 $x=2$；$-f\left(x\right)-\dfrac x2=-\left(\dfrac{3x}2+\dfrac2x\right)\leq-2\sqrt3$，等号成立当且仅当 $x=\dfrac{2\sqrt3}3$．
+
+两个等号点均满足 $x>1$．
+\end{branches}
+
+所以 $f\left(x\right)-\dfrac x2$ 的最小值为 $\min\left\{\dfrac{39}{16},2\right\}=2$；由 $\left(\dfrac{47}{16}\right)^2=\dfrac{2209}{256}<12$，$-f\left(x\right)-\dfrac x2$ 的最大值为
+$$
+\max\left\{-\frac{47}{16},-2\sqrt3\right\}=-\frac{47}{16} .
+$$
+
+\figurepair{\FigTouchR}{$a=2$：右支在 $\left(2,3\right)$ 处与曲线相切}{\FigTouchL}{$a=-\tfrac{47}{16}$：左支在 $x=\tfrac14$ 处相切}
+
+\result{故 $a$ 的取值范围是 $\left[-\dfrac{47}{16},2\right]$．}
+\end{solution}
+
+\begin{remark}
+$\left\lvert h\left(x\right)\right\rvert\leq f\left(x\right)$ 恒成立化为参数的双侧限制：上界取各段最小值中的较小者，下界取各段最大值中的较大者．
+
+两个端点值对应 $y=\left\lvert\dfrac x2+a\right\rvert$ 的一支与 $y=f\left(x\right)$ 的图像相切．
+
+分段函数的每一段都须检验等号点是否属于该段．
+\end{remark}
+
+\section{不等式的证明}
+
+\begin{conclusion}[比较法与分析法]\label{l2c1:proof}
+\begin{points}
+\item \term{比较法}：作差 $A-B$，化为因式之积或平方和，由各因式的符号判断差的符号，并写明等号成立的条件．
+\item \term{分析法}：从要证的结论出发，每一步写成“要证……，只需证……”，后一式能推出前一式，直至归结为已知成立的事实．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[放缩法]\label{l2c1:shrink}
+\begin{points}
+\item 常用放缩式（$k\geq2$）：
+$$
+\frac1{k^2}<\frac1{k^2-\frac14}=2\left(\frac1{2k-1}-\frac1{2k+1}\right)<\frac1{k-1}-\frac1k,\qquad\frac1{k^2}<\frac1{k^2-1}=\frac12\left(\frac1{k-1}-\frac1{k+1}\right),
+$$
+$$
+2\left(\sqrt{k+1}-\sqrt k\right)<\frac1{\sqrt k}<2\left(\sqrt k-\sqrt{k-1}\right) .
+$$
+\item 证上界时将每项放大、证下界时将每项缩小为与通项接近且能裂项的式子，求和相消；常数偏大时保留前若干项不放缩．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+$\dfrac1{\sqrt k}=\dfrac2{2\sqrt k}$，由 $\sqrt{k-1}<\sqrt k<\sqrt{k+1}$，得 $\dfrac2{\sqrt k+\sqrt{k+1}}<\dfrac2{2\sqrt k}<\dfrac2{\sqrt k+\sqrt{k-1}}$，再分母有理化．
+
+其余各式由通分得到．
+\end{derivation}
+
+\begin{explanation}
+比较法适用于两式之差能因式分解或配方的情形；分析法适用于结论经乘方、通分等变形后条件便于使用的情形，两边乘方前须说明两边非负，并由函数的单调性保证不等号方向不变；放缩法适用于和式没有求和公式、需证明其上界或下界的情形．
+
+放缩式由目标常数决定：对 $T_n=\sum\limits_{k=1}^n\dfrac1{k^2}$，从 $k=2$ 起用 $\dfrac1{k-1}-\dfrac1k$ 得 $T_n<2$，从 $k=3$ 起用得 $T_n<\dfrac74$；从 $k=2$ 起用 $\dfrac1{k^2-1}$ 得 $T_n<\dfrac74$，从 $k=3$ 起用得 $T_n<\dfrac53$；从 $k=2$ 起用 $\dfrac1{k^2-\frac14}$ 得 $T_n<\dfrac53$．
+\end{explanation}
+
+\begin{attention}
+分析法中后一式须能推出前一式，书写顺序不可颠倒．
+
+放缩式成立的下标范围决定首项是否须单独处理；保留前若干项后，较小的 $n$ 须单独验证；严格不等号须说明来源．
+\end{attention}
+
+\importance{3}
+% 题源ID：L02-MMS1-E13；类别：改编；精确路径：2017年普通高等学校招生全国统一考试理科数学（全国Ⅱ卷），网址 https://www.cnblogs.com/wanghai0666/p/7119376.html（该页标注为 2017 全国卷Ⅱ文科、理科第 23 题，选修 4-5）；题号：T23；范围：原题条件 a³+b³=2 改为 a³+b³=16，两问的结论相应改为 (a+b)(a⁵+b⁵)≥256、a+b≤4，并增设第（3）问（取不到的最佳下界），题面重新表述．
+\begin{example}[2017全国Ⅱ卷·T23][90mm]
+已知 $a>0$，$b>0$，且 $a^3+b^3=16$．
+\begin{parts}
+\item 证明：$\left(a+b\right)\left(a^5+b^5\right)\geq256$；
+\item 证明：$a+b\leq4$；
+\item 求最大的实数 $m$，使得对满足条件的任意 $a$、$b$，都有 $a+b>m$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（1）特征：$256=\left(a^3+b^3\right)^2$，两边都是 $a$、$b$ 的六次齐次式}{作差后提取公因式 $ab$，余式配成 $\left(a^2-b^2\right)^2$（比较法）；或由 $\sqrt a\cdot\sqrt{a^5}=a^3$ 用数量积不等式．}
+
+\map{（2）\goal{要证 $a+b\leq4$}\from{}$16+3ab\left(a+b\right)\leq64$\from\paths{\ok{分析法：只需 $ab\left(a+b\right)\leq a^3+b^3$}（解法一）\\[2pt]\ok{基本不等式 $ab\leq\frac{\left(a+b\right)^2}4$}（解法二）\\[2pt]\no{消元 $b=\sqrt[3]{16-a^3}$}{含立方根的和，单调性难判断}}}
+
+\map{（3）\goal{目标：最大的 $m$}\from\need{$a+b>2\sqrt[3]2$\from$\left(a+b\right)^3=16+3ab\left(a+b\right)>16$\\[3pt]$m'>2\sqrt[3]2$ 有反例\from{}$b\to0$：$b=\min\left\{1,\frac{m'-2\sqrt[3]2}2\right\}$}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item \method{解法一（比较法）}由 $a^3+b^3=16$，$256=\left(a^3+b^3\right)^2$．
+
+作差，
+$$
+\left(a+b\right)\left(a^5+b^5\right)-\left(a^3+b^3\right)^2=ab^5+a^5b-2a^3b^3=ab\left(a^2-b^2\right)^2\geq0,
+$$
+\result{所以 $\left(a+b\right)\left(a^5+b^5\right)\geq256$，等号成立当且仅当 $a=b=2$．}
+
+\method{解法二（数量积不等式）}取 $\vec u=\left(\sqrt a,\sqrt b\right)$，$\vec v=\left(\sqrt{a^5},\sqrt{b^5}\right)$，由 $\left\lvert\vec u\right\rvert^2\left\lvert\vec v\right\rvert^2\geq\left(\vec u\cdot\vec v\right)^2$，
+$$
+\left(a+b\right)\left(a^5+b^5\right)\geq\left(\sqrt{a^6}+\sqrt{b^6}\right)^2=\left(a^3+b^3\right)^2=256,
+$$
+等号成立当且仅当 $\vec u$、$\vec v$ 共线，即 $\sqrt a\cdot\sqrt{b^5}=\sqrt b\cdot\sqrt{a^5}$，$a=b$．
+
+\result{所以 $\left(a+b\right)\left(a^5+b^5\right)\geq256$．}
+\item \method{解法一（分析法）}$a+b>0$，由 $y=x^3$ 在 $\R$ 上严格增，要证 $a+b\leq4$，只需证 $\left(a+b\right)^3\leq64$．
+
+由 $\left(a+b\right)^3=a^3+b^3+3ab\left(a+b\right)=16+3ab\left(a+b\right)$，只需证 $3ab\left(a+b\right)\leq48$，即 $ab\left(a+b\right)\leq16=a^3+b^3$．
+
+由立方和公式，
+$$
+a^3+b^3-ab\left(a+b\right)=\left(a+b\right)\left(a^2-ab+b^2\right)-ab\left(a+b\right)=\left(a+b\right)\left(a-b\right)^2\geq0,
+$$
+此式成立．
+
+\result{所以 $a+b\leq4$，等号成立当且仅当 $a=b=2$．}
+
+\method{解法二（基本不等式）}由 $ab\leq\left(\dfrac{a+b}2\right)^2$ 及 $a+b>0$，
+$$
+\left(a+b\right)^3=16+3ab\left(a+b\right)\leq16+\frac34\left(a+b\right)^3,
+$$
+\result{故 $\left(a+b\right)^3\leq64$，$a+b\leq4$，等号成立当且仅当 $a=b=2$．}
+\item 由 $ab\left(a+b\right)>0$，得 $\left(a+b\right)^3=16+3ab\left(a+b\right)>16$，故 $a+b>\sqrt[3]{16}=2\sqrt[3]2$．
+
+所以 $m=2\sqrt[3]2$ 满足要求．
+
+设实数 $m'>2\sqrt[3]2$，取 $b=\min\left\{1,\dfrac{m'-2\sqrt[3]2}2\right\}$，$a=\sqrt[3]{16-b^3}$，则 $a>0$，$b>0$，$a^3+b^3=16$．
+
+由 $y=\sqrt[3]x$ 的单调性，$a<\sqrt[3]{16}=2\sqrt[3]2$，故 $a+b<2\sqrt[3]2+\dfrac{m'-2\sqrt[3]2}2<m'$，即 $a+b>m'$ 不成立，$m'$ 不满足要求．
+
+\result{所以 $m$ 的最大值为 $2\sqrt[3]2$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问比较法作差后提取公因式 $ab$，余下的因式配成完全平方；数量积不等式由 $\sqrt a\cdot\sqrt{a^5}=a^3$ 配出右边，不必作差．
+
+第（2）问分析法的每一步都是前一步的充分条件；基本不等式将 $ab$ 放大为 $\left(\dfrac{a+b}2\right)^2$，得到只含 $a+b$ 的不等式，过程较短．
+
+第（3）问中 $a+b$ 没有最小值，求最大的 $m$ 须证明两点：$m=2\sqrt[3]2$ 满足要求，任何更大的数都有反例．
+\end{remark}
+
+\importance{1}
+% 题源ID：L02-MMS1-E14；类别：原创；精确路径：—；题号：—；范围：根式和与平方倒数和的双向放缩、保留首项．
+\begin{example}[][90mm]
+记 $S_n=1+\dfrac1{\sqrt2}+\dfrac1{\sqrt3}+\cdots+\dfrac1{\sqrt n}$，$T_n=1+\dfrac1{2^2}+\dfrac1{3^2}+\cdots+\dfrac1{n^2}$（$n\in\N^*$）．
+\begin{parts}
+\item 证明：$2\sqrt{n+1}-2<S_n\leq2\sqrt n-1$，并写出右边等号成立的条件；
+\item 证明：$T_n<\dfrac53$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（1）特征：$\frac1{\sqrt k}$ 求和没有公式，两侧的界都是根式之差}{由分母有理化，$\frac1{\sqrt k}$ 介于 $2\left(\sqrt{k+1}-\sqrt k\right)$ 与 $2\left(\sqrt k-\sqrt{k-1}\right)$ 之间，裂项求和；上界保留首项 $1$ 不放缩，才得到 $2\sqrt n-1$．}
+
+\begin{explore}
+\xobs 第（2）问：$T_n$ 没有求和公式，须证上界 $\frac53$．
+\xtry 用 $\frac1{k^2}<\frac1{k-1}-\frac1k$（$k\geq2$），保留首项求和．
+\xstuck 得到 $T_n<2-\frac1n$，上界 $2$ 大于 $\frac53$，放缩过粗．
+\xturn 改用更接近 $\frac1{k^2}$ 的裂项式：$\frac1{k^2}<\frac1{k^2-\frac14}=2\left(\frac1{2k-1}-\frac1{2k+1}\right)$；或用 $\frac1{k^2}<\frac1{k^2-1}$ 并保留前两项．
+\xpath 保留首项，对 $k=2,3,\ldots,n$ 求和：$T_n<1+2\left(\frac13-\frac1{2n+1}\right)<\frac53$．
+\xcheck $n=1$、$n=2$ 时单独验证；用 $\frac1{k^2-1}$ 而只保留首项，只得上界 $\frac74$，不能推出结论．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 对 $k\in\N^*$，由 $\sqrt k<\sqrt{k+1}$ 及分母有理化，
+$$
+\frac1{\sqrt k}=\frac2{2\sqrt k}>\frac2{\sqrt k+\sqrt{k+1}}=2\left(\sqrt{k+1}-\sqrt k\right).
+$$
+对 $k=1,2,\ldots,n$ 求和，得 $S_n>2\left(\sqrt{n+1}-1\right)=2\sqrt{n+1}-2$．
+
+对 $k\geq2$，由 $\sqrt{k-1}<\sqrt k$，$\dfrac1{\sqrt k}<\dfrac2{\sqrt k+\sqrt{k-1}}=2\left(\sqrt k-\sqrt{k-1}\right)$．
+
+\begin{branches}
+\item[$n\geq2$ 时：]保留首项 $1$，对 $k=2,3,\ldots,n$ 求和，得 $S_n<1+2\left(\sqrt n-1\right)=2\sqrt n-1$；
+\item[$n=1$ 时：]$S_1=1=2\sqrt1-1$．
+\end{branches}
+
+\result{所以 $2\sqrt{n+1}-2<S_n\leq2\sqrt n-1$，右边等号成立当且仅当 $n=1$．}
+\item $n=1$ 时，$T_1=1<\dfrac53$；$n=2$ 时，$T_2=\dfrac54<\dfrac53$．
+
+下设 $n\geq3$．
+
+\method{解法一（相邻裂项）}对 $k\geq2$，
+$$
+\frac1{k^2}<\frac1{k^2-\frac14}=\frac4{\left(2k-1\right)\left(2k+1\right)}=2\left(\frac1{2k-1}-\frac1{2k+1}\right).
+$$
+保留首项，对 $k=2,3,\ldots,n$ 求和，得
+$$
+T_n<1+2\left(\frac13-\frac1{2n+1}\right)<1+\frac23=\frac53 .
+$$
+
+\result{所以 $T_n<\dfrac53$．}
+
+\method{解法二（隔项裂项）}对 $k\geq2$，
+$$
+\frac1{k^2}<\frac1{k^2-1}=\frac12\left(\frac1{k-1}-\frac1{k+1}\right).
+$$
+保留前两项，对 $k=3,4,\ldots,n$ 求和，相消后余下首末各两项，得
+$$
+T_n<1+\frac14+\frac12\left(\frac12+\frac13-\frac1n-\frac1{n+1}\right)<\frac54+\frac5{12}=\frac53 .
+$$
+
+\result{所以 $T_n<\dfrac53$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（2）问若用 $\dfrac1{k^2}<\dfrac1{k-1}-\dfrac1k$，保留首项只能得到 $T_n<2$．
+
+解法一改用更接近 $\dfrac1{k^2}$ 的 $\dfrac1{k^2-\frac14}$，保留首项即得 $\dfrac53$；解法二用隔项相消的 $\dfrac1{k^2-1}$，须保留前两项．
+
+放缩式越接近原式，须保留的项越少；放缩式成立的下标范围决定首项须单独处理．
+\end{remark}

@@ -1,0 +1,787 @@
+% 第二课 不等式与最值（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+
+\maketitle
+
+\section{一元二次不等式与分式不等式}
+
+一元二次不等式的解集由对应方程的根与二次函数图像的开口方向确定；分式不等式在分母不为零的条件下化为整式不等式．
+
+\begin{conclusion}[一元二次不等式]\label{l2c2:quad}
+\begin{points}
+\item 设 $f\left(x\right)=ax^2+bx+c$（$a>0$），$\Delta=b^2-4ac$．$\Delta>0$ 时，记方程 $f\left(x\right)=0$ 的两根为 $x_1<x_2$，$f\left(x\right)<0$ 的解集为 $\left(x_1,x_2\right)$，$f\left(x\right)>0$ 的解集为 $\left(-\infty,x_1\right)\cup\left(x_2,+\infty\right)$；$\Delta=0$ 时，$f\left(x\right)>0$ 的解集为 $\left\{x\mathrel{}\middle|\mathrel{}x\neq-\dfrac b{2a}\right\}$，$f\left(x\right)<0$ 无解；$\Delta<0$ 时，$f\left(x\right)>0$ 的解集为 $\R$．
+\item 一元二次不等式解集的有限端点是对应方程的根；若 $x_1$、$x_2$ 是方程 $ax^2+bx+c=0$（$a\neq0$）的两根，则 $x_1+x_2=-\dfrac ba$，$x_1x_2=\dfrac ca$．
+\item 含参数时：二次项系数为零，按一次不等式求解；二次项系数不为零，求出两根（不能分解时讨论判别式），两边同除以二次项系数，再比较两根的大小，写出解集．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[分式不等式与穿根法]\label{l2c2:frac}
+\begin{points}
+\item $h\left(x\right)\neq0$ 时，$\dfrac{g\left(x\right)}{h\left(x\right)}>0\iff g\left(x\right)h\left(x\right)>0$；$\dfrac{g\left(x\right)}{h\left(x\right)}\geq0\iff g\left(x\right)h\left(x\right)\geq0$ 且 $h\left(x\right)\neq0$．
+\item \term{穿根法}：将不等式化为一边为零、另一边为一次因式之积（各因式中 $x$ 的系数为正），在数轴上标出零点，最右侧区间取正号，经过奇数重零点变号，经过偶数重零点不变号，再按不等号写出解集．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigSignChart}{$\left(x+1\right)\left(x-1\right)^2\left(x-3\right)$ 的符号：经过奇数重零点 $-1$、$3$ 时变号，经过二重零点 $1$ 时不变号}
+
+\begin{derivation}
+多个一次因式的积，在每个零点两侧只有该零点所在的因式变号；零点为 $k$ 重时，该处因式为 $\left(x-r\right)^k$，$k$ 为奇数时变号，$k$ 为偶数时不变号．
+
+由此，分式不等式解集的有限端点都是分子或分母的零点．
+\end{derivation}
+
+\begin{attention}
+二次项系数为零、两根相等等分界值须单独写出，最后按参数分类汇总．
+
+由图像确定系数时，仅能依据图中标出的交点坐标与开口方向（如两根为 $1$、$2$，$a>0$），不能依据从图中量出的顶点位置等数据（示意图往往不按比例，上海卷也常常不给图）；系数之间的关系由韦达定理写出，最后同除以 $a$ 的幂时须确定其符号．
+
+分母的零点一律排除；“$\geq0$”时分子的零点（包括偶数重零点）属于解集．
+\end{attention}
+
+\importance{2}
+% 题源ID：L02-MMS2-E01；类别：规范化整理；精确路径：素材/2023二模/14-2023ÇàĈÖĥŝÄ£.pdf（文件名乱码，卷首为“上海市青浦区 2023 届高三二模数学试卷”）；题号：T7；范围：保留原题与题图（开口向上的抛物线与 x 轴交于 1、2 两点），仅统一符号和排版，“不等式”前补“关于 x 的”；答案与原卷参考答案一致（替换原例 1：无参数的穿根法计算）．
+\begin{example}[2023青浦二模·T7][40mm][\FigQuadGraph]
+已知函数 $y=ax^2+bx+c$ 的图像如图所示，则关于 $x$ 的不等式 ${\left(ax+b\right)\left(bx+c\right)\left(cx+a\right)<0}$ 的解集是\blank{$\left(-\dfrac12,\dfrac23\right)\cup\left(3,+\infty\right)$}．
+\end{example}
+
+\begin{solution}
+由图像，抛物线开口向上，故 $a>0$；抛物线与 $x$ 轴交于 $\left(1,0\right)$、$\left(2,0\right)$，故 $1$、$2$ 是方程 $ax^2+bx+c=0$ 的两根．
+
+由韦达定理，$-\dfrac ba=3$，$\dfrac ca=2$，即 $b=-3a$，$c=2a$．
+
+于是
+$$
+\left(ax+b\right)\left(bx+c\right)\left(cx+a\right)=\left(ax-3a\right)\left(-3ax+2a\right)\left(2ax+a\right)=-a^3\left(x-3\right)\left(3x-2\right)\left(2x+1\right) .
+$$
+
+由 $a^3>0$，原不等式等价于 $\left(x-3\right)\left(3x-2\right)\left(2x+1\right)>0$．
+
+三个一次因式中 $x$ 的系数均为正，零点 $-\dfrac12$、$\dfrac23$、$3$ 都是一重零点．
+
+由\mbox{结论~\ref{l2c2:frac}（2）}，左边在 $\left(3,+\infty\right)$ 上为正，在 $\left(\dfrac23,3\right)$ 上为负，在 $\left(-\dfrac12,\dfrac23\right)$ 上为正，在 $\left(-\infty,-\dfrac12\right)$ 上为负．
+
+\centerfigure{\FigSignThree}{$\left(x-3\right)\left(3x-2\right)\left(2x+1\right)$ 经过三个一重零点依次变号}
+
+\result{所以解集为 $\left(-\dfrac12,\dfrac23\right)\cup\left(3,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+同除以 $a^3$ 前须确定 $a^3>0$；因式 $2-3x$ 中 $x$ 的系数为负，提出 $-1$ 后不等号改变方向，再用穿根法．
+\end{remark}
+
+\importance{3}
+% 题源ID：L02-MMS2-E02；类别：规范化整理；精确路径：素材/函数专题补充/2024届七宝中学高三期末原卷.pdf（卷首“七宝中学2023-2024学年高三数学期末考试卷”）；题号：T9；范围：原卷第一段定义域中的关系符号未能显示，由第二段为 x<0 补写为“x≥0”；原卷无参考答案，答案 (3,8] 经独立求解与 verify 验算确定；其余保留原题（2026-11-10 替换原创题：含参一元二次不等式解集中整数的个数）．
+\begin{example}[2023学年七宝中学高三期末·T9][45mm]
+已知函数 $f\left(x\right)=\begin{cases}-x^2+2x,&x\geq0,\\x^2-2x,&x<0,\end{cases}$ 若关于 $x$ 的不等式 $\left[f\left(x\right)\right]^2-\left(a+1\right)f\left(x\right)+a<0$ 恰有一个整数解，则实数 $a$ 的取值范围是\blank{$\left(3,8\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：不等式是关于 $f\left(x\right)$ 的一元二次不等式，可分解为 $\left(f\left(x\right)-1\right)\left(f\left(x\right)-a\right)<0$}{以 $t=f\left(x\right)$ 换元，两根为 $1$ 与 $a$；整数点处 $f$ 的值都是整数，先列出这些值，再按 $a$ 与 $1$ 的大小数整数解．}
+
+\map{\casesplit{ $a$ 与另一根 $1$ 的大小}{\when{$a=1$}{不等式无解}\\\when{$a<1$}{$a<f\left(x\right)<1$：$a<0$ 时 $x=0$、$2$ 同时满足，$0\leq a<1$ 时无整数解}\\\when{$a>1$}{$1<f\left(x\right)<a$：只有负整数，值为 $3,8,15,\cdots$\so$3<a\leq8$}}}
+\end{thinkmap}
+
+\begin{solution}
+令 $t=f\left(x\right)$，不等式化为 $\left(t-1\right)\left(t-a\right)<0$．
+
+先求整数点处 $f$ 的值．
+
+$x\geq0$ 时 $f\left(x\right)=1-\left(x-1\right)^2\leq1$，整数 $x=0,1,2,3,\cdots$ 处的值依次为 $0,1,0,-3,\cdots$，其中只有 $x=1$ 处取 $1$，$x=0$、$2$ 处取 $0$，其余均为负数．
+
+$x<0$ 时 $f\left(x\right)=\left(x-1\right)^2-1$ 在 $\left(-\infty,0\right)$ 上严格减，整数 $x=-1,-2,-3,\cdots$ 处的值依次为 $3,8,15,\cdots$，均大于 $1$ 且互不相同．
+
+由\mbox{结论~\ref{l2c2:quad}（3）}，按两根 $a$ 与 $1$ 的大小分类．
+\begin{branches}
+\item[$a=1$ 时：]不等式为 $\left(t-1\right)^2<0$，无解，不合题意．
+\item[$a<1$ 时：]不等式等价于 $a<f\left(x\right)<1$．
+
+负整数处 $f$ 的值不小于 $3$，不满足；满足 $f\left(x\right)<1$ 的整数为 $x=0,2,3,4,\cdots$，对应的值 $0,0,-3,-8,\cdots$ 都是整数．
+
+若 $a<0$，则 $x=0$、$x=2$ 都满足 $a<0<1$，整数解不少于 $2$ 个，不合题意；若 $0\leq a<1$，区间 $\left(a,1\right)$ 内没有整数，故没有整数解，不合题意．
+\item[$a>1$ 时：]不等式等价于 $1<f\left(x\right)<a$．
+
+非负整数处 $f$ 的值不大于 $1$，不满足；负整数处的值 $3,8,15,\cdots$ 依次增大，恰有一个属于 $\left(1,a\right)$ 当且仅当 $3<a$ 且 $8\notin\left(1,a\right)$，即 $3<a\leq8$．
+\end{branches}
+
+\centerfigure{\FigIIQibaoValues}{整数点处 $f$ 的值；$a>1$ 时 $\left(1,a\right)$ 恰含其中一个值 $3$ 当且仅当 $3<a\leq8$}
+
+\result{所以 $a$ 的取值范围是 $\left(3,8\right]$．}
+\end{solution}
+
+\begin{remark}
+换元后两根为常数 $1$ 与参数 $a$，按两根的大小分类，与含参一元二次不等式的分类相同；解集不必写出，只须在整数点处判断．
+
+$a<0$ 时 $x=0$ 与 $x=2$ 处的函数值相等，两个整数同时满足，这一情形使 $a<1$ 的分支全部舍去．
+
+不等号是严格的：$a=3$ 时 $f\left(-1\right)=3$ 不满足，没有整数解；$a=8$ 时 $f\left(-2\right)=8$ 不满足，只有 $x=-1$，故 $a=8$ 可取．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS2-E03；类别：原创；精确路径：—；题号：—；范围：沿用旧稿 regular.tex 例 4 的题干，重写解答．
+\begin{example}[][50mm]
+已知关于 $x$ 的不等式 $\dfrac{ax^2+bx+6}{x-1}\geq0$ 的解集为 $\left(-\infty,-2\right]\cup\left(1,3\right]$，求实数 $a$、$b$ 的值．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：解集的有限端点 $-2$、$3$ 属于解集，$1$ 不属于解集}{有限端点是分子或分母的零点：$-2$、$3$ 是分子的零点，$1$ 是分母的零点；由此定出 $a$、$b$，再代回检验各区间的符号．}
+
+\map{\goal{求 $a$、$b$}\from\paths{\ok{由端点定分子}\from\need{$-2$、$3$ 为分子的零点\\$a\neq0$（分子有两个零点）}\\[2pt]\no{代入解集内外的特殊值}{只得到不等式，不能确定 $a$、$b$}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $F\left(x\right)=\dfrac{ax^2+bx+6}{x-1}$．
+
+若 $-2$ 既不是分子的零点，也不是分母的零点，则由\mbox{结论~\ref{l2c2:frac}（2）}的依据，$F\left(x\right)$ 在 $-2$ 的两侧附近符号相同且 $F\left(-2\right)\neq0$，$-2$ 与其两侧附近的点同属或同不属于解集，与题设矛盾．
+
+同样的论证适用于端点 $3$．
+
+分母的零点只有 $1$，所以 $-2$、$3$ 都是分子 $ax^2+bx+6$ 的零点．
+
+若 $a=0$，分子 $bx+6$ 至多有一个零点，矛盾，故 $a\neq0$，分子为 $a\left(x+2\right)\left(x-3\right)=ax^2-ax-6a$．
+
+比较常数项，$-6a=6$，$a=-1$；比较一次项系数，$b=-a=1$．
+
+检验：$a=-1$，$b=1$ 时，不等式为 $\dfrac{-\left(x+2\right)\left(x-3\right)}{x-1}\geq0$，即 $\dfrac{\left(x+2\right)\left(x-3\right)}{x-1}\leq0$．
+
+由穿根法，$\left(x+2\right)\left(x-1\right)\left(x-3\right)$ 在 $\left(3,+\infty\right)$、$\left(-2,1\right)$ 上为正，在 $\left(1,3\right)$、$\left(-\infty,-2\right)$ 上为负；分子的零点 $-2$、$3$ 属于解集，分母的零点 $1$ 排除．
+
+\centerfigure{\FigSignFrac}{$-2$、$3$ 是分子的零点，属于解集；$1$ 是分母的零点，不属于解集}
+
+解集为 $\left(-\infty,-2\right]\cup\left(1,3\right]$，与题设一致．
+
+\result{所以 $a=-1$，$b=1$．}
+\end{solution}
+
+\begin{remark}
+分式不等式解集的有限端点是分子或分母的零点：属于解集的端点 $-2$、$3$ 是分子的零点，不属于解集的端点 $1$ 是分母的零点．
+
+由端点确定分子只用到了解集的边界，求出系数后须代回检验各区间的符号．
+\end{remark}
+
+\section{绝对值不等式}
+
+$\left\lvert x-a\right\rvert$ 表示数轴上点 $x$ 与点 $a$ 的距离．
+
+\begin{conclusion}[绝对值不等式]\label{l2c2:abs}
+\begin{points}
+\item \term{三角不等式}：对任意实数 $a$、$b$，$\left\lvert\left\lvert a\right\rvert-\left\lvert b\right\rvert\right\rvert\leq\left\lvert a\pm b\right\rvert\leq\left\lvert a\right\rvert+\left\lvert b\right\rvert$，其中 $\left\lvert a+b\right\rvert=\left\lvert a\right\rvert+\left\lvert b\right\rvert\iff ab\geq0$，$\left\lvert a-b\right\rvert=\left\lvert a\right\rvert+\left\lvert b\right\rvert\iff ab\leq0$．
+\item \term{零点分段法}：按各绝对值内式子的零点将数轴分段，每段去掉绝对值符号后求解，所得结果与该段取交集，再取各段结果的并集．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+解绝对值方程前，先比较各绝对值内的式子：若 $u+v=w$，则 $\left\lvert u\right\rvert+\left\lvert v\right\rvert=\left\lvert w\right\rvert\iff uv\geq0$，化为一个二次不等式，不必分段；如 $\left(2x-3\right)+\left(-x+2\right)=x-1$．
+
+没有这种线性关系时，用零点分段法．
+\end{explanation}
+
+\begin{attention}
+零点分段时，每段求出的解须与该段取交集；各分段点须归入某一段，不可遗漏．
+
+三角不等式的取等条件 $uv\geq0$ 含等号，$u$、$v$ 的零点属于解集．
+\end{attention}
+
+\importance{3}
+% 题源ID：L02-MMS2-E04；类别：原题；精确路径：素材/2023一模/142-2023嘉定一模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2023嘉定一模·T10][36mm]
+关于 $x$ 的方程 $\left\lvert2x-3\right\rvert+\left\lvert-x+2\right\rvert=\left\lvert x-1\right\rvert$ 的解集为\blank{$\left[\dfrac32,2\right]$}．
+\end{example}
+
+\begin{solution}
+三个绝对值内的式子满足 $\left(2x-3\right)+\left(-x+2\right)=x-1$，它们的零点为 $1$、$\dfrac32$、$2$．
+
+\method{解法一（三角不等式）}由\mbox{结论~\ref{l2c2:abs}（1）}，$\left\lvert2x-3\right\rvert+\left\lvert-x+2\right\rvert\geq\left\lvert x-1\right\rvert$，等号成立当且仅当 $\left(2x-3\right)\left(-x+2\right)\geq0$，即 $\left(2x-3\right)\left(x-2\right)\leq0$，$\dfrac32\leq x\leq2$．
+
+\result{所以解集为 $\left[\dfrac32,2\right]$．}
+
+\method{解法二（零点分段）}
+\begin{branches}
+\item[$x<1$ 时：]方程为 $5-3x=1-x$，得 $x=2$，不在该段．
+\item[$1\leq x<\dfrac32$ 时：]方程为 $5-3x=x-1$，得 $x=\dfrac32$，不在该段．
+\item[$\dfrac32\leq x\leq2$ 时：]左边为 $\left(2x-3\right)+\left(2-x\right)=x-1$，等于右边，该段全部满足．
+\item[$x>2$ 时：]方程为 $3x-5=x-1$，得 $x=2$，不在该段．
+\end{branches}
+
+\centerfigure{\FigAbsCoincide}{两边的图像在 $\left[\tfrac32,2\right]$ 上重合}
+
+\result{所以解集为 $\left[\dfrac32,2\right]$．}
+\end{solution}
+
+\begin{remark}
+解法一由三角不等式的取等条件只解一个二次不等式；解法二须分三段，不依赖这一结构，适用于一般的绝对值方程与不等式．
+\end{remark}
+
+\section{一元二次方程根的分布}
+
+设 $f\left(x\right)=ax^2+bx+c$（$a>0$）．方程 $f\left(x\right)=0$ 的根相对于区间的位置，由判别式、对称轴 $x=-\dfrac b{2a}$ 与区间端点处的函数值确定．
+
+\figurepair{\FigTwoRootsIn}{两根都在 $\left(m,n\right)$ 内：$f\left(m\right)>0$，$f\left(n\right)>0$}{\FigOneRootIn}{$f\left(m\right)f\left(n\right)<0$：$\left(m,n\right)$ 内恰有一根}
+
+\begin{conclusion}[一元二次方程根的分布（$a>0$）]\label{l2c2:root}
+\begin{points}
+\item 两根都在 $\left(m,n\right)$ 内 $\iff$ $\Delta\geq0$，$m<-\dfrac b{2a}<n$，$f\left(m\right)>0$，$f\left(n\right)>0$；要求两根不等时，以 $\Delta>0$ 代替 $\Delta\geq0$．
+\item 一根小于 $k$、另一根大于 $k$ $\iff$ $f\left(k\right)<0$．
+\item $f\left(m\right)f\left(n\right)<0$ 时，$\left(m,n\right)$ 内恰有一根．
+\item 方程 $g\left(x\right)=t$ 在区间 $D$ 上解的个数，等于直线 $y=t$ 与函数 $y=g\left(x\right)$（$x\in D$）的图像的公共点个数．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\begin{points}
+\item 两根都在 $\left(m,n\right)$ 内时，$m$、$n$ 都在两根之外，故 $f\left(m\right)>0$，$f\left(n\right)>0$；仅有这两个条件，两根还可能同在区间左侧或同在右侧，须再要求对称轴在 $\left(m,n\right)$ 内，并由判别式保证有实根．
+
+反之，四个条件成立时，$f\left(-\dfrac b{2a}\right)=-\dfrac{\Delta}{4a}\leq0$，$f\left(x\right)$ 在 $\left[m,-\dfrac b{2a}\right]$ 上单调递减，在 $\left[-\dfrac b{2a},n\right]$ 上单调递增，由零点存在定理，两段上各有一根．
+\item $f\left(k\right)<0$ 时，图像开口向上且有低于 $x$ 轴的点，方程有两个不等实根，$k$ 在两根之间．
+\item 由零点存在定理，$\left(m,n\right)$ 内有一根；若两根都在 $\left[m,n\right]$ 上，则 $f\left(m\right)\geq0$，$f\left(n\right)\geq0$，与 $f\left(m\right)f\left(n\right)<0$ 矛盾，故另一根在 $\left[m,n\right]$ 外．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+参数能够分离时，如 $x^2-2ax+2a=0$ 化为 $2a=\dfrac{x^2}{x-1}$（$x\neq1$），由\mbox{结论~\ref{l2c2:root}（4）}化为直线 $y=2a$ 与曲线的公共点个数，不必写四个条件；参数不能分离时，用（1）～（3）．
+\end{explanation}
+
+\begin{attention}
+“两根都在区间内”的四个条件缺一不可：省去对称轴条件，两根可能同在区间的一侧；省去判别式，方程可能没有实根．
+
+$f\left(m\right)f\left(n\right)<0$ 只是“$\left(m,n\right)$ 内恰有一根”的充分条件，还须检验端点为根（$f\left(m\right)=0$ 或 $f\left(n\right)=0$）与重根在 $\left(m,n\right)$ 内两种情形．
+\end{attention}
+
+\importance{3}
+% 题源ID：L02-MMS2-E05；类别：原创；精确路径：—；题号：—；范围：沿用旧稿例 3 的题干，重写解答．
+\begin{example}[][50mm]
+若关于 $x$ 的方程 $x^2-2ax+2a=0$ 有两个不相等的实根，且两根都在区间 $\left(1,4\right)$ 内，求实数 $a$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：二次项系数为正，两个不等根都在开区间 $\left(1,4\right)$ 内，参数 $a$ 是一次的}{用根的分布的四个条件；或分离参数，化为直线 $y=a$ 与函数图像的公共点个数．}
+
+\map{\goal{目标：$a$ 的范围}\from\paths{\ok{根的分布（结论~\ref{l2c2:root}（1））}\from\need{$\Delta>0$\\$1<a<4$（对称轴）\\$f\left(1\right)>0$，$f\left(4\right)>0$}\\[2pt]\ok{分离参数：$a=\frac{x^2}{2\left(x-1\right)}$}\from 直线 $y=a$ 与图像有两个公共点}}
+\end{thinkmap}
+
+\begin{solution}
+记 $f\left(x\right)=x^2-2ax+2a$，其图像开口向上，对称轴为 $x=a$．
+
+\method{解法一（根的分布）}由\mbox{结论~\ref{l2c2:root}（1）}，条件等价于
+$$
+\begin{cases}\Delta=4a^2-8a>0,\\1<a<4,\\f\left(1\right)=1>0,\\f\left(4\right)=16-6a>0.\end{cases}
+$$
+由第一式，$a<0$ 或 $a>2$，与第二式取交集得 $2<a<4$；由第四式，$a<\dfrac83$；第三式恒成立．
+
+\result{所以 $a$ 的取值范围是 $\left(2,\dfrac83\right)$．}
+
+\method{解法二（分离参数）}$x\in\left(1,4\right)$ 时 $2x-2>0$，方程等价于 $a=\dfrac{x^2}{2\left(x-1\right)}$．
+
+令 $u=x-1\in\left(0,3\right)$，
+$$
+\frac{x^2}{2\left(x-1\right)}=\frac{\left(u+1\right)^2}{2u}=1+\frac12\left(u+\frac1u\right) .
+$$
+记 $\varphi\left(x\right)=\dfrac{x^2}{2\left(x-1\right)}$（$1<x<4$）．
+
+由\mbox{结论~\ref{l2c2:am}（2）}，$\varphi\left(x\right)$ 在 $\left(1,2\right]$ 上单调递减，取值范围为 $\left[2,+\infty\right)$；在 $\left[2,4\right)$ 上单调递增，取值范围为 $\left[2,\dfrac83\right)$．
+
+由\mbox{结论~\ref{l2c2:root}（4）}，方程在 $\left(1,4\right)$ 内有两个不等实根，当且仅当直线 $y=a$ 与 $y=\varphi\left(x\right)$ 的图像有两个公共点，即 $2<a<\dfrac83$．
+
+\centerfigure{\FigRootsSep}{$2<a<\tfrac83$ 时直线 $y=a$ 与图像有两个公共点}
+
+\result{所以 $a$ 的取值范围是 $\left(2,\dfrac83\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一的四个条件缺一不可：省去对称轴条件会误含 $a<0$（此时两根一负一正，正根在 $\left(0,1\right)$ 内）；省去 $\Delta>0$ 会误含 $1<a\leq2$．
+
+解法二将根的个数化为公共点个数，分界值 $a=2$（重根）与 $a=\dfrac83$（$4$ 为一根）分别对应直线经过图像的最低点与取不到的端点，适用于参数能够分离的方程．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS2-E06；类别：原题；精确路径：素材/2021一模/121-2021黄浦一模.pdf；题号：T16；范围：保留原题与四个选项，仅统一符号和排版；答案 A 与原卷参考答案一致（2026-11-10 替换原创题：区间内恰有一根的端点与重根检验）．
+\begin{example}[2021黄浦一模·T16][40mm]
+已知 $k\in\R$，函数 $f\left(x\right)=\left\lvert x^2-4\right\rvert+x^2+kx$ 的定义域为 $\R$，若函数 $f\left(x\right)$ 在区间 $\left(0,4\right)$ 上有两个不同的零点，则 $k$ 的取值范围是\choice{$\mathrm A$}
+\begin{choices}(2)
+\task $-7<k<-2$
+\task $k<-7$ 或 $k>-2$
+\task $-7<k<0$
+\task $-2<k<0$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：绝对值内的 $x^2-4$ 在 $\left(0,4\right)$ 内于 $x=2$ 处变号，参数 $k$ 只出现在一次项 $kx$ 中}{按 $x=2$ 分段去绝对值；$x>0$ 时分离参数 $k=g\left(x\right)$，零点个数化为直线 $y=k$ 与 $y=g\left(x\right)$ 的公共点个数；也可对两段分别用根的分布．}
+
+\map{\casesplit{ $k$ 与 $g$ 在两段上的值域 $\left(-\infty,-2\right]$、$\left(-7,-2\right)$ 的位置}{\when{$k\leq-7$}{$1$ 个零点，在 $\left(0,2\right)$ 内}\\\when{$-7<k<-2$}{$2$ 个，两段各一个}\\\when{$k=-2$}{$1$ 个，为 $x=2$}\\\when{$k>-2$}{没有零点}}}
+\end{thinkmap}
+
+\begin{solution}
+按 $x^2-4$ 的符号去绝对值：
+$$
+f\left(x\right)=\begin{cases}4+kx,&0<x\leq2,\\2x^2+kx-4,&2<x<4.\end{cases}
+$$
+
+\method{解法一（分离参数）}$x>0$，$f\left(x\right)=0$ 等价于 $k=g\left(x\right)$，其中
+$$
+g\left(x\right)=\begin{cases}-\dfrac4x,&0<x\leq2,\\\dfrac4x-2x,&2<x<4.\end{cases}
+$$
+由反比例函数与一次函数的单调性，$g\left(x\right)$ 在 $\left(0,2\right]$ 上严格增，$x$ 趋于 $0$ 时无下界，$g\left(2\right)=-2$，值域为 $\left(-\infty,-2\right]$；在 $\left(2,4\right)$ 上严格减，值域为 $\left(-7,-2\right)$．
+
+由\mbox{结论~\ref{l2c2:root}（4）}，零点个数等于直线 $y=k$ 与 $y=g\left(x\right)$ 的图像的公共点个数．
+\begin{branches}
+\item[$k\leq-7$ 时：]只在 $\left(0,2\right)$ 内有 $1$ 个；
+\item[$-7<k<-2$ 时：]在 $\left(0,2\right)$、$\left(2,4\right)$ 内各 $1$ 个，共 $2$ 个；
+\item[$k=-2$ 时：]只有 $x=2$；
+\item[$k>-2$ 时：]没有．
+\end{branches}
+
+\centerfigure{\FigIIHuangpuK}{$-7<k<-2$ 时直线 $y=k$ 与 $y=g\left(x\right)$ 在两段上各有一个公共点}
+
+\result{所以 $-7<k<-2$，故选 A．}
+
+\method{解法二（根的分布）}两段分别讨论．
+
+$0<x\leq2$ 时，$4+kx=0$ 有解当且仅当 $k<0$ 且 $0<-\dfrac4k\leq2$，即 $k\leq-2$，且解唯一．
+
+$2<x<4$ 时，记 $h\left(x\right)=2x^2+kx-4$．
+
+由韦达定理，方程 $h\left(x\right)=0$ 的两根之积为 $-2<0$，一正一负，正根 $r$ 唯一；$h\left(0\right)=-4<0$，图像开口向上，$x\in\left(0,r\right)$ 时 $h\left(x\right)<0$，$x>r$ 时 $h\left(x\right)>0$．
+
+故 $r\in\left(2,4\right)$ 当且仅当 $h\left(2\right)=2k+4<0$ 且 $h\left(4\right)=4k+28>0$，即 $-7<k<-2$．
+
+两段各至多一个零点，有两个不同的零点当且仅当两段各有一个，即 $k\leq-2$ 且 $-7<k<-2$．
+
+\result{所以 $-7<k<-2$，故选 A．}
+\end{solution}
+
+\begin{remark}
+分段后一次函数至多一个零点，二次函数两根之积为负，在 $x>0$ 时至多一个零点，故“两个零点”等价于“两段各有一个”．
+
+分界点 $x=2$ 归入 $\left(0,2\right]$：$k=-2$ 时零点为 $x=2$，$\left(2,4\right)$ 内没有零点，$k=-2$ 不可取；$k=-7$ 时第二段的根为 $4$，不在开区间内．
+
+解法一由图像一次得到各 $k$ 对应的零点个数；解法二由端点函数值的符号判断，须先说明每段至多一个零点．
+\end{remark}
+
+\section{基本不等式求最值}
+
+对 $a>0$，$b>0$，称 $\dfrac{a+b}2$ 为 $a$、$b$ 的\term{算术平均数}，$\sqrt{ab}$ 为 $a$、$b$ 的\term{几何平均数}．
+
+\begin{conclusion}[基本不等式与函数 $y=x+\dfrac kx$]\label{l2c2:am}
+\begin{points}
+\item $a>0$，$b>0$ 时，$a+b\geq2\sqrt{ab}$，等号成立当且仅当 $a=b$．积为定值时和有最小值，和为定值时积有最大值．
+\item $k>0$ 时，$y=x+\dfrac kx$ 在 $\left(0,\sqrt k\right]$ 上单调递减，在 $\left[\sqrt k,+\infty\right)$ 上单调递增，$x>0$ 时最小值为 $2\sqrt k$．
+\item 求条件最值的常用方法：\term{“1”的代换}（约束化为 $\dfrac pu+\dfrac qv=1$ 时与目标相乘后展开）；换元（以反复出现的整体为新变量，并求出新变量的范围）；消元（由约束解出一个变量代入目标，剩余变量的范围由约束确定）．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigHook}{$y=x+\dfrac kx$ 在 $\left(0,\sqrt k\right]$ 上单调递减，在 $\left[\sqrt k,+\infty\right)$ 上单调递增，最小值为 $2\sqrt k$}
+
+\begin{explanation}
+“1”的代换适用于约束可化为 $\dfrac pu+\dfrac qv=1$、目标为 $su+tv$ 的情形，$u$、$v$ 可为 $a+2$ 一类整体；换元适用于目标与约束中反复出现同一整体（如 $a-b$）的情形；消元适用于约束能解出一个变量的情形，化为一元函数后可用基本不等式、比较法或单调性．
+\end{explanation}
+
+\begin{attention}
+使用基本不等式须各项为正、和或积为定值、等号能够取到；等号条件须满足全部约束．
+
+等号取不到的两种常见来源：等号点不在自变量的范围内（如 $x\geq3$，$x+2y=6$ 时，“1”的代换的等号点 $x=y=2$ 不满足 $x\geq3$），此时改用单调性；对两个因式分别使用基本不等式，两个等号条件不能同时成立，此时先展开再求最值．
+
+求取值范围时，还须说明中间的每个值都能取到．
+\end{attention}
+
+\importance{3}
+% 题源ID：L02-MMS2-E07；类别：原题；精确路径：素材/2022一模/135-2022松江一模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2022松江一模·T10][40mm]
+已知 $a>0$，$b>0$，且 $\dfrac1{a+2}+\dfrac2b=\dfrac23$，则 $2a+b$ 的最小值为\blank{$8$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：约束中 $a$ 以整体 $a+2$ 出现}{令 $u=a+2>2$，目标 $2a+b=2u+b-4$，约束化为 $\frac32\left(\frac1u+\frac2b\right)=1$，用“1”的代换或消元．}
+
+\map{\goal{$2u+b$ 的最小值}\from\paths{\ok{“1”的代换}\from{}等号 $b=2u$ 满足约束\\[2pt]\ok{消元：$b=\frac{6u}{2u-3}$}\from$w+\frac9w+6$，$w=2u-3>1$\\[2pt]\no{对 $2a+b$ 用基本不等式}{积 $2ab$ 不是定值}}}
+\end{thinkmap}
+
+\begin{solution}
+令 $u=a+2$，则 $u>2$，$2a+b=2u+b-4$，下面求 $2u+b$ 的最小值．
+
+\method{解法一（“1”的代换）}约束化为 $\dfrac32\left(\dfrac1u+\dfrac2b\right)=1$，于是
+$$
+2u+b=\frac32\left(2u+b\right)\left(\frac1u+\frac2b\right)=\frac32\left(4+\frac{4u}b+\frac bu\right)\geq\frac32\left(4+2\sqrt{\frac{4u}b\cdot\frac bu}\right)=12 ,
+$$
+其中用到基本不等式（$\dfrac{4u}b>0$，$\dfrac bu>0$），等号成立当且仅当 $\dfrac{4u}b=\dfrac bu$，即 $b=2u$．
+
+代入约束，$\dfrac2u=\dfrac23$，$u=3$，$b=6$，$a=1>0$，等号可以取到．
+
+\method{解法二（消元法）}由约束，$\dfrac2b=\dfrac23-\dfrac1u=\dfrac{2u-3}{3u}$，$b=\dfrac{6u}{2u-3}$；$u>2$ 时 $b>0$，故 $u$ 可取一切大于 $2$ 的数．
+
+令 $w=2u-3$，则 $w>1$，$2u=w+3$，$b=\dfrac{3\left(w+3\right)}w=3+\dfrac9w$，
+$$
+2u+b=w+\frac9w+6\geq2\sqrt9+6=12 ,
+$$
+等号成立当且仅当 $w=3$，即 $u=3$，$a=1$，$b=6$．
+
+\result{所以 $2a+b\geq12-4=8$，最小值为 $8$．}
+\end{solution}
+
+\begin{remark}
+解法一先配凑出 $2\left(a+2\right)$，再将约束化为“$=1$”的形式与目标相乘，不必解出 $b$；解法二化为一元函数，须求出新变量的范围 $w>1$，并检验等号点 $w=3$ 在范围内．
+
+两种解法的等号条件都须与约束联立，并检验 $a>0$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS2-E08；类别：原题；精确路径：素材/2025二模/15-2025静安二模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2025静安二模·T10][36mm]
+已知 $a>b$，$ab=1$，则 $\dfrac{a^2+b^2}{a-b}$ 的最小值为\blank{$2\sqrt2$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：分子 $a^2+b^2$ 能用分母 $a-b$ 与定值 $ab=1$ 表示}{$a^2+b^2=\left(a-b\right)^2+2$，令 $t=a-b>0$，原式化为 $t+\frac2t$，并说明 $t$ 取遍 $\left(0,+\infty\right)$；只放缩分子 $a^2+b^2\geq2$ 得不出商的下界．}
+
+\map{\goal{$t+\frac2t$ 的最小值}\from\paths{\ok{基本不等式，$t=\sqrt2$ 时取等}\\[2pt]\ok{判别式法：$t^2-kt+2=0$ 有正根}}}
+\end{thinkmap}
+
+\begin{solution}
+令 $t=a-b$，则 $t>0$，$a^2+b^2=\left(a-b\right)^2+2ab=t^2+2$，原式 $=\dfrac{t^2+2}t=t+\dfrac2t$．
+
+由 $a+\left(-b\right)=t$，$a\cdot\left(-b\right)=-1$ 及韦达定理，$a$、$-b$ 是方程 $z^2-tz-1=0$ 的两根，其判别式 $t^2+4>0$，故对每个 $t>0$ 都存在满足条件的 $a$、$b$．
+
+\method{解法一（基本不等式）}$t+\dfrac2t\geq2\sqrt2$，等号成立当且仅当 $t=\sqrt2$．
+
+\result{所以最小值为 $2\sqrt2$．}
+
+\method{解法二（判别式法）}记 $k=t+\dfrac2t$，则关于 $t$ 的方程 $t^2-kt+2=0$ 有正根．
+
+由韦达定理，两根之积为 $2>0$，两根同号，故有正根当且仅当
+$$
+\Delta=k^2-8\geq0\quad\text{且}\quad k>0 ,
+$$
+即 $k\geq2\sqrt2$，$k=2\sqrt2$ 时 $t=\sqrt2$．
+
+\result{所以最小值为 $2\sqrt2$．}
+\end{solution}
+
+\begin{remark}
+分子、分母都随 $a$、$b$ 变化，由 $a^2+b^2\geq2ab=2$ 只得到分子的下界，不能得出商的最小值；以 $t=a-b$ 换元后目标只依赖 $t$．
+
+解法一由基本不等式取等；解法二将 $k$ 的取值范围化为方程有正根的条件，同时得到全部取值 $\left[2\sqrt2,+\infty\right)$．
+\end{remark}
+
+\importance{1}
+% 题源ID：L02-MMS2-E09；类别：规范化整理；精确路径：素材/2021二模/072-2021松江二模.pdf；题号：T15；范围：将“存在 a>0，b>0，使得 ab 取到最大值”“存在 a<0，b<0，使得 a+b 取到最小值”规范为“当……时，……存在最大（小）值”，保留四个选项．
+\begin{example}[2021松江二模·T15][45mm]
+已知实数 $a$、$b$ 满足 $\left(a+2\right)\left(b+1\right)=8$，有结论：
+\begin{statements}
+\item 当 $a>0$，$b>0$ 时，$ab$ 存在最大值；
+\item 当 $a<0$，$b<0$ 时，$a+b$ 存在最小值．
+\end{statements}
+正确的判断是\choice{$\mathrm C$}
+\begin{choices}(2)
+\task ①成立，②成立
+\task ①不成立，②不成立
+\task ①成立，②不成立
+\task ①不成立，②成立
+\end{choices}
+\end{example}
+
+\begin{solution}
+\begin{statements}
+\item $a>0$，$b>0$ 时，$a+2>0$，$b+1>0$．
+
+\method{解法一（基本不等式）}由 $\left(a+2\right)\left(b+1\right)=8$，得 $ab=6-\left(a+2b\right)$，且
+$$
+a+2b=\left(a+2\right)+2\left(b+1\right)-4\geq2\sqrt{2\left(a+2\right)\left(b+1\right)}-4=4 ,
+$$
+等号成立当且仅当 $a+2=2\left(b+1\right)=4$，即 $a=2$，$b=1$．
+
+\method{解法二（消元法）}$b=\dfrac8{a+2}-1=\dfrac{6-a}{a+2}$，由 $b>0$ 得 $0<a<6$．
+
+令 $u=a+2\in\left(2,8\right)$，
+$$
+ab=\frac{\left(u-2\right)\left(8-u\right)}u=10-\left(u+\frac{16}u\right)\leq10-8=2 ,
+$$
+等号成立当且仅当 $u=4\in\left(2,8\right)$，即 $a=2$，$b=1$．
+
+所以 $ab\leq2$，且 $a=2$，$b=1$ 时 $ab=2$，$ab$ 存在最大值 $2$，①成立．
+\item $a<0$，$b<0$ 时，$a+2<2$，$b+1<1$．
+
+若 $a+2>0$ 且 $b+1>0$，则 $\left(a+2\right)\left(b+1\right)<2\times1<8$，矛盾；又 $\left(a+2\right)\left(b+1\right)=8>0$，故 $a+2<0$，$b+1<0$．
+
+令 $u=-\left(a+2\right)$，则 $u>0$，$-\left(b+1\right)=\dfrac8u$，且
+$$
+a+b=-\left(u+\frac8u\right)-3 .
+$$
+反之，任取 $u>0$，令 $a=-u-2$，$b=-\dfrac8u-1$，则 $a<0$，$b<0$ 且满足条件．
+
+取 $u=n$（$n\in\N^*$），则 $a+b<-n-3$，故 $a+b$ 没有下界，不存在最小值，②不成立．
+\end{statements}
+
+\result{故选 C．}
+\end{solution}
+
+\begin{remark}
+结论①的解法一配凑出 $\left(a+2\right)+2\left(b+1\right)$ 用基本不等式，解法二消元后化为 $u+\dfrac{16}u$ 的最小值，二者都须检验等号点满足 $a>0$，$b>0$．
+
+结论②中正数 $u$、$\dfrac8u$ 的积为定值，故 $u+\dfrac8u$ 有最小值 $4\sqrt2$ 而无最大值，$a+b$ 相应地有最大值 $-3-4\sqrt2$ 而无最小值．
+
+使用基本不等式前，须先确定各项的符号．
+\end{remark}
+
+\importance{3}
+% 题源ID：L02-MMS2-E10；类别：原创；精确路径：—；题号：—；范围：沿用旧稿例 10 的题干，重写解答．
+\begin{example}[][50mm]
+已知 $x\geq3$，$y>0$，且 $x+2y=6$，求 $\dfrac1x+\dfrac2y$ 的最小值．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 约束 $x+2y=6$ 是一次式，目标是倒数之和，另有限制 $x\geq3$．
+\xtry “1”的代换：$\frac1x+\frac2y=\frac16\left(x+2y\right)\left(\frac1x+\frac2y\right)\geq\frac32$．
+\xstuck 等号要求 $x=y=2$，与 $x\geq3$ 矛盾，$\frac32$ 取不到，不是最小值．
+\xturn 等号取不到时化为一元函数：由约束消去 $y$，得 $g\left(x\right)=\frac1x+\frac4{6-x}$，$3\leq x<6$．
+\xpath \map{\goal{$g\left(x\right)$ 在 $\left[3,6\right)$ 上的最小值}\from\paths{\ok{比较法：$g\left(x\right)-\frac53=\frac{\left(x-3\right)\left(5x-6\right)}{3x\left(6-x\right)}\geq0$}\\[2pt]\ok{单调性：$g\left(x\right)$ 在 $\left[3,6\right)$ 上递增}}}
+\xcheck 最小值 $\frac53$ 在端点 $x=3$，$y=\frac32$ 处取得，大于取不到的下界 $\frac32$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+若用“1”的代换，$\dfrac1x+\dfrac2y=\dfrac16\left(x+2y\right)\left(\dfrac1x+\dfrac2y\right)=\dfrac16\left(5+\dfrac{2y}x+\dfrac{2x}y\right)\geq\dfrac32$，等号要求 $x=y=2$，与 $x\geq3$ 矛盾，$\dfrac32$ 不是最小值．
+
+消元．
+
+由 $y=\dfrac{6-x}2>0$ 及 $x\geq3$，得 $3\leq x<6$，原式为 $g\left(x\right)=\dfrac1x+\dfrac4{6-x}$．
+
+\method{解法一（比较法）}作差，
+$$
+g\left(x\right)-\frac53=\frac{3\left(6-x\right)+12x-5x\left(6-x\right)}{3x\left(6-x\right)}=\frac{\left(x-3\right)\left(5x-6\right)}{3x\left(6-x\right)} .
+$$
+$3\leq x<6$ 时，$x-3\geq0$，$5x-6>0$，$3x\left(6-x\right)>0$，故 $g\left(x\right)\geq\dfrac53$，等号成立当且仅当 $x=3$．
+
+\result{所以最小值为 $\dfrac53$，此时 $x=3$，$y=\dfrac32$．}
+
+\method{解法二（单调性）}对 $3\leq x_1<x_2<6$，
+$$
+g\left(x_2\right)-g\left(x_1\right)=\left(x_2-x_1\right)\left[\frac4{\left(6-x_1\right)\left(6-x_2\right)}-\frac1{x_1x_2}\right] .
+$$
+由 $x_i\geq3\geq6-x_i>0$（$i=1,2$），得 $x_1x_2\geq\left(6-x_1\right)\left(6-x_2\right)>0$，故方括号内 $\geq\dfrac4{x_1x_2}-\dfrac1{x_1x_2}>0$，$g\left(x\right)$ 在 $\left[3,6\right)$ 上单调递增，最小值为 $g\left(3\right)=\dfrac53$．
+
+\centerfigure{\FigGRestricted}{$x\geq3$ 时 $g\left(x\right)$ 单调递增，最小值 $g\left(3\right)=\tfrac53$ 大于 $g\left(2\right)=\tfrac32$}
+
+\result{所以最小值为 $\dfrac53$．}
+\end{solution}
+
+\begin{remark}
+基本不等式给出的下界须检验等号条件是否满足全部约束．
+
+等号条件不满足时，下界取不到，应消元化为一元函数：已知候选最小值时，比较法作差后因式分解最简捷；候选值未知时，用单调性求最值．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS2-E11；类别：原题；精确路径：素材/2022二模/1436-静安区高三二模（2022.06）.pdf；题号：T19；范围：保留原题两问．
+\begin{example}[2022静安二模·T19][90mm]
+某便民超市经销一种小袋装地方特色桃酥食品，每袋桃酥的成本为 $6$ 元，预计当一袋桃酥的售价为 $x$ 元（$9\leq x\leq11$）时，一年的销售量为 $\dfrac{48}{x-5}$ 万袋，并且全年该桃酥食品共需支付 $3x$ 万元的管理费．一年的利润 $=$ 一年的销售量 $\times$ 售价 $-$（一年销售桃酥的成本 $+$ 一年的管理费）．（单位：万元）
+\begin{parts}
+\item 求该超市一年的利润 $L$（万元）与每袋桃酥食品的售价 $x$ 的函数关系式；
+\item 当每袋桃酥的售价为多少元时，该超市一年的利润 $L$ 最大，并求出 $L$ 的最大值．
+\end{parts}
+\end{example}
+
+\begin{solution}
+\begin{parts}
+\item 一年的销售收入为 $\dfrac{48x}{x-5}$ 万元，销售桃酥的成本为 $\dfrac{6\times48}{x-5}$ 万元，故
+$$
+L=\frac{48x}{x-5}-\frac{288}{x-5}-3x=\frac{48\left(x-6\right)}{x-5}-3x,\qquad 9\leq x\leq11 .
+$$
+
+\result{所以 $L=\dfrac{48\left(x-6\right)}{x-5}-3x$，$9\leq x\leq11$．}
+\item 令 $t=x-5$，则 $t\in\left[4,6\right]$，$L=\dfrac{48\left(t-1\right)}t-3\left(t+5\right)=33-\left(3t+\dfrac{48}t\right)$．
+
+\method{解法一（基本不等式）}$3t+\dfrac{48}t\geq2\sqrt{3t\cdot\dfrac{48}t}=24$，等号成立当且仅当 $3t=\dfrac{48}t$，即 $t=4$，而 $4\in\left[4,6\right]$．
+
+\method{解法二（单调性）}$3t+\dfrac{48}t=3\left(t+\dfrac{16}t\right)$，由\mbox{结论~\ref{l2c2:am}（2）}，它在 $\left[4,+\infty\right)$ 上单调递增，在 $\left[4,6\right]$ 上的最小值为 $3\times4+12=24$，在 $t=4$ 处取得．
+
+所以 $L\leq33-24=9$，当 $t=4$，即 $x=9$ 时等号成立．
+
+\result{故售价为 $9$ 元时，一年的利润最大，最大值为 $9$ 万元．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一须检验等号对应的 $t=4$ 属于 $\left[4,6\right]$；解法二不依赖等号能否取到．
+
+若售价范围为 $10\leq x\leq12$，则 $t\in\left[5,7\right]$ 不含 $4$，基本不等式的等号取不到，由单调性，最大利润在 $t=5$ 处取得，为 $33-15-\dfrac{48}5=\dfrac{42}5$ 万元．
+\end{remark}
+
+\importance{1}
+% 题源ID：L02-MMS2-E12；类别：原题；精确路径：素材/2021二模/072-2021松江二模.pdf；题号：T11；范围：保留原题．
+\begin{example}[2021松江二模·T11][40mm]
+已知曲线 $C\colon xy=2$（$1\leq x\leq2$），若对于曲线 $C$ 上的任意一点 $P\left(x,y\right)$，都有 $\left(x+y+c_1\right)\left(x+y+c_2\right)\leq0$，则 $\left\lvert c_1-c_2\right\rvert$ 的最小值为\blank{$3-2\sqrt2$}．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{目标：$\left\lvert c_1-c_2\right\rvert$ 的最小值}\from$s=x+y$ 的值域 $\subseteq\left[-c_1,-c_2\right]$ 或 $\left[-c_2,-c_1\right]$}
+
+\map{\goal{$s=x+\frac2x$（$1\leq x\leq2$）的值域}\from\paths{\ok{$y=x+\frac kx$ 的单调性（结论~\ref{l2c2:am}（2））}\\[2pt]\no{只用基本不等式}{只得最小值 $2\sqrt2$，最大值 $3$ 须另求}}}
+\end{thinkmap}
+
+\begin{solution}
+在 $C$ 上，$y=\dfrac2x$，记 $s=x+y=x+\dfrac2x$，$x\in\left[1,2\right]$．
+
+由\mbox{结论~\ref{l2c2:am}（2）}，$s$ 在 $\left[1,\sqrt2\right]$ 上单调递减，在 $\left[\sqrt2,2\right]$ 上单调递增，最小值为 $2\sqrt2$．
+
+又 $s-3=\dfrac{\left(x-1\right)\left(x-2\right)}x\leq0$，$x=1$、$x=2$ 时 $s=3$．
+
+故 $s$ 的取值范围为 $\left[2\sqrt2,3\right]$．
+
+$\left(s+c_1\right)\left(s+c_2\right)\leq0$ 等价于 $s$ 介于 $-c_1$ 与 $-c_2$ 之间（含端点）．
+
+不等式只通过 $s$ 依赖点 $P$，条件即 $s$ 的每一个取值都介于 $-c_1$ 与 $-c_2$ 之间，也即区间 $\left[2\sqrt2,3\right]$ 包含于以 $-c_1$、$-c_2$ 为端点的闭区间．
+
+故 $\left\lvert c_1-c_2\right\rvert\geq3-2\sqrt2$；取 $c_1=-2\sqrt2$，$c_2=-3$ 时等号成立．
+
+\result{所以 $\left\lvert c_1-c_2\right\rvert$ 的最小值为 $3-2\sqrt2$．}
+\end{solution}
+
+\begin{remark}
+$\left\lvert c_1-c_2\right\rvert$ 是不等式 $\left(s+c_1\right)\left(s+c_2\right)\leq0$ 的解集的长度，其最小值等于 $s$ 的值域的长度．
+\end{remark}
+
+\section{不等式的证明}
+
+\begin{conclusion}[不等式的证明方法]\label{l2c2:proof}
+\begin{points}
+\item \term{比较法}：作差 $A-B$，化为因式之积或平方和，由各因式的符号判断差的符号，并写明等号成立的条件．
+\item \term{分析法}：从要证的结论出发，每一步写成“要证……，只需证……”，后一式须能推出前一式，直至归结为已知成立的事实．
+\item \term{放缩法}：证明和式的上界时，将每一项放大为能够裂项相消的式子，求和相消；放缩后常数偏大时，保留前若干项不放缩．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+比较法适用于两式之差能因式分解或配方的情形；分析法适用于结论经平方、通分等变形后条件便于使用的情形；放缩法适用于和式没有求和公式、需证明其上界或下界的情形，常用放缩式如 $k\geq2$ 时 $\dfrac1{k^2}<\dfrac1{k\left(k-1\right)}=\dfrac1{k-1}-\dfrac1k$，$\dfrac1{k^2}<\dfrac1{k^2-1}=\dfrac12\left(\dfrac1{k-1}-\dfrac1{k+1}\right)$，均由通分得到．
+\end{explanation}
+
+\begin{attention}
+分析法中两边平方前须说明两边非负．
+
+放缩后的常数大于目标时，多保留几项不放缩，或改用更接近原项的放缩式；放缩式越接近原项，须保留的项越少．
+
+放缩式成立的下标范围决定首项是否单独处理，保留的项须单独验证 $n$ 较小的情形．
+\end{attention}
+
+\importance{3}
+% 题源ID：L02-MMS2-E13；类别：原创；精确路径：—；题号：—；范围：同一条件 a+b=1 下的比较法与分析法证明，两问均归结为积的上界 ab≤1/4，并辨析分别使用基本不等式时等号不能同时成立（替换原例 15 中两问单步验证题）．
+\begin{example}[][80mm]
+已知 $a>0$，$b>0$，且 $a+b=1$．
+\begin{parts}
+\item 证明：$\left(1+\dfrac1a\right)\left(1+\dfrac1b\right)\geq9$；
+\item 证明：$\sqrt{2a+1}+\sqrt{2b+1}\leq2\sqrt2$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）\goal{要证 $\left(1+\frac1a\right)\left(1+\frac1b\right)\geq9$}\from\paths{\ok{比较法：$\frac{ab+2}{ab}-9\geq0$}\from$ab\leq\frac14$\\[2pt]\ok{“1”的代换：化为 $5+2\left(\frac ba+\frac ab\right)$}\\[2pt]\no{两个因式分别用基本不等式}{两个等号不能同时成立}}}
+
+\cue{（2）特征：两个根式之和，被开方式之和 $\left(2a+1\right)+\left(2b+1\right)=4$ 为定值}{平方化去根号（分析法），归结为 $\left(2a+1\right)\left(2b+1\right)\leq4$，即 $ab\leq\frac14$；或由 $\left(u+v\right)^2\leq2\left(u^2+v^2\right)$ 一步得到．}
+\end{thinkmap}
+
+\begin{solution}
+由基本不等式，$ab\leq\left(\dfrac{a+b}2\right)^2=\dfrac14$，等号成立当且仅当 $a=b=\dfrac12$．
+\begin{parts}
+\item \method{解法一（比较法）}由 $a+b=1$，
+$$
+\left(1+\frac1a\right)\left(1+\frac1b\right)=\frac{\left(a+1\right)\left(b+1\right)}{ab}=\frac{ab+a+b+1}{ab}=\frac{ab+2}{ab} .
+$$
+作差，$\dfrac{ab+2}{ab}-9=\dfrac{2-8ab}{ab}=\dfrac{2\left(1-4ab\right)}{ab}$．
+
+由 $ab>0$ 及 $1-4ab\geq0$，差非负．
+
+\result{所以 $\left(1+\dfrac1a\right)\left(1+\dfrac1b\right)\geq9$，等号成立当且仅当 $a=b=\dfrac12$．}
+
+\method{解法二（“1”的代换）}由 $a+b=1$，$1+\dfrac1a=2+\dfrac ba$，$1+\dfrac1b=2+\dfrac ab$，故
+$$
+\left(1+\frac1a\right)\left(1+\frac1b\right)=5+2\left(\frac ba+\frac ab\right)\geq5+2\times2=9 ,
+$$
+其中由基本不等式，$\dfrac ba+\dfrac ab\geq2$．
+
+\result{所以原不等式成立，等号条件同解法一．}
+\item \method{解法一（分析法）}两边均为正数，由 $y=x^2$ 在 $\left[0,+\infty\right)$ 上严格增，要证原不等式，只需证
+$$
+\left(\sqrt{2a+1}+\sqrt{2b+1}\right)^2\leq8 .
+$$
+
+由 $a+b=1$，左边 $=2\left(a+b\right)+2+2\sqrt{\left(2a+1\right)\left(2b+1\right)}=4+2\sqrt{\left(2a+1\right)\left(2b+1\right)}$，故只需证 $\sqrt{\left(2a+1\right)\left(2b+1\right)}\leq2$，即 $\left(2a+1\right)\left(2b+1\right)\leq4$．
+
+左边 $=4ab+2\left(a+b\right)+1=4ab+3$，故只需证 $4ab\leq1$，即 $ab\leq\dfrac14$，此式成立．
+
+\result{所以原不等式成立，等号成立当且仅当 $a=b=\dfrac12$．}
+
+\method{解法二（基本不等式）}对实数 $u$、$v$，由 $\left(u-v\right)^2\geq0$ 得 $\left(u+v\right)^2\leq2\left(u^2+v^2\right)$．
+
+取 $u=\sqrt{2a+1}$，$v=\sqrt{2b+1}$，
+$$
+\left(\sqrt{2a+1}+\sqrt{2b+1}\right)^2\leq2\left[\left(2a+1\right)+\left(2b+1\right)\right]=8 .
+$$
+两边非负，开方即得．
+
+\result{所以原不等式成立，等号条件同解法一．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问的比较法与第（2）问的分析法都归结为 $ab\leq\dfrac14$；第（1）问的“1”的代换化为 $\dfrac ba+\dfrac ab$ 的最小值；第（2）问的分析法逐步化去根号，基本不等式 $\left(u+v\right)^2\leq2\left(u^2+v^2\right)$ 一步得到结论，适用于各根式的平方之和为定值的情形．
+
+第（1）问若对两个因式分别用基本不等式，$1+\dfrac1a\geq\dfrac2{\sqrt a}$ 的等号要求 $a=1$，$1+\dfrac1b\geq\dfrac2{\sqrt b}$ 的等号要求 $b=1$，与 $a+b=1$ 矛盾，只得到取不到的下界 $8$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS2-E14；类别：原创；精确路径：—；题号：—；范围：平方倒数和的裂项放缩，保留前两项（原例 15 第（3）问独立成题）．
+\begin{example}[][55mm]
+证明：对任意 $n\in\N^*$，$1+\dfrac1{2^2}+\dfrac1{3^2}+\cdots+\dfrac1{n^2}<\dfrac74$．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 平方倒数和没有求和公式，须证上界 $\frac74$．
+\xtry 从 $k=2$ 起用 $\frac1{k^2}<\frac1{k-1}-\frac1k$，保留首项求和．
+\xstuck 左边小于 $2-\frac1n$，上界 $2$ 大于 $\frac74$，放缩过粗．
+\xturn 误差主要来自 $k=2$ 一项（$\frac14$ 放大为 $\frac12$）：保留前两项不放缩，或改用更接近 $\frac1{k^2}$ 的 $\frac1{k^2-1}=\frac12\left(\frac1{k-1}-\frac1{k+1}\right)$．
+\xpath 保留前两项，左边小于 $1+\frac14+\left(\frac12-\frac1n\right)<\frac74$；隔项裂项，左边小于 $1+\frac12\left(1+\frac12\right)=\frac74$．
+\xcheck $n=1$、$n=2$ 时单独验证；放缩式成立的下标范围决定从哪一项起放缩．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（保留前两项）}
+\begin{branches}
+\item[$n=1$ 时：]$1<\dfrac74$；
+\item[$n=2$ 时：]$1+\dfrac14=\dfrac54<\dfrac74$；
+\item[$n\geq3$ 时：]对 $k\geq3$，$\dfrac1{k^2}<\dfrac1{k\left(k-1\right)}=\dfrac1{k-1}-\dfrac1k$．
+
+保留前两项，对 $k=3,4,\cdots,n$ 求和，中间各项相消，得
+$$
+1+\frac1{2^2}+\cdots+\frac1{n^2}<1+\frac14+\left(\frac12-\frac1n\right)=\frac74-\frac1n<\frac74 .
+$$
+\end{branches}
+
+\result{所以原不等式对任意 $n\in\N^*$ 成立．}
+
+\method{解法二（隔项裂项）}改变放缩式，保留首项．
+
+对 $k\geq2$，
+$$
+\frac1{k^2}<\frac1{k^2-1}=\frac12\left(\frac1{k-1}-\frac1{k+1}\right) .
+$$
+\begin{branches}
+\item[$n=1$ 时：]$1<\dfrac74$；
+\item[$n\geq2$ 时：]对 $k=2,3,\cdots,n$ 求和，隔项相消，得
+$$
+1+\frac1{2^2}+\cdots+\frac1{n^2}<1+\frac12\left(1+\frac12-\frac1n-\frac1{n+1}\right)<1+\frac34=\frac74 .
+$$
+\end{branches}
+
+\result{所以原不等式对任意 $n\in\N^*$ 成立．}
+\end{solution}
+
+\begin{remark}
+若从 $k=2$ 开始用 $\dfrac1{k^2}<\dfrac1{k-1}-\dfrac1k$，只能得到上界 $2-\dfrac1n$，不能推出所证结论．
+
+解法一保留前两项不放缩；解法二改用更接近 $\dfrac1{k^2}$ 的 $\dfrac1{k^2-1}$，只保留首项．
+
+放缩式成立的下标范围决定首项是否单独处理，$n$ 较小的情形须单独验证．
+\end{remark}

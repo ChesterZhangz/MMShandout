@@ -1,0 +1,93 @@
+% !FRR editorial-standard: 2026-07
+% \ref{ex:20}节：最小角定理与给定长度和角的点；数据见 figures-geometry.json．
+% 斜投影与第0章相同（空间图 x→(.9cm,0)，y→(.6cm,.6cm)，z→(0,.9cm)；二面角图 x→(.5cm,.3cm)，y→(.9cm,0)，z→(0,.9cm)）；坐标为精确三维坐标（四位小数，已含放大系数），由TikZ投影．
+% 首页一行示范图（\EVFig…Examples）放在示范之前；其余每幅图一个宏，由 \EVTaskFigure 放在引用它的题目中．
+
+% 每幅图一个宏，由 \EVSideFigure 放在它所属的文字旁边（2026-12-06）．
+\NewDocumentCommand{\EVFigXXExCompare}{}{%
+  %
+      \centerfigure[fig:ev20:ex-compare]{%
+        \begin{tikzpicture}[x={(0.9cm,0cm)},y={(0.6cm,0.6cm)},z={(0cm,0.9cm)}]
+          \path[use as bounding box] (canvas cs:x=-1.456cm,y=-0.6216cm) rectangle (canvas cs:x=1.3755cm,y=1.044cm);
+          \draw[mms/guide] (0.7372,0.7201,0)--(-1.078,-0.343,0);
+          \draw[mms/guide] (-1.078,-0.343,0)--(0.6480,0.1314,0);
+          \draw[draw=mmsMain,line width=.8pt] (-1.078,-0.343,0)--(0.539,-0.588,0);
+          \draw[draw=mmsMain,line width=.8pt] (-1.078,-0.343,1.029)--(-1.078,-0.343,0);
+          \draw[draw=mmsMain,line width=.8pt] (0.539,-0.588,0)--(0.7372,0.7201,0);
+          \draw[draw=mmsMain,line width=.8pt] (-1.078,-0.343,1.029)--(0.539,-0.588,0);
+          \draw[draw=mmsMain,line width=.8pt] (-1.078,-0.343,1.029)--(0.7372,0.7201,0);
+          \draw[draw=mmsAccent,line width=.9pt] (-1.078,-0.343,1.029)--(0.6480,0.1314,0);
+          \draw[draw=mmsMuted,line width=.55pt] (-1.078,-0.343,0.1568)--(-0.923,-0.3665,0.1568)--(-0.923,-0.3665,0);
+          \draw[draw=mmsMuted,line width=.55pt] (0.384,-0.5645,0)--(0.4075,-0.4095,0)--(0.5625,-0.433,0);
+          \fill[fill=mmsInk] (-1.078,-0.343,1.029) circle[radius=.8pt];
+          \fill[fill=mmsInk] (-1.078,-0.343,0) circle[radius=.8pt];
+          \fill[fill=mmsInk] (0.539,-0.588,0) circle[radius=.8pt];
+          \fill[fill=mmsInk] (0.7372,0.7201,0) circle[radius=.8pt];
+          \fill[fill=mmsInk] (0.6480,0.1314,0) circle[radius=.8pt];
+          \node[above] at (-1.078,-0.343,1.029) {$P$};
+          \node[left] at (-1.078,-0.343,0) {$A$};
+          \node[below] at (0.539,-0.588,0) {$B$};
+          \node[right] at (0.7372,0.7201,0) {$C$};
+          \node[right] at (0.6480,0.1314,0) {$E$};
+        \end{tikzpicture}%
+      }{两个角共用直角边 $PA$}%
+}
+
+\NewDocumentCommand{\EVFigXXExUnfold}{}{%
+  %
+      \centerfigure[fig:ev20:ex-unfold]{%
+        \begin{tikzpicture}[scale=.75]
+          \path[use as bounding box] (-0.6,-0.5) rectangle (2.65,2.45);
+          \draw[draw=mmsMain,line width=.8pt] (0,0)--(2,0)--(1.7321,1)--(1,1.7321)--(0,2)--cycle;
+          \draw[draw=mmsMain,line width=.8pt] (0,0)--(1.7321,1);
+          \draw[draw=mmsMain,line width=.8pt] (0,0)--(1,1.7321);
+          \draw[draw=mmsMuted,line width=.55pt] (2,0)--(1.299,0.75)--(0.6,1.0392)--(0,2);
+          \draw[draw=mmsAccent,line width=.9pt] (2,0)--(0,2);
+          \fill[fill=mmsInk] (0,0) circle[radius=.85pt];
+          \fill[fill=mmsInk] (2,0) circle[radius=.85pt];
+          \fill[fill=mmsInk] (1.7321,1) circle[radius=.85pt];
+          \fill[fill=mmsInk] (1,1.7321) circle[radius=.85pt];
+          \fill[fill=mmsInk] (0,2) circle[radius=.85pt];
+          \fill[fill=mmsInk] (1.299,0.75) circle[radius=.85pt];
+          \fill[fill=mmsInk] (0.6,1.0392) circle[radius=.85pt];
+          \node[below left] at (0,0) {$P$};
+          \node[below] at (2,0) {$A$};
+          \node[right] at (1.7321,1) {$B$};
+          \node[above right] at (1,1.7321) {$C'$};
+          \node[left] at (0,2) {$A'$};
+          \node[right] at (1.299,0.75) {$X$};
+          \node[left] at (0.6,1.0392) {$Y'$};
+        \end{tikzpicture}%
+      }{展开后折线不短于线段 $AA'$}%
+}
+
+% 三余弦定理（第3题）：A(0,0,0)，射线 AB 为 x 轴正方向，B(2.6,0,0)；O=2(cos40°,sin40°,0)=(1.5321,1.2856,0)，
+% P(1.5321,1.2856,1.4)，M(1.5321,0,0) 为 O 在直线 AB 上的垂足．验算：PM·AB=0；AM/PA=(AO/PA)cos40°．斜投影与第0章空间图相同．
+\NewDocumentCommand{\EVFigXXCosine}{}{%
+  \centerfigure[fig:ev20:cosine]{%
+    \begin{tikzpicture}[x={(0.78cm,0cm)},y={(0.52cm,0.52cm)},z={(0cm,0.78cm)}]
+      \path[use as bounding box] (canvas cs:x=-0.55cm,y=-0.45cm) rectangle (canvas cs:x=3.35cm,y=2.05cm);
+      \path[fill=mmsSoft,fill opacity=.5] (-0.3,-0.4,0)--(3.0,-0.4,0)--(3.0,1.8,0)--(-0.3,1.8,0)--cycle;
+      \draw[mms/guide] (-0.3,-0.4,0)--(3.0,-0.4,0)--(3.0,1.8,0)--(-0.3,1.8,0)--cycle;
+      \draw[draw=mmsMain,line width=.8pt] (0,0,0)--(2.6,0,0);
+      \draw[draw=mmsMain,line width=.8pt] (0,0,0)--(1.5321,1.2856,0);
+      \draw[draw=mmsMain,line width=.8pt] (1.5321,1.2856,1.4)--(1.5321,1.2856,0);
+      \draw[draw=mmsAccent,line width=.9pt] (0,0,0)--(1.5321,1.2856,1.4);
+      \draw[mms/guide] (1.5321,1.2856,0)--(1.5321,0,0);
+      \draw[mms/guide] (1.5321,1.2856,1.4)--(1.5321,0,0);
+      \draw[draw=mmsMuted,line width=.55pt] (1.3942,1.1699,0)--(1.3942,1.1699,0.18)--(1.5321,1.2856,0.18);
+      \draw[draw=mmsMuted,line width=.55pt] (1.3521,0,0)--(1.3521,0.18,0)--(1.5321,0.18,0);
+      \fill[fill=mmsInk] (0,0,0) circle[radius=.8pt];
+      \fill[fill=mmsInk] (1.5321,1.2856,0) circle[radius=.8pt];
+      \fill[fill=mmsInk] (1.5321,1.2856,1.4) circle[radius=.8pt];
+      \fill[fill=mmsInk] (1.5321,0,0) circle[radius=.8pt];
+      \fill[fill=mmsInk] (2.6,0,0) circle[radius=.8pt];
+      \node[left] at (0,0,0) {$A$};
+      \node[right] at (1.5321,1.2856,0) {$O$};
+      \node[above] at (1.5321,1.2856,1.4) {$P$};
+      \node[below] at (1.5321,0,0) {$M$};
+      \node[below] at (2.6,0,0) {$B$};
+      \node at (2.7,1.5,0) {$\alpha$};
+    \end{tikzpicture}%
+  }{三余弦定理}%
+}

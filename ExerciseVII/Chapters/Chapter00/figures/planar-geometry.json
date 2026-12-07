@@ -1,0 +1,383 @@
+{
+  "schema_version": 2,
+  "source": "Chapters/Chapter00/figures/planar.tex",
+  "source_sha256": "be273a9b2d9f1e24dbf619b95320086e43444ffbdc4182f21a1b7bc525407c1f",
+  "verification_scope": "Coordinate/symmetry certificate for current9 planar panels. Circle and all conics are in conics.tex. Final overrightarrow label clearance requires fresh full-book renders.",
+  "labels_in_print_order": [
+    "fig:foundation:interval-open",
+    "fig:foundation:interval-closed",
+    "fig:foundation:interval-open-closed",
+    "fig:foundation:interval-closed-open",
+    "fig:foundation:odd-symmetry",
+    "fig:foundation:even-symmetry",
+    "fig:foundation:vector-addition",
+    "fig:foundation:vector-subtraction",
+    "fig:foundation:vector-scaling"
+  ],
+  "commands": {
+    "EVIntervalFigures": {
+      "columns": 4,
+      "panels": 4,
+      "visible_labels": [
+        "a",
+        "b"
+      ],
+      "construction_coordinates": {
+        "a": 0,
+        "b": 2
+      },
+      "left_right_closed": [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "physical_picture_cm": [
+        2.914,
+        1.4
+      ]
+    },
+    "EVFunctionSymmetryFigures": {
+      "columns": 2,
+      "panels": 2,
+      "named_function_formula_used": false,
+      "visible_function_label": "y=f(x)",
+      "finite_domain_endpoints_marked": false,
+      "caption_states_local_image": true,
+      "construction": "Cubic Bezier paths defined by numeric control points, mirrored segmentwise, with strictly increasing x along each segment. Displayed endpoints are unmarked window edges, not domain endpoints.",
+      "odd_control_points": [
+        [
+          [
+            -1.5,
+            -0.97
+          ],
+          [
+            -1.22,
+            -0.9
+          ],
+          [
+            -1.15,
+            -0.75
+          ],
+          [
+            -0.8,
+            -0.65
+          ]
+        ],
+        [
+          [
+            -0.8,
+            -0.65
+          ],
+          [
+            -0.45,
+            -0.55
+          ],
+          [
+            -0.25,
+            -0.02
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0.25,
+            0.02
+          ],
+          [
+            0.45,
+            0.55
+          ],
+          [
+            0.8,
+            0.65
+          ]
+        ],
+        [
+          [
+            0.8,
+            0.65
+          ],
+          [
+            1.15,
+            0.75
+          ],
+          [
+            1.22,
+            0.9
+          ],
+          [
+            1.5,
+            0.97
+          ]
+        ]
+      ],
+      "even_control_points": [
+        [
+          [
+            -1.5,
+            1.02
+          ],
+          [
+            -1.24,
+            0.97
+          ],
+          [
+            -1.24,
+            0.82
+          ],
+          [
+            -0.8,
+            0.65
+          ]
+        ],
+        [
+          [
+            -0.8,
+            0.65
+          ],
+          [
+            -0.36,
+            0.48
+          ],
+          [
+            -0.22,
+            0.18
+          ],
+          [
+            0,
+            0.18
+          ]
+        ],
+        [
+          [
+            0,
+            0.18
+          ],
+          [
+            0.22,
+            0.18
+          ],
+          [
+            0.36,
+            0.48
+          ],
+          [
+            0.8,
+            0.65
+          ]
+        ],
+        [
+          [
+            0.8,
+            0.65
+          ],
+          [
+            1.24,
+            0.82
+          ],
+          [
+            1.24,
+            0.97
+          ],
+          [
+            1.5,
+            1.02
+          ]
+        ]
+      ],
+      "odd_max_mirror_residual": 4.440892098500626e-16,
+      "even_max_mirror_residual": 4.440892098500626e-16,
+      "x_derivative_positive_on_each_segment": true,
+      "sampled_parameter_values_per_segment": 101,
+      "mirror_identity_also_holds_symbolically_by_affine_invariance_of_Bezier_basis": true,
+      "marked_odd_points": {
+        "P": [
+          0.8,
+          0.65
+        ],
+        "Q": [
+          -0.8,
+          -0.65
+        ]
+      },
+      "marked_even_points": {
+        "P": [
+          0.8,
+          0.65
+        ],
+        "Q": [
+          -0.8,
+          0.65
+        ]
+      },
+      "physical_picture_cm": [
+        4.326,
+        3.1724
+      ]
+    },
+    "EVVectorOperationFigures": {
+      "columns": 3,
+      "panels": 3,
+      "addition": {
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          1.5,
+          0.4
+        ],
+        "B": [
+          2.1,
+          1.5
+        ],
+        "OA": [
+          1.5,
+          0.4
+        ],
+        "AB": [
+          0.6,
+          1.1
+        ],
+        "OB": [
+          2.1,
+          1.5
+        ]
+      },
+      "subtraction": {
+        "construction": "Head-to-tail addition of a and -b, directly illustrating the definition a-b=a+(-b). No common-origin subtraction property is invoked.",
+        "O": [
+          0,
+          0
+        ],
+        "A": [
+          1.55,
+          0.3
+        ],
+        "B": [
+          0.65,
+          1.45
+        ],
+        "a_OA": [
+          1.55,
+          0.3
+        ],
+        "negative_b_AB": [
+          -0.9,
+          1.15
+        ],
+        "b": [
+          0.9,
+          -1.15
+        ],
+        "a_minus_b_OB": [
+          0.65,
+          1.45
+        ],
+        "head_to_tail_shared_point": "A",
+        "head_to_tail_residual": [
+          0,
+          0
+        ],
+        "difference_identity_residual": [
+          0,
+          0
+        ]
+      },
+      "scaling": {
+        "a": [
+          [
+            0,
+            0.65
+          ],
+          [
+            1,
+            0.65
+          ]
+        ],
+        "twice_a": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "negative_a": [
+          [
+            1,
+            -0.65
+          ],
+          [
+            0,
+            -0.65
+          ]
+        ],
+        "length_ratios": [
+          1,
+          2,
+          1
+        ],
+        "parallel_direction_signs": [
+          1,
+          1,
+          -1
+        ]
+      },
+      "physical_picture_cm": [
+        3.885,
+        2.835
+      ]
+    }
+  },
+  "layout": {
+    "wrappers": [
+      "evdiagramrow",
+      "EVDiagramCell",
+      "FRRDiagramPanel"
+    ],
+    "columns": [
+      4,
+      2,
+      3
+    ],
+    "vector_notation": "overrightarrow",
+    "same_original_font": true
+  },
+  "assertions_passed": true,
+  "pdf_visual_acceptance": "Fresh local multicolumn probe passed after head-to-tail subtraction revision; final integrated book render pending. No earlier probe acceptance reused.",
+  "new_probe": {
+    "pdf": "/tmp/exercisevii-planar-multicol/probe.pdf",
+    "pdf_sha256": "798cbc9c18a331175214482aeac2074d1e6f4f8845fc88308bffdde9040f996c",
+    "pages": 1,
+    "png": "/tmp/exercisevii-planar-multicol/page-1.png",
+    "png_sha256": "8126836d51022fbe36fb3eb8089588ca1c0c08d29815df880bc1231a4e267070",
+    "dpi": 150,
+    "adapter_sha256_at_probe": "b79a5f798014424a0d9deba9580db8eca450297b9c59ea510943e2e51443cf97",
+    "visual_review": "All11panels inspected in freshly rebuilt multicolumn probe. Revised subtraction panel shows head-to-tail OA=a, AB=-b, OB=a-b, with clear labels and no new common-origin theorem. No clipping, text/line overlap, or unreadable labels observed. Final-book pagination and references remain root acceptance.",
+    "diagnostics": []
+  },
+  "notation": "All vector labels use overrightarrow, per 2026-10-30 user instruction."
+}

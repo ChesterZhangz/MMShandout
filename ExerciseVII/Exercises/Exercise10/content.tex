@@ -1,0 +1,281 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 10：数学归纳与不动点法（对应 2027Winter 第八课）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{10}
+\label{ex:10}
+
+研究由 $x_{n+1}=f\left(x_n\right)$ 给出的数列，对应寒假讲义第八课．核心方法分两步，例1、例2依次示范：
+\begin{steps}
+  \item 用数学归纳法确定各项的范围：找出 $f$ 映入自身的区间，由 $f\left(x\right)-x$ 的符号判断相邻两项的大小；在这一区间之外，用增量的正的下界估计各项．
+  \item 估计各项与不动点之差：将递推变形，使相邻两项之差夹在两个正的常数之间，再累加．
+\end{steps}
+
+\begin{definition}[不动点与映入自身的区间]\label{def:ev10:fixed-point}%
+  设函数 $f$ 的定义域为 $D$．若 $x_0\in D$ 且 $f\left(x_0\right)=x_0$，则称 $x_0$ 为 $f$ 的不动点；若区间 $I\subseteq D$ 满足 $f\left(I\right)\subseteq I$，则称 $f$ 将 $I$ 映入自身．
+\end{definition}
+
+% 题源ID：EVII-10-E01；类别：原创；精确路径：Exercises/Exercise10/content.tex；题号：例1；范围：二次函数的迭代按初值分类：归纳法证明区间[1,2]映入自身，初值在区间外时由增量f(x)−x的正的下界得到各项无上界；教学功能：迭代数列的范围与增量估计，支撑第1、2题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigXExCobweb\end{minipage}}]
+%
+数列 $\left\{a_n\right\}$ 满足 $a_{n+1}=a_n^2-2a_n+2$（$n\in\N^*$）．求 $a_1$ 的取值范围，使存在常数 $M$，对任意 $n\in\N^*$ 都有 $a_n\leq M$．
+\end{example}
+\begin{analysis}
+记 $f\left(x\right)=\left(x-1\right)^2+1$，$h\left(x\right)=f\left(x\right)-x=\left(x-1\right)\left(x-2\right)$，则 $a_{n+1}-a_n=h\left(a_n\right)$，不动点为 $1,2$．
+
+$f$ 将 $\left[1,2\right]$ 映入自身，各项一旦落入其中便不再离开；$x>2$ 时 $h\left(x\right)>0$ 且随 $x$ 增大而增大．
+
+仅由 $a_{n+1}>a_n$ 推不出数列无上界，须得到增量的一个正的下界．
+\end{analysis}
+\begin{solution}
+所求范围为 $\left[0,2\right]$．按 $a_1$ 是否属于 $\left[0,2\right]$ 分两种情形．
+\begin{branches}
+  \item[$0\leq a_1\leq2$ 时：]若 $1\leq x\leq2$，则 $1\leq\left(x-1\right)^2+1\leq2$，$f$ 将 $\left[1,2\right]$ 映入自身．若 $0\leq a_1<1$，则 $a_2=\left(a_1-1\right)^2+1\in\left(1,2\right]$，故总有 $a_2\in\left[1,2\right]$．由数学归纳法，$n\geq2$ 的各项都属于 $\left[1,2\right]$，又 $a_1\leq2$，取 $M=2$ 即可．
+  \item[$a_1>2$ 或 $a_1<0$ 时：]$\left\lvert a_1-1\right\rvert>1$，$a_2>2$．记 $d=h\left(a_2\right)>0$，对 $n\geq2$ 归纳证明 $a_n\geq a_2+\left(n-2\right)d$．$n=2$ 时成立；若 $a_k\geq a_2+\left(k-2\right)d$，则 $a_k\geq a_2>2$，$h\left(a_k\right)=\left(a_k-1\right)\left(a_k-2\right)\geq\left(a_2-1\right)\left(a_2-2\right)=d$，故 $a_{k+1}=a_k+h\left(a_k\right)\geq a_2+\left(k-1\right)d$．对任意常数 $M$，取正整数 $n>2+\dfrac{M-a_2}d$（这样的正整数存在），则 $a_n>M$，故这样的 $M$ 不存在．
+\end{branches}
+\end{solution}
+
+% 题源ID：EVII-10-E02；类别：原创；精确路径：Exercises/Exercise10/content.tex；题号：例2；范围：数列趋近不动点0而误差不按等比数列缩小，取倒数的平方化为增量夹在2与3之间的递推，累加得到两侧的估计；教学功能：估计迭代数列趋近不动点的快慢，支撑第2题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.7cm}\EVFigXExSqueeze\end{minipage}}]
+%
+数列 $\left\{a_n\right\}$ 满足 $a_1=1$，$a_{n+1}=\dfrac{a_n}{1+a_n^2}$（$n\in\N^*$）．证明：对任意 $n\in\N^*$，$\dfrac1{\sqrt{3n-2}}\leq a_n\leq\dfrac1{\sqrt{2n-1}}$．
+\end{example}
+\begin{analysis}
+$f\left(x\right)=\dfrac x{1+x^2}$ 的不动点为 $0$，而 $\dfrac{f\left(x\right)}x=\dfrac1{1+x^2}$ 在 $x$ 接近 $0$ 时接近 $1$，误差不能用公比小于 $1$ 的等比数列控制．
+
+选择变换的依据是：使相邻两项之差有正的下界与上界．只取倒数，$\dfrac1{a_{n+1}}-\dfrac1{a_n}=a_n$，增量 $a_n$ 逐项减小，累加只得到 $a_n\geq\dfrac1n$．
+
+再取平方，$\dfrac1{a_{n+1}^2}-\dfrac1{a_n^2}=2+a_n^2$，增量夹在两个正的常数之间，累加即得两侧的估计．
+\end{analysis}
+\begin{proof}
+先由数学归纳法证明 $0<a_n\leq1$：$a_1=1$；若 $0<a_k\leq1$，则 $1+a_k^2>1$，$0<a_{k+1}<a_k\leq1$．于是
+$$
+  \dfrac1{a_{k+1}^2}=\dfrac{\left(1+a_k^2\right)^2}{a_k^2}=\dfrac1{a_k^2}+2+a_k^2\text{，}\quad 2<2+a_k^2\leq3 .
+$$
+
+设 $n\geq2$，对 $k=1,2,\ldots,n-1$ 相加，由 $\dfrac1{a_1^2}=1$，得 $1+2\left(n-1\right)<\dfrac1{a_n^2}\leq1+3\left(n-1\right)$；$n=1$ 时 $\dfrac1{a_1^2}=1=2n-1=3n-2$．所以 $2n-1\leq\dfrac1{a_n^2}\leq3n-2$，又 $a_n>0$，即得结论．
+\end{proof}
+% 题源ID：EVII-10-P01；类别：规范化整理；精确路径：课程LaTeX/上海高考数学合集/papers/fall/2013.tex（原卷：课程LaTeX/上海高考数学合集/原卷/2013理科.pdf，第1页）；题号：T23（2）（3）；范围：取原第（2）（3）问，依次记为 (a)(b)，删去第（1）问（代入求值），其余不变，统一符号与排版；教学功能：迭代数列由函数 f(x)−x 的符号与取值决定，从某项起落入同一段后增量确定，再反求初值（讲义第八课板块二）．
+\needlines{11}
+\difficulty{2}
+\begin{exercise}[2013上海高考·T23（2）（3）]
+\label{task:ev10:sh2013}%
+给定常数 $c>0$，定义函数 $f\left(x\right)=2\left\lvert x+c+4\right\rvert-\left\lvert x+c\right\rvert$，数列 $a_1,a_2,a_3,\ldots$ 满足 $a_{n+1}=f\left(a_n\right)$，$n\in\N^*$．
+
+\begin{parts}
+  \item
+  求证：对任意 $n\in\N^*$，$a_{n+1}-a_n\geq c$．
+  \answerspace{9}
+
+  \needlines{16}
+  \item
+  是否存在 $a_1$，使得 $a_1,a_2,\ldots,a_n,\ldots$ 成等差数列？若存在，求出所有这样的 $a_1$；若不存在，说明理由．
+  \answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 仿照例1，研究增量 $h\left(x\right)=f\left(x\right)-x$：按 $x<-c-4$、$-c-4\leq x<-c$、$x\geq-c$ 去掉绝对值，求 $h$ 的最小值．
+  \item 若成等差数列，公差 $d\geq c>0$；仿照例1的估计说明从某一项起 $a_n\geq-c$，由此确定 $d$，再解方程 $h\left(a_1\right)=d$，并检验所得的 $a_1$．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 记 $h\left(x\right)=f\left(x\right)-x$．去掉绝对值，按 $x$ 的范围分三段：
+  \begin{branches}
+    \item[$x<-c-4$ 时：]$h\left(x\right)=-2x-c-8>2\left(c+4\right)-c-8=c$；
+    \item[$-c-4\leq x<-c$ 时：]$h\left(x\right)=2x+3c+8\geq2\left(-c-4\right)+3c+8=c$；
+    \item[$x\geq-c$ 时：]$h\left(x\right)=c+8>c$．
+  \end{branches}
+  所以对任意实数 $x$，$h\left(x\right)\geq c$．取 $x=a_n$，得 $a_{n+1}-a_n=h\left(a_n\right)\geq c$．
+  \item 存在，所有这样的 $a_1$ 为 $a_1=-c-8$ 或 $a_1\geq-c$．
+
+  必要性：设 $\left\{a_n\right\}$ 是公差为 $d$ 的等差数列，由第（1）问，$d=a_2-a_1\geq c>0$．取正整数 $N>1+\dfrac{-c-a_1}d$（这样的正整数存在），则 $a_N=a_1+\left(N-1\right)d>-c$，故 $d=a_{N+1}-a_N=h\left(a_N\right)=c+8$．
+
+  于是 $h\left(a_1\right)=c+8$，在三段上分别解这个方程：
+  \begin{branches}
+    \item[$x<-c-4$ 时：]$-2x-c-8=c+8$ 当且仅当 $x=-c-8$，它满足 $x<-c-4$；
+    \item[$-c-4\leq x<-c$ 时：]$2x+3c+8=c+8$ 当且仅当 $x=-c$，不在这一段内；
+    \item[$x\geq-c$ 时：]$h\left(x\right)=c+8$ 恒成立．
+  \end{branches}
+  所以 $a_1=-c-8$ 或 $a_1\geq-c$．
+
+  充分性：若 $a_k\geq-c$，则 $a_{k+1}=a_k+c+8\geq-c$．
+  \begin{branches}
+    \item[$a_1\geq-c$ 时：]由数学归纳法，每一项都不小于 $-c$，且 $a_{n+1}-a_n=c+8$ 对一切 $n$ 成立．
+    \item[$a_1=-c-8$ 时：]$a_2=2\left\lvert-4\right\rvert-\left\lvert-8\right\rvert=0\geq-c$，$a_2-a_1=c+8$；以 $a_2$ 代替 $a_1$ 应用上一情形，从第二项起每一项都不小于 $-c$，相邻两项之差都为 $c+8$．
+  \end{branches}
+  两种情形下 $\left\{a_n\right\}$ 都是公差为 $c+8$ 的等差数列．
+\end{parts}
+\end{solution}
+\begin{remark}
+迭代数列的相邻两项之差 $a_{n+1}-a_n=h\left(a_n\right)$ 由 $h\left(x\right)=f\left(x\right)-x$ 决定，这与求不动点时研究 $f\left(x\right)-x$ 的符号是同一种观点．第（2）问的关键是先说明数列最终进入 $\left[-c,+\infty\right)$，在这一段内增量恒为 $c+8$，从而公差只能是 $c+8$；充分性的检验同样依靠归纳法．
+\end{remark}
+
+% 题源ID：EVII-10-P03；类别：原创；数学来源：经典问题（所有数都相等的错误归纳）；精确路径：Exercises/Exercise10/content.tex；题号：第3题；范围：由原07节第1题精简：由最小数原理证明数学归纳法，并诊断归纳步骤只对部分k成立的错误推理；删去起点为n0的平移一问；第五轮改为引导式：(a) 题干给出反例集合S，小问给出取最小元m与要证的两个中间结论，(b) 给出逐个k检查两组数有无公共数的方法；教学功能：数学归纳法的依据与归纳步骤的全称要求．
+\needlines{14}
+\begin{theorem}[数学归纳法]\label{thm:ev10:induction}%
+  设 $P\left(n\right)$ 是关于 $n\in\N^*$ 的条件．若 $P\left(1\right)$ 为真，且对任意 $k\in\N^*$，由 $P\left(k\right)$ 为真可推出 $P\left(k+1\right)$ 为真，则对任意 $n\in\N^*$，$P\left(n\right)$ 为真．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev10:induction}%
+设 $P\left(n\right)$ 满足定理~\ref{thm:ev10:induction}的条件，记 $S$ 为使 $P\left(n\right)$ 为假的正整数 $n$ 组成的集合．
+
+\begin{parts}
+  \item
+  假设 $S$ 非空，由公理~\ref{ax:ev07:well-order}取 $S$ 的最小值 $m$．证明 $m\geq2$ 且 $P\left(m-1\right)$ 为真，由此导出矛盾，从而证明定理~\ref{thm:ev10:induction}．
+  \answerspace{7}
+
+  \needlines{14}
+  \item
+  命题：对任意 $n\in\N^*$，任意 $n$ 个实数都相等．推理：$n=1$ 时命题成立；设 $n=k$ 时命题成立，任取 $k+1$ 个实数 $a_1,\ldots,a_{k+1}$，由假设 $a_1,\ldots,a_k$ 都相等，$a_2,\ldots,a_{k+1}$ 也都相等，所以这 $k+1$ 个数都相等．对每个 $k\in\N^*$，判断两组数 $a_1,\ldots,a_k$ 与 $a_2,\ldots,a_{k+1}$ 有无公共的数，说明由 $n=k$ 推出 $n=k+1$ 的论证对哪些 $k$ 成立，并指出推理的错误．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 利用 $P\left(1\right)$ 为真与 $m$ 的最小性；再对 $k=m-1$ 应用定理中由 $P\left(k\right)$ 推出 $P\left(k+1\right)$ 的条件．
+  \item 分 $k=1$ 与 $k\geq2$ 两种情形，考察 $a_2$ 是否同属两组；再判断 $P\left(1\right)$ 能否推出 $P\left(2\right)$．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 由 $P\left(1\right)$ 为真，$1\notin S$，故 $m\neq1$，$m\geq2$，从而 $m-1\in\N^*$．又 $m-1<m$，由 $m$ 是 $S$ 的最小值，$m-1\notin S$，即 $P\left(m-1\right)$ 为真．
+
+  对 $k=m-1$ 应用定理中的条件，$P\left(m\right)$ 为真，与 $m\in S$ 矛盾．所以 $S$ 是空集，对任意 $n\in\N^*$，$P\left(n\right)$ 为真．
+  \item 记 $P\left(n\right)$：任意 $n$ 个实数都相等．由 $a_1=\cdots=a_k$ 与 $a_2=\cdots=a_{k+1}$ 推出 $k+1$ 个数都相等，需要两组数有公共的数．
+  \begin{branches}
+    \item[$k\geq2$ 时：]$a_2$ 同属两组，推理正确．
+    \item[$k=1$ 时：]两组分别只有 $a_1$ 与 $a_2$，没有公共的数，推不出 $a_1=a_2$．事实上 $P\left(2\right)$ 为假（$1\neq2$），而 $P\left(1\right)$ 为真，所以由 $P\left(1\right)$ 推出 $P\left(2\right)$ 不成立．
+  \end{branches}
+  归纳步骤只对 $k\geq2$ 成立，不满足定理~\ref{thm:ev10:induction}中对任意 $k\in\N^*$ 的要求，不能由定理推出结论（事实上结论为假）．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（1）问使用的是\ref{ex:07}节的极端原理：若有反例，取最小的一个，它前面的一个不是反例．起点为整数 $n_0$ 的归纳法，可令 $P\left(n\right)$ 为 $Q\left(n+n_0-1\right)$，再应用定理~\ref{thm:ev10:induction}．第（2）问说明归纳步骤必须对每一个 $k$ 都成立：$k\geq2$ 时的推理无误，链条在 $k=1$ 处断开，后面的情形便都无法推出．
+\end{remark}
+
+% 题源ID：EVII-10-P04；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise10/content.tex；题号：第4题；范围：由原07节第2题改写：保留伯努利不等式及取等条件；第五轮改为引导式：(a) 给出归纳步骤中乘以1+t并考察kt^2，(b) 由(a)中n=k的结论一步得到n≥2、t≠0时的严格不等式，不再另作归纳，(c) 给出相邻两项之比的表达式后证明(1+1/n)^n严格递增；删去乘方任意大一问及其题设中的已知事实，第六轮把后面各节反复使用的2^(n−1)≥n并入定理并在(b)中证明；教学功能：归纳步骤中不等号方向的保持，选取伯努利不等式中的t与指数比较相邻两项．
+\needlines{14}
+\begin{theorem}[伯努利不等式]\label{thm:ev10:bernoulli}%
+  设 $t>-1$，$n\in\N^*$，则 $\left(1+t\right)^n\geq1+nt$，且等号成立当且仅当 $n=1$ 或 $t=0$．特别地，对任意 $n\in\N^*$，$2^{n-1}\geq n$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev10:bernoulli}%
+设实数 $t>-1$．
+
+\begin{parts}
+  \item
+  对 $n$ 用数学归纳法证明：对任意 $n\in\N^*$，$\left(1+t\right)^n\geq1+nt$．归纳步骤中，在 $\left(1+t\right)^k\geq1+kt$ 两边乘以正数 $1+t$，并说明展开后多出的项 $kt^2$ 非负．
+  \answerspace{9}
+
+  \needlines{13}
+  \item
+  设 $t\neq0$，整数 $n\geq2$，记 $n=k+1$．由第（1）问中的 $\left(1+t\right)^k\geq1+kt$ 证明 $\left(1+t\right)^n>1+nt$，并由此证明定理~\ref{thm:ev10:bernoulli}中等号成立的条件；最后在第（1）问中取 $t=1$，证明对任意 $m\in\N^*$，$2^{m-1}\geq m$．
+  \answerspace{14}
+
+  \needlines{13}
+  \item
+  记 $b_n=\left(1+\dfrac1n\right)^n$（$n\in\N^*$）．证明 $\dfrac{b_{n+1}}{b_n}=\left(1-\dfrac1{\left(n+1\right)^2}\right)^{n+1}\cdot\dfrac{n+1}n$，并利用定理~\ref{thm:ev10:bernoulli}证明数列 $\left\{b_n\right\}$ 严格递增．
+  \answerspace{15}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $n=1$ 时比较两边；归纳步骤中利用 $1+t>0$ 保持不等号的方向．
+  \item 在 $\left(1+t\right)^k\geq1+kt$ 两边乘以 $1+t$，考察 $kt^2$ 的符号；再分别讨论 $n=1$ 与 $t=0$ 的情形．证明 $2^{m-1}\geq m$ 时，第（1）问中的指数取 $m-1$，并单独考虑 $m=1$．
+  \item 将 $1+\dfrac1{n+1}$ 与 $1+\dfrac1n$ 通分后相除；为比较比值与 $1$ 的大小，在定理中选取适当的 $t$ 与指数，利用严格不等式．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item $n=1$ 时两边都等于 $1+t$，不等式成立．设 $\left(1+t\right)^k\geq1+kt$，由 $1+t>0$，两边乘以 $1+t$，得
+  $$
+    \left(1+t\right)^{k+1}\geq\left(1+kt\right)\left(1+t\right)=1+\left(k+1\right)t+kt^2\geq1+\left(k+1\right)t .
+  $$
+  由定理~\ref{thm:ev10:induction}，对任意 $n\in\N^*$，$\left(1+t\right)^n\geq1+nt$．
+  \item 由 $n\geq2$，$k=n-1\in\N^*$．由第（1）问，$\left(1+t\right)^k\geq1+kt$，两边乘以正数 $1+t$，又 $k\geq1$，$t^2>0$，得
+  $$
+    \left(1+t\right)^n\geq\left(1+kt\right)\left(1+t\right)=1+nt+kt^2>1+nt .
+  $$
+
+  所以 $t\neq0$ 且 $n\geq2$ 时不等号严格成立；而 $n=1$ 或 $t=0$ 时两边相等．因此等号成立当且仅当 $n=1$ 或 $t=0$．
+
+  $m=1$ 时 $2^{m-1}=1=m$；$m\geq2$ 时，在第（1）问中取 $t=1$ 与指数 $m-1\in\N^*$，得 $2^{m-1}\geq1+\left(m-1\right)=m$．定理~\ref{thm:ev10:bernoulli}得证．
+  \item 计算相邻两项之比：
+  $$
+    \dfrac{b_{n+1}}{b_n}=\left(\dfrac{n+2}{n+1}\right)^{n+1}\left(\dfrac n{n+1}\right)^n=\left(\dfrac{n\left(n+2\right)}{\left(n+1\right)^2}\right)^{n+1}\cdot\dfrac{n+1}n=\left(1-\dfrac1{\left(n+1\right)^2}\right)^{n+1}\cdot\dfrac{n+1}n .
+  $$
+
+  取 $t=-\dfrac1{\left(n+1\right)^2}$，则 $-1<t<0$，指数 $n+1\geq2$．由定理~\ref{thm:ev10:bernoulli}，
+  $$
+    \left(1-\dfrac1{\left(n+1\right)^2}\right)^{n+1}>1-\dfrac1{n+1}=\dfrac n{n+1} .
+  $$
+  所以 $\dfrac{b_{n+1}}{b_n}>\dfrac n{n+1}\cdot\dfrac{n+1}n=1$，又 $b_n>0$，故 $b_{n+1}>b_n$，$\left\{b_n\right\}$ 严格递增．
+\end{parts}
+\end{proof}
+\begin{remark}
+乘以 $1+t$ 保持不等号方向，正是条件 $t>-1$ 的作用．第（2）问中多出的项 $kt^2$ 在 $k\geq1$、$t\neq0$ 时为正，严格不等式不必另作归纳．第（3）问的关键是选取 $t$ 与指数，使相邻两项之比出现 $\left(1+t\right)^{n+1}$ 的形式．定理中的 $2^{n-1}\geq n$ 在后面各节用于估计二分所得区间的长度：长度为 $\dfrac{b-a}{2^{n-1}}$ 的区间，其长度不超过 $\dfrac{b-a}n$．
+\end{remark}
+
+% 题源ID：EVII-10-P05；类别：原创；数学来源：高中数列常用的不动点法；精确路径：Exercises/Exercise10/content.tex；题号：第5题；范围：由原07节第4题保留：线性分式递推在两个不动点时比值每步乘以同一个数，用于逼近根号2的误差；第五轮改为引导式：(a) 给出用不动点方程化简分子的方法，(b) 给出两个不动点满足的二次方程并要求先证a−cμ、a−cλ不为0，再归纳证明定理，(c) 给出x_{n+1}=1+1/(x_n+1)的变形后应用定理，第六轮删去定理中不起作用的条件ad−bc≠0，不动点改用本节定义10.1；教学功能：不动点法的依据与误差估计．
+\needlines{17}
+\begin{theorem}[线性分式递推的不动点法]\label{thm:ev10:fixed-point}%
+  设实数 $a,b,c,d$ 满足 $c\neq0$，$f\left(x\right)=\dfrac{ax+b}{cx+d}$（$cx+d\neq0$）．若 $\lambda,\mu$ 是 $f$ 的两个不同的不动点（定义~\ref{def:ev10:fixed-point}），数列 $\left\{x_n\right\}$ 的各项都属于 $f$ 的定义域，$x_{n+1}=f\left(x_n\right)$（$n\in\N^*$），且 $x_1\neq\lambda$，$x_1\neq\mu$，则各项都不等于 $\lambda,\mu$，且对任意 $n\in\N^*$，$\dfrac{x_{n+1}-\lambda}{x_{n+1}-\mu}=\dfrac{a-c\lambda}{a-c\mu}\cdot\dfrac{x_n-\lambda}{x_n-\mu}$．
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev10:fixed}%
+设 $a,b,c,d$ 与 $f$ 满足定理~\ref{thm:ev10:fixed-point}的条件．
+
+\begin{parts}
+  \item
+  设 $\lambda$ 是 $f$ 的不动点，$x$ 属于 $f$ 的定义域．利用 $a\lambda+b=\lambda\left(c\lambda+d\right)$ 证明 $f\left(x\right)-\lambda=\dfrac{\left(a-c\lambda\right)\left(x-\lambda\right)}{cx+d}$．
+  \answerspace{9}
+
+  \needlines{15}
+  \item
+  设 $\lambda\neq\mu$ 都是 $f$ 的不动点．由 $\lambda,\mu$ 都是方程 $cx^2+\left(d-a\right)x-b=0$ 的根，证明 $a-c\mu=c\lambda+d$，$a-c\lambda=c\mu+d$，且二者都不为 $0$；再利用第（1）问与数学归纳法证明定理~\ref{thm:ev10:fixed-point}．
+  \answerspace{16}
+
+  \needlines{16}
+  \item
+  数列 $\left\{x_n\right\}$ 满足 $x_1=1$，$x_{n+1}=\dfrac{x_n+2}{x_n+1}$（$n\in\N^*$）．由 $x_{n+1}=1+\dfrac1{x_n+1}$ 证明：对任意 $n\in\N^*$，$1\leq x_n\leq\dfrac32$；再利用定理~\ref{thm:ev10:fixed-point}证明 $\left\lvert x_n-\sqrt2\right\rvert<\dfrac3{5^n}$．
+  \answerspace{19}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 将 $f\left(x\right)-\lambda$ 通分，用已知等式将 $b$ 用 $\lambda$ 表示，再在分子中提出因式 $x-\lambda$．
+  \item 两个根的等式相减后除以 $\lambda-\mu$；利用 $\lambda,\mu$ 属于定义域说明不为 $0$．归纳步骤中由第（1）问的等式判断 $x_{k+1}-\lambda$、$x_{k+1}-\mu$ 是否为 $0$，再将两个等式相除．
+  \item 范围对 $n$ 归纳；求出 $f$ 的两个不动点，计算比值 $\dfrac{a-c\lambda}{a-c\mu}$，并将它的绝对值与 $\dfrac15$ 比较．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由 $f\left(\lambda\right)=\lambda$ 得 $a\lambda+b=\lambda\left(c\lambda+d\right)$，即 $b-\lambda d=-\lambda\left(a-c\lambda\right)$．故对 $f$ 定义域中的 $x$，
+  $$
+    f\left(x\right)-\lambda=\dfrac{ax+b-\lambda\left(cx+d\right)}{cx+d}=\dfrac{\left(a-c\lambda\right)x+b-\lambda d}{cx+d}=\dfrac{\left(a-c\lambda\right)\left(x-\lambda\right)}{cx+d} .
+  $$
+  \item $f\left(x\right)=x$ 且 $cx+d\neq0$ 时，$ax+b=x\left(cx+d\right)$，故 $\lambda,\mu$ 都满足 $cx^2+\left(d-a\right)x-b=0$．两式相减并除以 $\lambda-\mu\neq0$，得 $c\left(\lambda+\mu\right)+d-a=0$，即 $a-c\mu=c\lambda+d$，$a-c\lambda=c\mu+d$．$\lambda,\mu$ 在 $f$ 的定义域内，故二者都不为 $0$．
+
+  由第（1）问，$f\left(x\right)-\lambda=\dfrac{\left(a-c\lambda\right)\left(x-\lambda\right)}{cx+d}$，$\lambda,\mu$ 的地位相同，同理 $f\left(x\right)-\mu=\dfrac{\left(a-c\mu\right)\left(x-\mu\right)}{cx+d}$．若 $x_k\neq\lambda$，$x_k\neq\mu$，由 $a-c\lambda\neq0$，$a-c\mu\neq0$，得 $x_{k+1}\neq\lambda$，$x_{k+1}\neq\mu$；由定理~\ref{thm:ev10:induction}，各项都不等于 $\lambda,\mu$．
+
+  于是 $r_n=\dfrac{x_n-\lambda}{x_n-\mu}$ 有意义，取 $x=x_n$，将上面两式相除，得 $r_{n+1}=\dfrac{a-c\lambda}{a-c\mu}r_n$，定理~\ref{thm:ev10:fixed-point}得证．
+  \item 这里 $a=1$，$b=2$，$c=d=1$，$c\neq0$；$f\left(x\right)=x$ 当且仅当 $x^2=2$，不动点为 $\sqrt2,-\sqrt2$．
+
+  由 $x_{n+1}=1+\dfrac1{x_n+1}$ 归纳：$x_1=1$；若 $x_k\geq1$，则 $x_k+1\geq2$，$1<x_{k+1}\leq\dfrac32$．所以各项有意义，且 $1\leq x_n\leq\dfrac32$；又 $x_1=1\neq\pm\sqrt2$．
+
+  记 $q=\dfrac{1-\sqrt2}{1+\sqrt2}$，则 $\dfrac{x_1-\sqrt2}{x_1+\sqrt2}=q$；由定理~\ref{thm:ev10:fixed-point}与归纳法，$\dfrac{x_n-\sqrt2}{x_n+\sqrt2}=q^n$．又 $\left\lvert q\right\rvert=\left(\sqrt2-1\right)^2=3-2\sqrt2<\dfrac15$（因 $\left(2\sqrt2\right)^2=8>2.8^2$）．
+
+  于是 $x_n-\sqrt2=q^n\left(x_n+\sqrt2\right)$，其中 $x_n+\sqrt2>0$．又 $\sqrt2<\dfrac32$（因 $2<\dfrac94$），故
+  $$
+    \left\lvert x_n-\sqrt2\right\rvert=\left(3-2\sqrt2\right)^n\left(x_n+\sqrt2\right)<\dfrac1{5^n}\left(\dfrac32+\dfrac32\right)=\dfrac3{5^n} .
+  $$
+\end{parts}
+\end{proof}
+\begin{remark}
+定理不另设 $ad-bc\neq0$：若 $ad=bc$，则 $f\left(x\right)=\dfrac ac$ 为常值函数，至多有一个不动点，与 $\lambda\neq\mu$ 矛盾．第（1）问中 $f\left(x\right)-\lambda$ 含因式 $x-\lambda$，正因为 $\lambda$ 是不动点．第（2）问中 $a-c\lambda\neq0$ 保证了一旦 $x_n$ 不是不动点，下一项也不是，比值 $r_n$ 才始终有意义．第（3）问的数列依次为 $1,\dfrac32,\dfrac75,\dfrac{17}{12},\ldots$，误差的上界每一步缩小为原来的 $\dfrac15$．
+\end{remark}
+
+\answertable

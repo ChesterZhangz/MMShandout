@@ -1,0 +1,356 @@
+% 第二课图形（两个班共用）。坐标由所注数据或方程算出，横纵单位在每幅图中一致。
+% 树形图：节点写事件，连线旁写该步的（条件）概率；路径概率由乘法公式相乘得到。
+% 正态密度曲线一律以标准化变量 z=(x-μ)/σ 为横坐标绘制，y=h·e^{-z²/2}，刻度处标注原变量的值。
+
+\tikzset{
+  l20/node/.style={font=\footnotesize,inner sep=1.6pt},
+  l20/key/.style={font=\footnotesize,inner sep=1.6pt,text=mmsMain},
+  l20/edge/.style={draw=mmsMuted,line width=.5pt},
+  l20/prob/.style={font=\scriptsize,midway,sloped,above,inner sep=1.2pt,text=mmsInk},
+  l20/note/.style={font=\scriptsize,text=mmsMuted,inner sep=1pt},
+}
+
+% ---------------------------------------------------------------- 知识：全概率公式的树形图（两班）
+% 根 (0,0)；B_1、B_2、B_n 位于 x=2.2，y=1.1、0.35、-1.1，省略号位于 (2.2,-0.35)；
+% 第二层 A 位于 x=4.6，与对应的 B_i 同高；路径概率写在 x=5.0 右侧。
+\newcommand{\FigTotalTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[l20/node] (O) at (0,0) {$\Omega$};
+\node[l20/node] (B1) at (2.2,1.1) {$B_1$};
+\node[l20/node] (B2) at (2.2,.35) {$B_2$};
+\node[l20/node] at (2.2,-.35) {$\vdots$};
+\node[l20/node] (Bn) at (2.2,-1.1) {$B_n$};
+\draw[l20/edge] (O)--(B1) node[l20/prob,pos=.6] {$P\left(B_1\right)$};
+\draw[l20/edge] (O)--(B2) node[l20/prob,pos=.66,below] {$P\left(B_2\right)$};
+\draw[l20/edge] (O)--(Bn) node[l20/prob,pos=.6,below] {$P\left(B_n\right)$};
+\node[l20/key] (A1) at (4.6,1.1) {$A$};
+\node[l20/key] (A2) at (4.6,.35) {$A$};
+\node[l20/key] (An) at (4.6,-1.1) {$A$};
+\draw[l20/edge] (B1)--(A1) node[l20/prob] {$P\left(A\mid B_1\right)$};
+\draw[l20/edge] (B2)--(A2) node[l20/prob] {$P\left(A\mid B_2\right)$};
+\draw[l20/edge] (Bn)--(An) node[l20/prob] {$P\left(A\mid B_n\right)$};
+\node[l20/note,anchor=west] at (4.85,1.1) {$P\left(B_1\right)P\left(A\mid B_1\right)$};
+\node[l20/note,anchor=west] at (4.85,.35) {$P\left(B_2\right)P\left(A\mid B_2\right)$};
+\node[l20/note,anchor=west] at (4.85,-1.1) {$P\left(B_n\right)P\left(A\mid B_n\right)$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- 知识：正态密度曲线与 σ 区间（两班）
+% 横轴 1cm 表示 σ；曲线 y=2e^{-z²/2}，z∈[-3.4,3.4]：y(0)=2，y(±1)=1.213，y(±2)=0.271，y(±3)=0.022．
+% 阴影：|z|≤1、1<|z|≤2、2<|z|≤3 三层；下方 y=-0.66、-0.96、-1.26 处三条双箭头分别标 0.683、0.954、0.997．
+\newcommand{\FigNormalSigma}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[mmsMain!8] (-3,0)--plot[domain=-3:3,samples=80] (\x,{2*exp(-.5*\x*\x)})--(3,0)--cycle;
+\fill[mmsMain!18] (-2,0)--plot[domain=-2:2,samples=60] (\x,{2*exp(-.5*\x*\x)})--(2,0)--cycle;
+\fill[mmsMain!30] (-1,0)--plot[domain=-1:1,samples=40] (\x,{2*exp(-.5*\x*\x)})--(1,0)--cycle;
+\draw[mms/axis] (-3.6,0)--(3.8,0) node[right] {$x$};
+\draw[mms/curve,domain=-3.4:3.4,samples=120] plot (\x,{2*exp(-.5*\x*\x)});
+\draw[mms/guide] (0,0)--(0,2.1);
+\foreach \z/\t in {-3/{\mu-3\sigma},-2/{\mu-2\sigma},-1/{\mu-\sigma},0/{\mu},1/{\mu+\sigma},2/{\mu+2\sigma},3/{\mu+3\sigma}}
+  \draw[mmsMuted,line width=.4pt] (\z,.06)--(\z,-.06) node[below,font=\scriptsize,text=mmsInk] {$\t$};
+\draw[mmsInk,line width=.45pt,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (-1,-.66)--(1,-.66) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$0.683$};
+\draw[mmsInk,line width=.45pt,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (-2,-.96)--(2,-.96) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$0.954$};
+\draw[mmsInk,line width=.45pt,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (-3,-1.26)--(3,-1.26) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$0.997$};
+\node[font=\scriptsize,anchor=west] at (.5,1.75) {$x=\mu$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS1 例3：波利亚坛子的树形图
+% 根 (0,0)；第一次取到红、白位于 (2,0.75)、(2,-0.75)；第二次的四个结果位于 x=4.6，y=1.1、0.4、-0.4、-1.1．
+\newcommand{\FigPolyaTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[l20/node] (O) at (0,0) {第一次};
+\node[l20/node] (R) at (2,.75) {红};
+\node[l20/node] (W) at (2,-.75) {白};
+\draw[l20/edge] (O)--(R) node[l20/prob] {$\frac a{a+b}$};
+\draw[l20/edge] (O)--(W) node[l20/prob,below] {$\frac b{a+b}$};
+\node[l20/node] (RR) at (4.6,1.1) {红};
+\node[l20/key] (RW) at (4.6,.4) {白};
+\node[l20/node] (WR) at (4.6,-.4) {红};
+\node[l20/key] (WW) at (4.6,-1.1) {白};
+\draw[l20/edge] (R)--(RR) node[l20/prob] {$\frac{a+c}{a+b+c}$};
+\draw[l20/edge] (R)--(RW) node[l20/prob,below] {$\frac b{a+b+c}$};
+\draw[l20/edge] (W)--(WR) node[l20/prob] {$\frac a{a+b+c}$};
+\draw[l20/edge] (W)--(WW) node[l20/prob,below] {$\frac{b+c}{a+b+c}$};
+\node[l20/note,anchor=west] at (4.85,.4) {$\frac{ab}{\left(a+b\right)\left(a+b+c\right)}$};
+\node[l20/note,anchor=west] at (4.85,-1.1) {$\frac{b\left(b+c\right)}{\left(a+b\right)\left(a+b+c\right)}$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS1 例7：相邻两次传球的树形图
+% 根“第 n 次后”(0,0)；两种状态位于 (2.2,0.7)、(2.2,-0.7)；第 n+1 次后的结果位于 x=4.6，y=1.05、0.35、-0.35、-1.05．
+\newcommand{\FigPassTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[l20/node] (O) at (0,0) {第 $n$ 次后};
+\node[l20/node] (S) at (2.2,.7) {甲};
+\node[l20/node] (T) at (2.2,-.7) {乙或丙};
+\draw[l20/edge] (O)--(S) node[l20/prob] {$P_n$};
+\draw[l20/edge] (O)--(T) node[l20/prob,below] {$1-P_n$};
+\node[l20/key] (SS) at (4.6,1.05) {甲};
+\node[l20/node] (ST) at (4.6,.35) {乙或丙};
+\node[l20/key] (TS) at (4.6,-.35) {甲};
+\node[l20/node] (TT) at (4.6,-1.05) {乙或丙};
+\draw[l20/edge] (S)--(SS) node[l20/prob] {$0$};
+\draw[l20/edge] (S)--(ST) node[l20/prob,below] {$1$};
+\draw[l20/edge] (T)--(TS) node[l20/prob] {$\frac23$};
+\draw[l20/edge] (T)--(TT) node[l20/prob,below] {$\frac13$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS1 例7：P_n 在稳态 2/5 两侧交替趋近
+% P_n=2/5+(3/5)(-2/3)^n：P_0..P_8=1,0,0.667,0.222,0.519,0.321,0.453,0.365,0.423；
+% 横轴 0.5cm 表示 1，纵轴 2.2cm 表示 1（P=2/5 对应 0.88cm）。
+\newcommand{\FigPassPlot}{%
+\begin{tikzpicture}[x=.5cm,y=2.2cm]
+\draw[mms/axis] (0,0)--(9,0) node[right] {$n$};
+\draw[mms/axis] (0,0)--(0,1.15) node[above] {$P_n$};
+\draw[mms/guide] (0,.4)--(8.6,.4);
+\node[left,font=\scriptsize] at (0,.4) {$\frac25$};
+\node[left,font=\scriptsize] at (0,1) {$1$};
+\draw[mmsMuted,line width=.4pt] (-.08,1)--(.08,1);
+\draw[mmsAccent,line width=.5pt] (0,1)--(1,0)--(2,.6667)--(3,.2222)--(4,.5185)--(5,.3210)--(6,.4527)--(7,.3649)--(8,.4234);
+\foreach \n/\p in {0/1,1/0,2/.6667,3/.2222,4/.5185,5/.3210,6/.4527,7/.3649,8/.4234}
+  \node[mms/point,fill=mmsMain] at (\n,\p) {};
+\foreach \n in {2,4,6,8} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS1 例8：吃花生游戏的树形图
+% 根“弟弟首掷”(0,0)；“掷出 6”结果 (2.6,0.8)，“记下 k”(2.6,-0.6)；
+% 轮流投掷的三种结果位于 x=5.6，y=0.55、-0.6、-1.75；虚线箭头由“继续”返回“记下 k”．
+\newcommand{\FigPeanutTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[l20/node] (O) at (0,0) {弟弟首掷};
+\node[l20/key] (S6) at (2.6,.8) {弟弟吃};
+\node[l20/node] (K) at (2.6,-.6) {记下 $k$};
+\draw[l20/edge] (O)--(S6) node[l20/prob] {$6$：$\frac16$};
+\draw[l20/edge] (O)--(K) node[l20/prob,below] {$1\sim5$：$\frac56$};
+\node[l20/key] (M1) at (5.6,.55) {弟弟吃};
+\node[l20/node] (M2) at (5.6,-.6) {小明吃};
+\node[l20/node] (M3) at (5.6,-1.75) {继续};
+\draw[l20/edge] (K)--(M1) node[l20/prob,pos=.6] {$k$：$\frac16$};
+\draw[l20/edge] (K)--(M2) node[l20/prob,pos=.6,below] {$6$：$\frac16$};
+\draw[l20/edge] (K)--(M3) node[l20/prob,pos=.6,below] {其他：$\frac23$};
+\draw[mms/guide,-{Stealth[length=1.3mm]}] (M3.south) to[out=-160,in=-70] (K.south);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- 乙三次投篮的树形图（MMS1 例6，MMS2 例8）
+% 根 (0,0)；第一次 y=±1；第二次 y=1.5、0.5、-0.5、-1.5；第三次叶子 y=1.75,1.25,…,-1.75（间距 0.5）．
+% x=0、1.7、3.4、5.2，纵向单位 0.9cm；第三次的条件概率与叶子右侧的“得分，路径概率”用斜线分数写成一行．
+\newcommand{\FigShotTree}{%
+\begin{tikzpicture}[x=1cm,y=.9cm]
+\node[l20/node] (O) at (0,0) {乙};
+\node[l20/node] (a1) at (1.7,1) {进}; \node[l20/node] (a0) at (1.7,-1) {不进};
+\draw[l20/edge] (O)--(a1) node[l20/prob] {$\frac12$};
+\draw[l20/edge] (O)--(a0) node[l20/prob,below] {$\frac12$};
+\node[l20/node] (b11) at (3.4,1.5) {进}; \node[l20/node] (b10) at (3.4,.5) {不进};
+\node[l20/node] (b01) at (3.4,-.5) {进}; \node[l20/node] (b00) at (3.4,-1.5) {不进};
+\draw[l20/edge] (a1)--(b11) node[l20/prob] {$\frac35$};
+\draw[l20/edge] (a1)--(b10) node[l20/prob,below] {$\frac25$};
+\draw[l20/edge] (a0)--(b01) node[l20/prob] {$\frac25$};
+\draw[l20/edge] (a0)--(b00) node[l20/prob,below] {$\frac35$};
+\foreach \p/\y/\u/\d in {b11/1.5/3/2,b10/.5/2/3,b01/-.5/3/2,b00/-1.5/2/3}{
+  \node[l20/node] (\p1) at (5.2,\y+.25) {进};
+  \node[l20/node] (\p0) at (5.2,\y-.25) {不进};
+  \draw[l20/edge] (\p)--(\p1.west) node[l20/prob,pos=.55] {$\u/5$};
+  \draw[l20/edge] (\p)--(\p0.west) node[l20/prob,pos=.55,below] {$\d/5$};
+}
+\foreach \y/\t in {1.75/{6,\ 9/50},1.25/{4,\ 6/50},.75/{4,\ 4/50},.25/{2,\ 6/50},
+  -.25/{4,\ 6/50},-.75/{2,\ 4/50},-1.25/{2,\ 6/50},-1.75/{0,\ 9/50}}
+  \node[l20/note,anchor=west] at (5.75,\y) {$\t$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS1 例9：盒子间传球的树形图
+% 根 (0,0)；Y=0,1,2 位于 (2.2,1.05)、(2.2,0)、(2.2,-1.05)；七个叶子位于 x=4.4，y=1.26,0.84,…,-1.26（间距 0.42）；
+% 纵向单位 0.95cm；第二层的条件概率用斜线分数写在连线上方．
+\newcommand{\FigBoxChainTree}{%
+\begin{tikzpicture}[x=1cm,y=.95cm]
+\node[l20/node] (O) at (0,0) {$1$ 号盒};
+\node[l20/node] (Y0) at (2.2,1.05) {$Y=0$};
+\node[l20/node] (Y1) at (2.2,0) {$Y=1$};
+\node[l20/node] (Y2) at (2.2,-1.05) {$Y=2$};
+\draw[l20/edge] (O)--(Y0) node[l20/prob] {$1/5$};
+\draw[l20/edge] (O)--(Y1) node[l20/prob] {$3/5$};
+\draw[l20/edge] (O)--(Y2) node[l20/prob,below] {$1/5$};
+\foreach \s/\y/\z/\p/\x in {Y0/1.26/0/{1/2}/1,Y0/.84/1/{1/2}/2,Y1/.42/0/{1/6}/1,Y1/0/1/{2/3}/2,
+  Y1/-.42/2/{1/6}/3,Y2/-.84/1/{1/2}/2,Y2/-1.26/2/{1/2}/3}{
+  \node[l20/node] (L) at (4.4,\y) {$Z=\z$};
+  \draw[l20/edge] (\s.east)--(L.west);
+  \node[l20/note,anchor=west] at (5.0,\y) {$\p$};
+  \node[l20/note,anchor=west] at (5.55,\y) {$X_3=\x$};
+}
+\node[l20/note,anchor=west] at (4.75,1.62) {条件概率};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS1 例10：糖果净含量 ξ~N(500,2.5²)
+% 横轴 0.72cm 表示 σ=2.5g；曲线 y=1.5e^{-z²/2}，z∈[-3.3,3.3]．
+% 左图：|z|>2（ξ<495 或 ξ>505）着色；右图：z<-1（ξ<497.5）着色．
+\newcommand{\FigCandyTails}{%
+\begin{tikzpicture}[x=.72cm,y=1cm]
+\fill[mmsAccent!45] (-3.3,0)--plot[domain=-3.3:-2,samples=20] (\x,{1.5*exp(-.5*\x*\x)})--(-2,0)--cycle;
+\fill[mmsAccent!45] (2,0)--plot[domain=2:3.3,samples=20] (\x,{1.5*exp(-.5*\x*\x)})--(3.3,0)--cycle;
+\draw[mms/axis] (-3.5,0)--(3.8,0) node[right] {$\xi$};
+\draw[mms/curve,domain=-3.3:3.3,samples=100] plot (\x,{1.5*exp(-.5*\x*\x)});
+\foreach \z/\t in {-2/495,0/500,2/505} \draw[mmsMuted,line width=.4pt] (\z,.06)--(\z,-.06) node[below,font=\scriptsize,text=mmsInk] {$\t$};
+\draw[mms/guide] (0,0)--(0,1.55);
+\end{tikzpicture}}
+\newcommand{\FigCandyLeft}{%
+\begin{tikzpicture}[x=.72cm,y=1cm]
+\fill[mmsMain!28] (-3.3,0)--plot[domain=-3.3:-1,samples=30] (\x,{1.5*exp(-.5*\x*\x)})--(-1,0)--cycle;
+\draw[mms/axis] (-3.5,0)--(3.8,0) node[right] {$\xi$};
+\draw[mms/curve,domain=-3.3:3.3,samples=100] plot (\x,{1.5*exp(-.5*\x*\x)});
+\foreach \z/\t in {-1/497.5,0/500} \draw[mmsMuted,line width=.4pt] (\z,.06)--(\z,-.06) node[below,font=\scriptsize,text=mmsInk] {$\t$};
+\draw[mms/guide] (0,0)--(0,1.55);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS1 例11：获奖概率 f(n)=C(n,3)C(20-n,7)/C(20,10)
+% f(3..13)=0.1053,0.2477,0.3483,0.3715,0.3251,0.2401,0.1500,0.0779,0.0322,0.0095,0.0015；
+% 横轴 0.5cm 表示 1，纵向单位 0.65cm，柱高 = 7·f(n) 个纵向单位；n=6 的柱着主色．
+\newcommand{\FigHyperBars}{%
+\begin{tikzpicture}[x=.5cm,y=.65cm]
+\draw[mms/axis] (2.2,0)--(14,0) node[right] {$n$};
+\draw[mms/axis] (2.2,0)--(2.2,2.95) node[above] {$f\left(n\right)$};
+\foreach \n/\h in {3/.737,4/1.734,5/2.438,7/2.276,8/1.680,9/1.050,10/.546,11/.225,12/.067,13/.011}
+  \fill[mmsMain!25] (\n-.3,0) rectangle (\n+.3,\h);
+\fill[mmsMain] (5.7,0) rectangle (6.3,2.601);
+\foreach \n in {3,...,13} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+\draw[mms/guide] (2.2,2.601)--(5.7,2.601);
+\node[left,font=\scriptsize] at (2.2,2.601) {$0.372$};
+\node[above,font=\scriptsize] at (13,.02) {$0.002$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS1 例12：依次派出甲、乙、丙的树形图
+% 甲 (0,0)；X=1 (2.4,0.6)；乙 (2.4,-0.6)；X=2 (4.8,0)；派丙 (4.8,-1.2)，派丙后 X=3．
+\newcommand{\FigSendChain}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[l20/node] (J) at (0,0) {派甲};
+\node[l20/key] (X1) at (2.4,.6) {$X=1$};
+\node[l20/node] (Y) at (2.4,-.6) {派乙};
+\draw[l20/edge] (J)--(X1) node[l20/prob] {成功 $p_1$};
+\draw[l20/edge] (J)--(Y) node[l20/prob,below] {失败 $1-p_1$};
+\node[l20/key] (X2) at (4.8,0) {$X=2$};
+\node[l20/key] (X3) at (4.8,-1.2) {派丙，$X=3$};
+\draw[l20/edge] (Y)--(X2) node[l20/prob] {成功 $p_2$};
+\draw[l20/edge] (Y)--(X3.west) node[l20/prob,below] {失败 $1-p_2$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS1 例13：小 b 先投时小 b 获胜的概率
+% P(k)=(15/29)(1-0.42^m)，m 为小 b 的投篮次数（k=3,4 时 m=2，……）：
+% k=3,4：0.4260；5,6：0.4789；7,8：0.5012；9,10：0.5105；11,12：0.5144；13,14：0.5161．
+% 横轴 0.42cm 表示 1（k 从 3 到 14）；纵坐标 y=(P-0.40)·20 个纵向单位（0.50 对应 2），纵向单位 0.6cm．
+\newcommand{\FigShootPlot}{%
+\begin{tikzpicture}[x=.42cm,y=.6cm]
+\draw[mms/axis] (2,0)--(15.2,0) node[right] {$k$};
+\draw[mms/axis] (2,0)--(2,2.75) node[above] {$P$};
+\draw[mms/guide] (2,2)--(14.6,2);
+\node[left,font=\scriptsize] at (2,2) {$\frac12$};
+\node[left,font=\scriptsize] at (2,.52) {$0.426$};
+\foreach \k/\y in {3/.520,4/.520,5/1.578,6/1.578,7/2.023,8/2.023,9/2.210,10/2.210,11/2.288,12/2.288,13/2.321,14/2.321}
+  \node[mms/point,fill=mmsMain] at (\k,\y) {};
+\foreach \k in {3,6,7,10,14} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+\draw[mms/guide] (6.5,0)--(6.5,2.5);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS1 例4：分批抽检的树形图
+% 根 (0,0)；B_0,B_1,B_2 位于 (2.1,0.95)、(2.1,0)、(2.1,-0.95)；“通过”位于 x=4.4，与之同高。
+\newcommand{\FigInspectTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[l20/node] (O) at (0,0) {一批};
+\node[l20/node] (B0) at (2.1,.95) {$B_0$};
+\node[l20/node] (B1) at (2.1,0) {$B_1$};
+\node[l20/node] (B2) at (2.1,-.95) {$B_2$};
+\draw[l20/edge] (O)--(B0) node[l20/prob] {$0.3$};
+\draw[l20/edge] (O)--(B1) node[l20/prob] {$0.5$};
+\draw[l20/edge] (O)--(B2) node[l20/prob,below] {$0.2$};
+\foreach \b/\y/\p/\q in {B0/.95/1/{0.3},B1/0/{\frac9{10}}/{0.45},B2/-.95/{\frac{89}{110}}/{\frac{89}{550}}}{
+  \node[l20/key] (A) at (4.4,\y) {通过};
+  \draw[l20/edge] (\b)--(A) node[l20/prob] {$\p$};
+  \node[l20/note,anchor=west] at (4.85,\y) {$\q$};
+}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS2 例4：放入同色球后再取的树形图
+% 根 (0,0)；红、白位于 (2,0.75)、(2,-0.75)；第二次的四个结果位于 x=4.3，y=1.1、0.4、-0.4、-1.1．
+\newcommand{\FigPolyaNumTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[l20/node] (O) at (0,0) {第一次};
+\node[l20/node] (R) at (2,.75) {红};
+\node[l20/node] (W) at (2,-.75) {白};
+\draw[l20/edge] (O)--(R) node[l20/prob] {$\frac69$};
+\draw[l20/edge] (O)--(W) node[l20/prob,below] {$\frac39$};
+\node[l20/key] (RR) at (4.3,1.1) {红};
+\node[l20/node] (RW) at (4.3,.4) {白};
+\node[l20/key] (WR) at (4.3,-.4) {红};
+\node[l20/node] (WW) at (4.3,-1.1) {白};
+\draw[l20/edge] (R)--(RR) node[l20/prob] {$\frac9{12}$};
+\draw[l20/edge] (R)--(RW) node[l20/prob,below] {$\frac3{12}$};
+\draw[l20/edge] (W)--(WR) node[l20/prob] {$\frac6{12}$};
+\draw[l20/edge] (W)--(WW) node[l20/prob,below] {$\frac6{12}$};
+\node[l20/note,anchor=west] at (4.6,1.1) {$\frac12$};
+\node[l20/note,anchor=west] at (4.6,-.4) {$\frac16$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS2 例5：抗原检测的树形图
+% 根 (0,0)；患病 B、未患病 B̄ 位于 (2,0.75)、(2,-0.75)；检测结果位于 x=4.3，y=1.1、0.4、-0.4、-1.1；右侧写路径概率．
+\newcommand{\FigTestTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[l20/node] (O) at (0,0) {某人};
+\node[l20/node] (B) at (2,.75) {$B$};
+\node[l20/node] (N) at (2,-.75) {$\overline B$};
+\draw[l20/edge] (O)--(B) node[l20/prob] {$0.001$};
+\draw[l20/edge] (O)--(N) node[l20/prob,below] {$0.999$};
+\node[l20/key] (BA) at (4.3,1.1) {$A$};
+\node[l20/node] (BN) at (4.3,.4) {$\overline A$};
+\node[l20/key] (NA) at (4.3,-.4) {$A$};
+\node[l20/node] (NN) at (4.3,-1.1) {$\overline A$};
+\draw[l20/edge] (B)--(BA) node[l20/prob] {$0.99$};
+\draw[l20/edge] (B)--(BN) node[l20/prob,below] {$0.01$};
+\draw[l20/edge] (N)--(NA) node[l20/prob] {$0.02$};
+\draw[l20/edge] (N)--(NN) node[l20/prob,below] {$0.98$};
+\node[l20/note,anchor=west] at (4.6,1.1) {$0.00099$};
+\node[l20/note,anchor=west] at (4.6,-.4) {$0.01998$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS2 例6：任取盒子再取球的树形图
+% 根 (0,0)；三个盒子位于 (2.1,0.95)、(2.1,0)、(2.1,-0.95)；“白球不少于 2 个”（事件 C）位于 x=4.6；概率用斜线分数．
+\newcommand{\FigBoxThreeTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[l20/node] (O) at (0,0) {取盒};
+\node[l20/node] (B1) at (2.1,.95) {第一盒};
+\node[l20/node] (B2) at (2.1,0) {第二盒};
+\node[l20/node] (B3) at (2.1,-.95) {第三盒};
+\draw[l20/edge] (O)--(B1) node[l20/prob] {$1/3$};
+\draw[l20/edge] (O)--(B2) node[l20/prob] {$1/3$};
+\draw[l20/edge] (O)--(B3) node[l20/prob,below] {$1/3$};
+\foreach \b/\y/\p in {B1/.95/0,B2/0/{3/10},B3/-.95/{7/10}}{
+  \node[l20/key] (C) at (4.6,\y) {$C$};
+  \draw[l20/edge] (\b)--(C) node[l20/prob] {$\p$};
+}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS2 例13：ChatGPT 答对一题的树形图
+% 根 (0,0)；无语法错误、有语法错误位于 (2.2,0.6)、(2.2,-0.6)；“正确”位于 x=4.6，与之同高。
+\newcommand{\FigGPTTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[l20/node] (O) at (0,0) {输入};
+\node[l20/node] (N) at (2.2,.6) {无错};
+\node[l20/node] (E) at (2.2,-.6) {有错};
+\draw[l20/edge] (O)--(N) node[l20/prob] {$0.9$};
+\draw[l20/edge] (O)--(E) node[l20/prob,below] {$0.1$};
+\node[l20/key] (A) at (4.6,.6) {正确};
+\node[l20/key] (B) at (4.6,-.6) {正确};
+\draw[l20/edge] (N)--(A) node[l20/prob] {$0.98$};
+\draw[l20/edge] (E)--(B) node[l20/prob] {$0.18$};
+\node[l20/note,anchor=west] at (5.05,.6) {$0.882$};
+\node[l20/note,anchor=west] at (5.05,-.6) {$0.018$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS2 例11：零件长度 X~N(3,σ²)
+% P(|X-3|≤0.5)=0.8 时 0.5=1.2816σ；横轴 0.7cm 表示 σ，2.5、3.5 对应 z=∓1.2816；曲线 y=1.5e^{-z²/2}。
+\newcommand{\FigPartNormal}{%
+\begin{tikzpicture}[x=.7cm,y=1cm]
+\fill[mmsMain!25] (-1.2816,0)--plot[domain=-1.2816:1.2816,samples=40] (\x,{1.5*exp(-.5*\x*\x)})--(1.2816,0)--cycle;
+\fill[mmsAccent!45] (1.2816,0)--plot[domain=1.2816:3.2,samples=30] (\x,{1.5*exp(-.5*\x*\x)})--(3.2,0)--cycle;
+\fill[mmsAccent!18] (-3.2,0)--plot[domain=-3.2:-1.2816,samples=30] (\x,{1.5*exp(-.5*\x*\x)})--(-1.2816,0)--cycle;
+\draw[mms/axis] (-3.4,0)--(3.7,0) node[right] {$x$};
+\draw[mms/curve,domain=-3.2:3.2,samples=100] plot (\x,{1.5*exp(-.5*\x*\x)});
+\foreach \z/\t in {-1.2816/2.5,0/3,1.2816/3.5} \draw[mmsMuted,line width=.4pt] (\z,.06)--(\z,-.06) node[below,font=\scriptsize,text=mmsInk] {$\t$};
+\node[font=\scriptsize] at (0,.55) {$0.8$};
+\node[font=\scriptsize,anchor=south west] at (1.75,.3) {$0.1$};
+\node[font=\scriptsize,anchor=south east] at (-1.75,.3) {$0.1$};
+\end{tikzpicture}}

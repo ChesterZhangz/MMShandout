@@ -1,0 +1,281 @@
+{
+  "schema_version": 2,
+  "source": "Exercises/Exercise20/figures.tex",
+  "source_sha256": "783c6c7d7f73ae0ea968121291d631231321e525a085f9af7c8c600bafe8a763",
+  "owner": "Exercises/Exercise24/content.tex (unit body after the introduction)",
+  "labels_in_print_order": [
+    "fig:ev24:min-angle",
+    "fig:ev24:circle",
+    "fig:ev24:projection-line",
+    "fig:ev24:shortest",
+    "fig:ev24:tetra",
+    "fig:ev20:ex-compare",
+    "fig:ev20:ex-unfold"
+  ],
+  "coordinate_unit": "cm along the oblique axes of Chapter 0 (space x=(.9,0), y=(.6,.6), z=(0,.9); dihedral x=(.5,.3), y=(.9,0), z=(0,.9)); printed coordinates are the data below times the per-figure factor k, rounded to 4 decimals",
+  "layout": {
+    "macros": {
+      "EVFigXXIVExamples": {
+        "placement": "examples",
+        "labels": [
+          "fig:ev24:projection-line",
+          "fig:ev24:shortest"
+        ],
+        "canvas_height_cm": 1.784,
+        "canvas_widths_cm": [
+          4.235,
+          4.235
+        ]
+      },
+      "EVFigXXIVMinAngle": {
+        "placement": "task",
+        "labels": [
+          "fig:ev24:min-angle"
+        ],
+        "canvas_width_cm": 4.187,
+        "canvas_height_cm": 1.7
+      },
+      "EVFigXXIVCircle": {
+        "placement": "task",
+        "labels": [
+          "fig:ev24:circle"
+        ],
+        "canvas_width_cm": 4.451,
+        "canvas_height_cm": 1.562
+      },
+      "EVFigXXIVTetra": {
+        "placement": "task",
+        "labels": [
+          "fig:ev24:tetra"
+        ],
+        "canvas_width_cm": 3.093,
+        "canvas_height_cm": 2.214
+      },
+      "EVFigXXExamples": {
+        "placement": "examples",
+        "labels": [
+          "fig:ev20:ex-compare",
+          "fig:ev20:ex-unfold"
+        ],
+        "canvas_height_cm": 1.711,
+        "canvas_widths_cm": [
+          2.8315,
+          1.885
+        ],
+        "note": "2026-11-11 third-round first-page row for 例1 and 例2; the EVFigXXIV* macros above are no longer called"
+      }
+    },
+    "numeric_coordinates_or_equations_printed": false,
+    "font_or_picture_downscaling": false,
+    "visibility": "hidden edges dashed by face orientation against the projection direction (-2/3, 1, -2/3)"
+  },
+  "figures": {
+    "min_angle": {
+      "label": "fig:ev24:min-angle",
+      "Q": [
+        -1.0,
+        0.35,
+        0.88
+      ],
+      "H": [
+        -1.0,
+        0.35,
+        0
+      ],
+      "X": [
+        0.8,
+        -0.4,
+        0
+      ],
+      "g_dir": [
+        -0.2987,
+        0.9543,
+        0.0
+      ],
+      "Y": [
+        0.4256,
+        0.7962,
+        0.0
+      ],
+      "theta_deg": 24.2888,
+      "phi_deg": 54.1341,
+      "QY_perp_g": true,
+      "Y_in_plane_patch": true
+    },
+    "circle": {
+      "label": "fig:ev24:circle",
+      "Q": [
+        -0.05,
+        0.1,
+        0.8
+      ],
+      "H": [
+        -0.05,
+        0.1,
+        0
+      ],
+      "h": 0.8,
+      "radius": 0.9,
+      "X": [
+        0.8363,
+        -0.0563,
+        0
+      ],
+      "X'": [
+        -0.7872,
+        -0.4162,
+        0
+      ],
+      "QX": 1.204159,
+      "QX'": 1.204159,
+      "sin_theta_equals_h_over_L": 0.664364,
+      "theta_deg": 41.6335
+    },
+    "projection_line": {
+      "label": "fig:ev24:projection-line",
+      "Q": [
+        -1.0,
+        0.35,
+        0.95
+      ],
+      "H": [
+        -1.0,
+        0.35,
+        0
+      ],
+      "X": [
+        0.85,
+        -0.3,
+        0
+      ],
+      "Y": [
+        -0.1675,
+        0.0575,
+        0.5225
+      ],
+      "Y'": [
+        -0.1675,
+        0.0575,
+        0
+      ],
+      "Y'_on_HX": true
+    },
+    "shortest": {
+      "label": "fig:ev24:shortest",
+      "Q": [
+        -1.0,
+        0.35,
+        0.95
+      ],
+      "H": [
+        -1.0,
+        0.35,
+        0
+      ],
+      "Y": [
+        0.8,
+        0.1,
+        0
+      ],
+      "QH_perp_alpha": true
+    },
+    "tetra": {
+      "label": "fig:ev24:tetra",
+      "P": [
+        -1.0,
+        -0.45,
+        1.5572
+      ],
+      "A": [
+        -1.0,
+        -0.45,
+        0
+      ],
+      "B": [
+        0.55,
+        -0.6,
+        0
+      ],
+      "C": [
+        0.25,
+        0.95,
+        0
+      ],
+      "PA_equals_AB": true
+    },
+    "ex_compare": {
+      "label": "fig:ev20:ex-compare",
+      "P": [
+        -1.078,
+        -0.343,
+        1.029
+      ],
+      "A": [
+        -1.078,
+        -0.343,
+        0
+      ],
+      "B": [
+        0.539,
+        -0.588,
+        0
+      ],
+      "C": [
+        0.7372,
+        0.7201,
+        0
+      ],
+      "E": [
+        0.648,
+        0.1314,
+        0
+      ],
+      "E_equals_B_plus_0.55_BC": true,
+      "AB_dot_BC": 4.9e-06,
+      "PA_perp_base": true,
+      "hidden_edges_dashed": [
+        "AC",
+        "AE"
+      ]
+    },
+    "ex_unfold": {
+      "label": "fig:ev20:ex-unfold",
+      "unit": "half the lateral edge, picture scale 0.58",
+      "P": [
+        0,
+        0
+      ],
+      "A": [
+        2,
+        0
+      ],
+      "B": [
+        1.7321,
+        1
+      ],
+      "C'": [
+        1,
+        1.7321
+      ],
+      "A'": [
+        0,
+        2
+      ],
+      "apex_angles_deg": [
+        30,
+        30,
+        30
+      ],
+      "X_generic": [
+        1.299,
+        0.75
+      ],
+      "Y'_generic": [
+        0.6,
+        1.0392
+      ],
+      "AA'": 2.828427,
+      "PX0_minimizer": 1.464102
+    }
+  }
+}

@@ -1,0 +1,283 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业 02：二项式定理（对应 2027Winter 第一课后两个板块）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{02}
+\label{m2:ex:02}
+
+对应寒假讲义第一课的后两个板块：二项展开式的通项、二项式系数的性质与赋值法．选填部分巩固通项、二项式系数与赋值法；解答题训练由系数关系列方程、共轭式与赋值、组合数恒等式的计数证明、相邻二项式系数之比与系数最大项，以及对展开式求导后赋值．
+
+% 题源ID：EVII-M2-02-P01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/154-2024松江一模.pdf（第1页）；题号：T7；范围：保留原题，仅统一符号和排版．教学功能：由通项写出项的系数并列方程（讲义板块五）．
+\difficulty{1}
+\begin{exercise}[2024松江一模·T7]
+在二项式 $\left(3+x\right)^n$ 的展开式中，$x^2$ 项的系数是常数项的 $5$ 倍，则 $n=$\blank[3em]{$10$}．
+\end{exercise}
+\begin{solution}
+由二项式定理，$T_{r+1}=\mathrm C_n^r3^{n-r}x^r$（$r=0,1,\cdots,n$）．常数项为 $3^n$；展开式含 $x^2$ 项须 $n\geq2$，其系数为 $\mathrm C_n^23^{n-2}$．
+
+由 $\mathrm C_n^23^{n-2}=5\times3^n$，得 $\mathrm C_n^2=45$，即 $n\left(n-1\right)=90$，解得 $n=10$ 或 $n=-9$．因为 $n\in\N^*$，所以 $n=10$．
+\end{solution}
+
+% 题源ID：EVII-M2-02-P02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/168-2024奉贤一模.pdf（第2页）；题号：T15；范围：保留原题与选项，仅统一符号和排版．教学功能：通项中指数为零的整数条件，两个展开式之和的常数项须检验是否抵消（讲义板块五）．
+\difficulty{2}
+\begin{exercise}[2024奉贤一模·T15]
+若 $\left(x-\dfrac2{x^2}\right)^n+\left(x+\dfrac1x\right)^n$（$2\leq n\leq10$，$n\in\N$）的展开式中存在常数项，则下列选项中 $n$ 的取值不可能是\choice{$\mathrm C$}
+\begin{choices}(4)
+  \task $3$
+  \task $4$
+  \task $5$
+  \task $6$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm C$．$\left(x-\dfrac2{x^2}\right)^n$ 的通项为 $\mathrm C_n^r\left(-2\right)^rx^{n-3r}$，含常数项当且仅当 $3\mid n$；$\left(x+\dfrac1x\right)^n$ 的通项为 $\mathrm C_n^kx^{n-2k}$，含常数项当且仅当 $2\mid n$．
+\begin{labelled}
+  \item[A：] $n=3$ 时，常数项为 $\mathrm C_3^1\times\left(-2\right)=-6\neq0$，可能；
+  \item[B：] $n=4$ 时，常数项为 $\mathrm C_4^2=6$，可能；
+  \item[C：] $5$ 既不是 $3$ 的倍数，也不是 $2$ 的倍数，两个展开式都没有常数项，不可能；
+  \item[D：] $n=6$ 时，常数项为 $\mathrm C_6^2\times\left(-2\right)^2+\mathrm C_6^3=60+20=80\neq0$，可能．
+\end{labelled}
+\end{solution}
+\begin{remark}
+两个展开式都有常数项时，和的常数项是两个常数项之和，须验证它不为 $0$．
+\end{remark}
+
+% 题源ID：EVII-M2-02-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2021一模/118-2021金山一模.pdf（第1页，答案第4页；已回看答案图像且一致）；题号：T13；范围：仅统一符号和排版．教学功能：区分二项式系数和与实际系数和．
+\difficulty{1}
+\begin{exercise}[2021金山一模·T13]
+在 $\left(1+2x\right)^4$ 的二项展开式中，二项式系数的和为\choice{$\mathrm B$}
+\begin{choices}(4)
+  \task $8$
+  \task $16$
+  \task $27$
+  \task $81$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm B$．二项式系数依次为 $\mathrm C_4^0$、$\mathrm C_4^1$、$\mathrm C_4^2$、$\mathrm C_4^3$、$\mathrm C_4^4$，和为 $\left(1+1\right)^4=16$，其余三个选项均不等于 $16$．\par 各项系数的和是 $\left(1+2\right)^4=81$，与二项式系数的和不同．
+\end{solution}
+
+% 题源ID：EVII-M2-02-P08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/07-2025徐汇一模.pdf（第1页，答案第5页；已回看答案图像且一致）；题号：T3；范围：仅统一符号和排版．教学功能：赋值法求展开次数．
+\difficulty{1}
+\begin{exercise}[2025徐汇一模·T3]
+在 $\left(1+x\right)^n$ 的二项展开式中，若各项系数和为 $32$，则正整数 $n$ 的值为\blank[3em]{$5$}．
+\end{exercise}
+\begin{solution}
+在展开式中令 $x=1$，各项系数和为 $2^n=32=2^5$，故 $n=5$．
+\end{solution}
+
+% 题源ID：EVII-M2-02-P09；类别：原题；精确路径：MMSHandout/2027Winter/references/2026北京.pdf（第1页）；题号：T4；范围：仅统一符号和排版．教学功能：根式通项与系数参数．
+\difficulty{2}
+\begin{exercise}[2026北京卷·T4]
+在 $\left(a-\sqrt{x}\right)^7$ 的展开式中，若 $x^2$ 的系数为 $280$，则实数 $a=$\choice{$\mathrm A$}
+\begin{choices}(4)
+  \task $2$
+  \task $-2$
+  \task $1$
+  \task $-1$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm A$．展开式的第 $r+1$ 项为 $\mathrm C_7^ra^{7-r}\left(-1\right)^rx^{r/2}$．由 $\dfrac r2=2$ 得 $r=4$，故 $x^2$ 的系数为 $\mathrm C_7^4a^3=35a^3$．\par 由 $35a^3=280$ 得 $a^3=8$，所以 $a=2$．其余选项 $-2$、$1$、$-1$ 对应的系数分别为 $-280$、$35$、$-35$，均不符合题意．
+\end{solution}
+
+% 题源ID：EVII-M2-02-P10；类别：原题；精确路径：MMSHandout/2027Winter/references/2026上海高考（回忆版）.pdf（第1页）；题号：T6；范围：仅统一符号和排版．教学功能：提出公因式后确定指定项．
+\difficulty{1}
+\begin{exercise}[2026上海高考（回忆版）·T6]
+在 $\left(x^2+x\right)^5$ 的展开式中，$x^7$ 项的系数为\blank[3em]{$10$}．
+\end{exercise}
+\begin{solution}
+$\left(x^2+x\right)^5=x^5\left(1+x\right)^5$，故 $x^7$ 项的系数等于 $\left(1+x\right)^5$ 中 $x^2$ 项的系数 $\mathrm C_5^2=10$．
+\end{solution}
+
+% 题源ID：EVII-M2-02-P11；类别：原题；精确路径：MMSHandout/2027Winter/references/2017浙江卷.pdf（第1页）；题号：T13；范围：仅统一符号和排版．教学功能：乘积展开的系数组合．
+\difficulty{2}
+\begin{exercise}[2017浙江卷·T13]
+已知多项式 $\left(x+1\right)^3\left(x+2\right)^2=x^5+a_1x^4+a_2x^3+a_3x^2+a_4x+a_5$，则 $a_4=$\blank[3em]{$16$}，$a_5=$\blank[3em]{$4$}．
+\end{exercise}
+\begin{solution}
+两因子的常数项分别为 $1$、$4$，一次项分别为 $3x$、$4x$．乘积的一次项为 $1\times4x+3x\times4=16x$，常数项为 $1\times4=4$，故 $a_4=16$，$a_5=4$．
+\end{solution}
+
+% 题源ID：EVII-M2-02-P12；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/150-2023奉贤一模.pdf（第1页，答案第5页；已回看答案图像且一致）；题号：T7；范围：保留原题与选项，仅统一符号和排版．教学功能：二项式系数的对称性与峰值．
+\difficulty{1}
+\begin{exercise}[2023奉贤一模·T7]
+在二项式 $\left(x+1\right)^{11}$ 的展开式中，系数最大的项的系数为\blank[3em]{$462$}（结果用数值表示）．
+\end{exercise}
+\begin{solution}
+各项系数为 $\mathrm C_{11}^r$（$r=0,1,\cdots,11$）．相邻系数之比为 $\dfrac{\mathrm C_{11}^{r+1}}{\mathrm C_{11}^r}=\dfrac{11-r}{r+1}$，$r<5$ 时大于 $1$，$r=5$ 时等于 $1$，$r>5$ 时小于 $1$．因此最大的系数为 $\mathrm C_{11}^5=\mathrm C_{11}^6=462$．
+\end{solution}
+
+% 题源ID：EVII-M2-02-P13；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2022一模/131-2022浦东一模.pdf（第1页，答案第4页；已回看答案图像且一致）；题号：T14；范围：保留原题与选项，仅统一符号和排版．教学功能：辨析项号、幂次与负号．
+\difficulty{1}
+\begin{exercise}[2022浦东一模·T14]
+$\left(x-1\right)^{10}$ 的二项展开式中第 $4$ 项是\choice{$\mathrm C$}
+\begin{choices}(4)
+  \task $\mathrm C_{10}^3x^7$
+  \task $\mathrm C_{10}^7x^3$
+  \task $-\mathrm C_{10}^3x^7$
+  \task $-\mathrm C_{10}^4x^6$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm C$．通项为 $T_{r+1}=\mathrm C_{10}^rx^{10-r}\left(-1\right)^r$．第 $4$ 项对应 $r=3$，故 $T_4=-\mathrm C_{10}^3x^7$．$\mathrm A$ 漏掉负号；$\mathrm B$ 的 $x$ 次数不符；$\mathrm D$ 将项号 $4$ 代作 $r$，且相应符号也不符合通项．
+\end{solution}
+
+% 题源ID：EVII-M2-02-P03；类别：原题；精确路径：https://gaokao-math.pages.dev/普通高考/2019/2019江苏.pdf（附加题，非官方排版）；题号：T22；范围：保留原题两问，仅统一符号和排版．教学功能：由二项式系数的关系列方程；利用共轭式求 a^2-3b^2（讲义板块五、六）．
+\difficulty{2}
+\begin{exercise}[2019江苏·T22]
+设 $\left(1+x\right)^n=a_0+a_1x+a_2x^2+\cdots+a_nx^n$，$n\geq4$，$n\in\N^*$．已知 $a_3^2=2a_2a_4$．
+
+\begin{parts}
+  \item
+  求 $n$ 的值．
+  \answerspace{8}
+
+  \item
+  设 $\left(1+\sqrt3\right)^n=a+b\sqrt3$，其中 $a,b\in\N^*$，求 $a^2-3b^2$ 的值．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 由二项式定理，$a_k=\mathrm C_n^k$．由 $a_3^2=2a_2a_4$，得
+  $$
+    \left[\dfrac{n\left(n-1\right)\left(n-2\right)}6\right]^2=2\cdot\dfrac{n\left(n-1\right)}2\cdot\dfrac{n\left(n-1\right)\left(n-2\right)\left(n-3\right)}{24} .
+  $$
+
+  $n\geq4$ 时 $n\left(n-1\right)\left(n-2\right)\neq0$，两边约去 $n^2\left(n-1\right)^2\left(n-2\right)$，得 $\dfrac{n-2}{36}=\dfrac{n-3}{24}$，解得 $n=5$．
+  \item 由二项式定理，
+  $$
+    \left(1+\sqrt3\right)^5=\mathrm C_5^0+\mathrm C_5^1\sqrt3+\mathrm C_5^2\left(\sqrt3\right)^2+\mathrm C_5^3\left(\sqrt3\right)^3+\mathrm C_5^4\left(\sqrt3\right)^4+\mathrm C_5^5\left(\sqrt3\right)^5=76+44\sqrt3 .
+  $$
+
+  因为 $\sqrt3$ 是无理数，$a,b\in\N^*$，所以 $a=76$，$b=44$．
+
+  同样展开，$\left(1-\sqrt3\right)^5$ 中含 $\sqrt3$ 奇数次幂的各项改变符号，故 $\left(1-\sqrt3\right)^5=a-b\sqrt3$．
+
+  所以 $a^2-3b^2=\left(a+b\sqrt3\right)\left(a-b\sqrt3\right)=\left[\left(1+\sqrt3\right)\left(1-\sqrt3\right)\right]^5=\left(-2\right)^5=-32$．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（2）问也可由 $a=76$、$b=44$ 计算 $76^2-3\times44^2=-32$；共轭式 $a-b\sqrt3$ 避免了大数运算，并说明 $a^2-3b^2=\left(-2\right)^n$ 对任意 $n$ 成立．
+\end{remark}
+
+% 题源ID：EVII-M2-02-P04；类别：原题；精确路径：https://gaokao-math.pages.dev/普通高考/2016/2016江苏.pdf（附加题，非官方排版）；题号：T23；范围：保留原题两问，仅统一符号和排版．教学功能：组合数公式的变形与组合数的求和（讲义板块五、六）．
+\difficulty{2}
+\begin{exercise}[2016江苏·T23]
+\begin{parts}
+  \item
+  求 $7\mathrm C_6^3-4\mathrm C_7^4$ 的值．
+  \answerspace{6}
+
+  \item
+  设 $m,n\in\N^*$，$n\geq m$，求证：
+  $$
+    \left(m+1\right)\mathrm C_m^m+\left(m+2\right)\mathrm C_{m+1}^m+\left(m+3\right)\mathrm C_{m+2}^m+\cdots+n\mathrm C_{n-1}^m+\left(n+1\right)\mathrm C_n^m=\left(m+1\right)\mathrm C_{n+2}^{m+2} .
+  $$
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $7\mathrm C_6^3-4\mathrm C_7^4=7\times20-4\times35=0$．
+  \item 对 $k\geq m$，$\left(k+1\right)\mathrm C_k^m=\dfrac{\left(k+1\right)!}{m!\left(k-m\right)!}=\left(m+1\right)\cdot\dfrac{\left(k+1\right)!}{\left(m+1\right)!\left(k-m\right)!}=\left(m+1\right)\mathrm C_{k+1}^{m+1}$．
+
+  所以左边 $=\left(m+1\right)\left(\mathrm C_{m+1}^{m+1}+\mathrm C_{m+2}^{m+1}+\cdots+\mathrm C_{n+1}^{m+1}\right)$．
+
+  由 $\mathrm C_{m+1}^{m+1}=\mathrm C_{m+2}^{m+2}$ 及 $\mathrm C_{j}^{m+2}+\mathrm C_{j}^{m+1}=\mathrm C_{j+1}^{m+2}$，依次合并，
+  $$
+    \mathrm C_{m+2}^{m+2}+\mathrm C_{m+2}^{m+1}+\mathrm C_{m+3}^{m+1}+\cdots+\mathrm C_{n+1}^{m+1}=\mathrm C_{m+3}^{m+2}+\mathrm C_{m+3}^{m+1}+\cdots+\mathrm C_{n+1}^{m+1}=\cdots=\mathrm C_{n+2}^{m+2} .
+  $$
+
+  所以左边 $=\left(m+1\right)\mathrm C_{n+2}^{m+2}$，等式成立．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（1）问是第（2）问中 $\left(k+1\right)\mathrm C_k^m=\left(m+1\right)\mathrm C_{k+1}^{m+1}$ 在 $k=6$、$m=3$ 时的特例．合并的依据是讲义中的 $\mathrm C_{n+1}^m=\mathrm C_n^m+\mathrm C_n^{m-1}$；按 $n$ 用数学归纳法也可证明．
+\end{remark}
+
+% 题源ID：EVII-M2-02-P05；类别：原创；精确路径：—；题号：—；范围：相邻三项二项式系数之比求 n，相邻四项之比 1:2:3:4 的不存在性，系数最大的项（两项并列）．教学功能：组合数的比值、方程组与系数最大项（讲义板块五、六）．
+\difficulty{2}
+\begin{exercise}
+已知 $n\in\N^*$，$n\geq2$．
+
+\begin{parts}
+  \item
+  若 $\left(1+x\right)^n$ 的展开式中存在相邻三项的二项式系数之比为 $1:2:3$，求 $n$，并写出这三项．
+  \answerspace{8}
+
+  \item
+  证明：对任意 $n\in\N^*$，$\left(1+x\right)^n$ 的展开式中不存在相邻四项的二项式系数之比为 $1:2:3:4$．
+  \answerspace{6}
+
+  \item
+  对第（1）问中的 $n$，求 $\left(1+2x\right)^n$ 的展开式中系数最大的项．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 设这三项为第 $k+1$、$k+2$、$k+3$ 项（$k\in\N$，$k+2\leq n$），则 $\mathrm C_n^k:\mathrm C_n^{k+1}:\mathrm C_n^{k+2}=1:2:3$．
+
+  由 $\dfrac{\mathrm C_n^{k+1}}{\mathrm C_n^k}=\dfrac{n-k}{k+1}$，得 $\dfrac{n-k}{k+1}=2$ 且 $\dfrac{n-k-1}{k+2}=\dfrac32$，即 $n=3k+2$ 且 $2n=5k+8$，解得 $k=4$，$n=14$，满足 $k+2\leq n$．
+
+  这三项为 $T_5=\mathrm C_{14}^4x^4=1001x^4$，$T_6=\mathrm C_{14}^5x^5=2002x^5$，$T_7=\mathrm C_{14}^6x^6=3003x^6$．
+  \item 假设对某个 $n$，展开式中第 $k+1$ 至第 $k+4$ 项的二项式系数之比为 $1:2:3:4$．
+
+  前三项之比为 $1:2:3$，由第（1）问，方程组的解唯一，$n=14$，$k=4$．
+
+  此时 $\dfrac{\mathrm C_{14}^7}{\mathrm C_{14}^6}=\dfrac87\neq\dfrac43$，矛盾．所以不存在这样的相邻四项．
+  \item $\left(1+2x\right)^{14}$ 的第 $r+1$ 项为 $c_rx^r$，$c_r=\mathrm C_{14}^r2^r>0$（$r=0,1,\cdots,14$）．
+
+  $\dfrac{c_{r+1}}{c_r}=\dfrac{2\left(14-r\right)}{r+1}$，它大于 $1$ 当且仅当 $r<9$，等于 $1$ 当且仅当 $r=9$．
+
+  所以 $c_0<c_1<\cdots<c_9=c_{10}>c_{11}>\cdots>c_{14}$，最大系数为 $c_9=c_{10}=\mathrm C_{14}^9\times2^9=1025024$，系数最大的项为 $T_{10}=1025024x^9$ 与 $T_{11}=1025024x^{10}$．
+\end{parts}
+\end{solution}
+\begin{remark}
+相邻系数之比等于 $1$ 时，系数最大的项有两项；用不等式组 $c_r\geq c_{r-1}$、$c_r\geq c_{r+1}$ 求解时须保留等号，才能得到 $r=9$ 与 $r=10$ 两个解．
+\end{remark}
+
+% 题源ID：EVII-M2-02-P06；类别：规范化整理；精确路径：https://gaokao-math.pages.dev/普通高考/2008/2008江苏.pdf（附加题，非官方排版）；题号：T23；范围：“请先阅读”改为“阅读下面的推导”；第（2）问的①②③改为第（b）（c）（d）问；数学内容不变．教学功能：对二项展开式求导后赋值，组合数恒等式（讲义板块六的迁移）．
+\difficulty{3}
+\begin{exercise}[2008江苏·T23]
+阅读下面的推导：在等式 $\cos2x=2\cos^2x-1$（$x\in\R$）的两边对 $x$ 求导，由求导法则得 $\left(-\sin2x\right)\cdot2=4\cos x\cdot\left(-\sin x\right)$，化简得等式 $\sin2x=2\sin x\cos x$．
+
+\begin{parts}
+  \item
+  利用上述想法（或者其他方法），由等式 $\left(1+x\right)^n=\mathrm C_n^0+\mathrm C_n^1x+\mathrm C_n^2x^2+\cdots+\mathrm C_n^nx^n$（$x\in\R$，整数 $n\geq2$）证明：$\displaystyle n\left[\left(1+x\right)^{n-1}-1\right]=\displaystyle\sum_{k=2}^nk\mathrm C_n^kx^{k-1}$．
+  \answerspace{5}
+
+  \item
+  对于正整数 $n\geq3$，求证：$\displaystyle\sum_{k=1}^n\left(-1\right)^kk\mathrm C_n^k=0$．
+  \answerspace{4}
+
+  \item
+  对于正整数 $n\geq3$，求证：$\displaystyle\sum_{k=1}^n\left(-1\right)^kk^2\mathrm C_n^k=0$．
+  \answerspace{6}
+
+  \item
+  对于正整数 $n\geq3$，求证：$\displaystyle\sum_{k=0}^n\dfrac1{k+1}\mathrm C_n^k=\dfrac{2^{n+1}-1}{n+1}$．
+  \answerspace{4}
+\end{parts}
+\end{exercise}
+\begin{proof}
+\begin{parts}
+  \item 等式两边对 $x$ 求导，得 $n\left(1+x\right)^{n-1}=\mathrm C_n^1+2\mathrm C_n^2x+\cdots+n\mathrm C_n^nx^{n-1}=\displaystyle\sum_{k=1}^nk\mathrm C_n^kx^{k-1}$．
+
+  两边减去 $\mathrm C_n^1=n$，即得 $n\left[\left(1+x\right)^{n-1}-1\right]=\displaystyle\sum_{k=2}^nk\mathrm C_n^kx^{k-1}$．
+  \item 在 $n\left(1+x\right)^{n-1}=\displaystyle\sum_{k=1}^nk\mathrm C_n^kx^{k-1}$ 中令 $x=-1$，因 $n-1\geq2$，左边为 $0$，得 $\displaystyle\sum_{k=1}^n\left(-1\right)^{k-1}k\mathrm C_n^k=0$，两边乘 $-1$ 即得．
+  \item 将 $n\left(1+x\right)^{n-1}=\displaystyle\sum_{k=1}^nk\mathrm C_n^kx^{k-1}$ 两边乘 $x$，得 $nx\left(1+x\right)^{n-1}=\displaystyle\sum_{k=1}^nk\mathrm C_n^kx^k$．
+
+  两边对 $x$ 求导，得 $n\left(1+x\right)^{n-1}+n\left(n-1\right)x\left(1+x\right)^{n-2}=\displaystyle\sum_{k=1}^nk^2\mathrm C_n^kx^{k-1}$．
+
+  令 $x=-1$，因 $n-2\geq1$，左边为 $0$，得 $\displaystyle\sum_{k=1}^n\left(-1\right)^{k-1}k^2\mathrm C_n^k=0$，即所证等式．
+  \item 对 $0\leq k\leq n$，$\dfrac1{k+1}\mathrm C_n^k=\dfrac{n!}{\left(k+1\right)!\left(n-k\right)!}=\dfrac1{n+1}\mathrm C_{n+1}^{k+1}$．
+
+  所以 $\displaystyle\sum_{k=0}^n\dfrac1{k+1}\mathrm C_n^k=\dfrac1{n+1}\left(\mathrm C_{n+1}^1+\mathrm C_{n+1}^2+\cdots+\mathrm C_{n+1}^{n+1}\right)=\dfrac{2^{n+1}-1}{n+1}$．
+\end{parts}
+\end{proof}
+\begin{remark}
+求导将系数 $\mathrm C_n^k$ 变为 $k\mathrm C_n^k$，再赋值 $x=-1$ 得到交错和；$n\geq3$ 保证第（3）问中 $\left(1+x\right)^{n-2}$ 在 $x=-1$ 处为 $0$．第（4）问用组合数公式变形，与上一题的方法相同．
+\end{remark}
+
+\answertable

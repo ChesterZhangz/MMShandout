@@ -1,0 +1,74 @@
+MMSHandout 项目检查记录
+检查日期：2026-11-06
+项目：/Users/chesterzhang/Desktop/Viquard/MMS课程/MMSHandout
+证据与隔离构建目录：/tmp/mms-audit-20261106
+
+结论
+现有数学验算全部通过，已执行的查重与学生版专用文字扫描未检出问题；正式作业PDF、字体回退和验收工具尚有可复现的问题，不能据本轮检查宣布全项目定稿或全部数学/页面人工验收通过。
+本轮未改动原有正文、题源台账、样式或正式PDF；只新增本检查记录。源文件哈希前后未发生漂移。
+
+范围
+1. 2026Fall：19课、38份班级内容源、四种版本入口。
+2. 2027Winter：10课、20份班级内容源、四种版本入口。
+   两学期合计58份内容源、777道例题。
+3. ExerciseVII：当前MMS1七章33节、129道练习；MMS2三章20节、120道练习。按当前入口及planning/2026-11-06-expansion-brief.md的追加要求判断，未使用已被覆盖的旧三题制或固定题型配额。
+
+需要处理的问题（按影响排序）
+
+[P1] 正式作业输出尚未与当前源码同步
+定位：ExerciseVII/README.md:50；ExerciseVII/output/pdf/
+README列出的四册应为ExerciseVII-MMS1/MMS2-课后作业-学生版/教师版.pdf。
+正式目录实际只有三份：
+  ExerciseVII-MMS2-课后作业-教师版.pdf：2页；SHA-256 318399a42cb016df5fbd1a66b44d6ee9fd47f972cbe1f4ece0f80912747249ea
+  ExerciseVII-Teacher.pdf：198页；SHA-256 8570601d9005947fe599a5166a93686a4d5469025721cd8d071eb4046b02c6e7
+  ExerciseVII-Workbook.pdf：166页；SHA-256 6a2be091c466cf2751034e05701be67d844efe41b9d503257d0f6a6bc115e40d
+MMS2教师版只有封面和目录，没有20节题目及参考解答；MMS2学生版及两个新命名的MMS1版本缺失。两个旧MMS1文件仍是11月1日的28节版本，没有29—33节。
+在未改动ExerciseVII源文件的隔离副本中执行bash build.sh all成功，实际生成MMS1学生版204页、教师版242页、MMS2学生版99页、教师版107页。故应先完成验收，再更新正式目录的四册并明确旧文件身份，避免误发空册或旧册。
+证据：snapshot/ExerciseVII/output/pdf/、build-exercise.txt、exercise-pdf-links.json。
+
+[P1] 缺少LXGW WenKai时，共享讲义的楷体回退不能编译
+定位：Template/styles/mms-handout.sty:97—101，特别是第100行。
+回退写成FandolKai-Regular；本机TeX Live自带FandolKai-Regular.otf，但按该无扩展名的名称找不到字体。
+两学期从无build目录的副本执行build.sh all时，58个教师入口全部在注意/点评块中报fontspec错误；58个学生入口全部成功，整册装订因教师入口失败没有继续。
+最小字体探针证实FandolKai-Regular.otf可用。本轮只在临时副本将第100行改为带.otf的文件名，重新构建了全部课次和八册，用来继续审查。
+绕过后的构建仍在2027Winter/Lessons/Lesson09/mms2-content.tex:785的祖暅原理中报告“暅”缺字，须一起处理字体覆盖；不能只看latexmk退出成功。
+临时回退字体也使秋季MMS2教师册由现有283页变为284页；其余七册页数与README相符。因此临时构建不直接作为正式替换成品。
+证据：build-fall.txt、build-winter.txt、font-probe.txt、build-fall-font-workaround.txt、build-winter-font-workaround.txt、final-build-log-issues.json。
+
+[P2] ExerciseVII的PDF检查脚本仍锁定旧入口和28节范围
+定位：ExerciseVII/scripts/inspect_pdf.py:130—142。
+load_units仍读取book/units.tex，而当前已改为book/units-MMS1.tex和book/units-MMS2.tex；运行脚本立即FileNotFoundError，在读取PDF前终止。
+即便仅修复路径，后续01—28硬编码仍会拒绝新增29—33节；也没有按MMS1、MMS2分别载入期望。需要一并更新班级、单元范围及两班不同的提示/解答附录规则。
+证据：exercise-existing-pdf.json及其复现错误。
+
+[P2] 第29节新增图未进入正式源码门禁的配图登记
+定位：ExerciseVII/Exercises/Exercise29/content.tex:1；ExerciseVII/book/definition-figures.json:180—184；ExerciseVII/scripts/check_workbook.py:598—604。
+check_workbook.py本轮35793项静态条件通过，但最终FAIL，三条错误均与第29节直接input的figures.tex及fig:ev29:reflection有关：
+  Exercises/Exercise29/content.tex: fragments/units do not hide extra input files
+  Exercises/Exercise29/content.tex: explicitly scoped foundations fragment Exercises/Exercise29/figures.tex
+  Exercises/Exercise29/content.tex:232: reference resolves: fig:ev29:reflection
+当前TeX能读入图文件，全册PDF中图号实际解析正常；问题在源码门禁与图形登记不同步，不能把它误报成成品缺图，也不能忽略门禁后宣布验收通过。应登记新增图、相应几何数据及引用，再重跑。
+证据：exercise-source.json。
+
+通过的检查
+- 数学验算：58份讲义脚本全部通过，1714条PASS；MMS1第29—33节5份脚本、MMS2第01—20节20份脚本全部通过。合计83份现有数学验算脚本。脚本包含抽样、穷举及符号计算，其断言数量不等于独立证明数量。
+- 讲义语言：58份内容源的禁用词检查无命中；splitsteps --check为0处待拆分。未发现正文中擅自使用字体、颜色、字号、手工分页等命令。
+- 讲义题源：777个题源ID与例题数一致；617道外部题可解析至本地PDF，另有32道网址题源、128道原创题。按同班来源标签及可解析原卷路径+主问题号核对，未发现跨学期重用。没有重新逐份核实所有原卷题面或32个网址的可访问性。
+- MMS2作业查重：现有check_mms2_sources.py通过；另以当前两学期正文的来源标签独立交叉检查，与作业无命中。没有将历史TSV单独视为实时查重证明。
+- MMS2题组：20节各6题；每节至少4道解答题，至多2道短题，原创至多1道，没有StudentOnly。第11节5道解答题符合追加的“至少4道”要求。
+- PDF文字检查：116份正式单课PDF及隔离重编的4册作业，共120份、2004页，未检出??或教师专用标签泄入学生版。
+- 作业证明显隐：129个MMS1教师证明块、120个MMS2教师证明块中，分别129和118个可区分的汉字片段未在学生PDF中检出。两段数学为主的解答无法靠该片段法区分；公式或题图中的答案仍须人工检查。少量教师版文字因PDF提取顺序未命中片段，已回查文字，不能误判为漏解。
+- PDF内部链接：四册新作业全部内部跳转的目标存在；MMS2学生版没有答案或提示附录。检查的是PDF结构，未进行浏览器点击，也未穷尽验证每个链接目标的教学语义。
+- PDF文字边界：128份PDF、3425页未检出文本坐标超出纸张边界。此统计包括不同版本及重复装订内容，不是3425页独立内容人工逐页验收。
+- 116份单课PDF的孤立标题检查全部OK。
+- Template/styles与ExerciseVII/styles两份FRR快照清单各12个文件的SHA-256均符合登记值。
+- 在可读尺寸下人工查看了31个页面（封面、学生留白、教师推导、几何图、表格及分页告警前后页）。未发现所看页面存在内容裁切、图文覆盖或破损公式。
+
+次要记录
+- 页尾留白脚本报出4处：2026Fall单课MMS1第9课第5页、第15课第15页、第18课第15页；MMS2第18课第3页。已连同后页检查，均与后续较长题干/知识块的分页保护相关；存在约25%—30%的页尾空白，可继续优化，不以删解答、缩字或压行解决。
+- 2027Winter/Lessons/Lesson05/mms1-content.tex:756的集合定义在x与y之间由顿号拆成两个数学环境，所以leftright --check统计出2个unmatched标记；TeX可以编译，集合语义也可读，但外层大括号未按统一规则配成left/right。建议将整个集合放在同一数学环境，以x,y合写成员条件。这是书写规范问题，不是已确认的数学错误。
+- ExerciseVII/AGENTS.md及本地/个人技能的版本身份仍有28节、旧文件名、旧路径等表述，应与当前七章33节及MMS2新结构同步。当前有效追加要求以planning/2026-11-06-expansion-brief.md为准。
+
+验收边界
+本轮是全项目结构/脚本/构建审查，加数学与页面抽查；不是全部题目逐一重证、全部PDF人工逐页验收或用户教学认可。未覆盖正式PDF，未提交、推送或发布，未使用用户浏览器。
+独立复现的临时构建保留在证据目录；讲义的临时字体改动仅存在于该副本。

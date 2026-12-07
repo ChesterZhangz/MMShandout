@@ -1,0 +1,153 @@
+% 第十九课课后作业答案配图（MMS1、MMS2 共用）．
+% 每幅图为一个无参数宏，只在 solution 中以 \centerfigure 调用．
+% 所有坐标均由题设算出，计算写在各图前的注释中．
+\usetikzlibrary{decorations.pathreplacing}
+
+% ---------------------------------------------------------------
+% MMS1 第2题①：b_n=cos n - n/2，n=1,...,12．
+% 由 -1<=cos n<=1，点 (n,b_n) 落在直线 y=1-n/2 与 y=-1-n/2 之间．
+% b_1=0.040, b_2=-1.416, b_3=-2.490, b_4=-2.654, b_5=-2.216, b_6=-2.040,
+% b_7=-2.746, b_8=-4.146, b_9=-5.411, b_10=-5.839, b_11=-5.496, b_12=-5.156．
+% 反例：b_5>b_4（l=1），b_5>b_3（l=2），b_6>b_3（l=3）．
+% 坐标单位：x=0.47cm，y=0.55cm．上方直线的标注放在其上方空白处，下方直线的标注放在其下方空白处．
+\newcommand{\FigHwxixaA}{%
+\begin{tikzpicture}[x=0.47cm,y=0.55cm]
+  \draw[mms/axis] (0,0) -- (13.4,0) node[below] {$n$};
+  \draw[mms/axis] (0,-7.8) -- (0,1.8) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \foreach \t in {1,...,12} \draw[mms/line] (\t,0) -- (\t,0.15);
+  \foreach \t in {4,8,12} \node[above] at (\t,0.1) {$\t$};
+  \foreach \t in {-2,-4,-6} \draw[mms/line] (0,\t) -- (0.15,\t) node[pos=0,left] {$\t$};
+  \draw[mms/guide] (0,1) -- (12.8,-5.4);
+  \draw[mms/guide] (0,-1) -- (12.8,-7.4);
+  \node[anchor=south west] at (9,-3.2) {$y=1-\frac n2$};
+  \node[anchor=north east] at (5,-3.9) {$y=-1-\frac n2$};
+  \draw[mms/curve] (1,0.040) -- (2,-1.416) -- (3,-2.490) -- (4,-2.654) -- (5,-2.216) -- (6,-2.040)
+    -- (7,-2.746) -- (8,-4.146) -- (9,-5.411) -- (10,-5.839) -- (11,-5.496) -- (12,-5.156);
+  \foreach \p in {(1,0.040),(2,-1.416),(3,-2.490),(4,-2.654),(5,-2.216),(6,-2.040),
+    (7,-2.746),(8,-4.146),(9,-5.411),(10,-5.839),(11,-5.496),(12,-5.156)}
+    \node[mms/point] at \p {};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------
+% MMS1 第4题：取 lambda=1/2（满足 1/3<lambda<1），a_1=1，a_n=a_{n-1}/2+2/3．
+% a_1=1, a_2=7/6, a_3=5/4, a_4=31/24, a_5=21/16, a_6=127/96；a_n 趋于 4/3．
+% a_{i+1}-a_i=(1/2)^{i-1}(1/2-1/3)=1/6,1/12,1/24,1/48,1/96，即 -d_i 逐项减半．
+% 纵向放大：图中纵坐标 Y=12(a_n-1)，故 Y=0,2,3,3.5,3.75,3.875，渐近线 Y=4（a=4/3）；
+% 横轴画在 Y=-0.9 处（a=0），纵轴在 Y=-0.9 与 Y=0 之间以折断号表示截断．
+% 坐标单位：x=0.85cm，y=1cm．
+\newcommand{\FigHwxixaB}{%
+\begin{tikzpicture}[x=0.85cm,y=1cm]
+  \draw[mms/axis] (0,-0.9) -- (7,-0.9) node[below] {$n$};
+  \draw[mms/line] (0,-0.9) -- (0,-0.55);
+  \draw[mms/line] (-0.12,-0.6) -- (0.12,-0.5);
+  \draw[mms/line] (-0.12,-0.45) -- (0.12,-0.35);
+  \draw[mms/axis] (0,-0.4) -- (0,4.6) node[left] {$a_n$};
+  \node[below left] at (0,-0.9) {$O$};
+  \foreach \t in {1,...,6} \draw[mms/line] (\t,-0.9) -- (\t,-0.75) node[pos=0,below] {$\t$};
+  \draw[mms/line] (0,0) -- (0.12,0) node[pos=0,left] {$1$};
+  \draw[mms/guide] (0,4) -- (6.7,4);
+  \node[left] at (0,4) {$\frac43$};
+  \draw[mms/guide] (1,0) -- (2,0) (2,2) -- (3,2) (3,3) -- (4,3) (4,3.5) -- (5,3.5) (5,3.75) -- (6,3.75);
+  \draw[mms/curve] (2,0) -- (2,2) (3,2) -- (3,3) (4,3) -- (4,3.5) (5,3.5) -- (5,3.75) (6,3.75) -- (6,3.875);
+  \node[right] at (2,1) {$-d_1$};
+  \node[right] at (3,2.5) {$-d_2$};
+  \node[right] at (4,3.25) {$-d_3$};
+  \foreach \p in {(1,0),(2,2),(3,3),(4,3.5),(5,3.75),(6,3.875)} \node[mms/point] at \p {};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------
+% MMS1 第5题：贪心构造的数列 0,2,4,6,7,8,9,10,11,12（前三个差为2，其余为1）．
+% 以第 n 项为高作宽 0.7 的矩形，前 7 项之和 L_7=0+2+4+6+7+8+9=36，
+% 后 3 项之和 R_7=10+11+12=33，L_7>R_7．
+% 坐标单位：x=0.55cm，y=0.3cm．
+\newcommand{\FigHwxixaC}{%
+\begin{tikzpicture}[x=0.55cm,y=0.3cm]
+  \foreach \n/\h in {1/0,2/2,3/4,4/6,5/7,6/8,7/9}
+    {\filldraw[mms/set] (\n-0.35,0) rectangle (\n+0.35,\h);
+     \node[above] at (\n,\h) {$\h$};}
+  \foreach \n/\h in {8/10,9/11,10/12}
+    {\filldraw[draw=mmsMuted,fill=mmsMuted!25] (\n-0.35,0) rectangle (\n+0.35,\h);
+     \node[above] at (\n,\h) {$\h$};}
+  \draw[mms/axis] (0,0) -- (11,0) node[below] {$n$};
+  \foreach \n in {1,...,10} \node[below] at (\n,0) {$\n$};
+  \draw[mms/guide] (7.5,0) -- (7.5,15);
+  \node at (3.5,12) {$L_7=36$};
+  \node at (9,15.5) {$R_7=33$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------
+% MMS2 第1题：a_n=|n-18|，n=1,...,34．
+% g(2)=a_3+a_4+...+a_32=(15+14+...+0)+(1+...+14)=120+105=225．
+% 窗口右移一格：g(3)-g(2)=a_33-a_3=15-15=0．
+% 坐标单位：x=0.17cm，y=0.2cm．
+\newcommand{\FigHwxixbA}{%
+\begin{tikzpicture}[x=0.17cm,y=0.2cm]
+  \draw[mms/axis] (0,0) -- (37,0) node[below] {$n$};
+  \draw[mms/axis] (0,0) -- (0,19) node[left] {$a_n$};
+  \node[below left] at (0,0) {$O$};
+  \draw[mms/line] (18,0) -- (18,0.6);
+  \node[below] at (18,0) {$18$};
+  \draw[mms/guide] (3,15) -- (33,15);
+  \foreach \n in {1,2,33,34} \node[mms/point] at (\n,{abs(\n-18)}) {};
+  \foreach \n in {3,...,32} \node[mms/closed point] at (\n,{abs(\n-18)}) {};
+  \node[anchor=north east] at (2.6,14.6) {$a_3$};
+  \node[anchor=north west] at (33.4,14.6) {$a_{33}$};
+  \draw[mms/line,decorate,decoration={brace,mirror,amplitude=4pt}] (3,-2.6) -- (32,-2.6)
+    node[midway,below=4pt] {$g\left(2\right)=a_3+a_4+\cdots+a_{32}=225$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------
+% MMS2 第3题：a_n=2n-8，S_n=n^2-7n．
+% S_1=-6, S_2=-10, S_3=-12, S_4=-12, S_5=-10, S_6=-6, S_7=0, S_8=8．
+% 抛物线 y=x^2-7x 的顶点为 (7/2,-49/4)，n 不能取 7/2．
+% 坐标单位：x=0.7cm，y=0.2cm．
+\newcommand{\FigHwxixbB}{%
+\begin{tikzpicture}[x=0.7cm,y=0.2cm]
+  \draw[mms/axis] (0,0) -- (9,0) node[below] {$n$};
+  \draw[mms/axis] (0,-15) -- (0,10) node[left] {$S_n$};
+  \node[below left] at (0,0) {$O$};
+  \foreach \t in {1,...,8} \draw[mms/line] (\t,0) -- (\t,0.5);
+  \foreach \t in {1,...,6} \node[below] at (\t,0) {$\t$};
+  \node[anchor=south east] at (7,0.2) {$7$};
+  \node[above] at (8,0.2) {$8$};
+  \draw[mms/guide] plot[domain=0:8.1,samples=82] (\x,{\x*\x-7*\x});
+  \draw[mms/guide] (0,-12) -- (4,-12);
+  \node[left] at (0,-12) {$-12$};
+  \node[mms/open point] at (3.5,-12.25) {};
+  \node[below=1pt] at (3.5,-12.25) {$-\frac{49}4$};
+  \foreach \p in {(1,-6),(2,-10),(3,-12),(4,-12),(5,-10),(6,-6),(7,0),(8,8)}
+    \node[mms/closed point] at \p {};
+  \node[anchor=north east] at (2.95,-12.3) {$S_3$};
+  \node[anchor=north west] at (4.05,-12.3) {$S_4$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------
+% MMS2 第6题（2）：e_k=2(k-1)/(k(k-3))，k=4,...,9．
+% e_4=3/2, e_5=4/5, e_6=5/9≈0.556, e_7=3/7≈0.429, e_8=7/20=0.35, e_9=8/27≈0.296．
+% d 须同时满足 d>0 与 d<e_k（k=4,...,9），取值区域为 0<d<8/27（阴影带）．
+% 横轴截断：图中横坐标 X=k-2.5（k=4,...,9 对应 X=1.5,...,6.5），X 在 0.5 与 0.8 之间画折断号．
+% 坐标单位：x=0.75cm，y=2.4cm．
+\newcommand{\FigHwxixbC}{%
+\begin{tikzpicture}[x=0.75cm,y=2.4cm]
+  \fill[mms/face] (0,0) rectangle (7,0.2963);
+  \draw[mms/line] (0,0) -- (0.55,0);
+  \draw[mms/line] (0.5,-0.05) -- (0.6,0.05);
+  \draw[mms/line] (0.65,-0.05) -- (0.75,0.05);
+  \draw[mms/axis] (0.7,0) -- (7.6,0) node[below] {$k$};
+  \draw[mms/axis] (0,0) -- (0,1.75) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \foreach \t in {4,...,9} \draw[mms/line] (\t-2.5,0) -- (\t-2.5,0.05) node[pos=0,below] {$\t$};
+  \draw[mms/guide] (0,0.2963) -- (7,0.2963);
+  \node[left] at (0,0.2963) {$\frac8{27}$};
+  \draw[mms/line] (0,1.5) -- (0.12,1.5) node[pos=0,left] {$\frac32$};
+  \draw[mms/guide] (0,1.5) -- (1.5,1.5);
+  \foreach \p in {(1.5,1.5),(2.5,0.8),(3.5,0.5556),(4.5,0.4286),(5.5,0.35),(6.5,0.2963)}
+    \node[mms/closed point] at \p {};
+  \node[above right] at (1.5,1.5) {$e_4$};
+  \node[above right] at (2.5,0.8) {$e_5$};
+  \node[above right] at (3.5,0.5556) {$e_6$};
+  \node[above] at (6.5,0.2963) {$e_9$};
+  \node at (2.6,0.148) {$0<d<\frac8{27}$};
+\end{tikzpicture}}
+

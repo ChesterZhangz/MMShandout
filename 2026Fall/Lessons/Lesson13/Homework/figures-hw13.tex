@@ -1,0 +1,257 @@
+% 第十三课课后作业答案配图（2025MMS1-VI-作业13、2025MMS2-VI-作业13 共用）．
+% 每幅图为一个无参数宏，只在 solution 环境中以 \centerfigure 调用．
+% 图中坐标均由题设算出，计算过程写在各图之前的注释中．
+
+% ===================== MMS1 =====================
+
+% MMS1 第 1 题：Γ: x^2/9+y^2/5=1，c=2，F(2,0)．
+% l: x=my+2，m=-sqrt(3)/3；(5m^2+9)y^2+20my-25=0 的两根为
+% y_P=5sqrt(3)/4≈2.1651，y_Q=-5sqrt(3)/8≈-1.0825；x_P=my_P+2=3/4，x_Q=my_Q+2=21/8=2.625．
+% 检验：y_P=-2y_Q；(3/4)^2/9+(75/16)/5=1．
+% 直线 l 画在 P+s(Q-P)，s∈[-0.25,1.25]：端点 (0.2813,2.9770)、(3.0938,-1.8944)．
+\newcommand{\FigHwxiiiaA}{%
+\begin{tikzpicture}[x=0.75cm,y=0.75cm]
+  \draw[mms/axis] (-3.6,0)--(3.9,0) node[right]{$x$};
+  \draw[mms/axis] (0,-2.6)--(0,3.2) node[above]{$y$};
+  \draw[mms/curve] plot[domain=0:360,samples=120,variable=\t] ({3*cos(\t)},{2.2361*sin(\t)});
+  \draw[mms/line] (0.2813,2.9770)--(3.0938,-1.8944) node[right]{$l$};
+  \draw[mms/guide] (0.75,2.1651)--(0.75,0);
+  \draw[mms/guide] (2.625,-1.0825)--(2.625,0);
+  \node[mms/point] at (0.75,2.1651) {}; \node[above right] at (0.75,2.1651) {$P$};
+  \node[mms/point] at (2.625,-1.0825) {}; \node[right] at (2.625,-1.0825) {$Q$};
+  \node[mms/point] at (2,0) {}; \node[above right] at (2,0) {$F$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 第 2 题：Γ: x^2/16+y^2/4=1．取 k=-1/4，则 m^2=8k^2+2=5/2，m=sqrt(10)/2≈1.5811，
+% l: y=-x/4+sqrt(10)/2；(1+4k^2)x^2+8kmx+4m^2-16=0 即 5x^2-4sqrt(10)x-24=0，两根为
+% x=-4/sqrt(10)、12/sqrt(10)．记 u=1/sqrt(10)≈0.31623：
+% A(-4u,6u)=(-1.2649,1.8974)，B(12u,2u)=(3.7947,0.6325)，k_OA·k_OB=(6/-4)(2/12)=-1/4．
+% C=2A=(-8u,12u)=(-2.5298,3.7947)；λ=2/3 时 D=(3B+2C)/5=(4u,6u)=(1.2649,1.8974)，
+% 检验 x_D^2+4y_D^2=(16+144)/10=16．l 画在 x∈[-2.4,4.6]：y=2.1811、0.4311．
+\newcommand{\FigHwxiiiaB}{%
+\begin{tikzpicture}[x=0.6cm,y=0.6cm]
+  \fill[mms/face] (-1.2649,1.8974)--(1.2649,1.8974)--(3.7947,0.6325)--cycle;
+  \draw[mms/axis] (-4.6,0)--(5.0,0) node[right]{$x$};
+  \draw[mms/axis] (0,-2.5)--(0,4.4) node[above]{$y$};
+  \draw[mms/curve] plot[domain=0:360,samples=120,variable=\t] ({4*cos(\t)},{2*sin(\t)});
+  \draw[mms/line] (-2.4,2.1811) node[left]{$l$}--(4.6,0.4311);
+  \draw[mms/line] (0,0)--(-2.5298,3.7947);
+  \draw[mms/guide] (0,0)--(3.7947,0.6325);
+  \draw[mms/curve2] (3.7947,0.6325)--(-2.5298,3.7947);
+  \draw[mms/line] (-1.2649,1.8974)--(1.2649,1.8974);
+  \node[mms/point] at (-1.2649,1.8974) {}; \node[below left] at (-1.2649,1.8974) {$A$};
+  \node[mms/point] at (3.7947,0.6325) {}; \node[above right] at (3.7947,0.6325) {$B$};
+  \node[mms/point] at (-2.5298,3.7947) {}; \node[above left] at (-2.5298,3.7947) {$C$};
+  \node[mms/point] at (1.2649,1.8974) {}; \node[above right] at (1.2649,1.8974) {$D$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 第 3 题：Γ: x^2-y^2=1，l1: y=sqrt(2)x-1（t=-1），P(sqrt(2),1)=(1.4142,1)．
+% 取 n=1：l2: y=(sqrt(2)/2)x+1，x_K=sqrt(2)(n+1)=2sqrt(2)，K(2.8284,3)；
+% x^2-2sqrt(2)x-4=0，x=sqrt(2)±sqrt(6)：A(3.8637,3.7321)，B(-1.0353,0.2679)．
+% 检验：|KA||KB|=(3/2)|x_A-x_K||x_B-x_K|=(3/2)(1.0353)(3.8637)=6=6n^2=|KP|^2．
+% 双曲线用 (±cosh t, sinh t)；l1 画在 x∈[0.3,3.5]，l2 画在 x∈[-1.8,4.4]．
+\newcommand{\FigHwxiiiaC}{%
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+  \draw[mms/axis] (-2.7,0)--(4.8,0) node[right]{$x$};
+  \draw[mms/axis] (0,-1.7)--(0,4.5) node[above]{$y$};
+  \draw[mms/curve] plot[domain=-1.15:2.12,samples=80,variable=\t] ({cosh(\t)},{sinh(\t)});
+  \draw[mms/curve] plot[domain=-1.15:1.45,samples=80,variable=\t] ({-cosh(\t)},{sinh(\t)});
+  \draw[mms/guide] (0,0)--(2.4,1.6971);
+  \draw[mms/line] (0.3,-0.5757)--(3.5,3.9497);
+  \node[below right] at (0.3,-0.5757) {$l_1$};
+  \draw[mms/curve2] (-1.8,-0.2728)--(4.4,4.1113);
+  \node[left] at (-1.8,-0.2728) {$l_2$};
+  \node[mms/point] at (1.4142,1) {}; \node[below right] at (1.4142,1) {$P$};
+  \node[mms/point] at (2.8284,3) {}; \node[above left] at (2.8284,3) {$K$};
+  \node[mms/point] at (3.8637,3.7321) {}; \node[right] at (3.8637,3.7321) {$A$};
+  \node[mms/point] at (-1.0353,0.2679) {}; \node[above left] at (-1.0353,0.2679) {$B$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 第 4 题：y^2=4x，圆心 C(5,0)，取 r=3∈(2,4)．
+% 竖直切线 x=5±r：x=2（弦端点 y=±2sqrt(2)），x=8（弦端点 y=±4sqrt(2)），切点 (2,0)、(8,0)．
+% 斜切线：x_0=3，y_0^2=r^2-4=5，y_0=±sqrt(5)=±2.2361，m=y_0/2=±1.1180，n=3-2m^2=1/2；
+% x=1.1180y+0.5 画在 y∈[-1,5.5]：(-0.6180,-1)、(6.6492,5.5)；另一条关于 x 轴对称．
+% M(3,±2.2361)，CM 方向 (-2,±2.2361) 与 (m,1) 垂直．抛物线画 y∈[-6,6]．
+\newcommand{\FigHwxiiiaD}{%
+\begin{tikzpicture}[x=0.42cm,y=0.42cm]
+  \draw[mms/axis] (-1.2,0)--(10,0) node[right]{$x$};
+  \draw[mms/axis] (0,-6.6)--(0,6.8) node[above]{$y$};
+  \draw[mms/curve] plot[domain=-6:6,samples=80,variable=\t] ({\t*\t/4},{\t});
+  \draw[mms/curve2] (5,0) circle [radius=3];
+  \draw[mms/guide] (3,-6.2)--(3,6.2) node[above]{$x=3$};
+  \draw[mms/line] (2,-3.2)--(2,3.2);
+  \draw[mms/line] (8,-6.2)--(8,6.2);
+  \draw[mms/line] (-0.6180,-1)--(6.6492,5.5);
+  \draw[mms/line] (-0.6180,1)--(6.6492,-5.5);
+  \draw[mms/guide] (5,0)--(3,2.2361);
+  \node[mms/point] at (5,0) {}; \node[below right] at (5,0) {$C$};
+  \node[mms/point] at (3,2.2361) {}; \node[above left,xshift=2pt] at (3,2.2361) {$M$};
+  \node[mms/point] at (3,-2.2361) {};
+  \node[mms/point] at (2,0) {};
+  \node[mms/point] at (8,0) {};
+\end{tikzpicture}}
+
+% MMS1 第 5 题：Γ: x^2/4-y^2/5=1，F1(-3,0)，F2(3,0)，取 k=sqrt(2)，m=1/k=sqrt(2)/2．
+% 直线 x=my+3 代入 5x^2-4y^2=20：(5m^2-4)y^2+30my+25=0，即 -1.5y^2+21.2132y+25=0，
+% y=-1.0939（P'）或 y=15.2360（Q）；x=my+3：P'(2.2265,-1.0939)，Q(13.7735,15.2360)．
+% P=-P'=(-2.2265,1.0939)，PF1 的斜率 1.0939/0.7735=1.4142=k．
+% 检验面积 3|y_1-y_2|=3(16.3299)=48.990=20sqrt(6)．
+% 双曲线用 (±2cosh t, sqrt(5) sinh t)：右支 t∈[-0.8,2.66]，左支 t∈[-0.8,1.75]．
+\newcommand{\FigHwxiiiaE}{%
+\begin{tikzpicture}[x=0.3cm,y=0.3cm]
+  \fill[mms/face] (-2.2265,1.0939)--(13.7735,15.2360)--(3,0)--(-3,0)--cycle;
+  \draw[mms/axis] (-6.6,0)--(16,0) node[right]{$x$};
+  \draw[mms/axis] (0,-2.8)--(0,17) node[above]{$y$};
+  \draw[mms/curve] plot[domain=-0.8:2.66,samples=80,variable=\t] ({2*cosh(\t)},{2.2361*sinh(\t)});
+  \draw[mms/curve] plot[domain=-0.8:1.75,samples=80,variable=\t] ({-2*cosh(\t)},{2.2361*sinh(\t)});
+  \draw[mms/line] (1.8,-1.6971)--(14.3,15.9806);
+  \draw[mms/line] (-4,-1.4142)--(-2,1.4142);
+  \draw[mms/line] (-2.2265,1.0939)--(13.7735,15.2360);
+  \draw[mms/guide] (-2.2265,1.0939)--(2.2265,-1.0939);
+  \node[mms/point] at (-3,0) {}; \node[above left] at (-3,0) {$F_1$};
+  \node[mms/point] at (3,0) {}; \node[below right] at (3,0) {$F_2$};
+  \node[mms/point] at (-2.2265,1.0939) {};
+  \node at (-1.85,2.3) {$P$};
+  \node[mms/point] at (2.2265,-1.0939) {}; \node[below left] at (2.2265,-1.0939) {$P'$};
+  \node[mms/point] at (13.7735,15.2360) {}; \node[left] at (13.7735,15.2360) {$Q$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 第 6 题：Γ: x^2/4+y^2/3=1，F(-1,0)，取 k=1：AB: y=x+1，7x^2+8x-8=0，x=(-4±6sqrt(2))/7．
+% A(0.6408,1.6408)，B(-1.7837,-0.7837)；G(-4/7,3/7)=(-0.5714,0.4286)．
+% 垂直平分线 y=-x-1/7：D(-1/7,0)=(-0.1429,0)，E(0,-1/7)=(0,-0.1429)．
+% S_1=(1/2)(6/7)(3/7)=9/49，S_2=(1/2)(1/7)^2=1/98，S_1/S_2=18=9+9/k^2．
+% AB 画在 x∈[-2,0.85]，垂直平分线画在 x∈[-0.9,0.45]．
+\newcommand{\FigHwxiiiaF}{%
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+  \fill[mms/face] (-1,0)--(-0.5714,0.4286)--(-0.1429,0)--cycle;
+  \fill[fill=mmsMain!45] (0,0)--(-0.1429,0)--(0,-0.1429)--cycle;
+  \draw[mms/axis] (-2.4,0)--(2.5,0) node[right]{$x$};
+  \draw[mms/axis] (0,-2)--(0,2.1) node[above]{$y$};
+  \draw[mms/curve] plot[domain=0:360,samples=120,variable=\t] ({2*cos(\t)},{1.7321*sin(\t)});
+  \draw[mms/line] (-2,-1)--(0.85,1.85);
+  \draw[mms/curve2] (-0.9,0.7571)--(0.45,-0.5929);
+  \node[mms/point] at (0.6408,1.6408) {}; \node[above left] at (0.6408,1.6408) {$A$};
+  \node[mms/point] at (-1.7837,-0.7837) {}; \node[below right] at (-1.7837,-0.7837) {$B$};
+  \node[mms/point] at (-1,0) {}; \node[above left] at (-1,0) {$F$};
+  \node[mms/point] at (-0.5714,0.4286) {}; \node[above,yshift=2pt] at (-0.5714,0.4286) {$G$};
+  \node[mms/point] at (-0.1429,0) {}; \node[pin={[pin distance=10pt]below left:$D$}] at (-0.1429,0) {};
+  \node[mms/point] at (0,-0.1429) {}; \node[pin={[pin distance=12pt]right:$E$}] at (0,-0.1429) {};
+  \node[above right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% ===================== MMS2 =====================
+
+% MMS2 第 1 题：C: x^2=-8y，F(0,-2)，k=-1：AB: y=-x-2，x^2-8x-16=0，x=4±4sqrt(2)．
+% A(9.6569,-11.6569)，B(-1.6569,-0.3431)；两切线交于 M(4,2)（在准线 y=2 上），
+% AB 中点横坐标 4．切线 MA 画在 M+s(A-M)，s∈[-0.08,1.06]：(3.5474,3.0926)、(9.9963,-12.4763)；
+% 切线 MB 画在 s∈[-0.15,1.25]：(4.8485,2.3515)、(-3.0711,-0.9289)．抛物线画 x∈[-3.2,10]．
+\newcommand{\FigHwxiiibA}{%
+\begin{tikzpicture}[x=0.32cm,y=0.32cm]
+  \draw[mms/axis] (-4,0)--(11.6,0) node[right]{$x$};
+  \draw[mms/axis] (0,-13)--(0,3.8) node[above]{$y$};
+  \draw[mms/curve] plot[domain=-3.2:10,samples=80,variable=\t] ({\t},{-\t*\t/8});
+  \draw[mms/guide] (-3.8,2)--(11,2) node[above]{$y=2$};
+  \draw[mms/line] (-2.5,0.5)--(10.4,-12.4);
+  \draw[mms/curve2] (3.5474,3.0926)--(9.9963,-12.4763);
+  \draw[mms/curve2] (4.8485,2.3515)--(-3.0711,-0.9289);
+  \draw[mms/guide] (4,2)--(4,-6);
+  \node[mms/point] at (4,-6) {};
+  \node[mms/point] at (9.6569,-11.6569) {}; \node[left] at (9.6569,-11.6569) {$A$};
+  \node[mms/point] at (-1.6569,-0.3431) {}; \node[below left] at (-1.6569,-0.3431) {$B$};
+  \node[mms/point] at (4,2) {}; \node[above right] at (4,2) {$M$};
+  \node[mms/point] at (0,-2) {}; \node[left] at (0,-2) {$F$};
+\end{tikzpicture}}
+
+% MMS2 第 2 题：Γ: x^2/4+y^2=1，取 t=1，P(1.2,0.8)（1.44/4+0.64=1），M(-1,0)，N(1,0)．
+% PM: x=sy-1，s=(1.2+1)/0.8=2.75，y_P y_A=(t^2-4)/(s^2+4)=-3/11.5625，y_A=-12/37，
+% A(-70/37,-12/37)=(-1.8919,-0.3243)；PN: x=s'y+1，s'=0.25，y_B=-12/13，B(10/13,-12/13)=(0.7692,-0.9231)．
+% |PM|/|MA|=0.8/(12/37)=37/15=(t^2+2tx_0+4)/3，|PN|/|NB|=13/15=(t^2-2tx_0+4)/3．
+% 直线 PA 画在 P+s(A-P)，s∈[-0.1,1.08]：(1.5092,0.9124)、(-2.1393,-0.4142)；
+% 直线 PB 画在 s∈[-0.1,1.1]：(1.2431,0.9723)、(0.7261,-1.0954)．
+\newcommand{\FigHwxiiibB}{%
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+  \draw[mms/axis] (-2.4,0)--(2.5,0) node[right]{$x$};
+  \draw[mms/axis] (0,-1.3)--(0,1.35) node[above]{$y$};
+  \draw[mms/curve] plot[domain=0:360,samples=120,variable=\t] ({2*cos(\t)},{sin(\t)});
+  \draw[mms/line] (1.5092,0.9124)--(-2.1393,-0.4142);
+  \draw[mms/curve2] (1.2431,0.9723)--(0.7261,-1.0954);
+  \draw[mms/guide] (1.2,0.8)--(1.2,0);
+  \draw[mms/guide] (-1.8919,-0.3243)--(-1.8919,0);
+  \node[mms/point] at (1.2,0.8) {}; \node[above right] at (1.2,0.8) {$P$};
+  \node[mms/point] at (-1,0) {}; \node[above] at (-1,0) {$M$};
+  \node[mms/point] at (1,0) {}; \node[below right] at (1,0) {$N$};
+  \node[mms/point] at (-1.8919,-0.3243) {}; \node[below] at (-1.8919,-0.3243) {$A$};
+  \node[mms/point] at (0.7692,-0.9231) {}; \node[below left] at (0.7692,-0.9231) {$B$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 第 3 题：C: x^2/4+y^2/2=1，圆 O 的半径 r=2/sqrt(3)=1.1547．
+% 取切点 T=r(cos30°,sin30°)=(1,0.5774)，切线 (sqrt(3)/2)x+y/2=r，方向 (-0.5,0.8660)．
+% 与椭圆的交点 A(0.5481,1.3601)，B(1.7376,-0.7002)，x_Ax_B+y_Ay_B=0.9524-0.9524=0．
+% 切线画在 A 外延伸 0.3、B 外延伸 0.15：(0.3981,1.6199)、(1.8126,-0.8301)．
+% 直角记号：OA、OB 的单位向量 (0.3738,0.9275)、(0.9275,-0.3738)，边长 0.2．
+\newcommand{\FigHwxiiibC}{%
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+  \draw[mms/axis] (-2.5,0)--(2.65,0) node[right]{$x$};
+  \draw[mms/axis] (0,-1.7)--(0,1.95) node[above]{$y$};
+  \draw[mms/curve] plot[domain=0:360,samples=120,variable=\t] ({2*cos(\t)},{1.4142*sin(\t)});
+  \draw[mms/curve2] (0,0) circle [radius=1.1547];
+  \draw[mms/line] (0.3981,1.6199)--(1.8126,-0.8301);
+  \draw[mms/guide] (0,0)--(1,0.5774);
+  \draw[mms/line] (0,0)--(0.5481,1.3601);
+  \draw[mms/line] (0,0)--(1.7376,-0.7002);
+  \draw[mms/line] (0.0748,0.1855)--(0.2603,0.1107)--(0.1855,-0.0748);
+  \node[mms/point] at (1,0.5774) {};
+  \node[mms/point] at (0.5481,1.3601) {}; \node[above right] at (0.5481,1.3601) {$A$};
+  \node[mms/point] at (1.7376,-0.7002) {}; \node[right] at (1.7376,-0.7002) {$B$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 第 4 题：Γ: y^2=4x，F(1,0)，m=1：l: x=y+1，y^2-4y-4=0，y=2±2sqrt(2)．
+% A(5.8284,4.8284)，B(0.1716,-0.8284)，中点 D(3,2)，|AB|=8．
+% 垂直平分线 x=-y+5，y^2+4y-20=0，y=-2±2sqrt(6)：M(2.1010,2.8990)，N(11.8990,-6.8990)．
+% MN 中点 E(7,-2)，|MN|^2=192，半径 4sqrt(3)=6.9282；|EA|^2=1.1716^2+6.8284^2=48=|ED|^2+|DA|^2=32+16．
+% l 画在 y∈[-1.8,5.8]，垂直平分线画在 y∈[-7.6,3.6]，抛物线画 y∈[-7.7,5.6]．
+\newcommand{\FigHwxiiibD}{%
+\begin{tikzpicture}[x=0.36cm,y=0.36cm]
+  \draw[mms/axis] (-1.2,0)--(15.6,0) node[right]{$x$};
+  \draw[mms/axis] (0,-9.4)--(0,6.2) node[above]{$y$};
+  \draw[mms/curve] plot[domain=-7.7:5.6,samples=80,variable=\t] ({\t*\t/4},{\t});
+  \draw[mms/curve2] (7,-2) circle [radius=6.9282];
+  \draw[mms/line] (-0.8,-1.8)--(6.8,5.8) node[right]{$l$};
+  \draw[mms/line] (1.4,3.6)--(12.6,-7.6);
+  \draw[mms/guide] (7,-2)--(5.8284,4.8284);
+  \node[mms/point] at (5.8284,4.8284) {}; \node[above left] at (5.8284,4.8284) {$A$};
+  \node[mms/point] at (0.1716,-0.8284) {}; \node[left] at (0.1716,-0.8284) {$B$};
+  \node[mms/point] at (3,2) {}; \node[right] at (3,2) {$D$};
+  \node[mms/point] at (2.1010,2.8990) {}; \node[above left] at (2.1010,2.8990) {$M$};
+  \node[mms/point] at (11.8990,-6.8990) {}; \node[right] at (11.8990,-6.8990) {$N$};
+  \node[mms/point] at (7,-2) {}; \node[below] at (7,-2) {$E$};
+  \node[mms/point] at (1,0) {}; \node[below right] at (1,0) {$F$};
+\end{tikzpicture}}
+
+% MMS2 第 6 题：C: x^2/9+y^2/8=1，F1(-1,0)，取 k=1∈(0,2sqrt(2))：l: y=x+1，P(0,1)．
+% 17x^2+18x-63=0，x=(-9±24sqrt(2))/17：G(1.4671,2.4671)，H(-2.5259,-1.5259)．
+% S_1=|y_G-y_H|/2=1.9965，S_2=1/2，S_1/S_2=3.9930∈(9/5,6)．
+% 椭圆用 (3cos t, 2sqrt(2) sin t)；l 画在 x∈[-2.9,1.9]．
+\newcommand{\FigHwxiiibE}{%
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+  \fill[mms/face] (0,0)--(1.4671,2.4671)--(-2.5259,-1.5259)--cycle;
+  \fill[fill=mmsMain!35] (0,0)--(-1,0)--(0,1)--cycle;
+  \draw[mms/axis] (-3.7,0)--(3.8,0) node[right]{$x$};
+  \draw[mms/axis] (0,-3.3)--(0,3.5) node[above]{$y$};
+  \draw[mms/curve] plot[domain=0:360,samples=120,variable=\t] ({3*cos(\t)},{2.8284*sin(\t)});
+  \draw[mms/line] (-2.9,-1.9)--(1.9,2.9) node[right]{$l$};
+  \draw[mms/line] (0,0)--(1.4671,2.4671);
+  \draw[mms/line] (0,0)--(-2.5259,-1.5259);
+  \node[mms/point] at (1.4671,2.4671) {}; \node[above left,yshift=2.5pt] at (1.4671,2.4671) {$G$};
+  \node[mms/point] at (-2.5259,-1.5259) {}; \node[below right] at (-2.5259,-1.5259) {$H$};
+  \node[mms/point] at (-1,0) {}; \node[above left] at (-1,0) {$F_1$};
+  \node[mms/point] at (0,1) {}; \node[left] at (0,1) {$P$};
+  \node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+

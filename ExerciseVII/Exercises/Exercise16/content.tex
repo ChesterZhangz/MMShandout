@@ -1,0 +1,253 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 16：向量分解与等和线（对应 2026Fall 第七课“平面向量的线性表示”的上海卷考点）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{16}
+\label{ex:16}
+
+对应秋季讲义第七课中平面向量的线性表示，处理分解系数的计算与系数和的范围，核心方法有二：
+\begin{points}
+  \item 将分解式与适当的向量作数量积，化为系数的方程；
+  \item 系数和为定值的点组成一族平行直线（等和线），平移等和线得到系数和的范围．
+\end{points}
+
+\begin{axiom}[向量的坐标与共线]\label{ax:ev16:coordinates}%
+  设 $\overrightarrow{a}=\left(x_1,y_1\right)$，$\overrightarrow{b}=\left(x_2,y_2\right)$（定义~\ref{def:foundation:vector-operations}），$\lambda\in\R$，$A\left(x_A,y_A\right)$、$B\left(x_B,y_B\right)$，$O$ 为任意一点，则
+  \begin{points}
+    \item $\overrightarrow{a}+\overrightarrow{b}=\left(x_1+x_2,y_1+y_2\right)$，$\lambda\overrightarrow{a}=\left(\lambda x_1,\lambda y_1\right)$，$\overrightarrow{AB}=\left(x_B-x_A,y_B-y_A\right)$，$\overrightarrow{a}\cdot\overrightarrow{b}=x_1x_2+y_1y_2$，两个向量相等当且仅当坐标相同；数量积满足交换律、数乘结合律与分配律，$\left\lvert\overrightarrow{a}\right\rvert^2=\overrightarrow{a}\cdot\overrightarrow{a}=x_1^2+y_1^2$；
+    \item 若 $\overrightarrow{a}\neq\overrightarrow{0}$，则 $\overrightarrow{a}$ 与 $\overrightarrow{b}$ 共线当且仅当存在实数 $k$ 使 $\overrightarrow{b}=k\overrightarrow{a}$；
+    \item 若 $A\neq B$，则点 $P$ 在直线 $AB$（线段 $AB$）上当且仅当存在 $t\in\R$（$t\in\left[0,1\right]$）使 $\overrightarrow{OP}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$．
+  \end{points}
+\end{axiom}
+
+
+% 题源ID：EVII-16-E01；类别：原创；数学来源：经典方法（以数量积确定分解系数）；精确路径：Exercises/Exercise16/content.tex；题号：例1；范围：外心到两边的垂足为两边的中点，分解式与两个基向量分别作数量积，得到系数的二元一次方程组．教学功能：示范由度量条件（距离、垂直、数量积）求分解系数的方法，支撑第1、6题．
+\begin{example}[][0pt][{\begin{minipage}[t]{5.4cm}\EVFigXIVExCircumcenter\end{minipage}}]
+%
+在 $\triangle ABC$ 中，$AB=2$，$AC=3$，$\angle BAC=\dfrac\pi3$，$O$ 为 $\triangle ABC$ 的外心．设 $\overrightarrow{AO}=\lambda\overrightarrow{AB}+\mu\overrightarrow{AC}$，求 $\lambda,\mu$\mbox{（如图~\ref{fig:ev16:ex-circumcenter}）}．
+\end{example}
+\begin{analysis}
+外心在边的垂直平分线上，$\overrightarrow{AO}$ 与边向量的数量积只与边的中点有关，不必求出外心的位置．
+\end{analysis}
+\begin{solution}
+由平面向量基本定理（$\overrightarrow{AB},\overrightarrow{AC}$ 不共线），$\lambda,\mu$ 存在且唯一．设 $M$ 为 $AB$ 的中点，$O$ 在 $AB$ 的垂直平分线上，$\overrightarrow{MO}\cdot\overrightarrow{AB}=0$，由公理~\ref{ax:ev16:coordinates}（1），$\overrightarrow{AO}\cdot\overrightarrow{AB}=\left(\overrightarrow{AM}+\overrightarrow{MO}\right)\cdot\overrightarrow{AB}=\dfrac12AB^2=2$；交换 $B$、$C$ 的地位，同理 $\overrightarrow{AO}\cdot\overrightarrow{AC}=\dfrac92$，又 $\overrightarrow{AB}\cdot\overrightarrow{AC}=3$．分解式与 $\overrightarrow{AB}$、$\overrightarrow{AC}$ 分别作数量积，得 $4\lambda+3\mu=2$，$3\lambda+9\mu=\dfrac92$，解得 $\lambda=\dfrac16$，$\mu=\dfrac49$．
+\end{solution}
+
+% 题源ID：EVII-16-E02；类别：原创；数学来源：高中常见的等和线问题（正六边形）；精确路径：Exercises/Exercise16/content.tex；题号：例2；范围：取与 BF 垂直的向量作数量积，把系数和化为点的坐标的一次式，再由三角形区域上一次式的最值确定范围．教学功能：示范等和线求系数和的范围，并指出分别求两个系数的范围再相加的错误，支撑第3、6题．
+\begin{example}[][0pt][{\begin{minipage}[t]{3.6cm}\EVFigXIVExLevel\end{minipage}}]
+%
+正六边形 $ABCDEF$ 的边长为 $1$，点 $P$ 在 $\triangle CDE$ 的内部或边界上，$\overrightarrow{AP}=\lambda\overrightarrow{AB}+\mu\overrightarrow{AF}$．求 $\lambda+\mu$ 的取值范围\mbox{（如图~\ref{fig:ev16:ex-level}）}．
+\end{example}
+\begin{analysis}
+点 $P$ 沿 $\overrightarrow{BF}=\overrightarrow{AF}-\overrightarrow{AB}$ 的方向平移时，$\lambda$ 减少的量等于 $\mu$ 增加的量，$\lambda+\mu$ 不变，所以系数和相等的点在平行于 $BF$ 的直线上．取与 $BF$ 垂直的向量 $\overrightarrow{n}$，使 $\overrightarrow{n}\cdot\overrightarrow{AB}=\overrightarrow{n}\cdot\overrightarrow{AF}=1$，与分解式作数量积即得 $\lambda+\mu$，它是 $P$ 的坐标的一次式．
+
+分别求出 $\lambda$、$\mu$ 的范围再相加是常见的错误：在 $\triangle CDE$ 上，$\lambda$ 与 $\mu$ 的最小值都是 $1$，但分别在 $E$、$C$ 处取到，相加所得的下界 $2$ 取不到．
+\end{analysis}
+\begin{solution}
+以 $A$ 为原点、$\overrightarrow{AB}$ 的方向为 $x$ 轴的正方向建立平面直角坐标系，则 $C\left(\dfrac32,\dfrac{\sqrt3}2\right)$，$D\left(1,\sqrt3\right)$，$E\left(0,\sqrt3\right)$，$\overrightarrow{AB}=\left(1,0\right)$，$\overrightarrow{AF}=\left(-\dfrac12,\dfrac{\sqrt3}2\right)$．$\overrightarrow{AB},\overrightarrow{AF}$ 不共线，由平面向量基本定理，$\lambda,\mu$ 由 $P$ 唯一确定．取 $\overrightarrow{n}=\left(1,\sqrt3\right)$，则 $\overrightarrow{n}\cdot\overrightarrow{AB}=\overrightarrow{n}\cdot\overrightarrow{AF}=1$．
+
+对平面内的点 $X$，令 $f\left(X\right)=\overrightarrow{n}\cdot\overrightarrow{AX}$（从平面内的点到实数的映射，定义~\ref{def:foundation:maps}）．由公理~\ref{ax:ev16:coordinates}（1），分解式两边与 $\overrightarrow{n}$ 作数量积，得 $\lambda+\mu=f\left(P\right)$；而 $f\left(C\right)=f\left(E\right)=3$，$f\left(D\right)=4$．同样由数量积的运算律，若 $\overrightarrow{AX}=\left(1-t\right)\overrightarrow{AY}+t\overrightarrow{AZ}$，则 $f\left(X\right)=\left(1-t\right)f\left(Y\right)+tf\left(Z\right)$．
+\begin{branches}
+  \item[$P\neq D$ 时：]射线 $DP$ 与对边 $CE$ 交于一点 $Q$，且 $P$ 在线段 $DQ$ 上．由公理~\ref{ax:ev16:coordinates}（3），$f\left(Q\right)=3$，且存在 $t\in\left[0,1\right]$ 使 $f\left(P\right)=\left(1-t\right)f\left(D\right)+tf\left(Q\right)=4-t$，故 $3\leq\lambda+\mu\leq4$；
+  \item[$P=D$ 时：]$\lambda+\mu=4$．
+\end{branches}
+
+反之，$P$ 取遍线段 $DC$ 时，$f\left(P\right)=4-t$ 取遍 $\left[3,4\right]$．所以 $\lambda+\mu$ 的取值范围为 $\left[3,4\right]$．
+\end{solution}
+% 题源ID：EVII-16-P01；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2022年普通高等学校招生全国统一考试 上海数学试卷.pdf（第2页）；题号：T11；范围：保留原题，仅统一符号和排版．教学功能：以两个互相垂直的等长向量为基分解第三个向量，系数由数量积确定．
+\difficulty{2}
+\begin{exercise}[2022上海高考·T11]
+已知平面向量 $\overrightarrow{a}$、$\overrightarrow{b}$、$\overrightarrow{c}$ 满足：$\left\lvert\overrightarrow{a}\right\rvert=\left\lvert\overrightarrow{b}\right\rvert=\left\lvert\overrightarrow{c}\right\rvert=\lambda$（$\lambda>0$），$\overrightarrow{a}\cdot\overrightarrow{b}=0$，$\overrightarrow{a}\cdot\overrightarrow{c}=2$，$\overrightarrow{b}\cdot\overrightarrow{c}=1$，则 $\lambda=$\blank[3em]{$\sqrt[4]5$}．
+\end{exercise}
+\begin{hint}
+仿照例1，设 $\overrightarrow{c}=x\overrightarrow{a}+y\overrightarrow{b}$，两边分别与 $\overrightarrow{a}$、$\overrightarrow{b}$ 作数量积求出 $x,y$，再计算 $\overrightarrow{c}\cdot\overrightarrow{c}$；也可以 $\overrightarrow{a}$ 的方向为 $x$ 轴的正方向建立坐标系．
+\end{hint}
+\begin{solution}
+以 $\overrightarrow{a}$ 的方向为 $x$ 轴的正方向建立平面直角坐标系，则 $\overrightarrow{a}=\left(\lambda,0\right)$．设 $\overrightarrow{b}=\left(p,q\right)$，由 $\overrightarrow{a}\cdot\overrightarrow{b}=\lambda p=0$ 得 $p=0$，又 $\left\lvert\overrightarrow{b}\right\rvert=\lambda$，故 $q=\pm\lambda$，$q^2=\lambda^2$．
+
+设 $\overrightarrow{c}=\left(u,v\right)$，由公理~\ref{ax:ev16:coordinates}（1），$\lambda u=2$，$qv=1$，故 $u^2=\dfrac4{\lambda^2}$，$v^2=\dfrac1{q^2}=\dfrac1{\lambda^2}$．
+
+由公理~\ref{ax:ev16:coordinates}（1），$\left\lvert\overrightarrow{c}\right\rvert^2=u^2+v^2$，又 $\left\lvert\overrightarrow{c}\right\rvert=\lambda$，故 $\dfrac4{\lambda^2}+\dfrac1{\lambda^2}=\lambda^2$，即 $\lambda^4=5$，又 $\lambda>0$，所以 $\lambda=\sqrt[4]5$．
+\end{solution}
+\begin{remark}
+这一计算即 $\overrightarrow{c}=\dfrac{2}{\lambda^2}\overrightarrow{a}+\dfrac{1}{\lambda^2}\overrightarrow{b}$：以两个互相垂直的等长向量为基时，分解的系数等于数量积除以 $\lambda^2$，再由勾股关系 $\left\lvert\overrightarrow{c}\right\rvert^2=\dfrac{2^2+1^2}{\lambda^2}$ 得到 $\lambda$ 满足的方程．这正是例1的方法：分解式与基向量作数量积．分解的存在与唯一即教材中的平面向量基本定理，第~\ref{task:ev16:basis}~题给出它的坐标证明．
+\end{remark}
+
+% 题源ID：EVII-16-P04；类别：原创；数学来源：经典结论（共线的坐标判别式、平面向量基本定理）；精确路径：Exercises/Exercise16/content.tex；题号：第4题；范围：第五轮改为引导式两问：(a) 先证明数乘与 D=0 的关系并给出倍数 k=x2/x1，由此证明共线的坐标判别式（\ref{ex:18}、\ref{ex:19}节引用定理（1））；(b) 以加减消元法证明坐标方程组的解至多一组，再代回验证，得到分解的存在与唯一．
+\needlines{25}
+\begin{theorem}[共线的坐标判别式与平面向量基本定理]\label{thm:ev16:basis}%
+  设 $\overrightarrow{a}=\left(x_1,y_1\right)$，$\overrightarrow{b}=\left(x_2,y_2\right)$，则
+  \begin{points}
+    \item $\overrightarrow{a}$ 与 $\overrightarrow{b}$ 共线当且仅当 $x_1y_2-x_2y_1=0$；
+    \item 若 $\overrightarrow{a},\overrightarrow{b}$ 不共线，则对任意平面向量 $\overrightarrow{c}$，存在唯一的有序实数对 $\left(\lambda,\mu\right)$（定义~\ref{def:foundation:tuples}），使 $\overrightarrow{c}=\lambda\overrightarrow{a}+\mu\overrightarrow{b}$．
+  \end{points}
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev16:basis}%
+设 $\overrightarrow{a}=\left(x_1,y_1\right)$，$\overrightarrow{b}=\left(x_2,y_2\right)$，$\overrightarrow{c}=\left(x_3,y_3\right)$，记 $D=x_1y_2-x_2y_1$．
+
+\begin{parts}
+  \item
+  证明：若 $\overrightarrow{b}=k\overrightarrow{a}$，则 $D=0$；若 $D=0$ 且 $x_1\neq0$，则 $\overrightarrow{b}=\dfrac{x_2}{x_1}\overrightarrow{a}$．并由此证明定理~\ref{thm:ev16:basis}（1）．
+  \answerspace{20}
+
+  \needlines{19}
+  \item
+  设 $\overrightarrow{a},\overrightarrow{b}$ 不共线．证明：若实数 $\lambda,\mu$ 满足 $\overrightarrow{c}=\lambda\overrightarrow{a}+\mu\overrightarrow{b}$，则 $\lambda D=x_3y_2-x_2y_3$，$\mu D=x_1y_3-x_3y_1$；再验证由这两式确定的 $\lambda,\mu$ 满足 $\overrightarrow{c}=\lambda\overrightarrow{a}+\mu\overrightarrow{b}$，从而证明定理~\ref{thm:ev16:basis}（2）．
+  \answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 由公理~\ref{ax:ev16:coordinates}（1）写出 $\overrightarrow{b}=k\overrightarrow{a}$ 的坐标形式；证明（1）时分 $\overrightarrow{a}=\overrightarrow{0}$；$\overrightarrow{a}\neq\overrightarrow{0}$ 且 $x_1\neq0$；$\overrightarrow{a}\neq\overrightarrow{0}$ 且 $x_1=0$ 三种情形，并利用公理~\ref{ax:ev16:coordinates}（2）．
+  \item 由第（1）问得 $D\neq0$；两个坐标方程分别乘以 $y_2$、$x_2$ 后相减消去 $\mu$，交换 $\lambda,\mu$ 的地位，同理消去 $\lambda$，所得两式说明解至多一组，再代回验证．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 若 $\overrightarrow{b}=k\overrightarrow{a}$，由公理~\ref{ax:ev16:coordinates}（1），$x_2=kx_1$，$y_2=ky_1$，故 $D=x_1\cdot ky_1-kx_1\cdot y_1=0$．若 $D=0$ 且 $x_1\neq0$，令 $k=\dfrac{x_2}{x_1}$，则 $kx_1=x_2$，$ky_1=\dfrac{x_2y_1}{x_1}=\dfrac{x_1y_2}{x_1}=y_2$，由公理~\ref{ax:ev16:coordinates}（1），$\overrightarrow{b}=k\overrightarrow{a}$．
+
+  下面证明定理~\ref{thm:ev16:basis}（1），分三种情形．
+  \begin{branches}
+    \item[$\overrightarrow{a}=\overrightarrow{0}$ 时：]零向量与任意向量共线（定义~\ref{def:vector:parallel-coplanar}），且 $D=0$，结论成立．
+    \item[$\overrightarrow{a}\neq\overrightarrow{0}$，$x_1\neq0$ 时：]若二者共线，由公理~\ref{ax:ev16:coordinates}（2），存在 $k$ 使 $\overrightarrow{b}=k\overrightarrow{a}$，由前一结论 $D=0$；反之，若 $D=0$，则 $\overrightarrow{b}=\dfrac{x_2}{x_1}\overrightarrow{a}$，由公理~\ref{ax:ev16:coordinates}（2），二者共线．
+    \item[$\overrightarrow{a}\neq\overrightarrow{0}$，$x_1=0$ 时：]$y_1\neq0$，必要性同上；若 $D=-x_2y_1=0$，则 $x_2=0$，令 $k=\dfrac{y_2}{y_1}$，有 $kx_1=0=x_2$，$ky_1=y_2$，故 $\overrightarrow{b}=k\overrightarrow{a}$，二者共线．
+  \end{branches}
+  \item 由第（1）问与 $\overrightarrow{a},\overrightarrow{b}$ 不共线，$D\neq0$．
+
+  由公理~\ref{ax:ev16:coordinates}（1），$\overrightarrow{c}=\lambda\overrightarrow{a}+\mu\overrightarrow{b}$ 即 $\lambda x_1+\mu x_2=x_3$，$\lambda y_1+\mu y_2=y_3$．前式乘以 $y_2$ 减去后式乘以 $x_2$，得 $\lambda D=x_3y_2-x_2y_3$；后式乘以 $x_1$ 减去前式乘以 $y_1$，得 $\mu D=x_1y_3-x_3y_1$．由 $D\neq0$，满足要求的有序实数对 $\left(\lambda,\mu\right)$ 至多一个．
+
+  反之，取 $\lambda=\dfrac{x_3y_2-x_2y_3}D$，$\mu=\dfrac{x_1y_3-x_3y_1}D$，则
+  $$
+    \lambda x_1+\mu x_2=\dfrac{x_1x_3y_2-x_1x_2y_3+x_1x_2y_3-x_2x_3y_1}D=x_3,
+  $$
+  交换横、纵坐标的地位，同理 $\lambda y_1+\mu y_2=y_3$，即 $\overrightarrow{c}=\lambda\overrightarrow{a}+\mu\overrightarrow{b}$．所以这样的有序实数对存在且唯一，定理~\ref{thm:ev16:basis}（2）成立．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（1）问将共线化为一个坐标等式，后面判断三点共线、两直线平行时都可使用．分解的存在与唯一归结为一个二元一次方程组有唯一解，$D\neq0$ 正是这一条件．例1中设出系数后作数量积，所得方程组有唯一解，也是同一道理．若 $\overrightarrow{a},\overrightarrow{b}$ 共线，例如 $\overrightarrow{a}=\left(1,0\right)$，$\overrightarrow{b}=\left(2,0\right)$，则 $\left(0,1\right)$ 不能表示，所以不共线的条件不能删去．
+\end{remark}
+
+% 题源ID：EVII-16-P05；类别：原创；数学来源：经典结论，应用取自高中常见的系数最值问题；精确路径：Exercises/Exercise16/content.tex；题号：第5题；范围：第五轮改为引导式三问：(a) 由分解唯一比较系数（关键一步单列）；(b) 由公理~ax:ev16:coordinates（3）与 (a) 证明三点共线的系数判据；(c) 用均值不等式求系数式的最小值与取到时的位置．
+\needlines{17}
+\begin{theorem}[三点共线的系数判据]\label{thm:ev16:collinear}%
+  设 $\overrightarrow{OA},\overrightarrow{OB}$ 不共线，$\overrightarrow{OP}=\lambda\overrightarrow{OA}+\mu\overrightarrow{OB}$，则点 $P$ 在直线 $AB$ 上当且仅当 $\lambda+\mu=1$；$P$ 在线段 $AB$ 上当且仅当 $\lambda+\mu=1$，且 $\lambda\geq0$，$\mu\geq0$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev16:collinear}%
+设 $\overrightarrow{OA},\overrightarrow{OB}$ 不共线，$\overrightarrow{OP}=\lambda\overrightarrow{OA}+\mu\overrightarrow{OB}$．
+
+\begin{parts}
+  \item
+  证明 $A\neq B$；并证明：若实数 $t$ 满足 $\overrightarrow{OP}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$，则 $\lambda=1-t$，$\mu=t$．
+  \answerspace{9}
+
+  \needlines{11}
+  \item
+  由公理~\ref{ax:ev16:coordinates}（3）与第（1）问，证明定理~\ref{thm:ev16:collinear}．
+  \answerspace{14}
+
+  \needlines{16}
+  \item
+  设 $P$ 在线段 $AB$ 上且不与 $A,B$ 重合．求 $\dfrac1\lambda+\dfrac4\mu$ 的最小值，以及取到最小值时 $\dfrac{AP}{PB}$ 的值．
+  \answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $A=B$ 时 $\overrightarrow{OA}=\overrightarrow{OB}$；比较系数时利用定理~\ref{thm:ev16:basis}（2）中的唯一性．
+  \item 直线 $AB$ 上的点对应实数 $t$，由第（1）问求 $\lambda+\mu$；充分性取 $t=\mu$；线段的情形考虑 $t\in\left[0,1\right]$．
+  \item 由第（2）问得到 $\lambda,\mu$ 满足的条件；将所求式乘以 $\lambda+\mu$，再利用均值不等式，并说明等号能够取到．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 若 $A=B$，则 $\overrightarrow{OA}=\overrightarrow{OB}$，二者共线，矛盾；故 $A\neq B$．
+
+  由已知，$\lambda\overrightarrow{OA}+\mu\overrightarrow{OB}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$．$\overrightarrow{OA},\overrightarrow{OB}$ 不共线，由定理~\ref{thm:ev16:basis}（2）中的唯一性，$\lambda=1-t$，$\mu=t$．
+  \item 由第（1）问 $A\neq B$ 与公理~\ref{ax:ev16:coordinates}（3），$P$ 在直线 $AB$ 上当且仅当存在 $t\in\R$ 使 $\overrightarrow{OP}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$．
+
+  若 $P$ 在直线 $AB$ 上，由第（1）问，$\lambda+\mu=\left(1-t\right)+t=1$．反之，若 $\lambda+\mu=1$，取 $t=\mu$，则 $1-t=\lambda$，$\overrightarrow{OP}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$，$P$ 在直线 $AB$ 上．
+
+  由公理~\ref{ax:ev16:coordinates}（3），$P$ 在线段 $AB$ 上当且仅当 $\overrightarrow{OP}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$ 中的 $t$ 可取在 $\left[0,1\right]$ 中；由第（1）问，这样的 $t$ 只能是 $\mu$．所以 $P$ 在线段 $AB$ 上当且仅当 $\lambda+\mu=1$ 且 $\mu\in\left[0,1\right]$，在 $\lambda+\mu=1$ 时这等价于 $\lambda\geq0$ 且 $\mu\geq0$．
+  \item 最小值为 $9$，此时 $\dfrac{AP}{PB}=2$．
+
+  由第（2）问，$\lambda+\mu=1$，$\lambda,\mu\geq0$；若 $\mu=0$，则 $\lambda=1$，$\overrightarrow{OP}=\overrightarrow{OA}$，$P=A$；交换 $A$、$B$ 的地位，同理 $\lambda\neq0$，故 $\lambda,\mu>0$．
+
+  $\dfrac1\lambda+\dfrac4\mu=\left(\dfrac1\lambda+\dfrac4\mu\right)\left(\lambda+\mu\right)=5+\dfrac\mu\lambda+\dfrac{4\lambda}\mu$．
+
+  由定理~\ref{thm:ev08:am-gm}（$n=2$），$4=\dfrac\mu\lambda\cdot\dfrac{4\lambda}\mu\leq\left(\dfrac12\left(\dfrac\mu\lambda+\dfrac{4\lambda}\mu\right)\right)^2$，由定理~\ref{thm:ev01:square-order}，$\dfrac\mu\lambda+\dfrac{4\lambda}\mu\geq4$，等号当且仅当 $\dfrac\mu\lambda=\dfrac{4\lambda}\mu$，即 $\mu=2\lambda$．
+
+  所以 $\dfrac1\lambda+\dfrac4\mu\geq9$，等号当且仅当 $\lambda=\dfrac13$，$\mu=\dfrac23$；由定理~\ref{thm:ev16:collinear}，这样的 $P$ 在线段 $AB$ 上且不是 $A,B$，最小值取到．
+
+  此时 $\overrightarrow{AP}=\overrightarrow{OP}-\overrightarrow{OA}=\dfrac23\overrightarrow{AB}$，$\overrightarrow{PB}=\dfrac13\overrightarrow{AB}$，$\dfrac{AP}{PB}=2$．
+\end{parts}
+\end{solution}
+\begin{remark}
+定理~\ref{thm:ev16:collinear}将三点共线化为系数和为 $1$，它依赖于分解的唯一性：同一个点的系数只有一组，第（1）问正是这一步．第（3）问是上海卷常见的题型，条件 $\lambda+\mu=1$ 由几何位置得到，再与\ref{ex:08}节的均值不等式结合；取等时须回到图形，说明对应的点确在线段内部．
+\end{remark}
+
+% 题源ID：EVII-16-P06；类别：原创；数学来源：高中常用的等和线结论；精确路径：Exercises/Exercise16/content.tex；题号：第6题；范围：第五轮改为引导式三问：(a) 以 OA'=kOA、OB'=kOB 为新基改写分解式；(b) 由 (a) 与定理~thm:ev16:collinear 证明等和线定理；(c) 由 OP·OP=1 化为系数的二次关系，求系数和的最大值并证明取到最大值的点唯一．夹角条件直接给为数量积；删去塞瓦定理一题．
+\needlines{21}
+\begin{theorem}[等和线]\label{thm:ev16:level}%
+  \sidefigure[3.4cm]{\EVFigXIVLevel}{%
+  设 $\overrightarrow{OA},\overrightarrow{OB}$ 不共线，$k\neq0$，点 $A',B'$ 满足 $\overrightarrow{OA'}=k\overrightarrow{OA}$，$\overrightarrow{OB'}=k\overrightarrow{OB}$，则满足 $\overrightarrow{OP}=\lambda\overrightarrow{OA}+\mu\overrightarrow{OB}$ 且 $\lambda+\mu=k$ 的点 $P$ 组成直线 $A'B'$，且 $\overrightarrow{A'B'}=k\overrightarrow{AB}$\mbox{（如图~\ref{fig:ev16:level}）}．}
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev16:level}%
+设 $\overrightarrow{OA},\overrightarrow{OB}$ 不共线，$\overrightarrow{OP}=\lambda\overrightarrow{OA}+\mu\overrightarrow{OB}$；$k\neq0$，点 $A',B'$ 满足 $\overrightarrow{OA'}=k\overrightarrow{OA}$，$\overrightarrow{OB'}=k\overrightarrow{OB}$．
+
+\begin{parts}
+  \item
+  证明 $\overrightarrow{OA'},\overrightarrow{OB'}$ 不共线，且 $\overrightarrow{OP}=\dfrac\lambda k\overrightarrow{OA'}+\dfrac\mu k\overrightarrow{OB'}$．
+  \answerspace{11}
+
+  \needlines{9}
+  \item
+  对基 $\overrightarrow{OA'},\overrightarrow{OB'}$ 应用定理~\ref{thm:ev16:collinear}，证明定理~\ref{thm:ev16:level}．
+  % !FRR necessary-exercise-figure: 定理~\ref{thm:ev16:level}的内容是一族平行直线的几何位置，图示说明系数和为 k 的点所在的直线 A'B' 与 AB 平行，图中不含证明步骤．留白取名义14行，使留白在页面压缩30%后仍不低于图高．
+  \answerspace{12}
+
+  \needlines{18}
+  \item
+  设 $\left\lvert\overrightarrow{OA}\right\rvert=\left\lvert\overrightarrow{OB}\right\rvert=1$，$\overrightarrow{OA}\cdot\overrightarrow{OB}=-\dfrac12$，点 $P$ 在以 $O$ 为圆心的单位圆上．由 $\overrightarrow{OP}\cdot\overrightarrow{OP}=1$ 求 $\lambda+\mu$ 的最大值，并证明 $\lambda+\mu$ 取到最大值的点 $P$ 唯一．
+  \answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 假设 $\overrightarrow{OA'},\overrightarrow{OB'}$ 共线，两边乘以 $\dfrac1k$ 推出矛盾；再将 $\overrightarrow{OA}=\dfrac1k\overrightarrow{OA'}$、$\overrightarrow{OB}=\dfrac1k\overrightarrow{OB'}$ 代入分解式．
+  \item 由第（1）问与定理~\ref{thm:ev16:basis}（2），$\overrightarrow{OP}$ 在新基下的系数为 $\dfrac\lambda k$、$\dfrac\mu k$；对直线 $A'B'$ 应用定理~\ref{thm:ev16:collinear}．
+  \item 将 $\overrightarrow{OP}\cdot\overrightarrow{OP}=1$ 展开为 $\lambda,\mu$ 的二次式，再比较 $\left(\lambda+\mu\right)^2$ 与 $4\lambda\mu$；唯一性考虑 $\left(\lambda-\mu\right)^2$．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 若 $\overrightarrow{OA'},\overrightarrow{OB'}$ 共线，由 $k\neq0$，$\overrightarrow{OA}=\dfrac1k\overrightarrow{OA'}$ 与 $\overrightarrow{OB}=\dfrac1k\overrightarrow{OB'}$ 也共线，矛盾．故 $\overrightarrow{OA'},\overrightarrow{OB'}$ 不共线．
+
+  将 $\overrightarrow{OA}=\dfrac1k\overrightarrow{OA'}$，$\overrightarrow{OB}=\dfrac1k\overrightarrow{OB'}$ 代入分解式，得 $\overrightarrow{OP}=\dfrac\lambda k\overrightarrow{OA'}+\dfrac\mu k\overrightarrow{OB'}$．
+  \item 由第（1）问与定理~\ref{thm:ev16:basis}（2），$\dfrac\lambda k$、$\dfrac\mu k$ 是 $\overrightarrow{OP}$ 在不共线的 $\overrightarrow{OA'},\overrightarrow{OB'}$ 下唯一的系数．
+
+  以 $A',B'$ 代替 $A,B$ 应用定理~\ref{thm:ev16:collinear}，$P$ 在直线 $A'B'$ 上当且仅当 $\dfrac\lambda k+\dfrac\mu k=1$，即 $\lambda+\mu=k$．所以满足 $\lambda+\mu=k$ 的点组成直线 $A'B'$．
+
+  又 $\overrightarrow{A'B'}=\overrightarrow{OB'}-\overrightarrow{OA'}=k\left(\overrightarrow{OB}-\overrightarrow{OA}\right)=k\overrightarrow{AB}$．
+  \item 最大值为 $2$．
+
+  由公理~\ref{ax:ev16:coordinates}（1），$\overrightarrow{OA}\cdot\overrightarrow{OA}=\left\lvert\overrightarrow{OA}\right\rvert^2=1$，$A,B,P$ 的地位相同，同理 $\overrightarrow{OB}\cdot\overrightarrow{OB}=\overrightarrow{OP}\cdot\overrightarrow{OP}=1$．由公理~\ref{ax:ev16:coordinates}（1）中数量积的运算律展开，
+  $$
+    1=\overrightarrow{OP}\cdot\overrightarrow{OP}=\lambda^2+2\lambda\mu\,\overrightarrow{OA}\cdot\overrightarrow{OB}+\mu^2=\lambda^2-\lambda\mu+\mu^2.
+  $$
+
+  于是 $\left(\lambda+\mu\right)^2=1+3\lambda\mu$．由定理~\ref{thm:ev01:square}，$4\lambda\mu\leq\left(\lambda+\mu\right)^2$，故 $\left(\lambda+\mu\right)^2\leq1+\dfrac34\left(\lambda+\mu\right)^2$，$\left(\lambda+\mu\right)^2\leq4$，由定理~\ref{thm:ev01:square-order}，$\lambda+\mu\leq2$（$\lambda+\mu\leq0$ 时已有 $\lambda+\mu\leq2$）．
+
+  $\lambda=\mu=1$ 时 $\lambda^2-\lambda\mu+\mu^2=1$，点 $P$ 在圆上且 $\lambda+\mu=2$，最大值取到．
+
+  若圆上的点 $P$ 满足 $\lambda+\mu=2$，则由 $\lambda^2-\lambda\mu+\mu^2=1$ 得 $\lambda\mu=1$，$\left(\lambda-\mu\right)^2=\left(\lambda+\mu\right)^2-4\lambda\mu=0$，由定理~\ref{thm:ev01:square}，$\lambda=\mu=1$；由定理~\ref{thm:ev16:basis}（2），$P$ 即由 $\overrightarrow{OP}=\overrightarrow{OA}+\overrightarrow{OB}$ 确定的唯一一点．
+\end{parts}
+\end{proof}
+\begin{remark}
+定理~\ref{thm:ev16:level}说明系数和相等的点在平行于 $AB$ 的直线上（$k=1$ 时即直线 $AB$），$\left\lvert k\right\rvert$ 越大，这条直线离 $O$ 越远；证明只是换一组基后再用一次三点共线的判据．第（3）问中，$\lambda+\mu=2$ 的等和线与圆只有一个公共点，即圆的切线（定义~\ref{def:analytic:circle}）；这正是利用等和线求系数和范围的依据：平移等和线，直到它与点 $P$ 的轨迹相切．
+\end{remark}
+
+\answertable

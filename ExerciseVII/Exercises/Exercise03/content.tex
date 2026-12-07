@@ -1,0 +1,243 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 03：随机变量：期望与方差（对应 2027Winter 第二课后四个板块）．由原第31节与原第32节合并精简．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+% 2026-11-12第六轮修订：随机变量写成映射 X: Ω→R；期望、方差统一写作 E[X]、D[X]；第5题的随机排列改为一一对应 σ，第5、6题的一步小问并入相邻小问；审查记录见 planning/audit/Exercise03.md．
+\unit{03}
+\label{ex:03}
+
+对应寒假讲义第二课的后四个板块．许多随机变量的分布难以写出，求期望所需的信息却较少；随次数变化的概率常由相邻两次的关系确定．例1给出期望与方差的基本性质，例2示范将计数型随机变量写成示性变量之和，例3示范由全概率公式建立递推．
+
+\begin{definition}[随机变量与分布]\label{def:ev03:random-variable}%
+  设 $\Omega$ 为有限样本空间，$w\left(\omega\right)$ 为样本点 $\omega$ 的概率（定义~\ref{def:ev02:probability}）．映射 $X\colon\Omega\to\R$（定义~\ref{def:foundation:maps}）称为随机变量．对实数 $x$，事件 $\left\{\omega\in\Omega\mid X\left(\omega\right)=x\right\}$ 记为 $X=x$，其概率记为 $P\left(X=x\right)$．若 $X$ 的全部不同取值为 $x_1,x_2,\ldots,x_m$，则称这些取值连同概率 $P\left(X=x_k\right)$（$k=1,2,\ldots,m$）为 $X$ 的分布．
+
+  随机变量的运算逐点定义：对随机变量 $X,Y$ 与实数 $a$，$\left(X+Y\right)\left(\omega\right)=X\left(\omega\right)+Y\left(\omega\right)$，$\left(XY\right)\left(\omega\right)=X\left(\omega\right)Y\left(\omega\right)$，$\left(aX\right)\left(\omega\right)=aX\left(\omega\right)$；实数 $c$ 也看作取值恒为 $c$ 的随机变量．
+\end{definition}
+
+\begin{definition}[期望、方差与示性变量]\label{def:ev03:expectation}%
+  随机变量 $X$ 的期望为 $E\left[X\right]=\displaystyle\sum_{\omega\in\Omega}X\left(\omega\right)w\left(\omega\right)$，方差为 $D\left[X\right]=E\left[\left(X-E\left[X\right]\right)^2\right]$．设 $A$ 为事件，当 $\omega\in A$ 时令 $I_A\left(\omega\right)=1$，当 $\omega\notin A$ 时令 $I_A\left(\omega\right)=0$，称随机变量 $I_A$ 为事件 $A$ 的示性变量．
+\end{definition}
+
+% 题源ID：EVII-03-E01；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise03/content.tex；题号：例1；范围：2026-11-11第三轮修订：保留原例1的分布公式、线性性与示性变量，并入原例2的方差公式（第1、2、4、5、6题与例2、例3引用）；原例2中线性变换下的方差与方差为0的刻画删去（无习题引用）；2026-11-12第五轮修订：E(N)的公式改由交换有限和的求和次序得到，不用数学归纳法；2026-11-12第六轮修订：期望、方差改用方括号记号；N按下标计数（第4题(c)对有序对编号的事件使用）；方差公式的推导写明对X^2与X使用线性性；教学功能：期望与方差的基本性质，为例2、例3及各题提供依据．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigIIIExCount\end{minipage}}]
+%
+设 $X,Y$ 为同一样本空间上的随机变量，$a,b,c$ 为实数，$A_1,\ldots,A_n$ 为事件，$N\left(\omega\right)$ 为满足 $\omega\in A_i$ 的下标 $i$ 的个数．证明：若 $X$ 的全部不同取值为 $x_1,\ldots,x_m$，则 $E\left[X\right]=\displaystyle\sum_{k=1}^mx_kP\left(X=x_k\right)$；$E\left[aX+bY+c\right]=aE\left[X\right]+bE\left[Y\right]+c$；$D\left[X\right]=E\left[X^2\right]-\left(E\left[X\right]\right)^2$；$E\left[N\right]=P\left(A_1\right)+\cdots+P\left(A_n\right)$．
+\end{example}
+\begin{analysis}
+期望是对样本点的有限和，可按 $X$ 的取值分组，也可逐项拆开求和；$N$ 是示性变量之和．
+\end{analysis}
+\begin{proof}
+每个 $\omega$ 恰属于一个事件 $X=x_k$，将 $E\left[X\right]$ 的和按 $k$ 分组，第 $k$ 组之和为 $x_kP\left(X=x_k\right)$，即得第一式．由 $\displaystyle\sum_{\omega\in\Omega}w\left(\omega\right)=1$，逐项求和即得第二式．记 $\mu=E\left[X\right]$，由 $\left(X-\mu\right)^2=X^2-2\mu X+\mu^2$ 及第二式（对 $X^2$ 与 $X$ 使用），$D\left[X\right]=E\left[X^2\right]-2\mu^2+\mu^2=E\left[X^2\right]-\mu^2$．
+
+$I_A$ 在 $A$ 的样本点处为 $1$，在其余样本点处为 $0$，故 $E\left[I_A\right]=P\left(A\right)$．又 $N=I_{A_1}+\cdots+I_{A_n}$，在 $E\left[N\right]=\displaystyle\sum_{\omega\in\Omega}N\left(\omega\right)w\left(\omega\right)$ 中交换两个有限和的求和次序，得 $E\left[N\right]=\displaystyle\sum_{i=1}^n\displaystyle\sum_{\omega\in\Omega}I_{A_i}\left(\omega\right)w\left(\omega\right)=P\left(A_1\right)+\cdots+P\left(A_n\right)$．
+\end{proof}
+
+% 题源ID：EVII-03-E02；类别：原创；数学来源：经典问题（随机取鞋的配对数）；精确路径：Exercises/Exercise03/content.tex；题号：例2；范围：2026-11-11第三轮修订新编：从n双鞋中随机取2k只，配成的双数写成n个示性变量之和，期望k(2k−1)/(2n−1)；指出各事件不独立、线性性不要求独立，按每只鞋计数须除以2；2026-11-12第六轮修订：期望改用方括号记号，A_i所含样本点的个数写明所用的一一对应；教学功能：示范把计数型随机变量写成示性变量之和、不求分布而求期望，支撑第3题(b)与第4、5、6题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigIIIExShoes\end{minipage}}]
+%
+从 $n$ 双不同的鞋（$n\geq2$）中随机取出 $2k$ 只（$1\leq k\leq n$），取出的鞋中能配成一双的双数记为 $Y$，求 $E\left[Y\right]$．
+\end{example}
+\begin{analysis}
+若求 $Y$ 的分布，须对每个 $j$ 求恰好配成 $j$ 双的概率，计算繁琐．记第 $i$ 双的两只都被取出为事件 $A_i$，则 $Y$ 等于 $A_1,\ldots,A_n$ 中发生的个数，由例1，求 $Y$ 的期望需要每个 $A_i$ 的概率．这些事件不相互独立，但期望的线性性不要求独立．
+
+常见的错误是认为 $Y$ 服从二项分布；若对每一只鞋考察另一只是否也被取出，每双被计算两次，须除以 $2$．
+\end{analysis}
+\begin{solution}
+以取出的 $2k$ 只鞋组成的集合为样本点，共 $\mathrm C_{2n}^{2k}$ 个，等可能．$A_i$ 中的样本点去掉第 $i$ 双的两只后，恰是从另外 $2n-2$ 只中取出的 $2k-2$ 元子集，这是一一对应，故 $A_i$ 含 $\mathrm C_{2n-2}^{2k-2}$ 个样本点．由定理~\ref{thm:ev01:formula}（1），$P\left(A_i\right)=\dfrac{\mathrm C_{2n-2}^{2k-2}}{\mathrm C_{2n}^{2k}}=\dfrac{2k\left(2k-1\right)}{2n\left(2n-1\right)}$．由例1，$E\left[Y\right]=n\cdot\dfrac{2k\left(2k-1\right)}{2n\left(2n-1\right)}=\dfrac{k\left(2k-1\right)}{2n-1}$．
+
+检验：$k=n$ 时 $E\left[Y\right]=n$，鞋全部取出；$k=1$ 时 $E\left[Y\right]=\dfrac1{2n-1}$，即第二只恰与第一只配对的概率．
+\end{solution}
+
+% 题源ID：EVII-03-E03；类别：原创；数学来源：经典问题（独立重复试验中成功次数的奇偶）；精确路径：Exercises/Exercise03/content.tex；题号：例3；范围：2026-11-11第三轮修订新编：按前n次正面次数的奇偶划分，由全概率公式得一阶线性递推，先由具体的抛掷结果证明划分事件的概率为正（2026-11-12第五轮修订：不用数学归纳法），减去不动点化为等比数列；按1−2p的符号与n的奇偶比较q_n与1/2，并用二项式定理检验；2026-11-12第六轮修订：p=1/2时数列{q_n−1/2}各项为0、不是等比数列，单独处理；检验注明所用的二项分布为教材结论（\EVTaskRef{ev03:binomial}给出证明）；教学功能：示范由全概率公式建立递推，支撑第3题(a)．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.7cm}\EVFigIIIExParity\end{minipage}}]
+%
+一枚硬币，无论之前抛掷的结果如何，每次抛掷出现正面的概率均为 $p$（$0<p<1$）．记前 $n$ 次抛掷中出现正面的次数为偶数（包括 $0$）的概率为 $q_n$（$n\in\N^*$）．求 $q_n$，并对 $p$ 的每个取值判断 $q_n$ 与 $\dfrac12$ 的大小．
+\end{example}
+\begin{analysis}
+前 $n+1$ 次中正面次数的奇偶，由前 $n$ 次的奇偶与第 $n+1$ 次的结果决定．因此按前 $n$ 次的奇偶这两个对立事件划分，由全概率公式（定理~\ref{thm:ev02:total}）建立 $q_{n+1}$ 与 $q_n$ 的关系；定理要求划分中的事件概率为正，须先证明 $0<q_n<1$．
+
+所得递推形如 $q_{n+1}=\lambda q_n+\mu$，减去不动点后化为等比数列；公比为 $0$ 时须单独处理．递推只用到相邻两次之间的关系，下一次的条件概率随当前状态变化时仍然适用．
+\end{analysis}
+\begin{solution}
+记 $B_n$ 为前 $n$ 次中正面次数为偶数的事件．$B_n$ 含前 $n$ 次都出现反面的结果，$\overline{B_n}$ 含只有第 $1$ 次出现正面的结果，二者的概率 $\left(1-p\right)^n$、$p\left(1-p\right)^{n-1}$ 都是正数，故 $0<q_n<1$．
+
+第 $n+1$ 次出现反面时奇偶不变，出现正面时奇偶改变，由条件，$P\left(B_{n+1}\mid B_n\right)=1-p$，$P\left(B_{n+1}\mid\overline{B_n}\right)=p$．由定理~\ref{thm:ev02:total}，对每个 $n\in\N^*$，$q_{n+1}=\left(1-p\right)q_n+p\left(1-q_n\right)=\left(1-2p\right)q_n+p$．
+
+于是 $q_{n+1}-\dfrac12=\left(1-2p\right)\left(q_n-\dfrac12\right)$，且 $q_1-\dfrac12=\left(1-p\right)-\dfrac12=\dfrac{1-2p}2$．$p=\dfrac12$ 时，每个 $q_n-\dfrac12=0$；$p\neq\dfrac12$ 时，$\left\{q_n-\dfrac12\right\}$ 是首项为 $\dfrac{1-2p}2$、公比为 $1-2p$ 的等比数列．两种情形都有 $q_n=\dfrac12+\dfrac12\left(1-2p\right)^n$．
+
+$p=\dfrac12$ 时 $q_n=\dfrac12$；$0<p<\dfrac12$ 时 $q_n>\dfrac12$；$\dfrac12<p<1$ 时 $1-2p<0$，$n$ 为偶数时 $q_n>\dfrac12$，$n$ 为奇数时 $q_n<\dfrac12$．
+
+检验：由教材中的二项分布（第~\ref{task:ev03:binomial}~题给出证明）与二项式定理，$q_n=\displaystyle\sum_{k\text{ 为偶数}}\mathrm C_n^kp^k\left(1-p\right)^{n-k}=\dfrac12\left(\left(\left(1-p\right)+p\right)^n+\left(\left(1-p\right)-p\right)^n\right)$，与所得结果一致．
+\end{solution}
+% 题源ID：EVII-03-P01；类别：原题；精确路径：课程LaTeX/上海高考数学合集/papers/fall/2014.tex（原卷：课程LaTeX/上海高考数学合集/原卷/2014理科.pdf，第1页）；题号：T13；范围：保留原题，期望的写法统一为 E[ξ]（2026-11-12第六轮修订，原写法 Eξ）；教学功能：由期望给出概率的下界，并说明下界可以取到（讲义板块三）．
+\difficulty{2}
+\begin{exercise}[2014上海高考·T13]
+\label{task:ev03:score}%
+某游戏的得分为 $1,2,3,4,5$，随机变量 $\xi$ 表示小白玩该游戏的得分．若 $E\left[\xi\right]=4.2$，则小白得 $5$ 分的概率至少为\blank[3em]{$0.2$}．
+\end{exercise}
+\begin{hint}
+将得分不足 $5$ 分的各项放大为 $4$ 分，比较期望；再检验所得的界能否取到．
+\end{hint}
+\begin{solution}
+记 $p_k=P\left(\xi=k\right)$（$k=1,2,3,4,5$）．由例1，
+$$
+  4.2=E\left[\xi\right]=\displaystyle\sum_{k=1}^5kp_k\leq4\left(p_1+p_2+p_3+p_4\right)+5p_5=4\left(1-p_5\right)+5p_5=4+p_5 ,
+$$
+故 $p_5\geq0.2$．当 $p_4=0.8$，$p_5=0.2$，其余为 $0$ 时，$E\left[\xi\right]=3.2+1=4.2$，下界可以取到．所以得 $5$ 分的概率至少为 $0.2$．
+\end{solution}
+
+% 题源ID：EVII-03-P03；类别：规范化整理；精确路径：MMSHandout/2027Winter/references/2023新高考Ⅰ卷.pdf（第2页）；题号：T21；范围：取原第（2）（3）问，依次记为(a)(b)；删去第（1）问，删去第（3）问题干中给出的期望可加性（已由本节例1证明），数学期望写作 E[Y]（2026-11-12第六轮修订，原写法 E(Y)），统一符号与排版；2026-11-12第五轮修订：教师解答中0<p_i<1改由具体结果的概率为正得到，不用数学归纳法；教学功能：以第i次投篮的人为划分由全概率公式建立递推，再把投篮次数写成示性变量之和，由期望的线性性求期望而不求分布（讲义板块四）．
+\needlines{19}
+\difficulty{2}
+\begin{exercise}[2023新高考一卷·T21（2）（3）]
+\label{task:ev03:shooting}%
+甲、乙两人投篮，每次由其中一人投篮，规则如下：若命中则此人继续投篮，若未命中则换为对方投篮．无论之前投篮情况如何，甲每次投篮的命中率均为 $0.6$，乙每次投篮的命中率均为 $0.8$．由抽签决定第 $1$ 次投篮的人选，第 $1$ 次投篮的人是甲、乙的概率各为 $0.5$．
+
+\begin{parts}
+  \item
+  求第 $i$ 次投篮的人是甲的概率．
+  \answerspace{19}
+
+  \needlines{8}
+  \item
+  记前 $n$ 次（即从第 $1$ 次到第 $n$ 次投篮）中甲投篮的次数为 $Y$，求 $E\left[Y\right]$．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 仿照例3：记第 $i$ 次投篮的人是甲的概率为 $p_i$，按第 $i$ 次投篮的人是谁划分，由定理~\ref{thm:ev02:total}建立 $p_{i+1}$ 与 $p_i$ 的关系．
+  \item 仿照例2：$Y$ 是哪些事件的示性变量之和？利用例1与（1）．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 第 $i$ 次投篮的人是甲的概率为 $\dfrac13+\dfrac16\left(\dfrac25\right)^{i-1}$．
+
+  记 $B_i$ 为第 $i$ 次投篮的人是甲的事件，$p_i=P\left(B_i\right)$，则 $p_1=\dfrac12$．第 $1$ 次由甲投篮且前 $i-1$ 次都命中时 $B_i$ 发生，第 $1$ 次由乙投篮且前 $i-1$ 次都命中时 $B_i$ 不发生，这两种结果的概率 $0.5\times0.6^{i-1}$、$0.5\times0.8^{i-1}$ 都是正数，故 $0<p_i<1$．
+  \begin{branches}
+    \item[第 $i$ 次由甲投篮时：]第 $i+1$ 次仍由甲投篮当且仅当甲命中，$P\left(B_{i+1}\mid B_i\right)=0.6$．
+    \item[第 $i$ 次由乙投篮时：]第 $i+1$ 次由甲投篮当且仅当乙未命中，$P\left(B_{i+1}\mid\overline{B_i}\right)=0.2$．
+  \end{branches}
+
+  由全概率公式（定理~\ref{thm:ev02:total}），对每个 $i\in\N^*$，$p_{i+1}=0.6p_i+0.2\left(1-p_i\right)=0.4p_i+0.2$．
+
+  于是 $p_{i+1}-\dfrac13=\dfrac25\left(p_i-\dfrac13\right)$，$p_1-\dfrac13=\dfrac16\neq0$，数列 $\left\{p_i-\dfrac13\right\}$ 是首项为 $\dfrac16$、公比为 $\dfrac25$ 的等比数列，所以 $p_i=\dfrac13+\dfrac16\left(\dfrac25\right)^{i-1}$．
+  \item $E\left[Y\right]=\dfrac n3+\dfrac5{18}\left(1-\left(\dfrac25\right)^n\right)$．
+
+  $Y$ 等于事件 $B_1,B_2,\ldots,B_n$ 中发生的个数．由例1与（1），
+  $$
+    E\left[Y\right]=\displaystyle\sum_{i=1}^np_i=\dfrac n3+\dfrac16\cdot\dfrac{1-\left(\dfrac25\right)^n}{1-\dfrac25}=\dfrac n3+\dfrac5{18}\left(1-\left(\dfrac25\right)^n\right) .
+  $$
+\end{parts}
+\end{solution}
+\begin{remark}
+事件 $B_1,\ldots,B_n$ 不相互独立，$Y$ 的分布难以求出；期望的线性性不要求独立，求期望需要各 $p_i$．由 $p_i-\dfrac13=\dfrac16\left(\dfrac25\right)^{i-1}$，$E\left[Y\right]$ 与 $\dfrac n3$ 之差小于 $\dfrac5{18}$．
+\end{remark}
+
+% 题源ID：EVII-03-P04；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise03/content.tex；题号：第4题；范围：合并原第31节第1题(b)(c)与原第32节第2题(b)：独立重复试验中各次成功的事件相互独立与二项分布，由示性变量求期望，由 E(S_n(S_n−1)) 与例1求方差；删去原31节第1题(a)（线性性已移入例1）与原32节中独立随机变量的方差可加性（2026-11-10第二轮修订）；2026-11-12第五轮修订改为引导式三问：(a)由第01节例1求分布，(b)题干给出按其余各位中1的个数分类，证明积事件的概率与独立性，(c)题干给出S_n与S_n(S_n−1)分别等于事件个数，求期望与方差；2026-11-12第六轮修订：定理中写明S_n(ω)=ε_1+⋯+ε_n，(c)中“n(n−1)个事件中发生的个数”改为有序对的个数，期望、方差改用方括号记号；教学功能：二项分布的分布、期望与方差（讲义板块五）．
+\needlines{14}
+\begin{theorem}[二项分布]\label{thm:ev03:binomial}%
+  在每次试验成功的概率为 $p$ 的 $n$ 次独立重复试验（定义~\ref{def:ev02:trials}）中，记成功的次数为 $S_n$，即对 $\omega=\left(\varepsilon_1,\ldots,\varepsilon_n\right)$，$S_n\left(\omega\right)=\varepsilon_1+\cdots+\varepsilon_n$，则 $P\left(S_n=k\right)=\mathrm C_n^kp^k\left(1-p\right)^{n-k}$（$k=0,1,\ldots,n$），$E\left[S_n\right]=np$，$D\left[S_n\right]=np\left(1-p\right)$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev03:binomial}%
+在定理~\ref{thm:ev03:binomial}中，记 $A_i$ 为第 $i$ 次试验成功的事件，即 $A_i=\left\{\omega\mid\varepsilon_i=1\right\}$（$i=1,2,\ldots,n$），并记 $q=1-p$．
+
+\begin{parts}
+  \item
+  利用\ref{ex:01}节例1，证明 $P\left(S_n=k\right)=\mathrm C_n^kp^kq^{n-k}$（$k=0,1,\ldots,n$）．
+  \answerspace{5}
+
+  \needlines{14}
+  \item
+  设 $1\leq i_1<i_2<\cdots<i_m\leq n$．按其余 $n-m$ 位中 $1$ 的个数分类，证明 $P\left(A_{i_1}A_{i_2}\cdots A_{i_m}\right)=p^m$；由此证明 $A_1,A_2,\ldots,A_n$ 相互独立（定义~\ref{def:ev02:independence}），且 $P\left(A_i\right)=p$．
+  \answerspace{15}
+
+  \needlines{15}
+  \item
+  证明：对每个 $\omega$，$S_n\left(\omega\right)$ 等于满足 $\omega\in A_i$ 的 $i$ 的个数，$S_n\left(\omega\right)\left(S_n\left(\omega\right)-1\right)$ 等于满足 $i\neq j$ 且 $\omega\in A_iA_j$ 的有序对 $\left(i,j\right)$ 的个数；由此证明 $E\left[S_n\right]=np$，$D\left[S_n\right]=np\left(1-p\right)$．
+  \answerspace{17}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 事件 $S_n=k$ 由哪些串组成？每个串的概率是多少？
+  \item 积事件由指定的 $m$ 位都为 $1$ 的串组成；其余 $n-m$ 位中恰含 $j$ 个 $1$ 的串有多少个？求和时利用二项式定理．
+  \item 若 $S_n\left(\omega\right)=s$，满足条件的有序对 $\left(i,j\right)$ 有几个？对 $n\left(n-1\right)$ 个有序对 $\left(i,j\right)$ 对应的事件 $A_iA_j$ 应用例1，再由 $S_n^2=S_n\left(S_n-1\right)+S_n$ 及例1中的方差公式．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由定义~\ref{def:ev02:trials}，事件 $S_n=k$ 由恰含 $k$ 个 $1$ 的串组成，每个串的概率为 $p^kq^{n-k}$；由\ref{ex:01}节例1，这样的串有 $\mathrm C_n^k$ 个．所以 $P\left(S_n=k\right)=\mathrm C_n^kp^kq^{n-k}$（$k=0,1,\ldots,n$）．
+  \item 积事件 $A_{i_1}\cdots A_{i_m}$ 由这 $m$ 位都为 $1$ 的串组成．
+  \begin{branches}
+    \item[$m<n$ 时：]其余 $n-m$ 位组成 $n-m$ 位 $0$-$1$ 串，其中恰含 $j$ 个 $1$ 的有 $\mathrm C_{n-m}^j$ 个（\ref{ex:01}节例1），相应的串的概率都是 $p^{m+j}q^{n-m-j}$．按 $j$ 分类，由定理~\ref{thm:ev01:binomial}，
+    $$
+      P\left(A_{i_1}\cdots A_{i_m}\right)=\displaystyle\sum_{j=0}^{n-m}\mathrm C_{n-m}^jp^{m+j}q^{n-m-j}=p^m\left(p+q\right)^{n-m}=p^m .
+    $$
+    \item[$m=n$ 时：]积事件只含全为 $1$ 的串，概率也为 $p^n$．
+  \end{branches}
+  取 $m=1$ 得 $P\left(A_i\right)=p$，于是每个积事件的概率等于各事件概率之积，$A_1,\ldots,A_n$ 相互独立．
+  \item $S_n\left(\omega\right)=\varepsilon_1+\cdots+\varepsilon_n$ 等于满足 $\varepsilon_i=1$，即 $\omega\in A_i$ 的 $i$ 的个数，由例1与（2），$E\left[S_n\right]=P\left(A_1\right)+\cdots+P\left(A_n\right)=np$．
+
+  若 $S_n\left(\omega\right)=s$，则满足 $i\neq j$ 且 $\omega\in A_iA_j$ 的有序对 $\left(i,j\right)$ 中，$i$ 有 $s$ 种取法，$j$ 有 $s-1$ 种取法，共 $s\left(s-1\right)$ 个．将这 $n\left(n-1\right)$ 个有序对对应的事件 $A_iA_j$ 依次编号，由例1与（2）（$P\left(A_iA_j\right)=p^2$），$E\left[S_n\left(S_n-1\right)\right]=n\left(n-1\right)p^2$．
+
+  $S_n^2=S_n\left(S_n-1\right)+S_n$，由例1，
+  $$
+    D\left[S_n\right]=E\left[S_n\left(S_n-1\right)\right]+E\left[S_n\right]-\left(E\left[S_n\right]\right)^2=n\left(n-1\right)p^2+np-n^2p^2=np\left(1-p\right) .
+  $$
+\end{parts}
+\end{proof}
+\begin{remark}
+第（3）问求期望时不需要分布，也没有用到独立性；由（1）的分布与 $k\mathrm C_n^k=n\mathrm C_{n-1}^{k-1}$（\ref{ex:01}节第~\ref{task:ev01:vandermonde}~题（2））也可求和得到．求方差时用到了每两个事件同时发生的概率 $p^2$，这一步依赖（2）中的独立性．
+\end{remark}
+
+% 题源ID：EVII-03-P06；类别：原创；数学来源：经典结论（随机排列的记录数与调和数）；精确路径：Exercises/Exercise03/content.tex；题号：第6题；范围：由原第31节第4题精简：保留第k个位置为记录的概率与记录个数的期望，H_{2^k} 的下界改为具体估计（求使 E(R_n)>10 的一个 n），删去依赖阿基米德性质的极限表述与原(c)；2026-11-12第五轮修订改为引导式三问：(a)题干给出按最大者位置划分的集合T_j与交换位置的双射，(b)由(a)与例1求期望，(c)题干给出逐段估计H_{2^j}−H_{2^{j−1}}，逐项累加代替数学归纳法；点评中删去依赖阿基米德性质的表述；2026-11-12第六轮修订：排列写成全排列(a_1,…,a_n)，“双射”改为一一对应；原(b)只有一步，(a)的概率结论移入(b)与期望合并；(c)中累加的段数改记为m（原k与(a)中的位置k重名）；期望改用方括号记号；教学功能：交换位置的一一对应与示性变量求期望（讲义板块四）．
+\needlines{14}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev03:records}%
+设 $n\in\N^*$，在 $\left\{1,2,\ldots,n\right\}$ 的全部 $n!$ 个全排列中等可能地取一个全排列 $\left(a_1,a_2,\ldots,a_n\right)$．对 $1\leq k\leq n$，若 $a_k$ 大于 $a_1,\ldots,a_{k-1}$ 中的每一个（$k=1$ 时约定成立），则称第 $k$ 个位置为记录．记录的个数记为 $R_n$，并记 $H_n=1+\dfrac12+\cdots+\dfrac1n$．
+
+\begin{parts}
+  \item
+  设 $1\leq j\leq k\leq n$，记 $T_j$ 为 $a_1,\ldots,a_k$ 中最大者位于第 $j$ 个位置的全排列的全体．证明交换第 $j$ 个与第 $k$ 个位置上的数是 $T_j$ 到 $T_k$ 的一一对应．
+  \answerspace{8}
+
+  \needlines{9}
+  \item
+  由（1）证明第 $k$ 个位置为记录的概率为 $\dfrac1k$；再由例1证明 $E\left[R_n\right]=H_n$．
+  \answerspace{10}
+
+  \needlines{11}
+  \item
+  对 $j\in\N^*$，证明 $H_{2^j}-H_{2^{j-1}}\geq\dfrac12$；并求一个正整数 $n$，使 $E\left[R_n\right]>10$．
+  \answerspace{13}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 交换后前 $k$ 个数中最大者位于哪个位置？再交换一次得到什么？
+  \item $T_1,\ldots,T_k$ 是否两两不相交、并集为全部全排列？$R_n$ 是哪些事件中发生的个数？
+  \item $H_{2^j}-H_{2^{j-1}}$ 共有几项？比较每一项与 $\dfrac1{2^j}$ 的大小；再对 $j=1,2,\ldots,m$ 逐项累加．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 交换第 $j$ 个与第 $k$ 个位置上的数，前 $k$ 个位置上的数组成的集合不变，原来位于第 $j$ 个位置的最大者移到第 $k$ 个位置，故它将 $T_j$ 中的全排列变为 $T_k$ 中的全排列；交换 $j$、$k$ 的地位，它也将 $T_k$ 中的全排列变为 $T_j$ 中的全排列．再交换一次回到原全排列，两个方向的映射互为逆映射，由定义~\ref{def:foundation:maps}，它是 $T_j$ 到 $T_k$ 的一一对应．
+  \item 由（1）及公理~\ref{ax:ev01:counting}（3），$\left\lvert T_1\right\rvert=\cdots=\left\lvert T_k\right\rvert$．$T_1,\ldots,T_k$ 两两不相交，并集为全部 $n!$ 个全排列，由公理~\ref{ax:ev01:counting}（1），每个 $T_j$ 含 $\dfrac{n!}k$ 个全排列．第 $k$ 个位置为记录当且仅当全排列属于 $T_k$，所以其概率为 $\dfrac1k$．
+
+  记 $B_k$ 为第 $k$ 个位置为记录的事件，$R_n$ 等于 $B_1,\ldots,B_n$ 中发生的事件个数．由例1，$E\left[R_n\right]=1+\dfrac12+\cdots+\dfrac1n=H_n$．
+  \item $H_{2^j}-H_{2^{j-1}}$ 是 $\dfrac1i$（$2^{j-1}<i\leq2^j$）这 $2^{j-1}$ 项之和，每项不小于 $\dfrac1{2^j}$，故
+  $$
+    H_{2^j}-H_{2^{j-1}}=\displaystyle\sum_{i=2^{j-1}+1}^{2^j}\dfrac1i\geq2^{j-1}\cdot\dfrac1{2^j}=\dfrac12 .
+  $$
+
+  对 $j=1,2,\ldots,m$ 将这 $m$ 个不等式相加，左边逐项相消，得 $H_{2^m}-H_1\geq\dfrac m2$，即 $H_{2^m}\geq1+\dfrac m2$．取 $m=19$，$n=2^{19}=524288$，由（2），$E\left[R_n\right]=H_{2^{19}}\geq1+\dfrac{19}2=10.5>10$．
+\end{parts}
+\end{proof}
+\begin{remark}
+第 $n$ 个位置为记录的概率 $\dfrac1n$ 越来越小，这些概率之和 $H_n$ 却可以大于任意给定的正整数 $M$：取 $n=2^{2M}$，由第（3）问，$E\left[R_n\right]=H_{2^{2M}}\geq1+M>M$．求期望时需要各位置为记录的概率，不必求 $R_n$ 的分布．
+\end{remark}
+
+\answertable

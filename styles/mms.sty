@@ -1,0 +1,1260 @@
+% mms.sty -- the one style of every MMS document.
+%
+%   \documentclass[11pt,fontset=none]{ctexart}    % one lesson or one sheet
+%   \documentclass[11pt,oneside,fontset=none]{ctexbook}   % a bound book
+%   \usepackage[teacher]{mms}                      % or [student]
+%   \MMSSetup{palette=fall-3, class=MMS1, ...}
+%
+% A ctexart document gets the page of a single handout (mms-article.sty), a
+% ctexbook document the frame of a book (mms-book.sty). Everything that is
+% seen on a page -- type, colour, labels, lists, problems, answers, figures --
+% is defined here, once, for both. STYLE-GUIDE.md in the project root is the
+% written form of these rules.
+%
+% Contents
+%   1 options and editions        7 lists
+%   2 packages and fonts          8 the label column and its blocks
+%   3 colours and palettes        9 problems and writing space
+%   4 settings                   10 knowledge boxes
+%   5 page grid and headings     11 figures and tables
+%   6 inline semantics           12 thinking maps
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mms}[2026/12/06 MMS design system]
+
+% ================================================================ 1 options
+% teacher / student: the edition. bound: the document is compiled to be
+% inserted into a book, which prints its own page numbers. A build may set
+% both without an option: \def\MMSTeacher{} and \def\MMSBound{} before
+% \documentclass.
+\newif\ifteacher
+\newif\ifmms@bound
+\DeclareOption{teacher}{\teachertrue}
+\DeclareOption{student}{\teacherfalse}
+\DeclareOption{bound}{\mms@boundtrue}
+\ExecuteOptions{student}
+\ProcessOptions\relax
+\ifdefined\MMSBound\mms@boundtrue\fi
+\ifdefined\MMSTeacher\teachertrue\fi
+\newcommand{\mms@edition}{\ifteacher 教师版\else 学生版\fi}
+
+% ================================================================ 2 packages
+\RequirePackage{geometry}
+\RequirePackage{amsmath,amssymb,mathtools}
+\PassOptionsToPackage{warnings-off={mathtools-colon,mathtools-overbracket}}{unicode-math}
+\RequirePackage{unicode-math}
+% Brackets are written \left...\right; mleftright removes the gap after a
+% function name, and the delimiter parameters keep a bracket close to the
+% height of its content.
+\RequirePackage{mleftright}
+\mleftright
+\delimiterfactor=650
+\delimitershortfall=8pt
+\RequirePackage{xcolor}
+\RequirePackage{etoolbox}
+\RequirePackage{xparse}
+\RequirePackage{pgfkeys}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,arrows.meta,intersections,angles,quotes,patterns,positioning,decorations.pathreplacing}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{tasks}
+\RequirePackage{booktabs,array,tabularx,multicol}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{needspace}
+\RequirePackage[hidelinks]{hyperref}
+% Spacing commands in a title or bookmark become plain spaces.
+\pdfstringdefDisableCommands{\def\,{ }\def\enspace{ }\def\quad{ }}
+
+% ---------------------------------------------------------------- fonts
+% Four faces, each with one job:
+%   text        Songti SC with TeX Gyre Pagella; mathematics in Pagella Math
+%   sans        Hiragino Sans GB W3/W6 for Chinese and Latin alike: titles,
+%               labels, numbers, running heads
+%   commentary  LXGW WenKai: the teacher's voice (点评、注意、思路、提示)
+%   display     Songti SC Bold: the title on a cover
+\defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont={*-regular},
+  ItalicFont={*-italic},BoldFont={*-bold},BoldItalicFont={*-bolditalic}]
+\IfFontExistsTF{texgyrepagella-math.otf}{\setmathfont{texgyrepagella-math.otf}%
+  % Pagella Math lacks ⫋ ⫌ and the small triangles; they come from STIX Two.
+  \IfFontExistsTF{STIX Two Math}{\setmathfont{STIX Two Math}[range={"2ACB,"2ACC,"25B2-"25B5,"25BC-"25BF}]}{}%
+}{%
+  \IfFontExistsTF{STIX Two Math}{\setmathfont{STIX Two Math}}{\setmathfont{Latin Modern Math}}}
+\IfFontExistsTF{Songti SC}{%
+  \setCJKmainfont{Songti SC}[UprightFont={* Regular},BoldFont={* Bold}]
+  \newCJKfontfamily\mmsDisplay{Songti SC}[UprightFont={* Bold}]
+}{%
+  \setCJKmainfont{FandolSong-Regular}[BoldFont={FandolSong-Bold}]
+  \newCJKfontfamily\mmsDisplay{FandolSong-Bold}
+}
+% The sans faces are scaled to the Songti body, so that a label character is
+% as large as a text character (Scale=MatchLowercase would shrink them).
+\newcommand{\mms@cjkscale}{0.9664}
+\IfFontExistsTF{Hiragino Sans GB W3}{%
+  \setCJKsansfont{Hiragino Sans GB}[UprightFont={* W3},BoldFont={* W6},Scale=\mms@cjkscale]
+  \newCJKfontfamily\mms@cjksans{Hiragino Sans GB}[UprightFont={* W3},BoldFont={* W6},Scale=\mms@cjkscale]
+  \newCJKfontfamily\mms@cjksansbold{Hiragino Sans GB}[UprightFont={* W6},Scale=\mms@cjkscale]
+  \newfontfamily\mms@latinsans{Hiragino Sans}[UprightFont={* W3},BoldFont={* W6},Scale=\mms@cjkscale]
+  \newfontfamily\mms@latinsansbold{Hiragino Sans}[UprightFont={* W6},Scale=\mms@cjkscale]
+}{%
+  \IfFontExistsTF{Heiti SC}{%
+    \setCJKsansfont{Heiti SC}[UprightFont={* Light},BoldFont={* Medium},Scale=\mms@cjkscale]
+    \newCJKfontfamily\mms@cjksans{Heiti SC}[UprightFont={* Light},BoldFont={* Medium},Scale=\mms@cjkscale]
+    \newCJKfontfamily\mms@cjksansbold{Heiti SC}[UprightFont={* Medium},Scale=\mms@cjkscale]
+    \newfontfamily\mms@latinsans{Heiti SC}[UprightFont={* Light},BoldFont={* Medium},Scale=\mms@cjkscale]
+    \newfontfamily\mms@latinsansbold{Heiti SC}[UprightFont={* Medium},Scale=\mms@cjkscale]
+  }{%
+    \setCJKsansfont{FandolHei-Regular}[BoldFont={FandolHei-Bold}]
+    \newCJKfontfamily\mms@cjksans{FandolHei-Regular}[BoldFont={FandolHei-Bold}]
+    \newCJKfontfamily\mms@cjksansbold{FandolHei-Bold}
+    \newfontfamily\mms@latinsans{texgyreheros}[Extension=.otf,UprightFont={*-regular},BoldFont={*-bold}]
+    \newfontfamily\mms@latinsansbold{texgyreheros}[Extension=.otf,UprightFont={*-bold}]
+  }%
+}
+\newcommand{\mmsSans}{\mms@latinsans\mms@cjksans}
+\newcommand{\mmsSansBold}{\mms@latinsansbold\mms@cjksansbold}
+\IfFontExistsTF{LXGW WenKai}{%
+  \newCJKfontfamily\mmsKai{LXGW WenKai}[BoldFont={LXGW WenKai Medium},Scale=\mms@cjkscale]
+}{%
+  \IfFontExistsTF{LXGWWenKai-Regular.ttf}{%
+    \newCJKfontfamily\mmsKai{LXGWWenKai-Regular.ttf}[Scale=\mms@cjkscale]
+  }{%
+    \newCJKfontfamily\mmsKai{FandolKai-Regular.otf}
+  }%
+}
+% ① ②, Ⅰ Ⅱ and ★ ☆ come from the CJK font.
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2473}
+\xeCJKDeclareCharClass{CJK}{"2160 -> "217F}
+\xeCJKDeclareCharClass{CJK}{"2605 -> "2606}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\C}{\mathbb{C}}
+
+% ================================================================ 3 colours
+% Four colours are fixed for every document; a palette sets the other four.
+%   mmsInk      text                    mmsMain     headings, labels, answers
+%   mmsMuted    secondary text, guides  mmsSoft     the only tint (knowledge boxes)
+%   mmsRule     hairlines               mmsAccent   one accent: stars, 点评, rule ends
+%   mmsCaution  【注意】 and 受阻 only   mmsPaper    cover paper
+\definecolor{mmsInk}{HTML}{262C34}
+\definecolor{mmsMuted}{HTML}{6E767E}
+\definecolor{mmsRule}{HTML}{C8CDD2}
+\definecolor{mmsCaution}{HTML}{9A3B2C}
+% \MMSDeclarePalette{name}{main}{soft}{accent}{paper}, HTML values.
+\NewDocumentCommand{\MMSDeclarePalette}{m m m m m}{%
+  \csgdef{mms@palette@#1}{%
+    \definecolor{mmsMain}{HTML}{#2}\definecolor{mmsSoft}{HTML}{#3}%
+    \definecolor{mmsAccent}{HTML}{#4}\definecolor{mmsPaper}{HTML}{#5}}}
+\NewDocumentCommand{\MMSPalette}{m}{%
+  \ifcsdef{mms@palette@#1}{\csuse{mms@palette@#1}}%
+    {\PackageError{mms}{Unknown palette `#1'}{The palettes are declared in styles/mms.sty, section 3.}}}
+% Lessons: one palette per module. Books and workbooks: one per book.
+%                     name          main    soft    accent  paper
+\MMSDeclarePalette{fall-1}        {126552}{E8F2EE}{AE8437}{F6F4EE}% green, gold
+\MMSDeclarePalette{fall-2}        {255291}{E8EFF8}{228B9C}{F6F4EE}% blue, teal
+\MMSDeclarePalette{fall-3}        {484284}{EFEDF7}{2A7C77}{F6F4EE}% violet, teal
+\MMSDeclarePalette{fall}          {1F4E5A}{E6EFF0}{B4733A}{F6F4EE}% book MMS1: teal, copper
+\MMSDeclarePalette{fall-mms2}     {24456F}{E6ECF4}{B4733A}{F6F4EE}% book MMS2: navy, copper
+\MMSDeclarePalette{winter-1}      {7A2C3E}{F5EBED}{A07C40}{F4F3EF}% wine, brass
+\MMSDeclarePalette{winter-2}      {263C70}{E9EDF6}{A07C40}{F4F3EF}% indigo, brass
+\MMSDeclarePalette{winter-3}      {165C64}{E4F1F2}{A07C40}{F4F3EF}% pine, brass
+\MMSDeclarePalette{winter}        {24384F}{E4E9EF}{A9844B}{F4F3EF}% book: midnight, brass
+\MMSDeclarePalette{spring-1}      {264E4A}{E4EEEC}{6F9446}{F5F4EE}% pine green, bud
+\MMSDeclarePalette{spring-2}      {2D4F3C}{E4ECE6}{6F9446}{F5F4EE}% leaf green, bud
+\MMSDeclarePalette{spring-3}      {485830}{ECEFE4}{6F9446}{F5F4EE}% moss green, bud
+\MMSDeclarePalette{spring-4}      {3E4A43}{EAEDEB}{6F9446}{F5F4EE}% grey green, bud
+\MMSDeclarePalette{spring}        {2D4F3C}{E4ECE6}{6F9446}{F5F4EE}% book: leaf green, bud
+\MMSDeclarePalette{exercise-vi}   {69402E}{ECE0D6}{A16736}{F8F5EE}% umber, ochre
+\MMSDeclarePalette{exercise-vii}  {2C4470}{ECEFF5}{A6803F}{F7F4EC}% navy, antique gold
+\MMSDeclarePalette{exercise-viii} {2D4F3C}{E4ECE6}{6F9446}{F5F4EE}% leaf green, bud
+\MMSPalette{fall-1}
+
+% ================================================================ 4 settings
+%   palette      a palette name (section 3)
+%   class        MMS1, MMS2, or MMS1 · MMS2
+%   term         2026年秋季                      series   一轮复习
+%   number       第八课 / 作业 11 (the tab of an article's title)
+%   title        the title;  short title  the running-head form
+%   examples     taught: blocks under an example are teacher-only (lessons)
+%                worked: they are shown in both editions (workbooks)
+%   hints        inline | end | none: where a student edition prints 【提示】
+%   exam         true: in the student edition every exercise with writing
+%                space takes a page of its own (timed papers)
+\newcommand{\mms@class}{MMS1}
+\newcommand{\mms@term}{}
+\newcommand{\mms@series}{}
+\newcommand{\mms@number}{}
+\newcommand{\mms@title}{}
+\newcommand{\mms@short}{}
+\newif\ifmms@worked
+\newif\ifmms@exam
+\newcommand{\mms@hints}{inline}
+\pgfkeys{
+  /mms/.is family, /mms,
+  palette/.code={\MMSPalette{#1}},
+  class/.code={\gdef\mms@class{#1}},
+  term/.code={\gdef\mms@term{#1}},
+  series/.code={\gdef\mms@series{#1}},
+  number/.code={\gdef\mms@number{#1}},
+  title/.code={\gdef\mms@title{#1}\ifx\mms@short\@empty\gdef\mms@short{#1}\fi},
+  short title/.code={\gdef\mms@short{#1}},
+  examples/.is choice,
+  examples/taught/.code={\global\mms@workedfalse},
+  examples/worked/.code={\global\mms@workedtrue},
+  hints/.is choice,
+  hints/inline/.code={\gdef\mms@hints{inline}},
+  hints/end/.code={\gdef\mms@hints{end}},
+  hints/none/.code={\gdef\mms@hints{none}},
+  exam/.is if=mms@exam,
+}
+\NewDocumentCommand{\MMSSetup}{m}{\pgfkeys{/mms,#1}}
+% The settings in running text: \MMSClass, \MMSTerm, \MMSSeries.
+\newcommand{\MMSClass}{\mms@class}
+\newcommand{\MMSTerm}{\mms@term}
+\newcommand{\MMSSeries}{\mms@series}
+% \ifclass{MMS2}{…}{…}: material that differs by class.
+\NewDocumentCommand{\ifclass}{m +m +m}{\ifdefstring{\mms@class}{#1}{#2}{#3}}
+
+% ================================================================ 5 page
+% One text block for all documents: A4, 170 mm by 255 mm, 1.32 line spread.
+\geometry{a4paper,top=22mm,bottom=20mm,left=20mm,right=20mm,
+  headheight=14pt,headsep=6mm,footskip=9mm}
+\linespread{1.32}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+% An overflow below half a point cannot be seen and is not reported.
+\setlength{\hfuzz}{.5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\AtBeginDocument{%
+  \color{mmsInk}%
+  \setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}%
+  \setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt}%
+  \predisplaypenalty=10000\relax
+}
+\renewcommand{\arraystretch}{1.18}
+
+% Running heads: the series and the current part on the left, class and
+% edition on the right, a hairline below. The layout modules fill in \mms@headleft.
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\mms@headleft}{}
+\fancyhead[L]{\small\mmsSans\color{mmsMuted}\mms@headleft}
+\fancyhead[R]{\small\mmsSans\color{mmsMuted}\mms@class\enspace\mms@edition}
+\renewcommand{\headrule}{{\color{mmsRule}\hrule height .4pt}}
+\renewcommand{\footrulewidth}{0pt}
+
+% ---------------------------------------------------------------- title block
+% The one title design: a solid tab with the number, the title beside it, a
+% line of facts below, then a main-colour rule with an accent end. Used for
+% a lesson, a homework sheet and every unit of a workbook.
+%   \mms@titleblock{tab}{title}{facts}
+\newsavebox{\mms@tabbox}
+\newlength{\mms@titlewidth}
+\newcommand{\mms@titleblock}[3]{%
+  \mms@widecolumn
+  \par\noindent
+  \sbox{\mms@tabbox}{\colorbox{mmsMain}{\mmsSansBold\fontsize{11}{13}\selectfont\color{white}%
+    \rule[-2.6pt]{0pt}{11.4pt}\,#1\,}}%
+  \setlength{\mms@titlewidth}{\dimexpr\linewidth-\wd\mms@tabbox-3.5mm\relax}%
+  \raisebox{1.6pt}{\usebox{\mms@tabbox}}\hspace{3.5mm}%
+  \begin{minipage}[t]{\mms@titlewidth}\raggedright\leavevmode
+    {\mmsSansBold\fontsize{19}{26}\selectfont\color{mmsInk}#2\par}%
+  \end{minipage}\par
+  \vspace{4pt}%
+  \noindent{\small\mmsSans\color{mmsMuted}#3}\par
+  \nointerlineskip\vspace{6pt}%
+  \noindent{\color{mmsMain}\rule{\dimexpr\linewidth-12mm\relax}{.9pt}}%
+  {\color{mmsAccent}\rule{12mm}{.9pt}}\par
+  \nointerlineskip\vspace{10pt}%
+}
+\newcommand{\mms@dot}{\enspace\textperiodcentered\enspace}
+
+% ---------------------------------------------------------------- sections
+% \section is a block of the material (一、…), \subsection a step inside it.
+\ctexset{
+  section={
+    format={\mmsSansBold\fontsize{14}{20}\selectfont\color{mmsMain}\raggedright},
+    number={\chinese{section}},name={,、},aftername={},
+    afterindent=true,
+    beforeskip={14pt plus 3pt minus 1pt},afterskip={6pt},
+    aftertitle={\par\nobreak\vspace{2.5pt}{\color{mmsRule}\hrule height .5pt}\mms@headafter}},
+  subsection={
+    format={\mmsSansBold\normalsize\color{mmsInk}\raggedright},
+    number={\arabic{subsection}},name={,．},aftername={},
+    beforeskip={9pt plus 2pt},afterskip={3pt},
+    aftertitle={\par\mms@headafter}},
+}
+% A muted line directly under a heading, e.g. the marks of a paper section.
+\NewDocumentCommand{\sectionnote}{m}{%
+  \par\nobreak\noindent{\small\color{mmsMuted}#1}\par\nobreak\addvspace{2pt}}
+
+% A heading stays with what follows it. A block that follows a heading (or
+% a chain of headings and a short introduction) writes its height to the aux
+% file for each of them; on the next run each heading reserves that height
+% plus the headings still to come. Without a record it reserves #1.
+\newlength{\mms@reserve}
+\newlength{\mms@introheight}
+\newlength{\mms@chainrest}
+\newlength{\mms@blocktop}
+\newcounter{mmshead}
+\newif\ifmms@pendinghead
+\newif\ifmms@inheading
+\newif\ifmms@countsuspended
+\def\mms@chain{}
+\def\mms@blockchain{}
+\newcommand{\mms@setreserve}[2]{\expandafter\gdef\csname mms@hres@#1\endcsname{#2}}
+\newcommand{\mms@headbefore}[2]{%
+  \mms@wrapclear
+  \global\mms@inheadingtrue
+  \gdef\mms@curown{#2}%
+  \setlength{\mms@reserve}{#1}%
+  \edef\mms@nexthead{\the\numexpr\value{mmshead}+1\relax}%
+  \ifcsname mms@hres@\mms@nexthead\endcsname
+    \setlength{\mms@reserve}{\dimexpr\csname mms@hres@\mms@nexthead\endcsname+#2\relax}%
+  \fi
+  \ifdim\mms@reserve>.9\textheight\setlength{\mms@reserve}{.9\textheight}\fi
+  \Needspace*{\mms@reserve}%
+}
+\newcommand{\mms@headafter}{%
+  \mms@widecolumn
+  \stepcounter{mmshead}%
+  \expandafter\xdef\csname mms@hown@\themmshead\endcsname{\mms@curown}%
+  \ifmms@pendinghead\xdef\mms@chain{\mms@chain,\themmshead}\else\xdef\mms@chain{\themmshead}\fi
+  \global\mms@pendingheadtrue
+  \global\mms@introheight=0pt
+  \global\mms@inheadingfalse
+}
+% Own heights: a section heading about 52pt, a subsection heading about 34pt.
+\AddToHook{cmd/section/before}{\mms@headbefore{8\baselineskip}{52pt}}
+\AddToHook{cmd/subsection/before}{\mms@headbefore{3\baselineskip}{34pt}}
+% A short text after a heading keeps the heading pending; more than eight
+% lines end the chain.
+\AddToHook{para/after}{%
+  \ifinner\else\ifmms@inheading\else\ifmms@pendinghead\ifmms@countsuspended\else
+    \global\advance\mms@introheight by \dimexpr\prevgraf\baselineskip+\parskip\relax
+    \ifdim\mms@introheight>8\baselineskip\global\mms@pendingheadfalse\fi
+  \fi\fi\fi\fi}
+% Called by every block that may follow a heading: takes over the chain.
+\newcommand{\mms@takechain}{%
+  \ifmms@pendinghead\global\let\mms@blockchain\mms@chain\else\global\let\mms@blockchain\@empty\fi
+  \global\mms@pendingheadfalse}
+% Writes \mms@reserve (+ \mms@blocktop) as the record of every pending heading.
+\newcommand{\mms@recordreserve}{%
+  \ifx\mms@blockchain\@empty\else
+    \setlength{\mms@chainrest}{0pt}%
+    \@for\mms@id:=\mms@blockchain\do{%
+      \addtolength{\mms@chainrest}{\csname mms@hown@\mms@id\endcsname}}%
+    \@for\mms@id:=\mms@blockchain\do{%
+      \addtolength{\mms@chainrest}{-\csname mms@hown@\mms@id\endcsname}%
+      \immediate\write\@auxout{\string\mms@setreserve{\mms@id}%
+        {\the\dimexpr\mms@reserve+\mms@chainrest+\mms@introheight+\mms@blocktop\relax}}}%
+  \fi
+}
+% A figure directly after a heading ends the chain at its own height.
+\newcommand{\mms@introfigure}[1]{%
+  \ifmms@pendinghead
+    \mms@takechain
+    \setlength{\mms@reserve}{\dimexpr#1\relax}%
+    \setlength{\mms@blocktop}{4pt}%
+    \mms@recordreserve
+  \fi}
+
+% ================================================================ 6 inline
+% \term{术语}       a key term where it is defined: bold sans, main colour
+% \result{所以……．}  the conclusion of a solution, a line of its own
+% \method{解法一（名称）} the head of one method in a solution
+% \blank[width]{answer}  the answer on the line (teacher), an empty line (student)
+% \aux{...}         teacher-only additions to a figure or a stem
+% \teacheronly{...} \studentonly{...}
+% \score{n}         the marks of a step, at the right end of its line
+% \partmarks{6,8}   the marks of a problem and its parts, at the head of a stem
+\NewDocumentCommand{\term}{m}{{\mmsSansBold\color{mmsMain}#1}}
+\NewDocumentCommand{\result}{+m}{\ifvmode\else\par\fi\noindent{\bfseries\color{mmsMain}#1}\par}
+\NewDocumentCommand{\method}{m}{%
+  \par\addvspace{3pt}\noindent{\color{mmsMain}\mms@methodlabel#1（\@nil}\par\nopagebreak
+  \@afterindentfalse\ignorespaces}
+\def\mms@methodlabel#1（#2\@nil{%
+  {\mmsSansBold #1}\ifstrempty{#2}{}{{\mmsSans（\mms@methodname#2\@nil}}}
+\def\mms@methodname#1（\@nil{#1}
+% A workbook collects the answers of \blank for its table (mms-book.sty).
+\newif\ifmms@collectblanks
+\def\mms@blanks{}
+\NewDocumentCommand{\blank}{O{4em} m}{%
+  \ifmms@collectblanks
+    \xappto\mms@blanks{\noexpand\mms@blankentry{\theexercise}}\gappto\mms@blanks{{#2}}%
+  \fi
+  \ifteacher\underline{\,{\color{mmsMain}#2}\,}\else\underline{\hspace{#1}}\fi}
+% \choice{$\mathrm A$}  the answer bracket of a multiple-choice stem, at the
+%                   right margin after a leader; it ends the stem
+\NewDocumentCommand{\choice}{m}{%
+  \ifmms@collectblanks
+    \xappto\mms@blanks{\noexpand\mms@blankentry{\theexercise}}\gappto\mms@blanks{{#1}}%
+  \fi
+  \unskip\nobreak\leaders\hbox to .6em{\hss{\color{mmsRule}.}\hss}\hfill\nobreak
+  \hbox{（\makebox[2.4em][c]{\ifteacher{\color{mmsMain}#1}\fi}）}}
+\NewDocumentCommand{\aux}{+m}{\ifteacher #1\fi}
+\NewDocumentCommand{\teacheronly}{+m}{\ifteacher #1\fi}
+\NewDocumentCommand{\studentonly}{+m}{\ifteacher\else #1\fi}
+\NewDocumentCommand{\score}{m}{%
+  \ifvmode\noindent\fi\unskip\nobreak\hfil\penalty50\hskip1.5em\hbox{}\nobreak\hfil
+  {\small\mmsSans\color{mmsMuted}#1\,分}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcount\mms@marktotal
+\newcount\mms@markpart
+\NewDocumentCommand{\partmarks}{m}{%
+  \mms@marktotal=0 \mms@markpart=0 \def\mms@markline{}%
+  \@for\mms@m:=#1\do{\advance\mms@marktotal\mms@m\relax\advance\mms@markpart 1
+    \xdef\mms@markline{\mms@markline，第\the\mms@markpart 小题满分\mms@m 分}}%
+  {\small\color{mmsMuted}（本题满分\the\mms@marktotal 分\ifnum\mms@markpart>1 \mms@markline\fi）}\par}
+
+% ================================================================ 7 lists
+% Every numbered item is a list item: labels align, wrapped lines hang.
+%   parts       （1）（2）  sub-questions, and their answers
+%   points      （1）（2）  points of a box, a derivation, a definition
+%   statements  ①②        statements to be judged, and their judgement
+%   steps       第一步      the steps of a long derivation
+%   branches    \item[$a>0$ 时：]  the cases of a case analysis
+%   labelled    \item[A：] \item[（i）]  short labels, all of one width
+%   choices     A．B．C．D．  options; \begin{choices}(2) for two columns
+\setlist{partopsep=0pt}
+\newlist{parts}{enumerate}{1}
+\setlist[parts]{label=（\arabic*）,font=\mmsSansBold\color{mmsInk},leftmargin=2.6em,labelsep=.2em,
+  itemsep=1pt,parsep=1pt,topsep=2pt,listparindent=0pt}
+\newlist{points}{enumerate}{1}
+\setlist[points]{label=（\arabic*）,font=\mmsSansBold\color{mmsMain},leftmargin=2.6em,labelsep=.2em,
+  itemsep=1pt,parsep=1pt,topsep=2pt,listparindent=0pt}
+\newcommand{\mms@circled}[1]{\ifcase#1\or ①\or ②\or ③\or ④\or ⑤\or ⑥\or ⑦\or ⑧\or ⑨\or ⑩\fi}
+\newcommand{\mms@chinesenum}[1]{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+\newcommand{\circlednum}[1]{\expandafter\mms@circled\csname c@#1\endcsname}
+\newcommand{\chinesenum}[1]{\expandafter\mms@chinesenum\csname c@#1\endcsname}
+\AddEnumerateCounter{\circlednum}{\mms@circled}{⑩}
+\AddEnumerateCounter{\chinesenum}{\mms@chinesenum}{十}
+\newlist{statements}{enumerate}{1}
+\setlist[statements]{label=\circlednum*,font=\mmsSans\color{mmsInk},leftmargin=1.8em,labelsep=.3em,
+  itemsep=1pt,parsep=1pt,topsep=2pt,listparindent=0pt}
+\newlist{steps}{enumerate}{1}
+\setlist[steps]{label=第\chinesenum*步,font=\mmsSansBold\color{mmsMain},leftmargin=3.9em,labelsep=.4em,
+  itemsep=2pt,parsep=1pt,topsep=2pt,listparindent=0pt}
+\newlist{branches}{itemize}{2}
+\setlist[branches]{font=\mmsSansBold\color{mmsInk},leftmargin=2em,labelindent=0pt,labelsep=.25em,
+  style=unboxed,align=left,itemsep=2pt,parsep=1pt,topsep=2pt,listparindent=0pt}
+% labelled measures its labels first: every label sits in a box as wide as
+% the widest one (at least 1.9em); wider than 6em, the list is set as branches.
+\newlist{mms@labelledlist}{itemize}{1}
+\setlist[mms@labelledlist]{font=\mmsSansBold\color{mmsInk},labelsep=.3em,align=left,
+  itemsep=2pt,parsep=1pt,topsep=2pt,listparindent=0pt}
+\ExplSyntaxOn
+\dim_new:N \l__mms_lw_dim
+\seq_new:N \l__mms_labels_seq
+\box_new:N \l__mms_label_box
+\tl_new:N \l__mms_toplevel_tl
+\cs_new_protected:Npn \__mms_measure_labels:n #1
+  {
+    \dim_set:Nn \l__mms_lw_dim { 1.9em }
+    \tl_set:Nn \l__mms_toplevel_tl { #1 }
+    \clist_map_inline:nn { branches, labelled, parts, statements, steps, points }
+      {
+        \regex_replace_all:nnN
+          { \c{begin} \cB. ##1 \cE. .*? \c{end} \cB. ##1 \cE. } { } \l__mms_toplevel_tl
+      }
+    \exp_args:NNNV \seq_set_split:Nnn \l__mms_labels_seq { \item } \l__mms_toplevel_tl
+    \seq_pop_left:NN \l__mms_labels_seq \l_tmpa_tl
+    \seq_map_inline:Nn \l__mms_labels_seq
+      { \tl_if_head_eq_charcode:nNT { ##1 } [ { \__mms_measure_label:w ##1 \q_stop } }
+  }
+\cs_new_protected:Npn \__mms_measure_label:w [ #1 ] #2 \q_stop
+  {
+    % xeCJK compresses an opening （ in the measuring box only: add .5em
+    % for it.
+    \hbox_set:Nn \l__mms_label_box { \mmsSansBold #1 }
+    \dim_set:Nn \l__mms_lw_dim
+      {
+        \dim_max:nn { \l__mms_lw_dim }
+          {
+            \box_wd:N \l__mms_label_box
+            \tl_if_head_eq_charcode:nNT { #1 } （ { + .5em }
+          }
+      }
+  }
+\NewDocumentEnvironment { labelled } { +b }
+  {
+    \__mms_measure_labels:n { #1 }
+    \dim_compare:nNnTF { \l__mms_lw_dim } > { 6em }
+      { \begin{branches} #1 \end{branches} }
+      {
+        \begin{mms@labelledlist}
+          [ labelwidth = \l__mms_lw_dim , leftmargin = \dimexpr\l__mms_lw_dim + .3em\relax ]
+          #1
+        \end{mms@labelledlist}
+      }
+  } { }
+% Does a token list contain \answerspace (at any depth)?
+\prg_new_conditional:Npnn \mms_if_has_space:n #1 { TF }
+  { \tl_if_in:nnTF { #1 } { \answerspace } { \prg_return_true: } { \prg_return_false: } }
+\cs_new_eq:NN \mms@ifhasspace \mms_if_has_space:nTF
+\ExplSyntaxOff
+% drills: short items in n columns, numbered 1, 2, … (a drill of routine
+% computations): \begin{drills}(3) \task $y=x^2$，$y'=$\blank{$2x$} \end{drills}
+% The numbers stand in the number column of exercises.
+% Their blanks are not collected for a workbook's answer table.
+\NewTasksEnvironment[label=\arabic*,label-format=\mmsSansBold\color{mmsMain},
+  label-width=1.8em,label-offset=0em,item-indent=1.8em,before-skip=0pt,after-skip=0pt,
+  column-sep=1.5em]{mms@drilllist}[\task](3)
+\NewDocumentEnvironment{drills}{D(){3} +b}{%
+  \par\mms@wrapclear\addvspace{4pt}\mms@collectblanksfalse
+  \begin{mms@drilllist}[label-width=\mms@numbercol,item-indent=\mms@numbercol](#1)#2\end{mms@drilllist}%
+  \par\addvspace{4pt}}{}
+% Options of a multiple-choice problem: \begin{choices}(n) \task … \end{choices}.
+% n options to a row (4 by default), every option in a column of the same
+% width, its label (A．) at the left and its wrapped lines under its text.
+% When the widest option does not fit its column, the row holds fewer
+% (4, 2, 1; 3 or 2, 1). Each row is a line of text: it keeps the usual
+% distance from the line above and below.
+\ExplSyntaxOn
+\seq_new:N \l__mms_options_seq
+\dim_new:N \l__mms_optwd_dim
+\dim_new:N \l__mms_colwd_dim
+\int_new:N \l__mms_cols_int
+\int_new:N \l__mms_opt_int
+\box_new:N \l__mms_opt_box
+\cs_new_protected:Npn \__mms_choice_columns:
+  {
+    \dim_set:Nn \l__mms_colwd_dim
+      { ( \linewidth - 1em * ( \l__mms_cols_int - 1 ) ) / \l__mms_cols_int }
+    \bool_lazy_and:nnT
+      { \int_compare_p:nNn { \l__mms_cols_int } > { 1 } }
+      { \dim_compare_p:nNn { \l__mms_optwd_dim + 2em } > { \l__mms_colwd_dim } }
+      {
+        \int_set:Nn \l__mms_cols_int
+          { \int_compare:nNnTF { \l__mms_cols_int } = { 4 } { 2 } { 1 } }
+        \__mms_choice_columns:
+      }
+  }
+\cs_new_protected:Npn \mms@choices #1 #2
+  {
+    \seq_set_split:Nnn \l__mms_options_seq { \task } { #2 }
+    \seq_pop_left:NN \l__mms_options_seq \l_tmpa_tl
+    \dim_zero:N \l__mms_optwd_dim
+    \seq_map_inline:Nn \l__mms_options_seq
+      {
+        \hbox_set:Nn \l__mms_opt_box { ##1 }
+        \dim_set:Nn \l__mms_optwd_dim
+          { \dim_max:nn { \l__mms_optwd_dim } { \box_wd:N \l__mms_opt_box } }
+      }
+    \int_set:Nn \l__mms_cols_int { #1 }
+    \__mms_choice_columns:
+    \par \mms@wrapclear \addvspace { 2pt }
+    \group_begin:
+    \skip_set:Nn \parskip { 0pt }
+    \int_zero:N \l__mms_opt_int
+    \seq_map_inline:Nn \l__mms_options_seq
+      {
+        \int_incr:N \l__mms_opt_int
+        \int_compare:nNnTF { \int_mod:nn { \l__mms_opt_int - 1 } { \l__mms_cols_int } } = { 0 }
+          {
+            \int_compare:nNnF { \l__mms_opt_int } = { 1 } { \par \skip_vertical:n { 2pt } }
+            \noindent
+          }
+          { \skip_horizontal:n { 1em } }
+        \parbox [t] { \l__mms_colwd_dim }
+          {
+            \hangindent = 2em \hangafter = 1 \noindent
+            \makebox [ 2em ] [ l ] { \int_to_Alph:n { \l__mms_opt_int } ． } ##1
+          }
+      }
+    \par
+    \group_end:
+    \addvspace { 2pt }
+  }
+\ExplSyntaxOff
+\NewDocumentEnvironment{choices}{D(){4} +b}{\mms@choices{#1}{#2}}{}
+
+% ================================================================ 8 label column
+% A problem and every block under it share one grid: the label stands at the
+% left margin, in a column just wide enough for it, and the body -- stem,
+% parts, displays, figures, blocks -- is set from one line to its right.
+%   wide column     as wide as 【例 00】 and 【解析】: examples, and blocks
+%                   that follow a heading or a box
+%   number column   two digits and half an em: exercises, collected hints
+% A block label that fits the column hangs in it; a wider one (【解析】 under
+% an exercise) opens the first line of the block, on the body line.
+% An opening bracket that starts a label or a source is set half width, its
+% blank half removed: its stroke stands on the line of the text below it.
+\newcommand{\mms@open}[1]{{\xeCJKsetup{PunctStyle=banjiao}#1}}
+\newlength{\mmslabelwidth}
+\newlength{\mms@numbercol}
+\newlength{\mms@problemcol}% the column now in force
+\AtBeginDocument{%
+  \settowidth{\mmslabelwidth}{\mbox{\mmsSansBold\color{mmsMain}\mms@open{【}解析】}}%
+  \settowidth{\dimen@}{\mbox{\mmsSansBold\color{mmsMain}\mms@open{【}例\,00】}}%
+  \ifdim\dimen@>\mmslabelwidth\setlength{\mmslabelwidth}{\dimen@}\fi
+  \settowidth{\mms@numbercol}{\mbox{\mmsSansBold 00}}%
+  \addtolength{\mms@numbercol}{.5em}%
+  \global\mms@problemcol=\mmslabelwidth}
+\newcommand{\mms@widecolumn}{\global\mms@problemcol=\mmslabelwidth}
+% \mms@numbercolumn{number}: the number column, wider only for a longer number.
+\newcommand{\mms@numbercolumn}[1]{%
+  \settowidth{\dimen@}{\mbox{\mmsSansBold#1}}\advance\dimen@ .5em\relax
+  \ifdim\dimen@<\mms@numbercol\dimen@=\mms@numbercol\fi
+  \global\mms@problemcol=\dimen@}
+% Inside the body column of a problem a block hangs its label to the left.
+\newif\ifmms@inbody
+% The current problem is a worked example (blocks shown to students).
+\newif\ifmms@workedcurrent
+\newcommand{\mms@labelcolumn}[1]{\makebox[\mms@problemcol][l]{#1}}
+% \mms@hanging{label}{body font}{body}: one block.
+\newlength{\mms@hanglabel}
+\newif\ifmms@runin
+% Beside a figure (\mms@wrap) a block is no place to end a page: the figure
+% fits the page, and the lines beside it stay with it.
+\newcommand{\mms@hanging}[3]{%
+  \par\addvspace{2pt}\ifmms@wrap\else\Needspace{2\baselineskip}\fi
+  \settowidth{\mms@hanglabel}{#1}%
+  \ifdim\mms@hanglabel>\mms@problemcol\mms@runintrue\else\mms@runinfalse\fi
+  \begin{list}{}{%
+    \ifmms@inbody\setlength{\leftmargin}{0pt}\else\setlength{\leftmargin}{\mms@problemcol}\fi
+    \setlength{\labelsep}{0pt}\setlength{\itemindent}{0pt}\setlength{\listparindent}{0pt}%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{3pt}%
+    \setlength{\itemsep}{0pt}%
+    \ifmms@wrap\@itempenalty\@M\@endparpenalty\@M\fi
+    \ifmms@runin\setlength{\labelwidth}{0pt}\renewcommand{\makelabel}[1]{}%
+    \else\ifmms@inbody
+      \setlength{\labelwidth}{0pt}\renewcommand{\makelabel}[1]{\llap{\mms@labelcolumn{##1}}}%
+    \else
+      \setlength{\labelwidth}{\mms@problemcol}\renewcommand{\makelabel}[1]{\mms@labelcolumn{##1}}%
+    \fi\fi}%
+    \@beginparpenalty=\@M \mms@wrapoktrue #2%
+    \ifmms@runin\item[]#1\else\item[#1]\fi\ignorespaces #3%
+  \end{list}%
+  \ifmms@wrap\else\global\mms@wrapdirtyfalse\fi
+  \par}
+% Who sees a block:
+%   teacher   the teacher edition; students too under a worked example
+%   hint      both editions; a student edition with hints=end collects it
+%   always    both editions
+\newcommand{\mms@blockshow}[3]{% class, label, body (the label and font are set)
+  \ifstrequal{#1}{always}{#3}{%
+  \ifstrequal{#1}{hint}{%
+    \ifteacher #3\else
+      \ifdefstring{\mms@hints}{inline}{#3}{%
+      \ifdefstring{\mms@hints}{end}{\mms@collecthint{#2}}{}}\fi}{%
+    \ifteacher #3\else\ifmms@workedcurrent #3\fi\fi}}}
+% \MMSDeclareBlock{env}{label}{label colour}{body font}{class}
+\NewDocumentCommand{\MMSDeclareBlock}{m m m m m}{%
+  \DeclareDocumentEnvironment{#1}{+b}{%
+    \mms@blockshow{#5}{##1}{\mms@hanging{\mbox{\mmsSansBold\color{#3}\mms@open{【}#2】}}{#4}{##1}}}{}}
+% The solution family (text face, main colour) and the commentary family
+% (commentary face): the teacher's remarks, hints and thinking maps.
+\MMSDeclareBlock{analysis}   {分析}{mmsMain}   {}        {teacher}
+\MMSDeclareBlock{solution}   {解析}{mmsMain}   {}        {teacher}
+\MMSDeclareBlock{proof}      {证明}{mmsMain}   {}        {teacher}
+\MMSDeclareBlock{approach}   {方法}{mmsMain}   {}        {teacher}
+\MMSDeclareBlock{derivation} {推导}{mmsMain}   {}        {teacher}
+\MMSDeclareBlock{explanation}{说明}{mmsMain}   {}        {teacher}
+\MMSDeclareBlock{remark}     {点评}{mmsAccent} {\mmsKai} {teacher}
+\MMSDeclareBlock{thinkmap}   {思路}{mmsAccent} {\mmsKai} {teacher}
+\MMSDeclareBlock{attention}  {注意}{mmsCaution}{\mmsKai} {teacher}
+\MMSDeclareBlock{hint}       {提示}{mmsAccent} {\mmsKai} {hint}
+% aside: a labelled note in both editions, e.g. \begin{aside}{编排} … \end{aside}
+\NewDocumentEnvironment{aside}{m +b}{%
+  \mms@hanging{\mbox{\mmsSansBold\color{mmsMain}\mms@open{【}#1】}}{}{#2}}{}
+% Hints collected for the end of a student edition (hints=end).
+\def\mms@hintlist{}
+\newcommand{\mms@hintwhere}{\theexercise}% overridden by a workbook (unit.n)
+\newcommand{\mms@collecthint}[1]{%
+  \xappto\mms@hintlist{\noexpand\mms@hintentry{\mms@hintgroup}{\mms@hintwhere}}%
+  \gappto\mms@hintlist{{#1}}}
+\newcommand{\mms@hintgroup}{}
+\newcommand{\mms@hintentry}[3]{% group, number, body
+  \mms@numbercolumn{#2}\mms@hanging{\mbox{\mmsSansBold\color{mmsMain}#2}}{\mmsKai}{#3}}
+\NewDocumentCommand{\printhints}{}{\mms@hintlist\gdef\mms@hintlist{}\mms@widecolumn}
+
+% ================================================================ 9 problems
+%   \importance{1|2|3} before an example: ★ for the teacher (选讲/重点/必讲)
+%   \difficulty{1|2|3} before an exercise: ★ in both editions
+%   \begin{example}[source][writing space][figure]  stem  \end{example}
+%   \begin{exercise}[source][writing space][figure] stem  \end{exercise}
+%   \answerspace{n}  n lines to write in, after a part (student edition)
+%   \needlines{n}    the next n lines stay on one page (student edition)
+% The label stands in the label column, the stem in the body column; a
+% figure stands at the right of the stem; a figure taller than the stem
+% stands beside the blocks that follow, too. A stem is set in one piece; in a
+% student edition, an exercise with \answerspace flows from part to part.
+\newcounter{example}
+\newcounter{exercise}
+\newcommand{\mms@exlabel}{\mbox{\mmsSansBold\color{mmsMain}\mms@open{【}例\,\theexample】}}
+\newcommand{\mms@exerciselabel}{\mbox{\mms@exerciseanchor\mmsSansBold\color{mmsMain}\theexercise}}
+\newcommand{\mms@exerciseanchor}{}% a workbook sets a link target here
+\def\mms@importance{}
+\def\mms@difficulty{}
+\NewDocumentCommand{\importance}{m}{\gdef\mms@importance{#1}}
+\NewDocumentCommand{\difficulty}{m}{\gdef\mms@difficulty{#1}}
+\newcommand{\mms@stars}[1]{\ifcase#1\or ★☆☆\or ★★☆\or ★★★\fi}
+% The head of a stem: source, then stars. Only a verified examination is a
+% source: an original problem has none (自编 and 原创 are not printed).
+\newcommand{\mms@stemhead}[1]{%
+  \sbox0{%
+    \ifboolexpr{test {\ifstrempty{#1}} or test {\ifstrequal{#1}{自编}} or test {\ifstrequal{#1}{原创}}}%
+      {}{\small\mmsSans\color{mmsMuted}\mms@open{（}#1）}%
+    \ifx\mms@importance\@empty\else\ifteacher
+      {\small\color{mmsAccent}\,\mms@stars{\mms@importance}}\fi\fi
+    \ifx\mms@difficulty\@empty\else
+      {\small\color{mmsAccent}\,\mms@stars{\mms@difficulty}}\fi}%
+  \ifdim\wd0>0pt \usebox0\hspace{.3em}\fi\ignorespaces}
+\newcommand{\mms@stemsetup}{\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}%
+  \global\mms@inbodytrue}
+\newsavebox{\mms@stembox}
+\newsavebox{\mms@figbox}
+\newlength{\mms@stemwidth}
+\newlength{\mms@stemheight}
+% \mms@problem{label}{source}{writing space}{figure}{stem}
+\newcommand{\mms@problem}[5]{%
+  \par\mms@wrapclear
+  \mms@takechain
+  \par\addvspace{9pt}%
+  \sbox{\mms@figbox}{#4}%
+  \let\mms@blanksbefore\mms@blanks
+  \mms@ifhasspace{#5}{\ifteacher\@tempswafalse\else\@tempswatrue\fi}{\@tempswafalse}%
+  \if@tempswa
+    \mms@flowproblem{#1}{#2}{#5}%
+  \else
+    \mms@takelabels{#5}%
+    \mms@setstem{\dimexpr\linewidth-\mms@problemcol\relax}{#2}{\mms@stembody}%
+    \setlength{\mms@stemheight}{\dimexpr\ht\mms@stembox+\dp\mms@stembox\relax}%
+    \ifdim\mms@stemheight>.85\textheight
+      \global\let\mms@blanks\mms@blanksbefore
+      \mms@flowproblem{#1}{#2}{#5}% too tall for one page: it flows
+    \else
+      \ifteacher\setlength{\mms@reserve}{\dimexpr\mms@stemheight+2\baselineskip\relax}%
+      \else\setlength{\mms@reserve}{\dimexpr\mms@stemheight+#3\relax}\fi
+      \setlength{\mms@blocktop}{9pt}%
+      \mms@recordreserve
+      \Needspace*{\mms@reserve}%
+      \mms@wrapnextfalse
+      \ifdim\wd\mms@figbox>\z@
+        \ifteacher\mms@wrapnexttrue\else\ifdim#3>\z@\else\mms@wrapnexttrue\fi\fi
+        \ifdim\dimexpr\mms@stemtextdp+\baselineskip\relax<\dimexpr\ht\mms@figbox+\dp\mms@figbox\relax
+        \else\mms@wrapnextfalse\fi
+      \fi
+      \ifmms@wrapnext\dp\mms@stembox=\mms@stemtextdp\fi
+      \noindent\mms@labelcolumn{#1}\usebox{\mms@stembox}\par
+      \ifmms@wrapnext\mms@wrapstart\else\mms@fixdepth\fi
+      \ifteacher\else\ifdim#3>0pt\nobreak\mms@space{#3}{0pt}\fi\fi
+    \fi
+  \fi
+  \global\mms@inbodyfalse
+  \gdef\mms@importance{}\gdef\mms@difficulty{}%
+  \addvspace{3pt}}
+% \mms@measure{box}{material}: \sbox that leaves no trace. A list item stepped
+% while measuring sets hyperref's anchor globally; the anchor is put back, so
+% that a \label set again later (a box that is set a second time) points to
+% its own theorem or problem.
+\newcommand{\mms@measure}[2]{%
+  \let\mms@hrefsaved\@currentHref\sbox{#1}{#2}\global\let\@currentHref\mms@hrefsaved}
+% \mms@setstem{width}{source}{stem}: the stem in one box of the given width,
+% the figure (if any) at its right. The box hangs from the baseline of its
+% first line, so that the label stands on that line: the \label commands that
+% open a stem (\mms@stemlabels, see \mms@takelabels) go before the box.
+\newcommand{\mms@setstem}[3]{%
+  \ifdim\wd\mms@figbox=0pt
+    \mms@measure{\mms@stembox}{\mms@stemlabels\begin{minipage}[t]{#1}\mms@stemsetup
+      \mms@stemhead{#2}#3\par\mms@keepdepth\end{minipage}}%
+  \else
+    \setlength{\mms@stemwidth}{\dimexpr#1-\wd\mms@figbox-5mm\relax}%
+    \mms@measure{\mms@stemtext}{\begin{minipage}[t]{\mms@stemwidth}\mms@stemsetup
+        \mms@stemhead{#2}#3\par\mms@keepdepth\end{minipage}}%
+    \global\mms@stemtextdp=\dp\mms@stemtext
+    \sbox{\mms@stembox}{\mms@stemlabels\usebox{\mms@stemtext}\hspace{5mm}%
+      \begin{minipage}[t]{\wd\mms@figbox}\vspace{0pt}\usebox{\mms@figbox}\end{minipage}}%
+  \fi
+  \global\mms@inbodyfalse}
+\newsavebox{\mms@stemtext}
+\newlength{\mms@stemtextdp}
+% The line after a stem box keeps the usual distance from the stem's last
+% line (not from the foot of the box, which is the foot of the whole stem),
+% unless a figure beside the stem reaches lower.
+\newlength{\mms@stemdepth}
+\newcommand{\mms@keepdepth}{\global\mms@stemdepth=\prevdepth}
+\newcommand{\mms@fixdepth}{%
+  \ifdim\mms@stemdepth>-1000pt
+    \ifdim\dp\mms@stembox>\dimexpr\ht\mms@figbox+\dp\mms@figbox\relax
+      \prevdepth=\mms@stemdepth
+    \fi
+  \fi}
+% A figure taller than its stem, with no writing space after the stem: the
+% stem line keeps only the depth of the stem, and the blocks that follow run
+% beside the figure, their lines ending where the stem's lines end, until the
+% foot of the figure. Each paragraph (and the text after each display) takes
+% the narrow measure for as many lines as reach above the foot. Whatever else
+% comes first -- a problem, a heading, a figure, a table, a box, a paragraph
+% outside a block -- starts below the figure.
+%   \mms@wrapfoot   the foot of the figure, measured as \pagetotal
+%   \mms@wrapedge   the right end of a line beside the figure
+\newif\ifmms@wrapnext
+\newif\ifmms@wrap
+\newif\ifmms@wrapok% in the body of a block (local)
+\newif\ifmms@wrapdirty% a paragraph shape beside the figure may still stand
+\newlength{\mms@wrapfoot}
+\newlength{\mms@wrapedge}
+\newlength{\mms@wraptop}
+\newlength{\mms@wrapr}
+\def\mms@wrappage{0}
+\newcommand{\mms@wrapstart}{%
+  \ifvmode\ifinner\else
+    \global\mms@wraptrue
+    % the bottom of the stem line is \pagetotal+\pagedepth (a deep line has
+    % part of its depth in \pagetotal, beyond \maxdepth); its baseline is
+    % the top of the figure
+    \global\mms@wrapfoot=\dimexpr\pagetotal+\pagedepth-\mms@stemtextdp
+      +\ht\mms@figbox+\dp\mms@figbox\relax
+    \global\mms@wrapedge=\dimexpr\@totalleftmargin+\linewidth-\wd\mms@figbox-5mm\relax
+    \global\mms@wraptop=\pagetotal
+    \xdef\mms@wrappage{\the\c@page}%
+    \PackageInfo{mms}{A figure runs beside the blocks after a stem,\MessageBreak page \the\c@page}%
+    \ifdim\mms@stemdepth>-1000pt \prevdepth=\mms@stemdepth \fi
+  \fi\fi}
+% \mms@wrapr: the height of the figure still below the current position.
+\newcommand{\mms@wrapremain}{%
+  \global\mms@wrapr=\dimexpr\mms@wrapfoot-\pagetotal-\pagedepth\relax
+  \ifnum\c@page=\mms@wrappage\relax\else\global\mms@wrapr=-1pt\fi
+  \ifdim\pagetotal<\mms@wraptop\global\mms@wrapr=-1pt\fi}
+% Down to the foot of the figure (outer vertical mode only).
+\newcommand{\mms@wrapclear}{%
+  \ifmms@wrap\ifvmode\ifinner\else
+    \penalty\@M
+    \mms@wrapremain
+    \ifdim\mms@wrapr>\z@ \kern\mms@wrapr \prevdepth\baselineskip \fi
+    \global\mms@wrapfalse
+  \fi\fi\fi}
+\ExplSyntaxOn
+\int_new:N \l__mms_wrapn_int
+\dim_new:N \l__mms_wrapw_dim
+\tl_new:N \g__mms_wrapshape_tl
+\bool_new:N \g__mms_wrapend_bool
+% A shape is set where the paragraph starts (a display uses it) and set again
+% where it ends: a paragraph that starts inside a group, e.g. {\color{..}..},
+% loses the first when the group closes.
+\cs_new_protected:Npn \__mms_wrapapply:
+  {
+    \tex_parshape:D \g__mms_wrapshape_tl \scan_stop:
+    \bool_gset_true:N \g__mms_wrapend_bool
+  }
+\cs_new_protected:Npn \mms@wrapend
+  {
+    \bool_if:NT \g__mms_wrapend_bool
+      {
+        \ifmms@wrapok
+          \tex_parshape:D \g__mms_wrapshape_tl \scan_stop:
+          \bool_gset_false:N \g__mms_wrapend_bool
+        \fi
+      }
+  }
+% \mms@wrapshape{height}: the lines that start within this height from the
+% current position end at \mms@wrapedge.
+\cs_new_protected:Npn \mms@wrapshape #1
+  {
+    \int_set:Nn \l__mms_wrapn_int
+      {
+        \int_div_truncate:nn
+          { \dim_to_decimal_in_sp:n { #1 } + \dim_to_decimal_in_sp:n { \baselineskip } - 1 }
+          { \dim_to_decimal_in_sp:n { \baselineskip } }
+      }
+    \dim_set:Nn \l__mms_wrapw_dim { \dim_min:nn { \linewidth } { \mms@wrapedge - \@totalleftmargin } }
+    \tl_gset:Nx \g__mms_wrapshape_tl
+      {
+        \int_eval:n { \l__mms_wrapn_int + 1 }
+        \prg_replicate:nn { \l__mms_wrapn_int }
+          { ~ \dim_use:N \@totalleftmargin ~ \dim_use:N \l__mms_wrapw_dim }
+        ~ \dim_use:N \@totalleftmargin ~ \dim_use:N \linewidth
+      }
+    \__mms_wrapapply:
+    \global \mms@wrapdirtytrue
+  }
+% The usual shape of a line in a list, in place of a shape beside the figure.
+\cs_new_protected:Npn \mms@wrapnormalshape
+  {
+    \tl_gset:Nx \g__mms_wrapshape_tl
+      { 1 ~ \dim_use:N \@totalleftmargin ~ \dim_use:N \linewidth }
+    \__mms_wrapapply:
+  }
+\ExplSyntaxOff
+\AddToHook{para/end}{\mms@wrapend}
+\newcommand{\mms@wrapnormal}{%
+  \ifmms@wrapdirty\ifmms@wrapok\mms@wrapnormalshape\fi\fi}
+% At the start of every paragraph.
+\newcommand{\mms@wrappara}{%
+  \ifinner\else
+    \ifmms@wrap
+      \mms@wrapremain
+      \ifdim\mms@wrapr>\z@
+        \ifmms@wrapok
+          \mms@wrapshape{\dimexpr\mms@wrapr+2pt\relax}%
+        \else
+          \kern\dimexpr\mms@wrapr+3pt\relax\prevdepth\baselineskip
+          \global\mms@wrapfalse
+        \fi
+      \else
+        \global\mms@wrapfalse\mms@wrapnormal
+      \fi
+    \else\mms@wrapnormal\fi
+  \fi}
+\AddToHook{para/before}{\mms@wrappara}
+% After a display: the text that follows is measured again from where it is.
+% (Inserted after the display, it stands where TeX looks for the optional
+% space after $$; the space is skipped here instead.)
+\newcommand{\mms@wrapafterdisplay}{\relax
+  \ifmms@wrap\ifmms@wrapok
+    \mms@wrapremain
+    \prevgraf\z@
+    \ifdim\mms@wrapr>\z@
+      \mms@wrapshape{\dimexpr\mms@wrapr+2pt\relax}%
+    \else
+      \global\mms@wrapfalse\mms@wrapnormalshape
+    \fi
+  \fi\fi
+  \ignorespaces}
+\AtBeginDocument{\everydisplay\expandafter{\the\everydisplay
+  \ifmms@wrap\ifmms@wrapok\aftergroup\mms@wrapafterdisplay\fi\fi}}
+% A box of its own measure (minipage, \parbox) is never beside the figure.
+\appto\@parboxrestore{\mms@wrapokfalse}
+% A flowing exercise (student edition, with writing space): a list in the
+% label column grid, breakable between parts. With a figure, the text before
+% the first parts list (or the first writing space) is boxed beside it.
+\def\mms@lead{}
+\def\mms@rest{}
+\def\mms@cut{}
+% \mms@takelabels{stem}: \mms@stemlabels gets the \label commands that open
+% the stem, \mms@stembody the rest.
+\def\mms@stemlabels{}
+\def\mms@stembody{}
+\long\def\mms@cutsplit#1\mms@cut#2\mms@stop{\def\mms@lead{#1}\def\mms@rest{#2}}
+\ExplSyntaxOn
+\tl_new:N \l__mms_body_tl
+\seq_new:N \l__mms_label_seq
+\cs_new_protected:Npn \mms@takelabels #1
+  {
+    \tl_set:Nn \l__mms_body_tl { #1 }
+    \tl_clear:N \mms@stemlabels
+    \__mms_take_label:
+    \tl_set_eq:NN \mms@stembody \l__mms_body_tl
+  }
+\cs_new_protected:Npn \__mms_take_label:
+  {
+    \regex_extract_once:nVNT { \A \s* (\c{label} \cB\{ [^\}]* \cE\}) } \l__mms_body_tl \l__mms_label_seq
+      {
+        \tl_put_right:Ne \mms@stemlabels { \seq_item:Nn \l__mms_label_seq { 2 } }
+        \regex_replace_once:nnN { \A \s* \c{label} \cB\{ [^\}]* \cE\} } { } \l__mms_body_tl
+        \__mms_take_label:
+      }
+  }
+\cs_new_protected:Npn \mms@splitlead #1
+  {
+    \tl_set:Nn \l__mms_body_tl { #1 }
+    \regex_replace_once:nnNTF { \c{begin} \cB\{ parts \cE\} | \c{answerspace} } { \c{mms@cut} \0 } \l__mms_body_tl
+      { \exp_last_unbraced:NV \mms@cutsplit \l__mms_body_tl \mms@stop }
+      { \tl_set:Nn \mms@lead { #1 } \tl_clear:N \mms@rest }
+  }
+\ExplSyntaxOff
+% The stem before the first parts list or writing space (the lead) is set in
+% one box; a heading before the exercise reserves the lead and the least
+% height of the first writing space, so that it never stays alone. A lead
+% taller than half a page flows unboxed instead.
+% In an exam paper every such exercise takes a page of its own: a heading
+% before it records a full page, so that it opens the page with it.
+\ExplSyntaxOn
+\seq_new:N \l__mms_space_seq
+\cs_new_protected:Npn \mms@firstspace
+  {
+    \dim_zero:N \l_tmpa_dim
+    \exp_args:NnV \regex_extract_once:nnNT { \c{answerspace} \cB\{ (\d+) \cE\} } \mms@rest \l__mms_space_seq
+      {
+        \dim_set:Nn \l_tmpa_dim
+          { \dim_max:nn { \baselineskip * \seq_item:Nn \l__mms_space_seq {2} * 4 / 5 } { 4\baselineskip } * 3 / 4 + .45\baselineskip }
+      }
+    \exp_args:NnV \regex_match:nnF { \A \c{answerspace} } \mms@rest
+      { \dim_add:Nn \l_tmpa_dim { 2\baselineskip } }
+    \setlength{\mms@firstspaceheight}{\l_tmpa_dim}
+  }
+\ExplSyntaxOff
+\newlength{\mms@firstspaceheight}
+\newif\ifmms@boxedlead
+\newcommand{\mms@flowproblem}[3]{%
+  \mms@takelabels{#3}%
+  \expandafter\mms@splitlead\expandafter{\mms@stembody}\mms@firstspace
+  \edef\mms@savedfigure{\the\c@mmsfigure}%
+  \mms@setstem{\dimexpr\linewidth-\mms@problemcol\relax}{#2}{\mms@lead}%
+  \mms@boxedleadtrue
+  \ifdim\wd\mms@figbox=0pt
+    \ifdim\dimexpr\ht\mms@stembox+\dp\mms@stembox\relax>.5\textheight
+      \mms@boxedleadfalse
+      \global\let\mms@blanks\mms@blanksbefore
+      \global\c@mmsfigure=\mms@savedfigure\relax
+    \fi
+  \fi
+  \ifmms@exam\setlength{\mms@reserve}{\textheight}%
+  \else\ifmms@boxedlead
+    \setlength{\mms@reserve}{\dimexpr\ht\mms@stembox+\dp\mms@stembox+\mms@firstspaceheight\relax}%
+  \else\setlength{\mms@reserve}{8\baselineskip}\fi\fi
+  \setlength{\mms@blocktop}{9pt}%
+  \mms@recordreserve
+  \ifmms@exam\ifx\mms@blockchain\@empty\clearpage\fi\fi
+  \ifdim\mms@reserve>.9\textheight\setlength{\mms@reserve}{.9\textheight}\fi
+  \Needspace*{\mms@reserve}%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\mms@problemcol}\setlength{\labelwidth}{\mms@problemcol}%
+    \setlength{\labelsep}{0pt}\setlength{\itemindent}{0pt}\setlength{\listparindent}{0pt}%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{3pt}%
+    \setlength{\itemsep}{0pt}\renewcommand{\makelabel}[1]{\mms@labelcolumn{##1}}}%
+    \@beginparpenalty=\@M
+    \item[#1]%
+    \ifmms@boxedlead
+      \usebox{\mms@stembox}\par\mms@fixdepth\nobreak
+      \mms@stemsetup\mms@rest
+    \else
+      \mms@stemsetup\mms@stemhead{#2}#3%
+    \fi
+    \par
+  \end{list}%
+  \ifmms@exam\clearpage\fi}
+\NewDocumentEnvironment{example}{O{} O{45mm} O{} +b}{%
+  \refstepcounter{example}%
+  \ifmms@worked\global\mms@workedcurrenttrue\else\global\mms@workedcurrentfalse\fi
+  \mms@widecolumn
+  \mms@problem{\mms@exlabel}{#1}{\ifmms@worked 0pt\else #2\fi}{#3}{#4}%
+  \ifmms@worked\gdef\mms@importance{}\fi}{}
+% \setexercisenumber{13}: the next exercise is numbered 13 (a paper that keeps
+% the numbers of its source, e.g. 1–11, 13–15, 17–20).
+\NewDocumentCommand{\setexercisenumber}{m}{\setcounter{exercise}{\numexpr#1-1\relax}}
+\NewDocumentEnvironment{exercise}{O{} O{0pt} O{} +b}{%
+  \refstepcounter{exercise}%
+  \global\mms@workedcurrentfalse
+  \mms@numbercolumn{\theexercise}%
+  \mms@problem{\mms@exerciselabel}{#1}{#2}{#3}{#4}}{}
+% Writing space, student edition. It grows with the page: what a page
+% leaves over at its foot is shared among its spaces in proportion to their
+% heights, so no page ends in a blank.
+%   \mms@space{height}{shrink}
+\newcommand{\mms@space}[2]{%
+  \vspace*{#1 plus \number\numexpr\dimexpr#1\relax/\dimexpr\baselineskip\relax\relax fill minus #2}}
+% \answerspace{n}: about four fifths of n lines, at least four.
+\newdimen\mms@spaceheight
+\NewDocumentCommand{\answerspace}{m}{%
+  \ifteacher\else
+    \par\nopagebreak[4]\addvspace{.45\baselineskip}%
+    \mms@spaceheight=\dimexpr#1\baselineskip*4/5\relax
+    \ifdim\mms@spaceheight<4\baselineskip\mms@spaceheight=4\baselineskip\fi
+    \nopagebreak[4]%
+    \mms@space{\mms@spaceheight}{.25\mms@spaceheight}%
+    \par
+  \fi}
+\newlength{\mms@needlength}
+\NewDocumentCommand{\needlines}{m}{%
+  \ifteacher\else
+    \par\setlength{\mms@needlength}{\dimexpr#1\baselineskip*3/4\relax}%
+    \ifdim\mms@needlength>.94\textheight\setlength{\mms@needlength}{.94\textheight}\fi
+    \Needspace*{\mms@needlength}%
+  \fi}
+
+% ================================================================ 10 knowledge
+% A statement students should be able to state and use: the only tinted block.
+%   \begin{conclusion}[title] … \end{conclusion}          结论 n
+% A workbook adds definition, axiom, theorem, corollary (mms-book.sty).
+% A box is measured: it reserves its own height and records it for the
+% heading above; a box taller than .12\textheight may break.
+\newcounter{conclusion}
+\newsavebox{\mms@boxbox}
+\newlength{\mms@boxht}
+\tcbset{mms/knowledge/.style={enhanced,frame hidden,boxrule=0pt,arc=0pt,
+  colback=mmsSoft,borderline west={2pt}{0pt}{mmsMain},
+  left=3.2mm,right=3.2mm,top=1.8mm,bottom=1.8mm,before skip=0pt,after skip=0pt}}
+\newcommand{\mms@boxtitle}[2]{\setlength{\parindent}{0pt}%
+  {\mmsSansBold\color{mmsMain}#1\ifstrempty{#2}{}{\quad{\color{mmsInk}#2}}}\par\nopagebreak
+  \vspace{2pt}\nopagebreak}
+% \mms@knowledge{name and number}{title}{body}
+\newcommand{\mms@knowledge}[3]{%
+  \par\mms@wrapclear
+  \mms@widecolumn
+  \mms@takechain
+  \edef\mms@figuresaved{\the\value{mmsfigure}}%
+  \let\mms@blanksbefore\mms@blanks
+  \mms@measure{\mms@boxbox}{\begin{minipage}{\linewidth}%
+    \begin{tcolorbox}[mms/knowledge]\mms@boxtitle{#1}{#2}#3\end{tcolorbox}\end{minipage}}%
+  \setlength{\mms@boxht}{\dimexpr\ht\mms@boxbox+\dp\mms@boxbox\relax}%
+  \setlength{\mms@blocktop}{6pt}%
+  \ifdim\mms@boxht>.12\textheight
+    \setlength{\mms@reserve}{\dimexpr4\baselineskip+3.6mm\relax}%
+    \mms@recordreserve
+    \setcounter{mmsfigure}{\mms@figuresaved}\global\let\mms@blanks\mms@blanksbefore
+    \par\addvspace{6pt}\Needspace*{\mms@reserve}%
+    \begin{tcolorbox}[mms/knowledge,breakable]\mms@boxtitle{#1}{#2}#3\end{tcolorbox}%
+    \par\addvspace{6pt}%
+  \else
+    \setlength{\mms@reserve}{\mms@boxht}%
+    \mms@recordreserve
+    \par\addvspace{6pt}\Needspace*{\dimexpr\mms@boxht+2pt\relax}%
+    \noindent\usebox{\mms@boxbox}\par\addvspace{6pt}%
+  \fi}
+\NewDocumentEnvironment{conclusion}{o +b}{%
+  \refstepcounter{conclusion}%
+  \mms@knowledge{结论\,\theconclusion}{\IfValueT{#1}{#1}}{#2}}{}
+
+% ================================================================ 11 figures and tables
+%   \centerfigure[label]{tikz}{caption}       a figure in the text
+%   \figurepair{tikz}{caption}{tikz}{caption}  two side by side
+%   \begin{figurerow}{n} \rowfigure[label]{tikz}{caption} … \end{figurerow}
+%   \sidefigure[width]{tikz}{text}             text on the left, figure right
+% Captions: “图 n” in the sans face, the statement in the text face, muted.
+% An empty caption gives an unnumbered figure without a caption line.
+\newcounter{mmsfigure}
+\newcommand{\mms@caption}[1]{{\small\color{mmsMuted}{\mmsSansBold 图\,\themmsfigure}\quad #1}}
+\NewDocumentCommand{\centerfigure}{o +m m}{%
+  \par\mms@wrapclear\addvspace{4pt}\IfBlankF{#3}{\refstepcounter{mmsfigure}\IfValueT{#1}{\label{#1}}}%
+  \sbox0{#2}\Needspace*{\dimexpr\ht0+\dp0+2\baselineskip\relax}%
+  \mms@introfigure{\ht0+\dp0+\baselineskip+18pt}%
+  \global\mms@countsuspendedtrue
+  \begin{center}\usebox0\IfBlankF{#3}{\par\vspace{2pt}\mms@caption{#3}}\end{center}%
+  \global\mms@countsuspendedfalse
+  \addvspace{2pt}}
+\NewDocumentCommand{\figurepair}{+m m +m m}{%
+  \par\mms@wrapclear\addvspace{4pt}%
+  \sbox0{\begin{minipage}[b]{.48\linewidth}\centering #1%
+      \IfBlankF{#2}{\par\vspace{2pt}\refstepcounter{mmsfigure}\mms@caption{#2}}\end{minipage}\hspace{.04\linewidth}%
+    \begin{minipage}[b]{.48\linewidth}\centering #3%
+      \IfBlankF{#4}{\par\vspace{2pt}\refstepcounter{mmsfigure}\mms@caption{#4}}\end{minipage}}%
+  \Needspace*{\dimexpr\ht0+\dp0+\baselineskip\relax}%
+  \mms@introfigure{\ht0+\dp0+10pt}%
+  \global\mms@countsuspendedtrue
+  \noindent\usebox0\par
+  \global\mms@countsuspendedfalse
+  \addvspace{6pt}}
+\newlength{\mms@cellwidth}
+\newcounter{mms@cell}
+\NewDocumentEnvironment{figurerow}{m +b}{%
+  \par\mms@wrapclear\addvspace{4pt}%
+  \def\mms@columns{#1}\setcounter{mms@cell}{0}%
+  \setlength{\mms@cellwidth}{\dimexpr(\linewidth-4mm*(#1-1))/#1\relax}%
+  \sbox0{#2}%
+  \Needspace*{\dimexpr\ht0+\dp0+\baselineskip\relax}%
+  \mms@introfigure{\ht0+\dp0+10pt}%
+  \noindent\usebox0\par\addvspace{6pt}}{}
+\NewDocumentCommand{\rowfigure}{o +m m}{%
+  \stepcounter{mms@cell}%
+  \begin{minipage}[b]{\mms@cellwidth}\centering #2%
+    \IfBlankF{#3}{\par\vspace{2pt}\refstepcounter{mmsfigure}\IfValueT{#1}{\label{#1}}\mms@caption{#3}}\end{minipage}%
+  \ifnum\value{mms@cell}<\mms@columns\hspace{4mm}\fi\ignorespaces}
+\newsavebox{\mms@sidefig}
+\newsavebox{\mms@sidetext}
+\NewDocumentCommand{\sidefigure}{O{4.6cm} +m +m}{%
+  \par\mms@wrapclear\noindent
+  \sbox{\mms@sidefig}{\begin{minipage}[t]{#1}\vspace{0pt}\centering#2\end{minipage}}%
+  \sbox{\mms@sidetext}{\begin{minipage}[t]{\dimexpr\linewidth-#1-5mm\relax}%
+    \setlength{\parindent}{0pt}\setlength{\parskip}{3pt}#3\end{minipage}}%
+  \usebox{\mms@sidetext}\hfill
+  \raisebox{\dimexpr\ht\strutbox-\ht\mms@sidefig\relax}{\usebox{\mms@sidefig}}%
+  \par}
+% TikZ: the same strokes in every figure.
+\tikzset{
+  mms/axis/.style={draw=mmsMuted,line width=.5pt,-{Stealth[length=1.6mm,width=1.1mm]}},
+  mms/guide/.style={draw=mmsMuted,line width=.45pt,dash pattern=on 1.2mm off .9mm},
+  mms/curve/.style={draw=mmsMain,line width=.9pt},
+  mms/curve2/.style={draw=mmsAccent,line width=.9pt},
+  mms/line/.style={draw=mmsInk,line width=.6pt},
+  mms/aux/.style={mms/guide},
+  mms/hidden/.style={draw=mmsInk,line width=.55pt,dash pattern=on 1.3mm off 1mm},
+  mms/face/.style={fill=mmsSoft,fill opacity=.6,draw=none},
+  mms/vector/.style={draw=mmsMain,line width=.8pt,-{Stealth[length=1.8mm,width=1.3mm]}},
+  mms/segment/.style={draw=mmsMain,line width=1.1pt},
+  mms/segment2/.style={draw=mmsAccent,line width=1.2pt},
+  mms/point/.style={circle,fill=mmsInk,inner sep=0pt,minimum size=3pt},
+  mms/closed point/.style={circle,fill=mmsMain,draw=mmsMain,inner sep=0pt,minimum size=3.2pt},
+  mms/open point/.style={circle,fill=white,draw=mmsMain,line width=.6pt,inner sep=0pt,minimum size=3.4pt},
+  mms/mark/.style={draw=mmsAccent,line width=.6pt},
+  mms/tick/.style={draw=mmsMuted,line width=.5pt},
+  mms/open point2/.style={mms/open point,draw=mmsAccent},
+  mms/closed point2/.style={mms/closed point,fill=mmsAccent,draw=mmsAccent},
+  mms/set/.style={draw=mmsMain,fill=mmsSoft,line width=.8pt},
+  mms/set2/.style={draw=mmsAccent,fill=mmsAccent!12,line width=.8pt},
+  mms/universe/.style={draw=mmsMuted,fill=white,rounded corners=1.4mm,line width=.7pt},
+  mms/box/.style={draw=mmsMain,fill=mmsSoft,rounded corners=1.2mm,align=center,
+    minimum height=8mm,inner xsep=2.5mm,inner ysep=1.4mm,font=\small},
+  mms/box2/.style={mms/box,draw=mmsAccent,fill=mmsAccent!12},
+  every picture/.append style={line cap=round,line join=round,font=\small},
+}
+
+% Tables.  \begin{datatable}[column gap]{cccc} head \\ \midrule rows \\ \end{datatable}
+% One look for data, frequency, distribution and contingency tables: a rule
+% above and below, \midrule under the head row and above a 合计 row, no
+% vertical rules; every row ends with \\.
+% Stem-and-leaf plots: \begin{stemleaf}{r|c|l} 甲 & 茎 & 乙 \\ \hline 7 & 2 & 1\enspace5 \\ \end{stemleaf}
+% -- the stems between two vertical rules, a head row (if any) above \hline,
+% leaves separated by \enspace, no other rules.
+% Both are centred in the text and kept on one page; in a box (the figure
+% slot of a problem) they are the bare table.
+\newcommand{\mms@placetable}[1]{%
+  \ifhmode\ifinner#1\else\mms@displaytable{#1}\fi\else\mms@displaytable{#1}\fi}
+\newcommand{\mms@displaytable}[1]{%
+  \sbox0{#1}%
+  \par\mms@wrapclear\addvspace{4pt}\ifinner\else\Needspace*{\dimexpr\ht0+\dp0+\baselineskip\relax}\fi
+  {\centering\usebox0\par}\addvspace{6pt}}
+\NewDocumentEnvironment{datatable}{O{} m +b}{\mms@placetable{{\IfBlankF{#1}{\setlength{\tabcolsep}{#1}}%
+  \begin{tabular}{#2}\toprule #3\bottomrule\end{tabular}}}}{}
+\NewDocumentEnvironment{stemleaf}{m +b}{\mms@placetable{\begin{tabular}{#1}#2\end{tabular}}}{}
+
+% ================================================================ 12 thinking maps
+% 【思路】 (teacher only) as a diagram: the goal on the left; \from (⇐) leads
+% to what it needs; \need{a\\b} brackets conditions needed together (且);
+% \paths{\ok{…}\\\no{…}{why}} lists the ways to the goal (或). \so is ⇒.
+% One \map is one unbreakable line, shrunk to the line width if needed.
+\newsavebox{\mms@mapbox}
+\newlength{\mms@mapmin}
+\NewDocumentCommand{\map}{+m}{%
+  \par\mms@wrapclear\noindent
+  \begingroup
+    \renewcommand{\arraystretch}{1.28}%
+    \sbox{\mms@mapbox}{\mmsKai #1}%
+    \ifdim\wd\mms@mapbox>\linewidth
+      \setlength{\mms@mapmin}{1.25\linewidth}%
+      \ifdim\wd\mms@mapbox>\mms@mapmin\PackageWarning{mms}{thinkmap scaled below 0.8}\fi
+      \resizebox{\linewidth}{!}{\usebox{\mms@mapbox}}%
+    \else\usebox{\mms@mapbox}\fi
+  \endgroup\par}
+\NewDocumentCommand{\goal}{m}{{\mmsSansBold\color{mmsMain}#1}}
+\NewDocumentCommand{\from}{}{\ensuremath{\;{\color{mmsMain}\Longleftarrow}\;}}
+\NewDocumentCommand{\so}{}{\ensuremath{\;{\color{mmsMain}\Longrightarrow}\;}}
+\NewDocumentCommand{\need}{+m}{%
+  \ensuremath{\begingroup\color{mmsMain}\left\{\color{mmsInk}%
+    \begin{tabular}{@{}l@{}}#1\end{tabular}\right.\endgroup}}
+\NewDocumentCommand{\paths}{+m}{%
+  \ensuremath{\begingroup\color{mmsAccent}\left[\color{mmsInk}%
+    \begin{tabular}{@{}l@{}}#1\end{tabular}\right.\endgroup}}
+\NewDocumentCommand{\ok}{m}{{\color{mmsMain}\ensuremath{\checkmark}\,#1}}
+\NewDocumentCommand{\no}{m m}{{\color{mmsMuted}\ensuremath{\times}\,#1（#2）}}
+\NewDocumentCommand{\cue}{m m}{{\color{mmsMain}#1}\ensuremath{\;{\color{mmsMain}\rightsquigarrow}\;}#2}
+\NewDocumentCommand{\when}{m m}{#1：#2}
+\NewDocumentCommand{\casesplit}{m +m}{%
+  {\color{mmsMain}按#1分类}\ensuremath{\begingroup\color{mmsMain}\left\{\color{mmsInk}%
+    \begin{tabular}{@{}l@{}}#2\end{tabular}\right.\endgroup}}
+% explore: the search for a hard problem, stage by stage.
+\newlist{explore}{description}{1}
+\setlist[explore]{font=\normalfont\mmsSansBold,leftmargin=3.4em,labelwidth=3em,labelsep=.4em,
+  align=left,itemsep=1pt,parsep=1pt,topsep=1pt}
+\newcommand{\xobs}{\item[{\color{mmsMain}观察}]}
+\newcommand{\xtry}{\item[{\color{mmsMain}尝试}]}
+\newcommand{\xstuck}{\item[{\color{mmsCaution}受阻}]}
+\newcommand{\xturn}{\item[{\color{mmsAccent}调整}]}
+\newcommand{\xpath}{\item[{\color{mmsAccent}定路}]}
+\newcommand{\xcheck}{\item[{\color{mmsMain}检验}]}
+
+% ================================================================ layout
+\@ifundefined{chapter}{\RequirePackage{mms-article}}{\RequirePackage{mms-book}}
+\endinput

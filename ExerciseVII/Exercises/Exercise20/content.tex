@@ -1,0 +1,245 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 20：空间的角与距离（对应 2026Fall 第十课“三垂线定理”“翻折问题”与第十一课“空间角与二面角的平面角”“点到平面的距离”的上海卷考点）．由原23、24、25、27节合并精简；2026-11-11 第三轮修订重写示范．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{20}
+\label{ex:20}
+
+对应秋季讲义第十课的三垂线定理、翻折问题与第十一课的空间角、距离．三垂线定理及其逆定理已在讲义中证明，可作为已知结论使用．比较空间的角，先作出公共的高，将各角放进以高为直角边的直角三角形，比较角化为比较高的垂足到相应点或直线的距离；求表面上的最短路径，将相邻的面展开到同一平面内，空间的折线化为平面内的折线．
+
+
+% 题源ID：EVII-20-E01；类别：原创；数学来源：高中常见结论（线面角不大于二面角）；精确路径：Exercises/Exercise20/content.tex；题号：例1；范围：由三垂线定理作出二面角的平面角，两个角都放进以高 PA 为公共直角边的直角三角形，比较正切即比较射影距离 AE 与 AB．教学功能：示范“以公共的高比较角”，支撑第1题（比较三个二面角化为比较正射影到棱的距离）、第3题与第4题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.0cm}\EVFigXXExCompare\end{minipage}}]
+%
+在三棱锥 $P$-$ABC$（定义~\ref{def:solid:pyramid}）中，$PA\perp$ 平面 $ABC$，$AB\perp BC$，点 $E$ 在棱 $BC$ 上．记直线 $PE$ 与平面 $ABC$ 所成的角为 $\theta$，二面角 $P$-$BC$-$A$（定义~\ref{def:solid:dihedral-angle}）的平面角为 $\varphi$．证明 $\theta\leq\varphi$，且等号当且仅当 $E=B$\mbox{（如图~\ref{fig:ev20:ex-compare}）}．
+\end{example}
+\begin{analysis}
+线面角在 $\triangle PAE$ 中，二面角的平面角作在 $B$ 处后在 $\triangle PAB$ 中．两个正切的分子同为高 $PA$，比较角化为比较 $AE$ 与 $AB$ 的长短．易错的是将 $\angle PEB$ 当作线面角，或未证 $BC\perp PB$ 就取 $\angle PBA$．
+\end{analysis}
+\begin{proof}
+因为 $PA\perp$ 平面 $ABC$，垂足为 $A$，直线 $BC$ 在平面 $ABC$ 内且 $BC\perp AB$，由三垂线定理，$BC\perp PB$．射线 $BP$、$BA$ 分别在两个半平面内且都垂直于棱 $BC$，由定义~\ref{def:solid:dihedral-angle}，$\varphi=\angle PBA$．
+
+$A\neq B$ 且 $AB\perp BC$，故 $A$ 不在直线 $BC$ 上，$E\neq A$．$A$ 是 $P$ 在平面 $ABC$ 上的正射影，$PE$ 与平面 $ABC$ 相交于 $E$ 且不垂直，它在平面 $ABC$ 上的正射影是直线 $AE$，由定义~\ref{def:solid:line-plane-angle}，$\theta=\angle PEA$．由定义~\ref{def:solid:line-plane-perpendicular}，$PA\perp AE$，$PA\perp AB$，于是 $\theta$、$\varphi$ 都是锐角，$\tan\theta=\dfrac{PA}{AE}$，$\tan\varphi=\dfrac{PA}{AB}$．
+
+$E$ 在直线 $BC$ 上，$AB\perp BC$，由勾股定理（$E=B$ 时 $BE=0$），$AE^2=AB^2+BE^2\geq AB^2$，等号当且仅当 $E=B$．故 $\tan\theta\leq\tan\varphi$，正切函数在 $\left(0,\dfrac\pi2\right)$ 上严格增，所以 $\theta\leq\varphi$，等号当且仅当 $E=B$．
+\end{proof}
+
+% 题源ID：EVII-20-E02；类别：原创；数学来源：经典问题（侧面展开求绕棱锥一周的最短路径）；精确路径：Exercises/Exercise20/content.tex；题号：例2；范围：在坐标平面内作出两个侧面展开后的位置，由全等（边角边）证明展开不改变折线各段的长，由三角形不等式得到下界，并验证线段 AA' 与展开后的棱交于棱上的点，下界取到．教学功能：示范“展开化空间距离为平面距离”及取到的检验，支撑第2题（展开图的顶点处角之和）与第5题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.0cm}\EVFigXXExUnfold\end{minipage}}]
+%
+正三棱锥 $P$-$ABC$ 的侧棱长为 $2$，侧面的顶角都是 $\dfrac\pi6$．点 $X$、$Y$ 分别在棱 $PB$、$PC$ 上，求 $AX+XY+YA$ 的最小值\mbox{（如图~\ref{fig:ev20:ex-unfold}）}．
+\end{example}
+\begin{analysis}
+将侧面 $PBC$、$PCA$ 依次绕 $PB$、$PC$ 转入平面 $PAB$，折线化为平面内从 $A$ 到 $A'$ 的折线，下界为 $AA'$．顶角之和小于平角，展开图不重叠；还须检验 $AA'$ 与展开后的棱交于棱上的点，否则下界取不到．
+\end{analysis}
+\begin{solution}
+在平面 $PAB$ 内取直角坐标系，使 $P\left(0,0\right)$，$A\left(2,0\right)$，$B\left(\sqrt3,1\right)$，取 $C'\left(1,\sqrt3\right)$，$A'\left(0,2\right)$，则 $PC'=PA'=2$，$\angle BPC'=\angle C'PA'=\angle APB$．在线段 $PC'$ 上取 $Y'$ 使 $PY'=PY$，由边角边，$XY'=XY$，$Y'A'=YA$（$X$ 或 $Y$ 为 $P$ 时两式仍成立），故 $AX+XY+YA=AX+XY'+Y'A'\geq AA'=2\sqrt2$．
+
+直线 $AA'$：$x+y=2$ 与射线 $PB$：$x=\sqrt3y$ 交于 $\left(3-\sqrt3,\sqrt3-1\right)$，它到 $P$ 的距离为 $2\sqrt3-2<2$；射线 $PC'$ 与射线 $PB$ 关于直线 $y=x$ 对称，直线 $AA'$ 也关于它对称，故射线 $PC'$ 同理．取 $PX=PY=2\sqrt3-2$，则 $X$、$Y'$ 在线段 $AA'$ 上，所求最小值为 $2\sqrt2$．
+\end{solution}
+% 题源ID：EVII-20-P01；类别：规范化整理；精确路径：MMSHandout/2027Winter/references/2017浙江卷.pdf（第1页）；题号：T9；范围：删去题图与“如图”，题干已完整给出几何体与各点位置；其余不变．教学功能：二面角的正切等于高与正射影到棱的距离之比，比较三个二面角化为比较三个距离（讲义“空间角与二面角的平面角”）．
+\difficulty{2}
+\begin{exercise}[2017浙江卷·T9]
+已知正四面体 $D$-$ABC$（所有棱长均相等的三棱锥），$P$、$Q$、$R$ 分别为 $AB$、$BC$、$CA$ 上的点，$AP=PB$，$\dfrac{BQ}{QC}=\dfrac{CR}{RA}=2$．分别记二面角 $D$-$PR$-$Q$、$D$-$PQ$-$R$、$D$-$QR$-$P$ 的平面角为 $\alpha$、$\beta$、$\gamma$，则\choice{$\mathrm B$}
+\begin{choices}(4)
+  \task $\gamma<\alpha<\beta$
+  \task $\alpha<\gamma<\beta$
+  \task $\alpha<\beta<\gamma$
+  \task $\beta<\gamma<\alpha$
+\end{choices}
+\end{exercise}
+\begin{hint}
+设 $D$ 在平面 $ABC$ 上的正射影为 $O$，先说明 $O$ 在 $\triangle PQR$ 内，再仿照例1由三垂线定理作出三个二面角的平面角；它们的正切都以 $DO$ 为分子，比较 $O$ 到直线 $PR$、$PQ$、$QR$ 的距离．
+\end{hint}
+\begin{solution}
+选 $\mathrm B$．设棱长为 $6$，$D$ 在平面 $ABC$ 上的正射影为 $O$．对 $X\in\left\{A,B,C\right\}$，$X\neq O$ 时由定义~\ref{def:solid:line-plane-perpendicular}，$DO\perp OX$，由勾股定理，$OX^2=DX^2-DO^2$；$X=O$ 时此式两边都为 $0$．又 $DA=DB=DC$，故 $OA=OB=OC$，$O$ 是正三角形 $ABC$ 的中心．在平面 $ABC$ 内取坐标系，$A\left(0,0\right)$，$B\left(6,0\right)$，$C\left(3,3\sqrt3\right)$，则 $O\left(3,\sqrt3\right)$，$P\left(3,0\right)$，$Q\left(4,2\sqrt3\right)$，$R\left(1,\sqrt3\right)$．
+
+直线 $PR$：$\sqrt3x+2y-3\sqrt3=0$；直线 $PQ$：$2\sqrt3x-y-6\sqrt3=0$；直线 $QR$：$x-\sqrt3y+2=0$．将 $O$ 与各直线外的第三个顶点代入，所得值同号，故 $O$ 在 $\triangle PQR$ 内；$O$ 到三条直线的距离分别为
+$$
+  d_1=\dfrac{2\sqrt3}{\sqrt7}=\sqrt{\dfrac{12}7},\qquad d_2=\dfrac{\sqrt3}{\sqrt{13}}=\sqrt{\dfrac3{13}},\qquad d_3=1.
+$$
+
+作 $OH\perp PR$，垂足为 $H$，$O$ 不在直线 $PR$ 上，$H\neq O$．因为 $DO\perp$ 平面 $ABC$，垂足为 $O$，直线 $PR$ 在平面 $ABC$ 内且 $PR\perp OH$，由三垂线定理，$DH\perp PR$．
+
+射线 $HD$、$HO$ 分别在两个半平面内（$O$ 与 $Q$ 在直线 $PR$ 同侧），且都垂直于棱 $PR$，由定义~\ref{def:solid:dihedral-angle}，$\alpha=\angle DHO$；$DO\perp OH$，$\tan\alpha=\dfrac{DO}{d_1}$．对棱 $PQ$、$QR$ 作同样的垂线，得 $\tan\beta=\dfrac{DO}{d_2}$，$\tan\gamma=\dfrac{DO}{d_3}$，三个角都是锐角．
+
+由 $d_2<d_3<d_1$ 得 $\tan\alpha<\tan\gamma<\tan\beta$，正切函数在 $\left(0,\dfrac\pi2\right)$ 上严格增，所以 $\alpha<\gamma<\beta$．$\mathrm A$、$\mathrm C$、$\mathrm D$ 的次序都与三个距离的大小不符．
+\end{solution}
+\begin{remark}
+以 $D$ 为顶点、$O$ 为正射影，二面角的平面角都在以 $DO$ 为公共直角边的直角三角形中，正射影到棱越近，二面角越大．这与例1的比较方法相同：先作出公共的高，角的大小由高的垂足到棱（或到斜足）的距离决定．
+\end{remark}
+
+% 题源ID：EVII-20-P02；类别：规范化整理；精确路径：课程LaTeX/上海高考数学合集/原卷/2014理科.pdf（第1页，长页面下部）；题号：T19；范围：删去题图，补写 P1、P2、P3 是顶点 P 展开后的位置（原题由图示给出）；其余不变．教学功能：表面展开图为三角形等价于底面每个顶点处三个面角之和为平角，由此确定侧面形状（讲义“翻折问题”）．
+\needlines{11}
+\difficulty{2}
+\begin{exercise}[2014上海高考·T19]
+\label{task:ev20:exam-net}%
+底面边长为 $2$ 的正三棱锥 $P$-$ABC$，其表面展开图是三角形 $P_1P_2P_3$（$P_1$、$P_2$、$P_3$ 是顶点 $P$ 展开后的位置），求 $\triangle P_1P_2P_3$ 的各边长及此三棱锥的体积 $V$．
+
+\begin{parts}
+  \item
+  证明三棱锥的三个侧面是全等的等腰三角形．
+  \answerspace{6}
+
+  \needlines{12}
+  \item
+  写出展开图的边界上依次经过的点，并由“展开图是三角形”求侧面的底角，进而求 $\triangle P_1P_2P_3$ 的各边长．
+  \answerspace{14}
+
+  \needlines{6}
+  \item
+  求此三棱锥的体积 $V$．
+  \answerspace{5}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 作 $P$ 在底面上的正射影，利用正棱锥的定义与勾股定理比较三条侧棱．
+  \item 仿照例2的展开：展开图的边界经过 $A$、$B$、$C$ 与 $P_1$、$P_2$、$P_3$；考虑 $A$ 处三个角之和．
+  \item 由（2）确定三棱锥的形状，再求高．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 设 $P$ 在底面上的正射影为 $O$．由正棱锥的定义（定义~\ref{def:solid:pyramid}），$O$ 是正三角形 $ABC$ 的中心，$OA=OB=OC$；由定义~\ref{def:solid:line-plane-perpendicular}与勾股定理，$PA^2=PO^2+OA^2$，$A,B,C$ 的地位相同，同理得 $PA=PB=PC$．又 $AB=BC=CA$，所以三个侧面是全等的等腰三角形．
+  \item $\triangle P_1P_2P_3$ 是边长为 $4$ 的正三角形．
+
+  记侧面的底角为 $\theta$，则 $\angle PAB=\angle PAC=\theta$．展开图由底面 $\triangle ABC$ 与三个侧面拼成，设侧面 $PAB$、$PBC$、$PCA$ 分别展开为 $\triangle P_1AB$、$\triangle P_2BC$、$\triangle P_3CA$，边界依次为 $P_1$、$B$、$P_2$、$C$、$P_3$、$A$．
+
+  展开图是三角形 $P_1P_2P_3$，$A$ 不是它的顶点，故 $A$ 在边 $P_1P_3$ 上，$\angle P_1AB+\angle BAC+\angle CAP_3=\pi$，即 $2\theta+\dfrac\pi3=\pi$，$\theta=\dfrac\pi3$．所以侧面都是边长为 $2$ 的正三角形，$P_1A=AP_3=2$，$P_1P_3=4$；三个侧面的地位相同，同理 $P_1P_2=P_2P_3=4$．
+  \item $V=\dfrac{2\sqrt2}3$．
+
+  由（2），三棱锥 $P$-$ABC$ 是棱长为 $2$ 的正四面体，$OA=\dfrac{2\sqrt3}3$，$PO=\sqrt{4-\dfrac43}=\dfrac{2\sqrt6}3$，$V=\dfrac13\cdot\sqrt3\cdot\dfrac{2\sqrt6}3=\dfrac{2\sqrt2}3$．
+\end{parts}
+\end{solution}
+\begin{remark}
+展开将空间中三个面角的关系化为平面内的角：展开图在 $A$ 处是平角，当且仅当 $A$ 处三个面角之和为 $\pi$．反之，棱长为 $2$ 的正四面体的展开图确为边长 $4$ 的正三角形，$A$、$B$、$C$ 是各边的中点．展开与表面最短路径的关系见后文第~\ref{task:ev20:unfold}~题．
+\end{remark}
+
+% 题源ID：EVII-20-P04；类别：原创；数学来源：经典结论（三余弦定理、最小角定理）；精确路径：Exercises/Exercise20/content.tex；题号：第3题；范围：2026-12-06 改写（用户：三垂线定理学生已学过）：不再要求证明三垂线定理，改为以三垂线定理为工具证明三余弦定理（(a) 锐角情形，(b) 其余情形与最小角定理），(c) 由三余弦定理求线面角．原射影面积公式一问删去．
+\needlines{20}
+\begin{theorem}[三余弦定理]\label{thm:ev20:cosine}%
+  \sidefigure[3.9cm]{\EVFigXXCosine}{%
+  设 $PA$ 是平面 $\alpha$ 的斜线，$A$ 为斜足，$P$ 在 $\alpha$ 上的正射影为 $O$，$PA$ 与 $\alpha$ 所成的角为 $\theta_1$．则对 $\alpha$ 内以 $A$ 为端点的任一射线 $AB$，有
+  \begin{equation}\label{eq:ev20:cosine}
+    \cos\angle PAB=\cos\theta_1\cos\angle OAB.
+  \end{equation}}
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev20:cosine}%
+在定理~\ref{thm:ev20:cosine}的条件下，记 $\theta_2=\angle OAB$\mbox{（如图~\ref{fig:ev20:cosine}）}．
+
+\begin{parts}
+  \item
+  设 $0<\theta_2<\dfrac\pi2$．在 $\alpha$ 内作 $OM\perp AB$，垂足为 $M$，已知 $M$ 在射线 $AB$ 上且 $M\neq A$．证明 $PM\perp AB$，并由此证明 \eqref{eq:ev20:cosine}．
+  \answerspace{11}
+
+  \needlines{12}
+  \item
+  对 $\theta_2=0$、$\theta_2=\dfrac\pi2$、$\dfrac\pi2<\theta_2\leq\pi$ 三种情形证明 \eqref{eq:ev20:cosine}．再证明：$\alpha$ 内经过 $A$ 的任一直线与直线 $PA$ 所成的角都不小于 $\theta_1$，等号当且仅当这条直线是 $AO$．
+  \answerspace{13}
+
+  \needlines{12}
+  \item
+  在三棱锥 $P$-$ABC$ 中，$\angle BAC=\dfrac\pi2$，$\angle PAB=\angle PAC=\dfrac\pi3$．求直线 $PA$ 与平面 $ABC$ 所成的角．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $PM$ 与 $AB$ 的垂直关系由三垂线定理得到；\eqref{eq:ev20:cosine} 中的三个余弦分别在三个直角三角形中．
+  \item $\theta_2=\dfrac\pi2$ 时仍用三垂线定理；$\theta_2$ 为钝角或平角时考虑 $AB$ 的反向射线．两条直线所成的角不大于 $\dfrac\pi2$．
+  \item 先说明 $PA$ 是平面 $ABC$ 的斜线，再由 \eqref{eq:ev20:cosine} 比较 $\angle OAB$ 与 $\angle OAC$；在平面 $ABC$ 内取直角坐标系确定射线 $AO$ 的方向．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item $0<\theta_2<\dfrac\pi2$，$O$ 不在直线 $AB$ 上，$M\neq O$．因为 $PO\perp\alpha$，垂足为 $O$，直线 $AB$ 在 $\alpha$ 内且 $AB\perp OM$，由三垂线定理，$AB\perp PM$．
+
+  $PA$ 在 $\alpha$ 上的正射影是 $AO$，由定义~\ref{def:solid:line-plane-angle}，$\theta_1=\angle PAO$；由定义~\ref{def:solid:line-plane-perpendicular}，$PO\perp AO$．$M$ 在射线 $AB$ 上，$\angle PAB=\angle PAM$，$\angle OAM=\theta_2$．在直角三角形 $POA$、$OMA$、$PMA$ 中，
+  $$
+    \cos\theta_1=\dfrac{AO}{PA},\qquad\cos\theta_2=\dfrac{AM}{AO},\qquad\cos\angle PAB=\dfrac{AM}{PA},
+  $$
+  所以 $\cos\theta_1\cos\theta_2=\dfrac{AO}{PA}\cdot\dfrac{AM}{AO}=\dfrac{AM}{PA}=\cos\angle PAB$．
+  \item $\theta_2=0$ 时，$O$ 在射线 $AB$ 上，$\angle PAB=\angle PAO=\theta_1$，\eqref{eq:ev20:cosine} 两边都等于 $\cos\theta_1$．
+
+  $\theta_2=\dfrac\pi2$ 时，直线 $AB$ 在 $\alpha$ 内且 $AB\perp OA$，$A\neq O$，由三垂线定理，$AB\perp PA$，\eqref{eq:ev20:cosine} 两边都等于 $0$．
+
+  $\dfrac\pi2<\theta_2\leq\pi$ 时，取 $AB$ 的反向射线 $AB'$，则 $\angle OAB'=\pi-\theta_2\in\left[0,\dfrac\pi2\right)$，$\angle PAB'=\pi-\angle PAB$．由第（1）问与 $\theta_2=0$ 的情形，$\cos\angle PAB'=\cos\theta_1\cos\left(\pi-\theta_2\right)$，两边变号即得 \eqref{eq:ev20:cosine}．
+
+  设 $l$ 是 $\alpha$ 内经过 $A$ 的直线．$l$ 上以 $A$ 为端点的两条射线与射线 $AP$ 所成的角互补，取其中满足 $\angle PAB\leq\dfrac\pi2$ 的一条 $AB$，则 $l$ 与 $PA$ 所成的角为 $\angle PAB$．由 \eqref{eq:ev20:cosine} 与 $\cos\theta_1>0$，
+  $$
+    \cos\angle PAB=\cos\theta_1\cos\theta_2\leq\cos\theta_1,
+  $$
+  $\angle PAB$、$\theta_1$ 都在 $\left[0,\dfrac\pi2\right]$ 内，余弦函数在其上严格减，所以 $\angle PAB\geq\theta_1$，等号当且仅当 $\cos\theta_2=1$，即 $\theta_2=0$，$l$ 是直线 $AO$．
+  \item 所成的角为 $\dfrac\pi4$．
+
+  $P$ 不在平面 $ABC$ 内．若 $PA\perp$ 平面 $ABC$，则 $PA\perp AB$，与 $\angle PAB=\dfrac\pi3$ 矛盾，所以 $PA$ 是平面 $ABC$ 的斜线．设 $P$ 在平面 $ABC$ 上的正射影为 $O$，$O\neq A$，$PA$ 与平面 $ABC$ 所成的角为 $\theta_1$．由 \eqref{eq:ev20:cosine}，
+  $$
+    \cos\theta_1\cos\angle OAB=\cos\dfrac\pi3=\cos\theta_1\cos\angle OAC,
+  $$
+  $\cos\theta_1>0$，故 $\cos\angle OAB=\cos\angle OAC>0$．
+
+  在平面 $ABC$ 内取直角坐标系，以 $A$ 为原点，射线 $AB$、$AC$ 分别为 $x$ 轴、$y$ 轴的正半轴，设射线 $AO$ 的单位方向向量为 $\left(\cos t,\sin t\right)$，$t\in\left[0,2\pi\right)$．由向量的夹角公式，$\cos\angle OAB=\cos t$，$\cos\angle OAC=\sin t$，于是 $\cos t=\sin t>0$，$t=\dfrac\pi4$，$\cos\angle OAB=\dfrac{\sqrt2}2$．
+
+  所以 $\cos\theta_1=\dfrac12\Big/\dfrac{\sqrt2}2=\dfrac{\sqrt2}2$，$\theta_1\in\left(0,\dfrac\pi2\right)$，$\theta_1=\dfrac\pi4$．
+\end{parts}
+\end{solution}
+\begin{remark}
+三个角由同一个直角三角形 $POA$ 联系起来：$O$ 在 $AB$ 上的垂足 $M$ 由三垂线定理也是 $P$ 在 $AB$ 上的垂足，$\cos\angle PAB$ 等于 $AM$ 与 $PA$ 之比，这仍是以公共的高比较角的方法．第（2）问的结论称为最小角定理：斜线与平面所成的角，是它与平面内经过斜足的直线所成的角中最小的．第（3）问也说明，若斜线与平面内两条射线所成的角相等，则它的正射影在这两条射线所成角的平分线上．
+\end{remark}
+
+% 题源ID：EVII-20-P05；类别：原创；数学来源：经典方法（展开求表面最短路径）；精确路径：Exercises/Exercise20/content.tex；题号：第5题；范围：合并原25节例1（展开后距离不变）与第3题（展开与最短路径）；第五轮三问：(a) 先证 △ABD'≌△ABD，再证 XD'=XD；(b) 由 (a) 将空间折线化为平面 ABC 内的折线，用三角形不等式证明定理；(c) 用于六条棱都相等的三棱锥．“展开线段不经过棱”的反例在点评中．
+\needlines{18}
+\begin{theorem}[展开与最短路径]\label{thm:ev20:unfold}%
+  \sidefigure[3.4cm]{\EVFigXXVUnfold}{%
+  设 $A,B,C,D$ 四点不共面．在平面 $ABC$ 内取点 $D'$，使 $D'$ 与 $C$ 在直线 $AB$ 的两侧，且 $AD'=AD$，$BD'=BD$（以 $AB$ 为一边、在不含 $C$ 的一侧作三边与 $\triangle ABD$ 对应相等的三角形，即得这样的点）．若线段 $CD'$ 与线段 $AB$ 交于点 $X_0$，则对线段 $AB$ 上任意一点 $X$，$CX+XD\geq CD'$，等号当且仅当 $X=X_0$\mbox{（如图~\ref{fig:ev20:unfold}）}．}
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev20:unfold}%
+在定理~\ref{thm:ev20:unfold}的条件下，设 $X$ 在线段 $AB$ 上．
+
+\begin{parts}
+  \item
+  证明 $\triangle ABD'\cong\triangle ABD$，并由此证明 $XD'=XD$．
+  % !FRR necessary-exercise-figure: 定理~\ref{thm:ev20:unfold}中的点 D' 是把侧面 ABD 绕棱 AB 转入平面 ABC 后的位置，空间中折面与展开面的相对位置难以由文字等价呈现；图中只画出定理中的对象，不含证明所用的辅助线．留白取名义12行，使留白在页面压缩30%后仍不低于图高．
+  \answerspace{9}
+
+  \needlines{7}
+  \item
+  由第（1）问，将 $CX+XD$ 化为平面 $ABC$ 内的折线长 $CX+XD'$，证明定理~\ref{thm:ev20:unfold}．
+  \answerspace{7}
+
+  \needlines{9}
+  \item
+  设 $AB,AC,AD,BC,BD,CD$ 的长都为 $1$．求 $CX+XD$ 的最小值，以及取到最小值时 $X$ 的位置．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 第一个全等用边边边；再在 $\triangle AXD'$ 与 $\triangle AXD$ 中用边角边，须另行检查 $X=A$ 的情形．
+  \item 在平面 $ABC$ 内对 $C,X,D'$ 用三角形不等式，再证明取等的点只有 $X_0$．
+  \item 先验证定理的条件：考察平面 $ABC$ 内的四边形 $ACBD'$．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item $AD'=AD$，$BD'=BD$，$AB$ 公共，由边边边，$\triangle ABD'\cong\triangle ABD$，故 $\angle BAD'=\angle BAD$．$X=A$ 时 $XD'=AD'=AD=XD$．
+
+  $X\neq A$ 时，$X$ 在射线 $AB$ 上，$\angle XAD'=\angle BAD'=\angle BAD=\angle XAD$，又 $AD'=AD$，$AX$ 公共，由边角边，$\triangle AXD'\cong\triangle AXD$，故 $XD'=XD$．
+  \item 由第（1）问，$CX+XD=CX+XD'$．在平面 $ABC$ 内，由三角形不等式，$CX+XD'\geq CD'$，等号当且仅当 $X$ 在线段 $CD'$ 上．
+
+  $C$ 不在直线 $AB$ 上，直线 $CD'$ 与直线 $AB$ 不同，线段 $AB$ 与线段 $CD'$ 只有公共点 $X_0$，所以等号当且仅当 $X=X_0$．
+  \item 最小值为 $\sqrt3$，此时 $X$ 是 $AB$ 的中点．
+
+  $AC=BC=AD'=BD'=1$，平面 $ABC$ 内的四边形 $ACBD'$ 是菱形，对角线 $CD'$ 与 $AB$ 互相垂直平分，交于 $AB$ 的中点 $M$，定理~\ref{thm:ev20:unfold}的条件成立．
+
+  $CM^2=1-\dfrac14=\dfrac34$，$CD'=2CM=\sqrt3$．由定理~\ref{thm:ev20:unfold}，$CX+XD$ 的最小值为 $\sqrt3$，当且仅当 $X=M$ 时取到．
+\end{parts}
+\end{solution}
+\begin{remark}
+展开将表面上的折线化为平面内的折线，三角形不等式给出下界，交点给出取到的位置；例2中折线经过两条棱，即连续展开两次的情形．线段 $CD'$ 与线段 $AB$ 相交的条件不能删去：若 $AB=AC=AD=1$，$\angle CAB=\angle DAB=\dfrac{2\pi}3$，则 $CD'$ 与线段 $AB$ 不相交，$CD'=\sqrt3$，而 $CX+XD$ 的最小值为 $2$，在端点 $A$ 处取到．
+\end{remark}
+
+\answertable

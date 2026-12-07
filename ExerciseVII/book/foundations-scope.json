@@ -1,0 +1,874 @@
+{
+  "schema_version": 1,
+  "policy": "Only basic definitions serving the 33-unit MMS1 book and explicitly requested high-school conic foundations. All three conic types are retained; the whitelist must not be used to delete them. Extensions are introduced locally when needed.",
+  "plan": "编写计划.md",
+  "completed_units": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+  ],
+  "foundation_sections": [
+    {
+      "key": "proof",
+      "title": "符号与条件",
+      "label": "sec:foundation:proof"
+    },
+    {
+      "key": "algebra",
+      "title": "集合与实数代数",
+      "label": "sec:foundation:algebra"
+    },
+    {
+      "key": "functions",
+      "title": "函数与三角",
+      "label": "sec:foundation:functions"
+    },
+    {
+      "key": "sequences",
+      "title": "数列",
+      "label": "sec:foundation:sequences"
+    },
+    {
+      "key": "vectors",
+      "title": "向量",
+      "label": "sec:foundation:vectors"
+    },
+    {
+      "key": "analytic-geometry",
+      "title": "平面解析几何",
+      "label": "sec:foundation:analytic-geometry"
+    },
+    {
+      "key": "geometry",
+      "title": "空间几何",
+      "label": "sec:foundation:geometry"
+    }
+  ],
+  "definitions": [
+    {
+      "label": "def:foundation:proposition",
+      "reason": "量词、条件与反例的书写；不另设形式逻辑课程",
+      "used_by": [
+        "05"
+      ]
+    },
+    {
+      "label": "def:foundation:sets",
+      "reason": "不等式、解集、区间与反向开方构造所用记号和对象",
+      "used_by": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "label": "def:ev01:all",
+      "reason": "量词、条件与反例的书写；不另设形式逻辑课程",
+      "used_by": [
+        "05"
+      ]
+    },
+    {
+      "label": "def:ev01:exists",
+      "reason": "量词、条件与反例的书写；不另设形式逻辑课程",
+      "used_by": [
+        "05"
+      ]
+    },
+    {
+      "label": "def:foundation:unique",
+      "reason": "量词、条件与反例的书写；不另设形式逻辑课程",
+      "used_by": [
+        "11"
+      ]
+    },
+    {
+      "label": "def:ev01:iff",
+      "reason": "量词、条件与反例的书写；不另设形式逻辑课程",
+      "used_by": [
+        "06"
+      ]
+    },
+    {
+      "label": "def:foundation:negation",
+      "reason": "各节使用的基础概念",
+      "used_by": [
+        "05"
+      ]
+    },
+    {
+      "label": "def:ev01:conditions",
+      "reason": "量词、条件与反例的书写；不另设形式逻辑课程",
+      "used_by": [
+        "06"
+      ]
+    },
+    {
+      "label": "def:ev01:counterexample",
+      "reason": "量词、条件与反例的书写；不另设形式逻辑课程",
+      "used_by": [
+        "02",
+        "04",
+        "05",
+        "07",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "20"
+      ]
+    },
+    {
+      "label": "def:foundation:set-relations",
+      "reason": "不等式、解集、区间与反向开方构造所用记号和对象",
+      "used_by": [
+        "06"
+      ]
+    },
+    {
+      "label": "def:foundation:set-operations",
+      "reason": "不等式、解集、区间与反向开方构造所用记号和对象",
+      "used_by": [
+        "01"
+      ]
+    },
+    {
+      "label": "def:foundation:number-sets",
+      "reason": "不等式、解集、区间与反向开方构造所用记号和对象",
+      "used_by": [
+        "07"
+      ]
+    },
+    {
+      "label": "def:foundation:intervals",
+      "reason": "不等式、解集、区间与反向开方构造所用记号和对象",
+      "used_by": [
+        "11"
+      ]
+    },
+    {
+      "label": "def:ev01:absolute",
+      "reason": "不等式、解集、区间与反向开方构造所用记号和对象",
+      "used_by": [
+        "06"
+      ]
+    },
+    {
+      "label": "def:foundation:solution-sets",
+      "reason": "不等式、解集、区间与反向开方构造所用记号和对象",
+      "used_by": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "08",
+        "09",
+        "10",
+        "12",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "label": "def:foundation:tuples",
+      "reason": "各节使用的基础概念",
+      "used_by": [
+        "01",
+        "02",
+        "16",
+        "18"
+      ]
+    },
+    {
+      "label": "def:foundation:cardinality",
+      "reason": "各节使用的基础概念",
+      "used_by": [
+        "01",
+        "07"
+      ]
+    },
+    {
+      "label": "def:foundation:maps",
+      "reason": "各节使用的基础概念",
+      "used_by": [
+        "01",
+        "03",
+        "16",
+        "18"
+      ]
+    },
+    {
+      "label": "def:foundation:nth-root",
+      "reason": "不等式、解集、区间与反向开方构造所用记号和对象",
+      "used_by": [
+        "06",
+        "11"
+      ]
+    },
+    {
+      "label": "def:vector:segment-division",
+      "reason": "共线、分解系数、坐标、数量积与法向量",
+      "used_by": [
+        "06"
+      ]
+    },
+    {
+      "label": "def:vector:point-distance",
+      "reason": "共线、分解系数、坐标、数量积与法向量",
+      "used_by": [
+        "14"
+      ]
+    },
+    {
+      "label": "def:analytic:cartesian-plane",
+      "reason": "圆、椭圆和曲线点集的双向证明",
+      "used_by": [
+        "14",
+        "18"
+      ]
+    },
+    {
+      "label": "def:foundation:function",
+      "reason": "函数的对象、性质、零点、取到与连续性",
+      "used_by": [
+        "06",
+        "09"
+      ]
+    },
+    {
+      "label": "def:foundation:equation",
+      "reason": "函数的对象、性质、零点、取到与连续性",
+      "used_by": [
+        "12"
+      ]
+    },
+    {
+      "label": "def:foundation:monotonicity",
+      "reason": "函数的对象、性质、零点、取到与连续性",
+      "used_by": [
+        "02",
+        "13",
+        "14",
+        "15"
+      ]
+    },
+    {
+      "label": "def:foundation:extrema",
+      "reason": "函数的对象、性质、零点、取到与连续性",
+      "used_by": [
+        "05",
+        "07",
+        "08",
+        "09",
+        "13"
+      ]
+    },
+    {
+      "label": "def:foundation:continuity",
+      "reason": "函数的对象、性质、零点、取到与连续性",
+      "used_by": [
+        "12"
+      ]
+    },
+    {
+      "label": "def:foundation:parity",
+      "reason": "函数的对象、性质、零点、取到与连续性",
+      "used_by": [
+        "05",
+        "15"
+      ]
+    },
+    {
+      "label": "def:foundation:radian",
+      "reason": "三角函数周期及空间角的三角比",
+      "used_by": [
+        "14"
+      ]
+    },
+    {
+      "label": "def:foundation:trigonometric-values",
+      "reason": "三角函数周期及空间角的三角比",
+      "used_by": [
+        "14"
+      ]
+    },
+    {
+      "label": "def:foundation:sequence",
+      "reason": "递推定义合法性、区间包含与绝对误差",
+      "used_by": [
+        "03",
+        "05",
+        "06",
+        "07",
+        "10",
+        "11",
+        "15"
+      ]
+    },
+    {
+      "label": "def:foundation:sequence-representations",
+      "reason": "递推定义合法性、区间包含与绝对误差",
+      "used_by": [
+        "07"
+      ]
+    },
+    {
+      "label": "def:foundation:vector",
+      "reason": "共线、分解系数、坐标、数量积与法向量",
+      "used_by": [
+        "06",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "label": "def:vector:parallel-coplanar",
+      "reason": "共线、分解系数、坐标、数量积与法向量",
+      "used_by": [
+        "16"
+      ]
+    },
+    {
+      "label": "def:vector:addition",
+      "reason": "共线、分解系数、坐标、数量积与法向量",
+      "used_by": [
+        "06"
+      ]
+    },
+    {
+      "label": "def:foundation:vector-operations",
+      "reason": "共线、分解系数、坐标、数量积与法向量",
+      "used_by": [
+        "16"
+      ]
+    },
+    {
+      "label": "def:vector:dot-product",
+      "reason": "共线、分解系数、坐标、数量积与法向量",
+      "used_by": [
+        "06"
+      ]
+    },
+    {
+      "label": "def:vector:direction-normal",
+      "reason": "共线、分解系数、坐标、数量积与法向量",
+      "used_by": [
+        "19"
+      ]
+    },
+    {
+      "label": "def:analytic:curve-equation",
+      "reason": "圆、椭圆和曲线点集的双向证明",
+      "used_by": [
+        "06",
+        "17",
+        "18"
+      ]
+    },
+    {
+      "label": "def:analytic:circle",
+      "reason": "圆、椭圆和曲线点集的双向证明",
+      "used_by": [
+        "06",
+        "16"
+      ]
+    },
+    {
+      "label": "def:analytic:ellipse",
+      "reason": "圆、椭圆和曲线点集的双向证明",
+      "used_by": [
+        "17"
+      ]
+    },
+    {
+      "label": "def:analytic:hyperbola",
+      "reason": "用户明确要求补齐的高中圆锥曲线基本定义；作为16点集定义与参数条件的比较基础，不虚构已在01题内使用。",
+      "used_by": [
+        "17"
+      ]
+    },
+    {
+      "label": "def:analytic:parabola",
+      "reason": "16的参数轨迹为抛物线的一部分，需焦点、准线及等距的几何定义。",
+      "used_by": [
+        "17"
+      ]
+    },
+    {
+      "label": "def:foundation:incidence",
+      "reason": "空间对象、位置关系、角、距离与真实截面",
+      "used_by": [
+        "02"
+      ]
+    },
+    {
+      "label": "def:foundation:coplanarity",
+      "reason": "空间对象、位置关系、角、距离与真实截面",
+      "used_by": [
+        "01",
+        "03",
+        "08",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "label": "def:foundation:parallel",
+      "reason": "空间对象、位置关系、角、距离与真实截面",
+      "used_by": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ]
+    },
+    {
+      "label": "def:solid:line-angle",
+      "reason": "空间对象、位置关系、角、距离与真实截面",
+      "used_by": [
+        "08",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "label": "def:solid:dihedral-angle",
+      "reason": "空间对象、位置关系、角、距离与真实截面",
+      "used_by": [
+        "20"
+      ]
+    },
+    {
+      "label": "def:solid:line-plane-perpendicular",
+      "reason": "空间对象、位置关系、角、距离与真实截面",
+      "used_by": [
+        "20"
+      ]
+    },
+    {
+      "label": "def:solid:orthogonal-projection",
+      "reason": "空间对象、位置关系、角、距离与真实截面",
+      "used_by": [
+        "20"
+      ]
+    },
+    {
+      "label": "def:solid:point-distance",
+      "reason": "空间对象、位置关系、角、距离与真实截面",
+      "used_by": [
+        "20"
+      ]
+    },
+    {
+      "label": "def:solid:line-plane-angle",
+      "reason": "空间对象、位置关系、角、距离与真实截面",
+      "used_by": [
+        "20"
+      ]
+    },
+    {
+      "label": "def:solid:pyramid",
+      "reason": "空间对象、位置关系、角、距离与真实截面",
+      "used_by": [
+        "20"
+      ]
+    },
+    {
+      "label": "def:ev01:combination",
+      "reason": "本节就近定义，供本节示范与习题使用",
+      "used_by": [
+        "01"
+      ]
+    },
+    {
+      "label": "def:ev01:permutation",
+      "reason": "本节就近定义，供本节示范与习题使用",
+      "used_by": [
+        "01"
+      ]
+    },
+    {
+      "label": "def:ev02:probability",
+      "reason": "30就近引入：有限样本空间与概率，古典概型为各样本点权重相等的特例，第七章全部概率论证由此出发",
+      "used_by": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "label": "def:ev02:independence",
+      "reason": "30就近引入：两事件独立与n个事件相互独立，用于独立性的判定与随机变量的独立",
+      "used_by": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "label": "def:ev02:conditional",
+      "reason": "30就近引入：条件概率，用于乘法公式、全概率公式与贝叶斯公式",
+      "used_by": [
+        "02"
+      ]
+    },
+    {
+      "label": "def:ev02:trials",
+      "reason": "30就近引入：n次独立重复试验的样本空间与权重，用于二项分布、期望与大数定律",
+      "used_by": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "label": "def:ev03:random-variable",
+      "reason": "31就近引入：随机变量及其分布",
+      "used_by": [
+        "03"
+      ]
+    },
+    {
+      "label": "def:ev03:expectation",
+      "reason": "31就近引入：期望与示性变量，用于期望的线性性与存在性原理",
+      "used_by": [
+        "03"
+      ]
+    },
+    {
+      "label": "def:ev04:statistics",
+      "reason": "33就近引入：数据的均值、方差、协方差与相关系数，研究它们作为最优化问题的解",
+      "used_by": [
+        "04"
+      ]
+    },
+    {
+      "label": "def:ev05:nested-quantifiers",
+      "reason": "本节就近定义，供本节示范与习题使用",
+      "used_by": [
+        "05"
+      ]
+    },
+    {
+      "label": "def:ev07:divisibility",
+      "reason": "本节就近定义，供本节示范与习题使用",
+      "used_by": [
+        "07"
+      ]
+    },
+    {
+      "label": "def:ev07:square-number",
+      "reason": "本节就近定义，供本节示范与习题使用",
+      "used_by": [
+        "07"
+      ]
+    },
+    {
+      "label": "def:ev09:infimum",
+      "reason": "06就近引入的局部定义：下确界与最小值的区别，接08确界原理与12最小正周期",
+      "used_by": [
+        "09",
+        "11"
+      ]
+    },
+    {
+      "label": "def:ev10:fixed-point",
+      "reason": "本节就近定义，供本节示范与习题使用",
+      "used_by": [
+        "10",
+        "11",
+        "15"
+      ]
+    },
+    {
+      "label": "def:ev11:bounds",
+      "reason": "08就近引入：上界、下界与上确界，完备性公理与最值定理使用",
+      "used_by": [
+        "11"
+      ]
+    },
+    {
+      "label": "def:ev11:nested",
+      "reason": "08就近引入：区间套、公共点与长度趋于0，零点存在、有界性与最值定理使用",
+      "used_by": [
+        "11",
+        "12",
+        "13",
+        "15"
+      ]
+    },
+    {
+      "label": "def:ev12:continuity",
+      "reason": "09就近引入：第0章连续函数的精确表述，零点存在、介值与最值定理使用",
+      "used_by": [
+        "12",
+        "13",
+        "15"
+      ]
+    },
+    {
+      "label": "def:ev13:bounded",
+      "reason": "10就近引入：函数在集合上有界与无界，有界性定理与最值定理使用",
+      "used_by": [
+        "13"
+      ]
+    },
+    {
+      "label": "def:ev14:chebyshev",
+      "reason": "12就近引入：切比雪夫多项式，cos nθ的多项式表示、特殊角的值与最小偏差定理使用",
+      "used_by": [
+        "14"
+      ]
+    },
+    {
+      "label": "def:ev15:derivative",
+      "reason": "13就近引入：导数与切线（由连续的定义给出），求导法则、导数与单调性、牛顿迭代使用",
+      "used_by": [
+        "15"
+      ]
+    },
+    {
+      "label": "def:ev17:focal",
+      "reason": "本节就近定义，供本节示范与习题使用",
+      "used_by": [
+        "17"
+      ]
+    },
+    {
+      "label": "def:ev18:slope",
+      "reason": "中点弦、共轭半径与17的斜率积、斜率和问题需要直线的斜率；高中已学，就近给出两点式定义",
+      "used_by": [
+        "18"
+      ]
+    },
+    {
+      "label": "def:ev18:stretch",
+      "reason": "16的伸缩（仿射）观点：圆的像是椭圆，保持共线、中点与面积比",
+      "used_by": [
+        "18"
+      ]
+    },
+    {
+      "label": "def:ev19:infinity",
+      "reason": "本节就近定义，供本节示范与习题使用",
+      "used_by": [
+        "19"
+      ]
+    },
+    {
+      "label": "def:ev19:harmonic",
+      "reason": "本节就近定义，供本节示范与习题使用",
+      "used_by": [
+        "19"
+      ]
+    },
+    {
+      "label": "def:ev19:polar",
+      "reason": "17就近引入：椭圆的切线（只有一个公共点）、极点与极线，用于切线、配极、切点弦与定点问题",
+      "used_by": [
+        "19"
+      ]
+    }
+  ],
+  "excluded_definition_labels": [
+    "def:analytic:asymptote",
+    "def:analytic:circle-equation-forms",
+    "def:analytic:circle-position",
+    "def:analytic:focus-directrix",
+    "def:analytic:inclination-slope",
+    "def:analytic:intercepts",
+    "def:analytic:line-equation-forms",
+    "def:analytic:parametric-equation",
+    "def:analytic:polar-coordinates",
+    "def:counting:binomial-coefficient",
+    "def:counting:combination",
+    "def:counting:factorial",
+    "def:counting:permutation",
+    "def:foundation:absolute-inequality",
+    "def:foundation:approximation-error",
+    "def:foundation:arithmetic-sequence",
+    "def:foundation:average-rate",
+    "def:foundation:bisection-intervals",
+    "def:foundation:bounded-sequence",
+    "def:foundation:complex-conjugate",
+    "def:foundation:complex-equation-root",
+    "def:foundation:complex-number",
+    "def:foundation:complex-operations",
+    "def:foundation:complex-plane-modulus",
+    "def:foundation:complex-polar-form",
+    "def:foundation:composition",
+    "def:foundation:conjunction-disjunction",
+    "def:foundation:constant-linear-functions",
+    "def:foundation:constraints",
+    "def:foundation:derivative",
+    "def:foundation:derivative-function",
+    "def:foundation:derivative-tangent",
+    "def:foundation:directed-angle",
+    "def:foundation:equivalent-equations",
+    "def:foundation:exponential-log-functions",
+    "def:foundation:finite-operators",
+    "def:foundation:finite-set",
+    "def:foundation:function-bounds",
+    "def:foundation:function-equality",
+    "def:foundation:function-increments",
+    "def:foundation:function-limit",
+    "def:foundation:function-representations",
+    "def:foundation:function-symmetry",
+    "def:foundation:function-transformations",
+    "def:foundation:geometric-sequence",
+    "def:foundation:identity-universal",
+    "def:foundation:inverse-function",
+    "def:foundation:irrational-power",
+    "def:foundation:iteration",
+    "def:foundation:linear-quadratic-equation",
+    "def:foundation:local-extrema",
+    "def:foundation:logarithm",
+    "def:foundation:mapping-images",
+    "def:foundation:mathematical-inquiry",
+    "def:foundation:mathematical-model",
+    "def:foundation:mathematical-modelling",
+    "def:foundation:natural-base",
+    "def:foundation:nested-intervals",
+    "def:foundation:number-line",
+    "def:foundation:optimization-model",
+    "def:foundation:period",
+    "def:foundation:piecewise-function",
+    "def:foundation:polynomial-rational",
+    "def:foundation:polynomial-rational-functions",
+    "def:foundation:power-function",
+    "def:foundation:quadrantal-angle",
+    "def:foundation:quadratic-function",
+    "def:foundation:quadratic-vertex",
+    "def:foundation:rational-inequality",
+    "def:foundation:rational-power",
+    "def:foundation:related-propositions",
+    "def:foundation:sequence-limit",
+    "def:foundation:sequence-properties",
+    "def:foundation:significant-digits",
+    "def:foundation:sinusoidal-parameters",
+    "def:foundation:stationary-point",
+    "def:foundation:theory-roles",
+    "def:foundation:trigonometric-equation",
+    "def:foundation:trigonometric-functions",
+    "def:foundation:trigonometric-lines",
+    "def:foundation:two-means",
+    "def:foundation:variables-parameters",
+    "def:probability:bernoulli-distribution",
+    "def:probability:bernoulli-trials",
+    "def:probability:binomial-distribution",
+    "def:probability:classical-frequency",
+    "def:probability:conditional",
+    "def:probability:continuous-density",
+    "def:probability:discrete-distribution",
+    "def:probability:event",
+    "def:probability:event-operations",
+    "def:probability:finite-probability",
+    "def:probability:hypergeometric-distribution",
+    "def:probability:independence",
+    "def:probability:moments",
+    "def:probability:normal-distribution",
+    "def:probability:partition",
+    "def:probability:prior-posterior",
+    "def:probability:random-phenomenon",
+    "def:probability:random-variable",
+    "def:probability:sample-space",
+    "def:probability:two-point-distribution",
+    "def:solid:convexity",
+    "def:solid:frustum-pyramid",
+    "def:solid:line-plane-intersection",
+    "def:solid:parallel-distance",
+    "def:solid:polyhedron-revolution",
+    "def:solid:prism",
+    "def:solid:round-bodies",
+    "def:solid:skew-distance",
+    "def:solid:sphere-ball",
+    "def:solid:tetrahedron",
+    "def:statistics:association",
+    "def:statistics:basic-charts",
+    "def:statistics:contingency",
+    "def:statistics:correlation",
+    "def:statistics:determination",
+    "def:statistics:frequency",
+    "def:statistics:histogram-stem-leaf",
+    "def:statistics:hypothesis-significance",
+    "def:statistics:independence-test",
+    "def:statistics:linear-model",
+    "def:statistics:mean",
+    "def:statistics:median-mode",
+    "def:statistics:parameter-statistic",
+    "def:statistics:population-moments",
+    "def:statistics:population-sample",
+    "def:statistics:quantile",
+    "def:statistics:random-numbers",
+    "def:statistics:regression",
+    "def:statistics:replacement",
+    "def:statistics:simple-random-sampling",
+    "def:statistics:stratified-sampling",
+    "def:statistics:survey",
+    "def:statistics:systematic-sampling",
+    "def:statistics:variable-types",
+    "def:statistics:variance",
+    "def:vector:angle",
+    "def:vector:basis",
+    "def:vector:equality",
+    "def:vector:linear-combination",
+    "def:vector:orthogonal-decomposition",
+    "def:vector:projection-vector",
+    "def:vector:scalar-multiplication",
+    "def:vector:scalar-projection"
+  ],
+  "explicitly_excluded_definition_topics": [
+    "恒等与恒成立",
+    "同解方程与等价变形",
+    "逻辑联结词且与或",
+    "数学模型与探究",
+    "未被本册题链需要的教材扩充；导数、计数、概率统计等新对象在使用处局部定义，不移入第0章"
+  ],
+  "future_addition_rule": "A new Chapter0 definition requires a specific Exercise need, short mathematical wording and a ledger entry. Locally introduced objects stay at the relevant Exercise.",
+  "deferred_definitions": [],
+  "citation_note": "cited_in retains the recorded explicit definition citations; used_by records the units needing each definition. Local definitions remain in their owning Exercise and follow actual declaration order."
+}

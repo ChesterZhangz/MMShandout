@@ -1,0 +1,776 @@
+% 第一课 计数原理与二项式定理（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\begin{preface}{\PrefaceFigOne}{杨辉三角：$\mathrm C_5^2=\mathrm C_4^1+\mathrm C_4^2$}
+计数问题要求在不逐一列举的条件下确定对象的个数．基本的做法是先确定对象的结构：将对象分为互不相交的若干类，或将选取过程分为依次进行的若干步，或将对象与另一个易于计数的集合建立一一对应．二项式定理是分步乘法计数原理的直接结论：展开 $\left(a+b\right)^n$ 时，从 $n$ 个因式中各取 $a$ 或 $b$，恰取 $r$ 个 $b$ 的取法有 $\mathrm C_n^r$ 种．
+
+二项式系数表见于南宋杨辉的《详解九章算法》（1261 年），杨辉注明其出自北宋贾宪；1654 年，法国数学家帕斯卡系统研究了这一数表．本课依次讨论两个计数原理、有限制条件的排列与组合、分组与分配、二项展开式的通项、二项式系数的性质与赋值法．
+\end{preface}
+
+\section{两个计数原理}
+
+\begin{conclusion}[分类加法计数原理与分步乘法计数原理]\label{c19:two}
+\begin{points}
+\item 完成一件事有 $n$ 类办法，第 $i$ 类办法中有 $m_i$ 种不同的方法（$i=1,2,\cdots,n$），不同类中的方法互不相同，则完成这件事共有 $N=m_1+m_2+\cdots+m_n$ 种不同的方法．
+\item 完成一件事须依次完成 $n$ 个步骤，无论前面各步选用哪种方法，第 $i$ 步都有 $m_i$ 种不同的方法（$i=1,2,\cdots,n$），且各步方法的组合不同时结果不同，则完成这件事共有 $N=m_1m_2\cdots m_n$ 种不同的方法．
+\item 分类须不重复、不遗漏；某一步的方法数随前面步骤的选择而变化时，先按前面步骤的结果分类，再在每一类中分步．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[递推计数]\label{c19:rec}
+设 $a_n$ 为规模为 $n$ 的对象的个数．按某个特定元素（如最大元素）的位置或取值分类，与规模较小的对象建立\term{一一对应}，得到 $a_n$ 与 $a_{n-1}$、$a_{n-2}$ 等的\term{递推关系}，再由初始值依次求 $a_n$．
+\end{conclusion}
+
+\begin{explanation}
+判断分步计数有无重复：任取一个最终方案，看能否由它唯一地读出每一步的选择．
+
+能唯一读出时乘法计数无重复；不能唯一读出时有重复．
+
+例如“先给每个岗位各派一人，再派余下一人”，同岗的两人可按两种先后顺序得到同一方案（例~\ref{e19:post} 的点评）．
+
+两种方案在某种变换（如旋转）下视为相同时，以该变换不改变的关系（如面的相对、相邻关系）为分类标准；同一类中的方案须能由变换互相得到，不同类的方案须由某个不变的关系区分（例~\ref{e19:cube}）．
+
+递推计数的特定元素取最大元素或末位元素，与它有关的条件最简单：例~\ref{e19:rec} 中，最大数 $k$ 作后项时条件自动成立，作前项时后项只能是 $k-1$ 或 $k-2$．
+
+递推须验证“删去特定元素”与“插入特定元素”互为逆运算，否则所得的对应不是一一对应；递推关系求出后，用规模为 $2$、$3$ 的情形列举检验．
+\end{explanation}
+
+\begin{attention}
+最后一步可能被前面各步唯一确定，也可能无法完成；此时按“最后一步有 $1$ 种方法”与“最后一步有 $0$ 种方法”对前面各步的结果分类，后者用间接法扣除（例~\ref{e19:sym} 的解法一）．
+\end{attention}
+
+\importance{2}
+% 题源ID：L01-MMS1-E01；类别：规范化整理；精确路径：素材/函数专题补充/2024届七宝中学高三期末原卷.pdf；题号：T10；范围：删去例子中的分项字母 a、b，其余条件与设问不变．
+\begin{example}[2023—2024学年七宝中学高三期末·T10][40mm]
+\label{e19:cube}用黑、白两种颜色（都要使用）给正方体的 $6$ 个面涂色，每个面只涂一种颜色．如果一种涂色方案可以通过重新摆放正方体变为另一种涂色方案，则认为这两种方案相同（例如，前面涂黑色、另外五个面涂白色，与上面涂黑色、另外五个面涂白色，是同一种方案）．则涂色方案一共有\blank{$8$}种．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:two}（分类加法计数原理）；按黑色面的个数及其相对、相邻关系分类讨论；一一对应（交换黑、白两色）．
+\end{approach}
+
+\begin{solution}
+重新摆放正方体不改变两个面相对或相邻的关系．
+
+记黑色面的个数为 $k$，由两种颜色都要使用，$k\in\left\{1,2,3,4,5\right\}$，按 $k$ 分类．
+
+\figurepair{\FigCubeNetA}{三个黑色面两两相邻}{\FigCubeNetB}{三个黑色面含一组相对面}
+
+\begin{branches}
+\item[$k=1$ 时：]任一个面都可以经重新摆放成为上面，有 $1$ 种方案．
+\item[$k=2$ 时：]两个黑色面相对或相邻．
+
+相对的两个面可以摆放为上面与下面，相邻的两个面可以摆放为上面与前面；相对关系在重新摆放下不变，两类不能互相变为对方，有 $2$ 种方案．
+\item[$k=3$ 时：]三个黑色面中含一组相对面，或者三个面两两相邻．
+
+含一组相对面时，第三个黑色面与这两个面都相邻，可以摆放为上面、下面与前面；两两相邻时，三个面交于一个顶点，可以摆放为上面、前面与右面．
+
+有 $2$ 种方案．
+\item[$k=4$、$5$ 时：]交换黑、白两种颜色，方案分别与 $k=2$、$1$ 的方案一一对应，分别有 $2$ 种、$1$ 种．
+\end{branches}
+
+\result{由分类加法计数原理，涂色方案共有 $1+2+2+2+1=8$ 种．}
+\end{solution}
+
+\begin{remark}
+$k=3$ 时两类互斥且穷尽：三个面中不含相对面时，三个面分别取自三组相对面，必交于一个顶点．
+\end{remark}
+
+\importance{3}
+% 题源ID：L01-MMS1-E02；类别：规范化整理；精确路径：素材/2021一模/111-2021徐汇一模.pdf；题号：T16；范围：原题“考虑一下五种”改为“考虑以下五种”，五种变换列为分项，补写“依次作用于 T”，补画题图（三角形与三条对称轴）；条件与选项不变．
+\begin{example}[2021徐汇一模·T16][40mm][\FigTriangleSym]
+\label{e19:sym}设 $T$ 是平面直角坐标系 $xOy$ 上以 $A\left(0,2\right)$、$B\left(-\sqrt3,-1\right)$、$C\left(\sqrt3,-1\right)$ 为顶点的正三角形，考虑以下五种平面上的变换：
+\begin{statements}
+\item 绕原点作 $120^\circ$ 的逆时针旋转；
+\item 绕原点作 $240^\circ$ 的逆时针旋转；
+\item 关于直线 $OA$ 对称；
+\item 关于直线 $OB$ 对称；
+\item 关于直线 $OC$ 对称．
+\end{statements}
+任选三种变换（可以相同）依次作用于 $T$，共 $125$ 种变换方式．若要使得 $T$ 变回起始的位置（即点 $A$、$B$、$C$ 分别都在原来的位置），变换方式的种数为\choice{$\mathrm C$}
+\begin{choices}(4)
+\task $12$
+\task $16$
+\task $20$
+\task $24$
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:two}（两个计数原理）．解法一：间接法（分步乘法计数原理，第三步的方法数为 $1$ 或 $0$，扣除方法数为 $0$ 的情形）；解法二：分类讨论（按轴对称的个数分类），分类加法与分步乘法计数原理．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 五种变换都将 $T$ 变为自身，只改变 $A$、$B$、$C$ 的对应；所求是 $125$ 种变换方式中使各顶点回到原位的个数．
+\xtry 按三种变换中旋转与轴对称的先后分类，逐类列举．
+\xstuck 类型的先后有 $2^3=8$ 种，每类还须确定旋转的角度与对称轴，列举量大，且难以保证不重复、不遗漏．
+\xturn 前两种变换任意选定后，使各顶点回到原位的第三种变换由前两步的结果唯一确定：$A$、$B$、$C$ 的六种对应中，五种非恒等对应恰由五种变换分别实现．
+\xpath \map{第三步的选法\from\casesplit{前两步后是否已归位}{\when{否}{第三步 $1$ 种，前两步 $25-5=20$ 种}\\\when{是}{第三步 $0$ 种，前两步 $5$ 种}}\so$20$}
+\xcheck 按轴对称的个数分类（只能为 $0$ 或 $2$），得 $2+18=20$，与间接法的结果一致．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由旋转与轴对称的定义，五种变换都将 $T$ 变为自身：变换①、②分别将 $A$、$B$、$C$ 依次变到 $B$、$C$、$A$ 与 $C$、$A$、$B$；变换③、④、⑤分别保持 $A$、$B$、$C$ 不动，并交换另两个顶点．
+
+$A$、$B$、$C$ 的六种对应中，除各点不动的一种外，其余五种恰由这五种变换分别实现．
+
+\method{解法一（间接法）}由分步乘法计数原理，前两种变换有 $5\times5=25$ 种选法．
+
+前两种变换作用后若 $A$、$B$、$C$ 不全在原位，第三种变换须将它们变回原位，所需的对应是五种非恒等对应之一，第三步恰有 $1$ 种选法；若 $A$、$B$、$C$ 已全在原位，第三种变换须使各点不动，五种变换中没有这样的变换，第三步有 $0$ 种选法．
+
+前两种变换使各点回到原位，当且仅当第二种变换还原第一种变换的对应，即（第一种，第二种）为（①，②）、（②，①）、（③，③）、（④，④）、（⑤，⑤），共 $5$ 种．
+
+\result{由间接法，所求变换方式共有 $\left(25-5\right)\times1=20$ 种，故选 $\mathrm C$．}
+
+\method{解法二（分类讨论）}旋转保持“$A\to B\to C$”的逆时针顺序，轴对称将其改为顺时针顺序．
+
+$T$ 变回起始位置时顺序不变，故三种变换中轴对称的个数为 $0$ 或 $2$．
+\begin{branches}
+\item[轴对称个数为 $0$ 时：]三次旋转的角度之和须为 $360^\circ$ 的整数倍，只有三次都为 $120^\circ$ 与三次都为 $240^\circ$，共 $2$ 种．
+\item[轴对称个数为 $2$ 时：]旋转所在的次序有 $3$ 种，旋转有 $2$ 种，先出现的轴对称有 $3$ 种；其余两种变换确定后，使各点回到原位的后一个变换的对应唯一确定，且改变顶点顺序，由一个轴对称实现．
+
+由分步乘法计数原理，有 $3\times2\times3\times1=18$ 种．
+\end{branches}
+
+\result{由分类加法计数原理，共有 $2+18=20$ 种，故选 $\mathrm C$．}
+\end{solution}
+
+\importance{3}
+% 题源ID：L01-MMS1-E03；类别：原题；精确路径：素材/2025一模/05-2025虹口一模.pdf；题号：T12；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025虹口一模·T12][45mm]
+\label{e19:rec}已知项数为 $10$ 的数列 $\left\{a_n\right\}$ 中任一项均为集合 $\left\{x\mid1\leq x\leq10,\ x\in\N\right\}$ 中的元素，且相邻两项满足 $a_n<a_{n+1}+3$，$n=1,2,\cdots,9$．若 $\left\{a_n\right\}$ 中任意两项都不相等，则满足条件的数列 $\left\{a_n\right\}$ 有\blank{$13122$}个．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:rec}（递推计数）、结论~\ref{c19:two}（分类加法计数原理）；递推，以删去与插入最大数建立 $k$ 元排列与 $k-1$ 元排列的一一对应．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 数列是 $1,2,\cdots,10$ 的排列；条件只限制相邻两项，即后项不小于前项减 $2$．
+\xtry 从首项起逐项分步填数，计算每一步的选法．
+\xstuck 第 $i$ 项的选法随前一项的值与尚未使用的数变化，各步方法数不固定，不能用分步乘法计数原理；用间接法时，一个排列可有多处违例，扣除时重复．
+\xturn 将规模 $10$ 推广为 $k$，着眼于最大数 $k$：它作后项时条件自动成立，作前项时其后项只能是 $k-1$ 或 $k-2$；删去或插入 $k$ 联系 $k$ 元排列与 $k-1$ 元排列．
+\xpath \map{$b_k=3b_{k-1}$（$k\geq3$）\from\need{删去 $k$ 后仍满足条件\\插入 $k$ 的位置：末尾，$k-1$、$k-2$ 之前}\so$b_{10}=2\times3^8$}
+\xcheck $b_3=6$，即 $1,2,3$ 的全部排列都满足条件；删去与插入互为逆运算，对应是一一对应．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+集合中恰有 $10$ 个元素，数列的 $10$ 项互不相等，故数列是 $1,2,\cdots,10$ 的一个排列．
+
+对正整数 $k$，记 $b_k$ 为 $1,2,\cdots,k$ 的排列中相邻两项都满足“前项小于后项与 $3$ 的和”的排列个数，所求为 $b_{10}$．
+
+$b_1=1$，$b_2=2$．
+
+设 $k\geq3$，建立满足条件的 $k$ 元排列与 $k-1$ 元排列之间的对应．
+\begin{steps}
+\item 从满足条件的 $k$ 元排列中删去 $k$，所得 $k-1$ 元排列满足条件．
+
+$k$ 位于首项或末项时，其余相邻关系不变；$k$ 前后分别为 $y$、$x$ 时，由 $k<x+3$ 得 $x\geq k-2$，删去 $k$ 后 $y$ 与 $x$ 相邻，且 $y\leq k-1<x+3$．
+\item 将 $k$ 插入满足条件的 $k-1$ 元排列，所得排列满足条件当且仅当 $k$ 位于末尾，或紧接在 $k-1$、$k-2$ 之前．
+
+$k$ 之前的项 $y$ 满足 $y<k+3$；$k$ 之后若有项 $x$，须 $k<x+3$，即 $x=k-1$ 或 $x=k-2$．
+\end{steps}
+
+\centerfigure{\FigInsertTree}{在排列 $2,1,3$ 中插入 $4$：只能位于 $2$、$3$ 之前或末尾}
+
+删去与插入互为逆运算，每个满足条件的 $k-1$ 元排列恰对应 $3$ 个满足条件的 $k$ 元排列．
+
+由分类加法计数原理，$b_k=3b_{k-1}$（$k\geq3$）．\result{所以 $b_{10}=b_2\times3^8=2\times6561=13122$．}
+\end{solution}
+
+\begin{remark}
+$k\geq3$ 时 $k-2\geq1$，三个插入位置互不相同，递推从 $k=3$ 开始．
+
+$b_3=6$，即 $1,2,3$ 的全部排列都满足条件，可列举检验．
+\end{remark}
+
+\section{排列与组合中的限制条件}
+
+\begin{conclusion}[排列数与组合数]\label{c19:pc}
+$\mathrm P_n^m=n\left(n-1\right)\cdots\left(n-m+1\right)=\dfrac{n!}{\left(n-m\right)!}$，$\mathrm C_n^m=\dfrac{\mathrm P_n^m}{\mathrm P_m^m}=\dfrac{n!}{m!\left(n-m\right)!}$，规定 $0!=1$，$\mathrm C_n^0=1$；$\mathrm C_n^m=\mathrm C_n^{n-m}$．
+\end{conclusion}
+
+\begin{conclusion}[有限制条件的排列与组合]\label{c19:special}
+\begin{points}
+\item 特殊元素（位置）优先：先安排受限制的元素或位置，再安排其余元素．
+\item \term{间接法}：所求方法数等于不考虑限制条件的方法数减去不满足条件的方法数．
+\item \term{捆绑法}：要求某几个元素相邻时，将这几个元素视为一个整体与其余元素排列，再排列整体内部的元素．
+\item \term{插空法}：要求某几个元素两两不相邻时，先排列其余的 $k$ 个元素，形成 $k+1$ 个空位（含两端），再将这几个元素插入其中不同的空位．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigGapRule}{$4$ 个元素排成一列，形成 $5$ 个空位（含两端）}
+
+\begin{explanation}
+先安排可选范围最小的元素或位置：它们先定下后，其余元素的方法数不再随前一步变化，可以分步相乘．
+
+先安排可选范围大的元素时，受限元素的方法数随之变化，只能再分类（例~\ref{e19:course} 的点评）．
+
+正面须分多类而反面只有一两类时用间接法：例~\ref{e19:table} 中，反面只有“第 $1$ 行为 $p$、$q$”与“第 $3$ 行为 $p$、$q$”两类，且二者互斥．
+
+“任意两数之差不小于 $d$”的取数问题与插空法同理：将取出的数从小到大依次减去 $0$、$d-1$、$2\left(d-1\right)$、$\cdots$，化为无限制的组合（例~\ref{e19:gap}）．
+\end{explanation}
+
+\begin{attention}
+间接法中，全体与反面须在同一前提下计数：例~\ref{e19:table} 先排定第 $2$ 行，全体为 $\mathrm P_5^4$，反面也须在第 $2$ 行已排定时计数．
+
+两个限制条件同时出现（如两组元素分别不相邻、甲不在首位且乙不在末位）时，反面是两个集合 $A$、$B$ 的并集，须由 $\mathrm{card}\left(A\cup B\right)=\mathrm{card}\left(A\right)+\mathrm{card}\left(B\right)-\mathrm{card}\left(A\cap B\right)$ 计算，只减去 $\mathrm{card}\left(A\right)+\mathrm{card}\left(B\right)$ 会多减．
+\end{attention}
+
+\importance{3}
+% 题源ID：L01-MMS1-E04；类别：规范化整理；精确路径：素材/2022二模/1445-崇明区高三二模（2022.06）.pdf；题号：T11；范围：两条规定列为分项，安排表改排为按星期分列的表格；删去“（用数值表示）”，其余不变．
+\begin{example}[2022崇明二模·T11][40mm]
+\label{e19:course}某学校每天安排 $4$ 项课后服务供学生自愿选择参加．学校规定：
+\begin{points}
+\item 每位学生每天最多选择 $1$ 项；
+\item 每位学生每项一周最多选择 $1$ 次．
+\end{points}
+学校提供的安排表如下：
+\begin{datatable}{*{5}{>{\centering\arraybackslash}p{6.4em}}}
+周一 & 周二 & 周三 & 周四 & 周五\\
+\midrule
+音乐、阅读、体育、编程 & 口语、阅读、编程、美术 & 手工、阅读、科技、体育 & 口语、阅读、体育、编程 & 音乐、口语、美术、科技\\
+\end{datatable}
+若某学生在一周内共选择了阅读、体育、编程 $3$ 项，则不同的选择方案共有\blank{$14$}种．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:two}（两个计数原理）、结论~\ref{c19:special}（特殊元素优先、间接法）．解法一：特殊元素优先（先排体育、编程），间接法；解法二：分类讨论（按阅读的日期分类），每类中用间接法．
+\end{approach}
+
+\begin{solution}
+由安排表，阅读可在周一、周二、周三、周四选择，体育可在周一、周三、周四选择，编程可在周一、周二、周四选择．
+
+由规定，三项安排在互不相同的三天．
+
+\method{解法一（特殊元素优先）}体育、编程可选的日期较少，先安排．
+
+由分步乘法计数原理，二者的日期有 $3\times3=9$ 种取法，其中同在周一、同在周四的 $2$ 种违反规定，由间接法，有 $9-2=7$ 种．
+
+体育、编程所占的两天都属于阅读可选的四天，阅读有 $4-2=2$ 种选法，且与前一步的结果无关．
+
+\result{由分步乘法计数原理，共有 $7\times2=14$ 种方案．}
+
+\method{解法二（分类讨论）}
+\begin{branches}
+\item[阅读在周一时：]体育可选周三、周四，编程可选周二、周四，去掉二者同在周四的情形，有 $2\times2-1=3$ 种．
+\item[阅读在周二时：]体育可选周一、周三、周四，编程可选周一、周四，去掉同在周一、同在周四的情形，有 $3\times2-2=4$ 种．
+\item[阅读在周三时：]体育可选周一、周四，编程可选周一、周二、周四，有 $2\times3-2=4$ 种．
+\item[阅读在周四时：]体育可选周一、周三，编程可选周一、周二，有 $2\times2-1=3$ 种．
+\end{branches}
+
+\result{由分类加法计数原理，共有 $3+4+4+3=14$ 种方案．}
+\end{solution}
+
+\begin{remark}
+解法一先安排体育、编程，阅读的选法数恒为 $2$，满足分步乘法计数原理的条件．
+
+若先安排阅读，体育、编程的选法数随阅读的日期变化，须按解法二分类．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS1-E05；类别：规范化整理；精确路径：素材/2021二模/083-2021静安二模.pdf；题号：T11（该卷 PDF 中填空题编为 1～8，选择题编为 9～11）；范围：“3 行 2 列矩阵”改述为“3 行 2 列的数表”，其余条件与选项不变．
+\begin{example}[2021静安二模·T11][40mm]
+\label{e19:table}在 $1$、$2$、$3$、$4$、$5$、$6$、$7$ 中任取 $6$ 个不同的数，排成一个 $3$ 行 $2$ 列的数表（每个位置一个数），要求数表第 $2$ 行的两个数之和等于 $5$，而第 $1$ 行和第 $3$ 行的两个数之和都不等于 $5$，则可组成不同数表的个数为\choice{$\mathrm C$}
+\begin{choices}(4)
+\task $204$
+\task $260$
+\task $384$
+\task $480$
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:two}（两个计数原理）、结论~\ref{c19:special}（特殊位置优先、间接法）；先排第 $2$ 行．解法一：间接法；解法二：分类讨论（按另一组和为 $5$ 的两数的使用情况分类）．
+\end{approach}
+
+\begin{solution}
+$1$～$7$ 中和为 $5$ 的两个数只有 $\left\{1,4\right\}$ 与 $\left\{2,3\right\}$．
+
+第 $2$ 行是受限制的位置，先排：选一组，再排两数的顺序，有 $2\mathrm P_2^2=4$ 种．
+
+此时余下的 $5$ 个数中恰含另一组和为 $5$ 的两数，记为 $p$、$q$，另三个数为 $5$、$6$、$7$．
+
+\method{解法一（间接法）}第 $1$、$3$ 行的 $4$ 个位置从余下 $5$ 个数中选数排列，有 $\mathrm P_5^4=120$ 种．
+
+第 $1$ 行为 $p$、$q$ 的有 $\mathrm P_2^2\mathrm P_3^2=12$ 种，第 $3$ 行为 $p$、$q$ 的也有 $12$ 种，两行不能同时为 $p$、$q$．
+
+\result{由间接法，第 $1$、$3$ 行有 $120-24=96$ 种．}
+
+\method{解法二（分类讨论）}$5$、$6$、$7$ 只有三个数，第 $1$、$3$ 行至少用 $p$、$q$ 中的一个．
+\begin{branches}
+\item[$p$、$q$ 都用时：]须在不同的行，$p$ 有 $4$ 个位置，$q$ 在另一行有 $2$ 个位置，其余 $2$ 个位置有 $\mathrm P_3^2=6$ 种，共 $48$ 种；
+\item[只用一个时：]选数有 $2$ 种，位置有 $4$ 种，其余 $3$ 个位置有 $\mathrm P_3^3=6$ 种，共 $48$ 种．
+\end{branches}
+
+\result{第 $1$、$3$ 行有 $48+48=96$ 种．}
+
+\result{由分步乘法计数原理，共有 $4\times96=384$ 个数表，故选 $\mathrm C$．}
+\end{solution}
+
+\importance{3}
+% 题源ID：L01-MMS1-E06；类别：规范化整理；精确路径：素材/2024二模/10-2024松江二模.pdf；题号：T12；范围：“大于等于 5”改为“不小于 5”，其余不变．
+\begin{example}[2024松江二模·T12][45mm]
+\label{e19:gap}某校高一数学兴趣小组一共有 $30$ 名学生，学号分别为 $1$、$2$、$3$、$\cdots$、$30$，老师要随机挑选三名学生参加某项活动，要求任意两人的学号之差的绝对值不小于 $5$，则有\blank{$1540$}种不同的选择方法．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:pc}（组合数）、结论~\ref{c19:two}（两个计数原理）．解法一：一一对应（平移学号，与从 $22$ 个数中取 $3$ 个数的组合对应）；解法二：分类讨论（按中间学号分类），分类加法与分步乘法计数原理．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 从 $30$ 个学号中取 $3$ 个，与顺序无关；限制是任意两数之差不小于 $5$．
+\xtry 间接法：从 $\mathrm C_{30}^3$ 中扣除存在两数之差小于 $5$ 的取法．
+\xstuck 三个数中可能有一对或两对之差小于 $5$，扣除时须按对数分类，重复与遗漏难以控制．
+\xturn 设 $a<b<c$，条件化为 $b-a\geq5$、$c-b\geq5$，只涉及相邻两数之差；平移可消去差的下限，固定中间的 $b$ 后 $a$、$c$ 的选法互不影响．
+\xpath \map{\paths{\ok{平移 $\left(a,b,c\right)\mapsto\left(a,b-4,c-8\right)$}\so$\mathrm C_{22}^3$\\[2pt]\ok{固定 $b$}\so$\sum_{b=6}^{25}\left(b-5\right)\left(26-b\right)$}\so$1540$}
+\xcheck 平移的逆映射为 $\left(a',b',c'\right)\mapsto\left(a',b'+4,c'+8\right)$，故为一一对应；两种算法的结果相同．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设所选三人的学号为 $a<b<c$，条件为 $b-a\geq5$ 且 $c-b\geq5$．
+
+\method{解法一（一一对应）}令 $a'=a$，$b'=b-4$，$c'=c-8$．
+
+由 $b-a\geq5$，$c-b\geq5$，$a\geq1$，$c\leq30$，得 $1\leq a'<b'<c'\leq22$．
+
+反之，对 $1,2,\cdots,22$ 中任意三个数 $a'<b'<c'$，令 $a=a'$，$b=b'+4$，$c=c'+8$，则 $b-a\geq5$，$c-b\geq5$，$c\leq30$．
+
+\centerfigure{\FigGapCompress}{删去 $a$、$b$ 之后各 $4$ 个学号：$\left(a,b,c\right)\mapsto\left(a,b-4,c-8\right)$}
+
+\result{所以符合条件的选法与从 $22$ 个数中取 $3$ 个数的组合一一对应，选法数为 $\mathrm C_{22}^3=1540$．}
+
+\method{解法二（分类讨论）}固定 $b$，$a$ 可取 $1,2,\cdots,b-5$，有 $b-5$ 种；$c$ 可取 $b+5,\cdots,30$，有 $26-b$ 种；须 $6\leq b\leq25$．
+
+由分步乘法与分类加法计数原理，选法数为
+$$
+\sum_{b=6}^{25}\left(b-5\right)\left(26-b\right)=\sum_{j=1}^{20}j\left(21-j\right)=21\times\frac{20\times21}2-\frac{20\times21\times41}6=4410-2870=1540 .
+$$
+
+\result{所以选法数为 $1540$．}
+\end{solution}
+
+\begin{remark}
+解法一的平移将“两两之差不小于 $5$”化为“两两不同”，可推广为：从 $1,2,\cdots,n$ 中取 $m$ 个数，使任意两数之差的绝对值不小于 $d$，取法数为 $\mathrm C_{n-\left(m-1\right)\left(d-1\right)}^m$．
+
+$d=2$ 时为“所取的数两两不相邻”，取法数 $\mathrm C_{n-m+1}^m$ 与插空法的结果一致．
+\end{remark}
+
+\section{分组与分配}
+
+\begin{conclusion}[分组与分配]\label{c19:group}
+\begin{points}
+\item 不同元素分给不同对象且每个对象至少一个：先分组，再将各组分配给各对象；分组时按组合数之积计数；对每一个数 $s$，若恰有 $r$ 个组（$r\geq2$）各含 $s$ 个元素，则再除以 $\mathrm P_r^r$．例如 $6$ 个不同元素分为 $2,2,1,1$ 个元素的四组，方法数为 $\dfrac{\mathrm C_6^2\mathrm C_4^2\mathrm C_2^1\mathrm C_1^1}{\mathrm P_2^2\mathrm P_2^2}=45$．
+\item \term{隔板法}：将 $n$ 个相同元素分给 $k$ 个不同对象，每个对象至少一个元素的方法数为 $\mathrm C_{n-1}^{k-1}$（$n\geq k$）；允许对象分不到元素时，方法数为 $\mathrm C_{n+k-1}^{k-1}$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigStarsBars}{$7$ 个相同元素的 $6$ 个间隙中放入 $2$ 块隔板，分为 $2$、$3$、$2$ 个}
+
+\begin{derivation}
+$n$ 个相同元素排成一列，相邻两元素之间有 $n-1$ 个间隙．
+
+在其中 $k-1$ 个间隙各放一块隔板，元素被分为依次对应 $k$ 个对象的 $k$ 段，每段至少一个；反之每种分法对应唯一的放隔板方式，故方法数为 $\mathrm C_{n-1}^{k-1}$．
+
+允许分不到元素时，先给每个对象补一个元素，化为 $n+k$ 个元素、每个对象至少一个的情形，方法数为 $\mathrm C_{n+k-1}^{k-1}$．
+\end{derivation}
+
+\begin{explanation}
+按元素是否相同、对象能否为空选择方法：
+\begin{points}
+\item 不同元素分给 $k$ 个不同对象、允许为空：每个元素独立选择对象，方法数为 $k^n$；
+\item 不同元素、每个对象至少一个：先由 $n$ 与 $k$ 定出各组的元素个数（如 $5$ 人分到 $4$ 个岗位只能是 $2,1,1,1$），再分组、分配；
+\item 相同元素：只由各对象分得的个数决定，用隔板法；下限先补足，上限用间接法扣除，并检查超出上限的情形能否同时发生（例~\ref{e19:quota} 中两个班都超过 $5$ 个时总数不小于 $14$，不能同时发生）．
+\end{points}
+\end{explanation}
+
+\begin{attention}
+分组时按 $\mathrm C_4^2\mathrm C_2^1\mathrm C_1^1$ 计数（分为 $2,1,1$ 三组），两个单元素组的先后被计入，须除以 $\mathrm P_2^2$；只选出含 $2$ 个元素的一组时，其余元素各成一组，分组已唯一确定，不再相除．
+\end{attention}
+
+\importance{3}
+% 题源ID：L01-MMS1-E07；类别：规范化整理；精确路径：素材/2021一模/114-2021嘉定一模.pdf；题号：T10；范围：删去“（结果用数值表示）”，其余不变．
+\begin{example}[2021嘉定一模·T10][40mm]
+\label{e19:post}甲和乙等五名志愿者参加进博会 $A$、$B$、$C$、$D$ 四个不同的岗位服务，每人一个岗位，每个岗位至少一人，且甲和乙不在同一岗位服务，则共有\blank{$216$}种不同的参加方法．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:group}（先分组再分配）、结论~\ref{c19:special}（特殊元素优先、间接法）．解法一：先分组再分配，间接法；解法二：特殊元素优先（先安排甲、乙），再按同岗位的两人分类．
+\end{approach}
+
+\begin{solution}
+$5$ 人分到 $4$ 个岗位，每个岗位至少一人，故恰有一个岗位有 $2$ 人，其余岗位各 $1$ 人．
+
+\method{解法一（先分组再分配）}选出同岗位的 $2$ 人，有 $\mathrm C_5^2=10$ 种分组；$4$ 组分到 $4$ 个岗位，有 $\mathrm P_4^4=24$ 种．
+
+由分步乘法计数原理，不加限制时有 $10\times24=240$ 种．
+
+甲、乙同组的分组只有 $1$ 种，对应 $24$ 种．
+
+\result{由间接法，共有 $240-24=216$ 种．}
+
+\method{解法二（特殊元素优先）}先安排甲、乙到不同岗位，有 $\mathrm P_4^2=12$ 种．
+
+此时有两个岗位无人，其余三人须使这两个岗位都有人，按同岗位的两人分类．
+\begin{labelled}
+\item[（i）]三人中一人与甲或乙同岗位，另两人分别到两个空岗位：选人有 $3$ 种，选甲或乙有 $2$ 种，另两人有 $\mathrm P_2^2=2$ 种，共 $12$ 种．
+\item[（ii）]三人中两人同到一个空岗位，另一人到另一个空岗位：选两人有 $\mathrm C_3^2=3$ 种，分到两个空岗位有 $\mathrm P_2^2=2$ 种，共 $6$ 种．
+\end{labelled}
+
+\result{由分类加法与分步乘法计数原理，共有 $12\times\left(12+6\right)=216$ 种．}
+\end{solution}
+
+\begin{remark}
+若先给每个岗位各派一人，再派余下一人，同岗位的两人被以两种先后顺序计入，同一方案被计算两次．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS1-E08；类别：原创；精确路径：—；题号：—；范围：相同元素分配的隔板法、上限条件的间接法与按两组之和分类．
+\begin{example}[][45mm]
+\label{e19:quota}将 $12$ 个相同的志愿者名额全部分给编号为 $1$、$2$、$3$、$4$ 的四个班级，每个班级至少分得 $1$ 个、至多分得 $5$ 个名额，则不同的分配方法共有\blank{$85$}种．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:group}（隔板法）、结论~\ref{c19:special}（间接法）．解法一：隔板法与间接法（扣除超出上限的情形）；解法二：换元法，按前两个班级的名额和分类，分类加法与分步乘法计数原理．
+\end{approach}
+
+\begin{solution}
+设第 $i$ 个班级分得 $x_i$ 个名额，所求为方程 $x_1+x_2+x_3+x_4=12$ 满足 $1\leq x_i\leq5$（$i=1,2,3,4$）的整数解的个数．
+
+\method{解法一（隔板法与间接法）}由\mbox{结论~\ref{c19:group}（2）}，满足各 $x_i\geq1$ 的解有 $\mathrm C_{11}^3=165$ 个．
+
+记 $x_i\geq6$ 的解构成集合 $A_i$．
+
+$x_1\geq6$ 时，令 $y_1=x_1-5\geq1$，则 $y_1+x_2+x_3+x_4=7$，正整数解有 $\mathrm C_6^3=20$ 个，即 $\mathrm{card}\left(A_1\right)=20$；同样 $\mathrm{card}\left(A_i\right)=20$．
+
+两个变量都不小于 $6$ 时，四数之和不小于 $6+6+1+1=14>12$，故 $A_i\cap A_j=\varnothing$（$i\neq j$）．
+
+\result{由间接法，所求方法数为 $165-4\times20=85$．}
+
+\method{解法二（换元法）}令 $u_i=x_i-1$，则 $0\leq u_i\leq4$，$u_1+u_2+u_3+u_4=8$．
+
+记 $N\left(s\right)$ 为满足 $u_1+u_2=s$，$0\leq u_1,u_2\leq4$ 的有序组个数，则 $s=0,1,\cdots,8$ 时 $N\left(s\right)$ 依次为 $1,2,3,4,5,4,3,2,1$，且 $N\left(8-s\right)=N\left(s\right)$．
+
+由分步乘法与分类加法计数原理，所求方法数为
+$$
+\sum_{s=0}^8N\left(s\right)N\left(8-s\right)=1^2+2^2+3^2+4^2+5^2+4^2+3^2+2^2+1^2=85 .
+$$
+
+\result{所以不同的分配方法数为 $85$．}
+\end{solution}
+
+
+\section{二项展开式的通项}
+
+\begin{conclusion}[二项式定理]\label{c19:bin}
+对正整数 $n$，
+$$
+\left(a+b\right)^n=\mathrm C_n^0a^n+\mathrm C_n^1a^{n-1}b+\cdots+\mathrm C_n^ra^{n-r}b^r+\cdots+\mathrm C_n^nb^n .
+$$
+\term{通项} $T_{r+1}=\mathrm C_n^ra^{n-r}b^r$（$r=0,1,\cdots,n$）是展开式的第 $r+1$ 项，$\mathrm C_n^r$ 是该项的\term{二项式系数}．
+\end{conclusion}
+
+\begin{conclusion}[求展开式中的特定项]\label{c19:term}
+\begin{points}
+\item 写出通项并化简字母的指数，由指数满足的条件列方程或不等式求 $r$，$r$ 须为 $0,1,\cdots,n$ 中的整数．
+\item 几个多项式之积或三项式的乘方：从每个因式中各取一项相乘，按所得项的类型分类，由分步乘法与分类加法计数原理求和．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+$\left(a+b\right)^n$ 是 $n$ 个因式 $a+b$ 之积，展开时从每个因式中取 $a$ 或 $b$ 相乘．
+
+得到 $a^{n-r}b^r$ 须在 $n$ 个因式中选 $r$ 个取 $b$，其余取 $a$，有 $\mathrm C_n^r$ 种取法．
+
+由分类加法计数原理合并同类项，$a^{n-r}b^r$ 的系数为 $\mathrm C_n^r$．
+\end{derivation}
+
+\begin{attention}
+二项式系数 $\mathrm C_n^r$ 与项的系数不同，后者含 $a$、$b$ 中的常数因数与符号；题目问“第几项”时答 $r+1$．
+
+由指数条件解出的 $r$ 须为 $0,1,\cdots,n$ 中的整数，计数时逐个写出：例~\ref{e19:jingan} 中 $n=27$，由 $r>\dfrac{81}5$ 得 $r=17,18,\cdots,27$，共 $11$ 项，选项 D 的 $12$ 项多计了一项．
+
+有理项要求 $x$ 的指数为整数，常数项要求指数为 $0$；指数含分数时先通分，再由整除条件确定 $r$．
+\end{attention}
+
+\importance{3}
+% 题源ID：L01-MMS1-E09；类别：规范化整理；精确路径：素材/2023一模/152-2023静安一模.pdf；题号：T15；范围：原卷选项 A 中 x 的指数印为 14/8，据通项与原卷答案 D 订正为 14/3；其余条件与选项不变．
+\begin{example}[2023静安一模·T15][40mm]
+\label{e19:jingan}在 $\left(3x+x^{-\frac23}\right)^n$ 的二项展开式中，$\mathrm C_n^r3^{n-r}x^{n-\frac{5r}3}$ 称为二项展开式的第 $r+1$ 项，其中 $r=0,1,2,\cdots,n$．下列关于 $\left(3x+x^{-\frac23}\right)^n$ 的命题中，不正确的一项是\choice{$\mathrm D$}
+\begin{choices}(1)
+\task 若 $n=8$，则二项展开式中系数最大的项是 $\mathrm C_8^23^6x^{\frac{14}3}$
+\task 已知 $x>0$，若 $n=9$，则二项展开式中第 $2$ 项不大于第 $3$ 项的实数 $x$ 的取值范围是 $0<x\leq\left(\dfrac43\right)^{\frac35}$
+\task 若 $n=10$，则二项展开式中的常数项是 $\mathrm C_{10}^43^4$
+\task 若 $n=27$，则二项展开式中 $x$ 的幂指数是负数的项一共有 $12$ 项
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:bin}（通项公式）、\mbox{结论~\ref{c19:term}（1）}；逐项判断：A 项比较相邻系数之比与 $1$ 的大小，B 项解关于 $x$ 的不等式，C、D 项由 $x$ 的指数列关于 $r$ 的方程或不等式．
+\end{approach}
+
+\begin{solution}
+由二项式定理，$T_{r+1}=\mathrm C_n^r\left(3x\right)^{n-r}\left(x^{-\frac23}\right)^r=\mathrm C_n^r3^{n-r}x^{n-\frac{5r}3}$，第 $r+1$ 项的系数为 $c_r=\mathrm C_n^r3^{n-r}>0$．
+\begin{labelled}
+\item[A：]$n=8$ 时，由组合数公式，$\dfrac{c_{r+1}}{c_r}=\dfrac{8-r}{3\left(r+1\right)}$，$\dfrac{c_{r+1}}{c_r}>1\iff r<\dfrac54$．
+
+故 $c_0<c_1<c_2$，$c_2>c_3>\cdots>c_8$，系数最大的项为 $T_3=\mathrm C_8^23^6x^{8-\frac{10}3}=\mathrm C_8^23^6x^{\frac{14}3}$，正确．
+\item[B：]$n=9$ 时，$T_2=\mathrm C_9^13^8x^{\frac{22}3}=3^{10}x^{\frac{22}3}$，$T_3=\mathrm C_9^23^7x^{\frac{17}3}=4\times3^9x^{\frac{17}3}$．
+
+$x>0$ 时，两边除以 $3^9x^{\frac{17}3}$，$T_2\leq T_3\iff3x^{\frac53}\leq4\iff0<x\leq\left(\dfrac43\right)^{\frac35}$，正确．
+\item[C：]$n=10$ 时，由 $10-\dfrac{5r}3=0$ 得 $r=6$，由组合数的性质，常数项为 $\mathrm C_{10}^63^4=\mathrm C_{10}^43^4$，正确．
+\item[D：]$n=27$ 时，$27-\dfrac{5r}3<0\iff r>\dfrac{81}5$，$r=17,18,\cdots,27$，共 $11$ 项，不正确．
+\end{labelled}
+
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+
+\importance{2}
+% 题源ID：L01-MMS1-E10；类别：原创；精确路径：—；题号：—；范围：三项式乘方中特定项的系数，计数原理与二项式定理两种算法．
+\begin{example}[][40mm]
+$\left(x^2-x+2\right)^5$ 的展开式中 $x^3$ 的系数为\blank{$-200$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c19:term}（2）}、结论~\ref{c19:bin}（通项公式）．解法一：计数原理（分步乘法与分类加法计数原理，按各因式所取的项分类）；解法二：二项式定理（将三项式分为两组，两次使用通项公式）．
+\end{approach}
+
+\begin{solution}
+\method{解法一（计数原理）}展开式的每一项由 $5$ 个因式 $x^2-x+2$ 中各取一项相乘得到．
+
+设取 $x^2$、$-x$、$2$ 的因式个数分别为 $i$、$j$、$k$，则 $i+j+k=5$，$2i+j=3$，得 $\left(i,j,k\right)=\left(0,3,2\right)$ 或 $\left(1,1,3\right)$．
+\begin{branches}
+\item[$\left(i,j,k\right)=\left(0,3,2\right)$ 时：]从 $5$ 个因式中选 $3$ 个取 $-x$，其余取 $2$，有 $\mathrm C_5^3=10$ 种，所得项之和为 $10\times\left(-x\right)^3\times2^2=-40x^3$．
+\item[$\left(i,j,k\right)=\left(1,1,3\right)$ 时：]选 $1$ 个因式取 $x^2$，再从其余 $4$ 个中选 $1$ 个取 $-x$，有 $\mathrm C_5^1\mathrm C_4^1=20$ 种，所得项之和为 $20\times x^2\times\left(-x\right)\times2^3=-160x^3$．
+\end{branches}
+
+\result{由分类加法计数原理，$x^3$ 的系数为 $-40-160=-200$．}
+
+\method{解法二（二项式定理）}$\left(x^2-x+2\right)^5=\left[\left(x^2-x\right)+2\right]^5$ 的通项为 $\mathrm C_5^k\left(x^2-x\right)^k2^{5-k}$．
+
+$\left(x^2-x\right)^k=x^k\left(x-1\right)^k$ 中各项的次数在 $k$ 与 $2k$ 之间，含 $x^3$ 须 $k\leq3\leq2k$，即 $k=2$ 或 $k=3$．
+
+\begin{branches}
+\item[$k=2$ 时：]$x^2\left(x-1\right)^2$ 中 $x^3$ 的系数为 $\left(x-1\right)^2$ 中 $x$ 的系数 $-2$，贡献 $\mathrm C_5^2\times2^3\times\left(-2\right)=-160$；
+\item[$k=3$ 时：]$x^3\left(x-1\right)^3$ 中 $x^3$ 的系数为 $\left(x-1\right)^3$ 的常数项 $-1$，贡献 $\mathrm C_5^3\times2^2\times\left(-1\right)=-40$．
+\end{branches}
+
+\result{所以 $x^3$ 的系数为 $-160-40=-200$．}
+\end{solution}
+
+\begin{remark}
+解法一不限因式的个数与项数，也适用于不同多项式之积；解法二只适用于可分为两组的多项式的乘方．
+\end{remark}
+
+\section{二项式系数的性质与赋值法}
+
+\begin{conclusion}[二项式系数的性质]\label{c19:prop}
+\begin{points}
+\item $\mathrm C_n^r=\mathrm C_n^{n-r}$；$n$ 为偶数时，中间一项的二项式系数 $\mathrm C_n^{n/2}$ 最大；$n$ 为奇数时，中间两项的二项式系数 $\mathrm C_n^{\left(n-1\right)/2}=\mathrm C_n^{\left(n+1\right)/2}$ 最大．
+\item $\mathrm C_n^0+\mathrm C_n^1+\cdots+\mathrm C_n^n=2^n$；$\mathrm C_n^0+\mathrm C_n^2+\mathrm C_n^4+\cdots=\mathrm C_n^1+\mathrm C_n^3+\mathrm C_n^5+\cdots=2^{n-1}$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[赋值法与系数最大项]\label{c19:value}
+\begin{points}
+\item 若 $f\left(x\right)=a_0+a_1x+\cdots+a_nx^n$，则 $a_0=f\left(0\right)$，$a_0+a_1+\cdots+a_n=f\left(1\right)$，$a_0+a_2+a_4+\cdots=\dfrac{f\left(1\right)+f\left(-1\right)}2$，$a_1+a_3+a_5+\cdots=\dfrac{f\left(1\right)-f\left(-1\right)}2$．
+\item 设展开式第 $r+1$ 项的系数为 $c_r$．各 $c_r$ 都为正数时，由 $c_r\geq c_{r-1}$ 且 $c_r\geq c_{r+1}$ 求系数最大的项；各项系数正负相间时，先按符号分类，再比较绝对值．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+在 $\left(1+x\right)^n=\mathrm C_n^0+\mathrm C_n^1x+\cdots+\mathrm C_n^nx^n$ 中分别令 $x=1$、$x=-1$，得 $\sum\limits_{r=0}^n\mathrm C_n^r=2^n$，$\sum\limits_{r=0}^n\left(-1\right)^r\mathrm C_n^r=0$，两式相加、相减得（2）．
+
+由 $\dfrac{\mathrm C_n^{r+1}}{\mathrm C_n^r}=\dfrac{n-r}{r+1}>1\iff r<\dfrac{n-1}2$，二项式系数先增后减，得（1）．
+\end{derivation}
+
+\begin{explanation}
+赋值时取使各幂的值为 $0$、$1$、$-1$ 的 $x$：展开式按 $x-1$ 的幂写成 $a_0+a_1\left(x-1\right)+\cdots+a_n\left(x-1\right)^n$ 时，令 $x=1$ 得 $a_0$，令 $x=2$ 得各系数之和，令 $x=0$ 得 $a_0-a_1+a_2-\cdots$．
+
+求 $a_1+2a_2+\cdots+na_n$ 时，两边对 $x$ 求导后令 $x=1$；求 $\left\lvert a_0\right\rvert+\left\lvert a_1\right\rvert+\cdots+\left\lvert a_n\right\rvert$ 时，先确定各系数的符号，如 $\left(1-x\right)^n$ 的系数正负相间，令 $x=-1$ 得 $2^n$．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L01-MMS1-E11；类别：规范化整理；精确路径：素材/2021二模/073-2021奉贤二模.pdf；题号：T10；范围：“假如”改为“若”，其余不变．
+\begin{example}[2021奉贤二模·T10][45mm]
+若 $\left(x-\dfrac1x\right)^n$ 的二项展开式中 $x^3$ 项的系数是 $-84$，则 $\left(x-\dfrac1x\right)^n$ 二项展开式中系数最小的项是\blank{$-\dfrac{126}x$}．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:bin}（通项公式）、\mbox{结论~\ref{c19:value}（2）}；由 $x^3$ 项的系数求 $n$．解法一：分类讨论（按系数的符号分类），比较各负系数；解法二：二项式系数的性质（\mbox{结论~\ref{c19:prop}（1）}）．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$x^3$ 项的系数 $-84$ 为负，通项为 $\left(-1\right)^r\mathrm C_n^rx^{n-2r}$}{$r$ 为奇数，$n=2r+3$；展开 $\mathrm C_{2r+3}^r=84$ 所得方程的次数随 $r$ 变化，改由 $\mathrm C_{2r+3}^r$ 关于 $r$ 递增与 $\mathrm C_9^3=84$ 得 $n=9$．}
+
+\map{系数最小的项\from\casesplit{系数的符号}{\when{$r$ 为偶数}{系数为正，不是最小}\\\when{$r$ 为奇数}{系数为 $-\mathrm C_9^r$\so{}取 $\mathrm C_9^r$ 最大的奇数 $r=5$}}}
+
+系数正负相间，相邻两项系数之比为负，不宜用作比的方法判定最大、最小．
+\end{thinkmap}
+
+\begin{solution}
+由二项式定理，通项 $T_{r+1}=\mathrm C_n^rx^{n-r}\left(-\dfrac1x\right)^r=\left(-1\right)^r\mathrm C_n^rx^{n-2r}$（$r=0,1,\cdots,n$）．
+
+$x^3$ 项满足 $n-2r=3$，系数 $\left(-1\right)^r\mathrm C_n^r=-84$，故 $r$ 为奇数，$n=2r+3$，$\mathrm C_{2r+3}^r=84$．
+
+由组合数公式，
+$$
+\frac{\mathrm C_{2r+5}^{r+1}}{\mathrm C_{2r+3}^r}=\frac{\left(2r+5\right)\left(2r+4\right)}{\left(r+1\right)\left(r+4\right)}>1 ,
+$$
+$\mathrm C_{2r+3}^r$ 随 $r$ 增大而严格增大，又 $\mathrm C_9^3=84$，故 $r=3$，$n=9$．
+
+\method{解法一（分类讨论）}第 $r+1$ 项的系数为 $\left(-1\right)^r\mathrm C_9^r$，$r$ 为偶数时为正，$r$ 为奇数时为负．
+
+\result{$r=1,3,5,7,9$ 时系数依次为 $-9$、$-84$、$-126$、$-36$、$-1$，最小为 $-126$（$r=5$）．}
+
+\method{解法二（二项式系数的性质）}$n=9$ 为奇数，由\mbox{结论~\ref{c19:prop}（1）}，二项式系数的最大值为 $\mathrm C_9^4=\mathrm C_9^5=126$．
+
+\result{各项系数的绝对值都不超过 $126$，而 $r=5$ 时系数为 $-\mathrm C_9^5=-126$，故系数的最小值为 $-126$．}
+
+\result{系数最小的项为 $T_6=-\mathrm C_9^5x^{9-10}=-\dfrac{126}x$．}
+\end{solution}
+
+\begin{remark}
+系数正负相间时，系数最小的项是负项中二项式系数最大的一项．
+
+$r=4$ 的项系数为 $126$，是系数最大的项．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS1-E12；类别：原题；精确路径：素材/2022一模/128-2022普陀一模.pdf；题号：T9；范围：保留原题，仅统一符号和排版．
+\begin{example}[2022普陀一模·T9][40mm]
+设非空集合 $Q\subseteq M$，当 $Q$ 中所有元素和为偶数时（集合为单元素时和为元素本身），称 $Q$ 是 $M$ 的偶子集．若集合 $M=\left\{1,2,3,4,5,6,7\right\}$，则其偶子集 $Q$ 的个数为\blank{$63$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c19:prop}（2）}、结论~\ref{c19:two}（分步乘法计数原理）．解法一：分步计数（先取奇数、再取偶数），取偶数个奇数用二项式系数的性质；解法二：一一对应（添上或去掉 $1$，元素和为偶数与为奇数的子集对应）．
+\end{approach}
+
+\begin{solution}
+\method{解法一（分步计数）}$M$ 中的奇数为 $1$、$3$、$5$、$7$，偶数为 $2$、$4$、$6$．
+
+$M$ 的子集中元素和为偶数，当且仅当该子集含偶数个奇数．
+
+从 $4$ 个奇数中取偶数个，由\mbox{结论~\ref{c19:prop}（2）}，有 $\mathrm C_4^0+\mathrm C_4^2+\mathrm C_4^4=2^3=8$ 种；从 $3$ 个偶数中任取若干个，有 $2^3=8$ 种．
+
+\result{由分步乘法计数原理，元素和为偶数的子集（含空集）有 $64$ 个，去掉空集，偶子集有 $63$ 个．}
+
+\method{解法二（一一对应）}对 $M$ 的子集 $X$，令 $\varphi\left(X\right)$ 为：$1\in X$ 时去掉 $1$，$1\notin X$ 时添上 $1$．
+
+$X$ 与 $\varphi\left(X\right)$ 的元素和相差 $1$，奇偶性相反，且 $\varphi\left(\varphi\left(X\right)\right)=X$，故 $\varphi$ 是元素和为偶数的子集与元素和为奇数的子集之间的一一对应．
+
+\result{$M$ 的子集共 $2^7=128$ 个，元素和为偶数的有 $64$ 个（含空集），偶子集有 $63$ 个．}
+\end{solution}
+
+\begin{remark}
+空集的元素和按 $0$ 计为偶数，题设要求 $Q$ 非空，两种解法都须扣除空集．
+\end{remark}
+
+\section{综合运用}
+
+\importance{3}
+% 题源ID：L01-MMS1-E13；类别：原题；精确路径：素材/2021二模/074-2021嘉定二模.pdf；题号：T9；范围：保留原题，仅统一符号和排版．
+\begin{example}[2021嘉定二模·T9][40mm]
+将 $\left(x+\dfrac1{\sqrt x}\right)^7$ 的二项展开式的各项重新随机排列，则有理项互不相邻的概率为\blank{$\dfrac1{14}$}．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:bin}（通项公式）、结论~\ref{c19:special}（插空法）；由通项确定有理项，古典概型．解法一：排列计数（以全部排列为样本空间，插空法）；解法二：组合计数（以有理项所占的位置为样本空间，组合与插空法）．
+\end{approach}
+
+\begin{thinkmap}
+\cue{题设：展开式的 $8$ 项随机排列，要求有理项互不相邻}{古典概型与插空法；先由通项 $\mathrm C_7^rx^{7-\frac{3r}2}$ 确定有理项为 $r$ 取偶数的 $4$ 项．}
+
+\map{\goal{目标：有理项互不相邻的概率}\from\paths{\ok{解法一：样本空间为全部排列，$\frac{\mathrm P_4^4\mathrm P_5^4}{\mathrm P_8^8}$}\\[2pt]\ok{解法二：只计有理项的位置，$\frac{\mathrm C_5^4}{\mathrm C_8^4}$}\\[2pt]\no{间接法}{须按相邻的对数分类}}}
+\end{thinkmap}
+
+\begin{solution}
+由二项式定理，$T_{r+1}=\mathrm C_7^rx^{7-r}x^{-\frac r2}=\mathrm C_7^rx^{7-\frac{3r}2}$（$r=0,1,\cdots,7$），展开式共 $8$ 项．
+
+$x$ 的指数为整数当且仅当 $r$ 为偶数，有理项为 $r=0,2,4,6$ 的 $4$ 项，其余 $4$ 项不是有理项．
+
+\method{解法一（排列计数）}$8$ 项互不相同，全部排列有 $\mathrm P_8^8$ 种，每种排列等可能．
+
+有理项互不相邻：先排其余 $4$ 项，有 $\mathrm P_4^4$ 种，形成 $5$ 个空位，再将 $4$ 个有理项插入其中 $4$ 个不同的空位，有 $\mathrm P_5^4$ 种．
+
+所求概率为
+$$
+P=\frac{\mathrm P_4^4\mathrm P_5^4}{\mathrm P_8^8}=\frac{24\times120}{40320}=\frac1{14} .
+$$
+
+\result{所以有理项互不相邻的概率为 $\dfrac1{14}$．}
+
+\method{解法二（组合计数）}有理项所占的 $4$ 个位置有 $\mathrm C_8^4=70$ 种等可能的取法．
+
+由插空法，$4$ 个两两不相邻的位置等价于在其余 $4$ 个位置形成的 $5$ 个空位中选 $4$ 个，有 $\mathrm C_5^4=5$ 种．
+
+\result{所求概率为 $\dfrac5{70}=\dfrac1{14}$．}
+\end{solution}
+
+\begin{remark}
+解法二只关心有理项占据哪些位置，样本空间为 $\mathrm C_8^4$ 个等可能的位置组合，计算量较小．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS1-E14；类别：原题；精确路径：素材/函数专题补充/2023学年进才中学高三上月考原卷.pdf；题号：T12；范围：保留原题，三个条件列为分项．
+\begin{example}[2023学年进才中学高三月考·T12][45mm]
+定义域为集合 $\left\{1,2,3,\cdots,12\right\}$ 上的函数 $f\left(x\right)$ 满足：
+\begin{statements}
+\item $f\left(1\right)=1$；
+\item $\left\lvert f\left(x+1\right)-f\left(x\right)\right\rvert=1$（$x=1,2,\cdots,11$）；
+\item $f\left(1\right)$、$f\left(6\right)$、$f\left(12\right)$ 成等比数列．
+\end{statements}
+这样的不同函数 $f\left(x\right)$ 的个数为\blank{$155$}．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:two}（两个计数原理）、结论~\ref{c19:pc}（组合数）；对应（函数与上升、下降的步骤序列一一对应），按 $f\left(6\right)$ 的值分类，每类中分步选出上升的步．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件②说明 $f$ 每步增加或减少 $1$，$f$ 与 $11$ 步的升降序列一一对应；条件③联系 $f\left(6\right)$ 与 $f\left(12\right)$．
+\xtry 逐个 $x$ 分步确定 $f\left(x\right)$，画树形图计数．
+\xstuck 共 $2^{11}$ 条路径，条件③只能在第 $5$ 步与第 $11$ 步后检验，各步的方法数不固定．
+\xturn 以 $f\left(6\right)$ 为中间量：前 $5$ 步中上升 $k$ 步时 $f\left(6\right)=2k-4$，后 $6$ 步的改变量在 $-6$ 与 $6$ 之间；③化为 $f\left(12\right)=f\left(6\right)^2$，$f\left(6\right)\neq0$．
+\xpath \map{\casesplit{$f\left(6\right)$ 的取值}{\when{$\pm4$、$6$}{$f\left(6\right)^2>f\left(6\right)+6$，不可能}\\\when{$2$}{$f\left(12\right)=4$，$\mathrm C_5^3\mathrm C_6^4=150$ 个}\\\when{$-2$}{$f\left(12\right)=4$，$\mathrm C_5^1\mathrm C_6^6=5$ 个}}\so$155$}
+\xcheck 等比数列的项不为零，$f\left(6\right)=0$ 须排除；若按 $f\left(12\right)$ 分类，有 $12$ 个取值且 $f\left(6\right)$ 仍须另求，以 $f\left(6\right)$ 为依据只有 $5$ 类．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $\varepsilon_x=f\left(x+1\right)-f\left(x\right)\in\left\{1,-1\right\}$（$x=1,2,\cdots,11$）．
+
+由 $f\left(1\right)=1$，$f\left(x\right)$ 与有序组 $\left(\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_{11}\right)$ 一一对应．
+
+设 $\varepsilon_1,\cdots,\varepsilon_5$ 中有 $k$ 个为 $1$，则 $f\left(6\right)=1+k-\left(5-k\right)=2k-4$；设 $\varepsilon_6,\cdots,\varepsilon_{11}$ 中有 $m$ 个为 $1$，则 $f\left(12\right)=f\left(6\right)+2m-6$，故 $f\left(6\right)-6\leq f\left(12\right)\leq f\left(6\right)+6$．
+
+由等比数列的定义，$f\left(6\right)\neq0$，且 $f\left(6\right)^2=f\left(1\right)f\left(12\right)=f\left(12\right)$．
+
+又 $f\left(6\right)=2k-4\in\left\{-4,-2,2,4,6\right\}$．
+
+$f\left(6\right)=\pm4$ 时 $f\left(12\right)=16>f\left(6\right)+6$；$f\left(6\right)=6$ 时 $f\left(12\right)=36>f\left(6\right)+6$；均不可能．
+
+\begin{branches}
+\item[$f\left(6\right)=2$ 时：]$k=3$，$f\left(12\right)=4$，$m=4$：前 $5$ 步中选 $3$ 步上升，后 $6$ 步中选 $4$ 步上升，有 $\mathrm C_5^3\mathrm C_6^4=10\times15=150$ 个．
+\item[$f\left(6\right)=-2$ 时：]$k=1$，$f\left(12\right)=4$，$m=6$：有 $\mathrm C_5^1\mathrm C_6^6=5$ 个．
+\end{branches}
+
+\centerfigure{\FigLatticePath}{$f\left(x\right)$ 的图像为折线，每段上升或下降 $1$}
+
+\result{由分类加法计数原理，满足条件的函数共有 $150+5=155$ 个．}
+\end{solution}
+
+\begin{remark}
+等比数列的各项都不为零，$f\left(6\right)=0$ 的情形须排除．
+\end{remark}

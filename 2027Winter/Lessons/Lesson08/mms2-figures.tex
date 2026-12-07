@@ -1,0 +1,207 @@
+% 第八课图形（MMS2）。坐标由所注方程与数据算出，横纵单位一致；宏名以 \FigB 开头。
+% \aux{...} 中的辅助线、辅助点与标注只在教师版出现。
+
+% 例1（教师版）：q=xv。0<x<40 时 q=x(100-135*3^(-80/x))，q(10)≈999.8，q(20)≈1966.7，q(30)≈2783.7，q(40)=3400；
+% 40≤x≤80 时 q=-7x^2/8+120x，q(40)=3400，顶点 (480/7,28800/7)≈(68.571,4114.29)，q(80)=4000．
+% 作图单位：横轴 1 = 10，纵轴 1 = 1000．
+\newcommand{\FigBTrafficQ}{%
+\begin{tikzpicture}[x=.55cm,y=.62cm]
+\draw[mms/axis] (-.2,0)--(8.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-.2)--(0,4.9) node[above] {$q$};
+\foreach \t in {4,8} \draw[mmsMuted,line width=.4pt] (\t,.07)--(\t,-.07) node[below,text=mmsInk] {$\t0$};
+\draw[mms/guide] (0,4)--(8,4) (8,0)--(8,4);
+\node[left] at (0,4) {$4000$};
+\draw[mms/guide] (0,0)--(4,4);
+\node[above left] at (2.6,2.6) {\scriptsize$q=100x$};
+\draw[mms/curve,domain=.3:4,samples=60] plot (\x,{\x*(100-135*exp(-8/\x*ln(3)))/100});
+\draw[mms/curve2,domain=4:8,samples=40] plot (\x,{(-7/8*\x*\x*100+120*\x*10)/1000});
+\draw[mms/guide] (6.8571,0)--(6.8571,4.1143);
+\node[mms/point] at (6.8571,4.1143) {};
+\node[above] at (6.8571,4.15) {\scriptsize$\left(\frac{480}7,\frac{28800}7\right)$};
+\node[mms/point] at (4,3.4) {};
+\node[below right] at (4,3.4) {\scriptsize$\left(40,3400\right)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例4（教师版）：v=f(t)=2-2cos(10πt)，0≤t≤0.3；最小值 0（t=0,0.2），最大值 4（t=0.1,0.3）．
+% 作图单位：横轴 1 = 0.1 秒，纵轴 1 = 1．
+\newcommand{\FigBSpeedWave}{%
+\begin{tikzpicture}[x=1.3cm,y=.42cm]
+\draw[mms/axis] (-.15,0)--(3.35,0) node[right] {$t$};
+\draw[mms/axis] (0,-.3)--(0,5) node[above] {$v$};
+\draw[mms/curve,domain=0:3,samples=90] plot (\x,{2-2*cos(\x*180)});
+\draw[mms/guide] (0,4)--(3,4) (1,0)--(1,4) (2,0)--(2,.02);
+\foreach \t/\s in {1/0.1,2/0.2,3/0.3} \draw[mmsMuted,line width=.4pt] (\t,.12)--(\t,-.12) node[below,text=mmsInk] {$\s$};
+\node[left] at (0,4) {$4$}; \node[left] at (0,2) {$2$};
+\draw[mmsMuted,line width=.4pt] (.06,2)--(-.06,2);
+\node[mms/point] at (0,0) {}; \node[mms/point] at (1,4) {};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例5：杆长 1，tanα=0.4（α≈21.80°），坡角 θ≈12.5784°，u=(cosθ,sinθ)．A(0,0)，B=3.2u=(3.1232,0.6969)，
+% 杆顶 A_1(0,1)，B_1(3.1232,1.6969)；A 处影端 A_2(-0.4,0)，B 处影端 B_2=B-0.45u=(2.6840,0.5989)．
+% 光线方向 (-0.4,-1)：各光线由 y=1.9 处射出，分别到达 (-0.75,0)、A_2、0.85u、1.55u、2.25u、B_2．
+\newcommand{\FigBShadow}{%
+\begin{tikzpicture}[x=1.12cm,y=1.12cm]
+\foreach \x in {-1.0,-.8,...,3.7} \draw[mmsMuted,line width=.35pt] (\x,0)--(\x-.1,-.1);
+\draw[mms/line] (-1.05,0)--(3.85,0);
+\draw[mms/line] (0,0)--(3.6600,.8167);
+\draw[mms/line,line width=.9pt] (0,0)--(0,1);
+\draw[mms/line,line width=.9pt] (3.1232,.6969)--(3.1232,1.6969);
+\foreach \s/\e in {{(.0100,1.9)}/{(-.75,0)},{(.3600,1.9)}/{(-.4,0)},{(1.5156,1.9)}/{(.8296,.1851)},%
+  {(2.1378,1.9)}/{(1.5128,.3376)},{(2.7600,1.9)}/{(2.1960,.4899)},{(3.3036,2.1484)}/{(2.6840,.5989)}}
+  \draw[mms/guide,-{Stealth[length=1.4mm,width=1mm]}] \s--\e;
+\node[font=\scriptsize] at (1.75,2.08) {平行阳光};
+\draw[mmsAccent,line width=.5pt] (.55,0) arc[start angle=0,end angle=12.578,radius=.55];
+\node at (.82,.09) {\scriptsize$\theta$};
+\node[right,font=\scriptsize] at (0,.62) {杆};
+\node[right,font=\scriptsize] at (3.1232,1.35) {杆};
+\node[below] at (0,-.08) {$A$};
+\node[below right] at (3.1232,.69) {$B$};
+\aux{%
+  \draw[mmsMain,line width=1.3pt] (0,0)--(-.4,0) (3.1232,.6969)--(2.6840,.5989);
+  \node[left] at (0,1.04) {\scriptsize$A_1$};
+  \node[above left] at (-.38,0) {\scriptsize$A_2$};
+  \node[above left] at (3.1232,1.6969) {\scriptsize$B_1$};
+  \node[below] at (2.684,.58) {\scriptsize$B_2$};
+  \draw[mmsAccent,line width=.5pt] (3.1232,1.3969) arc[start angle=-90,end angle=-111.80,radius=.3];
+  \node at (3.04,1.22) {\scriptsize$\alpha$};}
+\end{tikzpicture}}
+
+% 例6：OA=OB=1，A(1,0) 在 O 的正东，B(0,1) 在 O 的正北；∠BOT=x，tan x≈0.137648，x≈7.8374°；
+% 由正弦定理 OT=sin(53°+x)/sin37°≈1.45101，T(OT·sin x,OT·cos x)=(0.19786,1.43746)．
+\newcommand{\FigBLighthouse}{%
+\begin{tikzpicture}[scale=1.45]
+\draw[mms/line] (0,0)--(1,0) (0,0)--(0,1) (0,0)--(.19786,1.43746) (.19786,1.43746)--(1,0) (.19786,1.43746)--(0,1);
+\foreach \p in {(0,0),(1,0),(0,1),(.19786,1.43746)} \node[mms/point] at \p {};
+\node[below left] at (0,0) {$O$}; \node[below right] at (1,0) {$A$};
+\node[left] at (0,1) {$B$}; \node[above] at (.19786,1.43746) {$T$};
+\aux{\draw[mmsAccent,line width=.5pt] (0,.42) arc[start angle=90,end angle=82.16,radius=.42];
+  \node at (.07,.55) {\scriptsize$x$};}
+\end{tikzpicture}}
+
+% 例7：A(0,0)，B(4,0)，AD=1，BC=5/2，CD=3．D 取圆 A 上 105° 处 (-0.25882,0.96593)；
+% C 为圆 B（半径 2.5）与圆 D（半径 3）在上方的交点 (2.54500,2.03297)，AC≈3.2573．C 所在圆弧取 100°—150°（以 B 为中心）．
+\newcommand{\FigBCrank}{%
+\begin{tikzpicture}[scale=.68]
+\draw[mmsMuted,line width=.5pt] (0,0) circle (1);
+\draw[mmsMuted,line width=.5pt] ({4+2.5*cos(100)},{2.5*sin(100)}) arc[start angle=100,end angle=150,radius=2.5];
+\draw[mms/line,line width=.8pt] (0,0)--(-.25882,.96593)--(2.545,2.03297)--(4,0)--cycle;
+\foreach \p in {(0,0),(4,0),(-.25882,.96593),(2.545,2.03297)} \node[mms/point] at \p {};
+\node[below] at (0,0) {$A$}; \node[below] at (4,0) {$B$};
+\node[above left] at (-.25882,.96593) {$D$}; \node[above] at (2.545,2.06) {$C$};
+\aux{\draw[mms/guide] (0,0)--(2.545,2.03297);}
+\end{tikzpicture}}
+
+% 例8：单位 1 = 100 m．O(0,0)，A(-1,0)，B(1,0)，D(-1,-1)，C(1,-1)；θ=42° 时 M(cos42°,sin42°)=(0.74314,0.66913)，
+% N(0.74314,-1)，P(-1,(0.66913-1)/2)=(-1,-0.16543)（P 在 MN 的垂直平分线上）．
+\newcommand{\FigBSemicircle}{%
+\begin{tikzpicture}[scale=1.25]
+\draw[mms/line] (-1,0)--(-1,-1)--(1,-1)--(1,0);
+\draw[mms/line] (1,0) arc[start angle=0,end angle=180,radius=1];
+\draw[mms/line] (-1,0)--(1,0);
+\draw[mms/curve] (-1,-.16543)--(.74314,.66913)--(.74314,-1)--cycle;
+\draw[mms/line] (0,0)--(.74314,.66913);
+\draw[mmsAccent,line width=.5pt] (.28,0) arc[start angle=0,end angle=42,radius=.28];
+\node at (.42,.15) {\scriptsize$\theta$};
+\node[left] at (-1,.04) {$A$}; \node[right] at (1,.04) {$B$}; \node[below] at (0,0) {$O$};
+\node[left] at (-1,-.18) {$P$}; \node[above right] at (.74314,.66913) {$M$};
+\node[below] at (.74314,-1) {$N$}; \node[left] at (-1,-1) {$D$}; \node[right] at (1,-1) {$C$};
+\end{tikzpicture}}
+
+% 例9：单位 1 = 100 米．h=AO=221/√(cot²71.5°+cot²44°-2cot71.5°cot44°cos119°)≈179.241；
+% OB=h·cot71.5°≈59.973，OC=h·cot44°≈185.609．斜二测坐标 (x,y,z)：O(0,0,0)，A(0,0,1.79241)，
+% B(0,-0.59973,0)（OB 沿 y 轴负向，∠ABO 在纸面内），C(-1.62338,0.89985,0)（与 OB 成 119°）．
+\newcommand{\FigBTower}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.25]
+\fill[mms/face] (.75,-1.0,0)--(.75,1.35,0)--(-2.1,1.35,0)--(-2.1,-1.0,0)--cycle;
+\draw[mms/line] (0,0,1.79241)--(0,-.59973,0)--(-1.62338,.89985,0)--cycle;
+\draw[mms/line] (0,0,1.79241)--(0,0,0);
+\draw[mms/line] (0,-.59973,0)--(0,0,0)--(-1.62338,.89985,0);
+\foreach \p in {(0,0,1.79241),(0,0,0),(0,-.59973,0),(-1.62338,.89985,0)} \node[mms/point] at \p {};
+\node[above] at (0,0,1.79241) {$A$}; \node[below right] at (0,0,0) {$O$};
+\node[below left] at (0,-.59973,0) {$B$}; \node[right] at (-1.62338,.89985,0) {$C$};
+\end{tikzpicture}}
+
+% 例10：单位 1 = 20 cm．下底 A(1,-1,0)，B(1,1,0)，C(-1,1,0)，D(-1,-1,0)；上底 A_1(0.5,-0.5,1.5) 等，高 1.5；
+% 以 D 为端点的三条棱被遮挡．教师版：O(0,0,0)，O_1(0,0,1.5)，E(0,1,0)，E_1(0,0.5,1.5)，F(0,0.5,0)．
+% 圆台（另取直观图，水平圆画作短轴为长轴 0.3 倍的椭圆）：下底半径 1，上底半径 0.5，高 1.5；
+% 轮廓线与两椭圆相切于参数角 t≈0.10017 处：(±0.99499,0.03000)、(±0.49749,1.51500)．
+\newcommand{\FigBFrustum}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.02]
+\draw[mms/hidden] (-1,-1,0)--(1,-1,0) (-1,-1,0)--(-1,1,0) (-1,-1,0)--(-.5,-.5,1.5);
+\draw[mms/line] (1,-1,0)--(1,1,0)--(-1,1,0);
+\draw[mms/line] (.5,-.5,1.5)--(.5,.5,1.5)--(-.5,.5,1.5)--(-.5,-.5,1.5)--cycle;
+\draw[mms/line] (1,-1,0)--(.5,-.5,1.5) (1,1,0)--(.5,.5,1.5) (-1,1,0)--(-.5,.5,1.5);
+\node[below left] at (1,-1,0) {$A$}; \node[below right] at (1,1,0) {$B$};
+\node[right] at (-1,1,0) {$C$}; \node[above left] at (-1,-1,0) {$D$};
+\node[left] at (.5,-.5,1.5) {$A_1$}; \node[below left,inner sep=1.5pt] at (.5,.5,1.5) {$B_1$};
+\node[right] at (-.5,.5,1.5) {$C_1$}; \node[above] at (-.5,-.5,1.5) {$D_1$};
+\aux{%
+  \draw[mms/aux] (0,0,0)--(0,0,1.5)--(0,.5,1.5)--(0,1,0)--cycle (0,.5,1.5)--(0,.5,0);
+  \foreach \p in {(0,0,0),(0,0,1.5),(0,1,0),(0,.5,1.5),(0,.5,0)} \node[mms/point] at \p {};
+  \node[left] at (0,0,0) {\scriptsize$O$}; \node[left,inner sep=1pt] at (0,0,1.5) {\scriptsize$O_1$};
+  \node[below right,inner sep=1pt] at (0,1,0) {\scriptsize$E$}; \node[below right,inner sep=1pt] at (0,.5,1.5) {\scriptsize$E_1$};
+  \node[below] at (0,.5,0) {\scriptsize$F$};}
+\node at (0,2.05,.75) {$\Rightarrow$};
+\begin{scope}[x={(1cm,0cm)},y={(0cm,1cm)},shift={(3.35,0)}]
+\draw[mms/line] (.99499,.03) arc[start angle=5.739,end angle=-185.739,x radius=1,y radius=.3];
+\draw[mms/hidden] (.99499,.03) arc[start angle=5.739,end angle=174.261,x radius=1,y radius=.3];
+\draw[mms/line] (0,1.5) ellipse[x radius=.5,y radius=.15];
+\draw[mms/line] (.99499,.03)--(.49749,1.515) (-.99499,.03)--(-.49749,1.515);
+\end{scope}
+\end{tikzpicture}}
+
+% 例11（教师版）：过顶点 V 与底面两个相对顶点的截面；球心 O(0,0)，R=3；h=4 时底面中心 O_1(0,-1)，
+% 底面外接圆半径 r=√(6h-h²)=2√2≈2.82843，截面中的底面顶点 (±2.82843,-1)，V(0,3)，侧棱 l=√(r²+h²)=2√6．
+\newcommand{\FigBPyramidSection}{%
+\begin{tikzpicture}[scale=.42]
+\draw[mms/line] (0,0) circle (3);
+\draw[mms/curve] (0,3)--(-2.82843,-1)--(2.82843,-1)--cycle;
+\draw[mms/aux] (0,3)--(0,-1) (0,0)--(2.82843,-1);
+\foreach \p in {(0,3),(0,0),(0,-1),(2.82843,-1),(-2.82843,-1)} \node[mms/point] at \p {};
+\node[above] at (0,3) {$V$}; \node[left] at (0,.1) {$O$}; \node[below] at (0,-1) {$O_1$};
+\node[right] at (2.82843,-1.05) {$Q$};
+\node[font=\scriptsize] at (1.75,-.18) {$R$};
+\node[font=\scriptsize,right] at (1.45,1.25) {$l$};
+\end{tikzpicture}}
+
+% 例12：壶身轴截面（单位 cm）：壶底中心为原点，壶壁 x=±3.2，壶高 16，油面 y=12.1；
+% 壶嘴最低点 E(3.2,3)，壶嘴与壶壁成 30°，长 13.4，最高点 F(3.2+6.7,3+6.7√3)=(9.9,14.6047)．
+% 教师版：倾斜 θ（tanθ=(67√3-91)/99≈0.25300）后的液面相对壶身为直线 y=12.1+0.253x，过轴上点 M(0,12.1) 与 F，
+% 与两壁交于 (-3.2,11.2904)、(3.2,12.9096)．
+\newcommand{\FigBOilPot}{%
+\begin{tikzpicture}[scale=.17]
+\draw[mms/line] (-3.2,0) rectangle (3.2,16);
+\draw[mms/line] (-3.2,12.1)--(3.2,12.1);
+\draw[mms/line,line width=.9pt] (3.2,3)--(9.9,14.6047);
+\draw[mmsAccent,line width=.5pt] (3.2,5.4) arc[start angle=90,end angle=60,radius=2.4];
+\node at (4.15,6.45) {\tiny$30^\circ$};
+\draw[mmsMuted,line width=.4pt,{Stealth[length=1mm]}-{Stealth[length=1mm]}] (-3.2,-1.4)--(3.2,-1.4);
+\node[below,font=\scriptsize] at (0,-1.5) {$6.4$};
+\draw[mmsMuted,line width=.4pt,{Stealth[length=1mm]}-{Stealth[length=1mm]}] (-4.4,0)--(-4.4,12.1);
+\node[left,font=\scriptsize] at (-4.4,6.05) {$12.1$};
+\draw[mmsMuted,line width=.4pt,{Stealth[length=1mm]}-{Stealth[length=1mm]}] (4.4,0)--(4.4,3);
+\node[right,font=\scriptsize] at (4.4,1.5) {$3$};
+\node[font=\scriptsize,rotate=60] at (7.94,8.0) {$13.4$};
+\aux{%
+  \draw[mms/curve2,dash pattern=on 1mm off .7mm] (-3.2,11.2904)--(9.9,14.6047);
+  \foreach \p in {(0,12.1),(9.9,14.6047),(3.2,3)} \node[mms/point] at \p {};
+  \node[above,font=\scriptsize] at (-.3,12.3) {$M$}; \node[above,font=\scriptsize] at (9.9,14.8) {$F$};
+  \node[left,font=\scriptsize] at (3.2,3) {$E$};}
+\end{tikzpicture}}
+
+% 例13（教师版）：容器轴截面为 8×9 的矩形（单位 cm，左下角 (-4,0)）；r=5/2 时两球心 O_1(-1.5,2.5)、O_2(1.5,6.5)，
+% 球心可取的位置构成 3×4 的矩形（虚线），O_1O_2=√(3²+4²)=5=2r，两球相切．
+\newcommand{\FigBTwoBalls}{%
+\begin{tikzpicture}[scale=.3]
+\draw[mms/line] (-4,0) rectangle (4,9);
+\draw[mms/aux] (-1.5,2.5) rectangle (1.5,6.5);
+\draw[mms/curve] (-1.5,2.5) circle (2.5);
+\draw[mms/curve2] (1.5,6.5) circle (2.5);
+\draw[mms/line] (-1.5,2.5)--(1.5,6.5);
+\foreach \p in {(-1.5,2.5),(1.5,6.5),(0,4.5)} \node[mms/point] at \p {};
+\node[below,font=\scriptsize] at (-1.5,2.4) {$O_1$}; \node[above,font=\scriptsize] at (1.5,6.6) {$O_2$};
+\node[right,font=\scriptsize] at (0,4.3) {$T$};
+\node[below,font=\scriptsize] at (0,0) {$8$}; \node[right,font=\scriptsize] at (4,4.5) {$9$};
+\end{tikzpicture}}

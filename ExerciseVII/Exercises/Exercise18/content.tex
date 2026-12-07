@@ -1,0 +1,257 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 18：椭圆是压扁的圆（对应 2026Fall 第九课“中点弦与点差法”、第十四课“曲线上点的设法”的上海卷考点）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{18}
+\label{ex:18}
+
+对应秋季讲义第九课的中点弦、第十四课的椭圆上点的设法，处理椭圆中的面积与中点问题．核心方法：椭圆是圆经伸缩变换的像，伸缩变换保持共线、中点与面积之比，不保持长度与垂直，这类问题可以先在圆中解决再变回椭圆；写成坐标，即将椭圆上的点设为 $\left(a\cos\alpha,b\sin\alpha\right)$．
+
+\begin{definition}[直线的斜率]\label{def:ev18:slope}%
+  设 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$ 是直线 $l$ 上的两个不同点．若 $x_1\neq x_2$，称 $\dfrac{y_2-y_1}{x_2-x_1}$ 为 $l$ 的斜率，记为 $k_l$ 或 $k_{AB}$；若 $x_1=x_2$，称 $l$ 的斜率不存在．由公理~\ref{ax:ev16:coordinates}（3），$l$ 上任意两个不同点的坐标之差都是 $\left(x_2-x_1,y_2-y_1\right)$ 的非零倍数，所以斜率与 $A,B$ 的选取无关．
+\end{definition}
+
+\begin{definition}[伸缩变换]\label{def:ev18:stretch}%
+  \sidefigure[3.6cm]{\EVFigXVIStretch}{%
+  将平面内的点与它的坐标视为同一对象（定义~\ref{def:analytic:cartesian-plane}）．设 $\lambda>0$，映射 $\varphi_\lambda\colon\R^2\to\R^2$，$\left(x,y\right)\mapsto\left(x,\lambda y\right)$（定义~\ref{def:foundation:maps}）称为系数为 $\lambda$ 的伸缩变换．点 $P$ 的像 $\varphi_\lambda\left(P\right)$ 也记为 $P'$，图形（点集）$\Gamma$ 的像记为 $\varphi_\lambda\left(\Gamma\right)$\mbox{（如图~\ref{fig:ev18:stretch}）}．对任意点 $P$，$\varphi_{1/\lambda}\left(\varphi_\lambda\left(P\right)\right)=\varphi_\lambda\left(\varphi_{1/\lambda}\left(P\right)\right)=P$，$\varphi_\lambda$ 与 $\varphi_{1/\lambda}$ 互为逆映射，都是一一对应．}
+\end{definition}
+
+
+% 题源ID：EVII-18-E01；类别：原创；数学来源：高中常见的椭圆内接四边形面积最值问题；精确路径：Exercises/Exercise18/content.tex；题号：例1；范围：椭圆上的点设为单位圆上的点经伸缩所得，四边形面积化为 sinα+cosα，求最大值与取到的位置．教学功能：示范在圆中预测、以 (acosα,bsinα) 计算的方法，并指出伸缩变换不保持角平分线，支撑第1、2题．
+\begin{example}[][0pt][{\begin{minipage}[t]{3.8cm}\EVFigXVIExArea\end{minipage}}]
+%
+已知椭圆 $\dfrac{x^2}4+y^2=1$，$A\left(2,0\right)$，$B\left(0,1\right)$，点 $P$ 在椭圆上且在第一象限，$O$ 为原点．求四边形 $OAPB$ 面积的最大值，以及取到最大值时 $P$ 的坐标\mbox{（如图~\ref{fig:ev18:ex-area}）}．
+\end{example}
+\begin{analysis}
+椭圆是圆 $x^2+y^2=4$ 在 $\varphi_{1/2}$ 下的像（定义~\ref{def:ev18:stretch}），$P$、$B$ 分别是圆上点 $P_0$、$B_0\left(0,2\right)$ 的像．$\triangle OAP$ 与 $\triangle OAP_0$ 同以 $OA$ 为底，高为纵坐标，减半；$\triangle OPB$ 与 $\triangle OP_0B_0$ 的高同为横坐标，底 $OB=\dfrac12OB_0$；所以两个三角形的面积都是圆中对应面积的一半．
+
+在圆中，四边形 $OAP_0B_0$ 的面积在弧的中点处最大，变回椭圆，最大值在它的像处取到．计算时将 $P$ 设为圆上点 $\left(2\cos\alpha,2\sin\alpha\right)$ 的像 $\left(2\cos\alpha,\sin\alpha\right)$．
+
+取直线 $y=x$ 与椭圆的交点是常见的错误：伸缩变换保持面积之比，不保持角平分线．
+\end{analysis}
+\begin{solution}
+设 $P\left(x,y\right)$，$x>0$，$y>0$．点 $\left(\dfrac x2,y\right)$ 在单位圆上，由公理~\ref{ax:ev14:circle}（4），存在 $\alpha$ 使 $x=2\cos\alpha$，$y=\sin\alpha$，且 $\cos\alpha>0$，$\sin\alpha>0$．
+
+对角线 $OP$ 将四边形 $OAPB$ 分为 $\triangle OAP$ 与 $\triangle OPB$，它们的高分别为 $y$、$x$，故面积 $S=\dfrac12\cdot OA\cdot y+\dfrac12\cdot OB\cdot x=\sin\alpha+\cos\alpha>0$．
+
+由定理~\ref{thm:ev14:sum}（1）与定理~\ref{thm:ev01:square}，$\left(\sin\alpha+\cos\alpha\right)^2=2-\left(\sin\alpha-\cos\alpha\right)^2\leq2$，由定理~\ref{thm:ev01:square-order}，$S\leq\sqrt2$，等号当且仅当 $\sin\alpha=\cos\alpha$，即 $\sin\alpha=\cos\alpha=\dfrac{\sqrt2}2$．所以面积的最大值为 $\sqrt2$，此时 $P\left(\sqrt2,\dfrac{\sqrt2}2\right)$．
+\end{solution}
+
+% 题源ID：EVII-18-E02；类别：原创；数学来源：经典问题（过定点的弦的中点轨迹）；精确路径：Exercises/Exercise18/content.tex；题号：例2；范围：伸缩变换把椭圆变为圆、保持共线与中点，在圆中由垂径定理得到中点在以 OQ 为直径的圆上，变回椭圆，并证明轨迹上每一点都是某条弦的中点．教学功能：示范把椭圆的中点问题化为圆的中点问题，并指出垂直关系只能在圆中使用，支撑第4、5题．
+\begin{example}[][0pt][{\begin{minipage}[t]{3.8cm}\EVFigXVIExMidpoint\end{minipage}}]
+%
+过点 $Q\left(1,0\right)$ 的直线与椭圆 $\dfrac{x^2}4+y^2=1$ 交于 $A$、$B$ 两点．求弦 $AB$ 的中点 $M$ 的轨迹方程\mbox{（如图~\ref{fig:ev18:ex-midpoint}）}．
+\end{example}
+\begin{analysis}
+过定点与中点这两个条件在伸缩变换下保持，圆中弦的中点与圆心的连线垂直于弦（垂径定理），中点的轨迹一步可得．$\varphi_2$ 将椭圆变为圆 $x^2+y^2=4$，在圆中求出轨迹再变回．
+
+伸缩变换不保持垂直，在椭圆中写 $OM\perp AB$ 是错误的．求轨迹须证明两个方向：中点都在所得曲线上，曲线上每一点都是某条弦的中点．
+\end{analysis}
+\begin{solution}
+考虑 $\varphi_2\left(x,y\right)=\left(x,2y\right)$（定义~\ref{def:ev18:stretch}）．点 $\left(x,y\right)$ 在椭圆上当且仅当 $\varphi_2\left(x,y\right)$ 在圆 $C_0$：$x^2+y^2=4$ 上．$\varphi_2$ 不改变 $Q$，且横、纵坐标分别乘以常数，故 $\varphi_2$ 与 $\varphi_{1/2}$ 都保持分点表示 $\overrightarrow{OX}=\left(1-t\right)\overrightarrow{OY}+t\overrightarrow{OZ}$，中点是 $t=\dfrac12$ 的情形．由公理~\ref{ax:ev16:coordinates}（3），$\varphi_2$ 将过 $Q$ 的弦 $AB$ 与它的中点 $M$ 变为 $C_0$ 的过 $Q$ 的弦 $A_0B_0$ 与它的中点 $M_0$，$\varphi_{1/2}$ 将后者变回前者．
+
+设 $M_0\neq O$，$M_0\neq Q$．由垂径定理，$OM_0\perp A_0B_0$，而 $Q$ 在直线 $A_0B_0$ 上，故 $\angle OM_0Q=\dfrac\pi2$，$M_0$ 在以 $OQ$ 为直径的圆 $C_1$：$\left(x-\dfrac12\right)^2+y^2=\dfrac14$ 上；$M_0=O$ 或 $Q$ 时亦然．反之，设 $M_0$ 在 $C_1$ 上．
+\begin{branches}
+  \item[$M_0=Q$ 时：]弦 $x=1$ 的中点为 $Q$；
+  \item[$M_0\neq Q$ 时：]$Q$ 在 $C_0$ 内，直线 $QM_0$ 交 $C_0$ 于两点，由前一方向，所得弦的中点 $N_0$ 在 $C_1$ 上，而直线 $QM_0$ 与 $C_1$ 只有 $Q$、$M_0$ 两个公共点．若 $N_0=Q$，由垂径定理，弦垂直于 $OQ$，直线 $QM_0$ 即 $x=1$，它与 $C_1$ 只交于 $Q$，矛盾，故 $N_0=M_0$．
+\end{branches}
+
+所以 $M_0$ 的轨迹为 $C_1$，$M\left(x,y\right)$ 的轨迹方程为 $\left(x-\dfrac12\right)^2+4y^2=\dfrac14$．
+\end{solution}
+% 题源ID：EVII-18-P01；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2017年上海高考数学试卷.pdf（第3页）；题号：T16；范围：保留原题与选项，仅统一符号和排版．教学功能：把两个椭圆上的点设为单位圆上点的伸缩像，数量积化为余弦（讲义“曲线上点的设法”）．
+\difficulty{2}
+\begin{exercise}[2017上海高考·T16]
+在平面直角坐标系 $xOy$ 中，已知椭圆 \mbox{$C_1$：$\dfrac{x^2}{36}+\dfrac{y^2}4=1$} 和 \mbox{$C_2$：$x^2+\dfrac{y^2}9=1$}．$P$ 为 $C_1$ 上的动点，$Q$ 为 $C_2$ 上的动点，设 $\omega$ 为 $\overrightarrow{OP}\cdot\overrightarrow{OQ}$ 的最大值．记集合
+$$
+  \Omega=\left\{\left(P,Q\right)\mid P\text{ 在 }C_1\text{ 上，}Q\text{ 在 }C_2\text{ 上，且 }\overrightarrow{OP}\cdot\overrightarrow{OQ}=\omega\right\},
+$$
+则 $\Omega$ 中元素的个数为\choice{$\mathrm D$}
+\begin{choices}(4)
+  \task $2$ 个
+  \task $4$ 个
+  \task $8$ 个
+  \task 无数个
+\end{choices}
+\end{exercise}
+\begin{hint}
+仿照例1，两个椭圆都是单位圆经伸缩得到的图形，用单位圆上的角分别表示 $P$、$Q$ 的坐标，再计算数量积．
+\end{hint}
+\begin{solution}
+选 $\mathrm D$．点 $\left(\dfrac x6,\dfrac y2\right)$ 在单位圆上当且仅当 $\left(x,y\right)$ 在 $C_1$ 上，由公理~\ref{ax:ev14:circle}（4），$C_1$ 上的点可写为 $P\left(6\cos\alpha,2\sin\alpha\right)$；对 $C_2$ 应用同一公理，$C_2$ 上的点可写为 $Q\left(\cos\beta,3\sin\beta\right)$．
+
+由定理~\ref{thm:ev14:sum}（1），$\overrightarrow{OP}\cdot\overrightarrow{OQ}=6\cos\alpha\cos\beta+6\sin\alpha\sin\beta=6\cos\left(\alpha-\beta\right)\leq6$，且 $\alpha=\beta$ 时取等号，所以 $\omega=6$．
+
+$\Omega$ 的元素是有序对 $\left(P,Q\right)$（定义~\ref{def:foundation:tuples}）．对每个 $\alpha\in\left[0,\pi\right]$，$P\left(6\cos\alpha,2\sin\alpha\right)$ 与 $Q\left(\cos\alpha,3\sin\alpha\right)$ 组成 $\Omega$ 中的一个元素；由定理~\ref{thm:ev14:sum}（3），余弦函数在 $\left[0,\pi\right]$ 上严格减，不同的 $\alpha$ 给出不同的 $P$，所以 $\Omega$ 中有无数个元素；$\mathrm A$、$\mathrm B$、$\mathrm C$ 都误以为取到最大值的位置只有有限个．
+\end{solution}
+\begin{remark}
+两个椭圆的伸缩方向不同，但 $6\cdot1=2\cdot3$，数量积恰为 $6\cos\left(\alpha-\beta\right)$；取到最大值只要求两个点对应单位圆上的同一个角．
+\end{remark}
+
+% 题源ID：EVII-18-P02；类别：规范化整理；精确路径：课程LaTeX/上海高考数学合集/原卷/2015高考理科.pdf（第4页）；题号：T21；范围：保留原题两问，依次记为小问 a、b；删去题图；原卷扫描页此处漏印椭圆方程，据上海高考数学合集 papers/fall/2015.tex 第181行补入 x^2+2y^2=1．教学功能：以坐标行列式表示平行四边形的面积，斜率之积为定值时面积为定值（讲义“曲线上点的设法”）．
+\needlines{14}
+\difficulty{2}
+\begin{exercise}[2015上海高考·T21]
+\label{task:ev18:exam-area}%
+已知椭圆 $\Gamma$：$x^2+2y^2=1$，过原点的两条直线 $l_1$ 和 $l_2$ 分别与椭圆交于点 $A$、$B$ 和 $C$、$D$．记得到的平行四边形 $ACBD$ 的面积为 $S$．
+
+\begin{parts}
+  \item
+  设 $A\left(x_1,y_1\right)$，$C\left(x_2,y_2\right)$．用 $A$、$C$ 的坐标表示点 $C$ 到直线 $l_1$ 的距离，并证明 $S=2\left\lvert x_1y_2-x_2y_1\right\rvert$．
+  \answerspace{11}
+
+  \needlines{11}
+  \item
+  设 $l_1$ 与 $l_2$ 的斜率之积为 $-\dfrac12$，求面积 $S$ 的值．
+  \answerspace{14}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 直线 $l_1$ 经过原点与 $A$，写出它的方程 $y_1x-x_1y=0$ 后用点到直线的距离公式；平行四边形的面积等于对角线 $AB$ 与 $C$ 到 $AB$ 的距离之积．
+  \item 将斜率之积化为 $x_1x_2+2y_1y_2=0$，平方后利用 $x_1^2=1-2y_1^2$，$x_2^2=1-2y_2^2$．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 原点不在 $\Gamma$ 上，$A\neq O$，直线 $l_1$ 的方程为 $y_1x-x_1y=0$，点 $C$ 到 $l_1$ 的距离 $d=\dfrac{\left\lvert x_1y_2-x_2y_1\right\rvert}{\sqrt{x_1^2+y_1^2}}$．
+
+  椭圆的方程关于原点对称，经过原点的直线与 $\Gamma$ 的两个交点关于原点对称，故 $B\left(-x_1,-y_1\right)$，$AB=2\sqrt{x_1^2+y_1^2}$．
+
+  平行四边形 $ACBD$ 被对角线 $AB$ 分为面积相等的两个三角形，$S=2S_{\triangle ABC}=AB\cdot d=2\left\lvert x_1y_2-x_2y_1\right\rvert$．
+  \item $S=\sqrt2$．
+
+  两条直线的斜率都存在，$x_1x_2\neq0$，$\dfrac{y_1y_2}{x_1x_2}=-\dfrac12$，即 $x_1x_2=-2y_1y_2$．两边平方并代入 $x_1^2=1-2y_1^2$，$x_2^2=1-2y_2^2$，得 $\left(1-2y_1^2\right)\left(1-2y_2^2\right)=4y_1^2y_2^2$，即 $y_1^2+y_2^2=\dfrac12$．
+
+  于是
+  $$
+    \left(x_1y_2-x_2y_1\right)^2=x_1^2y_2^2+x_2^2y_1^2-2x_1x_2y_1y_2=\left(1-2y_1^2\right)y_2^2+\left(1-2y_2^2\right)y_1^2+4y_1^2y_2^2=y_1^2+y_2^2=\dfrac12.
+  $$
+
+  由第（1）问，$S=2\cdot\dfrac{\sqrt2}2=\sqrt2$．
+\end{parts}
+\end{solution}
+\begin{remark}
+也可由伸缩变换得到（第~\ref{task:ev18:stretch}~题的定理~\ref{thm:ev18:stretch}，后文）：$\varphi_{\sqrt2}$ 将 $\Gamma$ 变为单位圆，两条直线的斜率乘以 $\sqrt2$，斜率之积变为 $-1$，即两条直径互相垂直，内接四边形是面积为 $2$ 的正方形；面积乘以 $\sqrt2$，故 $S=\dfrac2{\sqrt2}=\sqrt2$．
+\end{remark}
+
+% 题源ID：EVII-18-P03；类别：原创；数学来源：经典结论（伸缩变换是仿射变换）；精确路径：Exercises/Exercise18/content.tex；题号：第3题；范围：第五轮改为引导式三问，每问给出关键对象：(a) 分点等式写成坐标、像的判别条件 (x,y/λ) 在圆上，证明（1）（2）；(b) 以系数为 1/λ 的伸缩变换变回，证明直线、线段与中点的像（3）；(c) 比较两个三角形的 D0，证明（4）．三角形面积的坐标公式写入题干，长度与垂直不被保持的举例在点评中．
+\needlines{25}
+\begin{theorem}[伸缩变换的性质]\label{thm:ev18:stretch}%
+  设 $\lambda>0$，$\varphi_\lambda$（定义~\ref{def:ev18:stretch}）将点 $A,B,C,P$ 分别变为 $A',B',C',P'$，$O$ 为原点，则
+  \begin{points}
+    \item 若 $\overrightarrow{OP}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$，则 $\overrightarrow{OP'}=\left(1-t\right)\overrightarrow{OA'}+t\overrightarrow{OB'}$；若直线 $AB$ 的斜率存在，则直线 $A'B'$ 的斜率存在，且 $k_{A'B'}=\lambda k_{AB}$；
+    \item 若 $a>b>0$，$\lambda=\dfrac ba$，则圆 $x^2+y^2=a^2$ 的像是椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$；
+    \item 若 $A\neq B$，则直线 $AB$、线段 $AB$ 及其中点的像分别是直线 $A'B'$、线段 $A'B'$ 及其中点；
+    \item 若 $A,B,C$ 不共线，则 $A',B',C'$ 不共线，且 $S_{\triangle A'B'C'}=\lambda S_{\triangle ABC}$．
+  \end{points}
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev18:stretch}%
+设 $\lambda>0$，$\varphi_\lambda$ 将点 $A,B,C,P$ 分别变为 $A',B',C',P'$．记 $D_0=\left(x_B-x_A\right)\left(y_C-y_A\right)-\left(x_C-x_A\right)\left(y_B-y_A\right)$；$A,B,C$ 不共线时，$S_{\triangle ABC}=\dfrac12\left\lvert D_0\right\rvert$（由点到直线的距离公式得到，与第~\ref{task:ev18:exam-area}~题（1）的计算相同），可以使用．
+
+\begin{parts}
+  \item
+  将 $\overrightarrow{OP}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$ 写成坐标等式，证明定理~\ref{thm:ev18:stretch}（1）；再证明：点 $Q\left(x,y\right)$ 是圆 $x^2+y^2=a^2$ 上某一点的像，当且仅当点 $\left(x,\dfrac y\lambda\right)$ 在这个圆上，由此证明（2）．
+  \answerspace{12}
+
+  \needlines{16}
+  \item
+  设 $A\neq B$．证明 $A'\neq B'$；对直线 $A'B'$ 上的点 $Q'$，令 $Q=\varphi_{1/\lambda}\left(Q'\right)$，对 $\varphi_{1/\lambda}$ 应用（1），证明 $Q$ 在直线 $AB$ 上．由此证明定理~\ref{thm:ev18:stretch}（3）．
+  \answerspace{20}
+
+  \needlines{8}
+  \item
+  写出 $A',B',C'$ 对应的 $D_0$，与 $A,B,C$ 对应的 $D_0$ 比较，证明定理~\ref{thm:ev18:stretch}（4）．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 分点等式的纵坐标乘以 $\lambda$；斜率按定义~\ref{def:ev18:slope}计算；圆的像按定义~\ref{def:analytic:curve-equation}证明两个方向．
+  \item $x_A=x_B$ 时比较纵坐标；直线上的点用公理~\ref{ax:ev16:coordinates}（3）表示；中点是 $t=\dfrac12$ 的分点．
+  \item 利用定理~\ref{thm:ev16:basis}（1）判断共线，像对应的 $D_0$ 是原来的若干倍．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item \begin{points}
+    \item 由公理~\ref{ax:ev16:coordinates}（1），条件即 $x_P=\left(1-t\right)x_A+tx_B$，$y_P=\left(1-t\right)y_A+ty_B$，后一式乘以 $\lambda$ 即得 $P'$ 的分点表示．$A',B'$ 的横坐标分别与 $A,B$ 相同，$x_A\neq x_B$，由定义~\ref{def:ev18:slope}，$k_{A'B'}=\dfrac{\lambda y_B-\lambda y_A}{x_B-x_A}=\lambda k_{AB}$．
+    \item 点 $Q\left(x,y\right)$ 是点 $X$ 的像当且仅当 $X=\varphi_{1/\lambda}\left(Q\right)=\left(x,\dfrac y\lambda\right)$，所以 $Q$ 是圆上某一点的像当且仅当 $x^2+\dfrac{a^2y^2}{b^2}=a^2$，即 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$．由定义~\ref{def:analytic:curve-equation}，圆的像的方程是 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$；由定理~\ref{thm:ev17:ellipse}（$c=\sqrt{a^2-b^2}<a$），这条曲线是椭圆．
+  \end{points}
+  \item 若 $x_A=x_B$，则 $y_A\neq y_B$，$\lambda y_A\neq\lambda y_B$，故 $A'\neq B'$；若 $x_A\neq x_B$，$A',B'$ 的横坐标不同．
+
+  由公理~\ref{ax:ev16:coordinates}（3），$P$ 在直线 $AB$ 上当且仅当存在 $t$ 使 $\overrightarrow{OP}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$，由（1），此时 $P'$ 在直线 $A'B'$ 上．
+
+  反之，设 $\overrightarrow{OQ'}=\left(1-t\right)\overrightarrow{OA'}+t\overrightarrow{OB'}$．$\varphi_{1/\lambda}$ 将 $A',B',Q'$ 变为 $A,B,Q$，对 $\varphi_{1/\lambda}$ 应用（1），$\overrightarrow{OQ}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$，$Q$ 在直线 $AB$ 上，且 $Q$ 的像是 $Q'$．所以直线 $AB$ 的像是直线 $A'B'$；限制 $t\in\left[0,1\right]$ 即得线段的结论．
+
+  $P$ 在线段 $AB$ 上即 $\overrightarrow{AP}=t\overrightarrow{AB}$，$\overrightarrow{PB}=\left(1-t\right)\overrightarrow{AB}$，$t\in\left[0,1\right]$，$AP=PB$ 当且仅当 $t=\dfrac12$；由（1），中点的像是中点．
+  \item 由公理~\ref{ax:ev16:coordinates}（3），$A,B,C$ 不共线即 $\overrightarrow{AB},\overrightarrow{AC}$ 不共线，由定理~\ref{thm:ev16:basis}（1），$D_0\neq0$．
+
+  $A',B',C'$ 的横坐标与 $A,B,C$ 相同，纵坐标乘以 $\lambda$，对应的式子为 $\lambda D_0\neq0$，故 $A',B',C'$ 不共线．
+
+  所以 $S_{\triangle A'B'C'}=\dfrac12\left\lvert\lambda D_0\right\rvert=\lambda S_{\triangle ABC}$．
+\end{parts}
+\end{proof}
+\begin{remark}
+三问的共同方法是写成坐标：伸缩变换只将纵坐标乘以 $\lambda$，分点表示与 $D_0$ 随之变化．伸缩变换保持共线、中点、分比与面积之比，但 $\lambda\neq1$ 时不保持长度与垂直：取 $\overrightarrow{OA}=\left(1,1\right)$，$\overrightarrow{OB}=\left(1,-1\right)$，二者垂直，像 $\left(1,\lambda\right)$、$\left(1,-\lambda\right)$ 的数量积为 $1-\lambda^2\neq0$，$OA=\sqrt2$ 而 $OA'=\sqrt{1+\lambda^2}$．凡只涉及前一类性质的问题，都可以先在圆中解决，再变回椭圆，例1、例2即是如此．
+\end{remark}
+
+% 题源ID：EVII-18-P04；类别：原创；数学来源：经典结论（中点弦的斜率积），应用为高中常见的点差法问题；精确路径：Exercises/Exercise18/content.tex；题号：第4题；范围：第五轮改为引导式三问：(a) 题中给出 OM=(OA+OB)/2、AB=OB-OA，在圆中证明弦心距垂直于弦与斜率积为 -1；(b) 以系数为 1/λ 的伸缩变换将椭圆的弦变为圆的弦，由 (a) 与定理~thm:ev18:stretch 得到椭圆中点弦的斜率积；(c) 由中点求弦所在直线并验证存在．删去题图．
+\needlines{20}
+\begin{theorem}[中点弦的斜率积]\label{thm:ev18:midpoint-chord}%
+  设 $a>b>0$，$AB$ 是椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 的弦，它的中点 $M$ 不是原点 $O$．若直线 $AB$、$OM$ 的斜率都存在，则 $k_{AB}\cdot k_{OM}=-\dfrac{b^2}{a^2}$．
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev18:midpoint-chord}%
+设 $a>b>0$，$\lambda=\dfrac ba$，$O$ 为原点．
+
+\begin{parts}
+  \item
+  设 $AB$ 是圆 $x^2+y^2=a^2$ 的弦，它的中点 $M$ 不是 $O$．由 $\overrightarrow{OM}=\dfrac12\left(\overrightarrow{OA}+\overrightarrow{OB}\right)$，$\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}$，证明 $\overrightarrow{OM}\cdot\overrightarrow{AB}=0$；并证明：若直线 $AB$、$OM$ 的斜率都存在，则 $k_{AB}\cdot k_{OM}=-1$．
+  \answerspace{15}
+
+  \needlines{11}
+  \item
+  设 $AB$ 是定理~\ref{thm:ev18:midpoint-chord}中椭圆的弦，$\varphi_{1/\lambda}$ 将 $A,B,M$ 变为 $A_0,B_0,M_0$．由定理~\ref{thm:ev18:stretch}说明 $A_0B_0$ 是圆 $x^2+y^2=a^2$ 的弦、$M_0$ 是它的中点，再由第（1）问证明定理~\ref{thm:ev18:midpoint-chord}．
+  \answerspace{11}
+
+  \needlines{11}
+  \item
+  椭圆 $\dfrac{x^2}4+\dfrac{y^2}3=1$ 的弦 $AB$ 的中点为 $M\left(1,\dfrac12\right)$，求直线 $AB$ 的方程，并证明所求直线与椭圆的两个交点的中点确是 $M$．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 按坐标展开数量积，利用 $\overrightarrow{OA}\cdot\overrightarrow{OA}=\overrightarrow{OB}\cdot\overrightarrow{OB}=a^2$；斜率存在时，将两个向量写成 $\left(d,k_{AB}d\right)$、$\left(m,k_{OM}m\right)$ 的形式．
+  \item 利用定理~\ref{thm:ev18:stretch}（2）（3）说明弦与中点的对应，再由定理~\ref{thm:ev18:stretch}（1）比较斜率，与例2的化归相同．
+  \item 先说明直线 $AB$ 的斜率存在，再利用定理~\ref{thm:ev18:midpoint-chord}；最后将直线方程代入椭圆方程求出交点．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由公理~\ref{ax:ev16:coordinates}（1）中的运算律与 $\overrightarrow{OA}\cdot\overrightarrow{OA}=OA^2=a^2$，$\overrightarrow{OB}\cdot\overrightarrow{OB}=a^2$，
+  $$
+    \overrightarrow{OM}\cdot\overrightarrow{AB}=\dfrac12\left(\overrightarrow{OB}\cdot\overrightarrow{OB}-\overrightarrow{OA}\cdot\overrightarrow{OA}\right)=\dfrac12\left(a^2-a^2\right)=0.
+  $$
+
+  斜率存在时，记 $d=x_B-x_A\neq0$，$m=x_M\neq0$，则 $\overrightarrow{AB}=\left(d,k_{AB}d\right)$，$\overrightarrow{OM}=\left(m,k_{OM}m\right)$，$0=\overrightarrow{OM}\cdot\overrightarrow{AB}=dm\left(1+k_{AB}k_{OM}\right)$，故 $k_{AB}k_{OM}=-1$．
+  \item $A_0=\left(x_A,\dfrac{y_A}\lambda\right)$ 的像为 $A$，由定理~\ref{thm:ev18:stretch}（2），$A_0$ 在圆 $x^2+y^2=a^2$ 上；$B$ 与 $A$ 的地位相同，同理 $B_0$ 在圆上．
+
+  $A\neq B$，故 $A_0\neq B_0$，由定理~\ref{thm:ev18:stretch}（3），$M_0$ 是弦 $A_0B_0$ 的中点；$M_0=\left(x_M,\dfrac{y_M}\lambda\right)\neq O$．
+
+  伸缩不改变横坐标，故直线 $A_0B_0$、$OM_0$ 的斜率都存在，由定理~\ref{thm:ev18:stretch}（1），$k_{AB}=\lambda k_{A_0B_0}$，$k_{OM}=\lambda k_{OM_0}$．由第（1）问，$k_{AB}k_{OM}=\lambda^2k_{A_0B_0}k_{OM_0}=-\dfrac{b^2}{a^2}$．
+  \item 直线 $AB$ 的方程为 $3x+2y-4=0$．
+
+  若 $x_A=x_B$，则 $y_A^2=y_B^2$，$y_A\neq y_B$，故 $y_A=-y_B$，$M$ 的纵坐标为 $0$，矛盾；所以 $k_{AB}$ 存在．
+
+  又 $k_{OM}=\dfrac12$，由定理~\ref{thm:ev18:midpoint-chord}（$a=2$，$b=\sqrt3$），$k_{AB}=-\dfrac34\div\dfrac12=-\dfrac32$，直线 $AB$ 为 $y-\dfrac12=-\dfrac32\left(x-1\right)$，即 $3x+2y-4=0$．
+
+  反之，将 $y=2-\dfrac32x$ 代入椭圆方程得 $x^2-2x+\dfrac13=0$，$x=1\pm\dfrac{\sqrt6}3$，两个交点的横坐标之和为 $2$，纵坐标之和为 $4-\dfrac32\cdot2=1$，中点确是 $M\left(1,\dfrac12\right)$．
+\end{parts}
+\end{proof}
+\begin{remark}
+圆中弦心距垂直于弦，斜率积为 $-1$；伸缩变换保持中点、将斜率乘以 $\lambda$，于是椭圆中的斜率积为 $-\lambda^2$．这说明点差法得到的定值来自圆的垂直关系．由中点求出的直线只是必要条件，必须验证它确与椭圆交于两点且中点为 $M$．
+\end{remark}
+
+\answertable

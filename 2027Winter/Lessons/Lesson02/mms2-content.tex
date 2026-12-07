@@ -1,0 +1,651 @@
+% 第二课 概率与随机变量（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{古典概型与事件的关系}
+
+试验的样本空间 $\Omega$ 只含有限个样本点，且每个样本点发生的可能性相等时，称这种概率模型为\term{古典概型}．
+
+\begin{conclusion}[事件的关系与概率公式]\label{c20:event}
+\begin{points}
+\item 古典概型中，$P\left(A\right)=\dfrac{n\left(A\right)}{n\left(\Omega\right)}$，其中 $n\left(A\right)$、$n\left(\Omega\right)$ 分别为 $A$、$\Omega$ 包含的样本点个数；
+\item 若 $A\cap B=\varnothing$，则称 $A$、$B$ \term{互斥}，此时 $P\left(A\cup B\right)=P\left(A\right)+P\left(B\right)$；$P\left(\overline A\right)=1-P\left(A\right)$；
+\item 若 $P\left(A\cap B\right)=P\left(A\right)P\left(B\right)$，则称 $A$、$B$ \term{相互独立}；此时 $A$ 与 $\overline B$、$\overline A$ 与 $B$、$\overline A$ 与 $\overline B$ 也相互独立．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+互斥是事件之间的集合关系，独立是概率之间的数量关系；$P\left(A\right)>0$、$P\left(B\right)>0$ 时，互斥事件 $P\left(A\cap B\right)=0\neq P\left(A\right)P\left(B\right)$，一定不相互独立．
+
+分别由两个独立试验决定的事件相互独立，可以不经计算使用．
+
+都与同一个试验结果有关的两个事件（如 $E$：$x+y=8$ 与 $G$：$x>4$ 都与 $x$ 有关），仅能由 $P\left(A\cap B\right)=P\left(A\right)P\left(B\right)$ 判断是否独立，不能凭“互不影响”的直观判断．
+
+古典概型的样本点须等可能：两颗骰子的点数和 $2,3,\cdots,12$ 不是等可能的样本点，须以有序数对 $\left(x,y\right)$ 为样本点．
+\end{explanation}
+
+\begin{attention}
+$P\left(A\cap B\right)=P\left(A\right)P\left(B\right)$ 与 $P\left(B\,|\, A\right)=P\left(B\right)$ 等价：已知比例求参数时，“$A$ 中 $B$ 所占的比例等于全体中 $B$ 所占的比例”即独立（例~\ref{e20b:lang}）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L02-MMS2-E01；类别：原题；精确路径：素材/2025一模/12-2025崇明一模.pdf；题号：T15；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2025崇明一模·T15][40mm]
+抛掷一红一绿两颗质地均匀的骰子，记录骰子朝上面的点数，若用 $x$ 表示红色骰子的点数，用 $y$ 表示绿色骰子的点数，用 $\left(x,y\right)$ 表示一次试验结果，设事件 $E$：$x+y=8$；事件 $F$：至少有一颗点数为 $6$；事件 $G$：$x>4$；事件 $H$：$y<4$．则下列说法正确的是\choice{$\mathrm D$}
+\begin{choices}(2)
+\task 事件 $E$ 与事件 $F$ 为互斥事件
+\task 事件 $F$ 与事件 $G$ 为互斥事件
+\task 事件 $E$ 与事件 $G$ 相互独立
+\task 事件 $G$ 与事件 $H$ 相互独立
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（1）（2）（3）}；由有无公共样本点判断互斥；古典概型求概率，由相互独立的定义判断独立．
+\end{approach}
+
+\begin{solution}
+样本空间含 $36$ 个等可能的样本点．
+
+$E=\left\{\left(2,6\right),\left(3,5\right),\left(4,4\right),\left(5,3\right),\left(6,2\right)\right\}$．
+\begin{labelled}
+\item[A：]$\left(2,6\right)\in E\cap F$，$E$ 与 $F$ 有公共样本点，不互斥．
+\item[B：]$\left(6,6\right)\in F\cap G$，$F$ 与 $G$ 不互斥．
+\item[C：]由古典概型的概率公式，$P\left(E\right)=\dfrac5{36}$，$P\left(G\right)=\dfrac{12}{36}=\dfrac13$，$E\cap G=\left\{\left(5,3\right),\left(6,2\right)\right\}$，$P\left(E\cap G\right)=\dfrac2{36}$．
+
+$P\left(E\right)P\left(G\right)=\dfrac5{108}\neq\dfrac6{108}$，不相互独立．
+\item[D：]$P\left(G\right)=\dfrac13$，$P\left(H\right)=\dfrac{18}{36}=\dfrac12$，$G\cap H$ 含 $2\times3=6$ 个样本点，$P\left(G\cap H\right)=\dfrac16=P\left(G\right)P\left(H\right)$，相互独立．
+\end{labelled}
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+D 项也可不经计算判断：$G$ 只由红色骰子决定，$H$ 只由绿色骰子决定，故 $G$、$H$ 相互独立；C 项中 $E$、$G$ 都与红色骰子有关，须计算．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS2-E02；类别：改编；精确路径：素材/2024一模/156-2024闵行一模.pdf；题号：T19；范围：删去背景首句；第（2）问由“试给出一组 m、n 的值，使得事件 A 与 B 相互独立，并说明理由”改为“求使 A 与 B 相互独立的全部有序数对 (m,n)”，数据不变．
+\begin{example}[2024闵行一模·T19改编][80mm]
+\label{e20b:lang}杭州亚运会的志愿者被称为“小青荷”．某运动场馆内共有小青荷 $36$ 名，其中男生 $12$ 名，女生 $24$ 名，这些小青荷中会说日语和会说韩语的人数统计如下表：
+\begin{datatable}{ccc}
+& 男生小青荷 & 女生小青荷\\
+\midrule
+会说日语 & $8$ & $12$\\
+会说韩语 & $m$ & $n$\\
+\end{datatable}
+其中 $m$、$n$ 均为正整数，$6\leq m\leq8$．
+\begin{parts}
+\item 从这 $36$ 名小青荷中随机抽取两名作为某活动主持人，求抽取的两名小青荷中至少有一名会说日语的概率；
+\item 从这些小青荷中随机抽取一名去接待外宾，用 $A$ 表示事件“抽到的小青荷是男生”，用 $B$ 表示事件“抽到的小青荷会说韩语”，求使事件 $A$ 与 $B$ 相互独立的全部有序数对 $\left(m,n\right)$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（1）（2）（3）}；对立事件，古典概型；由相互独立的定义列方程，结合取值范围求解．
+\end{approach}
+
+\begin{solution}
+\begin{parts}
+\item 会说日语的有 $8+12=20$ 名，不会说日语的有 $16$ 名．
+
+“至少有一名会说日语”的对立事件为“两名都不会说日语”．
+
+由对立事件的概率公式与古典概型的概率公式，所求概率为
+$$
+1-\frac{\mathrm C_{16}^2}{\mathrm C_{36}^2}=1-\frac{120}{630}=\frac{17}{21} .
+$$
+
+\result{所以至少有一名会说日语的概率为 $\dfrac{17}{21}$．}
+\item 由古典概型的概率公式，$P\left(A\right)=\dfrac{12}{36}=\dfrac13$，$P\left(B\right)=\dfrac{m+n}{36}$，$A\cap B$ 为“抽到会说韩语的男生”，$P\left(A\cap B\right)=\dfrac m{36}$．
+
+由相互独立的定义，$A$、$B$ 相互独立当且仅当 $\dfrac m{36}=\dfrac13\cdot\dfrac{m+n}{36}$，即 $n=2m$．
+
+\result{由 $6\leq m\leq8$，且 $n\leq24$，得 $\left(m,n\right)=\left(6,12\right)$、$\left(7,14\right)$、$\left(8,16\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$n=2m$ 即 $\dfrac m{12}=\dfrac{m+n}{36}$：男生中会说韩语的比例等于全体中会说韩语的比例，即 $P\left(B\,|\, A\right)=P\left(B\right)$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS2-E03；类别：原题；精确路径：素材/2025一模/08-2025宝山一模.pdf；题号：T19；范围：保留原题三问，仅统一符号和排版．
+\begin{example}[2025宝山一模·T19][90mm]
+甲乙两人轮流掷质地均匀的骰子，每人每次掷两颗．
+\begin{parts}
+\item 甲掷一次，求两颗骰子点数不同的概率；
+\item 甲乙各掷一次，求甲的点数和恰好比乙的点数和大 $7$ 的概率；
+\item 若第一次掷出点数之和大于 $6$ 的人为胜者，同时比赛结束；否则，由另一人继续投掷，直到比赛结束．例如，甲乙先后轮流掷出的点数之和为：$5$、$4$、$3$、$7$，此时乙为胜者．设甲先投掷，求甲最终获胜的概率．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c20:event}、\mbox{结论~\ref{c20:total}（2）}；古典概型，对立事件，分类加法与分步乘法计数原理．第（3）问解法一：独立事件的乘法公式，等比数列求和；解法二：按第一轮的结果分类，由全概率公式列方程．
+\end{approach}
+
+\begin{solution}
+掷两颗骰子共 $36$ 个等可能的结果．
+
+记点数和为 $s$ 的结果个数为 $N\left(s\right)$：$N\left(2\right)=1$，$N\left(3\right)=2$，$N\left(4\right)=3$，$N\left(5\right)=4$，$N\left(9\right)=4$，$N\left(10\right)=3$，$N\left(11\right)=2$，$N\left(12\right)=1$．
+\begin{parts}
+\item 点数相同的结果有 $6$ 个．\result{由对立事件的概率公式，所求概率为 $1-\dfrac6{36}=\dfrac56$．}
+\item 甲的点数和不超过 $12$，乙的点数和不小于 $2$，故（甲，乙）的点数和只能为 $\left(9,2\right)$、$\left(10,3\right)$、$\left(11,4\right)$、$\left(12,5\right)$．\result{由分步乘法计数原理与分类加法计数原理，满足条件的结果有 $4\times1+3\times2+2\times3+1\times4=20$ 个，所求概率为 $\dfrac{20}{36^2}=\dfrac5{324}$．}
+\item 掷一次点数和大于 $6$ 的结果有 $6+5+4+3+2+1=21$ 个，概率为 $\dfrac{21}{36}=\dfrac7{12}$，不大于 $6$ 的概率为 $\dfrac5{12}$．
+
+\method{解法一（等比数列求和）}甲在第 $i$ 次轮到自己时获胜，须此前甲、乙各失败 $i-1$ 次．
+
+由相互独立事件的概率乘法公式与等比数列的求和公式，
+$$
+P=\lim_{n\to\infty}\sum_{i=1}^n\frac7{12}\left(\frac{25}{144}\right)^{i-1}=\frac{\frac7{12}}{1-\frac{25}{144}}=\frac{12}{17} .
+$$
+
+\result{所以甲最终获胜的概率为 $\dfrac{12}{17}$．}
+
+\method{解法二（全概率公式列方程）}设甲获胜的概率为 $P$．
+
+甲第一次即获胜的概率为 $\dfrac7{12}$；甲、乙第一次都失败的概率为 $\dfrac{25}{144}$，此后的情形与开始时相同．\result{由全概率公式，$P=\dfrac7{12}+\dfrac{25}{144}P$，解得 $P=\dfrac{12}{17}$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法二不必求无穷多项的和，适用于第一轮之后可能回到起始情形的过程．
+\end{remark}
+
+\section{条件概率与全概率公式}
+
+设 $P\left(A\right)>0$，称 $P\left(B\,|\, A\right)=\dfrac{P\left(A\cap B\right)}{P\left(A\right)}$ 为在事件 $A$ 发生的条件下事件 $B$ 发生的\term{条件概率}．
+
+\begin{conclusion}[乘法公式、全概率公式与贝叶斯公式]\label{c20:total}
+\begin{points}
+\item \term{乘法公式}：$P\left(A\right)>0$ 时，$P\left(A\cap B\right)=P\left(A\right)P\left(B\,|\, A\right)$；
+\item \term{全概率公式}：若 $B_1,B_2,\cdots,B_n$ 两两互斥，$B_1\cup B_2\cup\cdots\cup B_n=\Omega$，且 $P\left(B_i\right)>0$（$i=1,2,\cdots,n$），则对任意事件 $A$，
+$$
+P\left(A\right)=\sum_{i=1}^nP\left(B_i\right)P\left(A\,|\, B_i\right) ;
+$$
+\item \term{贝叶斯公式}：在（2）的条件下，若 $P\left(A\right)>0$，则 $P\left(B_k\,|\, A\right)=\dfrac{P\left(B_k\right)P\left(A\,|\, B_k\right)}{P\left(A\right)}$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigTotalTree}{全概率公式：将通向 $A$ 的各条路径的概率相加}
+
+\begin{explanation}
+画树形图：第一层按“原因” $B_1,B_2,\cdots,B_n$ 分支，第二层写各分支下的条件概率．
+
+树形图上的运算与三个公式对应如下：
+\begin{points}
+\item 沿一条路径将概率相乘（乘法公式）；
+\item 将通向 $A$ 的各路径相加（全概率公式）；
+\item 某条路径在全部通向 $A$ 的路径中所占的比例即贝叶斯公式．
+\end{points}
+
+求条件概率 $P\left(B\,|\, A\right)$ 的另一方法是缩小样本空间：在 $A$ 发生后剩余的情形中计算 $B$ 的概率．
+
+划分取“先发生的步骤的结果”或“原因”：多步取球以第一次取球的颜色为划分，取盒再取球以所取的盒子为划分．
+
+已知结果求原因（如“检测为阳性者患病的概率”）用贝叶斯公式；题中给出的 $P\left(A\,|\, B\right)$ 与所求的 $P\left(B\,|\, A\right)$ 是两个不同的条件概率，不能互相代替（例~\ref{e20b:test} 中前者为 $0.99$，后者约为 $4.7\%$）．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L02-MMS2-E04；类别：原题；精确路径：素材/2024二模/03-2024长宁二模.pdf；题号：T19；范围：保留原题两问，仅统一符号和排版．
+\begin{example}[2024长宁二模·T19][85mm]
+盒子中装有大小和质地相同的 $6$ 个红球和 $3$ 个白球．
+\begin{parts}
+\item 从盒子中随机抽取出 $1$ 个球，观察其颜色后放回，并同时放入与其颜色相同的球 $3$ 个，然后再从盒子随机取出 $1$ 个球，求第二次取出的球是红球的概率；
+\item 从盒子中不放回地依次随机取出 $2$ 个球，设 $2$ 个球中红球的个数为 $X$，求 $X$ 的分布、期望和方差．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:total}（1）（2）}、\mbox{结论~\ref{c20:ex}（1）}；以第一次取球的颜色为划分，全概率公式；乘法公式求分布，方差的计算公式．
+\end{approach}
+
+\begin{solution}
+\begin{parts}
+\item 记 $A_1$、$A_2$ 分别为“第一次取出红球”“第一次取出白球”，$B$ 为“第二次取出红球”．
+
+$A_1$、$A_2$ 互斥且 $A_1\cup A_2=\Omega$，$P\left(A_1\right)=\dfrac69$，$P\left(A_2\right)=\dfrac39$．
+
+$A_1$ 发生后盒中有 $9$ 个红球、$3$ 个白球，$P\left(B\,|\, A_1\right)=\dfrac9{12}$；$A_2$ 发生后盒中有 $6$ 个红球、$6$ 个白球，$P\left(B\,|\, A_2\right)=\dfrac6{12}$．
+
+\centerfigure{\FigPolyaNumTree}{两条通向“第二次取出红球”的路径}
+
+\result{由全概率公式，$P\left(B\right)=\dfrac69\times\dfrac9{12}+\dfrac39\times\dfrac6{12}=\dfrac12+\dfrac16=\dfrac23$．}
+\item $X$ 的可能取值为 $0,1,2$．
+
+由乘法公式，
+$$
+{P\left(X=0\right)}=\frac39\times\frac28=\frac1{12},\quad {P\left(X=2\right)}=\frac69\times\frac58=\frac5{12},\quad {P\left(X=1\right)}=1-\frac1{12}-\frac5{12}=\frac12 .
+$$
+所以 $X\sim\begin{pmatrix}0&1&2\\[2pt]\frac1{12}&\frac12&\frac5{12}\end{pmatrix}$，$E\left[X\right]=\dfrac12+2\times\dfrac5{12}=\dfrac43$．
+
+\result{由方差的计算公式，$E\left[X^2\right]=\dfrac12+4\times\dfrac5{12}=\dfrac{13}6$，$D\left[X\right]=\dfrac{13}6-\left(\dfrac43\right)^2=\dfrac7{18}$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问的结果 $\dfrac23$ 等于第一次取出红球的概率，与放入的同色球个数无关．
+
+第（2）问中“不放回地依次取 $2$ 个”与“一次取 $2$ 个”的红球个数同分布，$X$ 服从超几何分布，也可由 ${P\left(X=k\right)}=\dfrac{\mathrm C_6^k\mathrm C_3^{2-k}}{\mathrm C_9^2}$ 计算，$E\left[X\right]=2\times\dfrac69=\dfrac43$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L02-MMS2-E05；类别：改编；精确路径：素材/2023二模/04-2023闵行二模.pdf；题号：T19；范围：第（1）问增设“此人检测结果为阳性时患有此疾病的概率”（贝叶斯公式），数据与第（2）问不变．
+\begin{example}[2023闵行二模·T19改编][85mm]
+\label{e20b:test}在临床检测试验中，某地用某种抗原来诊断试验者是否患有某种疾病，设事件 $A$ 表示试验者的检测结果为阳性，事件 $B$ 表示试验者患有此疾病．据临床统计显示，$P\left(A\,|\, B\right)=0.99$，$P\left(\overline A\,|\,\overline B\right)=0.98$，已知该地人群中患有此种疾病的概率为 $0.001$．（下列两小题计算结果中的概率值精确到 $0.00001$）
+\begin{parts}
+\item 对该地某人进行抗原检测，求事件 $A$ 与 $\overline B$ 同时发生的概率，并求此人检测结果为阳性时患有此疾病的概率；
+\item 对该地 $3$ 个患有此疾病的患者进行抗原检测，用随机变量 $X$ 表示检测结果为阳性的人数，求 $X$ 的分布和期望．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（2）}、结论~\ref{c20:total}、\mbox{结论~\ref{c20:dist}（1）}；对立事件，乘法公式，全概率公式，贝叶斯公式；独立重复试验，二项分布．
+\end{approach}
+
+\begin{thinkmap}
+（1）\cue{题设：已知 $P\left(A\,|\, B\right)$、$P\left(\overline A\,|\,\overline B\right)$ 与患病率，所求为阳性者患病的概率 $P\left(B\,|\, A\right)$}{条件与结论的事件互换，用贝叶斯公式；以是否患病为第一层画树形图，$P\left(A\right)$ 由全概率公式求出．$P\left(B\,|\, A\right)$ 与 $P\left(A\,|\, B\right)=0.99$ 不相等．}
+
+\map{$P\left(B\,|\, A\right)=\frac{P\left(A\cap B\right)}{P\left(A\right)}$\from\need{$P\left(A\cap B\right)=0.001\times0.99$\\[2pt]$P\left(A\right)=P\left(A\cap B\right)+P\left(A\cap\overline B\right)$\from$P\left(A\,|\,\overline B\right)=1-0.98$}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由对立事件的概率公式，$P\left(\overline B\right)=0.999$，$P\left(A\,|\,\overline B\right)=1-P\left(\overline A\,|\,\overline B\right)=0.02$．
+
+\centerfigure{\FigTestTree}{以是否患病为第一层：两条通向“阳性”的路径}
+
+由乘法公式，$P\left(A\cap\overline B\right)=P\left(\overline B\right)P\left(A\,|\,\overline B\right)=0.999\times0.02=0.01998$，$P\left(A\cap B\right)=0.001\times0.99=0.00099$．
+
+由全概率公式，$P\left(A\right)=0.00099+0.01998=0.02097$．
+
+由贝叶斯公式，
+$$
+P\left(B\,|\, A\right)=\frac{P\left(A\cap B\right)}{P\left(A\right)}=\frac{0.00099}{0.02097}\approx0.04721 .
+$$
+
+\result{所以 $P\left(A\cap\overline B\right)=0.01998$，$P\left(B\,|\, A\right)\approx0.04721$．}
+\item $3$ 个患者的检测结果相互独立，每人检测为阳性的概率为 $0.99$，$X\sim B\left(3,0.99\right)$．
+
+由二项分布的概率公式，
+$$
+X\sim\begin{pmatrix}0&1&2&3\\0.00000&0.00030&0.02940&0.97030\end{pmatrix},
+$$
+其中 ${P\left(X=0\right)}=0.01^3$，${P\left(X=1\right)}=3\times0.99\times0.01^2$，${P\left(X=2\right)}=3\times0.99^2\times0.01$，${P\left(X=3\right)}=0.99^3$．\result{由二项分布的期望公式，$E\left[X\right]=3\times0.99=2.97$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+阳性者中患病的约占 $4.7\%$：患病率 $0.001$ 远小于健康者的阳性率 $0.02$，阳性者大多为健康者．
+
+判断“阳性者患病的概率”须用贝叶斯公式，$P\left(A\,|\, B\right)=0.99$ 与 $P\left(B\,|\, A\right)$ 是两个不同的条件概率．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS2-E06；类别：原题；精确路径：素材/2023二模/12-2023普陀二模.pdf；题号：T19；范围：保留原题两问，仅统一符号和排版．
+\begin{example}[2023普陀二模·T19][80mm]
+现有 $3$ 个盒子，其中第一个盒子中装有 $1$ 个白球、$4$ 个黑球；第二个盒子装有 $2$ 个白球、$3$ 个黑球；第三个盒子装有 $3$ 个白球、$2$ 个黑球．现任取一个盒子，从中任取 $3$ 个球．
+\begin{parts}
+\item 求取到的白球数不少于 $2$ 个的概率；
+\item 设 $X$ 为所取到的白球数，求取到的白球数的期望．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（1）}、\mbox{结论~\ref{c20:total}（2）}；以所取的盒子为划分，古典概型，全概率公式．第（2）问解法一：全概率公式求分布，再由期望的定义求期望；解法二：超几何分布的期望（\mbox{结论~\ref{c20:dist}（2）}），按取盒的概率加权平均．
+\end{approach}
+
+\begin{solution}
+记 $B_i$ 为“取到第 $i$ 个盒子”（$i=1,2,3$），$P\left(B_i\right)=\dfrac13$，$B_1$、$B_2$、$B_3$ 两两互斥且并为样本空间．
+
+每个盒子取 $3$ 个球共有 $\mathrm C_5^3=10$ 种等可能的取法．
+\begin{parts}
+\item 记 $C$ 为“取到的白球数不少于 $2$ 个”．
+
+由古典概型的概率公式，
+$$
+P\left(C\,|\, B_1\right)=0,\quad P\left(C\,|\, B_2\right)=\frac{\mathrm C_2^2\mathrm C_3^1}{10}=\frac3{10},\quad P\left(C\,|\, B_3\right)=\frac{\mathrm C_3^2\mathrm C_2^1+\mathrm C_3^3}{10}=\frac7{10} .
+$$
+
+\centerfigure{\FigBoxThreeTree}{以所取的盒子为第一层}
+
+\result{由全概率公式，$P\left(C\right)=\dfrac13\left(0+\dfrac3{10}+\dfrac7{10}\right)=\dfrac13$．}
+\item \method{解法一（全概率公式求分布）}由全概率公式逐个求 $X$ 取各值的概率：
+$$
+{P\left(X=0\right)}=\frac13\left(\frac4{10}+\frac1{10}+0\right)=\frac16,\quad {P\left(X=1\right)}=\frac13\left(\frac6{10}+\frac6{10}+\frac3{10}\right)=\frac12,
+$$
+${P\left(X=2\right)}=\dfrac13\left(0+\dfrac3{10}+\dfrac6{10}\right)=\dfrac3{10}$，${P\left(X=3\right)}=\dfrac13\times\dfrac1{10}=\dfrac1{30}$．\result{所以 $E\left[X\right]=\dfrac12+2\times\dfrac3{10}+3\times\dfrac1{30}=\dfrac65$．}
+
+\method{解法二（加权平均）}取定第 $i$ 个盒子时，白球数服从超几何分布，期望依次为 $3\times\dfrac15$、$3\times\dfrac25$、$3\times\dfrac35$．
+
+将 ${P\left(X=k\right)}=\sum\limits_{i=1}^3P\left(B_i\right){P\left(X=k\,|\, B_i\right)}$ 代入期望的定义并交换求和次序，得
+$$
+E\left[X\right]=\frac13\left(\frac35+\frac65+\frac95\right)=\frac65 .
+$$
+
+\result{所以 $E\left[X\right]=\dfrac65$．}
+\end{parts}
+\end{solution}
+
+
+\section{离散型随机变量的分布、期望与方差}
+
+\begin{conclusion}[分布、期望与方差]\label{c20:ex}
+设\term{离散型随机变量} $X$ 的分布为 $\begin{pmatrix}x_1&x_2&\cdots&x_n\\p_1&p_2&\cdots&p_n\end{pmatrix}$，$p_i\geq0$，$\sum\limits_{i=1}^np_i=1$．
+\begin{points}
+\item $E\left[X\right]=\sum\limits_{i=1}^nx_ip_i$，$D\left[X\right]=\sum\limits_{i=1}^n\left(x_i-E\left[X\right]\right)^2p_i=E\left[X^2\right]-\left(E\left[X\right]\right)^2$；
+\item $E\left[aX+b\right]=aE\left[X\right]+b$，$D\left[aX+b\right]=a^2D\left[X\right]$；
+\item \term{方案比较}：先比较期望（收益取较大者，成本取较小者），期望相等时比较方差，方差较小者较稳定．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+将 $D\left[X\right]$ 的定义式展开：$\sum\left(x_i^2-2x_iE\left[X\right]+\left(E\left[X\right]\right)^2\right)p_i=E\left[X^2\right]-2\left(E\left[X\right]\right)^2+\left(E\left[X\right]\right)^2=E\left[X^2\right]-\left(E\left[X\right]\right)^2$．
+\end{derivation}
+
+\begin{explanation}
+由分布中的未知参数求值时，用“概率之和为 $1$”与已知的期望列方程组．
+
+方差与平移无关：$D\left[X-c\right]=D\left[X\right]$；取值较大时，先减去一个中间值再计算方差．
+
+进货量的决策（每件售出获利 $a$，未售出亏损 $c$，需求量为 $X$）：进货量由 $n$ 增至 $n+1$ 时，期望收益的增量为 $a\,P\left(X\geq n+1\right)-c\,P\left(X\leq n\right)$，增量由正变负处即最优进货量（例~\ref{e20b:stock} 的点评）．
+\end{explanation}
+
+\importance{2}
+% 题源ID：L02-MMS2-E07；类别：原题；精确路径：素材/2023二模/01-2023杨浦二模.pdf；题号：T17；范围：保留原题两问，仅统一符号和排版．
+\begin{example}[2023杨浦二模·T17][75mm]
+已知一个随机变量 $X$ 的分布为：$\begin{pmatrix}6&7&8&9&10\\0.1&a&0.2&0.3&b\end{pmatrix}$．
+\begin{parts}
+\item 已知 $E\left[X\right]=\dfrac{43}5$，求 $a$、$b$ 的值；
+\item 记事件 $A$：$X$ 为偶数；事件 $B$：$X\leq8$．已知 $P\left(A\right)=\dfrac12$，求 $P\left(B\right)$，$P\left(A\cap B\right)$，并判断 $A$、$B$ 是否相互独立．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:ex}（1）}、\mbox{结论~\ref{c20:event}（3）}；由概率之和为 $1$ 与期望的定义列方程组；由相互独立的定义判断．
+\end{approach}
+
+\begin{solution}
+由分布的性质，$0.1+a+0.2+0.3+b=1$，即 $a+b=0.4$．
+\begin{parts}
+\item 由期望的定义，$0.6+7a+1.6+2.7+10b=\dfrac{43}5$，即 $7a+10b=3.7$．\result{与 $a+b=0.4$ 联立，解得 $a=0.1$，$b=0.3$．}
+\item $P\left(A\right)={P\left(X=6\right)}+{P\left(X=8\right)}+{P\left(X=10\right)}=0.3+b=\dfrac12$，得 $b=0.2$，$a=0.2$．
+
+$P\left(B\right)={P\left(X=6\right)}+{P\left(X=7\right)}+{P\left(X=8\right)}=0.1+0.2+0.2=0.5$，$P\left(A\cap B\right)={P\left(X=6\right)}+{P\left(X=8\right)}=0.3$．
+
+\result{$P\left(A\right)P\left(B\right)=0.25\neq0.3=P\left(A\cap B\right)$，由相互独立的定义，$A$、$B$ 不相互独立．}
+\end{parts}
+\end{solution}
+
+\importance{3}
+% 题源ID：L02-MMS2-E08；类别：原题；精确路径：素材/2024二模/09-2024宝山二模.pdf；题号：T19；范围：保留原题三问，仅统一符号和排版．
+\begin{example}[2024宝山二模·T19][95mm]
+在课外活动中，甲、乙两名同学进行投篮比赛，每人投 $3$ 次，每投进一次得 $2$ 分，否则得 $0$ 分．已知甲每次投进的概率为 $\dfrac12$，且每次投篮相互独立；乙第一次投篮，投进的概率为 $\dfrac12$，从第二次投篮开始，若前一次投进，则该次投进的概率为 $\dfrac35$，若前一次没投进，则该次投进的概率为 $\dfrac25$．
+\begin{parts}
+\item 求甲投篮 $3$ 次得 $2$ 分的概率；
+\item 若乙投篮 $3$ 次得分为 $X$，求 $X$ 的分布和期望；
+\item 比较甲、乙的比赛结果．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c20:ex}、\mbox{结论~\ref{c20:dist}（1）}；二项分布；树形图，乘法公式与互斥事件的概率加法公式求分布；比较期望与方差．
+\end{approach}
+
+\begin{solution}
+\begin{parts}
+\item 甲投进的次数 $Z\sim B\left(3,\dfrac12\right)$，得 $2$ 分即 $Z=1$．\result{由二项分布的概率公式，所求概率为 $\mathrm C_3^1\left(\dfrac12\right)^3=\dfrac38$．}
+\item 乙每次投篮的结果依赖前一次，画树形图，沿每条路径用乘法公式计算概率．
+
+\centerfigure{\FigShotTree}{乙的八条路径：右侧为得分与路径概率}
+
+$X$ 的可能取值为 $0,2,4,6$．
+
+由互斥事件的概率加法公式，合并得分相同的路径，例如 $X=2$ 对应三条路径，概率为 $\dfrac{6+4+6}{50}=\dfrac8{25}$．
+
+$$
+X\sim\begin{pmatrix}0&2&4&6\\[2pt]\frac9{50}&\frac8{25}&\frac8{25}&\frac9{50}\end{pmatrix},\qquad E\left[X\right]=2\times\frac8{25}+4\times\frac8{25}+6\times\frac9{50}=3 .
+$$
+
+\result{所以 $X$ 的分布如上，期望 $E\left[X\right]=3$．}
+\item 甲的得分 $Y=2Z$．
+
+由二项分布的期望与方差公式及\mbox{结论~\ref{c20:ex}（2）}，$E\left[Y\right]=2\times\dfrac32=3$，$D\left[Y\right]=4\times3\times\dfrac12\times\dfrac12=3$．
+
+由方差的计算公式，$E\left[X^2\right]=4\times\dfrac8{25}+16\times\dfrac8{25}+36\times\dfrac9{50}=\dfrac{322}{25}$，$D\left[X\right]=\dfrac{322}{25}-9=\dfrac{97}{25}$．
+
+\result{$E\left[X\right]=E\left[Y\right]$，$D\left[X\right]>D\left[Y\right]$，所以甲、乙得分的期望相同，甲的得分较稳定．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+由全概率公式，乙第二次投进的概率为 $\dfrac12\times\dfrac35+\dfrac12\times\dfrac25=\dfrac12$，第三次同样为 $\dfrac12$，与甲相同，所以期望相等．
+
+乙“投进后更易投进”，得分 $0$ 与 $6$ 的概率都比甲大，方差较大．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS2-E09；类别：原题；精确路径：素材/2023二模/09-2023金山二模.pdf；题号：T19；范围：保留原题两问与数据表，仅统一符号和排版．
+\begin{example}[2023金山二模·T19][85mm]
+\label{e20b:stock}某网站计划 $4$ 月份订购草莓在网络销售，每天的进货量相同，成本价为每盒 $15$ 元．决定每盒售价为 $20$ 元，未售出的草莓降价处理，每盒 $10$ 元．假设当天进货能全部售完．根据销售经验，每天的购买量与网站每天的浏览量（单位：万次）有关．为确定草莓的进货量，相关人员统计了前两年 $4$ 月份（共 $60$ 天）网站每天的浏览量、购买草莓的数量（单位：盒）以及达到该流量的天数，如下表所示：
+\begin{datatable}{ccc}
+每天的浏览量 & $\left(0,1\right)$ & $\left[1,+\infty\right)$\\
+\midrule
+每天的购买量 & $600$ & $900$\\
+天数 & $36$ & $24$\\
+\end{datatable}
+以每天的浏览量位于各区间的频率代替浏览量位于该区间的概率．
+\begin{parts}
+\item 求 $4$ 月份草莓一天的购买量 $X$（单位：盒）的分布；
+\item 设 $4$ 月份销售草莓一天的利润为 $Y$（单位：元），一天的进货量为 $n$（单位：盒），$n$ 为正整数且 $n\in\left[600,900\right]$，当 $n$ 为多少时，$Y$ 的期望达到最大值，并求此最大值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:ex}（1）}；以频率代替概率求分布；按购买量分类写出 $Y$，由期望的定义得 $E\left[Y\right]$ 关于 $n$ 的一次函数，由单调性求最大值．
+\end{approach}
+
+\begin{thinkmap}
+（2）
+\begin{explore}
+\xobs 进货量 $n$ 是决策变量，购买量 $X$ 只取 $600$、$900$；利润 $Y$ 随 $X$ 与 $n$ 变化，所求是使 $E\left[Y\right]$ 最大的 $n$．
+\xtry 取进货量等于购买量的期望 $E\left[X\right]=720$．
+\xstuck 这一取法没有依据：购买量超过进货量时只能售出 $n$ 盒，$Y$ 不是 $X$ 的一次函数，$E\left[Y\right]$ 不能以 $E\left[X\right]$ 代入求得．
+\xturn 按 $X$ 的两个取值分别写出 $Y$ 关于 $n$ 的表达式，再求 $E\left[Y\right]$ 关于 $n$ 的函数．
+\xpath \map{\casesplit{购买量 $X$}{\when{$X=600$}{$Y=6000-5n$}\\\when{$X=900$}{$Y=5n$}}\so$E\left[Y\right]=3600-n$，随 $n$ 增大而减小}
+\xcheck 每多进 $1$ 盒，期望利润改变 $\frac25\times5-\frac35\times5=-1$ 元；$n=720$ 时 $E\left[Y\right]=2880<3000$，最大值在 $n=600$ 处取得．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item \result{以频率代替概率，${P\left(X=600\right)}=\dfrac{36}{60}=\dfrac35$，${P\left(X=900\right)}=\dfrac{24}{60}=\dfrac25$，即 $X\sim\begin{pmatrix}600&900\\[2pt]\frac35&\frac25\end{pmatrix}$．}
+\item
+\begin{branches}
+\item[购买量为 $600$ 时：]售出 $600$ 盒，其余 $n-600$ 盒降价处理，
+$$
+Y=20\times600+10\left(n-600\right)-15n=6000-5n ;
+$$
+\item[购买量为 $900$ 时：]$n\leq900$，进货全部按原价售出，$Y=20n-15n=5n$．
+\end{branches}
+
+由期望的定义，$E\left[Y\right]=\dfrac35\left(6000-5n\right)+\dfrac25\times5n=3600-n$．
+
+\result{$E\left[Y\right]$ 随 $n$ 增大而减小，所以 $n=600$ 时 $E\left[Y\right]$ 达到最大值 $3000$ 元．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+在 $600$ 盒的基础上每多进 $1$ 盒：购买量为 $900$ 时多赚 $5$ 元（概率 $\dfrac25$），购买量为 $600$ 时多亏 $5$ 元（概率 $\dfrac35$），期望减少 $1$ 元，与 $E\left[Y\right]=3600-n$ 一致．
+\end{remark}
+
+\section{二项分布、超几何分布与正态分布}
+
+\begin{conclusion}[三种常用分布]\label{c20:dist}
+\begin{points}
+\item \term{二项分布}：在 $n$ 次独立重复试验中，每次事件 $A$ 发生的概率为 $p$，$A$ 发生的次数 $X\sim B\left(n,p\right)$，${P\left(X=k\right)}=\mathrm C_n^kp^k\left(1-p\right)^{n-k}$（$k=0,1,\cdots,n$），$E\left[X\right]=np$，$D\left[X\right]=np\left(1-p\right)$；
+\item \term{超几何分布}：$N$ 件产品中有 $M$ 件次品，不放回地任取 $n$ 件，次品数 $X$ 满足 ${P\left(X=k\right)}=\dfrac{\mathrm C_M^k\mathrm C_{N-M}^{n-k}}{\mathrm C_N^n}$，$E\left[X\right]=\dfrac{nM}N$；
+\item \term{正态分布}：$X\sim N\left(\mu,\sigma^2\right)$ 的密度曲线关于 $x=\mu$ 对称，$\sigma$ 越小曲线越集中；${P\left(\left\lvert X-\mu\right\rvert<\sigma\right)}\approx0.683$，${P\left(\left\lvert X-\mu\right\rvert<2\sigma\right)}\approx0.954$，${P\left(\left\lvert X-\mu\right\rvert<3\sigma\right)}\approx0.997$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigNormalSigma}{正态密度曲线关于 $x=\mu$ 对称，三个 $\sigma$ 区间的概率\label{fig20:sigma}}
+
+\begin{explanation}
+有放回地抽取或独立重复的试验，次数服从二项分布；从有限总体中不放回地抽取，个数服从超几何分布．
+
+正态分布的区间概率由对称性化为已知区间的概率：
+$$
+{P\left(X<\mu\right)}=0.5,\qquad{P\left(X>\mu+a\right)}={P\left(X<\mu-a\right)}=\frac12\left[1-{P\left(\left\lvert X-\mu\right\rvert\leq a\right)}\right] .
+$$
+\end{explanation}
+
+\begin{attention}
+二项分布仅适用于各次试验相互独立、每次成功的概率相同的情形；不放回地抽取按超几何分布计算，题设说明总体容量远大于抽取的个数或要求“以频率估计概率”时，才按二项分布计算．
+\end{attention}
+
+\importance{2}
+% 题源ID：L02-MMS2-E10；类别：规范化整理；精确路径：素材/2023二模/08-2023ğĈĈÖĥŝÄ£.pdf（2023黄浦二模）；题号：T10；范围：补写“各天价格的变化相互独立”，其余不变．
+\begin{example}[2023黄浦二模·T10][40mm]
+若每经过一天某种物品的价格变为原来的 $1.02$ 倍的概率为 $0.5$，变为原来的 $0.98$ 倍的概率也为 $0.5$，且各天价格的变化相互独立，则经过 $6$ 天该物品的价格较原来价格增加的概率为\blank{$\dfrac{11}{32}$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:dist}（1）}；独立重复试验，二项分布；由价格关于 $X$ 的单调性确定 $X$ 的范围．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：每天价格乘 $1.02$ 或 $0.98$，各天相互独立，两种变化的概率都是 $\frac12$}{上涨天数 $X\sim B\left(6,\frac12\right)$；$1.02\times0.98=1-0.02^2<1$，涨、跌天数相同时价格下降，须检验分界值 $X=3$、$4$．}
+
+\map{价格增加 $\iff1.02^X\times0.98^{6-X}>1$\from\paths{\ok{$X\geq4$：随 $X$ 增大而增大，$X=4$ 时大于 $1$}\\\no{$X\geq3$}{$X=3$ 时 $0.9996^3<1$，价格下降}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $6$ 天中价格变为原来 $1.02$ 倍的天数为 $X$，各天相互独立，$X\sim B\left(6,\dfrac12\right)$．
+
+$6$ 天后的价格为原来的 $1.02^X\times0.98^{6-X}$ 倍，$X$ 越大，价格越高．
+
+$X=3$ 时，$\left(1.02\times0.98\right)^3=0.9996^3<1$，价格下降；$X=4$ 时，$0.9996^2\times1.02^2>0.999\times1.04>1$，价格增加；故价格增加当且仅当 $X\geq4$．
+
+\result{由二项分布的概率公式，所求概率为 $\dfrac{\mathrm C_6^4+\mathrm C_6^5+\mathrm C_6^6}{2^6}=\dfrac{22}{64}=\dfrac{11}{32}$．}
+\end{solution}
+
+\begin{remark}
+$1.02\times0.98=1-0.02^2<1$，涨、跌天数相同时价格下降，须涨的天数多于跌的天数．
+\end{remark}
+
+\importance{3}
+% 题源ID：L02-MMS2-E11；类别：原题；精确路径：素材/2025二模/04-2025虹口二模.pdf；题号：T9；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025虹口二模·T9][38mm]
+某工厂生产的零件长度 $X$（单位：毫米）服从正态分布 $N\left(3,\sigma^2\right)$，且 ${P\left(\left\lvert X-3\right\rvert\leq0.5\right)}=0.8$，若对该工厂同批生产的 $4$ 个零件逐一检查，则仅有 $1$ 个零件的长度大于 $3.5$ 毫米的概率为\blank{$0.2916$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:dist}（1）（3）}；正态分布的对称性；独立重复试验，二项分布．
+\end{approach}
+
+\begin{solution}
+由正态密度曲线关于 $x=3$ 的对称性，${P\left(X>3.5\right)}={P\left(X<2.5\right)}=\dfrac{1-0.8}2=0.1$．
+
+\centerfigure{\FigPartNormal}{中间区间概率 $0.8$，两侧各 $0.1$}
+
+$4$ 个零件的长度相互独立，长度大于 $3.5$ 毫米的个数 $Y\sim B\left(4,0.1\right)$．\result{由二项分布的概率公式，${P\left(Y=1\right)}=\mathrm C_4^1\times0.1\times0.9^3=0.2916$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L02-MMS2-E12；类别：原题；精确路径：素材/2025二模/03-2025嘉定二模.pdf；题号：T10；范围：保留原题与参考数据，仅统一符号和排版．
+\begin{example}[2025嘉定二模·T10][38mm]
+已知某次数学的测试成绩 $X$ 服从 $\mu=75$、$\sigma^2=64$ 的正态分布，若小明的成绩不低于 $91$ 分，那么他的成绩大约超过了\blank{$97.7$}$\%$ 的学生（精确到 $0.1\%$）．（参考数据：${P\left(\left\lvert X-\mu\right\rvert<\sigma\right)}\approx68.3\%$，${P\left(\left\lvert X-\mu\right\rvert<2\sigma\right)}\approx95.4\%$，${P\left(\left\lvert X-\mu\right\rvert<3\sigma\right)}\approx99.7\%$）
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:dist}（3）}；将 $91$ 写成 $\mu+2\sigma$，正态分布的对称性．
+\end{approach}
+
+\begin{solution}
+$\sigma=8$，$91=75+2\times8=\mu+2\sigma$，小明的成绩超过的学生比例为 ${P\left(X<91\right)}$．
+
+由正态密度曲线的对称性（见图~\ref{fig20:sigma}），${P\left(X<\mu\right)}=0.5$，${P\left(\mu\leq X<\mu+2\sigma\right)}=\dfrac12{P\left(\left\lvert X-\mu\right\rvert<2\sigma\right)}$，故
+$$
+{P\left(X<91\right)}=0.5+\frac{95.4\%}2=97.7\% .
+$$
+
+\result{所以小明的成绩大约超过了 $97.7\%$ 的学生．}
+\end{solution}
+
+
+\importance{3}
+% 题源ID：L02-MMS2-E13；类别：原题；精确路径：素材/2024二模/04-2024闵行二模.pdf；题号：T19；范围：保留原题三问，仅统一符号和排版．
+\begin{example}[2024闵行二模·T19][95mm]
+ChatGPT 是 OpenAI 研发的一款聊天机器人程序，是人工智能技术驱动的自然语言处理工具，它能够基于在预训练阶段所见的模式和统计规律来生成回答，但它的回答可能会受到训练数据信息的影响，不一定完全正确．某科技公司在使用 ChatGPT 对某一类问题进行测试时发现，如果输入的问题没有语法错误，它回答正确的概率为 $0.98$；如果出现语法错误，它回答正确的概率为 $0.18$．假设每次输入的问题出现语法错误的概率为 $0.1$，且每次输入问题，ChatGPT 的回答是否正确相互独立．该公司科技人员小张想挑战下 ChatGPT，小张和 ChatGPT 各自从给定的 $10$ 个问题中随机抽取 $9$ 个作答，已知在这 $10$ 个问题中，小张能正确作答其中的 $9$ 个．
+\begin{parts}
+\item 求小张能全部回答正确的概率；
+\item 求一个问题能被 ChatGPT 回答正确的概率；
+\item 在这轮挑战中，分别求出小张和 ChatGPT 答对题数的期望与方差．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（1）}、\mbox{结论~\ref{c20:total}（2）}、\mbox{结论~\ref{c20:dist}（1）（2）}；古典概型；全概率公式；超几何分布与二项分布的期望与方差．
+\end{approach}
+
+\begin{solution}
+\begin{parts}
+\item 从 $10$ 个问题中抽取 $9$ 个，共 $\mathrm C_{10}^9=10$ 种等可能的结果；全部答对当且仅当小张不会的那一题未被抽到，只有 $1$ 种．\result{所求概率为 $\dfrac1{10}$．}
+\item 记 $C$ 为“输入的问题有语法错误”，$D$ 为“回答正确”．
+
+\centerfigure{\FigGPTTree}{以有无语法错误为第一层}
+
+\result{由全概率公式，$P\left(D\right)=P\left(\overline C\right)P\left(D\,|\,\overline C\right)+P\left(C\right)P\left(D\,|\, C\right)=0.9\times0.98+0.1\times0.18=0.9$．}
+\item 小张答对的题数 $X$ 服从超几何分布（$10$ 题中有 $9$ 题会，不放回地取 $9$ 题），$X$ 的可能取值为 $8,9$，由（1）得 ${P\left(X=9\right)}=\dfrac1{10}$，${P\left(X=8\right)}=\dfrac9{10}$．
+
+$$
+E\left[X\right]=8\times\frac9{10}+9\times\frac1{10}=8.1,\qquad D\left[X\right]=\left(8-8.1\right)^2\times\frac9{10}+\left(9-8.1\right)^2\times\frac1{10}=0.09 .
+$$
+
+ChatGPT 各题回答是否正确相互独立，每题答对的概率为 $0.9$，答对的题数 $Y\sim B\left(9,0.9\right)$．\result{由二项分布的期望与方差公式，$E\left[Y\right]=9\times0.9=8.1$，$D\left[Y\right]=9\times0.9\times0.1=0.81$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+期望相同时，不放回地抽取（超几何分布）比独立重复（二项分布）的结果更集中．
+\end{remark}
+
+\section{综合运用}
+
+\importance{3}
+% 题源ID：L02-MMS2-E14；类别：规范化整理；精确路径：素材/2025二模/16-2025长宁二模.pdf；题号：T19；范围：顾客 A、B 改称顾客甲、乙，避免与事件记号冲突；第（2）问的两小问①②改编为第（2）（3）问，“试从实付金额的期望值分析”改为“以实付金额的期望为依据，判断”，数据不变．
+\begin{example}[2025长宁二模·T19][100mm]
+为响应国家促进消费的政策，某大型商场举办了“消费满减乐翻天”的优惠活动，顾客消费满 $800$ 元（含 $800$ 元）可抽奖一次，抽奖方案有两种（顾客只能选择其中的一种）．
+
+方案 $1$：从装有 $5$ 个红球、$3$ 个蓝球（形状、大小完全相同）的抽奖盒中，有放回地依次摸出 $3$ 个球．每摸出 $1$ 次红球，立减 $150$ 元，若 $3$ 次都摸到红球，则额外再减 $200$ 元（即总共减 $650$ 元）．
+
+方案 $2$：从装有 $5$ 个红球、$3$ 个蓝球（形状、大小完全相同）的抽奖盒中，不放回地依次摸出 $3$ 个球，中奖规则为：若摸出 $3$ 个红球，享受免单优惠；若摸出 $2$ 个红球，则打 $5$ 折；其余情况无优惠．
+\begin{parts}
+\item 顾客甲选择抽奖方案 $2$，已知他第一次摸出红球，求他能够享受优惠的概率；
+\item 顾客乙恰好消费了 $800$ 元，若他选择抽奖方案 $1$，求他实付金额的分布和期望（结果精确到 $0.01$）；
+\item 以实付金额的期望为依据，判断顾客乙选择何种抽奖方案更合理．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（2）}、\mbox{结论~\ref{c20:total}（1）}、\mbox{结论~\ref{c20:dist}（1）（2）}、\mbox{结论~\ref{c20:ex}（3）}；缩小样本空间求条件概率，对立事件；二项分布；超几何分布；比较期望．
+\end{approach}
+
+\begin{thinkmap}
+\map{（3）\goal{要判断：哪种方案的实付金额期望较小}\from\need{$E\left[W\right]\approx469.92$（第（2）问）\\[2pt]$E\left[W'\right]$\from\paths{\ok{红球个数 $K'$ 服从超几何分布}\\\no{按 $B\left(3,\frac58\right)$ 计算}{不放回，各次不独立}}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 第一次摸出红球后，盒中余 $4$ 个红球、$3$ 个蓝球；享受优惠即共摸出至少 $2$ 个红球，即后两次至少摸出 $1$ 个红球．\result{用缩小样本空间的方法，由对立事件的概率公式与乘法公式，所求概率为 $1-\dfrac37\times\dfrac26=\dfrac67$．}
+\item 有放回地摸 $3$ 次，各次相互独立，摸出红球的次数 $K\sim B\left(3,\dfrac58\right)$，实付金额 $W$ 在 $K=0,1,2,3$ 时分别为 $800$、$650$、$500$、$150$ 元，由二项分布的概率公式，
+$$
+W\sim\begin{pmatrix}800&650&500&150\\[2pt]\frac{27}{512}&\frac{135}{512}&\frac{225}{512}&\frac{125}{512}\end{pmatrix}\approx\begin{pmatrix}800&650&500&150\\0.05&0.26&0.44&0.24\end{pmatrix},
+$$
+\result{$E\left[W\right]=\dfrac{800\times27+650\times135+500\times225+150\times125}{512}=\dfrac{240600}{512}\approx469.92$（元）．}
+\item 方案 $2$ 不放回地摸 $3$ 个球，红球个数 $K'$ 服从超几何分布：${P\left(K'=3\right)}=\dfrac{\mathrm C_5^3}{\mathrm C_8^3}=\dfrac{10}{56}$，${P\left(K'=2\right)}=\dfrac{\mathrm C_5^2\mathrm C_3^1}{\mathrm C_8^3}=\dfrac{30}{56}$，其余情况的概率为 $\dfrac{16}{56}$；实付金额 $W'$ 分别为 $0$、$400$、$800$ 元，$E\left[W'\right]=\dfrac{400\times30+800\times16}{56}=\dfrac{24800}{56}\approx442.86$（元）．
+\result{实付金额是成本，$E\left[W'\right]<E\left[W\right]$，所以顾客乙选择方案 $2$ 更合理．}
+\end{parts}
+\end{solution}

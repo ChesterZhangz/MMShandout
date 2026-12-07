@@ -1,0 +1,547 @@
+% 第十四课图形（两个班共用）。所有点的坐标均由曲线方程算出，横纵单位相同。
+% \aux{...} 中的辅助线、辅助点只在教师版出现。宏名以 \FigLxiv 开头。
+
+% ======================================================================
+% MMS1
+% ======================================================================
+
+% MMS1 例1：x^2/4+y^2=1．θ=π/4 时 1/r^2=5/8，A(0.8944,0.8944)，B(-0.8944,0.8944)，面积 4/5；
+% θ=20° 时 A'(1.6170,0.5885)，B'(-0.3581,0.9838)，面积 0.9008（虚线）．
+\newcommand{\FigLxivPerpArea}{%
+\begin{tikzpicture}[scale=.95]
+\draw[mms/axis] (-2.4,0)--(2.5,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.25)--(0,1.45) node[above] {$y$};
+\coordinate (O) at (0,0); \coordinate (A) at (0.8944,0.8944); \coordinate (B) at (-0.8944,0.8944);
+\coordinate (A2) at (1.6170,0.5885); \coordinate (B2) at (-0.3581,0.9838);
+\fill[mmsSoft] (O)--(A)--(B)--cycle;
+\draw[mms/curve] (0,0) ellipse[x radius=2,y radius=1];
+\draw[mms/line] (O)--(A)--(B)--cycle;
+\draw[mms/guide] (O)--(A2)--(B2)--cycle;
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.8mm] {right angle=A--O--B};
+\foreach \p in {A,B,A2,B2} \node[mms/point] at (\p) {};
+\node[above right] at (A) {$A$}; \node[above left] at (B) {$B$};
+\node[right] at (A2) {$A'$}; \node[above left] at (B2) {$B'$}; \node[below] at (O) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例2：x^2=4y；取 a=1，b=17/4，P(1,17/4)，l：y=x/2+15/4，A(5,25/4)，B(-3,9/4)，C(0,15/4)；
+% 教师版：D(-1,1/4)，k_DA=1，k_DB=-1，DA⊥DB．
+\newcommand{\FigLxivFixedRight}{%
+\begin{tikzpicture}[scale=.36]
+\draw[mms/axis] (-4.4,0)--(6.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-.9)--(0,8) node[above] {$y$};
+\draw[mms/curve,domain=-4:5.45,samples=60] plot (\x,{\x*\x/4});
+\coordinate (A) at (5,6.25); \coordinate (B) at (-3,2.25); \coordinate (P) at (1,4.25); \coordinate (C) at (0,3.75); \coordinate (D) at (-1,0.25);
+\draw[mms/line] (-3.8,1.85)--(5.8,6.65) node[right] {$l$};
+\aux{\draw[mms/line] (D)--(A) (D)--(B); \pic[draw=mmsAccent,line width=.6pt,angle radius=2.2mm] {right angle=A--D--B}; \node[mms/point] at (D) {}; \node[below] at (D) {$D$};}
+\foreach \p in {A,B,P,C} \node[mms/point] at (\p) {};
+\node[below right] at (A) {$A$}; \node[above left] at (B) {$B$}; \node[above] at (P) {$P$}; \node[above left] at (C) {$C$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例3：x^2-y^2/3=1，A(-1,0)，F(2,0)；E(1.5,1.9365)：∠EAF=37.76°，∠EFA=75.52°=2∠EAF．
+% 两支用 x=±cosh s，y=√3 sinh s 绘制．
+\newcommand{\FigLxivDoubleAngle}{%
+\begin{tikzpicture}[scale=.75]
+\draw[mms/axis] (-2.3,0)--(3,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.9)--(0,3.1) node[above] {$y$};
+\draw[mms/curve,domain=-.95:1.25,samples=50] plot ({cosh(\x)},{sqrt(3)*sinh(\x)});
+\draw[mms/curve,domain=-.95:.95,samples=40] plot ({-cosh(\x)},{sqrt(3)*sinh(\x)});
+\coordinate (A) at (-1,0); \coordinate (F) at (2,0); \coordinate (E) at (1.5,1.9365);
+\draw[mms/line] (A)--(E)--(F);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=5mm,"$\alpha$",angle eccentricity=1.45] {angle=F--A--E};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=4mm,"$\beta$",angle eccentricity=1.55] {angle=E--F--A};
+\foreach \p in {A,F,E} \node[mms/point] at (\p) {};
+\node[below left] at (A) {$A$}; \node[below] at (F) {$F$}; \node[above right] at (E) {$E$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例4（题图）：x^2/4+y^2=1，取 P(4,3/2)：C(1.2,0.8)，D(0.7692,-0.9231)．
+\newcommand{\FigLxivVertexChords}{%
+\begin{tikzpicture}[scale=.72]
+\draw[mms/axis] (-2.5,0)--(4.7,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,2) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius=2,y radius=1];
+\draw[mms/guide] (4,-1.2)--(4,1.9) node[above] {$x=4$};
+\coordinate (A) at (-2,0); \coordinate (B) at (2,0); \coordinate (P) at (4,1.5);
+\coordinate (C) at (1.2,0.8); \coordinate (D) at (0.7692,-0.9231);
+\draw[mms/line] (A)--(P) (B)--(P);
+\draw[mms/line] ($(D)!-.15!(C)$)--($(C)!-.15!(D)$);
+\foreach \p in {A,B,P,C,D} \node[mms/point] at (\p) {};
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (P) {$P$};
+\node[above left] at (C) {$C$}; \node[below left] at (D) {$D$};
+\end{tikzpicture}}
+
+% MMS1 例4（解析）：P(4,t)．t=3/2：C(1.2,0.8)，D(0.7692,-0.9231)；t=√3：C(1,0.8660)，D(1,-0.8660)；
+% t=-3：C(0,-1)，D(1.6,0.6)．三条弦都过 K(1,0)．
+\newcommand{\FigLxivChordsK}{%
+\begin{tikzpicture}[scale=.66]
+\draw[mms/axis] (-2.5,0)--(4.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.5)--(0,1.9) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius=2,y radius=1];
+\draw[mms/guide] (4,-1.4)--(4,1.8) node[above] {$x=4$};
+\coordinate (A) at (-2,0); \coordinate (B) at (2,0); \coordinate (K) at (1,0); \coordinate (P) at (4,1.5);
+\draw[mms/guide] (A)--(P)--(B);
+\draw[mms/line] ($(0.7692,-0.9231)!-.15!(1.2,0.8)$)--($(1.2,0.8)!-.15!(0.7692,-0.9231)$);
+\draw[mms/line] (1,-1.12)--(1,1.12);
+\draw[mms/line] ($(0,-1)!-.12!(1.6,0.6)$)--($(1.6,0.6)!-.12!(0,-1)$);
+\foreach \p in {(1.2,0.8),(0.7692,-0.9231),(1,0.8660),(1,-0.8660),(0,-1),(1.6,0.6),(4,1.5)} \node[mms/point] at \p {};
+\node[mms/point,fill=mmsAccent,draw=mmsAccent,minimum size=4pt] at (K) {};
+\node[below right] at (K) {$K$};
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (P) {$P$};
+\node[above=4pt] at (1.2,0.8) {$C$}; \node[below left] at (0.7692,-0.9231) {$D$};
+\end{tikzpicture}}
+
+% MMS1 例5：x^2/4+y^2/3=1，F1(-1,0)，F2(1,0)；取 P(1.4,1.2369)：
+% Q1(-1.9231,-0.4757)，Q2(0.4545,-1.6867)，R=Q1F2∩Q2F1=(-0.7538,-0.2854)．
+\newcommand{\FigLxivFocalPair}{%
+\begin{tikzpicture}[scale=.78]
+\draw[mms/axis] (-2.5,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2)--(0,2.05) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius=2,y radius={sqrt(3)}];
+\coordinate (F1) at (-1,0); \coordinate (F2) at (1,0); \coordinate (P) at (1.4,1.2369);
+\coordinate (Q1) at (-1.9231,-0.4757); \coordinate (Q2) at (0.4545,-1.6867); \coordinate (R) at (-0.7538,-0.2854);
+\draw[mms/line] (P)--(Q1) (P)--(Q2);
+\draw[mms/line] (Q1)--(F2) (Q2)--(F1);
+\aux{\fill[mmsAccent,opacity=.18] (F1)--(Q1)--(R)--cycle; \fill[mmsMain,opacity=.15] (F2)--(Q2)--(R)--cycle;}
+\foreach \p in {F1,F2,P,Q1,Q2,R} \node[mms/point] at (\p) {};
+\node[above left] at (F1) {$F_1$}; \node[above right] at (F2) {$F_2$}; \node[above right] at (P) {$P$};
+\node[left] at (Q1) {$Q_1$}; \node[below] at (Q2) {$Q_2$}; \node[below] at (R) {$R$};
+\end{tikzpicture}}
+
+% MMS1 例6：C2：x^2-y^2/2=1，渐近线 y=±√2x，F2(√3,0)；取 k=4：C(2.6793,3.7892)，D(1.2796,-1.8097)，
+% M(1.9795,0.9897)；P(1.0306,-0.3523)（MP 平行于 y=√2x），Q(1.5263,1.6307)（MQ 平行于 y=-√2x），k_PQ=4．
+% 两支用 x=±cosh s，y=√2 sinh s 绘制．
+\newcommand{\FigLxivAsymMid}{%
+\begin{tikzpicture}[scale=.6]
+\draw[mms/axis] (-1.9,0)--(3.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.4)--(0,4.4) node[above] {$y$};
+\draw[mms/guide] (-1.3,-1.8385)--(2.95,4.1719);
+\draw[mms/guide] (-1.3,1.8385)--(1.65,-2.3335);
+\draw[mms/curve,domain=-1.2:1.5,samples=50] plot ({cosh(\x)},{sqrt(2)*sinh(\x)});
+\draw[mms/curve,domain=-1.2:1.2,samples=50] plot ({-cosh(\x)},{sqrt(2)*sinh(\x)});
+\coordinate (F) at (1.7321,0); \coordinate (C) at (2.6793,3.7892); \coordinate (D) at (1.2796,-1.8097);
+\coordinate (M) at (1.9795,0.9897); \coordinate (P) at (1.0306,-0.3523); \coordinate (Q) at (1.5263,1.6307);
+\draw[mms/line] ($(D)!-.12!(C)$)--($(C)!-.08!(D)$) node[right] {$l_2$};
+\draw[mms/line] (M)--(P) (M)--(Q);
+\draw[mms/curve2] ($(P)!-.25!(Q)$)--($(Q)!-.35!(P)$);
+\foreach \p in {F,C,D,M,P,Q} \node[mms/point] at (\p) {};
+\node[below right] at (F) {$F_2$}; \node[left] at (C) {$C$}; \node[right] at (D) {$D$};
+\node[right] at (M) {$M$}; \node[left] at (P) {$P$}; \node[left] at (Q) {$Q$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例7（①）：x^2/4+y^2=1，θ=30°：A(1.7321,0.5)，B(-1.7321,0.5)，C(0,-1)，重心 O．
+\newcommand{\FigLxivSelfEllipse}{%
+\begin{tikzpicture}[scale=.8]
+\draw[mms/axis] (-2.4,0)--(2.5,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.35) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius=2,y radius=1];
+\coordinate (A) at (1.7321,0.5); \coordinate (B) at (-1.7321,0.5); \coordinate (C) at (0,-1);
+\draw[mms/line] (A)--(B)--(C)--cycle;
+\draw[mms/guide] (A)--(-0.8660,-0.25) (B)--(0.8660,-0.25);
+\foreach \p in {A,B,C} \node[mms/point] at (\p) {};
+\node[mms/point,fill=mmsAccent,draw=mmsAccent] at (0,0) {};
+\node[above right] at (A) {$A$}; \node[above left] at (B) {$B$}; \node[below right] at (C) {$C$};
+\node[above right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例7（②）：x^2-y^2=1，A(1,0)；若 O 为重心，BC 的中点 M(-1/2,0) 在两支之间．
+\newcommand{\FigLxivSelfHyper}{%
+\begin{tikzpicture}[scale=.8]
+\draw[mms/axis] (-2.4,0)--(2.5,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.6)--(0,1.65) node[above] {$y$};
+\draw[mms/curve,domain=-1.2:1.2,samples=40] plot ({cosh(\x)},{sinh(\x)});
+\draw[mms/curve,domain=-1.2:1.2,samples=40] plot ({-cosh(\x)},{sinh(\x)});
+\draw[mms/guide] (-1.6,-1.6)--(1.6,1.6); \draw[mms/guide] (-1.6,1.6)--(1.6,-1.6);
+\node[mms/point] at (1,0) {}; \node[below right] at (1,0) {$A$};
+\node[mms/open point] at (-0.5,0) {}; \node[above] at (-0.5,0) {$M$};
+\node[below] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例8：a=√2/4，s=a^{1/3}=√2/2；C1：y^2=√2x，C2：x^2=4y；P(2.8284,2)，Q(0.7071,-1)，R(-1.4142,0.5)；
+% 公切线 y=-0.7071x-0.5；∠PQR=90°．
+\newcommand{\FigLxivCommonTangent}{%
+\begin{tikzpicture}[scale=.68]
+\draw[mms/axis] (-2.4,0)--(4.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.9)--(0,3.1) node[above] {$y$};
+\draw[mms/curve,domain=-1.7:2.35,samples=50] plot ({\x*\x/sqrt(2)},\x);
+\draw[mms/curve2,domain=-2.3:3.45,samples=50] plot (\x,{\x*\x/4});
+\coordinate (P) at (2.8284,2); \coordinate (Q) at (0.7071,-1); \coordinate (R) at (-1.4142,0.5);
+\draw[mms/line] (-2.2,1.0556)--(1.7,-1.7021) node[below] {$l_3$};
+\draw[mms/guide] (P)--(Q) (P)--(R);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.8mm] {right angle=P--Q--R};
+\foreach \p in {P,Q,R} \node[mms/point] at (\p) {};
+\node[below right] at (P) {$P$}; \node[below left] at (Q) {$Q$}; \node[below left] at (R) {$R$};
+\node[right] at (3.92,2.35) {$C_1$}; \node[left] at (-2.2,1.21) {$C_2$};
+\end{tikzpicture}}
+
+% MMS1 例9：x^2=4y，F(0,1)，圆 x^2+(y-1)^2=1；取 l：y=x/2+1：A(-1.2361,0.3820)，B(3.2361,2.6180)，
+% C(-0.8944,0.5528)，D(0.8944,1.4472)；切线 l1：y=-0.618x-0.382，l2：y=1.618x-2.618，交于 P(1,-1)．
+\newcommand{\FigLxivTangentPair}{%
+\begin{tikzpicture}[scale=.62]
+\draw[mms/axis] (-3,0)--(4.3,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.6)--(0,4) node[above] {$y$};
+\draw[mms/curve,domain=-2.7:3.8,samples=60] plot (\x,{\x*\x/4});
+\draw[mms/curve2] (0,1) circle(1);
+\coordinate (F) at (0,1); \coordinate (A) at (-1.2361,0.3820); \coordinate (B) at (3.2361,2.6180);
+\coordinate (C) at (-0.8944,0.5528); \coordinate (D) at (0.8944,1.4472); \coordinate (P) at (1,-1);
+\draw[mms/line] (-2.2,-0.1)--(3.9,2.95) node[below right] {$l$};
+\draw[mms/line] (-2.1,0.9)--(1.6,-1.3708) node[below] {$l_1$};
+\draw[mms/line] (0.6,-1.6472)--(3.7,3.3686) node[above] {$l_2$};
+\aux{\draw[mms/guide] (-2.8,-1)--(4,-1) node[right] {$y=-1$};}
+\foreach \p in {F,A,B,C,D,P} \node[mms/point] at (\p) {};
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\node[above left] at (D) {$D$}; \node[right] at (F) {$F$}; \node[below left] at (P) {$P$};
+\end{tikzpicture}}
+
+% MMS1 例10：P 在圆 (x-4)^2+(y-2)^2=4 上．b≥1 时 Q_P=(a-1,b-1) 在圆 (x-3)^2+(y-1)^2=4 的
+% y≥0 部分（圆心角 -30° 至 210°）；0≤b<1 时 Q_P=(a-1,0) 在线段 3-√3≤x≤3+√3 上．
+% 样例：P(2.4,3.2)，Q_P(1.4,2.2)；P'(5.2,0.4)，Q_{P'}(4.2,0)．
+\newcommand{\FigLxivNearest}{%
+\begin{tikzpicture}[scale=.44]
+\draw[mms/axis] (-.6,0)--(7,0) node[right] {$x$};
+\draw[mms/axis] (0,-1)--(0,4.8) node[above] {$y$};
+\draw[mms/curve] (4,2) circle(2);
+\draw[mms/curve2] ({3+sqrt(3)},0) arc[start angle=-30,end angle=210,radius=2]--cycle;
+\draw[mms/guide] (1.4,2.2) rectangle (3.4,4.2);
+\draw[mms/guide] (4.2,-.6) rectangle (6.2,1.4);
+\coordinate (P) at (2.4,3.2); \coordinate (Q) at (1.4,2.2); \coordinate (P2) at (5.2,.4); \coordinate (Q2) at (4.2,0);
+\foreach \p in {P,Q,P2,Q2} \node[mms/point] at (\p) {};
+\node[above] at (P) {$P$}; \node[left] at (Q) {$Q_P$}; \node[right] at (P2) {$P'$}; \node[below left] at (Q2) {$Q_{P'}$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例11（题图）：x^2/2+y^2=1，P(√3cos60°,√3sin60°)=(0.8660,1.5)；两切线斜率 -2.4815、0.4030（积为 -1），
+% 切点 (1.3601,0.2740)、(-0.7002,0.8688)．
+\newcommand{\FigLxivPerpTangents}{%
+\begin{tikzpicture}[scale=.78]
+\draw[mms/axis] (-2.1,0)--(2.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.5)--(0,2.1) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius={sqrt(2)},y radius=1];
+\coordinate (P) at (0.8660,1.5); \coordinate (T1) at (1.3601,0.2740); \coordinate (T2) at (-0.7002,0.8688);
+\draw[mms/line] (1.55,-0.1973)--(0.70,1.9120) node[above] {$l_1$};
+\draw[mms/line] (-1.5,0.5479)--(1.4,1.7166) node[right] {$l_2$};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.8mm] {right angle=T1--P--T2};
+\foreach \p in {P,T1,T2} \node[mms/point] at (\p) {};
+\node[above left] at (P) {$P$}; \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例11（解析）：O 在 l1、l2 上的射影 D1(1.2651,0.5098)、D2(-0.3990,0.9902)，
+% |OP|^2=|OD1|^2+|OD2|^2=3；P 的轨迹 x^2+y^2=3．
+\newcommand{\FigLxivPerpTangentsDist}{%
+\begin{tikzpicture}[scale=.7]
+\draw[mms/axis] (-2.1,0)--(2.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.9)--(0,2.1) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius={sqrt(2)},y radius=1];
+\draw[mms/curve2] (0,0) circle({sqrt(3)});
+\coordinate (O) at (0,0); \coordinate (P) at (0.8660,1.5);
+\coordinate (D1) at (1.2651,0.5098); \coordinate (D2) at (-0.3990,0.9902);
+\draw[mms/line] (1.55,-0.1973)--(0.70,1.9120) node[above] {$l_1$};
+\draw[mms/line] (-1.5,0.5479)--(1.4,1.7166) node[right] {$l_2$};
+\draw[mms/guide] (O)--(D1) (O)--(D2) (O)--(P);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=O--D1--P};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=P--D2--O};
+\foreach \p in {P,D1,D2} \node[mms/point] at (\p) {};
+\node[above left] at (P) {$P$}; \node[right] at (D1) {$D_1$}; \node[left] at (D2) {$D_2$};
+\node[below left] at (O) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例12：x^2/8+y^2/4=1，取 k=1：A(1.6330,1.6330)，B=-A，E(1.6330,0)，C(2.7217,0.5443)．
+\newcommand{\FigLxivCenterChord}{%
+\begin{tikzpicture}[scale=.6]
+\draw[mms/axis] (-3.4,0)--(3.5,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.4)--(0,2.5) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius={2*sqrt(2)},y radius=2];
+\coordinate (A) at (1.6330,1.6330); \coordinate (B) at (-1.6330,-1.6330); \coordinate (E) at (1.6330,0); \coordinate (C) at (2.7217,0.5443);
+\draw[mms/line] (A)--(B) (B)--(C);
+\draw[mms/guide] (A)--(E);
+\aux{\draw[mms/line] (A)--(C); \pic[draw=mmsAccent,line width=.6pt,angle radius=2.4mm] {right angle=B--A--C};}
+\foreach \p in {A,B,E,C} \node[mms/point] at (\p) {};
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below] at (E) {$E$}; \node[right] at (C) {$C$};
+\end{tikzpicture}}
+
+% MMS1 例13：y^2=4x，t=2√2：P(2,2.8284)，切线 l：y=0.7071x+1.4142，法线 m：y=-1.4142x+5.6569，
+% Q(8,-5.6569)，|PQ|=6√3．
+\newcommand{\FigLxivNormalChord}{%
+\begin{tikzpicture}[scale=.3]
+\draw[mms/axis] (-2.5,0)--(10.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-6.6)--(0,4.6) node[above] {$y$};
+\draw[mms/curve,domain=-6.2:4.3,samples=60] plot ({\x*\x/4},\x);
+\coordinate (P) at (2,2.8284); \coordinate (Q) at (8,-5.6569); \coordinate (L) at (4.4,4.5255);
+\draw[mms/line] (-2,0)--(L) node[right] {$l$};
+\draw[mms/line] (1.2,3.9598)--(8.6,-6.5054) node[right] {$m$};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=2mm] {right angle=Q--P--L};
+\foreach \p in {P,Q} \node[mms/point] at (\p) {};
+\node[above left] at (P) {$P$}; \node[below left] at (Q) {$Q$}; \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% ======================================================================
+% MMS2
+% ======================================================================
+
+% MMS2 例1：x^2/4+y^2/3=1，圆 N：(x-1)^2+y^2=4；取 P(-1,3/2)，|PN|=5/2；直径 EF 的方向角 60°：
+% E(2,1.7321)，F(0,-1.7321)．
+\newcommand{\FigLxivDiameterDot}{%
+\begin{tikzpicture}[scale=.72]
+\draw[mms/axis] (-2.5,0)--(3.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.3)--(0,2.4) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius=2,y radius={sqrt(3)}];
+\draw[mms/curve2] (1,0) circle(2);
+\coordinate (N) at (1,0); \coordinate (P) at (-1,1.5); \coordinate (E) at (2,1.7321); \coordinate (F) at (0,-1.7321);
+\draw[mms/line] (E)--(F); \draw[mms/line] (P)--(E) (P)--(F);
+\draw[mms/guide] (P)--(N);
+\foreach \p in {N,P,E,F} \node[mms/point] at (\p) {};
+\node[below right] at (N) {$N$}; \node[above left] at (P) {$P$}; \node[above right] at (E) {$E$}; \node[below right] at (F) {$F$};
+\end{tikzpicture}}
+
+% MMS2 例2：x^2/16+y^2/4=1，α=30°：P(3.4641,1)，P'(3.4641,2) 在圆 x^2+y^2=16 上；
+% β=-60°：Q(2,-1.7321)，Q'(2,-3.4641)；k_OP·k_OQ=-1/4，∠P'OQ'=90°．
+\newcommand{\FigLxivEccentric}{%
+\begin{tikzpicture}[scale=.42]
+\draw[mms/axis] (-4.8,0)--(5,0) node[right] {$x$};
+\draw[mms/axis] (0,-4.6)--(0,4.6) node[above] {$y$};
+\draw[mms/guide] (0,0) circle(4);
+\draw[mms/curve] (0,0) ellipse[x radius=4,y radius=2];
+\coordinate (O) at (0,0); \coordinate (P) at (3.4641,1); \coordinate (P1) at (3.4641,2);
+\coordinate (Q) at (2,-1.7321); \coordinate (Q1) at (2,-3.4641);
+\draw[mms/line] (O)--(P) (O)--(Q);
+\draw[mms/guide] (O)--(P1) (O)--(Q1) (P)--(P1) (Q)--(Q1);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=2mm] {right angle=P1--O--Q1};
+\foreach \p in {P,Q,P1,Q1} \node[mms/point] at (\p) {};
+\node[right] at (P) {$P$}; \node[above right] at (P1) {$P'$}; \node[right] at (Q) {$Q$}; \node[below right] at (Q1) {$Q'$};
+\node[below left] at (O) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例3：y=x^2，l：y=x-1；取 P(0,-1)，a=√2/2：A(0.7071,0.5)，B=2A-P=(1.4142,2)．
+\newcommand{\FigLxivFriendly}{%
+\begin{tikzpicture}[scale=.85]
+\draw[mms/axis] (-1.6,0)--(2.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.5)--(0,2.6) node[above] {$y$};
+\draw[mms/curve,domain=-1.4:1.55,samples=50] plot (\x,{\x*\x});
+\draw[mms/guide] (-0.5,-1.5)--(2.3,1.3) node[right] {$y=x-1$};
+\coordinate (P) at (0,-1); \coordinate (A) at (0.7071,0.5); \coordinate (B) at (1.4142,2);
+\draw[mms/line] ($(P)!-.12!(B)$)--($(B)!-.1!(P)$);
+\foreach \p in {P,A,B} \node[mms/point] at (\p) {};
+\node[left] at (P) {$P$}; \node[right] at (A) {$A$}; \node[right] at (B) {$B$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例4：y^2=4x，M(8,-4)；t=0 时 l：x=8，A(8,4√2)，B(8,-4√2)，以 AB 为直径的圆：圆心 (8,0)，半径 4√2；
+% 圆过抛物线上的 N(4,4)，NA⊥NB．
+\newcommand{\FigLxivCircleN}{%
+\begin{tikzpicture}[scale=.25]
+\draw[mms/axis] (-1.5,0)--(15,0) node[right] {$x$};
+\draw[mms/axis] (0,-7)--(0,7.2) node[above] {$y$};
+\draw[mms/curve,domain=-6.6:6.6,samples=60] plot ({\x*\x/4},\x);
+\draw[mms/curve2] (8,0) circle({4*sqrt(2)});
+\coordinate (A) at (8,5.6569); \coordinate (B) at (8,-5.6569); \coordinate (N) at (4,4); \coordinate (M) at (8,-4);
+\draw[mms/line] (8,-6.8)--(8,6.8);
+\draw[mms/guide] (A)--(N)--(B);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=2.4mm] {right angle=A--N--B};
+\foreach \p in {A,B,M} \node[mms/point] at (\p) {};
+\node[mms/point,fill=mmsAccent,draw=mmsAccent,minimum size=4pt] at (N) {};
+\node[above right] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (M) {$M$};
+\node[above left] at (N) {$N$}; \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例5：x^2/4+y^2=1，P(0,1)，k_PA=√2，k_PB=√2/2：A(-1.2571,-0.7778)，B(-1.8856,-0.3333)，
+% k_AB=-√2/2，∠PAB=90°．
+\newcommand{\FigLxivRightVertex}{%
+\begin{tikzpicture}[scale=.85]
+\draw[mms/axis] (-2.5,0)--(2.5,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.5) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius=2,y radius=1];
+\coordinate (P) at (0,1); \coordinate (A) at (-1.2571,-0.7778); \coordinate (B) at (-1.8856,-0.3333);
+\draw[mms/line] (P)--(A)--(B)--cycle;
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.8mm] {right angle=P--A--B};
+\foreach \p in {P,A,B} \node[mms/point] at (\p) {};
+\node[above right] at (P) {$P$}; \node[below] at (A) {$A$}; \node[left] at (B) {$B$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例6：x^2/3+y^2=1，P(-2,0)，Q(-7/4,1/4)；l：y=x+1/2，A(0.4635,0.9635)，B(-1.2135,-0.7135)；
+% C=P+λ(A-P)，λ=1/(4x_A+7)：C(-1.7218,0.1088)；D(-1.6335,-0.3325)；k_QC=k_QD=-5．
+\newcommand{\FigLxivCollinearQ}{%
+\begin{tikzpicture}[scale=1.15]
+\draw[mms/axis] (-2.4,0)--(2.1,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.2)--(0,1.3) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius={sqrt(3)},y radius=1];
+\coordinate (P) at (-2,0); \coordinate (Q) at (-1.75,0.25); \coordinate (A) at (0.4635,0.9635); \coordinate (B) at (-1.2135,-0.7135);
+\coordinate (C) at (-1.7218,0.1088); \coordinate (D) at (-1.6335,-0.3325);
+\draw[mms/line] ($(B)!-.15!(A)$)--($(A)!-.12!(B)$) node[right] {$l$};
+\draw[mms/line] (P)--(A) (P)--(B);
+\draw[mms/curve2] (-1.8,0.5)--(-1.58,-0.6);
+\foreach \p in {P,A,B,C,D} \node[mms/point] at (\p) {};
+\node[mms/point,fill=mmsAccent,draw=mmsAccent] at (Q) {};
+\node[below left] at (P) {$P$}; \node[above left] at (Q) {$Q$}; \node[above] at (A) {$A$}; \node[below] at (B) {$B$};
+\node[right] at (C) {$C$}; \node[below right] at (D) {$D$};
+\end{tikzpicture}}
+
+% MMS2 例7：y^2=8x，T(1,0)，s=1：AB：x=y+1，A(9.8990,8.8990)，B(0.1010,-0.8990)，中点 M(5,4)；
+% CD：x=-y+1，C(0.1010,0.8990)，D(9.8990,-8.8990)，中点 N(5,-4)；S△TMN=16．
+\newcommand{\FigLxivPerpMid}{%
+\begin{tikzpicture}[scale=.2]
+\draw[mms/axis] (-1.5,0)--(12,0) node[right] {$x$};
+\draw[mms/axis] (0,-10)--(0,10.2) node[above] {$y$};
+\draw[mms/curve,domain=-9.6:9.6,samples=60] plot ({\x*\x/8},\x);
+\coordinate (T) at (1,0); \coordinate (A) at (9.8990,8.8990); \coordinate (B) at (0.1010,-0.8990);
+\coordinate (C) at (0.1010,0.8990); \coordinate (D) at (9.8990,-8.8990); \coordinate (M) at (5,4); \coordinate (N) at (5,-4);
+\draw[mms/line] (A)--(B) (C)--(D);
+\fill[mmsAccent,opacity=.18] (T)--(M)--(N)--cycle;
+\draw[mms/curve2] (T)--(M)--(N)--cycle;
+\foreach \p in {T,A,B,C,D,M,N} \node[mms/point] at (\p) {};
+\node[left] at (T) {$T$}; \node[right] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[above left] at (C) {$C$};
+\node[right] at (D) {$D$}; \node[right] at (M) {$M$}; \node[right] at (N) {$N$};
+\end{tikzpicture}}
+
+% MMS2 例8：x^2/3-y^2/39=1，A(-9,0)，N(4,13)，M(-5/2,13/2)，直线 AN：y=x+9；
+% 两支用 x=±√3 cosh s，y=√39 sinh s 绘制（N 对应 s=1.4796，M 对应 s=0.9100）．
+\newcommand{\FigLxivMidHyper}{%
+\begin{tikzpicture}[scale=.21]
+\draw[mms/axis] (-10.5,0)--(6.5,0) node[right] {$x$};
+\draw[mms/axis] (0,-7.5)--(0,15) node[above] {$y$};
+\draw[mms/curve,domain=-1:1.55,samples=50] plot ({sqrt(3)*cosh(\x)},{sqrt(39)*sinh(\x)});
+\draw[mms/curve,domain=-1:1.2,samples=50] plot ({-sqrt(3)*cosh(\x)},{sqrt(39)*sinh(\x)});
+\coordinate (A) at (-9,0); \coordinate (M) at (-2.5,6.5); \coordinate (N) at (4,13);
+\draw[mms/line] (-10,-1)--(5,14);
+\foreach \p in {A,M,N} \node[mms/point] at (\p) {};
+\node[below] at (A) {$A$}; \node[above left] at (M) {$M$}; \node[right] at (N) {$N$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例9：x^2/9+y^2=1，P(3,0)，k=1/3：Q(0,-1)，R(0,1)，D(-3,-2)，E(-3,2)，|DE|=4．
+\newcommand{\FigLxivSlopeProduct}{%
+\begin{tikzpicture}[scale=.55]
+\draw[mms/axis] (-4.2,0)--(4.3,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.6)--(0,2.7) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius=3,y radius=1];
+\draw[mms/guide] (-3,-2.6)--(-3,2.6) node[above] {$x=-3$};
+\coordinate (P) at (3,0); \coordinate (Q) at (0,-1); \coordinate (R) at (0,1); \coordinate (D) at (-3,-2); \coordinate (E) at (-3,2);
+\draw[mms/line] (D)--(P) (E)--(P);
+\draw[mms/guide] (Q)--(R);
+\foreach \p in {P,Q,R,D,E} \node[mms/point] at (\p) {};
+\node[below right] at (P) {$P$}; \node[below right] at (Q) {$Q$}; \node[above right] at (R) {$R$};
+\node[left] at (D) {$D$}; \node[left] at (E) {$E$}; \node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例10：x^2/2+y^2=1，F1(-1,0)，F2(1,0)；取 k=1/2，t=√(3/2)：l：y=x/2+1.2247，
+% 切点 T(-0.8165,0.8165)；垂足 M(-1.2899,0.5798)，N(0.3101,1.3798)．
+\newcommand{\FigLxivTangentFeet}{%
+\begin{tikzpicture}[scale=.9]
+\draw[mms/axis] (-2.4,0)--(2.1,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.2)--(0,2.1) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius={sqrt(2)},y radius=1];
+\coordinate (F1) at (-1,0); \coordinate (F2) at (1,0); \coordinate (T) at (-0.8165,0.8165);
+\coordinate (M) at (-1.2899,0.5798); \coordinate (N) at (0.3101,1.3798);
+\draw[mms/line] (-2.3,0.0747)--(1.3,1.8747) node[right] {$l$};
+\draw[mms/line] (F1)--(M) (F2)--(N);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=F1--M--N};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=M--N--F2};
+\aux{\node[mms/point] at (T) {}; \node[below right] at (T) {$T$};}
+\foreach \p in {F1,F2,M,N} \node[mms/point] at (\p) {};
+\node[below] at (F1) {$F_1$}; \node[below] at (F2) {$F_2$}; \node[above left] at (M) {$M$}; \node[above left] at (N) {$N$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例11：x^2/8+y^2/4=1，圆 x^2+y^2=1；Q(2,√2)（面积最小）：切点弦 2x+√2y=1，
+% Q1(0.8604,-0.5097)，Q2(-0.1937,0.9811)，Q3(1/2,0)，Q4(0,√2/2)．
+\newcommand{\FigLxivContactChord}{%
+\begin{tikzpicture}[scale=.72]
+\draw[mms/axis] (-3.2,0)--(3.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.3)--(0,2.4) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius={2*sqrt(2)},y radius=2];
+\draw[mms/curve2] (0,0) circle(1);
+\coordinate (Q) at (2,1.4142); \coordinate (Q1) at (0.8604,-0.5097); \coordinate (Q2) at (-0.1937,0.9811);
+\coordinate (Q3) at (0.5,0); \coordinate (Q4) at (0,0.7071);
+\draw[mms/line] (Q)--($(Q)!1.25!(Q1)$) (Q)--($(Q)!1.2!(Q2)$);
+\draw[mms/line] ($(Q2)!-.3!(Q1)$)--($(Q1)!-.3!(Q2)$);
+\fill[mmsAccent,opacity=.2] (0,0)--(Q3)--(Q4)--cycle;
+\foreach \p in {Q,Q1,Q2,Q3,Q4} \node[mms/point] at (\p) {};
+\node[above right] at (Q) {$Q$}; \node[below right] at (Q1) {$Q_1$}; \node[above left] at (Q2) {$Q_2$};
+\node[below left] at (Q3) {$Q_3$}; \node[right] at (Q4) {$Q_4$}; \node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例12（1）：x^2/4+y^2=1，F1(-√3,0)，F2(√3,0)；取 P(2cos50°,sin50°)=(1.2856,0.7660)，
+% 重心 G=(0.4285,0.2553)；G 的轨迹 9x^2/4+9y^2=1（半轴 2/3、1/3），剔除 (±2/3,0)．
+\newcommand{\FigLxivCentroidLocus}{%
+\begin{tikzpicture}[scale=.68]
+\draw[mms/axis] (-2.5,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.4) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius=2,y radius=1];
+\draw[mms/curve2] (0,0) ellipse[x radius={2/3},y radius={1/3}];
+\coordinate (F1) at ({-sqrt(3)},0); \coordinate (F2) at ({sqrt(3)},0); \coordinate (P) at (1.2856,0.7660); \coordinate (G) at (0.4285,0.2553);
+\draw[mms/line] (F1)--(P)--(F2);
+\draw[mms/guide] (0,0)--(P);
+\foreach \p in {F1,F2,P,G} \node[mms/point] at (\p) {};
+\node[mms/open point] at ({-2/3},0) {}; \node[mms/open point] at ({2/3},0) {};
+\node[below] at (F1) {$F_1$}; \node[below] at (F2) {$F_2$}; \node[above right] at (P) {$P$}; \node[above left] at (G) {$G$};
+\end{tikzpicture}}
+
+% MMS2 例12（2）：x^2/4+y^2=1，A(0,2)；取 k=1.2：B(-0.9286,0.8857)，D(-1.9116,-0.2940)，
+% 中点 N(-1.4201,0.2959)；N 的轨迹为椭圆 x^2/4+(y-1)^2=1 上 0≤y<1/2 的部分，
+% 即 x=2sinφ，y=1-cosφ（-60°<φ<60°），端点 (±√3,1/2) 不在轨迹上．
+\newcommand{\FigLxivChordMidLocus}{%
+\begin{tikzpicture}[scale=.68]
+\draw[mms/axis] (-2.5,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,2.5) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius=2,y radius=1];
+\draw[mms/guide] (0,1) ellipse[x radius=2,y radius=1];
+\draw[mms/curve2,domain=-60:60,samples=40] plot ({2*sin(\x)},{1-cos(\x)});
+\coordinate (A) at (0,2); \coordinate (B) at (-0.9286,0.8857); \coordinate (D) at (-1.9116,-0.2940); \coordinate (N) at (-1.4201,0.2959);
+\draw[mms/line] (A)--($(A)!1.12!(D)$);
+\foreach \p in {A,B,D,N} \node[mms/point] at (\p) {};
+\node[mms/point] at (0,0) {};
+\node[mms/open point] at ({-sqrt(3)},.5) {}; \node[mms/open point] at ({sqrt(3)},.5) {};
+\node[above right] at (A) {$A$}; \node[above right] at (B) {$B$}; \node[below right] at (D) {$D$};
+\node[below right] at (N) {$N$}; \node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例13：取 p=1，y^2=2x，F(1/2,0)；y_0=2p=2：P(2,2)，M=(P+4F)/5=(0.8,0.4)，k_OM=1/2；
+% M 的轨迹 y^2=(2/5)(x-2/5)（虚线），直线 y=x/2 与之相切于 M．
+\newcommand{\FigLxivSlopeOM}{%
+\begin{tikzpicture}[scale=1.05]
+\draw[mms/axis] (-.4,0)--(2.7,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.4)--(0,2.4) node[above] {$y$};
+\draw[mms/curve,domain=-1.35:2.2,samples=50] plot ({\x*\x/2},\x);
+\draw[mms/guide,domain=-.8:.85,samples=40] plot ({0.4+2.5*\x*\x},\x);
+\coordinate (F) at (0.5,0); \coordinate (P) at (2,2); \coordinate (M) at (0.8,0.4);
+\draw[mms/line] (P)--(F);
+\draw[mms/curve2] (0,0)--(2.5,1.25);
+\foreach \p in {F,P,M} \node[mms/point] at (\p) {};
+\node[below] at (F) {$F$}; \node[above left] at (P) {$P$}; \node[above left] at (M) {$M$}; \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例14：x^2=2y，准线 y=-1/2；切点 A(2,2)、B(-1/2,1/8) 处的切线 y=2x-2、y=-x/2-1/8 交于 P(3/4,-1/2)；
+% 切点 (1,1/2)、(-1,1/2) 处的切线 y=x-1/2、y=-x-1/2 交于 P'(0,-1/2)．
+\newcommand{\FigLxivPerpParabola}{%
+\begin{tikzpicture}[scale=.8]
+\draw[mms/axis] (-2.4,0)--(2.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,2.7) node[above] {$y$};
+\draw[mms/curve,domain=-2.1:2.3,samples=50] plot (\x,{\x*\x/2});
+\draw[mms/guide] (-2.3,-.5) node[left] {$y=-\frac12$}--(2.8,-.5);
+\coordinate (A) at (2,2); \coordinate (B) at (-0.5,0.125); \coordinate (P) at (0.75,-0.5);
+\coordinate (A2) at (1,0.5); \coordinate (B2) at (-1,0.5); \coordinate (P2) at (0,-0.5);
+\draw[mms/line] (0.5,-1)--(2.3,2.6);
+\draw[mms/line] (-1.6,0.675)--(1.5,-0.875);
+\draw[mms/curve2] (-0.6,-1.1)--(1.7,1.2) (0.6,-1.1)--(-1.7,1.2);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=A--P--B};
+\foreach \p in {A,B,P,A2,B2,P2} \node[mms/point] at (\p) {};
+\node[left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below right] at (P) {$P$};
+\end{tikzpicture}}
+
+% MMS1 例 3（由第八课移入）：y^2=4x，取 m=1，M(-1,1)；u,v=1±sqrt10：A≈(4.3311,4.1623)，B≈(1.1689,-2.1623)；
+% MA、MB 的中点 ≈(1.6656,2.5811)、(0.0844,-0.5811) 在抛物线上；直线 AB：y=2x-9/2，交 y 轴于 N(0,-4.5)。
+\newcommand{\FigMMSiChordMidpoints}{%
+\begin{tikzpicture}[scale=.36]
+\draw[mms/axis] (-1.9,0)--(5.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-5.1)--(0,4.9) node[above] {$y$};
+\draw[mms/curve,domain=-2.7:4.5,samples=80] plot ({\x*\x/4},\x);
+\draw[mms/guide] (-1,-4.9)--(-1,4.6);
+\coordinate (M) at (-1,1); \coordinate (A) at (4.3311,4.1623); \coordinate (B) at (1.1689,-2.1623);
+\coordinate (D1) at (1.6656,2.5811); \coordinate (D2) at (0.0844,-0.5811); \coordinate (N) at (0,-4.5);
+\draw[mms/line] (N)--(A);
+\draw[mms/guide] (M)--(A) (M)--(B);
+\foreach \p in {M,A,B,D1,D2,N} \node[mms/point] at (\p) {};
+\node[left] at (M) {$M$}; \node[right] at (A) {$A$}; \node[right] at (B) {$B$};
+\node[left] at (N) {$N$};
+\end{tikzpicture}}

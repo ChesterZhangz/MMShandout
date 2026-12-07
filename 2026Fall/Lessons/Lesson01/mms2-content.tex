@@ -1,0 +1,734 @@
+% 第一课 集合、条件与量词（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+
+\maketitle
+
+\section{集合的元素与区间运算}
+
+集合中的元素具有确定性、\term{互异性}与无序性．描述法 $\left\{x\in I\mid p\left(x\right)\right\}$ 中，竖线前的\term{代表元素}决定集合中元素的类别．
+
+\begin{conclusion}[含参集合的元素]\label{c2:elem}
+用列举法表示含参数的集合时，各元素互不相同；由元素满足的条件求出参数后，代回集合检验互异性与题设的全部条件．
+\end{conclusion}
+
+\begin{conclusion}[区间包含的端点判定]\label{c2:end}
+设非空区间 $I$ 的左、右端点为 $a$、$b$，非空区间 $J$ 的左、右端点为 $c$、$d$（无穷端记为 $\pm\infty$）．$I\subseteq J$ 当且仅当 $c\leq a$，$b\leq d$，并且：若 $a=c$ 且 $a\in I$，则 $c\in J$；若 $b=d$ 且 $b\in I$，则 $d\in J$．
+\end{conclusion}
+
+\centerfigure{\FigEndpointRule}{$\left[1,3\right)\not\subseteq\left(1,4\right]$：重合端点 $1\in\left[1,3\right)$，$1\notin\left(1,4\right]$}
+
+\begin{explanation}
+例如，集合 $\left\{1,a,a^2\right\}$ 要求 $a\neq1$，$a^2\neq1$，$a^2\neq a$，即 $a\notin\left\{-1,0,1\right\}$．
+
+代表元素不同，集合不同：$\left\{x\mid y=\sqrt{x-1}\right\}=\left[1,+\infty\right)$ 是函数的定义域，$\left\{y\mid y=\sqrt{x-1}\right\}=\left[0,+\infty\right)$ 是函数的值域．
+
+数轴法：在同一数轴上画出各集合并标出全部有限端点，按端点分段写出运算结果，再逐个判断端点是否属于结果．
+
+集合为函数的值域时，先求出值域并确定端点能否取到，再比较端点：$\left\{y\mid y=3\sin x,\ x\in\R\right\}=\left[-3,3\right]$ 的两个端点都能取到．
+\end{explanation}
+
+\begin{attention}
+比较两个区间时，不重合的端点比较大小，重合的端点比较开闭．
+
+参数取分界值时两个集合的端点重合，须判断重合的端点是否同属两个集合：$\left[-3,3\right]\subseteq\left(-a,a\right)$ 中 $a=3$ 不可取，$\left[-3,3\right]\subseteq\left[-a,a\right]$ 中 $a=3$ 可取．
+\end{attention}
+
+\importance{2}
+% 题源ID：L01-MMS2-E01；类别：原题；精确路径：素材/2024二模/09-2024宝山二模.pdf；题号：T7；范围：保留原题，仅统一符号和排版．
+\begin{example}[2024宝山二模·T7][30mm]
+已知集合 $A=\left\{2,\left\lvert a+1\right\rvert,a+3\right\}$，且 $1\in A$，则实数 $a$ 的值为\blank{$0$}．
+\end{example}
+
+\begin{solution}
+$1\neq2$，由 $1\in A$ 得 $\left\lvert a+1\right\rvert=1$ 或 $a+3=1$．
+
+由 $\left\lvert a+1\right\rvert=1$ 得 $a=0$ 或 $a=-2$．
+\begin{branches}
+\item[$a=0$ 时：]$A=\left\{2,1,3\right\}$，符合题意．
+\item[$a=-2$ 时：]$\left\lvert a+1\right\rvert=1=a+3$，$A$ 中有两个元素相同，违背集合元素的互异性，舍去．
+\end{branches}
+
+由 $a+3=1$ 得 $a=-2$，已舍去．
+
+\result{所以 $a=0$．}
+\end{solution}
+
+\begin{remark}
+$a=-2$ 同时满足 $\left\lvert a+1\right\rvert=1$ 与 $a+3=1$，代回后两个元素相等，违背互异性；由结论~\ref{c2:elem}，不代回检验会误得 $a=0$ 或 $a=-2$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS2-E02；类别：原题；精确路径：素材/2021一模/118-2021金山一模.pdf；题号：T5；范围：保留原题，仅统一符号和排版．
+\begin{example}[2021金山一模·T5][30mm]
+已知集合 $M=\left\{y\mid y=3\sin x,\ x\in\R\right\}$，$N=\left\{x\mid\left\lvert x\right\rvert<a\right\}$，若 $M\subseteq N$，则实数 $a$ 的取值范围是\blank{$\left(3,+\infty\right)$}．
+\end{example}
+
+\begin{solution}
+$M$ 的代表元素是函数值，由正弦函数的值域为 $\left[-1,1\right]$，得 $M=\left[-3,3\right]$．
+\begin{branches}
+\item[$a\leq0$ 时：]$N=\varnothing$，$M\not\subseteq N$．
+\item[$a>0$ 时：]$N=\left(-a,a\right)$．
+\end{branches}
+
+\method{解法一（端点比较）}由结论~\ref{c2:end}，$\left[-3,3\right]\subseteq\left(-a,a\right)$ 当且仅当 $-a<-3$ 且 $3<a$：$M$ 的端点 $\pm3$ 属于 $M$，而 $N$ 的端点 $\pm a$ 不属于 $N$，端点不能重合．
+
+得 $a>3$．
+
+\result{所以 $a$ 的取值范围是 $\left(3,+\infty\right)$．}
+
+\method{解法二（恒成立转化）}$M\subseteq N$ 即对任意 $y\in\left[-3,3\right]$，$\left\lvert y\right\rvert<a$．
+
+$\left\lvert y\right\rvert$ 在 $\left[-3,3\right]$ 上的最大值 $3$ 在 $y=\pm3$ 处取到．
+
+\centerfigure{\FigSinNEdge}{$a=3$：$\pm3\in M$，而 $\pm3\notin N$，$M\not\subseteq N$}
+
+\result{所以 $a>3$．}
+\end{solution}
+
+\begin{remark}
+解法一比较端点的大小与开闭；解法二将包含关系写成全称量词命题，化为最值问题，最大值能取到决定了不等号严格．
+
+若 $N=\left\{x\mid\left\lvert x\right\rvert\leq a\right\}$，则端点可以重合，答案为 $\left[3,+\infty\right)$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L01-MMS2-E03；类别：规范化整理；精确路径：素材/2023一模/138-2023松江一模.pdf；题号：T9；范围：原卷 PDF 中“$\geq$”字形缺失，据原卷答案 $(4,5]$ 补写；对数底数写作 $\frac12$，其余不变．
+\begin{example}[2023松江一模·T9][40mm]
+已知集合 $A=\left\{x\mathrel{}\middle|\mathrel{}\dfrac2{x-2}\geq1,\ x\in\R\right\}$，设函数 $y=\log_{\frac12}x+a$（$x\in A$）的值域为 $B$．若 $B\subseteq A$，则实数 $a$ 的取值范围为\blank{$\left(4,5\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$A$ 是分式不等式的解集，$B$ 是单调函数在 $A$ 上的值域，二者都是区间}{求出两个区间，由结论~\ref{c2:end} 比较端点的大小与开闭；也可化为恒成立 $\forall x\in A$，$2<a-\log_2x\leq4$（见点评）．}
+
+\map{\goal{端点条件}\from\need{$a-2>2$（$a-2\in B$，$2\notin A$）\\$a-1\leq4$（$a-1\notin B$）}\from\need{$A=\left(2,4\right]$\from 移项通分，去掉 $x=2$\\$B=\left[a-2,a-1\right)$\from$\log_{\frac12}x$ 严格减}}
+\end{thinkmap}
+
+\begin{solution}
+$\dfrac2{x-2}\geq1\iff\dfrac{4-x}{x-2}\geq0\iff\left(x-4\right)\left(x-2\right)\leq0$ 且 $x\neq2$，得 $A=\left(2,4\right]$．
+
+由对数函数的单调性，$y=\log_{\frac12}x$ 在 $\left(0,+\infty\right)$ 上严格减，$x\in\left(2,4\right]$ 时 $-2\leq\log_{\frac12}x<-1$．
+
+于是 $B=\left[a-2,a-1\right)$，$B\neq\varnothing$．
+
+由结论~\ref{c2:end}，$\left[a-2,a-1\right)\subseteq\left(2,4\right]$ 当且仅当 $a-2>2$ 且 $a-1\leq4$．
+
+左端点 $a-2\in B$ 而 $2\notin A$，须严格大于；右端点 $a-1\notin B$，可以等于 $4$．
+
+得 $4<a\leq5$．
+
+\result{所以 $a$ 的取值范围是 $\left(4,5\right]$．}
+
+\figurepair{\FigLogRangeFail}{$a=4$：$B=\left[2,3\right)$ 含 $2$，而 $2\notin A$}{\FigLogRangeOk}{$a=5$：$B=\left[3,4\right)\subseteq\left(2,4\right]$}
+\end{solution}
+
+\begin{remark}
+端点比较须逐一判断四个端点是否属于各自的集合；也可将 $B\subseteq A$ 写成“$\forall x\in\left(2,4\right]$，$2<a-\log_2x\leq4$”，由最值能否取到决定端点的开闭．
+
+分式不等式移项通分后化为整式不等式，须去掉使分母为零的值．
+\end{remark}
+
+\section{子集关系与空集}
+
+\term{空集}是任意集合的子集，与任意集合的交集为空集．
+
+\centerfigure{\FigVennSubset}{$A\subseteq B$ 时 $A\cap B=A$，$A\cup B=B$}
+
+\begin{conclusion}[含参集合的空集讨论]\label{c2:empty}
+\begin{points}
+\item $A\cap B=A\iff A\subseteq B\iff A\cup B=B$．
+\item 已知 $B\subseteq A$（或 $A\cap B=\varnothing$）且 $B$ 含参数时，先求使 $B=\varnothing$ 的参数范围，再在 $B\neq\varnothing$ 时写出端点条件，最后取两部分的并集．
+\item 端点相等时，$\left[a,a\right]=\left\{a\right\}$，而 $\left(a,a\right)$、$\left[a,a\right)$、$\left(a,a\right]$ 均为空集；区间 $\left[p,q\right)$ 非空当且仅当 $p<q$．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+两个非空区间 $\left[p,q\right)$ 与 $\left[r,s\right]$ 有公共点当且仅当 $p\leq s$ 且 $r<q$，此时 $\max\left\{p,r\right\}$ 同属于两个区间．
+
+“交集为空”须分 $B$ 在 $A$ 左侧、右侧两种情形，得到“或”连接的条件；“交集非空”是“且”连接的两个端点不等式，先求后者再取补集，分类较少．
+\end{explanation}
+
+\begin{attention}
+由 $B\subseteq A$ 或 $A\cap B=\varnothing$ 求参数时，须先讨论 $B=\varnothing$；空集的条件由区间的开闭决定：$\left[m+1,2m-1\right)$ 为空集当且仅当 $m+1\geq2m-1$，$\left[m+1,2m-1\right]$ 为空集当且仅当 $m+1>2m-1$．
+
+条件为 $A\cap B\neq\varnothing$ 时，使 $B=\varnothing$ 的参数须舍去．
+
+使 $B$ 退化为单元素集的参数值须单独代回检验．
+\end{attention}
+
+\importance{3}
+% 题源ID：L01-MMS2-E04；类别：原创；精确路径：—；题号：—；范围：含参半开区间的空集分支（含端点相等时为空集的情形）与重合端点的开闭比较，包含与交集为空两种关系（改写旧稿例 6，将闭区间 B 改为左闭右开区间）．
+\begin{example}[][70mm]
+已知集合 $A=\left\{x\mid x^2-3x-10\leq0\right\}$，$B=\left\{x\mid m+1\leq x<2m-1\right\}$．
+\begin{parts}
+\item 若 $A\cup B=A$，求实数 $m$ 的取值范围；
+\item 若 $A\cap B=\varnothing$，求实数 $m$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$B$ 是含参的左闭右开区间，端点相等时已为空集}{两问都先按 $B$ 是否为空集分类，只比较端点会漏掉 $m\leq2$．}
+
+\map{（1）\casesplit{$B$ 是否为空集}{\when{$m\leq2$}{$m+1\geq2m-1$，$B=\varnothing\subseteq A$}\\\when{$m>2$}{$m+1\geq-2$，$2m-1\leq5$（$2m-1\notin B$，可取等号）}}}
+
+\map{（2）\casesplit{$B$ 是否为空集}{\when{$m\leq2$}{$A\cap B=\varnothing$ 成立}\\\when{$m>2$}{\paths{\ok{位置分类}：左侧 $2m-1\leq-2$，右侧 $m+1>5$\\\ok{补集法}：先求 $A\cap B\neq\varnothing$}}}}
+\end{thinkmap}
+
+\begin{solution}
+由 $x^2-3x-10=\left(x+2\right)\left(x-5\right)\leq0$，得 $A=\left[-2,5\right]$．
+
+由\mbox{结论~\ref{c2:empty}（3）}，$B=\varnothing\iff m+1\geq2m-1\iff m\leq2$，其中 $m=2$ 时 $B=\left[3,3\right)=\varnothing$．
+
+$m>2$ 时，$B=\left[m+1,2m-1\right)$ 非空，其左端点属于 $B$，右端点不属于 $B$．
+\begin{parts}
+\item 由\mbox{结论~\ref{c2:empty}（1）}，$A\cup B=A\iff B\subseteq A$．
+\begin{branches}
+\item[$m\leq2$ 时：]$B=\varnothing$，由空集是任意集合的子集，$B\subseteq A$ 成立．
+\item[$m>2$ 时：]由结论~\ref{c2:end}，$\left[m+1,2m-1\right)\subseteq\left[-2,5\right]$ 当且仅当 $m+1\geq-2$ 且 $2m-1\leq5$（右端点 $2m-1\notin B$，可以等于 $5$），得 $2<m\leq3$．
+\end{branches}
+
+\result{所以 $m$ 的取值范围是 $\left(-\infty,3\right]$．}
+\item $m\leq2$ 时 $B=\varnothing$，$A\cap B=\varnothing$ 成立．
+
+下面求 $m>2$ 时的条件．
+
+\method{解法一（位置分类）}$B$ 位于 $A$ 的左侧或右侧．
+\begin{branches}
+\item[位于左侧：]$2m-1\leq-2$（$2m-1\notin B$），得 $m\leq-\dfrac12$，与 $m>2$ 矛盾．
+\item[位于右侧：]$m+1>5$（$m+1\in B$ 且 $5\in A$，二者不能相等），得 $m>4$．
+\end{branches}
+
+\result{所以 $m$ 的取值范围是 $\left(-\infty,2\right]\cup\left(4,+\infty\right)$．}
+
+\method{解法二（补集法）}先求交集非空的条件，再取补集．
+
+$\left[m+1,2m-1\right)$ 与 $\left[-2,5\right]$ 有公共点当且仅当 $m+1\leq5$ 且 $2m-1>-2$；$m>2$ 时后者成立，故 $A\cap B\neq\varnothing\iff2<m\leq4$．
+
+于是 $m>2$ 时，$A\cap B=\varnothing\iff m>4$．
+
+\figurepair{\FigHalfOpenIn}{$m=3$：$B=\left[4,5\right)\subseteq A$}{\FigHalfOpenTouch}{$m=4$：$B=\left[5,7\right)$ 与 $A$ 有公共点 $5$}
+
+\result{所以 $m$ 的取值范围是 $\left(-\infty,2\right]\cup\left(4,+\infty\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$\left[m+1,2m-1\right)$ 在 $m+1=2m-1$ 时已为空集；若 $B$ 为闭区间，则 $m=2$ 时 $B=\left\{3\right\}$ 非空．
+
+第（2）问解法一分左、右两侧讨论；解法二由“有公共点”的条件取补集，$m>2$ 时只剩一个不等式．
+
+重合端点是否允许，看该点是否同属两个集合：第（1）问中 $2m-1=5$ 时 $5\notin B$，允许；第（2）问中 $m=4$ 时 $5\in A\cap B$，不允许．
+\end{remark}
+
+\section{充分条件与必要条件}
+
+若 $p\Rightarrow q$，则称 $p$ 是 $q$ 的\term{充分条件}，$q$ 是 $p$ 的\term{必要条件}．
+
+\begin{conclusion}[条件关系与集合包含]\label{c2:cond}
+设 $P$、$Q$ 分别是在同一范围内满足 $p$、$q$ 的对象构成的集合．
+\begin{points}
+\item $p\Rightarrow q\iff P\subseteq Q$．$P\subsetneqq Q$ 时，$p$ 是 $q$ 的充分不必要条件；$Q\subsetneqq P$ 时，$p$ 是 $q$ 的必要不充分条件；$P=Q$ 时，$p$ 是 $q$ 的充要条件；$P\not\subseteq Q$ 且 $Q\not\subseteq P$ 时，$p$ 是 $q$ 的既不充分也不必要条件．
+\item $P\subseteq Q\iff\complement Q\subseteq\complement P$，即“$p\Rightarrow q$”与它的\term{逆否命题}“非 $q\Rightarrow$ 非 $p$”等价；$P$、$Q$ 为分离区间的并集或含“非”时，可改为比较补集．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+由条件关系求参数：先求 $P$、$Q$，将条件关系写成包含关系，再化为端点不等式．
+
+“或”连接的条件对应分离区间的并集，比较两个这样的集合须逐个分支比较端点；它们的补集是一个区间、单点或空集，比较补集只须比较一组端点．
+
+$P$ 由不能用代数变形求解的不等式给出（如 $2^x+\log_2x\leq2$）时，由函数的单调性与特殊值求 $P$：$y=2^x+\log_2x$ 严格递增且在 $x=1$ 处的值为 $2$，故 $P=\left(0,1\right]$．
+\end{explanation}
+
+\begin{attention}
+“$p$ 是 $q$ 的充分条件”对应 $P\subseteq Q$，“$p$ 是 $q$ 的必要条件”对应 $Q\subseteq P$，方向不可写反．
+
+“不必要”“不充分”须验证包含为真包含，即举出属于较大集合而不属于较小集合的元素．
+\end{attention}
+
+\importance{2}
+% 题源ID：L01-MMS2-E05；类别：原题；精确路径：素材/2025二模/08-2025宝山二模.pdf；题号：T14；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2025宝山二模·T14][30mm]
+“$a>b$”的一个必要非充分条件是\choice{$\mathrm C$}
+\begin{choices}(4)
+\task $\ln\left(a-b\right)>0$
+\task $2^a>2^b$
+\task $\left(\dfrac12\right)^{a-b}\leq1$
+\task $a^3>b^3$
+\end{choices}
+\end{example}
+
+\begin{solution}
+记 $P=\left\{\left(a,b\right)\mid a>b\right\}$．
+
+所求条件 $q$ 须满足“$a>b\Rightarrow q$”成立且“$q\Rightarrow a>b$”不成立，由\mbox{结论~\ref{c2:cond}（1）}，即 $P\subsetneqq Q$．
+
+逐项判断：
+\begin{labelled}
+\item[A：]由对数函数的单调性，$\ln\left(a-b\right)>0\iff a-b>1$，对应集合真包含于 $P$，是“$a>b$”的充分非必要条件．
+\item[B：]由指数函数的单调性，$2^a>2^b\iff a>b$，是充要条件．
+\item[C：]$y=\left(\dfrac12\right)^x$ 严格减，$\left(\dfrac12\right)^{a-b}\leq1=\left(\dfrac12\right)^0\iff a-b\geq0$，对应集合真包含 $P$（$a=b$ 时满足 C 而不满足 $a>b$），是必要非充分条件．
+\item[D：]由 $y=x^3$ 在 $\R$ 上严格增，$a^3>b^3\iff a>b$，是充要条件．
+\end{labelled}
+
+\result{故选 C．}
+\end{solution}
+
+\begin{remark}
+比较各选项对应的集合与 $P$ 的差别：A 的集合比 $P$ 少了满足 $0<a-b\leq1$ 的点，C 的集合比 $P$ 多了满足 $a=b$ 的点．
+
+所给条件的集合比 $P$ 少时，该条件不是必要条件；比 $P$ 多时，该条件不是充分条件．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS2-E06；类别：原题；精确路径：素材/2025一模/04-2025长宁一模.pdf；题号：T9；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025长宁一模·T9][30mm]
+已知 $\alpha$：$2^x+\log_2x\leq2$，$\beta$：$x<m$．若 $\alpha$ 是 $\beta$ 的充分条件，则实数 $m$ 的取值范围是\blank{$\left(1,+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$2^x+\log_2x\leq2$ 中指数与对数混合，不能由代数变形求解；两项在 $\left(0,+\infty\right)$ 上都严格增}{由单调性与特殊值 $g\left(1\right)=2$ 求解集（或以两图像的交点 $\left(1,2\right)$ 为界），再化为 $\left(0,1\right]\subseteq\left(-\infty,m\right)$．}
+\end{thinkmap}
+
+\begin{solution}
+$\alpha$ 中 $x>0$．
+
+先求满足 $\alpha$ 的 $x$ 的集合．
+
+\method{解法一（单调性）}记 $g\left(x\right)=2^x+\log_2x$．
+
+$y=2^x$ 与 $y=\log_2x$ 在 $\left(0,+\infty\right)$ 上均严格增，故 $g\left(x\right)$ 在 $\left(0,+\infty\right)$ 上严格增．
+
+又 $g\left(1\right)=2$，所以 $\alpha\iff g\left(x\right)\leq g\left(1\right)\iff0<x\leq1$．
+
+\method{解法二（数形结合）}$\alpha$ 即 $2^x\leq2-\log_2x$．
+
+函数 $y=2^x$ 严格增，$y=2-\log_2x$ 严格减，两图像交于点 $\left(1,2\right)$．
+\begin{branches}
+\item[$0<x\leq1$ 时：]$2^x\leq2\leq2-\log_2x$；
+\item[$x>1$ 时：]$2^x>2>2-\log_2x$．
+\end{branches}
+故 $\alpha\iff0<x\leq1$．
+
+\centerfigure{\FigExpLogCross}{两图像交于 $\left(1,2\right)$，$\alpha$ 的解集为 $\left(0,1\right]$}
+
+$\alpha$ 是 $\beta$ 的充分条件，由\mbox{结论~\ref{c2:cond}（1）}，即 $\left(0,1\right]\subseteq\left(-\infty,m\right)$．
+
+$1\in\left(0,1\right]$，须 $1<m$．
+
+\result{所以 $m$ 的取值范围是 $\left(1,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+不等式 $2^x+\log_2x\leq2$ 不能由代数变形求解．
+
+解法一由和函数的单调性与特殊值 $g\left(1\right)=2$ 化为 $g\left(x\right)\leq g\left(1\right)$；解法二将两边看作单调性相反的两个函数，以交点为界比较，适用于两边各自单调的不等式．
+
+$m=1$ 时 $x=1$ 满足 $\alpha$ 而不满足 $\beta$，故 $m\neq1$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L01-MMS2-E07；类别：规范化整理；精确路径：素材/函数专题补充/2023学年上海中学高三上期中原卷转出.pdf；题号：T17；范围：原卷 PDF 中 $\beta$ 的不等号字形缺失，据同目录 2023学年上海中学高三上期中原卷.docx 的公式对象（oleObject84）补写为“$x\geq4$”，其余不变（2026-11-10 替换原创题：逆否等价与真包含求参数）．
+\begin{example}[2023学年上海中学高三期中·T17][80mm]
+已知 $\alpha$：$x<3m-1$ 或 $x>-m$，$\beta$：$x<2$ 或 $x\geq4$．
+\begin{parts}
+\item 若 $\alpha$ 是 $\beta$ 的充分条件，求实数 $m$ 的取值范围；
+\item 若 $\alpha$ 是 $\beta$ 的必要条件，求实数 $m$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\alpha$、$\beta$ 都由“或”连接，对应集合是两个无界区间的并，其补集为一个区间}{按 $3m-1$ 与 $-m$ 的大小分类写出 $\alpha$ 的集合；包含关系也可改为补集的反向包含．}
+
+\map{\casesplit{$3m-1$ 与 $-m$ 的大小（分界 $m=\frac14$）}{\when{$m>\frac14$}{$A=\R$}\\\when{$m=\frac14$}{$A$ 只缺 $-\frac14$ 一点}\\\when{$m<\frac14$}{$\complement_{\R}A=\left[3m-1,-m\right]$}}}
+
+\map{（1）$A\subseteq B$\from\need{$m<\frac14$\from{}否则 $3\in A$，$3\notin B$\\$\left(-m,+\infty\right)\subseteq\left[4,+\infty\right)$\from{}无界分支只能在同侧\\$\left(-\infty,3m-1\right)\subseteq\left(-\infty,2\right)$}}
+
+\map{（2）$B\subseteq A$\from$\complement_{\R}A\subseteq\left[2,4\right)$\from\paths{\ok{$m>\frac14$}：$\complement_{\R}A=\varnothing$\\\no{$m\leq\frac14$}{$-\frac14\notin\left[2,4\right)$；$3m-1\geq2$ 与 $m<\frac14$ 矛盾}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $A=\left\{x\mid x<3m-1\text{ 或\ }x>-m\right\}$，$B=\left\{x\mid x<2\text{ 或\ }x\geq4\right\}=\left(-\infty,2\right)\cup\left[4,+\infty\right)$，则 $\complement_{\R}B=\left[2,4\right)$．
+
+$3m-1$ 与 $-m$ 的大小以 $m=\dfrac14$ 为界，按此分类写出 $A$．
+\begin{branches}
+\item[$m>\dfrac14$ 时：]$-m<3m-1$，任意实数 $x$ 满足 $x<3m-1$ 或 $x>-m$，$A=\R$；
+\item[$m=\dfrac14$ 时：]$3m-1=-m=-\dfrac14$，$A=\left(-\infty,-\dfrac14\right)\cup\left(-\dfrac14,+\infty\right)$；
+\item[$m<\dfrac14$ 时：]$3m-1<-m$，$A=\left(-\infty,3m-1\right)\cup\left(-m,+\infty\right)$，$\complement_{\R}A=\left[3m-1,-m\right]$．
+\end{branches}
+\begin{parts}
+\item 由\mbox{结论~\ref{c2:cond}（1）}，$\alpha$ 是 $\beta$ 的充分条件即 $A\subseteq B$．
+
+$m\geq\dfrac14$ 时 $-m<3$，故 $3\in A$，而 $3\notin B$，$A\not\subseteq B$．
+
+$m<\dfrac14$ 时，$A$ 的两个分支都是区间，$3\notin B$ 介于 $B$ 的两个分支之间．
+
+由区间的连续性，$A$ 的每个分支只能包含于 $B$ 的一个分支：$\left(-m,+\infty\right)$ 无上界，只能包含于 $\left[4,+\infty\right)$，须 $-m\geq4$；$\left(-\infty,3m-1\right)$ 无下界，只能包含于 $\left(-\infty,2\right)$，须 $3m-1\leq2$．
+
+两式联立得 $m\leq-4$，满足 $m<\dfrac14$．
+
+\result{所以 $m$ 的取值范围是 $\left(-\infty,-4\right]$．}
+
+\centerfigure{\FigCondCover}{$m=-4$：$A=\left(-\infty,-13\right)\cup\left(4,+\infty\right)\subseteq B$，重合端点 $4\notin A$，$4\in B$}
+\item 由\mbox{结论~\ref{c2:cond}（1）}，$\alpha$ 是 $\beta$ 的必要条件即 $B\subseteq A$．
+
+由\mbox{结论~\ref{c2:cond}（2）}，这等价于 $\complement_{\R}A\subseteq\complement_{\R}B=\left[2,4\right)$．
+\begin{branches}
+\item[$m>\dfrac14$ 时：]$\complement_{\R}A=\varnothing$，包含关系成立；
+\item[$m=\dfrac14$ 时：]$\complement_{\R}A=\left\{-\dfrac14\right\}$，$-\dfrac14\notin\left[2,4\right)$，不成立；
+\item[$m<\dfrac14$ 时：]$\left[3m-1,-m\right]\subseteq\left[2,4\right)$ 须 $3m-1\geq2$，即 $m\geq1$，与 $m<\dfrac14$ 矛盾．
+\end{branches}
+
+\result{所以 $m$ 的取值范围是 $\left(\dfrac14,+\infty\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（2）问由\mbox{结论~\ref{c2:cond}（2）}改为比较补集，只须比较一个闭区间与 $\left[2,4\right)$．
+
+$m=\dfrac14$ 时两个分支的端点重合，$A$ 只缺一点 $-\dfrac14$，须单独讨论；$m>\dfrac14$ 时 $A=\R$，任何关于 $x$ 的条件都能推出 $\alpha$．
+
+第（1）问中重合端点 $4$ 不属于 $A$ 的分支 $\left(4,+\infty\right)$，$-m=4$ 可以取到．
+\end{remark}
+
+\section{量词命题与命题的否定}
+
+含两个量词时，次序不可交换：“$\forall x\in M$，$\exists y\in N$，$R\left(x,y\right)$”中 $y$ 可以随 $x$ 而定；“$\exists y\in N$，$\forall x\in M$，$R\left(x,y\right)$”要求同一个 $y$ 对 $M$ 中所有 $x$ 都适用．
+
+\begin{conclusion}[量词命题的真假与否定]\label{c2:neg}
+\begin{points}
+\item “$\forall x\in M$，$p\left(x\right)$”为真须对每一个 $x\in M$ 证明，举出一个反例即为假；“$\exists x\in M$，$p\left(x\right)$”为真须给出一个满足 $p\left(x\right)$ 的元素．
+\item “$\forall x\in M$，$p\left(x\right)$”的\term{否定}为“$\exists x\in M$，$p\left(x\right)$ 不成立”；“$\exists x\in M$，$p\left(x\right)$”的否定为“$\forall x\in M$，$p\left(x\right)$ 不成立”．否定时范围不变，量词由左至右逐个改变，结论完整否定：“且”与“或”互换，“$\leq$”与“$>$”互换，“$\geq$”与“$<$”互换．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[二次型不等式恒成立]\label{c2:quad}
+“$\forall x\in\R$，$ax^2+bx+c>0$”：$a=0$ 时化为一次不等式单独判断；$a\neq0$ 时，它等价于 $a>0$ 且 $\Delta=b^2-4ac<0$．
+\end{conclusion}
+
+\begin{attention}
+否定中的常见错误：将范围 $x\in M$ 改为 $x\notin M$；“至少有一个”的否定应为“一个也没有”，“至多有一个”的否定应为“至少有两个”；结论中的“且”须改为“或”，如“$x+y>0$ 且 $xy<0$”的否定为“$x+y\leq0$ 或 $xy\geq0$”．
+
+二次项系数含参数时，须单独讨论系数为零的情形；不等号为“$\geq$”时，判别式条件改为 $\Delta\leq0$．
+
+$x$ 只取整数或只取某区间内的值时，\mbox{结论~\ref{c2:quad}}的判别式条件只是充分条件，须按解集与整数点（或区间）的位置讨论．
+\end{attention}
+
+\importance{3}
+% 题源ID：L01-MMS2-E08；类别：原创；精确路径：—；题号：—；范围：含两个量词的命题的否定与真假判断：量词次序决定依赖关系，结论含“且”，真假须构造对象或举反例（替换原例 8 的三个单步否定）．
+\begin{example}[][65mm]
+写出下列命题的否定，判断原命题的真假，并说明理由．
+\begin{parts}
+\item 对任意 $a\in\R$，存在 $x\in\R$，使得 $x^2+ax+1\leq0$；
+\item 存在 $a\in\R$，使得对任意 $x\in\left[0,1\right]$，都有 $\left\lvert x^2-a\right\rvert\leq\dfrac12$；
+\item 对任意 $x\in\R$，存在 $y\in\R$，使得 $x+y>0$ 且 $xy<0$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：每个命题含两个量词，后一量词的对象可以随前一个而定}{先按结论~\ref{c2:neg} 写出否定，再判断原命题与否定中“存在”一方是否能给出具体对象：（1）否定取 $a=0$；（2）原命题取 $a=\frac12$；（3）否定取 $x=0$．}
+\end{thinkmap}
+
+\begin{solution}
+由结论~\ref{c2:neg} 写出否定，再判断原命题与否定中能给出具体对象的一个．
+\begin{parts}
+\item 否定：存在 $a\in\R$，使得对任意 $x\in\R$，$x^2+ax+1>0$．
+
+取 $a=0$，对任意 $x\in\R$，$x^2+1>0$，否定为真．
+
+\result{故原命题为假．}
+\item 否定：对任意 $a\in\R$，存在 $x\in\left[0,1\right]$，使得 $\left\lvert x^2-a\right\rvert>\dfrac12$．
+
+\method{解法一（构造法）}取 $a=\dfrac12$：$x\in\left[0,1\right]$ 时 $0\leq x^2\leq1$，故 $-\dfrac12\leq x^2-\dfrac12\leq\dfrac12$，即 $\left\lvert x^2-\dfrac12\right\rvert\leq\dfrac12$．
+
+\result{所以原命题为真．}
+
+\method{解法二（最值转化）}求出全部满足条件的 $a$．
+
+对任意 $x\in\left[0,1\right]$，$\left\lvert x^2-a\right\rvert\leq\dfrac12$，等价于
+$$
+x^2-\frac12\leq a\leq x^2+\frac12\quad\text{对任意\ }x\in\left[0,1\right]\text{ 成立}.
+$$
+$x^2$ 在 $\left[0,1\right]$ 上的最大值为 $1$，最小值为 $0$，故 $a$ 不小于 $x^2-\dfrac12$ 的最大值~$\dfrac12$，且不大于 $x^2+\dfrac12$ 的最小值~$\dfrac12$，即 $a=\dfrac12$．
+
+满足条件的 $a$ 存在且唯一．
+
+\result{所以原命题为真．}
+
+\centerfigure{\FigSquareBand}{$a=\tfrac12$：$x^2$（$0\leq x\leq1$）的值都在 $\left[a-\tfrac12,a+\tfrac12\right]$ 内}
+\item 否定：存在 $x\in\R$，使得对任意 $y\in\R$，$x+y\leq0$ 或 $xy\geq0$．
+
+取 $x=0$，对任意 $y\in\R$，$xy=0\geq0$，否定为真．
+
+\result{故原命题为假．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问中 $x$ 可以随 $a$ 而定，第（2）问中同一个 $a$ 须对 $\left[0,1\right]$ 中所有 $x$ 适用．
+
+第（2）问解法一给出一个 $a$ 即可；解法二求出全部满足条件的 $a$，适用于还须判断 $a$ 是否唯一或求 $a$ 的范围的问题．
+
+第（3）问中，$x>0$ 时取 $y=-\dfrac x2$，$x<0$ 时取 $y=1-x$，都满足 $x+y>0$ 且 $xy<0$，反例只能取 $x=0$；“且”的否定为“或”．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS2-E09；类别：原题；精确路径：素材/2022二模/1437-青浦区高三二模（2022.06）.pdf；题号：T10；范围：保留原题，仅统一符号和排版（2026-11-10 替换原创题：由命题的否定为真求参数，含一次项系数为零的退化情形）．
+\begin{example}[2022青浦二模·T10][45mm]
+若命题“存在整数 $x$ 使不等式 $\left(kx-k^2-1\right)\left(x-2\right)<0$ 成立”是假命题，则实数 $k$ 的取值范围是\blank{$\left[\dfrac{3-\sqrt5}2,\dfrac{3+\sqrt5}2\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：存在性命题为假，$x$ 只取整数，$x$ 的系数 $k$ 可以为零}{化为其否定为真：对任意整数 $x$，$\left(kx-k^2-1\right)\left(x-2\right)\geq0$；按 $k$ 的符号分类．}
+
+\map{\casesplit{$k$ 的符号}{\when{$k=0$}{化为 $x\leq2$，$x=3$ 不满足}\\\when{$k<0$}{解集为有界闭区间，$x=3$ 不满足}\\\when{$k>0$}{$\left(2,k+\frac1k\right)$ 内无整数\so$k+\frac1k\leq3$}}}
+\end{thinkmap}
+
+\begin{solution}
+由\mbox{结论~\ref{c2:neg}（2）}，原命题为假当且仅当其否定
+$$
+\text{对任意整数\ }x,\quad\left(kx-k^2-1\right)\left(x-2\right)\geq0
+$$
+为真．
+
+按 $k$ 的符号分类．
+\begin{branches}
+\item[$k=0$ 时：]不等式化为 $-\left(x-2\right)\geq0$，即 $x\leq2$，$x=3$ 时不成立，不合题意．
+\item[$k<0$ 时：]$kx-k^2-1=k\left(x-k-\dfrac1k\right)$，不等式化为 $\left(x-k-\dfrac1k\right)\left(x-2\right)\leq0$，解集是以 $k+\dfrac1k$、$2$ 为端点的闭区间．
+
+$k+\dfrac1k<0$，$x=3$ 不属于该区间，不合题意．
+\item[$k>0$ 时：]不等式化为 $\left(x-k-\dfrac1k\right)\left(x-2\right)\geq0$．
+
+由 $k+\dfrac1k-2=\dfrac{\left(k-1\right)^2}k\geq0$，得 $k+\dfrac1k\geq2$，解集为 $\left(-\infty,2\right]\cup\left[k+\dfrac1k,+\infty\right)$．
+
+全体整数都属于解集，当且仅当区间 $\left(2,k+\dfrac1k\right)$ 内没有整数，即 $k+\dfrac1k\leq3$．
+
+由 $k>0$，$k+\dfrac1k\leq3\iff k^2-3k+1\leq0\iff\dfrac{3-\sqrt5}2\leq k\leq\dfrac{3+\sqrt5}2$．
+\end{branches}
+
+\result{所以 $k$ 的取值范围是 $\left[\dfrac{3-\sqrt5}2,\dfrac{3+\sqrt5}2\right]$．}
+\end{solution}
+
+\begin{remark}
+$x$ 只取整数时，条件只要求 $2$ 与 $3$ 之间的空隙容纳另一个端点 $k+\dfrac1k$；$k+\dfrac1k=3$ 时 $x=3$ 使不等式取等号，仍满足条件．
+
+$k=0$ 时 $x$ 的系数为零，不等式退化为一次不等式，须单独讨论．
+
+若 $x$ 取全体实数，展开为 $kx^2-\left(k+1\right)^2x+2\left(k^2+1\right)\geq0$，按结论~\ref{c2:quad} 的方法（不等号含等号时判别式条件改为 $\Delta\leq0$），须 $k>0$ 且 $\Delta=\left(k-1\right)^4\leq0$，只有 $k=1$．
+\end{remark}
+
+\section{恒成立与有解}
+
+\begin{conclusion}[恒成立与存在性的最值转化]\label{c2:minmax}
+\begin{points}
+\item $f\left(x\right)$ 在 $D$ 上有最小值 $m$、最大值 $M$ 时：$\forall x\in D$，$f\left(x\right)\geq a\iff m\geq a$；$\forall x\in D$，$f\left(x\right)\leq a\iff M\leq a$；$\exists x\in D$，$f\left(x\right)\geq a\iff M\geq a$；$\exists x\in D$，$f\left(x\right)\leq a\iff m\leq a$．
+\item $f\left(x\right)$ 在 $D$ 上的值域是区间，左端点 $m$ 取不到时，“$\forall x\in D$，$f\left(x\right)\geq a$”与“$\forall x\in D$，$f\left(x\right)>a$”都等价于 $a\leq m$；右端点 $M$ 取不到时，“$\exists x\in D$，$f\left(x\right)\geq a$”与“$\exists x\in D$，$f\left(x\right)>a$”都等价于 $a<M$．
+\item \term{分离参数}：不等式可同解变形为 $a\geq h\left(x\right)$ 或 $a\leq h\left(x\right)$ 时，求 $h\left(x\right)$ 的最值，按量词由（1）（2）写出参数范围．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c2:minmax}（2）}：左端点 $m$ 取不到时，$f\left(x\right)>m$ 对一切 $x\in D$ 成立．
+
+$a\leq m$ 时 $f\left(x\right)>m\geq a$；$a>m$ 时，值域中有小于 $a$ 的值 $f\left(x_0\right)$，不等式在 $x_0$ 处不成立．
+\end{derivation}
+
+\begin{explanation}
+两种方法的取舍：参数能分到不等式一边、且 $h\left(x\right)$ 的最值或值域易求时，用分离参数；分离时须除以符号不定的式子，或 $h\left(x\right)$ 的值域难求时，求含参函数的最值，按对称轴（或分段点）与区间的位置分类．
+
+开口向上的二次函数在闭区间上的最大值在端点处取得，“$\forall x\in\left[s,t\right]$，$f\left(x\right)\leq0$”只须 $f\left(s\right)\leq0$ 且 $f\left(t\right)\leq0$．
+
+换元后须写出新变量的范围：$t=2^x$，$x\in\left(0,1\right)$ 时 $t\in\left(1,2\right)$，两端都取不到．
+\end{explanation}
+
+\begin{attention}
+分离参数时乘除的式子须确定符号，否则不等号方向可能改变．
+
+$a\leq f\left(x\right)$ 恒成立化为 $a$ 不大于 $f\left(x\right)$ 的最小值，$a\leq f\left(x\right)$ 有解化为 $a$ 不大于 $f\left(x\right)$ 的最大值；最值取不到时按\mbox{结论~\ref{c2:minmax}（2）}确定端点的开闭．
+\end{attention}
+
+\importance{2}
+% 题源ID：L01-MMS2-E10；类别：规范化整理；精确路径：素材/2023一模/138-2023松江一模.pdf；题号：T8；范围：原卷 PDF 中“$\geq$”字形缺失，据原卷答案 $[-1,\frac12]$ 补写，其余不变．
+\begin{example}[2023松江一模·T8][35mm]
+对任意 $x\in\R$，不等式 $\left\lvert x-2\right\rvert+\left\lvert x-3\right\rvert\geq2a^2+a$ 恒成立，则实数 $a$ 的取值范围为\blank{$\left[-1,\dfrac12\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：参数只在右边，左边 $u\left(x\right)=\left\lvert x-2\right\rvert+\left\lvert x-3\right\rvert$ 是两个绝对值之和}{恒成立化为 $u\left(x\right)_{\min}\geq2a^2+a$；最小值由零点分段或绝对值三角不等式求出，并说明能取到．}
+\end{thinkmap}
+
+\begin{solution}
+记 $u\left(x\right)=\left\lvert x-2\right\rvert+\left\lvert x-3\right\rvert$．
+
+由\mbox{结论~\ref{c2:minmax}（1）}，不等式恒成立当且仅当 $u\left(x\right)$ 的最小值不小于 $2a^2+a$．
+
+先求 $u\left(x\right)$ 的最小值．
+
+\method{解法一（零点分段）}由绝对值的定义，
+$$
+u\left(x\right)=\begin{cases}5-2x,&x<2,\\1,&2\leq x\leq3,\\2x-5,&x>3.\end{cases}
+$$
+$x<2$ 时 $u\left(x\right)>1$，$x>3$ 时 $u\left(x\right)>1$，故 $u\left(x\right)$ 的最小值为 $1$，在 $\left[2,3\right]$ 上取到．
+
+\method{解法二（绝对值三角不等式）}$\left\lvert x-2\right\rvert+\left\lvert x-3\right\rvert\geq\left\lvert\left(x-2\right)-\left(x-3\right)\right\rvert=1$，当且仅当 $\left(x-2\right)\left(x-3\right)\leq0$，即 $2\leq x\leq3$ 时取等号，最小值为 $1$．
+
+\centerfigure{\FigAbsSumFlat}{$u\left(x\right)$ 在 $\left[2,3\right]$ 上取最小值 $1$}
+
+由 $1\geq2a^2+a$，即 $2a^2+a-1=\left(2a-1\right)\left(a+1\right)\leq0$，得 $-1\leq a\leq\dfrac12$．
+
+\result{所以 $a$ 的取值范围为 $\left[-1,\dfrac12\right]$．}
+\end{solution}
+
+\begin{remark}
+解法一写出分段函数并比较各段的值；解法二由三角不等式得到下界，再由取等条件说明下界能取到，不必分段．
+
+最小值能取到，$2a^2+a$ 可以等于 $1$，区间两端均闭．
+\end{remark}
+
+\importance{3}
+% 题源ID：L01-MMS2-E11；类别：规范化整理；精确路径：素材/函数专题补充/2023学年上海中学高三上期中原卷转出.pdf；题号：T8；范围：原卷 PDF 中不等号字形缺失，据同目录 2023学年上海中学高三上期中原卷.docx 的公式对象（oleObject18）补写为“$\geq$”，其余不变（2026-11-10 替换原创题：同一不等式的恒成立与有解）．
+\begin{example}[2023学年上海中学高三期中·T8][45mm]
+已知存在 $x_1\in\left[1,3\right]$，对任意 $x_2\in\left[-1,1\right]$，不等式 $\dfrac{x_1^2+4}{x_1}\geq2x_2+3+a$ 成立，则实数 $a$ 的取值范围是\blank{$\left(-\infty,0\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{外层“存在 $x_1$”}\from$\left(x_1+\frac4{x_1}\right)_{\max}\geq5+a$\from{}内层“任意 $x_2$”：$x_1+\frac4{x_1}\geq5+a$}
+
+\map{\goal{$x_1+\frac4{x_1}$ 在 $\left[1,3\right]$ 上的最大值}\from\paths{\ok{对勾函数的单调性}：比较端点值 $5$ 与 $\frac{13}3$\\\no{基本不等式}{只给出最小值 $4$，与“存在”无关}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $g\left(x_1\right)=\dfrac{x_1^2+4}{x_1}=x_1+\dfrac4{x_1}$，$x_1\in\left[1,3\right]$．
+
+条件中的量词由内向外处理．
+
+固定 $x_1$，由\mbox{结论~\ref{c2:minmax}（1）}，“对任意 $x_2\in\left[-1,1\right]$，$2x_2+3+a\leq g\left(x_1\right)$”当且仅当 $2x_2+3+a$ 的最大值不大于 $g\left(x_1\right)$．
+
+$y=2x_2+3+a$ 在 $\left[-1,1\right]$ 上严格增，最大值为 $5+a$，故内层条件化为 $g\left(x_1\right)\geq5+a$．
+
+由\mbox{结论~\ref{c2:minmax}（1）}，“存在 $x_1\in\left[1,3\right]$，$g\left(x_1\right)\geq5+a$”当且仅当 $g\left(x_1\right)$ 的最大值不小于 $5+a$．
+
+由对勾函数的单调性，$g\left(x_1\right)$ 在 $\left[1,2\right]$ 上严格减，在 $\left[2,3\right]$ 上严格增，最大值为 $\max\left\{g\left(1\right),g\left(3\right)\right\}=\max\left\{5,\dfrac{13}3\right\}=5$．
+
+于是 $5\geq5+a$，即 $a\leq0$．
+
+\centerfigure{\FigHookRange}{$g\left(x_1\right)$ 在 $\left[1,3\right]$ 上的最大值 $5$ 在 $x_1=1$ 处取到，外层“存在”由最大值决定}
+
+\result{所以 $a$ 的取值范围是 $\left(-\infty,0\right]$．}
+\end{solution}
+
+\begin{remark}
+内层“任意 $x_2$”取 $2x_2+3+a$ 的最大值，外层“存在 $x_1$”取 $g\left(x_1\right)$ 的最大值；若外层改为“任意 $x_1$”，则取 $g\left(x_1\right)$ 的最小值 $4$，得 $a\leq-1$．
+
+$g\left(x_1\right)$ 在 $\left[1,3\right]$ 上不单调，最大值须比较两个端点处的函数值；两个最值都能取到，所得范围的端点为闭．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS2-E12；类别：原创；精确路径：—；题号：—；范围：开区间上值域的端点取不到时恒成立与有解的端点判定，同一不等式两空对比（替换与第十六课重复的 2022青浦一模 T11）．
+\begin{example}[][45mm]
+已知 $a\in\R$．若对任意 $x\in\left(0,1\right)$，不等式 $4^x-a\cdot2^x-1\geq0$ 恒成立，则 $a$ 的取值范围是\blank{$\left(-\infty,0\right]$}；若存在 $x\in\left(0,1\right)$，使不等式 $4^x-a\cdot2^x-1\geq0$ 成立，则 $a$ 的取值范围是\blank{$\left(-\infty,\dfrac32\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$4^x=\left(2^x\right)^2$，$x$ 取开区间 $\left(0,1\right)$}{换元 $t=2^x\in\left(1,2\right)$ 化为 $t^2-at-1\geq0$；开区间上的值域端点取不到，参数范围的开闭须逐个判断．}
+
+\map{\goal{两空的范围}\from\paths{\ok{分离参数}：$a\leq h\left(t\right)=t-\frac1t$，值域 $\left(0,\frac32\right)$，由结论~\ref{c2:minmax}（2）定开闭\\\ok{二次函数}：比较正根 $t_2$ 与 $1$、$2$}}
+\end{thinkmap}
+
+\begin{solution}
+令 $t=2^x$，由指数函数的单调性，$x$ 取遍 $\left(0,1\right)$ 时 $t$ 取遍 $\left(1,2\right)$，不等式化为 $t^2-at-1\geq0$．
+
+\method{解法一（分离参数）}$t>0$，不等式等价于 $a\leq t-\dfrac1t$．
+
+记 $h\left(t\right)=t-\dfrac1t$，$t\in\left(1,2\right)$．
+
+$y=t$ 与 $y=-\dfrac1t$ 在 $\left(1,2\right)$ 上都严格增，所以 $h\left(t\right)$ 严格增，值域为 $\left(h\left(1\right),h\left(2\right)\right)=\left(0,\dfrac32\right)$，两个端点都取不到．
+
+由\mbox{结论~\ref{c2:minmax}（2）}，“对任意 $t\in\left(1,2\right)$，$h\left(t\right)\geq a$”等价于 $a\leq0$．
+
+\result{所以第一空为 $\left(-\infty,0\right]$．}
+
+由\mbox{结论~\ref{c2:minmax}（2）}，“存在 $t\in\left(1,2\right)$，$h\left(t\right)\geq a$”等价于 $a<\dfrac32$．
+
+\result{所以第二空为 $\left(-\infty,\dfrac32\right)$．}
+
+\method{解法二（二次函数）}记 $\varphi\left(t\right)=t^2-at-1$．
+
+$\varphi\left(0\right)=-1<0$，由二次函数的图像开口向上，方程 $\varphi\left(t\right)=0$ 有一负根与一正根 $t_2$，且 $t>0$ 时 $\varphi\left(t\right)\geq0\iff t\geq t_2$．
+
+不等式对一切 $t\in\left(1,2\right)$ 成立，当且仅当 $t_2\leq1$，即 $\varphi\left(1\right)=-a\geq0$，$a\leq0$．
+
+\result{所以第一空为 $\left(-\infty,0\right]$．}
+
+不等式在 $\left(1,2\right)$ 内有解，当且仅当 $t_2<2$，即 $\varphi\left(2\right)=3-2a>0$，$a<\dfrac32$．
+
+\result{所以第二空为 $\left(-\infty,\dfrac32\right)$．}
+\end{solution}
+
+\begin{remark}
+两空的不等式都含等号，值域 $\left(0,\dfrac32\right)$ 的两个端点都取不到：恒成立时 $a$ 可以等于下确界 $0$，有解时 $a$ 不能等于上确界 $\dfrac32$．
+
+与上一题对比：闭区间上最值能取到，“恒成立”“有解”的端点都闭；开区间上须逐个判断端点值能否取到．
+
+解法二将条件化为正根 $t_2$ 与区间端点的比较，再化为端点处函数值的符号，$t_2=1$ 可取而 $t_2=2$ 不可取．
+\end{remark}
+
+\section{双变量量词与值域}
+
+设 $f\left(x\right)$（$x\in D_1$）的值域为 $F$，$g\left(x\right)$（$x\in D_2$）的值域为 $G$．
+
+\begin{conclusion}[双变量量词]\label{c2:two}
+\begin{points}
+\item $\forall x_1\in D_1$，$\exists x_2\in D_2$，$f\left(x_1\right)=g\left(x_2\right)\iff F\subseteq G$；
+\item $\exists x_1\in D_1$，$\exists x_2\in D_2$，$f\left(x_1\right)=g\left(x_2\right)\iff F\cap G\neq\varnothing$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+固定 $x_1$ 后，“$\exists x_2\in D_2$，$g\left(x_2\right)=f\left(x_1\right)$”等价于 $f\left(x_1\right)\in G$；它对所有 $x_1$ 都成立，等价于 $F\subseteq G$．
+
+它对某个 $x_1$ 成立，等价于 $F\cap G\neq\varnothing$．
+\end{derivation}
+
+\begin{attention}
+“存在 $x_1$、$x_2$，使 $f\left(x_1\right)\leq c\leq f\left(x_2\right)$”中 $x_1$、$x_2$ 可分别选取，两个不等式分别化为 $f$ 的最小值与最大值；须先确认 $f$ 在所给区间上能取到最值．
+\end{attention}
+
+\importance{3}
+% 题源ID：L01-MMS2-E13；类别：原题；精确路径：素材/2024一模/154-2024松江一模.pdf；题号：T10；范围：保留原题，仅统一符号和排版（2026-11-10 替换原创题：“任意—存在”型关系化为值域包含）．
+\begin{example}[2024松江一模·T10][50mm]
+已知函数 $f\left(x\right)=-x^2+6x+m$，$g\left(x\right)=2\sin\left(2x+\dfrac{\pi}3\right)$．对任意 $x_0\in\left[0,\dfrac{\pi}4\right]$，存在 $x_1$、$x_2\in\left[-1,3\right]$，使得 $f\left(x_1\right)\leq g\left(x_0\right)\leq f\left(x_2\right)$，则实数 $m$ 的取值范围是\blank{$\left[-7,8\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f\left(x_1\right)\leq g\left(x_0\right)\leq f\left(x_2\right)$ 中 $x_1$、$x_2$ 可分别选取}{两个不等式分别化为 $f$ 的最小值与最大值，即 $g\left(x_0\right)\in F$；对任意 $x_0$ 成立，即值域包含 $G\subseteq F$．}
+
+\map{$G\subseteq F$\from\need{$G=\left[1,2\right]$\from$2x_0+\frac{\pi}3\in\left[\frac{\pi}3,\frac{5\pi}6\right]$\\$F=\left[m-7,m+9\right]$\from$f$ 在 $\left[-1,3\right]$ 上严格增}}
+\end{thinkmap}
+
+\begin{solution}
+先求两个函数的值域．
+
+$x_0\in\left[0,\dfrac{\pi}4\right]$ 时 $2x_0+\dfrac{\pi}3\in\left[\dfrac{\pi}3,\dfrac{5\pi}6\right]$，由正弦函数的单调性，$\sin\left(2x_0+\dfrac{\pi}3\right)$ 的最大值为 $1$，最小值为 $\sin\dfrac{5\pi}6=\dfrac12$，故 $g\left(x_0\right)$ 的值域 $G=\left[1,2\right]$．
+
+$f\left(x\right)=-\left(x-3\right)^2+m+9$，由二次函数的单调性，$f\left(x\right)$ 在 $\left[-1,3\right]$ 上严格增，值域 $F=\left[f\left(-1\right),f\left(3\right)\right]=\left[m-7,m+9\right]$．
+
+固定 $x_0$，$x_1$、$x_2$ 可分别选取．
+
+由\mbox{结论~\ref{c2:minmax}（1）}，“存在 $x_1$，$f\left(x_1\right)\leq g\left(x_0\right)$”当且仅当 $m-7\leq g\left(x_0\right)$，“存在 $x_2$，$f\left(x_2\right)\geq g\left(x_0\right)$”当且仅当 $m+9\geq g\left(x_0\right)$，合起来即 $g\left(x_0\right)\in F$．
+
+它对任意 $x_0\in\left[0,\dfrac{\pi}4\right]$ 成立，当且仅当 $G\subseteq F$．
+
+由结论~\ref{c2:end}，$\left[1,2\right]\subseteq\left[m-7,m+9\right]$ 当且仅当 $m-7\leq1$ 且 $m+9\geq2$，得 $-7\leq m\leq8$．
+
+\centerfigure{\FigLineBand}{$m=8$：$F=\left[1,17\right]$ 与 $G=\left[1,2\right]$ 的左端点重合，$G\subseteq F$ 仍成立}
+
+\result{所以 $m$ 的取值范围是 $\left[-7,8\right]$．}
+\end{solution}
+
+\begin{remark}
+条件与\mbox{结论~\ref{c2:two}（1）}的“任意—存在”型相等关系一样，化为值域包含 $G\subseteq F$；$f$ 在闭区间上连续，介于最小值与最大值之间的数都是函数值．
+
+若要求同一个 $x_1$ 使 $f\left(x_1\right)\leq g\left(x_0\right)$ 对任意 $x_0$ 成立，则化为 $f$ 的最小值不大于 $g$ 的最小值，即 $m\leq8$；量词次序不同，条件不同．
+\end{remark}

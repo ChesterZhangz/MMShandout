@@ -1,0 +1,13 @@
+unbalanced: []
+== duplicates
+0 issue(s)
+0 duplicate(s)
+0 duplicate(s)
+== verify
+verify 58 scripts, 0 failures
+== phrases
+== 2027Winter/Lessons/Lesson07/mms2-content.tex: 1 hit(s)
+== 2027Winter/Lessons/Lesson09/mms1-content.tex: 1 hit(s)
+== 2027Winter/Lessons/Lesson09/mms2-content.tex: 2 hit(s)
+== stats
+examples 755, originals 110, thinkmap blocks 646, with explore 269, case tree 124, cue 320, goals starting 欲求/欲证 12

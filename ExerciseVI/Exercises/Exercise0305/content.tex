@@ -1,0 +1,166 @@
+\unit{0305}
+
+\begin{exercise}[2023学年南洋模范高二上期中·T9][0pt][\FigTaskThreeFiveOne]
+用一个斜平面截圆柱，截得的下半部分保留整个下底面．将该部分侧面沿一条母线剪开并展开，以沿底边的弧长为横坐标 $x$、母线长度为纵坐标 $y$，截面边界展开后满足 $y=\dfrac32+\sqrt2\cos x$，$x\in\left[-\pi,\pi\right]$．截面与底面所成锐二面角的正弦值为\blank{$\dfrac{\sqrt6}{3}$}．
+\end{exercise}
+\begin{solution}
+展开图底边长 $2\pi$ 是底面圆的周长，所以底面圆的半径是 $1$．
+
+母线长度在相隔半周的两个位置取最大值和最小值，差为 $2\sqrt2$，对应的底面圆周点组成一条直径．
+
+截面沿垂直于两平面交线的方向斜率最大，所以这条直径垂直于两平面的交线．过最高点与最低点作竖直截面，所求平面角 $\theta$ 满足 $\tan\theta=\dfrac{2\sqrt2}{2}=\sqrt2$．
+
+所以 $\sin\theta=\dfrac{\sqrt2}{\sqrt{1+2}}=\dfrac{\sqrt6}{3}$．
+\end{solution}
+
+\begin{exercise}[2022学年延安中学高二上期中·T13改编]
+在棱长为 $2$ 的正方体 $ABCD-A_1B_1C_1D_1$ 中，$M$、$N$、$P$ 分别是棱 $A_1D_1$、$A_1B_1$、$CD$ 的中点．平面 $MNP$ 与正方形 $BCC_1B_1$ 的交线段长为\blank{$\sqrt2$}．点 $X$ 在正方体内或表面上运动，且 $\overrightarrow{MX}\cdot\overrightarrow{AC_1}=0$．所有这样点 $X$ 构成的平面图形的周长为\blank{$6\sqrt2$}．
+\end{exercise}
+\begin{solution}
+以 $A$ 为原点，以 $AB$、$AD$、$AA_1$ 所在直线为坐标轴建立空间直角坐标系，则 $M\left(0,1,2\right)$、$N\left(1,0,2\right)$、$P\left(1,2,0\right)$．三点不共线且都满足 $x+y+z=3$，故这是截平面的方程．
+
+正方形 $BCC_1B_1$ 所在平面的方程为 $x=2$．此时 $y+z=1$，得到交线段端点 $\left(2,0,1\right)$、$\left(2,1,0\right)$，长度为 $\sqrt2$．
+
+因为 $\overrightarrow{AC_1}=\left(2,2,2\right)$，所以 $\overrightarrow{MX}\cdot\overrightarrow{AC_1}=0$ 等价于 $x+y+z=3$．点 $X$ 构成的图形正是平面 $MNP$ 截得的截面．
+
+在正方体的棱上，有两个坐标分别取 $0$ 或 $2$．由截平面方程，截面的顶点是 $\left(0,1,2\right)$ 的六个排列．逐面连接所得截面为六边形，每条边都和前述线段等长（任意一个面固定一个坐标为 $0$ 或 $2$，另两个坐标的总和相应为 $3$ 或 $1$）．故截面的周长为 $6\sqrt2$．
+\end{solution}
+
+\begin{exercise}[2023学年复兴高级中学高二上期中·T9改编]
+一个圆柱的轴截面为面积为 $4\,\mathrm{cm}^2$ 的正方形．
+\begin{parts}
+\item 求该圆柱的体积．\answerspace{7}
+\item 将该圆柱的侧面沿一条母线剪开并展开成矩形．用该矩形的另一组对边作接缝，卷成一个新的圆柱，求新圆柱的体积．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 轴截面边长为 $2\,\mathrm{cm}$，故原圆柱的高为 $2\,\mathrm{cm}$，底面半径为 $1\,\mathrm{cm}$，体积为 $2\pi\,\mathrm{cm}^3$．
+
+\item 展开矩形的两条边长分别为 $2\,\mathrm{cm}$ 和 $2\pi\,\mathrm{cm}$．换另一组对边作接缝后，新圆柱的底面周长为 $2\,\mathrm{cm}$，高为 $2\pi\,\mathrm{cm}$．
+
+所以新圆柱的底面半径为 $\dfrac{1}{\pi}\,\mathrm{cm}$，体积为 $2\,\mathrm{cm}^3$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2023届建平中学高三三模·T15]
+设 $ABCD$ 为凸四边形．固定 $\triangle ABC$，将 $\triangle ADC$ 沿 $AC$ 翻折，顶点 $D$ 移到 $D'$，翻折角从 $0$ 变到 $\pi$．设 $M$ 为 $BD'$ 的中点，说明 $M$ 的轨迹形状，并用 $D$ 到直线 $AC$ 的距离表示轨迹长度．
+\answerspace{11}
+\label{task:0305-4}
+\end{exercise}
+\begin{solution}
+设 $H$ 为 $D$ 在直线 $AC$ 上的正射影．翻折中 $HD'$ 始终垂直于 $AC$，且 $HD'=HD$，所以 $D'$ 在垂直于 $AC$ 的同一平面内绕 $H$ 转过半周．
+
+令 $K$ 为 $BH$ 的中点．由 $\overrightarrow{KM}=\dfrac12\overrightarrow{HD'}$ 可知，$M$ 恰好走过以 $K$ 为圆心、以 $\dfrac12HD$ 为半径的半圆弧，长度为 $\dfrac{\pi}{2}HD$．
+\end{solution}
+
+\begin{exercise}[2023学年复兴高级中学高二上期中·T8]
+在正三棱锥 $P-ABC$ 中，侧棱长为 $2$，且 $\angle APB=\angle BPC=\angle CPA=30^\circ$．点 $E$、$F$ 分别在棱 $PB$、$PC$ 上．求 $\triangle AEF$ 周长的最小值．
+\answerspace{12}
+\end{exercise}
+\begin{solution}
+沿 $PA$ 剪开侧面，依次展开 $PAB$、$PBC$、$PCA$，将两个对应点记为 $A$ 和 $A'$．
+
+三角形 $AEF$ 的周长在展开图中等于折线 $AEFA'$ 的长度，因而不小于 $AA'$．
+
+在展开图中，$PA=PA'=2$，$\angle APA'=90^\circ$，故 $AA'=2\sqrt2$．
+
+线段 $AA'$ 分别与内部的射线 $PB$、$PC$ 相交，且交点距 $P$ 小于 $2$（线段的内部点位于以 $P$ 为圆心、半径为 $2$ 的圆内）．取这两个交点为 $E$、$F$ 即可取等，故周长的最小值为 $2\sqrt2$．
+\end{solution}
+
+\begin{exercise}[2023学年南洋模范高二上期中·T20][0pt][\FigTaskThreeFiveSix]
+在等腰梯形 $ABCD$ 中，$BC\parallel AD$，$BC=\dfrac12AD=2$，$\angle BAD=60^\circ$．$E$ 为 $AD$ 的中点，$O$、$F$ 分别为 $BE$、$DE$ 的中点．将 $\triangle ABE$ 沿 $BE$ 翻折至 $\triangle A_1BE$，使平面 $A_1BE$ 垂直于平面 $BCDE$．
+
+\begin{parts}
+\item 证明：$A_1O\perp CE$．\answerspace{6}
+\item 求直线 $A_1B$ 与平面 $A_1CE$ 所成角的正弦值．\answerspace{6}
+\item 判断线段 $A_1C$ 上是否存在点 $P$，使 $BP\parallel\text{平面 }A_1OF$．若存在，求 $\dfrac{A_1P}{A_1C}$．若不存在，说明理由．\answerspace{6}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 等腰梯形两底之差为 $2$，各腰在长底上的射影长为 $1$．由 $\angle BAD=60^\circ$ 得 $AB=2=AE$，所以 $\triangle ABE$ 是正三角形，翻折后 $\triangle A_1BE$ 仍是正三角形．
+
+因为 $A_1O\perp BE$，而 $BE$ 是两个互相垂直的平面的交线，所以 $A_1O\perp\text{平面 }BCDE$，从而 $A_1O\perp CE$．
+
+\item 由 $BE=ED=BC=2$ 且 $BC\parallel ED$，知 $BCDE$ 是菱形．由等腰梯形的对称性，$CE=BE=2$．因此 $\triangle BCE$ 是正三角形，$OC\perp BE$．
+
+以 $O$ 为原点，沿 $OB$、$OC$、$OA_1$ 分别取三个坐标轴，则 $B=\left(1,0,0\right)$、$E=\left(-1,0,0\right)$、$C=\left(0,\sqrt3,0\right)$、$A_1=\left(0,0,\sqrt3\right)$．
+
+平面 $A_1CE$ 的一个法向量是 $\symbfit{n}=\left(-\sqrt3,1,1\right)$，它同时垂直于 $\overrightarrow{A_1C}=\left(0,\sqrt3,-\sqrt3\right)$ 和 $\overrightarrow{A_1E}=\left(-1,0,-\sqrt3\right)$．
+
+由 $\overrightarrow{A_1B}=\left(1,0,-\sqrt3\right)$，得所求正弦为 $\dfrac{|\overrightarrow{A_1B}\cdot\symbfit{n}|}{|\overrightarrow{A_1B}||\symbfit{n}|}=\dfrac{\sqrt{15}}5$．
+
+\item 在 $\triangle BDE$ 中，$OF\parallel BD$．菱形的对角线 $CE\perp BD$，由（1）知 $CE$ 还与 $A_1O$ 垂直，因此 $\overrightarrow{EC}=\left(1,\sqrt3,0\right)$ 是平面 $A_1OF$ 的一个法向量．
+
+设 $\overrightarrow{A_1P}=t\overrightarrow{A_1C}$，$t\in\left[0,1\right]$，则 $\overrightarrow{BP}=\left(-1,t\sqrt3,\left(1-t\right)\sqrt3\right)$．若 $BP\parallel\text{平面 }A_1OF$，则 $\overrightarrow{BP}\cdot\overrightarrow{EC}=3t-1=0$．
+
+当 $t=\dfrac13$ 时，数量积等于零．又 $\overrightarrow{OB}\cdot\overrightarrow{EC}=1$，故 $B$ 不在平面 $A_1OF$ 内．所以此时 $BP\parallel\text{平面 }A_1OF$，且 $\dfrac{A_1P}{A_1C}=\dfrac13$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2022学年延安中学高二上期中·T21][0pt][\FigTaskThreeFiveSeven]
+菱形 $ABCD$ 满足 $AB=5$、$AC=6$，两条对角线交于 $O$．在 $AD$、$CD$ 上分别取点 $E$、$F$，使 $AE=CF=\dfrac54$．固定五边形 $ABCEF$，将 $\triangle DEF$ 沿 $EF$ 翻折，使 $D$ 移至 $D'$，且 $OD'=2\sqrt2$．求 $D'$ 在底面 $ABCEF$ 上的正射影及五棱锥 $D'-ABCEF$ 的体积．
+
+\answerspace{11}
+\label{task:0305-7}
+\end{exercise}
+\begin{solution}
+因为 $EF\parallel AC$，所以 $BD\perp EF$．记 $EF\cap BD=H$，由 $OD=\sqrt{5^2-3^2}=4$、$\dfrac{DE}{DA}=\dfrac34$ 得 $DH=3$，$OH=1$．
+
+翻折中 $HD'$ 始终垂直于 $EF$，且 $HD'=3$．因为 $OH^2+OD'^2=1+8=9=HD'^2$，所以 $OD'\perp OH$．又 $OD'\perp EF$，故 $OD'\perp\text{平面 }ABCEF$，所求正射影为 $O$．
+
+菱形面积为 $\dfrac12\cdot6\cdot8=24$，而 $EF=\dfrac34AC=\dfrac92$，所以五边形面积为 $24-\dfrac12\cdot\dfrac92\cdot3=\dfrac{69}{4}$．
+
+五棱锥的体积为 $\dfrac13\cdot\dfrac{69}{4}\cdot2\sqrt2=\dfrac{23\sqrt2}{2}$．
+\end{solution}
+
+\begin{exercise}[2023学年建平中学高二上期中·T20][0pt][\FigTaskThreeFiveEight]
+正方体 $ABCD-A_1B_1C_1D_1$ 的棱长为 $1$，点 $Q$ 在棱 $DD_1$ 上运动，可以与端点重合．
+
+\begin{parts}
+\item 当 $Q$ 为 $DD_1$ 的中点时，指出过 $A$、$Q$、$B_1$ 的截面的其余顶点，并说明理由．\answerspace{6}
+\item 求所有满足 $BQ\perp\text{平面 }AB_1C$ 的点 $Q$．\answerspace{6}
+\item 设 $DQ=t$，求过 $A$、$Q$、$B_1$ 的截面面积 $S\left(t\right)$ 的表达式和值域．\answerspace{6}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 沿 $AB$、$AD$、$AA_1$ 分别取 $x$ 轴、$y$ 轴、$z$ 轴，建立以 $A$ 为原点的空间直角坐标系．经过 $A$、$Q\left(0,1,t\right)$、$B_1\left(1,0,1\right)$ 的平面满足 $z=x+ty$．
+
+当 $t=\dfrac12$ 时，投影到 $xOy$ 平面的区域由 $0\leq x,y\leq 1$ 与 $x+\dfrac12y\leq 1$ 确定．四边形投影的第四个顶点为 $\left(\dfrac12,1\right)$，对应截面顶点 $\left(\dfrac12,1,1\right)$，即 $C_1D_1$ 的中点．
+
+\item $\overrightarrow{BQ}=\left(-1,1,t\right)$，$\overrightarrow{AB_1}=\left(1,0,1\right)$，$\overrightarrow{AC}=\left(1,1,0\right)$．其中 $\overrightarrow{BQ}\cdot\overrightarrow{AC}=0$ 恒成立，$\overrightarrow{BQ}\cdot\overrightarrow{AB_1}=-1+t$．
+
+因为 $AB_1$、$AC$ 是平面 $AB_1C$ 内的两条相交直线，所以 $BQ\perp\text{平面 }AB_1C$ 当且仅当 $t=1$，即 $Q=D_1$．
+
+\item 当 $0\leq t\leq1$ 时，投影区域由 $0\leq x,y\leq1$ 与 $x+ty\leq1$ 确定，面积为 $\dfrac{2-t}{2}$．其中 $t=0$ 时为正方形，$t=1$ 时为三角形，面积公式对这两个端点同样成立．
+
+截面所在平面的一个法向量为 $\left(-1,-t,1\right)$，它与底面法向量 $\left(0,0,1\right)$ 的夹角余弦为 $\dfrac1{\sqrt{2+t^2}}$．由面积射影公式得 $S\left(t\right)=\dfrac{2-t}{2}\sqrt{2+t^2}$．
+
+因 $S'\left(t\right)=-\dfrac{t^2-t+1}{\sqrt{2+t^2}}<0$，$S\left(t\right)$ 在 $\left[0,1\right]$ 上严格递减，值域为 $\left[\dfrac{\sqrt3}{2},\sqrt2\right]$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024届控江中学高三三模·T14][0pt][\FigTaskThreeFiveNine]
+在棱长为 $1$ 的正方体 $ABCD-A_1B_1C_1D_1$ 中，$Q$、$R$ 分别为 $BC$、$C_1D_1$ 的中点，$P$ 在线段 $AB$ 内，记 $AP=t$．求截平面 $PQR$ 截得的多边形的边数，指出边数发生变化时两个棱上交点合并到哪个顶点．
+
+\answerspace{11}
+\label{task:0305-9}
+\end{exercise}
+\begin{solution}
+以 $A$ 为原点，沿 $AB$、$AD$、$AA_1$ 建系，得 $P\left(t,0,0\right)$、$Q\left(1,\dfrac12,0\right)$、$R\left(\dfrac12,1,1\right)$．设 $k=\dfrac{1}{2\left(1-t\right)}>0$，截平面的方程为 $y=k\left(x-t\right)+cz$，其中 $c=1+k\left(t-\dfrac12\right)>0$．
+
+底面内的截线为 $PQ$，在棱 $CC_1$ 上还有截点 $\left(1,1,\dfrac1{2c}\right)$，其中 $c=\dfrac12+\dfrac{k}{2}>\dfrac12$．
+
+顶面内的截线满足 $y=1+k\left(x-\dfrac12\right)$，已知一端为 $R$．若 $0<t<\dfrac34$，则另一端在 $A_1D_1$ 内，左面 $x=0$ 的截线另一端在 $AA_1$ 内，共六个顶点．
+
+若 $t=\dfrac34$，则左面的两个棱上交点合并为 $A_1$，共有五个顶点．若 $\dfrac34<t<1$，则顶面截线另一端在 $A_1B_1$ 内，且截平面不与左面相交，仍有五个顶点．
+
+故 $0<t<\dfrac34$ 时为六边形，$\dfrac34\leq t<1$ 时为五边形，发生合并的截点为 $A_1$．
+\end{solution}
+
+\answertable

@@ -1,0 +1,264 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业 04：随机变量的分布与期望（对应 2027Winter 第二课后三个板块）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{04}
+\label{m2:ex:04}
+
+对应寒假讲义第二课的后三个板块：离散型随机变量的分布、期望与方差，二项分布、超几何分布与正态分布，以及综合运用．选填部分训练正态分布的对称性与两点分布的期望和方差；解答题训练写出分布并求期望、以期望为依据比较方案、识别超几何分布，以及求停止时刻的分布与条件概率．
+
+% 题源ID：EVII-M2-04-P01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/06-2024静安二模.pdf（第1页）；题号：T5；范围：保留原题，仅统一符号和排版．教学功能：正态分布的对称性（讲义板块四）．
+\difficulty{1}
+\begin{exercise}[2024静安二模·T5]
+某地区高三年级 $2000$ 名学生参加了地区教学质量调研测试，已知数学测试成绩 $X$ 服从正态分布 $N\left(100,\sigma^2\right)$（试卷满分 $150$ 分），统计结果显示，有 $320$ 名学生的数学成绩低于 $80$ 分，则数学成绩属于闭区间 $\left[80,120\right]$ 的学生人数约为\blank[3em]{$1360$}．
+\end{exercise}
+\begin{solution}
+由频率估计概率，$P\left(X<80\right)\approx\dfrac{320}{2000}=0.16$．正态密度曲线关于 $x=100$ 对称，$P\left(X>120\right)=P\left(X<80\right)\approx0.16$，又 $P\left(X=80\right)=P\left(X=120\right)=0$，所以 $P\left(80\leq X\leq120\right)\approx1-2\times0.16=0.68$．所求人数约为 $2000\times0.68=1360$．
+\end{solution}
+
+% 题源ID：EVII-M2-04-P02；类别：原题；精确路径：MMSHandout/2027Winter/references/2017浙江卷.pdf（第1页；https://gaokao-math.pages.dev/普通高考/2017/2017浙江.pdf ，非官方排版，已与 gaokaowiki、百度题库对照）；题号：T8；范围：保留原题与选项，仅统一符号和排版．教学功能：两点分布的期望与方差，方差 p(1-p) 的单调性（讲义板块三）．
+\difficulty{2}
+\begin{exercise}[2017浙江·T8]
+已知随机变量 $\xi_i$ 满足 $P\left(\xi_i=1\right)=p_i$，$P\left(\xi_i=0\right)=1-p_i$，$i=1,2$．若 $0<p_1<p_2<\dfrac12$，则\choice{$\mathrm A$}
+\begin{choices}(2)
+  \task $E\left(\xi_1\right)<E\left(\xi_2\right)$，$D\left(\xi_1\right)<D\left(\xi_2\right)$
+  \task $E\left(\xi_1\right)<E\left(\xi_2\right)$，$D\left(\xi_1\right)>D\left(\xi_2\right)$
+  \task $E\left(\xi_1\right)>E\left(\xi_2\right)$，$D\left(\xi_1\right)<D\left(\xi_2\right)$
+  \task $E\left(\xi_1\right)>E\left(\xi_2\right)$，$D\left(\xi_1\right)>D\left(\xi_2\right)$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm A$．由期望与方差的定义，$E\left(\xi_i\right)=1\cdot p_i+0\cdot\left(1-p_i\right)=p_i$，$D\left(\xi_i\right)=\left(1-p_i\right)^2p_i+\left(0-p_i\right)^2\left(1-p_i\right)=p_i\left(1-p_i\right)$．
+
+由 $p_1<p_2$，$E\left(\xi_1\right)<E\left(\xi_2\right)$，排除 $\mathrm C$、$\mathrm D$．
+
+$D\left(\xi_2\right)-D\left(\xi_1\right)=\left(p_2-p_1\right)\left(1-p_1-p_2\right)$，由 $p_1+p_2<1$ 知它大于 $0$，所以 $D\left(\xi_1\right)<D\left(\xi_2\right)$，排除 $\mathrm B$．
+\end{solution}
+\begin{remark}
+$y=p\left(1-p\right)$ 在 $\left(0,\dfrac12\right)$ 上严格递增；若去掉 $p_2<\dfrac12$ 的条件，方差的大小关系不能确定，例如 $p_1=\dfrac14$、$p_2=\dfrac34$ 时两方差相等．
+\end{remark}
+
+% 题源ID：EVII-M2-04-P07；类别：原题；精确路径：MMSHandout/2027Winter/references/2025上海高考.pdf（第1页；所附本地排版卷未附参考答案，独立验算）；题号：T6；范围：保留题意、数据与选项；统一符号、标点和排版．教学功能：由离散分布直接求期望．
+\difficulty{1}
+\begin{exercise}[2025上海高考·T6]
+已知随机变量 $X$ 的分布为 $\begin{pmatrix}X&5&6&7\\P&0.2&0.3&0.5\end{pmatrix}$，则 $E\left(X\right)=$\blank[3em]{$6.3$}．
+\end{exercise}
+\begin{solution}
+由期望的定义，$E\left(X\right)=5\times0.2+6\times0.3+7\times0.5=6.3$．
+\end{solution}
+
+% 题源ID：EVII-M2-04-P08；类别：原题；精确路径：MMSHandout/2027Winter/references/2026上海高考（回忆版）.pdf（第1页；所附本地排版卷未附参考答案，独立验算）；题号：T8；范围：保留题意、数据与选项；统一符号、标点和排版．教学功能：分布归一化与期望联立求参数．
+\difficulty{1}
+\begin{exercise}[2026上海高考（回忆版）·T8]
+已知随机变量 $X$ 的分布为 $\begin{pmatrix}X&-1&0&1\\P&a&0.3&b\end{pmatrix}$，且 $E\left(X\right)=0.5$，则 $b=$\blank[3em]{$0.6$}．
+\end{exercise}
+\begin{solution}
+由概率之和为 $1$ 及期望条件，$a+b=0.7$，$-a+b=0.5$．两式相加得 $2b=1.2$，故 $b=0.6$，并有 $a=0.1$，均符合概率非负的条件．
+\end{solution}
+
+% 题源ID：EVII-M2-04-P09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/16-2025长宁二模.pdf（第1页，答案第5页；已回看答案图像且一致）；题号：T6；范围：保留题意、数据与选项；统一符号、标点和排版．教学功能：用二阶矩计算方差．
+\difficulty{1}
+\begin{exercise}[2025长宁二模·T6]
+已知随机变量 $X$ 的分布为 $\begin{pmatrix}X&-1&0&1\\P&\dfrac14&\dfrac14&\dfrac12\end{pmatrix}$，则其方差 $D\left(X\right)=$\blank[3em]{$\dfrac{11}{16}$}．
+\end{exercise}
+\begin{solution}
+$E\left(X\right)=-\dfrac14+\dfrac12=\dfrac14$，$E\left(X^2\right)=\dfrac14+\dfrac12=\dfrac34$，故 $D\left(X\right)=E\left(X^2\right)-\left[E\left(X\right)\right]^2=\dfrac34-\dfrac1{16}=\dfrac{11}{16}$．
+\end{solution}
+
+% 题源ID：EVII-M2-04-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/15-2025静安二模.pdf（第1页，答案第5页；已回看答案图像且一致）；题号：T4；范围：保留题意、数据与选项；统一符号、标点和排版．教学功能：由二项分布期望方差确定概率．
+\difficulty{1}
+\begin{exercise}[2025静安二模·T4]
+已知随机变量 $X$ 服从二项分布 $B\left(n,p\right)$，若 $E\left(X\right)=30$，$D\left(X\right)=20$，则 $p$ 的值为\blank[3em]{$\dfrac13$}．
+\end{exercise}
+\begin{solution}
+由 $np=30$，$np\left(1-p\right)=20$，两式相除得 $1-p=\dfrac{20}{30}=\dfrac23$，故 $p=\dfrac13$；此时 $n=90$，满足二项分布的条件．
+\end{solution}
+
+% 题源ID：EVII-M2-04-P11；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/09-2025杨浦一模.pdf（题面第1页，参考答案第5页；独立验算且与原卷答案一致）；题号：T8；范围：仅统一符号和排版．教学功能：将实际得分化为两点分布，计算方差．
+\difficulty{1}
+\begin{exercise}[2025杨浦一模·T8]
+某次杨浦区高三质量调研数学试卷中的填空题第八题，答对得 $5$ 分，答错或不答得 $0$ 分．全区共 $4000$ 人参加调研，该题的答题正确率是 $60\%$，则该次调研中全区同学该题得分的方差为\blank[3em]{$6$}．
+\end{exercise}
+\begin{solution}
+从全部考生中等可能地选取一人，记其该题得分为 $X$，则 $P\left(X=5\right)=0.6$，$P\left(X=0\right)=0.4$．
+
+$E\left(X\right)=5\times0.6+0\times0.4=3$，故得分的方差为 $D\left(X\right)=\left(5-3\right)^2\times0.6+\left(0-3\right)^2\times0.4=6$．
+\end{solution}
+
+% 题源ID：EVII-M2-04-P03；类别：原题；精确路径：https://gaokao-math.pages.dev/普通高考/2014/2014江苏.pdf（附加题，非官方排版）；题号：T22；范围：保留原题两问，仅统一符号和排版．教学功能：古典概型与离散型随机变量的分布、期望（讲义板块三）．
+\difficulty{2}
+\begin{exercise}[2014江苏·T22]
+盒中共有 $9$ 个球，其中有 $4$ 个红球、$3$ 个黄球和 $2$ 个绿球，这些球除颜色外完全相同．
+
+\begin{parts}
+  \item
+  从盒中一次随机取出 $2$ 个球，求取出的 $2$ 个球颜色相同的概率 $P$．
+  \answerspace{6}
+
+  \item
+  从盒中一次随机取出 $4$ 个球，其中红球、黄球、绿球的个数分别记为 $x_1$、$x_2$、$x_3$，随机变量 $X$ 表示 $x_1$、$x_2$、$x_3$ 中的最大数，求 $X$ 的概率分布和数学期望 $E\left(X\right)$．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 取出 $2$ 个球共有 $\mathrm C_9^2=36$ 种取法，等可能；颜色相同的取法有 $\mathrm C_4^2+\mathrm C_3^2+\mathrm C_2^2=6+3+1=10$ 种．所以 $P=\dfrac{10}{36}=\dfrac5{18}$．
+  \item 取出 $4$ 个球共有 $\mathrm C_9^4=126$ 种取法，等可能．$4$ 个球分为三种颜色，最大数至少为 $2$，所以 $X$ 的可能取值为 $2$、$3$、$4$．
+  \begin{branches}
+    \item[$X=4$：] $4$ 个都是红球，有 $\mathrm C_4^4=1$ 种，$P\left(X=4\right)=\dfrac1{126}$；
+    \item[$X=3$：] $3$ 个红球与 $1$ 个其他颜色的球，有 $\mathrm C_4^3\mathrm C_5^1=20$ 种；$3$ 个黄球与 $1$ 个其他颜色的球，有 $\mathrm C_3^3\mathrm C_6^1=6$ 种．$P\left(X=3\right)=\dfrac{26}{126}=\dfrac{13}{63}$；
+    \item[$X=2$：] $P\left(X=2\right)=1-\dfrac1{126}-\dfrac{26}{126}=\dfrac{11}{14}$．
+  \end{branches}
+  所以 $X$ 的分布为 $\begin{pmatrix}2&3&4\\\dfrac{11}{14}&\dfrac{13}{63}&\dfrac1{126}\end{pmatrix}$，$E\left(X\right)=2\times\dfrac{11}{14}+3\times\dfrac{13}{63}+4\times\dfrac1{126}=\dfrac{20}9$．
+\end{parts}
+\end{solution}
+\begin{remark}
+$X=2$ 的情形较多，用概率之和为 $1$ 求出；也可逐类计数检验：$2,2,0$ 型有 $18+6+3=27$ 种，$2,1,1$ 型有 $36+24+12=72$ 种，共 $99$ 种，$\dfrac{99}{126}=\dfrac{11}{14}$．
+\end{remark}
+
+% 题源ID：EVII-M2-04-P04；类别：规范化整理；精确路径：https://gaokao-math.pages.dev/普通高考/2024/2024北京.pdf（第3页，非官方排版）；题号：T18；范围：第（2）问①②依次记为（b）（c）；（c）删去“（结论不要求证明）”，要求写出比较的依据；其余不变．教学功能：由频率分布写出随机变量的分布，以期望为依据比较方案（讲义板块三）．
+\difficulty{2}
+\begin{exercise}[2024北京·T18]
+某保险公司为了解该公司某种保险产品的索赔情况，从合同保险期限届满的保单中随机抽取 $1000$ 份，记录并整理这些保单的索赔情况，获得数据如下表：
+\begin{datatable}{cccccc}
+索赔次数 & $0$ & $1$ & $2$ & $3$ & $4$\\
+\midrule
+保单份数 & $800$ & $100$ & $60$ & $30$ & $10$\\
+\end{datatable}
+假设：一份保单的保费为 $0.4$ 万元；前三次索赔时，保险公司每次赔偿 $0.8$ 万元；第四次索赔时，保险公司赔偿 $0.6$ 万元．假设不同保单的索赔次数相互独立．用频率估计概率．一份保单的毛利润定义为这份保单的保费与赔偿总金额之差．
+
+\begin{parts}
+  \item
+  估计一份保单索赔次数不少于 $2$ 的概率．
+  \answerspace{4}
+
+  \item
+  记 $X$ 为一份保单的毛利润，估计 $X$ 的数学期望 $E\left(X\right)$．
+  \answerspace{7}
+
+  \item
+  如果无索赔的保单的保费减少 $4\%$，有索赔的保单的保费增加 $20\%$，比较这种情况下一份保单毛利润的数学期望估计值与第（2）问中 $E\left(X\right)$ 估计值的大小．
+  \answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 索赔次数不少于 $2$ 的保单有 $60+30+10=100$ 份，所求概率的估计值为 $\dfrac{100}{1000}=0.1$．
+  \item 按索赔次数列出赔偿总金额、毛利润 $X$（单位：万元）与概率的估计值：
+  \begin{datatable}{cccccc}
+  索赔次数 & $0$ & $1$ & $2$ & $3$ & $4$\\
+  \midrule
+  赔偿总金额 & $0$ & $0.8$ & $1.6$ & $2.4$ & $3.0$\\
+  $X$ & $0.4$ & $-0.4$ & $-1.2$ & $-2.0$ & $-2.6$\\
+  概率 & $0.8$ & $0.1$ & $0.06$ & $0.03$ & $0.01$\\
+  \end{datatable}
+
+  $E\left(X\right)\approx0.4\times0.8-0.4\times0.1-1.2\times0.06-2.0\times0.03-2.6\times0.01=0.122$（万元）．
+  \item 调整后，无索赔的保单保费为 $0.384$ 万元，毛利润为 $0.384$ 万元；有索赔的保单保费为 $0.48$ 万元，毛利润比原来增加 $0.08$ 万元．
+
+  记调整后的毛利润为 $Y$（单位：万元），则
+  $$
+    \begin{aligned}
+    E\left(Y\right)&\approx0.384\times0.8+\left(-0.4+0.08\right)\times0.1+\left(-1.2+0.08\right)\times0.06\\
+    &\quad+\left(-2.0+0.08\right)\times0.03+\left(-2.6+0.08\right)\times0.01=0.1252 .
+    \end{aligned}
+  $$
+
+  也可由 $E\left(Y\right)-E\left(X\right)=-0.016\times0.8+0.08\times0.2=0.0032>0$ 判断．所以调整后毛利润的数学期望估计值较大．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（3）问只须比较变化量：无索赔的保单每份减少 $0.016$ 万元，占 $80\%$；有索赔的保单每份增加 $0.08$ 万元，占 $20\%$．这是期望的线性性质的应用．
+\end{remark}
+
+% 题源ID：EVII-M2-04-P05；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/12-2025杨浦二模.pdf（第3页）；题号：T19；范围：删去背景首句“为弘扬中华民族传统文化、增强民族自豪感”；第（3）问删去举例说明规则的一句，问句改为“判断小杨应该采用怎样的答题顺序，并说明理由”；直方图置于第（1）问右侧；直方图按原图重绘；其余不变．教学功能：频率分布直方图、超几何分布与以期望为依据的决策（讲义板块三、四）．
+\difficulty{2}
+\begin{exercise}[2025杨浦二模·T19][][\EVFigMTwoIVHistogram]
+某学校开展中华古诗词背诵比赛，分为初赛和复赛．全校同学都参加了初赛，并随机抽取一个班级进行初赛成绩统计，已知该班级共有 $40$ 位学生，他们的初赛分数的频率分布直方图如图所示．
+
+\begin{parts}
+  \item
+  计算 $b$ 的值，并估计该校这次初赛的平均分数．
+  % !FRR necessary-exercise-figure: 第（a）问须由直方图读出各组的频率/组距并求 b，读图是解题任务．
+
+  \answerspace{6}
+
+  \item
+  初赛分数达到 $80$ 及以上的同学，称为优秀参赛选手．现从班级中随机选出 $2$ 位同学，用 $X$ 代表其中的优秀参赛选手人数，求 $X$ 的分布．
+  \answerspace{4}
+
+  \item
+  复赛规则如下：复赛试题将从题库中随机抽取，每位参赛选手将有机会回答填空、选择和简答各 $1$ 题；每答对 $1$ 题得 $1$ 分，答错或不答得 $0$ 分；每位选手可以自行选择回答问题的顺序，若答对一题可继续答下一题，直到 $3$ 题全部答完；若答错或不答则比赛结束．小杨作为优秀参赛选手，代表班级参加复赛．根据他初赛的答题正确频率，可估计他填空、选择和简答的答题正确概率分别为 $80\%$、$90\%$、$80\%$．若小杨每次答题的结果都相互独立，为尽量在比赛中获得较高分数，判断小杨应该采用怎样的答题顺序，并说明理由．
+  \answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 各小矩形面积之和为 $1$：$\left(0.005+b+0.020+0.015\right)\times20=1$，得 $b=0.010$．
+
+  各组频率依次为 $0.1$、$0.2$、$0.4$、$0.3$，平均分数的估计值为 $30\times0.1+50\times0.2+70\times0.4+90\times0.3=68$．
+  \item 优秀参赛选手有 $40\times0.3=12$ 人．从 $40$ 人中不放回地选 $2$ 人，$X$ 服从超几何分布，可能取值为 $0$、$1$、$2$：
+
+  $P\left(X=0\right)=\dfrac{\mathrm C_{28}^2}{\mathrm C_{40}^2}=\dfrac{63}{130}$，$P\left(X=1\right)=\dfrac{\mathrm C_{12}^1\mathrm C_{28}^1}{\mathrm C_{40}^2}=\dfrac{28}{65}$，$P\left(X=2\right)=\dfrac{\mathrm C_{12}^2}{\mathrm C_{40}^2}=\dfrac{11}{130}$．
+
+  所以 $X$ 的分布为 $\begin{pmatrix}0&1&2\\\dfrac{63}{130}&\dfrac{28}{65}&\dfrac{11}{130}\end{pmatrix}$．
+  \item 设按某种顺序答题时，三题答对的概率依次为 $p_1$、$p_2$、$p_3$，得分为 $Y$．$Y\geq1$、$Y\geq2$、$Y=3$ 的概率分别为 $p_1$、$p_1p_2$、$p_1p_2p_3$，所以
+  $$
+    E\left(Y\right)=1\cdot p_1\left(1-p_2\right)+2\cdot p_1p_2\left(1-p_3\right)+3p_1p_2p_3=p_1+p_1p_2+p_1p_2p_3 .
+  $$
+
+  $p_1p_2p_3=0.576$ 与顺序无关，只须比较 $p_1\left(1+p_2\right)$：
+  \begin{branches}
+    \item[先答选择题时：] $p_1\left(1+p_2\right)=0.9\times1.8=1.62$；
+    \item[先答填空或简答、第二题为选择题时：] $0.8\times1.9=1.52$；
+    \item[先答填空或简答、第二题为另一道正确概率为 $0.8$ 的题时：] $0.8\times1.8=1.44$．
+  \end{branches}
+  所以小杨应先答选择题，再按任意顺序答填空题与简答题，得分的期望最大，为 $0.9+0.72+0.576=2.196$．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（2）问是不放回抽取，$X$ 服从超几何分布，与二项分布 $B\left(2,0.3\right)$ 不同．第（3）问以得分的期望为决策依据，期望写成 $p_1+p_1p_2+p_1p_2p_3$ 后，正确概率最高的题应放在最前面．
+\end{remark}
+
+% 题源ID：EVII-M2-04-P06；类别：规范化整理；精确路径：MMSHandout/2027Winter/references/2026全国一卷.pdf（第2页；https://gaokao-math.pages.dev/ ，非官方排版）；题号：T17；范围：第（2）问（i）（ii）依次记为（b）（c），“分布列”改为“分布”；其余不变．教学功能：停止时刻的分布、事件 X>k 的概率与条件概率（讲义板块三、四）．
+\difficulty{3}
+\begin{exercise}[2026全国一卷·T17]
+设整数 $N\geq2$．某同学用一个球进行投篮练习，至多投篮 $N$ 次，当且仅当投中 $1$ 次时或 $N$ 次均未投中时，停止练习．设该同学每次投中的概率为 $p$（$0<p<1$），各次投中与否相互独立．记 $X$ 为停止练习时该同学的投篮次数．
+
+\begin{parts}
+  \item
+  当 $N=4$，$p=\dfrac13$ 时，求 $X$ 的分布．
+  \answerspace{7}
+
+  \item
+  设 $k$ 为自然数，当 $k\leq N-1$ 时，求 $P\left(X>k\right)$．
+  \answerspace{6}
+
+  \item
+  设 $k$、$m$ 均为自然数，当 $k+m\leq N-1$ 时，证明：$P\left(X>k+m\mid X>k\right)=P\left(X>m\right)$．
+  \answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $X$ 的可能取值为 $1$、$2$、$3$、$4$．$X=j$（$j=1,2,3$）当且仅当前 $j-1$ 次未投中且第 $j$ 次投中；$X=4$ 当且仅当前 $3$ 次均未投中（第 $4$ 次投后无论是否投中都停止）．
+
+  $P\left(X=1\right)=\dfrac13$，$P\left(X=2\right)=\dfrac23\times\dfrac13=\dfrac29$，$P\left(X=3\right)=\left(\dfrac23\right)^2\times\dfrac13=\dfrac4{27}$，$P\left(X=4\right)=\left(\dfrac23\right)^3=\dfrac8{27}$．
+
+  所以 $X$ 的分布为 $\begin{pmatrix}1&2&3&4\\\dfrac13&\dfrac29&\dfrac4{27}&\dfrac8{27}\end{pmatrix}$，各概率之和为 $1$．
+  \item 按 $k$ 是否为 $0$ 分类：
+  \begin{branches}
+    \item[$k=0$ 时：] $P\left(X>0\right)=1$；
+    \item[$1\leq k\leq N-1$ 时：] $X>k$ 当且仅当前 $k$ 次均未投中．若前 $k$ 次中有投中，则在第 $k$ 次或之前已停止；若前 $k$ 次均未投中，由 $k<N$，练习尚未停止．
+  \end{branches}
+  所以 $P\left(X>k\right)=\left(1-p\right)^k$，此式在 $k=0$ 时也成立．
+  \item 由 $k+m\leq N-1$，事件 $X>k+m$ 包含于事件 $X>k$，且由第（2）问 $P\left(X>k\right)=\left(1-p\right)^k>0$．
+
+  所以 $P\left(X>k+m\mid X>k\right)=\dfrac{P\left(X>k+m\right)}{P\left(X>k\right)}=\dfrac{\left(1-p\right)^{k+m}}{\left(1-p\right)^k}=\left(1-p\right)^m$．
+
+  又 $m\leq N-1$，由第（2）问，$P\left(X>m\right)=\left(1-p\right)^m$，所以等式成立．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（3）问说明：已投 $k$ 次未中的条件下，再至少投 $m$ 次仍未停止的概率与从头开始时相同，各次投篮相互独立是这一性质的来源．条件 $k+m\leq N-1$ 保证所涉及的事件都不受投篮次数上限的影响．
+\end{remark}
+
+\answertable

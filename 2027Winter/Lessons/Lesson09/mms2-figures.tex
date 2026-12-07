@@ -1,0 +1,201 @@
+% 第九课 新定义与创新题（MMS2）图形。坐标由所注方程算出，横纵单位一致；命令名以 \FigB 开头。
+
+% 例3：圆 C：(x+2)^2+(y-1)^2=5，圆心 M(-2,1)，半径 √5≈2.2361，原点 O 在圆上。
+% 直径 A_1A_3 取方向角 120°：A_1(-3.118,2.936)，A_3(-0.882,-0.936)；A_2(0,2) 在圆上。
+% OA_1+OA_3=2OM=(-4,2)，点 (-4,2) 也在圆上。切线 2x+y=2 切于 (0,2)，2x+y=-8 切于 T(-4,0)。
+\newcommand{\FigBCircleDiam}{%
+\begin{tikzpicture}[x=.5cm,y=.5cm]
+\draw[mms/axis] (-5,0)--(1.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.6)--(0,3.9) node[above] {$y$};
+\draw[mms/curve] (-2,1) circle (2.2361);
+\draw[mms/guide] (-.75,3.5)--(1.35,-.7) node[right] {$2x+y=2$};
+\draw[mms/guide] (-4.75,1.5)--(-3.3,-1.4) node[below] {$2x+y=-8$};
+\draw[mms/line] (-3.118,2.936)--(-.882,-.936);
+\draw[mms/line] (-3.118,2.936)--(0,2)--(-.882,-.936);
+\draw[mms/vector] (0,0)--(-4,2);
+\foreach \p in {(-2,1),(-3.118,2.936),(-.882,-.936),(0,2),(-4,0)} \node[mms/point] at \p {};
+\node[above left] at (-3.118,2.936) {$A_1$};
+\node[below right] at (-.882,-.936) {$A_3$};
+\node[above right] at (0,2) {$A_2$};
+\node[below,yshift=-1pt] at (-2,1) {$M$};
+\node[below left] at (-4,0) {$T$};
+\node[left] at (-4,2.1) {$2\overrightarrow{OM}$};
+\node[above,inner sep=1pt] at (-1.42,3.16) {$C$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例4：m=2 时 y=x+1/x（只画 x>0 部分），直线 y=x+b（b=1/2，1，2）与图像各交于一点 (1/b, 1/b+b)。
+\newcommand{\FigBRtwo}{%
+\begin{tikzpicture}[x=.52cm,y=.52cm]
+\draw[mms/axis] (-.3,0)--(3.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,4.5) node[above] {$y$};
+\draw[mms/curve,domain=.3:3.3,samples=80] plot (\x,{\x+1/\x});
+\draw[mms/guide] (0,.5)--(3.5,4);
+\draw[mms/guide] (0,1)--(3,4);
+\draw[mms/guide] (0,2)--(2,4);
+\foreach \p in {(2,2.5),(1,2),(.5,2.5)} \node[mms/point] at \p {};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例4：m=3 时 y=2x+1/x（只画 x>0 部分），直线 y=x+5/2 与图像交于 (1/2,3)、(2,9/2)。
+\newcommand{\FigBRthree}{%
+\begin{tikzpicture}[x=.52cm,y=.52cm]
+\draw[mms/axis] (-.3,0)--(2.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,5.4) node[above] {$y$};
+\draw[mms/curve,domain=.25:2.2,samples=80] plot (\x,{2*\x+1/\x});
+\draw[mms/curve2] (0,2.5)--(2.6,5.1);
+\foreach \p in {(.5,3),(2,4.5)} \node[mms/point] at \p {};
+\draw[mms/guide] (.5,0)--(.5,3); \draw[mms/guide] (2,0)--(2,4.5);
+\node[below] at (.5,0) {$\tfrac12$}; \node[below] at (2,0) {$2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例5：m=-1/4。y=x^2（x>0）与 y=x-1/4 相切于 (1/2,1/4)；y=x-1 在两者下方。
+\newcommand{\FigBIperm}{%
+\begin{tikzpicture}[x=.95cm,y=.95cm]
+\draw[mms/axis] (-.2,0)--(1.85,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.15)--(0,2.45) node[above] {$y$};
+\draw[mms/curve,domain=0:1.5,samples=60] plot (\x,{\x*\x}) node[above] {$f_3$};
+\draw[mms/curve2] (0,-.25)--(1.7,1.45) node[right] {$f_2$};
+\draw[mms/line] (0,-1)--(1.7,.7) node[right] {$f_1$};
+\node[mms/point] at (.5,.25) {};
+\draw[mms/guide] (.5,0)--(.5,.25);
+\node[below] at (.5,0) {$\tfrac12$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例10：格点 (i,j)（1≤i,j≤8），x+y 为偶数的点为实心，为奇数的点为空心。
+% 第 1 项 (3,3) 的第 2 项为 (6,7) 或 (7,6)；圈出的 (3,2) 与 (4,4) 的坐标和奇偶不同。
+\newcommand{\FigBKMoves}{%
+\begin{tikzpicture}[x=.33cm,y=.33cm]
+\draw[mms/axis] (.3,.3)--(8.8,.3) node[right] {$x$};
+\draw[mms/axis] (.3,.3)--(.3,8.8) node[above] {$y$};
+\foreach \i in {1,...,8} {\node[below,font=\scriptsize] at (\i,.3) {$\i$}; \node[left,font=\scriptsize] at (.3,\i) {$\i$};}
+\foreach \i in {1,...,8} \foreach \j in {1,...,8} {%
+  \pgfmathtruncatemacro{\parity}{mod(\i+\j,2)}%
+  \ifnum\parity=0 \node[circle,fill=mmsMuted,inner sep=0pt,minimum size=2.2pt] at (\i,\j) {};%
+  \else \node[circle,draw=mmsMuted,fill=white,line width=.4pt,inner sep=0pt,minimum size=2.4pt] at (\i,\j) {};\fi}
+\draw[mms/vector] (3,3)--(6,7); \draw[mms/vector] (3,3)--(7,6);
+\node[mms/closed point] at (3,3) {};
+\draw[mms/mark] (3,2) circle (.24); \draw[mms/mark] (4,4) circle (.24);
+\end{tikzpicture}}
+
+% 例11 选项（四幅）：上、下边界都过 (0,±1/2) 与 (1,±3/2)，右边界为 x=1。
+% A：y=±(x+1/2)；B：y=±(1/2+2x-x^2)；C：y=±(1/2+x^2)；D：上 y=1/2+2x-x^2，下 y=-(1/2+x^2)。
+\newcommand{\FigBShiftFrame}{%
+\draw[mms/axis] (-.35,0)--(1.75,0) node[right] {$x$};
+\draw[mms/axis] (0,-2)--(0,2.05) node[above] {$y$};
+\draw[mmsMuted,line width=.4pt] (0,1)--(.07,1) (0,-1)--(.07,-1) (1,0)--(1,.07);
+\node[left,font=\scriptsize] at (0,1) {$1$}; \node[left,font=\scriptsize] at (0,-1) {$-1$};
+\node[below right,font=\scriptsize,inner sep=1pt] at (1,0) {$1$};
+\node[below left,font=\scriptsize,inner sep=1pt] at (0,0) {$O$};
+\draw[mms/curve] (1,-1.5)--(1,1.5);}
+\newcommand{\FigBShiftA}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm,baseline={(0,0)}]
+\FigBShiftFrame
+\draw[mms/curve] (0,.5)--(1,1.5); \draw[mms/curve] (0,-.5)--(1,-1.5);
+\end{tikzpicture}}
+\newcommand{\FigBShiftB}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm,baseline={(0,0)}]
+\FigBShiftFrame
+\draw[mms/curve,domain=0:1,samples=40] plot (\x,{.5+2*\x-\x*\x});
+\draw[mms/curve,domain=0:1,samples=40] plot (\x,{-.5-2*\x+\x*\x});
+\end{tikzpicture}}
+\newcommand{\FigBShiftC}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm,baseline={(0,0)}]
+\FigBShiftFrame
+\draw[mms/curve,domain=0:1,samples=40] plot (\x,{.5+\x*\x});
+\draw[mms/curve,domain=0:1,samples=40] plot (\x,{-.5-\x*\x});
+\end{tikzpicture}}
+\newcommand{\FigBShiftD}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm,baseline={(0,0)}]
+\FigBShiftFrame
+\draw[mms/curve,domain=0:1,samples=40] plot (\x,{.5+2*\x-\x*\x});
+\draw[mms/curve,domain=0:1,samples=40] plot (\x,{-.5-\x*\x});
+\end{tikzpicture}}
+
+% 例11 解析：Ω 由 y=-x^2+x+1（上）、y=-x^2-x（下）与 x=0、x=1 围成；x=1/2 处截线为 [-3/4,5/4]，长 2。
+\newcommand{\FigBShiftOmega}{%
+\begin{tikzpicture}[x=.75cm,y=.75cm]
+\fill[mmsSoft] plot[domain=0:1,samples=40] (\x,{-\x*\x+\x+1}) -- plot[domain=1:0,samples=40] (\x,{-\x*\x-\x}) -- cycle;
+\draw[mms/axis] (-.3,0)--(1.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.25)--(0,1.65) node[above] {$y$};
+\draw[mms/curve,domain=0:1,samples=40] plot (\x,{-\x*\x+\x+1});
+\draw[mms/curve,domain=0:1,samples=40] plot (\x,{-\x*\x-\x});
+\draw[mms/curve] (1,-2)--(1,1);
+\draw[mms/curve2] (.5,-.75)--(.5,1.25);
+\node[mms/point] at (.5,.25) {};
+\node[left,font=\scriptsize] at (0,1) {$1$}; \node[left,font=\scriptsize] at (0,-2) {$-2$};
+\draw[mmsMuted,line width=.4pt] (0,-2)--(.07,-2) (0,1)--(.07,1);
+\node[below right,font=\scriptsize,inner sep=1pt] at (1,0) {$1$};
+\node[below left,font=\scriptsize,inner sep=1pt] at (0,0) {$O$};
+\node[right,font=\scriptsize] at (1,1) {$y=-x^2+x+1$};
+\node[right,font=\scriptsize] at (1,-2) {$y=-x^2-x$};
+\end{tikzpicture}}
+
+% 例11 解析：平移后为梯形，顶点 (0,±1/2)、(1,±3/2)；x=1/2 处截线为 [-1,1]，长 2。
+\newcommand{\FigBShiftResult}{%
+\begin{tikzpicture}[x=.75cm,y=.75cm]
+\fill[mmsSoft] (0,.5)--(1,1.5)--(1,-1.5)--(0,-.5)--cycle;
+\draw[mms/axis] (-.3,0)--(1.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.25)--(0,1.85) node[above] {$y$};
+\draw[mms/curve] (0,.5)--(1,1.5)--(1,-1.5)--(0,-.5);
+\draw[mms/curve2] (.5,-1)--(.5,1);
+\node[mms/point] at (.5,0) {};
+\node[left,font=\scriptsize] at (0,.5) {$\tfrac12$}; \node[left,font=\scriptsize] at (0,-.5) {$-\tfrac12$};
+\node[below right,font=\scriptsize,inner sep=1pt] at (1,0) {$1$};
+\node[right,font=\scriptsize] at (1,1.5) {$y=x+\tfrac12$};
+\node[right,font=\scriptsize] at (1,-1.5) {$y=-x-\tfrac12$};
+\end{tikzpicture}}
+
+% 例12：正方体 ABCD-A_1B_1C_1D_1，棱长 2，斜二测（x 轴为 DA 方向，y 轴为 DC 方向，z 轴为 DD_1 方向）。
+% D(0,0,0)，A(2,0,0)，B(2,2,0)，C(0,2,0)，上底各点 z=2；P(2,1,0)，Q(1,2,0)，R(2,2,1)，S(0,1,0)。
+% 教师版另画平面 A_1B_1SD（x=z）与线段 D_1Q，交点 E(2/3,4/3,2/3)。
+\newcommand{\FigBCube}{%
+\begin{tikzpicture}[x={(-.42cm,-.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.15]
+\aux{\fill[mmsSoft] (2,0,2)--(2,2,2)--(0,1,0)--(0,0,0)--cycle;}
+\draw[mms/hidden] (0,0,0)--(2,0,0) (0,0,0)--(0,2,0) (0,0,0)--(0,0,2);
+\draw[mms/line] (2,0,0)--(2,2,0)--(0,2,0)--(0,2,2)--(0,0,2)--(2,0,2)--cycle;
+\draw[mms/line] (2,0,2)--(2,2,2)--(0,2,2) (2,2,2)--(2,2,0);
+\draw[mms/hidden] (2,0,2)--(0,1,0) (2,2,2)--(0,0,0);
+\aux{\draw[mms/curve2,dash pattern=on 1.3mm off .8mm] (0,0,2)--(1,2,0);
+  \node[circle,fill=mmsAccent,inner sep=0pt,minimum size=3pt] at (2/3,4/3,2/3) {};
+  \node[above left,font=\scriptsize,inner sep=1pt] at (2/3,4/3,2/3) {$E$};}
+\foreach \p in {(2,1,0),(1,2,0),(2,2,1),(0,1,0)} \node[mms/point] at \p {};
+\node[below left] at (2,0,0) {$A$}; \node[below right] at (2,2,0) {$B$};
+\node[right] at (0,2,0) {$C$}; \node[left] at (0,0,0) {$D$};
+\node[left] at (2,0,2) {$A_1$}; \node[right] at (2,2,2) {$B_1$};
+\node[above right] at (0,2,2) {$C_1$}; \node[above left] at (0,0,2) {$D_1$};
+\node[below] at (2,1,0) {$P$}; \node[below right] at (1,2,0) {$Q$};
+\node[right] at (2,2,1) {$R$}; \node[below] at (0,1,0) {$S$};
+\end{tikzpicture}}
+
+% 例13：椭圆 x^2/4+y^2/1.44=1，离心角 50°、170°、290° 的三点
+% A(1.2856,0.9193)，B(-1.9696,0.2084)，C(0.6840,-1.1276)；BC 的中点 N(-0.6428,-0.4596)，ON=-OA/2。
+\newcommand{\FigBSelfEllipse}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\draw[mms/axis] (-2.5,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.6)--(0,1.7) node[above] {$y$};
+\draw[mms/curve] (0,0) ellipse[x radius=2,y radius=1.2];
+\draw[mms/line] (1.2856,.9193)--(-1.9696,.2084)--(.6840,-1.1276)--cycle;
+\draw[mms/curve2] (1.2856,.9193)--(-.6428,-.4596);
+\foreach \p in {(1.2856,.9193),(-1.9696,.2084),(.6840,-1.1276),(-.6428,-.4596),(0,0)} \node[mms/point] at \p {};
+\node[above right] at (1.2856,.9193) {$A$}; \node[above left] at (-1.9696,.2084) {$B$};
+\node[below right] at (.6840,-1.1276) {$C$}; \node[below left] at (-.6428,-.4596) {$N$};
+\node[above left,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例13：双曲线 x^2-y^2=1（x=±cosh t，y=sinh t，|t|≤1.4），渐近线 y=±x；
+% A(cosh0.8,sinh0.8)=(1.3374,0.8881)，ON=-OA/2，N(-0.6687,-0.4441)，x^2-y^2=1/4。
+\newcommand{\FigBSelfHyper}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\draw[mms/axis] (-2.5,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.9)--(0,2) node[above] {$y$};
+\draw[mms/guide] (-1.9,-1.9)--(1.9,1.9); \draw[mms/guide] (-1.9,1.9)--(1.9,-1.9);
+\draw[mms/curve,domain=-1.4:1.4,samples=60] plot ({cosh(\x)},{sinh(\x)});
+\draw[mms/curve,domain=-1.4:1.4,samples=60] plot ({-cosh(\x)},{sinh(\x)});
+\draw[mms/curve2] (1.3374,.8881)--(-.6687,-.4441);
+\foreach \p in {(1.3374,.8881),(-.6687,-.4441),(0,0)} \node[mms/point] at \p {};
+\node[above left] at (1.3374,.8881) {$A$}; \node[below left] at (-.6687,-.4441) {$N$};
+\node[below right,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}

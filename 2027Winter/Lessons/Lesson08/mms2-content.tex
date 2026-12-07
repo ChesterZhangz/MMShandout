@@ -1,0 +1,916 @@
+% 第八课 应用题与数学建模（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms2.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 题干后的 approach（【方法】）只在教师版显示。
+
+\maketitle
+
+\section{函数模型与最优化}
+
+将实际问题中的数量关系抽象为函数、方程（不等式）、数列或几何图形，求解后回到实际问题检验，这一过程称为\term{数学建模}．
+
+\begin{conclusion}[应用题的求解步骤]\label{b8:steps}
+\begin{points}
+\item 设变量时写出单位，单位不一致时先统一：速度以千米/小时计、长度以米计时，$1$ 小时行驶 $1000v$ 米．
+\item 由题设的数量关系列出函数、方程或不等式，并由实际意义写出定义域：长度、时间、速度为正，角在题设的范围内，只能取整数的量为正整数．
+\item 在定义域内求解；结果须属于定义域并满足题设的全部条件，再按要求取近似值或取整，写出单位．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[近似计算与取整]\label{b8:approx}
+\begin{points}
+\item 中间结果保留精确值（分数、根式、三角函数式）；须用近似值计算时，中间结果至少比最终要求多保留两位有效数字．只在最后一步取近似值．
+\item 所求为角时，先写出它的某个三角函数值的精确表达式，最后一步再化为度数，按要求四舍五入．
+\item 结果表示车辆数、月数等只能取整数的量时，按实际意义取整：所求为“至少需要”的量，取不小于计算值的最小整数；所求为“最多容纳”的量，取不大于计算值的最大整数．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[函数模型与最值]\label{b8:fun}
+\begin{points}
+\item \term{分段函数模型}：在各段上分别列式求解；解不等式时将各段的解集取并集，求最大值时比较各段的最大值．
+\item 最值的求法见秋季第二课结论《基本不等式与函数 $y=x+\dfrac kx$》与秋季第十七课结论《极值与最值》；基本不等式的取等条件不属于定义域时，改由函数的单调性求最值．
+\item 函数 $f\left(t\right)=A\sin\left(\omega t+\varphi\right)+B$（$A>0$，$\omega>0$）的最大值为 $B+A$，最小值为 $B-A$；$f'\left(t_0\right)=0$ 当且仅当 $f\left(t_0\right)=B\pm A$；相邻的最小值点与最大值点相距半个周期 $\dfrac\pi\omega$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+分段函数定义域中的每个 $x$ 属于且只属于一段，故不等式的解集是各段解集的并集，最大值是各段最大值中的最大者．
+
+若某段上 $f\left(x\right)<M_0$，另一段的最大值 $M\geq M_0$，则前一段不影响最大值；此时以上界 $M_0$ 比较，不必求前一段的最大值．
+
+由 $f'\left(t\right)=A\omega\cos\left(\omega t+\varphi\right)$，$f'\left(t_0\right)=0\iff\cos\left(\omega t_0+\varphi\right)=0\iff\sin\left(\omega t_0+\varphi\right)=\pm1\iff f\left(t_0\right)=B\pm A$．
+
+由最小值点到下一个最大值点，$\omega t+\varphi$ 增加 $\pi$，所用时间为 $\dfrac\pi\omega=\dfrac T2$．
+\end{derivation}
+
+\begin{explanation}
+分段函数求最大值时，某一段的最大值不易求出，可用这一段的上界与另一段的最大值比较：例~1 中 $0<x<40$ 时 $q<100x<4000$，而另一段的最大值为 $\dfrac{28800}7>4000$．
+
+用基本不等式求最值，须先化为积为定值的两项之和：例~2 分子、分母同除以 $v$，化为 $\dfrac8v+0.01v$；例~3 以 $t=\tan\dfrac\theta2$ 换元，化为 $1.0125t+\dfrac{0.0125}t$．
+
+不能化为这一形式时用导数法（例~3 解法一）．
+
+正弦型函数模型中，“速度为 $0$”“到达最高点”及 $f'\left(t\right)=0$ 等条件给出最值；初值确定 $\varphi$；由最小值到下一个最大值用时为半个周期，由平衡位置到最值用时为四分之一周期（例~4 初值为最小值）．
+\end{explanation}
+
+\begin{attention}
+例~2 中速度以千米/小时计，车距以米计，$1$ 小时行驶 $1000v$ 米；单位不统一会使结果相差 $1000$ 倍．
+
+相邻两车车头的距离是车身长与安全距离之和 $4.8+d$，漏去车身长会使分母的常数项由 $8$ 减为 $3.2$．
+
+二次函数求最值须检验顶点属于定义域（例~1 中顶点 $\dfrac{480}7\in\left[40,80\right]$）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L08-MMS2-E01；类别：改编；精确路径：课程LaTeX/上海高考数学合集/原卷/2020年上海高考数学试卷.pdf（第3页）；题号：T19；范围：保留分段函数、数值与两问的代数任务，依车流密度、车速和交通流量重新解释变量并标明单位．
+\begin{example}[2020上海高考·T19改编][85mm][\aux{\FigBTrafficQ}]
+将某路段的车流视为均匀、稳定的车流．记车流密度为 $x$（辆/千米），平均车速为 $v$（千米/小时），交通流量为 $q$（辆/小时），即单位时间通过固定断面的车辆数．采用模型 $q=xv$，车速与车流密度的关系为
+$$
+v=\begin{cases}100-135\cdot\left(\dfrac13\right)^{\frac{80}x},&0<x<40,\\-k\left(x-40\right)+85,&40\leq x\leq80\end{cases}\qquad\left(k>0\right).
+$$
+\begin{parts}
+\item 若平均车速超过 $95$ 千米/小时，求车流密度 $x$ 的取值范围；
+\item 当车流密度为 $80$ 辆/千米时，测得平均车速为 $50$ 千米/小时．求模型中交通流量 $q$ 的最大值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）底数 $\dfrac13<1$，不等号方向改变；$40\leq x\leq80$ 时 $v\leq85$，无解；（2）$q=xv$ 逐段求最大值，$0<x<40$ 时以上界 $q<4000$ 比较．
+\end{approach}
+
+\begin{thinkmap}
+\cue{（2）特征：$v$ 是分段函数，$q=xv$}{先由 $x=80$ 时 $v=50$ 求出 $k=\frac78$，再逐段求 $q$ 的最大值并比较．}
+
+\map{\goal{$q$ 的最大值}\from\casesplit{$x$ 所在的段}{\when{$0<x<40$}{$v<100$\so$q<4000$（以上界比较）}\\\when{$40\leq x\leq80$}{$q=-\frac78x^2+120x$，配方，顶点 $\frac{480}7\in\left[40,80\right]$}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item \begin{branches}
+\item[$0<x<40$ 时：]$v>95\iff135\cdot\left(\dfrac13\right)^{\frac{80}x}<5\iff\left(\dfrac13\right)^{\frac{80}x}<\left(\dfrac13\right)^3$．
+
+由指数函数 $y=\left(\dfrac13\right)^t$ 在 $\R$ 上严格减，上式等价于 $\dfrac{80}x>3$；又 $x>0$，得 $0<x<\dfrac{80}3$，这些值都属于 $\left(0,40\right)$．
+\item[$40\leq x\leq80$ 时：]由 $k>0$，$x-40\geq0$，得 $v=-k\left(x-40\right)+85\leq85<95$，不等式无解．
+\end{branches}
+
+\result{所以车流密度 $x$ 的取值范围是 $\left(0,\dfrac{80}3\right)$，单位为辆/千米．}
+\item 由 $x=80$ 时 $v=50$，得 $-40k+85=50$，$k=\dfrac78$．
+
+一小时内车流前进 $v$ 千米，在均匀车流模型中，这段长度内的车辆数为 $xv$，故 $q=xv$（辆/小时）．
+
+\begin{branches}
+\item[$40\leq x\leq80$ 时：]
+$$
+q=x\left(-\frac78\left(x-40\right)+85\right)=-\frac78x^2+120x=-\frac78\left(x-\frac{480}7\right)^2+\frac{28800}7 .
+$$
+由 $\dfrac{480}7\in\left[40,80\right]$，这一段上 $q$ 的最大值为 $\dfrac{28800}7$，在 $x=\dfrac{480}7$ 时取得．
+\item[$0<x<40$ 时：]$135\cdot\left(\dfrac13\right)^{\frac{80}x}>0$，故 $v<100$，$q=xv<100x<4000$．
+\end{branches}
+
+\result{由 $\dfrac{28800}7>4000$，交通流量 $q$ 的最大值为 $\dfrac{28800}7$ 辆/小时（约 $4114.3$ 辆/小时，如图）．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问中底数 $\dfrac13<1$，由 $\left(\dfrac13\right)^{\frac{80}x}<\left(\dfrac13\right)^3$ 得到的是 $\dfrac{80}x>3$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS2-E02；类别：规范化整理；精确路径：素材/2025二模/14-2025ÇàĈÖĥŝÄ£.pdf（2025青浦二模，题面第1页，参考答案第5页）；题号：T11；范围：三条假设由分行列举改为以分号连接的一句，删去“假设1”“假设2”“假设3”的编号；数据与设问不变，答案与参考答案 821 一致．
+\begin{example}[2025青浦二模·T11][45mm]
+道路通行能力指单位时间（$1$ 小时）内通过道路上指定断面的最大车辆数，是度量道路疏导交通能力的指标．同时为了行驶安全，车辆之间必须保持一定的安全距离．为了研究某城市道路通行能力，现给出如下假设：车身长度均为 $4.8$ 米；所有车辆以相同的速度 $v$（单位：千米/小时）匀速行驶；安全距离 $d$（单位：米）与车辆速度 $v$ 近似满足 $d=3.2+0.6522v+0.01v^2$．该城市道路通行能力的最大值为\blank{$821$}（结果保留整数）．
+\end{example}
+
+\begin{approach}
+车头间距为 $4.8+d$ 米，$1$ 小时行驶 $1000v$ 米；分子、分母同除以 $v$ 后用基本不等式；所求为最多车辆数，取不大于计算值的最大整数．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$N=\frac{1000v}{8+0.6522v+0.01v^2}$，分母是 $v$ 的二次式}{分子、分母同除以 $v$，由基本不等式求 $\frac8v+0.01v$ 的最小值，再按实际意义取整．}
+\end{thinkmap}
+
+\begin{solution}
+设道路通行能力为 $N$（单位：辆/小时）．
+
+相邻两车车头之间的距离为车身长度与安全距离之和，即 $4.8+d=8+0.6522v+0.01v^2$（米）．
+
+$1$ 小时内车流行驶 $v$ 千米，即 $1000v$ 米，通过指定断面的车辆数为
+$$
+N=\frac{1000v}{8+0.6522v+0.01v^2}=\frac{1000}{\dfrac8v+0.01v+0.6522},\quad v>0 .
+$$
+由基本不等式，$\dfrac8v+0.01v\geq2\sqrt{0.08}=0.4\sqrt2$，等号当且仅当 $\dfrac8v=0.01v$，即 $v=20\sqrt2$ 时成立．
+
+所以 $N\leq\dfrac{1000}{0.4\sqrt2+0.6522}\approx821.095$，等号在 $v=20\sqrt2\approx28.3$ 千米/小时时成立．
+
+车辆数为整数，不超过 $821.095$ 的最大整数为 $821$．\result{所以道路通行能力的最大值为 $821$ 辆/小时．}
+\end{solution}
+
+\begin{remark}
+所求的最大车辆数取不大于计算值的最大整数；本题四舍五入的结果相同，若计算值为 $821.6$，按实际意义仍取 $821$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L08-MMS2-E03；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2023年秋季高考数学试题(1).pdf（第2页）；题号：T11；范围：保留原题，仅统一符号和排版；答案经独立验算．
+\begin{example}[2023上海高考·T11][40mm]
+某公园欲建设一段斜坡，假设斜坡起点在水平面上，斜坡与水平面所成的角为 $\theta$，斜坡顶点距水平地面的高度为 $4$ 米，若游客每沿着斜坡向上走 $1$ 米时，所消耗的体力大小为 $1.025-\cos\theta$，当游客从坡底走到斜坡顶端最省力时，$\theta=$\blank{$\arctan\dfrac9{40}$}．
+\end{example}
+
+\begin{approach}
+总消耗为坡长 $\dfrac4{\sin\theta}$ 与每米消耗之积．解法一：导数法，$W'\left(\theta\right)$ 的符号由 $1-1.025\cos\theta$ 确定；解法二：以 $t=\tan\dfrac\theta2$ 换元，化为 $1.0125t+\dfrac{0.0125}t$，用基本不等式．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：总消耗 $=$ 坡长 $\times$ 每米消耗，$W\left(\theta\right)=\frac{4\left(1.025-\cos\theta\right)}{\sin\theta}$，$0<\theta<\frac\pi2$}{分子、分母都含 $\theta$，不能化为正弦型函数；用导数求最值，或以 $t=\tan\frac\theta2$ 换元．}
+
+\map{\paths{\ok{解法一：$W'\left(\theta\right)=\frac{4\left(1-1.025\cos\theta\right)}{\sin^2\theta}$ 在 $\cos\theta_0=\frac{40}{41}$ 两侧先负后正}\\[2pt]\ok{解法二：$1.0125t+\frac{0.0125}t\geq0.225$，等号在 $t=\frac19\in\left(0,1\right)$ 时成立}}}
+\end{thinkmap}
+
+\begin{solution}
+由实际意义，$0<\theta<\dfrac\pi2$．
+
+斜坡长为 $\dfrac4{\sin\theta}$ 米，游客从坡底走到坡顶消耗的体力为
+$$
+W\left(\theta\right)=\frac{4\left(1.025-\cos\theta\right)}{\sin\theta},\quad0<\theta<\frac\pi2 .
+$$
+\method{解法一（导数法）}由导数的运算法则，
+$$
+W'\left(\theta\right)=\frac{4\left(\sin^2\theta-\left(1.025-\cos\theta\right)\cos\theta\right)}{\sin^2\theta}=\frac{4\left(1-1.025\cos\theta\right)}{\sin^2\theta} .
+$$
+设 $\theta_0\in\left(0,\dfrac\pi2\right)$，$\cos\theta_0=\dfrac1{1.025}=\dfrac{40}{41}$．
+
+由余弦函数在 $\left(0,\dfrac\pi2\right)$ 上严格减，$0<\theta<\theta_0$ 时 $\cos\theta>\dfrac{40}{41}$，$W'\left(\theta\right)<0$；$\theta_0<\theta<\dfrac\pi2$ 时 $W'\left(\theta\right)>0$．
+
+故 $W\left(\theta\right)$ 在 $\left(0,\theta_0\right]$ 上严格减，在 $\left[\theta_0,\dfrac\pi2\right)$ 上严格增，在 $\theta=\theta_0$ 时取得最小值．
+
+由 $\sin\theta_0=\dfrac9{41}$，得 $\tan\theta_0=\dfrac9{40}$．
+
+\result{所以 $\theta=\arctan\dfrac9{40}$．}
+
+\method{解法二（换元法）}记 $t=\tan\dfrac\theta2\in\left(0,1\right)$，则 $\sin\theta=\dfrac{2t}{1+t^2}$，$\cos\theta=\dfrac{1-t^2}{1+t^2}$，
+$$
+\frac{1.025-\cos\theta}{\sin\theta}=\frac{1.025\left(1+t^2\right)-\left(1-t^2\right)}{2t}=1.0125t+\frac{0.0125}t .
+$$
+由基本不等式，$1.0125t+\dfrac{0.0125}t\geq2\sqrt{1.0125\times0.0125}=0.225$，等号当且仅当 $t^2=\dfrac{0.0125}{1.0125}=\dfrac1{81}$，即 $t=\dfrac19$ 时成立，且 $\dfrac19\in\left(0,1\right)$．
+
+此时 $\tan\theta=\dfrac{2t}{1-t^2}=\dfrac9{40}$，体力的最小值为 $4\times0.225=0.9$．
+
+\result{所以 $\theta=\arctan\dfrac9{40}$（约 $12.68^\circ$）．}
+\end{solution}
+
+\begin{remark}
+$\theta\to0$ 时斜坡长趋于无穷，$\theta\to\dfrac\pi2$ 时 $W\left(\theta\right)\to4.1$，都大于最小值 $0.9$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS2-E04；类别：规范化整理；精确路径：2027Winter/references/2026上海高考（回忆版）.pdf（第1页；回忆版，网址 https://gaokao-math.pages.dev/普通高考/2026/2026上海.pdf）；题号：T11；范围：速度记号 ν 改为 $v$，“其导数为 0”改写为“$f'(t)=0$”，补写 $t\geq0$；其余不变；答案经独立验算．
+\begin{example}[2026上海高考（回忆版）·T11][40mm][\aux{\FigBSpeedWave}]
+已知三角函数 $f\left(t\right)=A\sin\left(\omega t+\varphi\right)+B$（$A>0$，$B\in\R$，$\omega>0$，$0\leq\varphi<2\pi$）．若某物体的运动速度 $v$ 关于时间 $t$（$t\geq0$）的函数为 $v=f\left(t\right)$，当 $v=0$ 或 $v=4$ 时，$f'\left(t\right)=0$，且初始速度为 $0$，速度第一次达到 $4$ 时，用时 $0.1$ 秒，则 $f\left(t\right)=$\blank{$2\sin\left(10\pi t+\dfrac{3\pi}2\right)+2$}．
+\end{example}
+
+\begin{approach}
+$f'\left(t\right)=0$ 的时刻是最值点，故 $0$、$4$ 为最小值与最大值；初值 $0$ 确定 $\varphi$；由最小值第一次达到最大值用时为半个周期．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$v=0$ 或 $v=4$ 时 $f'\left(t\right)=0$，且速度从 $0$ 第一次达到 $4$}{$0$ 与 $4$ 是最小值与最大值，$B-A=0$，$B+A=4$；初值确定 $\varphi$，第一次达到最大值用时为半个周期．}
+\end{thinkmap}
+
+\begin{solution}
+由\mbox{结论~\ref{b8:fun}（3）}，$f'\left(t\right)=0$ 的时刻，速度等于 $B+A$ 或 $B-A$．
+
+初始速度为 $0$，速度又能达到 $4$，且 $v=0$、$v=4$ 时 $f'\left(t\right)=0$，故 $0$ 与 $4$ 都属于 $\left\{B-A,B+A\right\}$．
+
+由 $A>0$，$B-A<B+A$，得 $B-A=0$，$B+A=4$，即 $A=B=2$．
+
+由 $f\left(0\right)=2\sin\varphi+2=0$，得 $\sin\varphi=-1$；又 $0\leq\varphi<2\pi$，得 $\varphi=\dfrac{3\pi}2$．
+
+于是 $f\left(t\right)=2\sin\left(\omega t+\dfrac{3\pi}2\right)+2=2-2\cos\omega t$．
+
+$f\left(t\right)=4\iff\cos\omega t=-1$，其最小正解为 $t=\dfrac\pi\omega$，即半个周期（如图）．
+
+由 $\dfrac\pi\omega=0.1$，得 $\omega=10\pi$．
+
+\result{所以 $f\left(t\right)=2\sin\left(10\pi t+\dfrac{3\pi}2\right)+2$，即 $f\left(t\right)=2-2\cos10\pi t$．}
+\end{solution}
+
+\begin{remark}
+“$v=0$ 或 $v=4$ 时 $f'\left(t\right)=0$”给出最大值与最小值；“初始速度为 $0$”确定 $\varphi$，$\varphi=-\dfrac\pi2$ 不属于 $\left[0,2\pi\right)$；“第一次达到 $4$”对应半个周期，误作一个周期会得 $\omega=20\pi$．
+\end{remark}
+
+\section{三角与测量}
+
+视线在水平线上方时，视线与水平线所成的角称为\term{仰角}．斜面与水平面所成的二面角称为\term{坡角}．
+
+\begin{conclusion}[解三角形的实际问题]\label{b8:tri}
+\begin{points}
+\item 将已知的线段、角与所求量画在一个或几个三角形中，选取已知条件足够的三角形，由正弦定理或余弦定理求解（两定理见秋季第七课结论《边角关系》）．
+\item 两个三角形有公共边或相等的边时，在两个三角形中分别用正弦定理表示该边，列出关于所求角的方程．
+\item 平行光线与铅垂线所成的角处处相等；铅垂线与水平面垂直．
+\item 长度不变的杆件组成的机构中，两点间距离的取值范围由三边关系 $\left\lvert b-c\right\rvert\leq a\leq b+c$ 确定，等号当且仅当三点共线时成立．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+两条平行直线被铅垂线所截，同位角相等，得\mbox{结论~\ref{b8:tri}（3）}．
+
+对任意三点，$\left\lvert b-c\right\rvert\leq a\leq b+c$，三点共线时取等号；机构中的杆件可以处于共线位置，故范围的端点可以取到．
+\end{derivation}
+
+\begin{explanation}
+定理的取舍：已知一角及其对边，另两边都能用未知量表示时，用余弦定理列一个方程（例~9 中 $\angle BOC$ 与 $BC$ 已知）；两个三角形有公共边时，在两个三角形中分别用正弦定理表示公共边（例~6 中的 $OT$）；题设给出平行的方向（光线）时，坐标法由向量平行列方程，不必找出三角形的各角（例~5 解法二）．
+
+非直角的情形须先求出三角形的各角：例~5 中杆铅垂向上、影子沿斜面向下，$\angle B_1BB_2=90^\circ+\theta$，按直角三角形计算会得错误结果．
+
+以角为自变量时，换元后由角的范围重新求新变量的范围：例~8 中 $\theta\in\left(0,\dfrac\pi2\right]$，$t=\sin\theta+\cos\theta\in\left[1,\sqrt2\right]$．
+\end{explanation}
+
+\begin{attention}
+中间量过早取近似值会使误差放大：例~5 中取 $\sin\alpha\approx0.37$，所求角为 $12.89^\circ$，与正确结果 $12.58^\circ$ 相差约 $0.3^\circ$．
+\end{attention}
+
+\importance{3}
+% 题源ID：L08-MMS2-E05；类别：规范化整理；精确路径：2027Winter/references/2025上海高考.pdf（第1页左栏；非官方排版，网址 https://gaokao-math.pages.dev/普通高考/2025/2025上海.pdf）；题号：T11；范围：保留题面与数据，句读按语义调整；题图按原图重绘（A 在坡底，阳光自右上方射向左下方，B 处杆影沿斜面向下）；答案经独立验算．
+\begin{example}[2025上海高考·T11][45mm][\FigBShadow]
+小申同学观察发现，生活中有时候影子可以完全投射在斜面上．某斜面上有两根长为 $1$ 米且垂直于水平面放置的杆子，与斜面的接触点分别为 $A$、$B$，它们在阳光的照射下呈现出影子，阳光可视为平行光．其中 $A$ 处杆子的影子在水平面上，长度为 $0.4$ 米；$B$ 处杆子的影子完全在斜面上，长度为 $0.45$ 米．则斜面的坡角 $\theta=$\blank{$12.58^\circ$}（结果精确到 $0.01^\circ$）．
+\end{example}
+
+\begin{approach}
+由 $A$ 处得 $\tan\alpha=0.4$；$B$ 处杆、光线与影子组成斜三角形，$\angle B_1BB_2=90^\circ+\theta$．解法一：正弦定理；解法二：坐标法，由光线方向平行列方程，辅助角公式．中间量保留精确值．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 两处光线平行；$A$ 处影子在水平面上，可求出光线与铅垂方向的夹角 $\alpha$；$B$ 处影子沿斜面向下，所求坡角 $\theta$ 在 $\triangle B_1BB_2$ 中．
+\xtry 仿照 $A$ 处，在斜面上作直角三角形，用相似三角形求 $\theta$．
+\xstuck 杆、光线与斜面上的影子构成斜三角形，没有直角，相似关系不成立．
+\xturn $\triangle B_1BB_2$ 的三个角都能用 $\alpha$、$\theta$ 表示：$\angle BB_1B_2=\alpha$，$\angle B_1BB_2=90^\circ+\theta$，两边 $BB_1=1$、$BB_2=0.45$ 已知，用正弦定理；或建立坐标系，由光线方向平行列方程．
+\xpath \map{$\tan\alpha=0.4$\so$\frac{0.45}{\sin\alpha}=\frac1{\cos\left(\alpha+\theta\right)}$\so$\theta=\arccos\frac{40}{9\sqrt{29}}-\alpha$}
+\xcheck 结果精确到 $0.01^\circ$，中间量保留足够的位数；$0<\theta<90^\circ-\alpha$ 保证影子完全在斜面上．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设阳光与铅垂方向所成的角为 $\alpha$．
+
+记 $A$、$B$ 处杆子的顶端分别为 $A_1$、$B_1$，影子的端点分别为 $A_2$、$B_2$（如图）．
+
+由\mbox{结论~\ref{b8:tri}（3）}，两处光线与铅垂线所成的角都等于 $\alpha$．
+
+在 $\mathrm{Rt}\triangle A_1AA_2$ 中，$\tan\alpha=\dfrac{AA_2}{AA_1}=0.4$，故 $\sin\alpha=\dfrac2{\sqrt{29}}$，$\cos\alpha=\dfrac5{\sqrt{29}}$．
+
+\method{解法一（正弦定理）}在 $\triangle B_1BB_2$ 中，$BB_1$ 铅垂向上，$BB_2$ 沿斜面向下且与水平方向成角 $\theta$，故 $\angle B_1BB_2=90^\circ+\theta$；又 $\angle BB_1B_2=\alpha$，故 $\angle BB_2B_1=90^\circ-\alpha-\theta$．
+
+由正弦定理，$\dfrac{BB_2}{\sin\alpha}=\dfrac{BB_1}{\sin\left(90^\circ-\alpha-\theta\right)}$，即 $\dfrac{0.45}{\sin\alpha}=\dfrac1{\cos\left(\alpha+\theta\right)}$，
+$$
+\cos\left(\alpha+\theta\right)=\frac{\sin\alpha}{0.45}=\frac{40}{9\sqrt{29}} .
+$$
+\method{解法二（坐标法）}以 $B$ 为原点，水平向右、铅垂向上分别为 $x$ 轴、$y$ 轴的正方向建立平面直角坐标系，则 $B_1\left(0,1\right)$，$B_2\left(-0.45\cos\theta,-0.45\sin\theta\right)$．
+
+光线方向与 $\overrightarrow{A_1A_2}=\left(-0.4,-1\right)$ 平行，故 $\overrightarrow{B_1B_2}=\left(-0.45\cos\theta,-0.45\sin\theta-1\right)$ 与 $\left(0.4,1\right)$ 平行，
+$$
+-0.45\cos\theta-0.4\left(-0.45\sin\theta-1\right)=0 ,
+$$
+即 $45\cos\theta-18\sin\theta=40$．
+
+由 $\sqrt{45^2+18^2}=9\sqrt{29}$ 及辅助角公式，$9\sqrt{29}\cos\left(\theta+\alpha\right)=40$，与解法一得到同一方程．
+
+由 $\angle BB_2B_1>0$，$0<\alpha+\theta<\dfrac\pi2$，$\alpha+\theta=\arccos\dfrac{40}{9\sqrt{29}}$，于是
+$$
+\theta=\arccos\frac{40}{9\sqrt{29}}-\arctan0.4\approx34.3798^\circ-21.8014^\circ\approx12.58^\circ .
+$$
+
+\result{所以斜面的坡角 $\theta\approx12.58^\circ$．}
+\end{solution}
+
+\begin{remark}
+中间量保留精确值 $\sin\alpha=\dfrac2{\sqrt{29}}$；若取 $\sin\alpha\approx0.37$，得 $\cos\left(\alpha+\theta\right)\approx0.8222$，$\theta\approx12.89^\circ$，与正确结果相差约 $0.3^\circ$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS2-E06；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2024上海高考数学.pdf（扫描版，第1页）；题号：T11；范围：保留原题，仅统一符号和排版；原题图未按比例，按题设数据与所得结果重绘．
+\begin{example}[2024上海高考·T11][40mm][\FigBLighthouse]
+海上有灯塔 $O$、$A$、$B$ 和船只 $T$，$A$ 在 $O$ 的正东方向，$B$ 在 $O$ 的正北方向，$A$、$B$ 到 $O$ 的距离相同，$O$、$A$、$T$、$B$ 按逆时针排列．若 $\angle OTA=37.0^\circ$，$\angle OTB=16.5^\circ$，则 $\angle BOT=$\blank{$7.8^\circ$}（精确到 $0.1^\circ$）．
+\end{example}
+
+\begin{approach}
+设 $\angle BOT=x$，在 $\triangle OTA$、$\triangle OTB$ 中由正弦定理以公共边 $OT$ 表示 $OA$、$OB$，由 $OA=OB$ 列方程，展开后化为 $\tan x$ 的方程．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$OA=OB$，$\triangle OTA$ 与 $\triangle OTB$ 有公共边 $OT$}{设 $\angle BOT=x$，在两个三角形中分别用正弦定理以 $OT$ 表示 $OA$、$OB$，令二者相等，得关于 $x$ 的方程．}
+\end{thinkmap}
+
+\begin{solution}
+设 $\angle BOT=x$．
+
+由 $O$、$A$、$T$、$B$ 按逆时针排列，$T$ 在 $\angle AOB$ 的内部，$\angle AOT=90^\circ-x$，$0^\circ<x<90^\circ$．
+
+在 $\triangle OTA$ 中，$\angle OAT=180^\circ-37^\circ-\left(90^\circ-x\right)=53^\circ+x$；在 $\triangle OTB$ 中，$\angle OBT=180^\circ-16.5^\circ-x=163.5^\circ-x$．
+
+由正弦定理，
+$$
+OA=\frac{OT\sin37^\circ}{\sin\left(53^\circ+x\right)},\qquad OB=\frac{OT\sin16.5^\circ}{\sin\left(163.5^\circ-x\right)}=\frac{OT\sin16.5^\circ}{\sin\left(16.5^\circ+x\right)} .
+$$
+由 $OA=OB$，得 $\sin37^\circ\sin\left(16.5^\circ+x\right)=\sin16.5^\circ\sin\left(53^\circ+x\right)$．
+
+由两角和的正弦公式展开，并由 $\cos53^\circ=\sin37^\circ$ 整理，得
+$$
+\sin37^\circ\left(\cos16.5^\circ-\sin16.5^\circ\right)\sin x=\sin16.5^\circ\left(\sin53^\circ-\sin37^\circ\right)\cos x .
+$$
+所以
+$$
+\tan x=\frac{\sin16.5^\circ\left(\sin53^\circ-\sin37^\circ\right)}{\sin37^\circ\left(\cos16.5^\circ-\sin16.5^\circ\right)}\approx0.1376 ,
+$$
+$x\approx7.8^\circ$，满足 $0^\circ<x<90^\circ$．\result{所以 $\angle BOT\approx7.8^\circ$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L08-MMS2-E07；类别：规范化整理；精确路径：2027Winter/references/2026北京.pdf（第2页；非官方排版，网址 https://gaokao-math.pages.dev/普通高考/2026/）；题号：T10；范围：保留题面与四个选项，选项标号由“(A)”改为“A．”；题图按原图重绘；答案经独立验算．
+\begin{example}[2026北京卷·T10][36mm][\FigBCrank]
+曲柄摇杆机构可以实现旋转运动与摆动运动的相互转化，被广泛应用于多个领域．已知从某曲柄摇杆机构中可抽象出如图所示的平面图形 $ABCD$，其中 $A$、$B$ 为定点，$C$、$D$ 为动点，$AB=4$，$BC=\dfrac52$，$CD=3$，$AD=1$，则 $\cos\angle ABC$ 的取值范围是\choice{$\mathrm B$}
+\begin{choices}(2)
+\task $\left[\dfrac5{16},\dfrac{53}{80}\right]$
+\task $\left[\dfrac5{16},\dfrac{73}{80}\right]$
+\task $\left[\dfrac5{12},\dfrac{53}{80}\right]$
+\task $\left[\dfrac5{12},\dfrac{73}{80}\right]$
+\end{choices}
+\end{example}
+
+\begin{approach}
+由 $\triangle ABC$ 的余弦定理，$\cos\angle ABC$ 是 $AC$ 的减函数；$AC$ 的范围由 $\triangle ACD$ 的三边关系确定，端点在三点共线时取到．
+\end{approach}
+
+\begin{thinkmap}
+\map{\goal{目标：$\cos\angle ABC$ 的范围}\from\paths{\ok{$\triangle ABC$ 中用余弦定理}\so{}关于 $s=AC$ 严格减\\\no{在四边形中求角}{$CD$、$AD$ 只约束 $AC$}}}
+
+\map{\goal{$s=AC$ 的取值范围}\from\need{$\triangle ACD$ 的三边关系：$2\leq s\leq4$\\$\triangle ABC$ 的三边关系：$\frac32<s<\frac{13}2$\\每个 $s\in\left[2,4\right]$ 都能取到（依次作出 $C$、$D$）}}
+\end{thinkmap}
+
+\begin{solution}
+设 $AC=s$．
+
+在 $\triangle ABC$ 中，由余弦定理，
+$$
+\cos\angle ABC=\frac{AB^2+BC^2-AC^2}{2AB\cdot BC}=\frac{\frac{89}4-s^2}{20} ,
+$$
+它关于 $s$（$s>0$）严格减．
+
+由\mbox{结论~\ref{b8:tri}（4）}，$A$、$C$、$D$ 三点满足 $\left\lvert CD-AD\right\rvert\leq AC\leq CD+AD$，即 $2\leq s\leq4$．
+
+反之，对每个 $s\in\left[2,4\right]$：由 $AB-BC=\dfrac32<s<\dfrac{13}2=AB+BC$，以 $B$ 为圆心、$\dfrac52$ 为半径的圆上有点 $C$ 满足 $AC=s$；再由 $3-1\leq s\leq3+1$，以 $A$ 为圆心、$1$ 为半径的圆上有点 $D$ 满足 $CD=3$．
+
+故 $s$ 取遍 $\left[2,4\right]$．
+
+$s=4$ 时 $D$ 在线段 $AC$ 上，$\cos\angle ABC=\dfrac5{16}$；$s=2$ 时 $A$ 在线段 $CD$ 上，$\cos\angle ABC=\dfrac{73}{80}$．
+
+\result{所以 $\cos\angle ABC$ 的取值范围是 $\left[\dfrac5{16},\dfrac{73}{80}\right]$，故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+$AC$ 的范围同时受两个三角形的三边关系限制，本题中 $\triangle ACD$ 给出的范围较小；端点在 $A$、$C$、$D$ 共线时取到．
+\end{remark}
+
+\importance{3}
+% 题源ID：L08-MMS2-E08；类别：规范化整理；精确路径：素材/2025一模/02-2025松江一模.pdf（题面第3页，参考答案第5页）；题号：T19；范围：补写原图所示的点的位置（点 M 在半圆弧上，点 N 在 CD 上，点 P 在 AD 上）；题图按原图重绘（θ 取 42°）；其余不变，答案与参考答案一致．
+\begin{example}[2025松江一模·T19][80mm][\FigBSemicircle]
+为了打造美丽社区，某小区准备将一块由一个半圆和长方形组成的空地进行美化．如图，长方形的边 $AB$ 为半圆的直径，$O$ 为半圆的圆心，$AB=2AD=200\,\mathrm m$．现要将此空地规划出一个等腰三角形区域 $PMN$（底边 $MN\perp CD$，点 $M$ 在半圆弧上，点 $N$ 在 $CD$ 上，点 $P$ 在 $AD$ 上）种植观赏树木，其余区域种植花卉．设 $\angle MOB=\theta$，$\theta\in\left(0,\dfrac\pi2\right]$．
+\begin{parts}
+\item 当 $\theta=\dfrac\pi3$ 时，求 $\triangle PMN$ 的面积；
+\item 求三角形区域 $PMN$ 面积的最大值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+以 $\theta$ 表示底边 $MN$ 与 $P$ 到 $MN$ 的距离．解法一：整体代换 $t=\sin\theta+\cos\theta$，$t\in\left[1,\sqrt2\right]$；解法二：基本不等式，须检验两个等号同时成立．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{目标：$S\left(\theta\right)$ 的最大值}\from\need{$S=\frac12MN\cdot AE$\from\need{$MN=100\left(1+\sin\theta\right)$\\$AE=100\left(1+\cos\theta\right)$}\\[2pt]$\left(1+\sin\theta\right)\left(1+\cos\theta\right)$ 的最大值}}
+
+\map{\goal{$\left(1+\sin\theta\right)\left(1+\cos\theta\right)$ 的最大值}\from\paths{\ok{整体代换 $t=\sin\theta+\cos\theta$}\so$\frac12\left(t+1\right)^2$，$t\in\left[1,\sqrt2\right]$（解法一）\\[2pt]\ok{基本不等式}\so{}两个等号在 $\theta=\frac\pi4$ 时同时成立（解法二）\\[2pt]\no{以 $t=\cos\theta$ 换元化为二次函数}{式中含 $\sin\theta$ 的一次项，消去后出现根式}}}
+\end{thinkmap}
+
+\begin{solution}
+设 $MN$ 与 $AB$ 交于点 $E$．
+
+由 $MN\perp CD$，$AB\parallel CD$，得 $MN\perp AB$．
+
+在 $\mathrm{Rt}\triangle OEM$ 中，$OM=100$，$ME=100\sin\theta$，$OE=100\cos\theta$．
+
+又 $EN=AD=100$，故 $MN=ME+EN=100\left(1+\sin\theta\right)$．
+
+由 $AD\parallel MN$，$P$ 到 $MN$ 的距离等于 $AE=100+100\cos\theta$．
+
+等腰三角形的顶点 $P$ 在底边 $MN$ 的垂直平分线上，$P$ 到 $AB$ 的距离为 $\dfrac{100-100\sin\theta}2\in\left[0,50\right)$，故点 $P$ 在线段 $AD$ 上．
+
+所以
+$$
+S\left(\theta\right)=\frac12\cdot MN\cdot AE=5000\left(1+\sin\theta\right)\left(1+\cos\theta\right),\quad\theta\in\left(0,\frac\pi2\right] .
+$$
+\begin{parts}
+\item $\theta=\dfrac\pi3$ 时，$S=5000\left(1+\dfrac{\sqrt3}2\right)\left(1+\dfrac12\right)=3750\left(2+\sqrt3\right)$．
+
+\result{所以 $\triangle PMN$ 的面积为 $3750\left(2+\sqrt3\right)\,\mathrm m^2$．}
+\item \method{解法一（整体代换）}$S\left(\theta\right)=5000\left(1+\sin\theta+\cos\theta+\sin\theta\cos\theta\right)$．
+
+令 $t=\sin\theta+\cos\theta=\sqrt2\sin\left(\theta+\dfrac\pi4\right)$，由秋季第六课结论《换元求最值》（3），$\sin\theta\cos\theta=\dfrac{t^2-1}2$．
+
+由 $\theta\in\left(0,\dfrac\pi2\right]$，$\theta+\dfrac\pi4\in\left(\dfrac\pi4,\dfrac{3\pi}4\right]$，得 $t\in\left[1,\sqrt2\right]$，不是 $\left[-\sqrt2,\sqrt2\right]$，
+$$
+S=5000\left(1+t+\frac{t^2-1}2\right)=2500\left(t+1\right)^2 .
+$$
+\result{它在 $\left[1,\sqrt2\right]$ 上严格增，在 $t=\sqrt2$，即 $\theta=\dfrac\pi4$ 时取得最大值 $2500\left(1+\sqrt2\right)^2=2500\left(3+2\sqrt2\right)$．}
+
+\method{解法二（基本不等式）}由 $1+\sin\theta>0$，$1+\cos\theta>0$，
+$$
+\left(1+\sin\theta\right)\left(1+\cos\theta\right)\leq\left(\frac{2+\sin\theta+\cos\theta}2\right)^2\leq\left(\frac{2+\sqrt2}2\right)^2 ,
+$$
+第一个等号当且仅当 $\sin\theta=\cos\theta$ 时成立，第二个等号当且仅当 $\sin\theta+\cos\theta=\sqrt2$ 时成立，二者在 $\theta=\dfrac\pi4$ 时同时成立．
+
+故 $S\leq5000\left(\dfrac{2+\sqrt2}2\right)^2=2500\left(3+2\sqrt2\right)$．
+
+\result{所以 $\theta=\dfrac\pi4$ 时，三角形区域 $PMN$ 的面积取得最大值 $2500\left(3+2\sqrt2\right)\,\mathrm m^2$（约 $14571\,\mathrm m^2$）．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法二连用两次不等式，须检验两个等号能同时成立．
+\end{remark}
+
+\section{空间与几何的实际背景}
+
+实物可抽象为柱体、锥体、台体、球及其组合体，所求的长度、角与体积由几何体的结构特征与公式求得．
+
+\begin{conclusion}[空间问题的建模]\label{b8:solid}
+\begin{points}
+\item 空间中的长度与角放在截面中求解：旋转体取\term{轴截面}；正棱锥、正棱台求侧面与底面所成的角时取过高与\term{斜高}的截面，求侧棱或外接球时取过高与侧棱的截面．
+\item 体积公式：$V_{\text{柱}}=Sh$，$V_{\text{锥}}=\dfrac13Sh$，$V_{\text{台}}=\dfrac13h\left(S'+\sqrt{S'S}+S\right)$，$V_{\text{球}}=\dfrac43\pi R^3$．
+\item 正棱锥的顶点都在半径为 $R$ 的球面上时，球心在正棱锥的高所在的直线上；高为 $h$、底面外接圆半径为 $r$ 时，$r^2+\left(h-R\right)^2=R^2$．
+\item 盛有液体的圆柱形容器倾斜时，液面保持水平；液面与容器的侧面相交、不与底面相交时，液面过轴上原液面高度处的点．
+\item 半径为 $r$ 的球在底面半径为 $R$、高为 $H$ 的圆柱形容器内（$r\leq R$，$2r\leq H$），当且仅当球心在与容器同轴、底面半径为 $R-r$、高为 $H-2r$ 的圆柱内（含表面）．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+正棱锥的顶点在底面上的射影是底面中心，球心到底面各顶点的距离相等，故球心在过底面中心且垂直于底面的直线上．
+
+在球心、底面中心与底面一个顶点构成的直角三角形中，由勾股定理得 $r^2+\left(h-R\right)^2=R^2$，即\mbox{结论~\ref{b8:solid}（3）}．
+
+设液面与轴交于点 $M$，过 $M$ 作与轴垂直的截面，它与液面相交于过 $M$ 的一条直线．
+
+绕这条直线旋转 $180^\circ$，圆柱、截面与液面都与自身重合，截面与液面之间的两块楔形互相重合，体积相等．
+
+故液体的体积等于截面以下圆柱的体积，$M$ 的高度等于原液面高度，即\mbox{结论~\ref{b8:solid}（4）}．
+
+球在容器内当且仅当球心到侧面的距离不小于 $r$，且到上、下底面的距离都不小于 $r$，由此得\mbox{结论~\ref{b8:solid}（5）}．
+\end{derivation}
+
+\begin{explanation}
+自变量选使各量都是有理式的那一个：例~11 以高 $h$ 为自变量，$r^2=6h-h^2$，$l^2=6h$；以 $r$ 为自变量时 $h=3\pm\sqrt{9-r^2}$，须分两种情形．
+
+求最大尺寸时，物体与容器（或物体与物体）相切的位置是极端位置，但须比较各种摆放方式：例~13 中两球上下叠放只得 $r\leq\dfrac94$，斜放时两球心位于轴截面矩形的两个相对顶点，得 $r\leq\dfrac52$．
+
+体积之比可由各水平截面的面积之比检验：例~10 中圆台与正四棱台的各水平截面面积之比恒为 $\dfrac\pi4$，体积之比也为 $\dfrac\pi4$．
+\end{explanation}
+
+\begin{attention}
+实际约束给出自变量的范围，极值点须属于这一范围：例~11 中 $2\sqrt3\leq l\leq3\sqrt3$ 化为 $2\leq h\leq\dfrac92$，极值点 $h=4$ 属于这一范围；不属于时最值在端点取得．
+
+液体倾倒问题须检验液面在临界位置不与底面、壶口相交，否则\mbox{结论~\ref{b8:solid}（4）}不能使用（例~12 中临界液面与两侧壶壁交点的高度约为 $11.29$ 与 $12.91$）．
+\end{attention}
+
+\importance{2}
+% 题源ID：L08-MMS2-E09；类别：规范化整理；精确路径：素材/2025二模/09-2025奉贤二模.pdf（题面第2页，参考答案第6页）；题号：T11；范围：删去大厦名称与背景介绍，三条假设合并为一句；题图（原为照片与示意图）按题设数据重绘；数据与设问不变．参考答案为“180（或179）”，精确值约 179.24，四舍五入为 179．
+\begin{example}[2025奉贤二模·T11][40mm][\FigBTower]
+某数学建模小组测量一座大厦的高度．在平行于地面的同一水平面上选取三个点 $B$、$C$、$O$ 作为测量基点，设大厦的最高点为 $A$．在点 $B$ 处测得点 $A$ 的仰角 $\angle ABO=71.5^\circ$，在点 $C$ 处测得点 $A$ 的仰角 $\angle ACO=44^\circ$，$BC=221$ 米，$\angle BOC=119^\circ$（如图）．假设直线 $AO$ 垂直于平面 $OBC$，测角仪高度及其他次要因素忽略不计，则大厦的高度约为\blank{$179$}米（结果保留整数）．
+\end{example}
+
+\begin{approach}
+设 $AO=h$，由两个仰角以 $h$ 表示 $OB$、$OC$，在 $\triangle OBC$ 中由余弦定理列关于 $h$ 的方程；三角函数值保留五位以上有效数字．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$AO\perp$ 平面 $OBC$，已知两个仰角与 $\triangle OBC$ 的一边、一角}{设 $AO=h$，在两个直角三角形中以 $h$ 表示 $OB$、$OC$，再在 $\triangle OBC$ 中用余弦定理列出关于 $h$ 的方程．}
+
+\map{\goal{在 $\triangle OBC$ 中列方程}\from\paths{\ok{余弦定理}（已知 $\angle BOC$ 及其对边 $BC$，$OB$、$OC$ 都用 $h$ 表示）\\[2pt]\no{正弦定理}{$\angle OBC$、$\angle OCB$ 未知，还须再列方程}}}
+\end{thinkmap}
+
+\begin{solution}
+设 $AO=h$ 米．
+
+由 $AO\perp$ 平面 $OBC$，$OB$、$OC\subset$ 平面 $OBC$，由直线与平面垂直的定义，$AO\perp OB$，$AO\perp OC$．
+
+在 $\mathrm{Rt}\triangle AOB$ 与 $\mathrm{Rt}\triangle AOC$ 中，$OB=\dfrac h{\tan71.5^\circ}$，$OC=\dfrac h{\tan44^\circ}$．
+
+在 $\triangle OBC$ 中，由余弦定理，$BC^2=OB^2+OC^2-2OB\cdot OC\cos119^\circ$，即
+$$
+221^2=h^2\left(\frac1{\tan^271.5^\circ}+\frac1{\tan^244^\circ}-\frac{2\cos119^\circ}{\tan71.5^\circ\tan44^\circ}\right) .
+$$
+括号内的值约为 $1.52023$，得 $h=\dfrac{221}{\sqrt{1.52023}}\approx179.24$．\result{所以大厦的高度约为 $179$ 米．}
+\end{solution}
+
+\begin{remark}
+三个三角函数值保留五位以上有效数字时，$h\approx179.24$；都保留两位小数时，$h\approx179.26$，四舍五入的结果相同．
+
+原卷参考答案为“180（或 179）”，按题设数据计算，四舍五入的结果为 $179$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L08-MMS2-E10；类别：原题；精确路径：素材/2025二模/07-2025徐汇二模.pdf（题面第2页，参考答案第5页）；题号：T17；范围：保留原题，仅统一符号和排版；题图按原图重绘．
+\begin{example}[2025徐汇二模·T17][100mm][\FigBFrustum]
+如图，$ABCD$-$A_1B_1C_1D_1$ 是一块正四棱台形铁料，上、下底面的边长分别为 $20\,\mathrm{cm}$ 和 $40\,\mathrm{cm}$，高 $30\,\mathrm{cm}$．
+\begin{parts}
+\item 求正四棱台 $ABCD$-$A_1B_1C_1D_1$ 的侧面 $BCC_1B_1$ 与底面 $ABCD$ 所成二面角的大小；
+\item 现削去部分铁料（不计损耗），将原正四棱台打磨为一个圆台，使得该圆台的上、下底面分别为原正四棱台上、下底面正方形的内切圆及其内部．求削去部分与原正四棱台的体积之比．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）过高 $OO_1$ 与斜高 $EE_1$ 的截面中，$\angle OEE_1$ 是二面角的平面角；（2）台体的体积公式；圆台与正四棱台的各水平截面面积之比恒为 $\dfrac\pi4$，可检验结果．
+\end{approach}
+
+\begin{thinkmap}
+\map{（1）\goal{要求侧面 $BCC_1B_1$ 与底面所成二面角}\from\paths{\ok{作平面角}\so{}过高与斜高的截面\\\no{建系求法向量}{截面中一步可得}}}
+
+\map{\goal{$\tan\angle OEE_1$}\from\need{$\angle OEE_1$ 为平面角\from$OE\perp BC$，$EE_1\perp BC$\\[2pt]$\tan\angle OEE_1=\frac{E_1F}{FE}$\from$E_1F=30$，$FE=OE-O_1E_1=10$}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 设正方形 $ABCD$、$A_1B_1C_1D_1$ 的中心分别为 $O$、$O_1$，由正棱台的定义，$OO_1\perp$ 平面 $ABCD$，$OO_1=30$．
+
+取 $BC$、$B_1C_1$ 的中点 $E$、$E_1$，连接 $OE$、$O_1E_1$、$EE_1$（如图）．
+
+由正方形的性质，$OE\perp BC$，$OE=\dfrac12AB=20$；$O_1E_1\parallel A_1B_1$，$O_1E_1=\dfrac12A_1B_1=10$．
+
+正棱台的侧面 $BCC_1B_1$ 是等腰梯形，$E$、$E_1$ 分别为两底的中点，故 $EE_1\perp BC$．
+
+$OE\subset$ 平面 $ABCD$，$EE_1\subset$ 平面 $BCC_1B_1$，二者都与两平面的交线 $BC$ 垂直，故 $\angle OEE_1$ 是侧面 $BCC_1B_1$ 与底面 $ABCD$ 所成二面角的平面角．
+
+由 $O_1E_1\parallel A_1B_1\parallel AB\parallel OE$，$O$、$E$、$E_1$、$O_1$ 共面；由 $OO_1\perp$ 平面 $ABCD$ 得 $OO_1\perp OE$，四边形 $OEE_1O_1$ 是直角梯形．
+
+过 $E_1$ 作 $E_1F\perp OE$，垂足为 $F$，则 $E_1F=OO_1=30$，$FE=OE-O_1E_1=10$．
+
+在 $\mathrm{Rt}\triangle E_1FE$ 中，$\tan\angle OEE_1=\dfrac{E_1F}{FE}=3$．\result{所以所求二面角的大小为 $\arctan3$．}
+\item 由台体的体积公式，正四棱台的体积
+$$
+V_1=\frac13\times30\times\left(20^2+\sqrt{20^2\times40^2}+40^2\right)=28000\ \left(\mathrm{cm}^3\right) .
+$$
+圆台上、下底面的半径分别为 $10\,\mathrm{cm}$、$20\,\mathrm{cm}$，高为 $30\,\mathrm{cm}$，体积
+$$
+V_2=\frac13\times30\times\left(\pi\cdot10^2+\sqrt{\pi\cdot10^2\cdot\pi\cdot20^2}+\pi\cdot20^2\right)=7000\pi\ \left(\mathrm{cm}^3\right) .
+$$
+\result{所以削去部分与原正四棱台的体积之比为 $\dfrac{V_1-V_2}{V_1}=\dfrac{28000-7000\pi}{28000}=\dfrac{4-\pi}4$．}
+
+检验：距下底面 $z$（$0\leq z\leq30$）处的水平截面中，正四棱台的截面是边长为 $40-\dfrac23z$ 的正方形，圆台的截面是它的内切圆，面积之比恒为 $\dfrac\pi4$，与 $\dfrac{V_2}{V_1}=\dfrac\pi4$ 一致．
+\end{parts}
+\end{solution}
+
+\importance{2}
+% 题源ID：L08-MMS2-E11；类别：规范化整理；精确路径：素材/2025二模/03-2025嘉定二模.pdf（题面第1页，参考答案第5页）；题号：T11；范围：“其顶点位于……球面上”改述为“其五个顶点都在……球面上”以消除歧义；其余不变，答案与参考答案 4.90 一致．
+\begin{example}[2025嘉定二模·T11][40mm][\aux{\FigBPyramidSection}]
+某建筑公司欲设计一个正四棱锥形纪念碑，要求其五个顶点都在容积为 $36\pi$ 立方米的球形景观灯所在球面上．考虑到抗风、抗震等结构安全需求，侧棱长度 $l$ 需满足 $2\sqrt3\leq l\leq3\sqrt3$．当纪念碑体积取得最大值时，正四棱锥的侧棱长约为\blank{$4.90$}米（精确到 $0.01$ 米）．
+\end{example}
+
+\begin{approach}
+以高 $h$ 为自变量：$r^2=6h-h^2$，$l^2=6h$；侧棱长的约束化为 $2\leq h\leq\dfrac92$，再由导数求最值．
+\end{approach}
+
+\begin{thinkmap}
+\map{\goal{目标：$V$ 最大时的侧棱长 $l$}\from\paths{\ok{以高 $h$ 为自变量}\so$r^2=6h-h^2$，$l^2=6h$\\\no{以 $r$ 为自变量}{$h$ 有两个根式值}}}
+
+\map{\goal{$V\left(h\right)$ 在 $\left[2,\frac92\right]$ 上的最大值点}\from\paths{\ok{导数法}\so$V'=2h\left(4-h\right)$\\\no{基本不等式}{须三元均值不等式}}}
+\end{thinkmap}
+
+\begin{solution}
+由 $\dfrac43\pi R^3=36\pi$，得球的半径 $R=3$．
+
+设正四棱锥的高为 $h$，底面正方形的外接圆半径为 $r$，即底面对角线长的一半．
+
+由\mbox{结论~\ref{b8:solid}（3）}，在过顶点 $V$ 与底面两个相对顶点的截面中（如图），$r^2+\left(h-3\right)^2=9$，即 $r^2=6h-h^2$（$0<h<6$）．
+
+侧棱长满足 $l^2=r^2+h^2=6h$．
+
+由 $2\sqrt3\leq l\leq3\sqrt3$，得 $12\leq6h\leq27$，即 $2\leq h\leq\dfrac92$．
+
+底面正方形的边长为 $\sqrt2r$，面积为 $2r^2$，体积
+$$
+V\left(h\right)=\frac13\cdot2r^2\cdot h=\frac23\left(6h^2-h^3\right),\quad2\leq h\leq\frac92 .
+$$
+$V'\left(h\right)=\dfrac23\left(12h-3h^2\right)=2h\left(4-h\right)$．
+
+$2\leq h<4$ 时 $V'\left(h\right)>0$，$4<h\leq\dfrac92$ 时 $V'\left(h\right)<0$，故 $V\left(h\right)$ 在 $h=4$ 时取得最大值．
+
+\result{此时 $l=\sqrt{6\times4}=2\sqrt6\approx4.90$（米）．}
+\end{solution}
+
+\begin{remark}
+若约束改为 $2\sqrt3\leq l\leq2\sqrt5$，则 $2\leq h\leq\dfrac{10}3$，$V\left(h\right)$ 在这一范围上严格增，最大值在 $l=2\sqrt5$ 时取得．
+
+$h<3$ 时底面在球心上方，关系式 $r^2+\left(h-3\right)^2=9$ 仍成立．
+\end{remark}
+
+\importance{1}
+% 题源ID：L08-MMS2-E12；类别：规范化整理；精确路径：2027Winter/references/2026上海春考（回忆版）.pdf（题面第1页，所附解析第7页；回忆版，网址 https://gaokao-math.pages.dev/春季高考/2026/2026上海春季.pdf）；题号：T12；范围：原题附壶的直观图与轴截面图，删去直观图，按数据重绘轴截面图并在题干中说明；其余不变．所附解析的答案写作 14.2°，按“精确到 0.01°”应写作 14.20°；所附解析中 arctan(3.9/6.4) 应为 arctan(3.9/3.2)，不影响答案．
+\begin{example}[2026上海春考（回忆版）·T12][40mm][\FigBOilPot]
+有一个油壶，壶身视为圆柱，壶嘴视为直线且不计容积，壶底直径 $6.4$ 厘米，壶身高 $16$ 厘米，壶内油液面高 $12.1$ 厘米，壶嘴长 $13.4$ 厘米，与壶身夹角为 $30^\circ$，壶嘴最低点距壶底 $3$ 厘米（右图为过壶嘴的轴截面）．将壶身向壶嘴方向至少转\blank{$14.20$}度可使油倒出（精确到 $0.01^\circ$）．
+\end{example}
+
+\begin{approach}
+液面过轴上原液面高度处的点 $M\left(0,12.1\right)$；在壶身的坐标系中，液面是过 $M$ 的直线，油倒出当且仅当壶嘴最高点不高于液面．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 壶身转动时油的体积不变，液面始终过轴上的定点 $M\left(0,12.1\right)$（\mbox{结论~\ref{b8:solid}（4）}）；油倒出当且仅当壶嘴最高点 $F$ 不高于液面．
+\xtry 在地面坐标系中求转过 $\theta$ 后液面的高度与壶嘴最高点的位置，再比较．
+\xstuck 壶嘴与液面都在动，两者的坐标都含 $\theta$ 的三角函数，所得不等式繁．
+\xturn 改在壶身的坐标系中讨论：壶身不动，液面绕 $M$ 转过 $\theta$，液面所在直线为 $y=12.1+x\tan\theta$，$F$ 是定点．
+\xpath \map{$F\left(9.9,3+6.7\sqrt3\right)$ 不高于液面\so$3+6.7\sqrt3\leq12.1+9.9\tan\theta$\so$\theta\geq14.20^\circ$}
+\xcheck 转角为 $14.20^\circ$ 时，液面与两侧壶壁的交点纵坐标约为 $11.29$ 与 $12.91$，在壶身内，液面过 $M$ 的结论适用．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+在过壶嘴的轴截面中，以壶底中心为原点、壶的轴为 $y$ 轴建立平面直角坐标系（单位：厘米），壶壁为 $x=\pm3.2$，壶嘴最低点 $E\left(3.2,3\right)$．
+
+壶嘴与壶壁成 $30^\circ$，长 $13.4$，最高点
+$$
+F\left(3.2+13.4\sin30^\circ,\ 3+13.4\cos30^\circ\right)=\left(9.9,\ 3+6.7\sqrt3\right) .
+$$
+设壶身向壶嘴方向转过角 $\theta$．
+
+由\mbox{结论~\ref{b8:solid}（4）}，液面过轴上的点 $M\left(0,12.1\right)$；在壶身的坐标系中，液面所在直线与 $x$ 轴成角 $\theta$，向壶嘴一侧升高，方程为 $y=12.1+x\tan\theta$．
+
+壶嘴不计容积，油从壶嘴倒出当且仅当 $F$ 不高于液面，即
+$$
+3+6.7\sqrt3\leq12.1+9.9\tan\theta,\qquad\tan\theta\geq\frac{67\sqrt3-91}{99}\approx0.25300 .
+$$
+检验：$\tan\theta\approx0.253$ 时，液面与两壁的交点高度约为 $12.91$ 与 $11.29$，都在 $0$ 与 $16$ 之间，液面不与壶底、壶口相交，\mbox{结论~\ref{b8:solid}（4）}可以使用．
+
+\result{所以至少转 $\arctan\dfrac{67\sqrt3-91}{99}\approx14.20^\circ$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L08-MMS2-E13；类别：规范化整理；精确路径：2027Winter/references/2025全国二卷.pdf（第1页；新高考Ⅱ卷，非官方排版，网址 https://gaokao-math.pages.dev/普通高考/2025/）；题号：T14；范围：保留原题，仅统一符号和排版；答案经独立验算．
+\begin{example}[2025全国二卷·T14][36mm][\aux{\FigBTwoBalls}]
+一个底面半径为 $4\,\mathrm{cm}$，高为 $9\,\mathrm{cm}$ 的封闭圆柱形容器（容器壁厚度忽略不计）内有两个半径相等的铁球，则铁球半径的最大值为\blank{$\dfrac52$}$\mathrm{cm}$．
+\end{example}
+
+\begin{approach}
+球心可取的位置是同轴、底面半径为 $4-r$、高为 $9-2r$ 的圆柱；两球能放入当且仅当其中两点距离的最大值（轴截面矩形的对角线长）不小于 $2r$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 两球的位置可以任意摆放，所求是半径的最大值；一个球的球心可取的位置是与容器同轴的小圆柱．
+\xtry 两球上下叠放，球心在同一铅垂线上，由 $4r\leq9$ 得 $r\leq\frac94$．
+\xstuck 这只是一种放法；斜放时两球心的距离可以更大，$r$ 还能增大．
+\xturn 两球能放入，当且仅当小圆柱内有两点的距离不小于 $2r$；圆柱内两点距离的最大值为轴截面矩形的对角线长．
+\xpath \map{$\sqrt{4\left(4-r\right)^2+\left(9-2r\right)^2}\geq2r$\so$4r^2-68r+145\geq0$\so$r\leq\frac52$}
+\xcheck $r=\frac52$ 时两球心为 $3\times4$ 矩形的两个相对顶点，距离为 $5=2r$，两球相切且各与容器相切．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设铁球的半径为 $r$（$0<r\leq4$）．
+
+由\mbox{结论~\ref{b8:solid}（5）}，两球的球心都在与容器同轴、底面半径为 $4-r$、高为 $9-2r$ 的圆柱内．
+
+两个铁球可以放入容器，当且仅当这个圆柱内有两点的距离不小于 $2r$．
+
+圆柱内两点的水平距离不超过底面直径 $2\left(4-r\right)$，竖直距离不超过高 $9-2r$，故两点距离的最大值为 $\sqrt{4\left(4-r\right)^2+\left(9-2r\right)^2}$，在轴截面矩形的两个相对顶点处取得．
+
+条件化为 $4\left(4-r\right)^2+\left(9-2r\right)^2\geq4r^2$，即 $4r^2-68r+145\geq0$，$\left(2r-5\right)\left(2r-29\right)\geq0$．
+
+由 $0<r\leq4$，得 $r\leq\dfrac52$．
+
+$r=\dfrac52$ 时，两球心为轴截面中 $3\times4$ 矩形的两个相对顶点（如图），距离为 $5=2r$，两球相切，且各与容器的侧面及一个底面相切．\result{所以铁球半径的最大值为 $\dfrac52\,\mathrm{cm}$．}
+\end{solution}
+
+\section{数列模型：增长与累计}
+
+\begin{conclusion}[数列模型]\label{b8:seq}
+按期计量的量排成数列 $\left\{a_n\right\}$，\term{起始期}为第 $1$ 期，前 $n$ 期的\term{累计量}为 $S_n$．
+\begin{points}
+\item 每期比上一期增加同一个数 $d$：等差数列，$a_n=a_1+\left(n-1\right)d$，$S_n=na_1+\dfrac{n\left(n-1\right)}2d$．
+\item 每期比上一期增长同一个百分率 $p$：等比数列，公比 $q=1+p$，$a_n=a_1q^{n-1}$，$S_n=\dfrac{a_1\left(q^n-1\right)}{q-1}$．
+\item 变化规律分段改变时，后一段的首项由前一段的末项按新的规律确定，累计量分段求和．
+\item 求使 $c_n>0$ 的最小正整数 $n$：由 $c_{n+1}-c_n$ 的符号确定 $\left\{c_n\right\}$ 的单调性，再找出第一个大于 $0$ 的项．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{b8:seq}（4）}的依据：若 $n<n_0$ 时 $c_{n+1}<c_n$，$n\geq n_0$ 时 $c_{n+1}>c_n$，则 $\left\{c_n\right\}$ 的前 $n_0$ 项严格减，从第 $n_0$ 项起严格增．
+
+$c_1<0$ 时前 $n_0$ 项都小于 $0$；从第 $n_0$ 项起，第一个大于 $0$ 的项之后各项都大于 $0$．
+\end{derivation}
+
+\begin{explanation}
+等比数列与等差数列比较时，二者之差 $c_n$ 的相邻两项之差是公比大于 $1$ 的等比数列减去常数，它严格增，故 $\left\{c_n\right\}$ 至多先减后增：先由 $c_{n+1}-c_n$ 的符号求出转折的项（例~15 中 $1.04^8<1.40625<1.04^9$，例~16 中 $1.2^3<2<1.2^4$），再在严格增的部分找第一个满足条件的项；仅验证相邻两项变号，不能说明它是第一个满足条件的值．
+
+计划类问题须检验计划在所论期间可以执行：例~16（1）中 $n\leq25$ 时池中废水不少于当月排放量．
+
+读题时确定每一段的项数：例~14 中“第 $1$ 个月”与“接下来的 $5$ 个月”组成前 $6$ 项的等比数列，后一段的首项由前一段的末项确定．
+\end{explanation}
+
+\begin{attention}
+指数式的值接近临界值时，须保留足够的有效数字（例~15）．
+
+“第 $n$ 个月”与“前 $n$ 个月”含义不同；第 $n$ 期是起始期之后的第 $n-1$ 期，期数换算为日期时从起始期开始计数（例~15 中第 $26$ 个季度为 $2027$ 年第二季度）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L08-MMS2-E14；类别：原题；精确路径：素材/2024一模/169-2024静安一模.pdf（题面第1页，参考答案第5页）；题号：T11；范围：保留原题，仅统一符号和排版；答案与参考答案 10 一致．
+\begin{example}[2024静安一模·T11][45mm]
+在国家开发西部的号召下，某西部企业得到了一笔 $400$ 万元的无息贷款用作设备更新．据预测，该企业设备更新后，第 $1$ 个月收入为 $20$ 万元，在接下来的 $5$ 个月中，每月收入都比上个月增长 $20\%$；从第 $7$ 个月开始，每个月的收入都比前一个月增加 $2$ 万元．则从新设备使用开始计算，该企业用所得收入偿还 $400$ 万元无息贷款只需\blank{$10$}个月（结果取整）．
+\end{example}
+
+\begin{approach}
+前 $6$ 个月为等比数列，第 $7$ 个月起为等差数列，首项为 $a_6+2$；累计量随月数增大，求使 $S_6+T_k\geq400$ 的最小正整数 $k$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：前 $6$ 个月收入按等比数列增长，此后按等差数列增长}{分段求和：先算 $S_6<400$，再求第 $7$ 个月起的和 $T_k$，取使 $S_6+T_k\geq400$ 的最小 $k$．}
+\end{thinkmap}
+
+\begin{solution}
+设第 $n$ 个月的收入为 $a_n$ 万元，前 $n$ 个月的收入之和为 $S_n$ 万元．
+
+\begin{branches}
+\item[$1\leq n\leq6$ 时：]$\left\{a_n\right\}$ 是首项为 $20$、公比为 $1.2$ 的等比数列，$a_n=20\times1.2^{n-1}$，
+$$
+S_6=\frac{20\left(1.2^6-1\right)}{1.2-1}=100\left(1.2^6-1\right)=198.5984<400 ,
+$$
+$a_6=20\times1.2^5=49.7664$．
+\item[$n\geq7$ 时：]$a_n=a_6+2\left(n-6\right)$．
+
+设第 $7$ 个月至第 $6+k$ 个月的收入之和为 $T_k$，则
+$$
+T_k=49.7664k+2\left(1+2+\cdots+k\right)=49.7664k+k\left(k+1\right) .
+$$
+\end{branches}
+
+各月收入为正，$S_n$ 随 $n$ 增大而增大．
+
+还款条件为 $S_6+T_k\geq400$，即 $T_k\geq201.4016$．
+
+$T_3=161.2992<201.4016$，$T_4=219.0656\geq201.4016$，故使条件成立的最小正整数 $k$ 为 $4$．\result{所以共需 $6+4=10$ 个月．}
+\end{solution}
+
+\begin{remark}
+$1.2^5$、$1.2^6$ 是有限小数，中间量可取精确值．
+
+第 $7$ 个月的收入为 $a_6+2=51.7664$ 万元，误作 $20+2$ 会得错误结论．
+\end{remark}
+
+\importance{3}
+% 题源ID：L08-MMS2-E15；类别：规范化整理；精确路径：课程LaTeX/上海高考数学合集/原卷/2021年普通高等学校招生全国统一考试 上海数学试卷.pdf（第3页）；题号：T19；范围：第（2）问“请问该企业自2021年起哪个季度的毛利润将首次超过该季度营业额的18%？”改述为“求……”并以句号结束；其余不变；答案经独立验算．
+\begin{example}[2021上海高考·T19][100mm]
+“十四五”期间，上海市将全力推进“五个新城”的建设，更好服务长三角一体化发展国家战略．已知某建设投资企业 $2021$ 年第一季度（一年共 $4$ 个季度）营业额为 $1.1$ 亿元，预计以后每个季度的营业额比前一季度增加 $0.05$ 亿元．该企业 $2021$ 年第一季度的毛利润为 $0.16$ 亿元，预计以后每个季度的毛利润比前一季度增长 $4\%$．
+\begin{parts}
+\item 求该企业自 $2021$ 年起的前 $20$ 个季度的总营业额；
+\item 求该企业自 $2021$ 年起哪个季度的毛利润首次超过该季度营业额的 $18\%$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（2）记 $c_n=b_n-0.18a_n$，由 $c_{n+1}-c_n$ 的符号得 $\left\{c_n\right\}$ 先减后增，再找第一个正项；$1.04^{24}$、$1.04^{25}$ 保留足够的有效数字．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{目标：使 $c_n>0$ 的最小 $n$}\from\paths{\ok{由 $c_{n+1}-c_n$ 的符号定单调性}\\\no{解不等式 $c_n>0$}{指数式与一次式并存}\\\no{只验证 $c_{25}<0<c_{26}$}{前 $25$ 项未说明}}}
+
+\map{\casesplit{$c_{n+1}-c_n$ 的符号}{\when{$n\leq9$}{$c_{n+1}<c_n$，又 $c_1<0$，前 $10$ 项都小于 $0$}\\\when{$n\geq10$}{$c_{n+1}>c_n$，$c_{25}<0<c_{26}$}}}
+\end{thinkmap}
+
+\begin{solution}
+设自 $2021$ 年第一季度起第 $n$ 个季度的营业额为 $a_n$ 亿元，毛利润为 $b_n$ 亿元．
+
+由题设，$\left\{a_n\right\}$ 是首项为 $1.1$、公差为 $0.05$ 的等差数列，$\left\{b_n\right\}$ 是首项为 $0.16$、公比为 $1.04$ 的等比数列，
+$$
+a_n=1.05+0.05n,\qquad b_n=0.16\times1.04^{n-1} .
+$$
+\begin{parts}
+\item \result{前 $20$ 个季度的总营业额为 $20\times1.1+\dfrac{20\times19}2\times0.05=31.5$（亿元）．}
+\item 记 $c_n=b_n-0.18a_n=0.16\times1.04^{n-1}-0.009n-0.189$，所求为使 $c_n>0$ 的最小正整数 $n$．
+
+$c_{n+1}-c_n=0.0064\times1.04^{n-1}-0.009$ 随 $n$ 增大而增大．
+
+由 $1.04^8\approx1.3686<1.40625<1.04^9\approx1.4233$，$n\leq9$ 时 $c_{n+1}<c_n$，$n\geq10$ 时 $c_{n+1}>c_n$．
+
+所以 $c_1>c_2>\cdots>c_{10}$，$c_{10}<c_{11}<c_{12}<\cdots$．
+
+由 $c_1=0.16-0.198<0$，$n\leq10$ 时 $c_n<0$．
+
+又
+$$
+\begin{aligned}
+c_{25}&=0.16\times1.04^{24}-0.414\approx0.41013-0.414<0,\\
+c_{26}&=0.16\times1.04^{25}-0.423\approx0.42653-0.423>0 .
+\end{aligned}
+$$
+$n\geq10$ 时 $\left\{c_n\right\}$ 严格增，故 $10\leq n\leq25$ 时 $c_n\leq c_{25}<0$，$n\geq26$ 时 $c_n\geq c_{26}>0$．
+
+第 $26$ 个季度是 $2021$ 年第一季度之后的第 $25$ 个季度，$25=4\times6+1$，即 $2027$ 年第二季度．\result{所以 $2027$ 年第二季度的毛利润首次超过该季度营业额的 $18\%$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$c_{25}$、$c_{26}$ 与 $0$ 相差不到 $0.004$，$1.04^{24}$、$1.04^{25}$ 至少保留三位有效数字；若取 $1.04^{24}\approx2.6$，得 $0.16\times2.6=0.416>0.414$，误得 $c_{25}>0$．
+
+$\left\{c_n\right\}$ 的前 $10$ 项严格减，第（2）问只计算 $c_{25}$、$c_{26}$ 两项不能说明 $n=26$ 是第一个满足条件的值．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS2-E16；类别：规范化整理；精确路径：素材/2024一模/157-2024虹口一模.pdf（题面第4页，参考答案第7—8页）；题号：T19；范围：两问的问句改为“求……”并以句号结束，删去“试问”；其余不变，答案与参考答案一致．
+\begin{example}[2024虹口一模·T19][85mm]
+$2022$ 年 $12$ 月底，某厂的废水池已储存废水 $800$ 吨，以后每月新产生的 $2$ 吨废水也存入废水池．该厂 $2023$ 年开始对废水处理后进行排放，$1$ 月底排放 $10$ 吨处理后的废水，计划以后每月月底排放一次，每月排放处理后的废水比上月增加 $2$ 吨．
+\begin{parts}
+\item 若按计划排放，求该厂在哪一年的几月份排放后，第一次将废水池中的废水排放完毕；
+\item 该厂加强科研攻关，提升废水处理技术，经过深度净化的废水可以再次利用．该厂从 $2023$ 年 $7$ 月开始对该月计划排放的废水进行深度净化，首次净化废水 $5$ 吨，以后每月比上月提高 $20\%$ 的净化能力．求从哪一年的几月份开始，当月排放的废水能被全部净化．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）池中余量 $800+2n-S_n$ 首次为 $0$ 的月份；（2）记 $c_n=b_n-a_n$，由 $c_{n+1}-c_n=1.2^{n-7}-2$ 的符号得先减后增，再找第一个非负项．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{要找使 $b_n\geq a_n$ 的最小 $n$（$n\geq7$）}\from\paths{\ok{记 $c_n=b_n-a_n$，由 $c_{n+1}-c_n$ 的符号确定单调性}\\\no{解不等式 $5\times1.2^{n-7}\geq2n+8$}{不能代数求解}\\\no{逐月列表计算}{须说明此后都成立}}}
+
+\map{\casesplit{$c_{n+1}-c_n=1.2^{n-7}-2$ 的符号}{\when{$7\leq n\leq10$}{$c_{n+1}<c_n$，又 $c_7<0$，故 $7\leq n\leq11$ 时 $c_n<0$}\\\when{$n\geq11$}{$c_{n+1}>c_n$，$c_{19}<0<c_{20}$}}}
+\end{thinkmap}
+
+\begin{solution}
+设自 $2023$ 年 $1$ 月起第 $n$ 个月计划排放的废水为 $a_n$ 吨，则 $\left\{a_n\right\}$ 是首项为 $10$、公差为 $2$ 的等差数列，$a_n=2n+8$．
+\begin{parts}
+\item 前 $n$ 个月共排放 $S_n=\dfrac{n\left(10+2n+8\right)}2=n^2+9n$ 吨，共存入 $800+2n$ 吨．
+
+第 $n$ 个月排放后，废水池中的废水为
+$$
+800+2n-S_n=800-7n-n^2=-\left(n-25\right)\left(n+32\right)\ \left(\text{吨}\right) .
+$$
+$1\leq n\leq24$ 时它大于 $0$，$n=25$ 时等于 $0$；由此 $n\leq25$ 时每月的计划排放量不超过排放前池中的废水量，计划可以执行．
+
+\result{所以自 $2023$ 年 $1$ 月起的第 $25$ 个月，即 $2025$ 年 $1$ 月排放后，第一次将废水池中的废水排放完毕．}
+\item 设第 $n$ 个月（$n\geq7$）的净化能力为 $b_n$ 吨，则 $b_n=5\times1.2^{n-7}$．
+
+当月排放的废水能被全部净化，当且仅当 $b_n\geq a_n$．
+
+记 $c_n=b_n-a_n=5\times1.2^{n-7}-2n-8$（$n\geq7$），则 $c_{n+1}-c_n=1.2^{n-7}-2$．
+
+由 $1.2^3=1.728<2<1.2^4=2.0736$，$7\leq n\leq10$ 时 $c_{n+1}<c_n$，$n\geq11$ 时 $c_{n+1}>c_n$．
+
+由 $c_7=5-22<0$，$7\leq n\leq11$ 时 $c_n<0$．
+
+又
+$$
+c_{19}=5\times1.2^{12}-46\approx-1.42<0,\qquad c_{20}=5\times1.2^{13}-48\approx5.50>0 ,
+$$
+$n\geq11$ 时 $\left\{c_n\right\}$ 严格增，故 $c_n\geq0$ 当且仅当 $n\geq20$．
+
+第 $20$ 个月为 $2024$ 年 $8$ 月，且 $20<25$，此时仍按计划排放．\result{所以从 $2024$ 年 $8$ 月开始，当月排放的废水能被全部净化．}
+\end{parts}
+\end{solution}

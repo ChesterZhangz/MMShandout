@@ -1,0 +1,26 @@
+% !FRR editorial-standard: 2026-07
+% 仅收录本册20节所需定义；保留范围及对应Exercise见book/foundations-scope.json．
+% 2026-11-12 第六轮：平面直角坐标系移至“坐标、函数与三角”开头；抛物线所用的点到直线的距离已在该节定义．
+\begin{definition}[曲线的方程与方程的曲线]\label{def:analytic:curve-equation}
+  在给定平面直角坐标系中，设曲线为点集 $C$，方程为 $F\left(x,y\right)=0$．若对平面内任意一点 $P\left(x,y\right)$，$P\in C$ 当且仅当 $F\left(x,y\right)=0$，则称该方程为曲线 $C$ 的方程，$C$ 为该方程的曲线．满足给定条件的所有点组成的集合称为相应的轨迹．
+\end{definition}
+
+\begin{definition}[圆、弦与切线]\label{def:analytic:circle}
+  平面内到定点 $O$ 的距离等于定长 $r>0$ 的所有点组成的集合称为圆，$O$ 称为圆心，$r$ 称为半径．连接圆上两个不同点的线段称为弦；经过圆心的弦称为直径．与圆恰有一个公共点的直线称为圆的切线，公共点称为切点\mbox{（如图~\ref{fig:foundation:circle-chord-tangent}）}．
+\end{definition}
+\begin{definition}[椭圆]\label{def:analytic:ellipse}
+  平面内两个定点 $F_1,F_2$ 之间的距离为 $2c>0$．设常数 $a>c$，平面内满足 $PF_1+PF_2=2a$ 的所有点 $P$ 组成的集合称为椭圆\mbox{（如图~\ref{fig:foundation:ellipse-focal-distances}）}．$F_1,F_2$ 称为焦点，$2c$ 称为焦距，两焦点的中点称为中心．
+
+  连接椭圆上两个不同点的线段称为弦，经过中心的弦称为直径．焦点所在直线及线段 $F_1F_2$ 的垂直平分线被椭圆所截得的线段，分别称为长轴、短轴，其端点称为顶点．比值 $e=\dfrac ca$ 称为离心率．
+\end{definition}
+
+\begin{definition}[双曲线]\label{def:analytic:hyperbola}
+  平面内两个定点 $F_1,F_2$ 之间的距离为 $2c>0$．设常数 $a$ 满足 $0<a<c$，平面内满足 $\left\lvert PF_1-PF_2\right\rvert=2a$ 的所有点 $P$ 组成的集合称为双曲线\mbox{（如图~\ref{fig:foundation:hyperbola-focal-distances}）}．$F_1,F_2$ 称为焦点，$2c$ 称为焦距，两焦点的中点称为中心．
+\end{definition}
+
+\begin{definition}[抛物线]\label{def:analytic:parabola}
+  平面内给定点 $F$ 和不经过 $F$ 的直线 $l$．到 $F$ 的距离与到 $l$ 的距离相等的所有点 $P$ 组成的集合称为抛物线，$F$ 称为焦点，$l$ 称为准线\mbox{（如图~\ref{fig:foundation:parabola-focus-directrix}）}．
+
+  过 $F$ 作 $l$ 的垂线，垂足为 $K$．直线 $FK$ 称为轴，线段 $FK$ 的中点称为顶点，记 $p=FK>0$．
+  \EVConicDefinitionFigures
+\end{definition}

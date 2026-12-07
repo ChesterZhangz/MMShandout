@@ -1,0 +1,225 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第十七课《导数的运算与运用》（MMS2）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-1, class=MMS2, series=课后作业, number=作业 17, title=导数的运算与运用, short title=导数的运算与运用}
+\input{figures-hw17}
+\begin{document}
+\maketitle
+
+\section{导数的运算与切线}
+
+% 题源ID：HW17-MMS2-P01；类别：原题；
+% 精确路径：素材/2025二模/09-2025奉贤二模.pdf；题号：T15；原PDF页码：3；
+% 范围：保留原题与选项，仅统一符号与排版；所附参考答案为 B，但选项 B 中 cos x0·sin(-x0) 的绝对值不超过 1/2，独立求解答案为 C（见 checks/verify_hw.py）；对应讲义板块：导数的运算．
+\difficulty{2}
+\begin{exercise}[2025奉贤二模·T15]
+函数 $y=f\left(x\right)$ 的导函数为 $y=g\left(x\right)$．若存在实数 $x_0$，使得 $g\left(x_0\right)f\left(-x_0\right)=1$ 成立，则称函数 $y=f\left(x\right)$ 具有 $x_0$ 性质．下列函数 $y=f\left(x\right)$ 中，具有 $x_0$ 性质的是\choice{$\mathrm C$}
+\begin{choices}(4)
+\task $y=\mathrm e^{-x}$
+\task $y=\sin x$
+\task $y=\mathrm e^x+\mathrm e^{-x}$
+\task $y=\dfrac12\ln\left(x^2+1\right)$
+\end{choices}
+\end{exercise}
+\begin{solution}
+A：$g\left(x\right)=-\mathrm e^{-x}$，$g\left(x_0\right)f\left(-x_0\right)=-\mathrm e^{-x_0}\cdot\mathrm e^{x_0}=-1$，不具有 $x_0$ 性质．
+
+B：$g\left(x\right)=\cos x$，$g\left(x_0\right)f\left(-x_0\right)=-\sin x_0\cos x_0=-\dfrac12\sin2x_0$，其绝对值不超过 $\dfrac12$，不具有 $x_0$ 性质．
+
+C：$g\left(x\right)=\mathrm e^x-\mathrm e^{-x}$，
+$$
+g\left(x_0\right)f\left(-x_0\right)=\left(\mathrm e^{x_0}-\mathrm e^{-x_0}\right)\left(\mathrm e^{-x_0}+\mathrm e^{x_0}\right)=\mathrm e^{2x_0}-\mathrm e^{-2x_0} .
+$$
+
+由 $\mathrm e^{2x_0}-\mathrm e^{-2x_0}=1$，得 $\mathrm e^{2x_0}=\dfrac{1+\sqrt5}2$，$x_0=\dfrac12\ln\dfrac{1+\sqrt5}2$，具有 $x_0$ 性质．
+
+D：$g\left(x\right)=\dfrac x{x^2+1}$，$g\left(x_0\right)f\left(-x_0\right)=\dfrac{x_0\ln\left(x_0^2+1\right)}{2\left(x_0^2+1\right)}$．
+
+当 $x_0\leq0$ 时，$g\left(x_0\right)f\left(-x_0\right)\leq0<1$．
+
+当 $x_0>0$ 时，记 $k\left(x\right)=2x-\ln\left(1+x^2\right)$，则 $k'\left(x\right)=\dfrac{2\left(x^2-x+1\right)}{1+x^2}>0$，$k\left(x\right)>k\left(0\right)=0$，即 $\ln\left(1+x_0^2\right)<2x_0$，从而 $g\left(x_0\right)f\left(-x_0\right)<\dfrac{x_0^2}{x_0^2+1}<1$．
+
+所以 D 中函数不具有 $x_0$ 性质．
+
+因此，答案为 $\mathrm C$．
+\end{solution}
+
+% 题源ID：HW17-MMS2-P02；类别：规范化整理；
+% 精确路径：素材/函数专题补充/2023学年格致中学高三期中原卷.pdf；题号：T21；原PDF页码：4；
+% 范围：取第（1）（2）问，略去第（3）问（原卷第（3）问的函数表达式字形缺失）；“请说明理由”改为“说明理由”；原卷无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：切线（过点的切线）．
+\difficulty{2}
+\begin{exercise}[2023格致中学高三期中·T21（1）（2）]
+设 $P$ 是坐标平面 $xOy$ 上的一点，曲线 $\Gamma$ 是函数 $y=f\left(x\right)$ 的图像．若过点 $P$ 恰能作曲线 $\Gamma$ 的 $k$（$k\in\N$）条切线，则称 $P$ 是函数 $y=f\left(x\right)$ 的“$k$度点”．
+  \begin{parts}
+\item 判断点 $O\left(0,0\right)$ 是否为函数 $y=\mathrm e^x$ 的“$1$度点”，并说明理由；\answerspace{7}
+\item 若点 $B\left(-\dfrac\pi2,\pi\right)$ 是函数 $g\left(x\right)=\cos x$（$-\dfrac\pi2<x<\dfrac\pi2$）的“$k$度点”，求自然数 $k$ 的值．\answerspace{19}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 设切点为 $\left(t,\mathrm e^t\right)$，由 $y'=\mathrm e^x$，切线方程为 $y-\mathrm e^t=\mathrm e^t\left(x-t\right)$．
+
+切线过点 $O$，当且仅当 $-\mathrm e^t=\mathrm e^t\left(0-t\right)$，即 $t=1$．
+
+\centerfigure{\FigHwxviibA}{曲线 $y=\mathrm e^x$ 与过点 $O$ 的切线}
+
+所以，过点 $O$ 的切线只有一条 $y=\mathrm ex$，点 $O$ 是函数 $y=\mathrm e^x$ 的“$1$度点”．
+
+\item 设切点为 $\left(t,\cos t\right)$，$-\dfrac\pi2<t<\dfrac\pi2$．
+
+由 $g'\left(x\right)=-\sin x$，切线方程为 $y-\cos t=-\sin t\,\left(x-t\right)$．
+
+切线过点 $B$，当且仅当 $\pi-\cos t=-\sin t\left(-\dfrac\pi2-t\right)$，即 $h\left(t\right)=0$，其中
+$$
+h\left(t\right)=\left(t+\frac\pi2\right)\sin t+\cos t-\pi .
+$$
+
+求导，得 $h'\left(t\right)=\left(t+\dfrac\pi2\right)\cos t$．
+
+在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 内 $h'\left(t\right)>0$，又 $h\left(t\right)$ 在 $\left[-\dfrac\pi2,\dfrac\pi2\right]$ 上连续，故 $h\left(t\right)$ 在该闭区间上严格增．
+
+所以在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 内 $h\left(t\right)<h\left(\dfrac\pi2\right)=\pi-\pi=0$．
+
+几何上，切点 $\left(t,\cos t\right)$ 处的切线与直线 $x=-\dfrac\pi2$ 交点的纵坐标为 $h\left(t\right)+\pi<\pi$，各条切线都从点 $B$ 的下方经过．
+
+\centerfigure{\FigHwxviibB}{曲线 $y=\cos x$ 的切线与点 $B$}
+
+所以方程 $h\left(t\right)=0$ 在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 内无解，过点 $B$ 不能作曲线的切线．
+
+因此，$k=0$．
+\end{parts}
+\end{solution}
+
+\section{单调性与极值}
+
+% 题源ID：HW17-MMS2-P03；类别：原题；
+% 精确路径：素材/2024二模/08-2024徐汇二模.pdf；题号：T8；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；原卷无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：极值与最值（由极值求参数后检验）．
+\difficulty{1}
+\begin{exercise}[2024徐汇二模·T8]
+已知函数 $y=x^3+2mx^2-nx+m$ 在 $x=1$ 处有极值 $0$，则 $m+n=$\blank[7em]{$-7$}．
+\end{exercise}
+\begin{solution}
+记 $f\left(x\right)=x^3+2mx^2-nx+m$，则 $f'\left(x\right)=3x^2+4mx-n$．
+
+可导函数在极值点处的导数为零，故
+$$
+f'\left(1\right)=3+4m-n=0,\qquad f\left(1\right)=1+3m-n=0 .
+$$
+
+两式相减，得 $m=-2$，从而 $n=-5$．
+
+检验：此时 $f'\left(x\right)=3x^2-8x+5=\left(x-1\right)\left(3x-5\right)$，$f'\left(x\right)$ 在 $x=1$ 左侧附近为正、右侧附近为负，$x=1$ 是极大值点，且 $f\left(1\right)=0$．
+
+\centerfigure{\FigHwxviibC}{$y=f\left(x\right)$ 在 $x=1$ 处的极值}
+
+因此，$m+n=-7$．
+\end{solution}
+
+% 题源ID：HW17-MMS2-P04；类别：原题；
+% 精确路径：素材/2025一模/07-2025徐汇一模.pdf；题号：T9；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；原卷无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：极值与最值（存在极值点）．
+\difficulty{2}
+\begin{exercise}[2024徐汇一模·T9]
+设 $a\in\R$，$f\left(x\right)=x^2+ax+\ln x$．若函数 $y=f\left(x\right)$ 存在两个不同的极值点，则 $a$ 的取值范围为\blank[7em]{$\left(-\infty,-2\sqrt2\right)$}．
+\end{exercise}
+\begin{solution}
+定义域为 $\left(0,+\infty\right)$，求导得
+$$
+f'\left(x\right)=2x+a+\frac1x=\frac{2x^2+ax+1}x ,
+$$
+$f'\left(x\right)$ 与 $q\left(x\right)=2x^2+ax+1$ 同号．
+
+$f\left(x\right)$ 有两个不同的极值点，当且仅当 $q\left(x\right)$ 在 $\left(0,+\infty\right)$ 内有两个不同的零点，且在每个零点两侧变号，即方程 $2x^2+ax+1=0$ 有两个不同的正根．
+
+由判别式与韦达定理，条件为
+$$
+\Delta=a^2-8>0,\qquad x_1+x_2=-\frac a2>0,\qquad x_1x_2=\frac12>0 ,
+$$
+解得 $a<-2\sqrt2$．
+
+此时 $f'\left(x\right)$ 在两根之间为负、两侧为正，两根分别为极大值点与极小值点．
+
+因此，$a$ 的取值范围为 $\left(-\infty,-2\sqrt2\right)$．
+\end{solution}
+
+% 题源ID：HW17-MMS2-P05；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学松江区一模卷20251204.pdf；题号：T21；原PDF页码：6；
+% 范围：取第（1）（2）问，略去第（3）问（数列不等式，第十八课）；“正常数a∈R”改为“其中a为正常数”，“试判断”改为“判断”；原卷无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：单调性、极值与最值．
+\difficulty{2}
+\begin{exercise}[2025松江一模·T21（1）（2）]
+已知函数 $y=x-1-a\ln x$，其中 $a$ 为正常数，记 $y=f\left(x\right)$．
+  \begin{parts}
+\item 当 $a=1$ 时，判断函数 $y=f\left(x\right)$ 在区间 $\left[1,+\infty\right)$ 上的单调性，并说明理由；\answerspace{5}
+\item 若函数 $g\left(x\right)=x^2-f\left(x\right)$ 既存在极小值也存在极大值，求实数 $a$ 的取值范围．\answerspace{11}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 当 $a=1$ 时，$f\left(x\right)=x-1-\ln x$，$f'\left(x\right)=1-\dfrac1x=\dfrac{x-1}x$．
+
+在 $\left[1,+\infty\right)$ 上 $f'\left(x\right)\geq0$，且 $f'\left(x\right)=0$ 只在 $x=1$ 处成立．
+
+所以，$f\left(x\right)$ 在 $\left[1,+\infty\right)$ 上严格增．
+
+\item $g\left(x\right)=x^2-x+1+a\ln x$，定义域为 $\left(0,+\infty\right)$，求导得
+$$
+g'\left(x\right)=2x-1+\frac ax=\frac{2x^2-x+a}x ,
+$$
+$g'\left(x\right)$ 与 $q\left(x\right)=2x^2-x+a$ 同号．
+
+$g\left(x\right)$ 既有极小值又有极大值，当且仅当 $q\left(x\right)$ 在 $\left(0,+\infty\right)$ 内有两个不同的零点．
+
+因为 $a>0$，两根之积 $\dfrac a2>0$，两根之和 $\dfrac12>0$，所以条件等价于判别式 $\Delta=1-8a>0$，即 $0<a<\dfrac18$．
+
+检验：当 $0<a<\dfrac18$ 时，设 $q\left(x\right)$ 的两个正根为 $x_1<x_2$，$g'\left(x\right)$ 在 $\left(0,x_1\right)$、$\left(x_2,+\infty\right)$ 内为正，在 $\left(x_1,x_2\right)$ 内为负，$x_1$ 为极大值点，$x_2$ 为极小值点．
+
+当 $a\geq\dfrac18$ 时，$q\left(x\right)\geq0$，$g\left(x\right)$ 严格增，没有极值．
+
+因此，$a$ 的取值范围是 $\left(0,\dfrac18\right)$．
+\end{parts}
+\end{solution}
+
+\section{零点与恒成立}
+
+% 题源ID：HW17-MMS2-P06；类别：改编；
+% 精确路径：素材/外省模考/2025学年第一学期-宁波市高考模拟考试.pdf；题号：T13；原PDF页码：3；
+% 范围：外省模考题，题面与设问不变，仅将填空占位符“▲”改为横线、统一符号；原卷无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：零点与恒成立（分离参数求零点个数）．
+\difficulty{2}
+\begin{exercise}[2025浙江省宁波市高考模拟考试·T13]
+已知函数 $f\left(x\right)=x\mathrm e^x-ax-a$ 有两个零点，则实数 $a$ 的取值范围是\blank[7em]{$\left(0,+\infty\right)$}．
+\end{exercise}
+\begin{solution}
+$f\left(-1\right)=-\dfrac1{\mathrm e}\neq0$．
+
+当 $x\neq-1$ 时，$f\left(x\right)=0$ 当且仅当 $a=h\left(x\right)$，其中 $h\left(x\right)=\dfrac{x\mathrm e^x}{x+1}$．
+
+所以 $f\left(x\right)$ 的零点个数等于直线 $y=a$ 与曲线 $y=h\left(x\right)$（$x\neq-1$）的公共点个数．
+
+求导，得
+$$
+h'\left(x\right)=\frac{\left(x+1\right)^2\mathrm e^x-x\mathrm e^x}{\left(x+1\right)^2}=\frac{\mathrm e^x\left(x^2+x+1\right)}{\left(x+1\right)^2}>0 ,
+$$
+所以 $h\left(x\right)$ 在 $\left(-\infty,-1\right)$ 与 $\left(-1,+\infty\right)$ 上分别严格增．
+
+在 $\left(-\infty,-1\right)$ 上，$x<0$，$x+1<0$，$h\left(x\right)>0$．
+
+又 $x\to-\infty$ 时 $x\mathrm e^x\to0$，$h\left(x\right)\to0$；$x\to-1^-$ 时 $h\left(x\right)\to+\infty$．
+
+故 $h\left(x\right)$ 在 $\left(-\infty,-1\right)$ 上的取值集合为 $\left(0,+\infty\right)$．
+
+在 $\left(-1,+\infty\right)$ 上，$x\to-1^+$ 时 $h\left(x\right)\to-\infty$，$x\to+\infty$ 时 $h\left(x\right)\to+\infty$，故取值集合为 $\R$，每个值恰取一次．
+
+\centerfigure{\FigHwxviibD}{函数 $h\left(x\right)$ 的图像与渐近线}
+
+所以当 $a>0$ 时，两段上各有一个公共点，$f\left(x\right)$ 有两个零点．
+
+当 $a\leq0$ 时，只在 $\left(-1,+\infty\right)$ 上有一个公共点，$f\left(x\right)$ 只有一个零点．
+
+因此，$a$ 的取值范围是 $\left(0,+\infty\right)$．
+\end{solution}
+
+\end{document}

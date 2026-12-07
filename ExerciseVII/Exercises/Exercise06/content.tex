@@ -1,0 +1,207 @@
+% !FRR editorial-standard: 2026-07
+\unit{06}
+\label{ex:06}
+
+研究两类当且仅当的证明，对应寒假讲义第四课的充分条件、必要条件与值域的包含：
+\begin{points}
+  \item 证明集合相等须证两个包含（定义~\ref{def:foundation:set-relations}），求值域、轨迹时，后一个包含须对给定的值构造原像；
+  \item 证明充要条件（定义~\ref{def:ev01:iff}）须证两个方向，条件中的任意可取特殊对象，结论中的存在须构造对象．
+\end{points}
+
+% 题源ID：EVII-06-E01；类别：原创；精确路径：Exercises/Exercise06/content.tex；题号：例1；范围：2026-11-11 第三轮重新设计，替换原例1（x/(x^2+1) 的值域）；以 x+√(1-x^2) 的值域示范两个包含，第二个包含解含根号的方程构造原像，按 t-x≥0 挑选平方后的根；2026-11-12 第六轮：证明首句写明值域记号的来源（定义 0.19），补 t≤0 的情形；教学功能：值域即集合相等，构造原像，平方变形的等价条件，支撑第2、5、6题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigVIExRange\end{minipage}}]
+%
+证明 $\left\{x+\sqrt{1-x^2}\mid x\in\left[-1,1\right]\right\}=\left[-1,\sqrt2\right]$．
+\end{example}
+\begin{analysis}
+左边包含于右边，即函数值不越出 $\left[-1,\sqrt2\right]$；右边包含于左边，须对每个 $t$ 解方程，构造原像．
+
+由算术平方根的定义（定义~\ref{def:foundation:nth-root}），$\sqrt{1-x^2}=t-x$ 当且仅当 $t-x\geq0$ 且 $1-x^2=\left(t-x\right)^2$；平方后的两根中可能有不满足 $t-x\geq0$ 的，如 $t=-1$ 时的 $x=0$，须加以挑选．
+\end{analysis}
+\begin{proof}
+左边是函数 $x\mapsto x+\sqrt{1-x^2}$（$x\in\left[-1,1\right]$）的值域（定义~\ref{def:foundation:function}），记为 $S$．任取 $x\in\left[-1,1\right]$，记 $u=\sqrt{1-x^2}\geq0$，$t=x+u$，则 $t\geq-1$．由 $\left(x-u\right)^2\geq0$ 得 $2xu\leq x^2+u^2=1$，$t^2=1+2xu\leq2$；$t>0$ 时由定理~\ref{thm:ev01:square-order}得 $t\leq\sqrt2$，$t\leq0$ 时 $t<\sqrt2$．所以 $S\subseteq\left[-1,\sqrt2\right]$．
+
+任取 $t\in\left[-1,\sqrt2\right]$，则 $t^2\leq2$，$x_0=\dfrac{t-\sqrt{2-t^2}}2$ 是方程 $2x^2-2tx+t^2-1=0$ 的根，且 $t-x_0=\dfrac{t+\sqrt{2-t^2}}2\geq0$（$t<0$ 时 $2-t^2\geq1\geq t^2$，由定理~\ref{thm:ev01:square-order}，$\sqrt{2-t^2}\geq-t$）．
+
+于是 $1-x_0^2=\left(t-x_0\right)^2\geq0$，$x_0\in\left[-1,1\right]$，$\sqrt{1-x_0^2}=t-x_0$，即 $t\in S$．因此 $S=\left[-1,\sqrt2\right]$．
+\end{proof}
+
+% 题源ID：EVII-06-E02；类别：原创；精确路径：Exercises/Exercise06/content.tex；题号：例2；范围：2026-11-11 第三轮重新设计，替换原例2（平方产生增根的解集恒等式）；递推数列 a_{n+1}=a_n^2+c 的两个充要条件，存在型条件构造不动点作首项，并写明命题 a_n=a_1、用数学归纳法逐项传递（2026-11-12 第五轮：写出归纳法要证的命题与两步，为第3题示范）；任意型条件取使增量最小的首项得必要性；教学功能：充要条件的两个方向，必要性中选取特殊对象、充分性中构造对象，支撑第1、3、4题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigVIExTangent\end{minipage}}]
+%
+设 $c\in\R$，数列 $\left\{a_n\right\}$ 满足 $a_{n+1}=a_n^2+c$（$n\in\N^*$）．证明：
+\begin{parts}
+  \item 存在 $a_1$，使 $\left\{a_n\right\}$ 是常数列，当且仅当 $c\leq\dfrac14$；
+  \item 对任意 $a_1$，都有 $a_{n+1}\geq a_n$（$n\in\N^*$），当且仅当 $c\geq\dfrac14$．
+\end{parts}
+\end{example}
+\begin{analysis}
+记 $h\left(x\right)=x^2-x+c=\left(x-\dfrac12\right)^2+c-\dfrac14$，则 $a_{n+1}-a_n=h\left(a_n\right)$．（1）的条件是存在命题，证充分性须构造首项：使 $a_2=a_1$ 的 $a_1$ 是方程 $h\left(x\right)=0$ 的根．每一项由前一项确定，用数学归纳法将 $a_2=a_1$ 传递到每一项．（2）的条件是任意命题，证必要性时首项可以选取，应取使 $h\left(a_1\right)$ 最小的 $a_1=\dfrac12$；取 $a_1=0$ 只能得到较弱的 $c\geq0$．
+\end{analysis}
+\begin{proof}
+\begin{parts}
+  \item 若 $\left\{a_n\right\}$ 是常数列，则 $h\left(a_1\right)=a_2-a_1=0$，$c-\dfrac14=-\left(a_1-\dfrac12\right)^2\leq0$．
+
+  反之，设 $c\leq\dfrac14$，取 $a_1=\dfrac12+\sqrt{\dfrac14-c}$，则 $h\left(a_1\right)=0$．用数学归纳法证明 $a_n=a_1$（$n\in\N^*$）：$n=1$ 时成立；若 $a_k=a_1$，则 $a_{k+1}=a_k+h\left(a_k\right)=a_1$．所以 $\left\{a_n\right\}$ 是常数列．
+  \item 取 $a_1=\dfrac12$，得 $c-\dfrac14=a_2-a_1\geq0$．反之，设 $c\geq\dfrac14$，则对任意 $a_1$ 及 $n\in\N^*$，$a_{n+1}-a_n=\left(a_n-\dfrac12\right)^2+c-\dfrac14\geq0$．
+\end{parts}
+\end{proof}
+% 题源ID：EVII-06-P01；类别：规范化整理；精确路径：课程LaTeX/上海高考数学合集/原卷/2017年上海高考数学试卷.pdf（第2页）；题号：T15；范围：将引号中的条件记为命题 $p$，问法相应改为 $p$ 的一个必要条件，其余不变；教学功能：必要条件即所对应的集合包含原集合，先化简条件再比较（讲义第四课板块一）．
+\difficulty{2}
+\begin{exercise}[2017上海高考·T15]
+已知 $a$、$b$、$c$ 为实常数，数列 $\left\{x_n\right\}$ 的通项 $x_n=an^2+bn+c$，$n\in\N^*$．记命题 $p$：存在 $k\in\N^*$，使得 $x_{100+k}$、$x_{200+k}$、$x_{300+k}$ 成等差数列．则 $p$ 的一个必要条件是\choice{$\mathrm A$}
+\begin{choices}(4)
+  \task $a\geq0$
+  \task $b\leq0$
+  \task $c=0$
+  \task $a-2b+c=0$
+\end{choices}
+\end{exercise}
+\begin{hint}
+先将三项成等差数列化为关于 $a$、$b$、$c$ 的条件，并判断它是否与 $k$ 有关；必要条件是由 $p$ 能推出的条件．
+\end{hint}
+\begin{solution}
+选 $\mathrm A$．对任意 $k\in\N^*$，
+$$
+  x_{100+k}+x_{300+k}-2x_{200+k}=a\left[\left(100+k\right)^2+\left(300+k\right)^2-2\left(200+k\right)^2\right]=20000a ,
+$$
+其中 $b$、$c$ 的项相互抵消．所以三项成等差数列当且仅当 $a=0$，与 $k$ 无关，$p$ 当且仅当 $a=0$．
+
+\begin{labelled}
+  \item[A：]$a=0$ 推出 $a\geq0$，故 $\mathrm A$ 是 $p$ 的必要条件．
+  \item[B、D：]取 $a=0$、$b=1$、$c=0$，$p$ 成立而 $b\leq0$、$a-2b+c=0$ 都不成立，二者都不是必要条件．
+  \item[C：]取 $a=0$、$b=0$、$c=1$，$p$ 成立而 $c=0$ 不成立，它不是必要条件．
+\end{labelled}
+\end{solution}
+
+% 题源ID：EVII-06-P02；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2011理.pdf（第2页）；题号：T13；范围：保留原题，仅统一符号和排版；教学功能：值域即集合相等，由一段上的值域经平移得到各段的值域，两个包含分别说明不多出、不遗漏（讲义第四课板块四）．
+\difficulty{2}
+\begin{exercise}[2011上海高考·T13]
+设 $g\left(x\right)$ 是定义在 $\R$ 上、以 $1$ 为周期的函数，若 $f\left(x\right)=x+g\left(x\right)$ 在 $\left[3,4\right]$ 上的值域为 $\left[-2,5\right]$，则 $f\left(x\right)$ 在区间 $\left[-10,10\right]$ 上的值域为\blank[5em]{$\left[-15,11\right]$}．
+\end{exercise}
+\begin{hint}
+比较 $f\left(x+k\right)$ 与 $f\left(x\right)$（$k\in\Z$）；将 $\left[-10,10\right]$ 分成若干个形如 $\left[3+k,4+k\right]$ 的区间，写出 $f$ 在每个区间上的值域；仿照例1分别证明两个包含，说明这些值域之并中的每个数都能取到．
+\end{hint}
+\begin{solution}
+由 $g\left(x+1\right)=g\left(x\right)$ 得 $g\left(x-1\right)=g\left(x\right)$，故对任意整数 $k$，$g\left(x+k\right)=g\left(x\right)$，从而 $f\left(x+k\right)=f\left(x\right)+k$．
+
+记 $I_k=\left[3+k,4+k\right]$．先证 $f$ 在 $I_k$ 上的值域为 $\left[k-2,k+5\right]$．若 $x\in I_k$，则 $x-k\in\left[3,4\right]$，$f\left(x\right)=f\left(x-k\right)+k\in\left[k-2,k+5\right]$．
+
+反之，若 $y\in\left[k-2,k+5\right]$，则 $y-k\in\left[-2,5\right]$，存在 $u\in\left[3,4\right]$ 使 $f\left(u\right)=y-k$，于是 $u+k\in I_k$ 且 $f\left(u+k\right)=y$．
+
+$\left[-10,10\right]=I_{-13}\cup I_{-12}\cup\cdots\cup I_6$，所以 $f$ 在 $\left[-10,10\right]$ 上的值域为 $\left[-15,-8\right]\cup\left[-14,-7\right]\cup\cdots\cup\left[4,11\right]$．相邻两个区间的左端点相差 $1$，而每个区间的长度为 $7$，它们首尾相接，并集为 $\left[-15,11\right]$．
+\end{solution}
+\begin{remark}
+求值域即证明集合相等：每个函数值都在 $\left[-15,11\right]$ 中，$\left[-15,11\right]$ 中每个数又都是函数值．第二个包含由 $\left[3,4\right]$ 上能取到的值整体平移得到，不需要知道 $g$ 的表达式．
+\end{remark}
+
+% 题源ID：EVII-06-P04；类别：原创；精确路径：Exercises/Exercise06/content.tex；题号：P04；范围：2026-11-12 第五轮改为引导式三问：(a) 由集合的定义证明定理的两个方向并对 p,q 与 q,p 应用，(b) 求两个开区间并证明 A⊆B 当且仅当 1≤a≤2（越界时在 A 中构造不属于 B 的数），(c) 由定理求充分不必要的范围；2026-11-12 第六轮：原 (a) 证明定理只是复述集合与条件的定义，与原 (c) 的应用合并为新 (b)，原 (b) 改为 (a)，共两问；教学功能：定理 6.1 充分条件与子集（T，thm:ev06:condition-subset），开区间的端点．
+\needlines{18}
+\begin{theorem}[充分条件与子集]\label{thm:ev06:condition-subset}%
+  设 $U$ 为非空集合，$p\left(x\right),q\left(x\right)$ 是关于 $x\in U$ 的条件，$A=\left\{x\in U\mid p\left(x\right)\right\}$，$B=\left\{x\in U\mid q\left(x\right)\right\}$．则 $p$ 是 $q$ 的充分条件（定义~\ref{def:ev01:conditions}）当且仅当 $A\subseteq B$；$p$ 与 $q$ 互为充要条件，当且仅当 $A=B$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev06:subset}%
+设 $a\in\R$，关于 $x\in\R$ 的条件 $p\left(x\right)\colon x^2-3x+2<0$，$q\left(x\right)\colon\left\lvert x-a\right\rvert<1$．
+
+\begin{parts}
+  \item
+  对本题的 $p,q$，求 $A=\left\{x\in\R\mid p\left(x\right)\right\}$ 与 $B=\left\{x\in\R\mid q\left(x\right)\right\}$，并证明 $A\subseteq B$ 当且仅当 $1\leq a\leq2$；其中 $a>2$ 或 $a<1$ 时，须在 $A$ 中构造一个不属于 $B$ 的数．
+  \answerspace{14}
+
+  \needlines{18}
+  \item
+  由定义~\ref{def:ev01:iff}，定理~\ref{thm:ev06:condition-subset}中 $p$ 是 $q$ 的充分条件即 $\forall x\in U,\ p\left(x\right)\Rightarrow q\left(x\right)$．由集合 $A,B$ 的定义证明它与 $A\subseteq B$ 可以互相推出，再对 $p,q$ 与 $q,p$ 分别应用这一结论，证明定理~\ref{thm:ev06:condition-subset}．然后对本题的 $p,q$，求全部实数 $a$，使 $p$ 是 $q$ 的充分条件，但不是 $q$ 的必要条件．
+  \answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $A$ 由因式分解后两个因式的符号确定，$B$ 由绝对值的定义确定；$a>2$ 时在 $A$ 中靠近 $1$ 处取数，$a<1$ 时在 $A$ 中靠近 $2$ 处取数，须检查开区间的端点是否取到．
+  \item 定理的两个方向分别任取 $x\in A$ 与任取 $x\in U$；$p$ 与 $q$ 互为充要条件，即 $p$ 是 $q$ 的充分条件且 $q$ 是 $p$ 的充分条件．再由定理将所求条件写成 $A$ 与 $B$ 的包含关系；对第（1）问得到的每个 $a$，在 $B$ 中找一个不属于 $A$ 的数．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item $x^2-3x+2=\left(x-1\right)\left(x-2\right)$，且 $x-1>x-2$，故它小于 $0$ 当且仅当 $x-1>0>x-2$，$A=\left(1,2\right)$．由绝对值的定义（定义~\ref{def:ev01:absolute}）按 $x-a$ 的符号讨论，$\left\lvert x-a\right\rvert<1$ 当且仅当 $a-1<x<a+1$，$B=\left(a-1,a+1\right)$．
+  \begin{branches}
+    \item[$1\leq a\leq2$ 时：]任取 $x\in\left(1,2\right)$，则 $a-1\leq1<x<2\leq a+1$，$x\in B$，故 $A\subseteq B$．
+    \item[$a>2$ 时：]记 $t=\min\left\{a-1,2\right\}>1$，取 $x=\dfrac{1+t}2$，则 $1<x<t$，故 $x\in A$ 而 $x<a-1$，$x\notin B$．
+    \item[$a<1$ 时：]记 $t=\max\left\{a+1,1\right\}<2$，取 $x=\dfrac{t+2}2$，则 $t<x<2$，故 $x\in A$ 而 $x>a+1$，$x\notin B$．
+  \end{branches}
+  所以 $A\subseteq B$ 当且仅当 $1\leq a\leq2$．
+  \item 定理：设 $\forall x\in U,\ p\left(x\right)\Rightarrow q\left(x\right)$．任取 $x\in A$，则 $p\left(x\right)$ 成立，故 $q\left(x\right)$ 成立，$x\in B$．所以 $A\subseteq B$．反之，设 $A\subseteq B$．任取 $x\in U$，若 $p\left(x\right)$ 成立，则 $x\in A\subseteq B$，$q\left(x\right)$ 成立．所以 $p$ 是 $q$ 的充分条件．
+
+  $p$ 与 $q$ 互为充要条件，即 $p$ 是 $q$ 的充分条件且 $q$ 是 $p$ 的充分条件．对 $p,q$ 与 $q,p$ 分别应用已证结论，这当且仅当 $A\subseteq B$ 且 $B\subseteq A$，即 $A=B$．定理得证．
+
+  应用：取 $U=\R$．由定理~\ref{thm:ev06:condition-subset}，$p$ 是 $q$ 的充分条件当且仅当 $A\subseteq B$，由第（1）问，即 $1\leq a\leq2$；$p$ 不是 $q$ 的必要条件即 $q$ 不是 $p$ 的充分条件，当且仅当 $B\not\subseteq A$．设 $1\leq a\leq2$，按 $a$ 的范围在 $B$ 中取不属于 $A$ 的数：
+  \begin{branches}
+    \item[$a\geq\dfrac32$ 时：]取 $x=a+\dfrac12$，则 $x\in B$，而 $x\geq2$，$x\notin A$；
+    \item[$a<\dfrac32$ 时：]取 $x=a-\dfrac12$，则 $x\in B$，而 $x<1$，$x\notin A$．
+  \end{branches}
+  故 $B\not\subseteq A$ 总成立．所求范围为 $\left[1,2\right]$．
+\end{parts}
+\end{proof}
+\begin{remark}
+$a=1$ 时 $B=\left(0,2\right)$，$a=2$ 时 $B=\left(1,3\right)$，都包含 $\left(1,2\right)$：开区间的端点不属于该区间，所以包含的条件中允许 $a-1=1$、$a+1=2$．条件中的不等号能否取等，须回到端点是否属于相应集合来判断．
+\end{remark}
+
+% 题源ID：EVII-06-P06；类别：原创；精确路径：Exercises/Exercise06/content.tex；题号：P06；范围：弦中点轨迹的两个包含，题干给出所求集合 T；2026-11-12 第五轮改为引导式三问：(a) 由给定的数量积等式得 ON⊥NM 及方程，(b) 由 A≠B 得 |ON|<1 即 x<1/2，(c) 对 T 中的点构造弦，证明另一个包含；2026-11-12 第六轮：圆的记法改为 圆 O：x^2+y^2=1（\colon 只用于映射与条件名）；教学功能：轨迹即集合相等，不遗漏与不多余都须证明，切线位置不在轨迹内．
+\needlines{19}
+\difficulty{3}
+\begin{exercise}[][][{\begin{minipage}[t]{4.0cm}\EVFigIIChord\end{minipage}}]
+\label{task:ev06:locus}%
+%
+在平面直角坐标系中，圆 $O$：$x^2+y^2=1$，点 $M\left(2,0\right)$．经过 $M$ 的直线与圆 $O$ 交于不同两点 $A,B$，点 $N$ 为弦 $AB$ 的中点\mbox{（如图~\ref{fig:ev06:chord}）}．记 $T=\left\{\left(x,y\right)\mathrel{}\middle|\mathrel{} x^2+y^2=2x,\ x<\dfrac12\right\}$．
+
+
+\begin{parts}
+  \item
+  由 $\left(\overrightarrow{OA}-\overrightarrow{OB}\right)\cdot\left(\overrightarrow{OA}+\overrightarrow{OB}\right)=0$ 证明 $\overrightarrow{ON}\cdot\overrightarrow{NM}=0$，并由此证明点 $N$ 的坐标 $\left(x,y\right)$ 满足 $x^2+y^2=2x$．
+  \answerspace{19}
+
+  \needlines{12}
+  \item
+  由 $A\neq B$ 证明 $\left\lvert\overrightarrow{ON}\right\rvert<1$，从而点 $N$ 的横坐标小于 $\dfrac12$，$N\in T$．
+  \answerspace{13}
+
+  \needlines{15}
+  \item
+  证明：$T$ 中每个点都是某条这样的弦的中点，从而所有这样的点 $N$ 组成的集合为 $T$．
+  \answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 先说明题中的等式成立，并用 $\overrightarrow{OA}+\overrightarrow{OB}=2\overrightarrow{ON}$ 改写它；$\overrightarrow{NM}$ 与 $\overrightarrow{BA}$ 共线，再写成坐标．
+  \item 用 $\overrightarrow{OA}\cdot\overrightarrow{OB}$ 分别表示 $\left\lvert\overrightarrow{OA}-\overrightarrow{OB}\right\rvert^2$ 与 $\left\lvert\overrightarrow{ON}\right\rvert^2$；再结合第（1）问的方程．
+  \item 对 $T$ 中给定的点 $N$，考虑直线 $MN$ 上的点 $P$，$\overrightarrow{OP}=\overrightarrow{ON}+t\overrightarrow{NM}$，求它在圆上时 $t$ 的值．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由 $\left\lvert\overrightarrow{OA}\right\rvert=\left\lvert\overrightarrow{OB}\right\rvert=1$ 及向量的运算与数量积（定义~\ref{def:vector:addition}、定义~\ref{def:vector:dot-product}；数量积的运算律与坐标表示为高中已知），$\left(\overrightarrow{OA}-\overrightarrow{OB}\right)\cdot\left(\overrightarrow{OA}+\overrightarrow{OB}\right)=\left\lvert\overrightarrow{OA}\right\rvert^2-\left\lvert\overrightarrow{OB}\right\rvert^2=0$．
+
+  $N$ 是 $AB$ 的中点（定义~\ref{def:vector:segment-division}），$\overrightarrow{OA}+\overrightarrow{OB}=2\overrightarrow{ON}$，即 $\overrightarrow{BA}\cdot\overrightarrow{ON}=0$．点 $M,N$ 都在直线 $AB$ 上，且 $A\neq B$，故存在实数 $\lambda$ 使 $\overrightarrow{NM}=\lambda\overrightarrow{BA}$，从而 $\overrightarrow{ON}\cdot\overrightarrow{NM}=0$．
+
+  设 $N\left(x,y\right)$，则 $\overrightarrow{ON}=\left(x,y\right)$，$\overrightarrow{NM}=\left(2-x,-y\right)$，于是 $\left(2-x\right)x-y^2=0$，即 $x^2+y^2=2x$．
+  \item $\left\lvert\overrightarrow{OA}-\overrightarrow{OB}\right\rvert^2=2-2\overrightarrow{OA}\cdot\overrightarrow{OB}$，由 $A\neq B$，它大于 $0$，故 $\overrightarrow{OA}\cdot\overrightarrow{OB}<1$．于是
+  $$
+    \left\lvert\overrightarrow{ON}\right\rvert^2=\dfrac{\left\lvert\overrightarrow{OA}+\overrightarrow{OB}\right\rvert^2}4=\dfrac{2+2\overrightarrow{OA}\cdot\overrightarrow{OB}}{4}<1 .
+  $$
+  由第（1）问，$x^2+y^2=2x$，即 $2x=\left\lvert\overrightarrow{ON}\right\rvert^2<1$，$x<\dfrac12$．所以 $N\in T$．
+  \item 任取 $N\left(x_0,y_0\right)\in T$，则 $\left\lvert\overrightarrow{ON}\right\rvert^2=2x_0<1$，且 $N\neq M$．记 $\overrightarrow{d}=\overrightarrow{NM}\neq\overrightarrow{0}$，则 $\overrightarrow{ON}\cdot\overrightarrow{d}=2x_0-\left(x_0^2+y_0^2\right)=0$．
+
+  直线 $MN$ 上的点 $P$ 满足 $\overrightarrow{OP}=\overrightarrow{ON}+t\overrightarrow{d}$，$t\in\R$，且 $\left\lvert\overrightarrow{OP}\right\rvert^2=\left\lvert\overrightarrow{ON}\right\rvert^2+t^2\left\lvert\overrightarrow{d}\right\rvert^2$．令其等于 $1$，得两个不同的实数 $t=\pm t_0$，其中 $t_0=\dfrac{\sqrt{1-2x_0}}{\left\lvert\overrightarrow{d}\right\rvert}>0$．
+
+  对应的两点 $A,B$ 在圆 $O$ 上，直线 $AB$ 经过 $M$（$t=1$），且 $\overrightarrow{OA}+\overrightarrow{OB}=2\overrightarrow{ON}$，即 $N$ 是 $AB$ 的中点．
+
+  结合第（1）、（2）问，所求集合为 $T$，即以 $\left(1,0\right)$ 为圆心、$1$ 为半径的圆上横坐标小于 $\dfrac12$ 的部分．
+\end{parts}
+\end{proof}
+\begin{remark}
+三问正是曲线的方程与方程的曲线（定义~\ref{def:analytic:curve-equation}）中当且仅当的两个方向：第（1）、（2）问说明 $T$ 没有遗漏中点，第（3）问说明 $T$ 没有多余的点，与例1的两个包含同理．圆上横坐标为 $\dfrac12$ 的两点对应切线，切线与圆只有一个公共点（定义~\ref{def:analytic:circle}），不形成弦，故不在所求集合内．
+\end{remark}
+
+\answertable

@@ -1,0 +1,814 @@
+% 第十四课 解析几何中的设点法（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+% 本课的方法直接设出点的坐标或参数，不以两根之和与积整体代换；可用韦达定理的题目，在点评中比较两种做法。
+
+\maketitle
+
+\section{曲线上点的设法}
+
+\begin{conclusion}[曲线上点的设法]\label{c14:set}
+\begin{points}
+\item \term{坐标设法}：点 $P\left(x_0,y_0\right)$ 在椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 上时，$y_0^2=b^2\left(1-\dfrac{x_0^2}{a^2}\right)$，$-a\leq x_0\leq a$．
+\item \term{参数设法}：椭圆上的点可设为 $\left(a\cos\theta,b\sin\theta\right)$（$0\leq\theta<2\pi$）；抛物线 $y^2=2px$ 上的点可设为 $\left(\dfrac{y_0^2}{2p},y_0\right)$，抛物线 $x^2=2py$ 上的点可设为 $\left(x_0,\dfrac{x_0^2}{2p}\right)$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[抛物线上两点的弦]\label{c14:chord}
+设 $A\left(\dfrac{y_1^2}{2p},y_1\right)$、$B\left(\dfrac{y_2^2}{2p},y_2\right)$ 是抛物线 $y^2=2px$ 上的不同两点，则直线 $AB$ 的方程为 $2px-\left(y_1+y_2\right)y+y_1y_2=0$；$y_1+y_2\neq0$ 时，$AB$ 的斜率为 $\dfrac{2p}{y_1+y_2}$．
+\end{conclusion}
+
+\begin{derivation}
+以 $A$ 的坐标代入 $2px-\left(y_1+y_2\right)y+y_1y_2$，得 $y_1^2-y_1^2-y_1y_2+y_1y_2=0$；该式关于 $y_1$、$y_2$ 对称，$B$ 的坐标也满足方程，两点确定一条直线，故弦所在直线为 $2px-\left(y_1+y_2\right)y+y_1y_2=0$．
+
+由斜率公式及平方差公式，$k_{AB}=\dfrac{y_2-y_1}{\frac{y_2^2-y_1^2}{2p}}=\dfrac{2p}{y_1+y_2}$．
+\end{derivation}
+
+\begin{explanation}
+按所求量选择设法：所求量只含一个动点时，坐标设法以曲线方程消去 $y_0^2$，化为 $x_0$ 的函数，范围由 $x_0\in\left[-a,a\right]$ 确定（例 1）；两个动点满足斜率关系（如 $k_{OP}k_{OQ}=-\dfrac{b^2}{a^2}$）时，参数设法将条件化为 $\cos\left(\alpha-\beta\right)=0$，两个参数相差 $\dfrac\pi2$ 的奇数倍（例 2）．
+
+抛物线上的点用纵坐标设出，两点的弦由结论~\ref{c14:chord}写出，不必联立直线与抛物线的方程；弦过定点的条件化为 $y_1y_2$ 与 $y_1+y_2$ 的一次关系（例 4）．
+\end{explanation}
+
+\begin{attention}
+坐标设法消去 $y_0$ 后须写出 $x_0$ 的范围 $\left[-a,a\right]$，最值可能在端点处取得；用另一个点的坐标表示一个点后，代入曲线方程得到的是该点在曲线上的条件，存在性化为方程有实数解（例 3 中由 $A$ 是 $PB$ 的中点写出 $B$，代入抛物线后，关于 $a$ 的方程的判别式恒为正）．
+\end{attention}
+
+\importance{2}
+% 题源ID：L14-MMS2-E01；类别：原题；精确路径：素材/2025一模/02-2025松江一模.pdf；题号：T10；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025松江一模·T10][36mm]
+已知点 $P$ 为椭圆 $\dfrac{x^2}4+\dfrac{y^2}3=1$ 上任意一点，$EF$ 为圆 $N\colon\left(x-1\right)^2+y^2=4$ 的任意一条直径，则 $\overrightarrow{PE}\cdot\overrightarrow{PF}$ 的取值范围是\blank{$\left[-3,5\right]$}．
+\end{example}
+
+\begin{solution}
+圆心 $N\left(1,0\right)$，半径为 $2$，$\overrightarrow{NF}=-\overrightarrow{NE}$，$\left\lvert\overrightarrow{NE}\right\rvert=2$．
+
+由向量的线性运算与数量积的运算律，
+$$
+\overrightarrow{PE}\cdot\overrightarrow{PF}=\left(\overrightarrow{PN}+\overrightarrow{NE}\right)\cdot\left(\overrightarrow{PN}-\overrightarrow{NE}\right)=\left\lvert PN\right\rvert^2-4 .
+$$
+
+\centerfigure{\FigLxivDiameterDot}{$\overrightarrow{PE}\cdot\overrightarrow{PF}=\left\lvert PN\right\rvert^2-4$，与直径 $EF$ 的位置无关}
+设 $P\left(x_0,y_0\right)$．
+
+\method{解法一（坐标设法）}由\mbox{结论~\ref{c14:set}（1）}，$y_0^2=3-\dfrac34x_0^2$，$-2\leq x_0\leq2$．
+
+由两点间距离公式，
+$$
+\left\lvert PN\right\rvert^2=\left(x_0-1\right)^2+3-\frac34x_0^2=\frac{x_0^2}4-2x_0+4=\left(2-\frac{x_0}2\right)^2 ,
+$$
+故 $\left\lvert PN\right\rvert=2-\dfrac{x_0}2\in\left[1,3\right]$，两端分别在 $x_0=2$、$x_0=-2$ 时取到．
+
+\result{所以 $\overrightarrow{PE}\cdot\overrightarrow{PF}=\left\lvert PN\right\rvert^2-4\in\left[-3,5\right]$．}
+
+\method{解法二（参数设法）}由\mbox{结论~\ref{c14:set}（2）}，设 $P\left(2\cos\theta,\sqrt3\sin\theta\right)$，则 $\left\lvert PN\right\rvert^2=\left(2\cos\theta-1\right)^2+3\sin^2\theta=\left(2-\cos\theta\right)^2$，$\left\lvert PN\right\rvert=2-\cos\theta\in\left[1,3\right]$．
+
+\result{所以 $\overrightarrow{PE}\cdot\overrightarrow{PF}=\left\lvert PN\right\rvert^2-4\in\left[-3,5\right]$．}
+\end{solution}
+
+\begin{remark}
+$N$ 是椭圆的右焦点，$\left\lvert PN\right\rvert=2-\dfrac{x_0}2$ 是焦半径公式；坐标设法消去 $y_0$ 后保留 $x_0\in\left[-2,2\right]$，最值在长轴的端点处取得．
+\end{remark}
+
+\importance{3}
+% 题源ID：L14-MMS2-E02；类别：规范化整理；精确路径：素材/2022二模/1443-杨浦区高三二模（2022.06）.pdf；题号：T20；范围：取原第（2）问，直接给出由原第（1）问条件（右焦点 F(2√3,0)，长轴长 8）确定的椭圆方程，删去原第（1）（3）问（沿用原第十三课 MMS2 例 9）．
+\begin{example}[2022杨浦二模·T20（2）][56mm]
+已知椭圆 $\Gamma\colon\dfrac{x^2}{16}+\dfrac{y^2}4=1$，$O$ 为坐标原点，$P$、$Q$ 是 $\Gamma$ 上的两点，直线 $OP$、$OQ$ 的斜率满足 $k_{OP}\cdot k_{OQ}=-\dfrac14$．求证：$\left\lvert OP\right\rvert^2+\left\lvert OQ\right\rvert^2$ 为定值，并求出这个定值．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$P$、$Q$ 都在椭圆上，条件只有斜率之积 $k_{OP}k_{OQ}=-\frac14=-\frac{b^2}{a^2}$}{以一个参数同时表示 $P$、$Q$，所求化为该参数的式子，再证明它与参数无关．}
+
+\map{设法\from\paths{\ok{参数设法：$P\left(4\cos\alpha,2\sin\alpha\right)$}\so$\cos\left(\alpha-\beta\right)=0$\\[2pt]\ok{斜率设法：$k_{OP}=k$，$k_{OQ}=-\frac1{4k}$}\so{}代换 $k$\\\no{坐标设法}{四个变量，条件难以消元}}}
+\end{thinkmap}
+
+\begin{solution}
+由 $k_{OP}\cdot k_{OQ}=-\dfrac14$，两条直线的斜率都存在且不为零．
+
+\method{解法一（参数设法）}由\mbox{结论~\ref{c14:set}（2）}，设 $P\left(4\cos\alpha,2\sin\alpha\right)$，$Q\left(4\cos\beta,2\sin\beta\right)$．
+
+由
+$$
+k_{OP}k_{OQ}=\frac{2\sin\alpha\cdot2\sin\beta}{4\cos\alpha\cdot4\cos\beta}=-\frac14 ,
+$$
+得 $\cos\alpha\cos\beta+\sin\alpha\sin\beta=0$，即 $\cos\left(\alpha-\beta\right)=0$，$\beta=\alpha+\dfrac\pi2+j\pi$（$j\in\Z$）．
+
+由诱导公式，$\cos^2\beta=\sin^2\alpha$，$\sin^2\beta=\cos^2\alpha$，所以
+$$
+\left\lvert OP\right\rvert^2+\left\lvert OQ\right\rvert^2=16\left(\cos^2\alpha+\cos^2\beta\right)+4\left(\sin^2\alpha+\sin^2\beta\right)=16+4=20 .
+$$
+
+\result{所以 $\left\lvert OP\right\rvert^2+\left\lvert OQ\right\rvert^2$ 为定值 $20$．}
+
+\method{解法二（斜率设法）}设 $k_{OP}=k$，则 $k_{OQ}=-\dfrac1{4k}$．
+
+将 $y=kx$ 代入 $x^2+4y^2=16$，得 $x_P^2=\dfrac{16}{1+4k^2}$，由两点间距离公式，$\left\lvert OP\right\rvert^2=\left(1+k^2\right)x_P^2=\dfrac{16\left(1+k^2\right)}{1+4k^2}$．
+
+以 $-\dfrac1{4k}$ 代换 $k$，得 $\left\lvert OQ\right\rvert^2=\dfrac{4\left(16k^2+1\right)}{4k^2+1}$．
+
+所以 $\left\lvert OP\right\rvert^2+\left\lvert OQ\right\rvert^2=\dfrac{20\left(4k^2+1\right)}{4k^2+1}=20$．
+
+\result{所以 $\left\lvert OP\right\rvert^2+\left\lvert OQ\right\rvert^2$ 为定值 $20$．}
+
+\centerfigure{\FigLxivEccentric}{$P$、$Q$ 的参数 $\alpha$、$\beta$ 相差 $\frac\pi2$ 的奇数倍，$\angle P'OQ'=90^\circ$}
+\end{solution}
+
+\begin{remark}
+参数 $\alpha$ 是图中 $P'$ 的方向角，并非 $OP$ 的倾斜角．
+
+一般地，椭圆上的点满足 $k_{OP}k_{OQ}=-\dfrac{b^2}{a^2}$ 时，$\left\lvert OP\right\rvert^2+\left\lvert OQ\right\rvert^2=a^2+b^2$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L14-MMS2-E03；类别：原题；精确路径：素材/2021二模/087-2021ÇàĈÖĥŝÄ£.pdf（2021青浦二模）；题号：T15；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2021青浦二模·T15][36mm]
+点 $P$ 在直线 $l\colon y=x-1$ 上，若存在过点 $P$ 的直线交抛物线 $y=x^2$ 于 $A$、$B$ 两点，且 $\left\lvert PA\right\rvert=\left\lvert AB\right\rvert$，则称点 $P$ 为“友善点”，那么下列结论中正确的是\choice{$\mathrm A$}
+\begin{choices}(1)
+\task 直线 $l$ 上的所有点都是“友善点”
+\task 直线 $l$ 上仅有有限个点是“友善点”
+\task 直线 $l$ 上的所有点都不是“友善点”
+\task 直线 $l$ 上有无穷多个点（不是所有的点）是“友善点”
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{要判断 $P\left(t,t-1\right)$ 是否为“友善点”}\from{}存在抛物线上的 $A$，使 $A$ 为 $PB$ 的中点（$P$ 不在抛物线上）}
+
+\map{\goal{$A$ 的存在性}\from\paths{\ok{设点法：设 $A\left(a,a^2\right)$，以 $A$ 表示 $B$}\so$2a^2-4ta+t^2+t-1=0$ 有实根\\\no{设直线联立}{中点条件 $x_B-t=2\left(x_A-t\right)$ 为非对称式}}}
+\end{thinkmap}
+
+\begin{solution}
+由 $x^2-\left(x-1\right)=\left(x-\dfrac12\right)^2+\dfrac34>0$，直线 $l$ 上的点都不在抛物线上，故 $P$ 与 $A$、$B$ 都不重合．
+
+$P$、$A$、$B$ 共线且 $\left\lvert PA\right\rvert=\left\lvert AB\right\rvert$：若 $P$ 在线段 $AB$ 上，则 $\left\lvert PA\right\rvert<\left\lvert AB\right\rvert$；若 $B$ 在线段 $PA$ 上，则 $\left\lvert AB\right\rvert<\left\lvert PA\right\rvert$．
+
+所以 $A$ 是线段 $PB$ 的中点．
+
+设 $P\left(t,t-1\right)$，$A\left(a,a^2\right)$，由中点坐标公式，$B\left(2a-t,2a^2-t+1\right)$．
+
+$B$ 在抛物线上，当且仅当 $2a^2-t+1=\left(2a-t\right)^2$，即
+$$
+2a^2-4ta+t^2+t-1=0 .
+$$
+关于 $a$ 的判别式 $\Delta=16t^2-8\left(t^2+t-1\right)=8\left(t^2-t+1\right)>0$，故对任意实数 $t$，存在实数 $a$ 满足上式．
+
+此时 $B\neq A$（否则 $P=A$），直线 $PB$ 与抛物线交于 $A$、$B$ 两点且 $\left\lvert PA\right\rvert=\left\lvert AB\right\rvert$．
+
+\result{所以直线 $l$ 上的所有点都是“友善点”，选 $\mathrm A$．}
+
+\centerfigure{\FigLxivFriendly}{$P\left(0,-1\right)$ 时 $A\left(\frac{\sqrt2}2,\frac12\right)$ 是线段 $PB$ 的中点}
+\end{solution}
+
+\begin{remark}
+代入的步骤与相关点法相同：$B$ 随 $A$ 运动，用 $A$ 的坐标表示 $B$ 的坐标．
+\end{remark}
+
+\importance{3}
+% 题源ID：L14-MMS2-E04；类别：规范化整理；精确路径：素材/2021二模/072-2021松江二模.pdf；题号：T20；范围：取原第（3）问，删去原第（1）（2）问及与本问无关的焦点 F（沿用原第十三课 MMS2 例 8，解析改为抛物线上两点的弦方程）．
+\begin{example}[2021松江二模·T20（3）][66mm]
+已知抛物线 $\Gamma\colon y^2=4x$，直线 $l$ 经过点 $M\left(8,-4\right)$，且与 $\Gamma$ 交于不同的两点 $A$、$B$．抛物线 $\Gamma$ 上是否存在定点 $N$，使得以线段 $AB$ 为直径的圆恒过点 $N$？若存在，求出点 $N$ 的坐标；若不存在，说明理由．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $N$ 在抛物线上，可设 $N\left(\frac{n^2}4,n\right)$；圆过 $N$ 化为 $\overrightarrow{NA}\cdot\overrightarrow{NB}=0$ 对过 $M$ 的一切弦成立．
+\xtry 设 $l\colon x=t\left(y+4\right)+8$，由韦达定理将 $\overrightarrow{NA}\cdot\overrightarrow{NB}$ 表示为 $t$、$n$ 的式子，令它对一切 $t$ 为零．
+\xstuck $\overrightarrow{NA}\cdot\overrightarrow{NB}$ 中横坐标之差是 $\frac{y_i^2-n^2}4$，展开后含 $y_1^2y_2^2$ 等高次项，按 $t$ 整理系数繁．
+\xturn 抛物线上两点横坐标之差含因式 $y_i-n$：$\overrightarrow{NA}\cdot\overrightarrow{NB}=\left(y_1-n\right)\left(y_2-n\right)\left[\frac{\left(y_1+n\right)\left(y_2+n\right)}{16}+1\right]$，方括号内只含 $y_1+y_2$、$y_1y_2$；$AB$ 过 $M$ 由弦方程化为 $y_1y_2+4\left(y_1+y_2\right)+32=0$．
+\xpath \map{$n$\from\paths{\ok{两式相减，$\left(n-4\right)\left(y_1+y_2+n+4\right)=0$ 对无穷多个 $y_1+y_2$ 成立}（解法一）\\[2pt]\ok{先特殊后一般：$x=8$、过 $O$ 的弦定出 $N\left(4,4\right)$，再一般证明}（解法二）}}
+\xcheck $N$ 是 $A$、$B$ 之一时 $\left(y_1-n\right)\left(y_2-n\right)=0$，$N$ 为直径的端点，圆也过 $N$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $A\left(\dfrac{y_1^2}4,y_1\right)$，$B\left(\dfrac{y_2^2}4,y_2\right)$，$y_1\neq y_2$．
+
+由结论~\ref{c14:chord}（$p=2$），直线 $AB$ 的方程为 $4x-\left(y_1+y_2\right)y+y_1y_2=0$，$AB$ 过 $M\left(8,-4\right)$，得
+$$
+y_1y_2+4\left(y_1+y_2\right)+32=0 .
+$$
+过 $M$ 的直线中，$y=-4$ 与 $\Gamma$ 只有一个交点，其余直线与 $\Gamma$ 交于两点时 $y_1+y_2$ 取无穷多个值．
+
+设 $N\left(\dfrac{n^2}4,n\right)$．
+
+由 $\dfrac{y_i^2}4-\dfrac{n^2}4=\dfrac{\left(y_i-n\right)\left(y_i+n\right)}4$ 及数量积的坐标公式，
+$$
+\overrightarrow{NA}\cdot\overrightarrow{NB}=\left(y_1-n\right)\left(y_2-n\right)\left[\frac{\left(y_1+n\right)\left(y_2+n\right)}{16}+1\right] .
+$$
+
+\method{解法一（恒成立求定点）}$N$ 不是 $A$、$B$ 之一时，$\left(y_1-n\right)\left(y_2-n\right)\neq0$，以 $AB$ 为直径的圆过 $N$ 当且仅当 $\overrightarrow{NA}\cdot\overrightarrow{NB}=0$，即 $y_1y_2+n\left(y_1+y_2\right)+n^2+16=0$．
+
+与 $y_1y_2+4\left(y_1+y_2\right)+32=0$ 相减，得
+$$
+\left(n-4\right)\left(y_1+y_2\right)+n^2-16=0,\qquad\text{即}\qquad\left(n-4\right)\left(y_1+y_2+n+4\right)=0 .
+$$
+它对无穷多个 $y_1+y_2$ 成立，当且仅当 $n=4$．
+
+$N$ 是 $A$、$B$ 之一时，$N$ 是直径的端点，圆也过 $N$．
+
+\result{所以存在定点 $N\left(4,4\right)$，使得以线段 $AB$ 为直径的圆恒过点 $N$．}
+
+\method{解法二（先特殊后一般）}$l\colon x=8$ 时，以 $AB$ 为直径的圆为 $\left(x-8\right)^2+y^2=32$，与 $y^2=4x$ 联立得 $x^2-12x+32=0$，圆与抛物线的公共点为 $A$、$B$ 及 $\left(4,\pm4\right)$．
+
+$l$ 过 $O$ 时，$y_1=0$，$y_2=-8$，$\left(y_1+n\right)\left(y_2+n\right)+16=\left(n-4\right)^2$，候选点中只有 $N\left(4,4\right)$ 在圆上．
+
+对一般的直线，由 $y_1y_2+4\left(y_1+y_2\right)+32=0$，得 $\left(y_1+4\right)\left(y_2+4\right)=-16$，故 $\overrightarrow{NA}\cdot\overrightarrow{NB}=\left(y_1-4\right)\left(y_2-4\right)\left(-1+1\right)=0$．
+
+\result{所以存在定点 $N\left(4,4\right)$，使得以线段 $AB$ 为直径的圆恒过点 $N$．}
+
+\centerfigure{\FigLxivCircleN}{$l\colon x=8$ 时，以 $AB$ 为直径的圆过 $N\left(4,4\right)$}
+\end{solution}
+
+\begin{remark}
+弦过 $M$ 的条件 $y_1y_2+4\left(y_1+y_2\right)+32=0$ 与设 $l\colon x=t\left(y+4\right)+8$ 后由韦达定理得到的 $y_1+y_2=4t$，$y_1y_2=-16t-32$ 等价．
+
+提取因式 $\left(y_1-n\right)\left(y_2-n\right)$ 的依据是抛物线上两点横坐标之差可分解为纵坐标之差与纵坐标之和的乘积．
+\end{remark}
+
+\section{已知一个交点求另一个交点}
+
+\begin{conclusion}[求另一个交点]\label{c14:second}
+\begin{points}
+\item 直线过曲线上的已知点 $A\left(x_1,y_1\right)$：将直线方程代入曲线方程，所得方程有根 $x_1$，左边含因式 $x-x_1$，约去后由一次方程求出另一个交点．
+\item 直线过不在曲线上的点 $P$ 与曲线上的点 $A$：设另一个交点 $C$ 满足 $\overrightarrow{PC}=\lambda\overrightarrow{PA}$，以 $C$ 的坐标代入曲线方程，利用 $A$ 在曲线上化简，所得关于 $\lambda$ 的方程有根 $\lambda=1$，约去因式 $\lambda-1$ 后求出 $\lambda$．
+\item 两条直线的斜率满足 $k'=-k$、$\dfrac1k$ 或 $-\dfrac1k$ 等关系时，求出斜率为 $k$ 的直线对应的交点后，以 $k'$ 代换 $k$，得到另一条直线对应的交点．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\begin{points}
+\item 多项式 $f\left(x\right)$ 满足 $f\left(x_1\right)=0$ 时，$f\left(x\right)$ 可分解为 $x-x_1$ 与一个多项式之积．
+\item $\lambda=1$ 时 $C=A$，$A$ 在曲线上，故 $\lambda=1$ 是所得方程的根．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+直线过曲线上的已知点时，约去已知根的因式，比由两根之积求另一根少算常数项（例 5 中直线 $PA$ 过 $P\left(0,1\right)$，约去因式 $x$ 即得 $A$）；直线过曲线外的定点与曲线上的动点时，用（2）以动点的坐标表示另一个交点，不设直线方程（例 6 中 $\lambda=\dfrac1{4x_1+7}$）．
+
+两条直线的斜率有确定关系时（例 5 中 $k_{PA}k_{PB}=1$），以 $\dfrac1k$ 代换 $k$ 得到第二个交点，不必重复计算；两直线重合（$k=\dfrac1k$）的参数值须排除．
+\end{explanation}
+
+\begin{attention}
+约去因式后须检验另一根是否与已知根相同：相同时直线与曲线相切，另一个交点不存在；以 $k'$ 代换 $k$ 前须确认两条直线都存在．
+\end{attention}
+
+\importance{3}
+% 题源ID：L14-MMS2-E05；类别：规范化整理；精确路径：素材/2024二模/05-2024虹口二模.pdf；题号：T20；范围：取原第（3）问，直接给出由原第（1）问条件（焦距为 2√3，点 P(0,1) 在椭圆上）确定的椭圆方程，删去原第（1）（2）问（沿用原第十一课 MMS2 例 4）．
+\begin{example}[2024虹口二模·T20（3）][76mm]
+已知椭圆 $\Gamma\colon\dfrac{x^2}4+y^2=1$，点 $P\left(0,1\right)$．动直线 $l$ 与 $\Gamma$ 交于不同的两点 $A$、$B$，且直线 $PA$、$PB$ 的斜率之积为 $1$．是否存在直线 $l$，使得 $\triangle PAB$ 为直角三角形？若存在，求出直线 $l$ 的斜率；若不存在，说明理由．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $P\left(0,1\right)$ 是椭圆的上顶点，$PA$、$PB$ 的斜率之积为 $1$；所求是 $l$ 的斜率，且直角顶点未指定．
+\xtry 设 $l\colon y=mx+n$，联立椭圆后由韦达定理将 $k_{PA}k_{PB}=1$ 化为 $m$、$n$ 的关系，再列直角条件．
+\xstuck $k_{PA}k_{PB}=\frac{\left(y_1-1\right)\left(y_2-1\right)}{x_1x_2}$ 化为 $m$、$n$ 的式子已较繁，直角条件 $k_{PA}k_{AB}=-1$ 只涉及一个交点，不是两根的对称式．
+\xturn $PA$、$PB$ 都过椭圆上的已知点 $P$：设 $k_{PA}=k$，代入后约去因式 $x$ 得 $A$，以 $\frac1k$ 代换 $k$ 得 $B$，$k_{AB}=-\frac{k^2+1}{3k}$，一切都用 $k$ 表示．
+\xpath \map{\casesplit{直角顶点}{\when{顶点 $P$}{$k_{PA}k_{PB}=-1$，与积为 $1$ 矛盾}\\\when{顶点 $A$}{$k\cdot k_{AB}=-1$，$k^2=2$}\\\when{顶点 $B$}{$\frac1k\cdot k_{AB}=-1$，$k^2=\frac12$}}}
+\xcheck 两种情形都满足 $k^2\neq1$（否则 $A=B$），$A$、$B$ 存在，$l$ 的斜率为 $\pm\frac{\sqrt2}2$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+直线 $PA$、$PB$ 的斜率存在且积为 $1$，设 $k_{PA}=k$，则 $k\neq0$，$k_{PB}=\dfrac1k$．
+
+将 $PA\colon y=kx+1$ 代入 $x^2+4y^2=4$，得 $\left(1+4k^2\right)x^2+8kx=0$，即 $x\left[\left(1+4k^2\right)x+8k\right]=0$．
+
+由\mbox{结论~\ref{c14:second}（1）}，约去因式 $x$（对应点 $P$），得
+$$
+x_A=-\frac{8k}{1+4k^2},\qquad y_A=kx_A+1=\frac{1-4k^2}{1+4k^2} .
+$$
+由\mbox{结论~\ref{c14:second}（3）}，以 $\dfrac1k$ 代换 $k$，得 $x_B=-\dfrac{8k}{k^2+4}$，$y_B=\dfrac{k^2-4}{k^2+4}$．
+
+$k^2=1$ 时 $k=\dfrac1k$，直线 $PA$ 与 $PB$ 重合，$A=B$，不合题意，所以 $k^2\neq1$．
+
+记 $W=\left(1+4k^2\right)\left(k^2+4\right)$，则 $x_B-x_A=\dfrac{24k\left(1-k^2\right)}W\neq0$，$y_B-y_A=\dfrac{8\left(k^4-1\right)}W$，由斜率公式，直线 $l$ 的斜率为
+$$
+k_{AB}=\frac{8\left(k^4-1\right)}{24k\left(1-k^2\right)}=-\frac{k^2+1}{3k} .
+$$
+
+$P$ 不在直线 $l$ 上，$P$、$A$、$B$ 构成三角形．
+
+按直角顶点分类：
+\begin{branches}
+\item[直角顶点为 $P$ 时：]$k_{PA}k_{PB}=-1$，与 $k_{PA}k_{PB}=1$ 矛盾．
+\item[直角顶点为 $A$ 时：]$k\cdot k_{AB}=-1$，即 $\dfrac{k^2+1}3=1$，$k^2=2$．
+\item[直角顶点为 $B$ 时：]$\dfrac1k\cdot k_{AB}=-1$，即 $\dfrac{k^2+1}{3k^2}=1$，$k^2=\dfrac12$．
+\end{branches}
+
+\centerfigure{\FigLxivRightVertex}{$k=\sqrt2$ 时 $\angle PAB=90^\circ$，$l$ 的斜率为 $-\frac{\sqrt2}2$}
+两种情形都满足 $k^2\neq1$，相应的 $A$、$B$ 都存在．
+
+$k=\pm\sqrt2$ 时，$k_{AB}=\mp\dfrac{\sqrt2}2$；$k=\pm\dfrac{\sqrt2}2$ 时，$k_{AB}=\mp\dfrac{\sqrt2}2$．
+
+\result{所以存在直线 $l$，使得 $\triangle PAB$ 为直角三角形，直线 $l$ 的斜率为 $\dfrac{\sqrt2}2$ 或 $-\dfrac{\sqrt2}2$．}
+\end{solution}
+
+\begin{remark}
+若设 $l\colon y=mx+n$ 由韦达定理处理“斜率之积为 $1$”，须将 $k_{PA}k_{PB}$ 化为 $x_1+x_2$、$x_1x_2$ 的表达式，计算量较大．
+
+直角三角形须按直角顶点分类：顶点为 $P$ 时与 $k_{PA}k_{PB}=1$ 矛盾，顶点为 $A$、$B$ 时分别得 $k^2=2$、$k^2=\dfrac12$，两种情形给出同一组斜率 $\pm\dfrac{\sqrt2}2$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L14-MMS2-E06；类别：规范化整理；精确路径：素材/2022二模/1430-徐汇区高三二模（2022.06）.pdf；题号：T20；范围：取原第（3）问，直接给出由原第（1）问条件（焦距 2√2，过点 (√2,√3/3)）确定的椭圆方程，删去原第（1）（2）问．
+\begin{example}[2022徐汇二模·T20（3）][66mm]
+已知椭圆 $M\colon\dfrac{x^2}3+y^2=1$，斜率为 $k$ 的直线 $l$ 与椭圆有两个不同的交点 $A$、$B$．设 $P\left(-2,0\right)$，直线 $PA$ 与椭圆 $M$ 的另一个交点为 $C$，直线 $PB$ 与椭圆 $M$ 的另一个交点为 $D$．若 $C$、$D$ 和点 $Q\left(-\dfrac74,\dfrac14\right)$ 共线，求实数 $k$ 的值．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $C$ 只由 $A$ 确定，$D$ 只由 $B$ 确定；条件是 $C$、$D$、$Q$ 共线，所求是 $AB$ 的斜率 $k$．
+\xtry 设 $l\colon y=kx+m$，联立椭圆后用韦达定理，再求 $C$、$D$．
+\xstuck $C$、$D$ 各依赖一个交点，共线条件不是 $x_1$、$x_2$ 的对称式，韦达定理用不上．
+\xturn 不设 $l$，以 $A\left(x_1,y_1\right)$ 表示 $C$：设 $\overrightarrow{PC}=\lambda\overrightarrow{PA}$，代入椭圆后所得方程有根 $\lambda=1$；$D$ 以 $B$ 的坐标同样写出，共线条件化为“同一个式子在 $A$、$B$ 处的值相等”．
+\xpath \map{$\overrightarrow{QC}\parallel\overrightarrow{QD}$\so$4y_1-4x_1-7=4y_2-4x_2-7$\so$y_1-y_2=x_1-x_2$\so$k=1$}
+\xcheck 取 $l\colon y=x+\frac12$，$l$ 与椭圆交于两点，$C$、$D$ 存在，$k=1$ 满足题意．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$，$x_1\neq x_2$，$3y_1^2=3-x_1^2$．
+
+设 $\overrightarrow{PC}=\lambda\overrightarrow{PA}$，则 $C\left(-2+\lambda\left(x_1+2\right),\lambda y_1\right)$．
+
+代入 $x^2+3y^2=3$，得
+$$
+4-4\lambda\left(x_1+2\right)+\lambda^2\left[\left(x_1+2\right)^2+3y_1^2\right]=3 .
+$$
+由 $\left(x_1+2\right)^2+3y_1^2=\left(x_1+2\right)^2+3-x_1^2=4x_1+7$，整理得
+$$
+\left(4x_1+7\right)\lambda^2-4\left(x_1+2\right)\lambda+1=0,\qquad\text{即}\qquad\left(\lambda-1\right)\left[\left(4x_1+7\right)\lambda-1\right]=0 .
+$$
+由\mbox{结论~\ref{c14:second}（2）}，$\lambda=\dfrac1{4x_1+7}$（$x_1\geq-\sqrt3$，$4x_1+7>0$），所以
+$$
+C\left(-\frac{7x_1+12}{4x_1+7},\frac{y_1}{4x_1+7}\right) .
+$$
+以 $x_2$、$y_2$ 代替 $x_1$、$y_1$，同样得 $D\left(-\dfrac{7x_2+12}{4x_2+7},\dfrac{y_2}{4x_2+7}\right)$．
+
+由向量的坐标运算，
+$$
+\overrightarrow{QC}=\left(\frac1{4\left(4x_1+7\right)},\frac{4y_1-4x_1-7}{4\left(4x_1+7\right)}\right)=\frac1{4\left(4x_1+7\right)}\left(1,4y_1-4x_1-7\right) ,
+$$
+同样 $\overrightarrow{QD}=\dfrac1{4\left(4x_2+7\right)}\left(1,4y_2-4x_2-7\right)$．
+
+$C$、$D$、$Q$ 共线当且仅当两个向量共线，即 $4y_1-4x_1-7=4y_2-4x_2-7$，$y_1-y_2=x_1-x_2$，即 $k=1$．
+
+$k=1$ 时，取 $l\colon y=x+\dfrac12$，$l$ 与椭圆交于两点，$C$、$D$ 存在，满足题意．
+
+\result{所以 $k=1$．}
+
+\centerfigure{\FigLxivCollinearQ}{$k=1$ 时 $C$、$D$、$Q$ 三点共线}
+\end{solution}
+
+\begin{remark}
+若设直线 $PA\colon x=sy-2$ 联立，须由两根之积 $y_1y_C=\dfrac1{s^2+3}$ 求 $y_C$．
+\end{remark}
+
+\section{抛物线的中点弦与对称点的斜率积}
+
+曲线上两点的坐标满足同一个方程，两式相减后由平方差公式分解，得到弦的斜率与中点坐标的关系．
+
+\begin{conclusion}[抛物线的中点弦与对称点的斜率积]\label{c14:diff}
+\begin{points}
+\item 抛物线 $y^2=2px$ 的弦的中点的纵坐标为 $y_0$（$y_0\neq0$）时，弦的斜率为 $\dfrac p{y_0}$．
+\item 设 $A$、$B$ 是椭圆上关于原点对称的两点，$P$ 是椭圆上异于 $A$、$B$ 的点，直线 $PA$、$PB$ 的斜率都存在，则 $k_{PA}\cdot k_{PB}=-\dfrac{b^2}{a^2}$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\begin{points}
+\item 设弦的端点为 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$，两式相减，$y_1^2-y_2^2=2p\left(x_1-x_2\right)$；$y_0\neq0$ 时 $x_1\neq x_2$，得 $k=\dfrac{2p}{y_1+y_2}=\dfrac p{y_0}$．
+\item 设 $P\left(x_0,y_0\right)$，$A\left(x_1,y_1\right)$，$B\left(-x_1,-y_1\right)$，由斜率公式，$k_{PA}k_{PB}=\dfrac{y_0^2-y_1^2}{x_0^2-x_1^2}$，由\mbox{结论~\ref{c14:set}（1）}，$y_0^2-y_1^2=-\dfrac{b^2}{a^2}\left(x_0^2-x_1^2\right)$，即得．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+条件只涉及弦的中点与斜率时用（1）：例 7 中由 $\dfrac1s=\dfrac4{y_M}$ 得到中点 $M$，以 $-\dfrac1s$ 代换 $s$ 得到另一条弦的中点 $N$，不必联立．
+
+一个点是另两点连线的中点时，两点的坐标代入同一个方程后相减（例 8），比联立直线与双曲线、再由韦达定理与中点条件求解少一个方程组．
+
+两点关于原点对称时用（2），将直线 $PR$ 的斜率化为直线 $PQ$ 的斜率（例 9 解法一）．
+\end{explanation}
+
+\begin{attention}
+点差法只用到“两点在曲线上”，所得关系是必要条件，求出的直线须检验与曲线有两个交点；弦与 $y$ 轴平行时 $x_1=x_2$，不能除以 $x_1-x_2$，须单独讨论．
+\end{attention}
+
+\importance{3}
+% 题源ID：L14-MMS2-E07；类别：规范化整理；精确路径：素材/2021二模/074-2021嘉定二模.pdf；题号：T20；范围：取原第（3）问，直接给出原题焦点确定的抛物线方程（沿用原第十一课 MMS2 例 9，解析改为点差法求中点）．
+\begin{example}[2021嘉定二模·T20（3）][58mm]
+已知抛物线 $\Gamma\colon y^2=8x$，点 $T\left(t,0\right)$（$t>0$）．过 $T$ 作两条互相垂直的直线，分别与 $\Gamma$ 交于 $A$、$B$ 和 $C$、$D$，$M$、$N$ 分别为弦 $AB$、$CD$ 的中点．求 $\triangle TMN$ 面积的最小值．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 两条弦都过 $T$ 且互相垂直，$M$、$N$ 分别是两条弦的中点；所求是 $\triangle TMN$ 面积的最小值，$t$ 是常数．
+\xtry 设 $AB\colon x=sy+t$，求出 $M$、$N$ 的坐标，由三点坐标的面积公式计算面积．
+\xstuck 三点坐标的面积公式展开后是 $s$ 与 $t$ 的繁分式，最小值难以求出．
+\xturn $M$ 在 $AB$ 上、$N$ 在 $CD$ 上，$TM\perp TN$，面积为两条直角边之积的一半；$CD$ 的方程由 $AB$ 的方程以 $-\frac1s$ 代换 $s$ 得到，$\left\lvert TN\right\rvert$ 不须重算．
+\xpath \map{$S=\frac12\left\lvert TM\right\rvert\left\lvert TN\right\rvert$\from\need{$M$\from\paths{\ok{点差法：$\frac1s=\frac4{y_M}$}\\\ok{韦达定理：$y_1+y_2=8s$}}\\[2pt]$\left\lvert TN\right\rvert$\from{}以 $-\frac1s$ 代换 $s$}}
+\xcheck $S=8\left(\left\lvert s\right\rvert+\frac1{\left\lvert s\right\rvert}\right)\geq16$，$\left\lvert s\right\rvert=1$ 时取等号，两条直线的斜率为 $\pm1$，都与抛物线有两个交点．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+两条直线都不与 $x$ 轴平行（否则与抛物线只有一个交点），也不与 $x$ 轴垂直（否则另一条为 $x$ 轴），设 $AB\colon x=sy+t$（$s\neq0$），则 $CD\colon x=-\dfrac1sy+t$．
+
+由\mbox{结论~\ref{c14:diff}（1）}（$p=4$），弦 $AB$ 的斜率 $\dfrac1s=\dfrac4{y_M}$，故 $y_M=4s$；$M$ 在 $AB$ 上，$x_M=sy_M+t=4s^2+t$．
+
+所以 $\overrightarrow{TM}=\left(4s^2,4s\right)$，$\left\lvert TM\right\rvert=4\left\lvert s\right\rvert\sqrt{1+s^2}$．
+
+由\mbox{结论~\ref{c14:second}（3）}的代换方法，以 $-\dfrac1s$ 代换 $s$，得 $\left\lvert TN\right\rvert=\dfrac4{\left\lvert s\right\rvert}\sqrt{1+\dfrac1{s^2}}=\dfrac{4\sqrt{1+s^2}}{s^2}$．
+
+由 $TM\perp TN$ 及直角三角形的面积公式，再由基本不等式，
+$$
+S=\frac12\left\lvert TM\right\rvert\cdot\left\lvert TN\right\rvert=\frac{8\left(1+s^2\right)}{\left\lvert s\right\rvert}=8\left(\left\lvert s\right\rvert+\frac1{\left\lvert s\right\rvert}\right)\geq16 ,
+$$
+当且仅当 $\left\lvert s\right\rvert=1$ 时取等号．
+
+\result{所以 $\triangle TMN$ 面积的最小值为 $16$，此时两条直线的斜率为 $\pm1$．}
+
+\centerfigure{\FigLxivPerpMid}{$t=1$，$s=1$ 时 $M\left(5,4\right)$，$N\left(5,-4\right)$，面积取最小值 $16$}
+\end{solution}
+
+\begin{remark}
+若将 $x=sy+t$ 代入 $y^2=8x$，由韦达定理 $y_1+y_2=8s$ 得到同一结果．
+
+$T$ 在抛物线内部（$t>0$），过 $T$ 的直线与抛物线一定有两个交点，中点存在．
+
+面积的最小值 $16$ 与 $t$ 无关．
+\end{remark}
+
+\importance{2}
+% 题源ID：L14-MMS2-E08；类别：规范化整理；精确路径：素材/2022二模/1439-嘉定区高三二模（2022.06）.pdf；题号：T20；范围：取原第（2）问，直接给出由原第（1）问条件（一条渐近线为 y=√13x，右顶点为抛物线 y²=4√3x 的焦点）确定的双曲线方程，删去原第（1）（3）问．
+\begin{example}[2022嘉定二模·T20（2）][56mm]
+已知双曲线 $C\colon\dfrac{x^2}3-\dfrac{y^2}{39}=1$，经过点 $A\left(-9,0\right)$ 且不垂直于 $x$ 轴的直线与双曲线 $C$ 交于 $M$、$N$ 两点．若点 $M$ 是线段 $AN$ 的中点，求点 $N$ 的坐标．
+\end{example}
+
+\begin{solution}
+设 $N\left(x_0,y_0\right)$，由中点坐标公式，$M\left(\dfrac{x_0-9}2,\dfrac{y_0}2\right)$．
+
+两点都在 $C$ 上：
+$$
+\frac{x_0^2}3-\frac{y_0^2}{39}=1,\qquad\frac{\left(x_0-9\right)^2}{12}-\frac{y_0^2}{156}=1 .
+$$
+第二式乘以 $4$，得 $\dfrac{\left(x_0-9\right)^2}3-\dfrac{y_0^2}{39}=4$，与第一式相减，消去 $y_0^2$，由平方差公式，
+$$
+\frac{\left(x_0-9-x_0\right)\left(x_0-9+x_0\right)}3=3 ,
+$$
+即 $-9\left(2x_0-9\right)=9$，$x_0=4$．
+
+代入第一式，$y_0^2=39\left(\dfrac{16}3-1\right)=169$，$y_0=\pm13$．
+
+检验：$N\left(4,\pm13\right)$ 时，$M\left(-\dfrac52,\pm\dfrac{13}2\right)$，$\dfrac{25}{12}-\dfrac{169}{156}=1$，$M$ 在 $C$ 上；直线 $AN$ 的斜率为 $\pm1$，不垂直于 $x$ 轴．
+
+\result{所以点 $N$ 的坐标为 $\left(4,13\right)$ 或 $\left(4,-13\right)$．}
+
+\centerfigure{\FigLxivMidHyper}{$M\left(-\frac52,\frac{13}2\right)$ 是 $AN$ 的中点，$N\left(4,13\right)$}
+\end{solution}
+
+\begin{remark}
+两个方程相减消去 $y_0^2$，与点差法的步骤相同．
+
+若设直线 $y=k\left(x+9\right)$ 与双曲线联立，须由韦达定理与 $x_N-9=2x_M$ 联立求 $k$，计算量较大．
+\end{remark}
+
+\importance{2}
+% 题源ID：L14-MMS2-E09；类别：规范化整理；精确路径：素材/2025二模/03-2025嘉定二模.pdf；题号：T20；范围：取原第（3）问，删去原第（1）（2）问及与本问无关的右焦点 F 与点 M．
+\begin{example}[2025嘉定二模·T20（3）][62mm]
+已知椭圆 $C\colon\dfrac{x^2}9+y^2=1$，过椭圆上一点 $P\left(3,0\right)$ 的直线 $l_1$ 交椭圆于另一点 $Q$．若直线 $PQ$ 与直线 $l_2\colon x=-3$ 交于点 $D$，点 $D$ 不在 $x$ 轴上，$Q$ 关于原点的对称点为点 $R$，直线 $PR$ 与 $l_2$ 交于点 $E$，求线段 $DE$ 长度的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $P\left(3,0\right)$ 是椭圆的右顶点，$Q$、$R$ 关于原点对称；$D$、$E$ 都在 $x=-3$ 上，分别由直线 $PQ$、$PR$ 的斜率确定．
+\xtry 设 $Q\left(x_1,y_1\right)$，以 $x_1$、$y_1$ 写出 $D$、$E$ 的纵坐标，再求 $\left\lvert DE\right\rvert$ 的范围．
+\xstuck $\left\lvert DE\right\rvert$ 是 $x_1$、$y_1$ 的分式，两个变量受椭圆方程约束，消元后含根式，范围难求．
+\xturn $D$、$E$ 只依赖两条直线的斜率；$R$ 是 $Q$ 关于原点的对称点，$k_{PQ}$ 与 $k_{PR}$ 之积为定值，$\left\lvert DE\right\rvert$ 化为 $k=k_{PQ}$ 一个变量的函数．
+\xpath \map{$\left\lvert DE\right\rvert=6\left\lvert k\right\rvert+\frac2{3\left\lvert k\right\rvert}$\from{}$E\left(-3,\frac2{3k}\right)$\from$k_{PR}=-\frac1{9k}$\from\paths{\ok{斜率之积 $k_{PQ}k_{PR}=-\frac19$}（解法一）\\\ok{约去因式 $x-3$ 求 $Q$}（解法二）}}
+\xcheck 基本不等式的等号在 $k=\pm\frac13$ 时成立；$\left\lvert k\right\rvert\to0$ 或 $+\infty$ 时 $\left\lvert DE\right\rvert\to+\infty$，由连续性取遍 $\left[4,+\infty\right)$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$D$ 不在 $x$ 轴上，$l_1$ 不是 $x$ 轴；直线 $x=3$ 与椭圆只有一个公共点，故 $l_1$ 的斜率存在，设为 $k$，$k\neq0$．
+
+设 $Q\left(x_1,y_1\right)$，则 $R\left(-x_1,-y_1\right)$，$y_1\neq0$．
+
+\method{解法一（斜率之积）}$Q$、$R$ 关于原点对称，$P$ 是椭圆上异于 $Q$、$R$ 的点，由\mbox{结论~\ref{c14:diff}（2）}，$k_{PQ}\cdot k_{PR}=-\dfrac19$．
+
+\result{所以 $k_{PR}=-\dfrac1{9k}$．}
+
+\method{解法二（求另一个交点）}将 $y=k\left(x-3\right)$ 代入 $x^2+9y^2=9$，得 $\left(x-3\right)\left(x+3\right)+9k^2\left(x-3\right)^2=0$，约去 $x-3$，得 $x_1=\dfrac{27k^2-3}{1+9k^2}$，$y_1=-\dfrac{6k}{1+9k^2}$．
+
+\result{由斜率公式，$k_{PR}=\dfrac{\frac{6k}{1+9k^2}}{\frac{3-27k^2}{1+9k^2}-3}=-\dfrac1{9k}$．}
+
+直线 $PQ\colon y=k\left(x-3\right)$ 与 $x=-3$ 交于 $D\left(-3,-6k\right)$，直线 $PR\colon y=-\dfrac1{9k}\left(x-3\right)$ 与 $x=-3$ 交于 $E\left(-3,\dfrac2{3k}\right)$．
+
+由基本不等式，
+$$
+\left\lvert DE\right\rvert=\left\lvert\frac2{3k}+6k\right\rvert=6\left\lvert k\right\rvert+\frac2{3\left\lvert k\right\rvert}\geq2\sqrt{6\cdot\frac23}=4 ,
+$$
+当且仅当 $6\left\lvert k\right\rvert=\dfrac2{3\left\lvert k\right\rvert}$，即 $k=\pm\dfrac13$ 时取等号．
+
+$k$ 取遍非零实数，$\left\lvert DE\right\rvert$ 是 $\left\lvert k\right\rvert$ 的连续函数，$\left\lvert k\right\rvert\to0$ 或 $\left\lvert k\right\rvert\to+\infty$ 时 $\left\lvert DE\right\rvert\to+\infty$．
+
+\result{所以线段 $DE$ 长度的取值范围是 $\left[4,+\infty\right)$．}
+
+\centerfigure{\FigLxivSlopeProduct}{$k=\frac13$ 时 $Q\left(0,-1\right)$，$R\left(0,1\right)$，$\left\lvert DE\right\rvert$ 取最小值 $4$}
+\end{solution}
+
+\section{切线与切点}
+
+\begin{conclusion}[切线与切点弦]\label{c14:tan}
+\begin{points}
+\item 曲线上一点 $P_0\left(x_0,y_0\right)$ 处的切线方程：椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 为 $\dfrac{x_0x}{a^2}+\dfrac{y_0y}{b^2}=1$；圆 $x^2+y^2=r^2$ 为 $x_0x+y_0y=r^2$；抛物线 $x^2=2py$ 为 $x_0x=p\left(y+y_0\right)$．
+\item \term{切点弦}：过圆（或椭圆）外一点 $P\left(x_0,y_0\right)$ 作两条切线，切点为 $A$、$B$，则直线 $AB$ 的方程为 $x_0x+y_0y=r^2$（或 $\dfrac{x_0x}{a^2}+\dfrac{y_0y}{b^2}=1$）．
+\item 直线 $y=kx+m$ 与椭圆或抛物线相切，当且仅当联立后所得一元二次方程的判别式为零（抛物线的切线与对称轴不平行）．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\begin{points}
+\item 以抛物线为例，以 $y=\dfrac{x_0x}p-y_0$ 代入 $x^2=2py$，由 $x_0^2=2py_0$ 得 $\left(x-x_0\right)^2=0$，直线与抛物线只有一个公共点且与对称轴不平行．
+
+圆的切线与半径垂直：$\overrightarrow{OP_0}=\left(x_0,y_0\right)$ 是切线的法向量，切线为 $x_0\left(x-x_0\right)+y_0\left(y-y_0\right)=0$，即 $x_0x+y_0y=r^2$．
+\item 以圆为例．
+
+设 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$，两条切线 $x_1x+y_1y=r^2$、$x_2x+y_2y=r^2$ 都过 $P$，即 $x_0x_1+y_0y_1=r^2$，$x_0x_2+y_0y_2=r^2$．
+
+这两个等式表明 $A$、$B$ 都在直线 $x_0x+y_0y=r^2$ 上，两点确定一条直线，故该直线为直线 $AB$．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+已知切点或用坐标设出切点时，用（1）写出切线；涉及从一点所作两条切线的两个切点时，用（2）写出切点弦，不必求出切点（例 11）；切线含参数 $k$、$t$ 时，用判别式为零得到参数关系（例 10 中 $t^2=2k^2+1$）．
+
+椭圆的两个焦点到任一条切线的距离之积为 $b^2$（例 10 所求的定值），可用于检验计算．
+\end{explanation}
+
+\begin{attention}
+切点弦的推导中同一个方程使用两次：先以切点为未知，切线过 $P$；再以 $P$ 为已知，两个切点满足同一个一次方程．
+
+作切点弦要求 $P$ 在曲线外．
+\end{attention}
+
+\importance{2}
+% 题源ID：L14-MMS2-E10；类别：规范化整理；精确路径：素材/2022二模/1446-闵行区高三二模（2022.06）.pdf；题号：T20；范围：取原第（1）（2）问，删去原第（3）问，仅统一符号和排版（沿用原第十三课 MMS2 例 10，第（2）问补入设切点的解法）．
+\begin{example}[2022闵行二模·T20（1）（2）][76mm][\FigLxivTangentFeet]
+已知点 $F_1$、$F_2$ 分别为椭圆 $\Gamma\colon\dfrac{x^2}2+y^2=1$ 的左、右焦点，直线 $l\colon y=kx+t$ 与椭圆 $\Gamma$ 有且仅有一个公共点，直线 $F_1M\perp l$，$F_2N\perp l$，垂足分别为点 $M$、$N$．
+\begin{parts}
+\item 求证：$t^2=2k^2+1$；
+\item 求证：$\overrightarrow{F_1M}\cdot\overrightarrow{F_2N}$ 为定值，并求出该定值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）\goal{目标：$\overrightarrow{F_1M}\cdot\overrightarrow{F_2N}$ 为定值}\from\need{$F_1$、$F_2$ 在 $l$ 的同侧（两向量同向）\\$\left\lvert F_1M\right\rvert\cdot\left\lvert F_2N\right\rvert$ 为定值}}
+
+\map{\goal{求距离之积 $\left\lvert F_1M\right\rvert\cdot\left\lvert F_2N\right\rvert$}\from\paths{\ok{切线条件 $t^2=2k^2+1$}（第（1）问）\\\ok{设切点 $T\left(x_0,y_0\right)$，切线 $\frac{x_0x}2+y_0y=1$}\\\no{求出 $M$、$N$ 的坐标}{垂足坐标含 $k$、$t$，运算繁}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 将 $y=kx+t$ 代入 $x^2+2y^2=2$，得 $\left(1+2k^2\right)x^2+4ktx+2t^2-2=0$．
+
+二次项系数 $1+2k^2>0$，由\mbox{结论~\ref{c14:tan}（3）}，直线与椭圆有且仅有一个公共点，当且仅当判别式
+$$
+\Delta=16k^2t^2-4\left(1+2k^2\right)\left(2t^2-2\right)=8\left(2k^2+1-t^2\right)=0 .
+$$
+
+\result{所以 $t^2=2k^2+1$．}
+\item $F_1\left(-1,0\right)$，$F_2\left(1,0\right)$．
+
+$F_1M$、$F_2N$ 都垂直于 $l$，若 $F_1$、$F_2$ 在 $l$ 的同侧，则 $\overrightarrow{F_1M}$ 与 $\overrightarrow{F_2N}$ 同向，$\overrightarrow{F_1M}\cdot\overrightarrow{F_2N}=\left\lvert F_1M\right\rvert\cdot\left\lvert F_2N\right\rvert$．
+
+\method{解法一（切线条件）}由第（1）问，$\left(t-k\right)\left(t+k\right)=t^2-k^2=k^2+1>0$，$kx-y+t$ 在 $F_1$、$F_2$ 处的值 $t-k$、$t+k$ 同号，两焦点在 $l$ 的同侧．
+
+由点到直线的距离公式，
+$$
+\overrightarrow{F_1M}\cdot\overrightarrow{F_2N}=\frac{\left\lvert t-k\right\rvert}{\sqrt{k^2+1}}\cdot\frac{\left\lvert t+k\right\rvert}{\sqrt{k^2+1}}=\frac{t^2-k^2}{k^2+1}=1 .
+$$
+
+\result{所以 $\overrightarrow{F_1M}\cdot\overrightarrow{F_2N}$ 为定值 $1$．}
+
+\method{解法二（设切点）}设切点为 $T\left(x_0,y_0\right)$，由\mbox{结论~\ref{c14:tan}（1）}，$l\colon\dfrac{x_0x}2+y_0y-1=0$．
+
+$\left\lvert x_0\right\rvert\leq\sqrt2<2$，左边在 $F_1$、$F_2$ 处的值 $-\dfrac{x_0}2-1$、$\dfrac{x_0}2-1$ 都为负，两焦点在 $l$ 的同侧．
+
+由点到直线的距离公式及 $y_0^2=1-\dfrac{x_0^2}2$，
+$$
+\overrightarrow{F_1M}\cdot\overrightarrow{F_2N}=\frac{\left(1+\frac{x_0}2\right)\left(1-\frac{x_0}2\right)}{\frac{x_0^2}4+y_0^2}=\frac{1-\frac{x_0^2}4}{1-\frac{x_0^2}4}=1 .
+$$
+
+\result{所以 $\overrightarrow{F_1M}\cdot\overrightarrow{F_2N}$ 为定值 $1$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+两焦点在切线同侧是将数量积化为距离之积的依据．
+
+所求定值等于 $b^2$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L14-MMS2-E11；类别：规范化整理；精确路径：素材/2021二模/075-2021宝山二模.pdf；题号：T20；范围：取原第（2）问，直接给出由原第（1）问（到 (−2,0)、(2,0) 的距离之和为 4√2）确定的椭圆方程，删去原第（1）（3）问，答案与原卷 √2/8 一致．
+\begin{example}[2021宝山二模·T20（2）][56mm]
+已知椭圆 $\Gamma\colon\dfrac{x^2}8+\dfrac{y^2}4=1$．过 $\Gamma$ 上的点 $Q$ 作圆 $x^2+y^2=1$ 的两条切线，切点为 $Q_1$、$Q_2$，直线 $Q_1Q_2$ 与 $x$、$y$ 轴的交点依次为异于坐标原点 $O$ 的点 $Q_3$、$Q_4$，求 $\triangle Q_3OQ_4$ 的面积的最小值．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：从圆外一点 $Q\left(x_0,y_0\right)$ 作圆的两条切线，只用到切点所在的直线}{切点弦 $Q_1Q_2\colon x_0x+y_0y=1$，不求切点；$Q_3\left(\frac1{x_0},0\right)$，$Q_4\left(0,\frac1{y_0}\right)$，$S=\frac1{2\left\lvert x_0y_0\right\rvert}$．}
+
+\map{$\left\lvert x_0y_0\right\rvert$ 的最大值\from\paths{\ok{基本不等式}（$\frac{x_0^2}8+\frac{y_0^2}4=1$，和为定值）\\\ok{参数设法 $Q\left(2\sqrt2\cos\theta,2\sin\theta\right)$}\so$2\sqrt2\left\lvert\sin2\theta\right\rvert$}}
+\end{thinkmap}
+
+\begin{solution}
+设 $Q\left(x_0,y_0\right)$，由\mbox{结论~\ref{c14:set}（1）}，$x_0^2+y_0^2=4+\dfrac{x_0^2}2\geq4>1$，$Q$ 在圆外．
+
+由\mbox{结论~\ref{c14:tan}（2）}，直线 $Q_1Q_2$ 的方程为 $x_0x+y_0y=1$．
+
+它与两条坐标轴都相交于异于 $O$ 的点，故 $x_0\neq0$，$y_0\neq0$，$Q_3\left(\dfrac1{x_0},0\right)$，$Q_4\left(0,\dfrac1{y_0}\right)$，
+$$
+S=\frac12\cdot\frac1{\left\lvert x_0\right\rvert}\cdot\frac1{\left\lvert y_0\right\rvert}=\frac1{2\left\lvert x_0y_0\right\rvert} .
+$$
+
+\centerfigure{\FigLxivContactChord}{切点弦 $x_0x+y_0y=1$ 与两轴围成 $\triangle Q_3OQ_4$（图为 $Q\left(2,\sqrt2\right)$，面积最小）}
+
+\method{解法一（基本不等式）}由 $1=\dfrac{x_0^2}8+\dfrac{y_0^2}4\geq2\sqrt{\dfrac{x_0^2y_0^2}{32}}=\dfrac{\left\lvert x_0y_0\right\rvert}{2\sqrt2}$，得 $\left\lvert x_0y_0\right\rvert\leq2\sqrt2$，当且仅当 $\dfrac{x_0^2}8=\dfrac{y_0^2}4=\dfrac12$，即 $x_0^2=4$，$y_0^2=2$ 时取等号．
+
+\result{所以 $\left\lvert x_0y_0\right\rvert$ 的最大值为 $2\sqrt2$．}
+
+\method{解法二（参数设法）}由\mbox{结论~\ref{c14:set}（2）}，设 $Q\left(2\sqrt2\cos\theta,2\sin\theta\right)$，则 $\left\lvert x_0y_0\right\rvert=2\sqrt2\left\lvert\sin2\theta\right\rvert\leq2\sqrt2$，当且仅当 $\left\lvert\sin2\theta\right\rvert=1$ 时取等号．
+
+\result{所以 $\left\lvert x_0y_0\right\rvert$ 的最大值为 $2\sqrt2$．}
+
+\result{所以 $S\geq\dfrac1{4\sqrt2}=\dfrac{\sqrt2}8$，$Q\left(\pm2,\pm\sqrt2\right)$ 时取等号，$\triangle Q_3OQ_4$ 的面积的最小值为 $\dfrac{\sqrt2}8$．}
+\end{solution}
+
+\begin{remark}
+切点弦方程不须求切点；用基本不等式时须说明取等条件能够成立．
+\end{remark}
+
+\section{相关点法与交轨法}
+
+\begin{conclusion}[相关点法与交轨法]\label{c14:locus}
+\begin{points}
+\item \term{相关点法}：动点 $P\left(x,y\right)$ 由已知曲线上的点 $P_0\left(x_0,y_0\right)$ 确定时，用 $x$、$y$ 表示 $x_0$、$y_0$，代入 $P_0$ 满足的方程；$P_0$ 的位置受限时，$P$ 的位置随之受限．
+\item \term{交轨法}：动点 $P$ 是两条动直线的交点时，用同一个参数写出两条直线的方程，由两个方程消去参数．
+\item 求得方程后检验：满足条件的点都在曲线上（\term{完备性}），曲线上的点都满足条件（\term{纯粹性}）．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+相关点法常见于中点、重心、定比分点随曲线上的点运动（例 12（1）、例 13）；过定点的弦的中点的轨迹，也可由点差法写出中点满足的方程，再由“中点在曲线内部”确定范围（例 12（2））．
+
+交轨法常见于两条切线的交点：过交点的切线的斜率是同一个二次方程的两根，两条切线垂直化为两根之积为 $-1$（例 14）．
+\end{explanation}
+
+\begin{attention}
+相关点法中“三点不共线”等限制对应剔除轨迹上的点；斜率不存在的直线对应的点须单独检验并补入．
+\end{attention}
+
+\importance{3}
+% 题源ID：L14-MMS2-E12；类别：原创；精确路径：—；题号：—；范围：沿用原第十三课 MMS2 例 5（相关点法求重心的轨迹，剔除共线位置；过定点的弦的中点轨迹，补入斜率不存在的直线），第（2）问解析改为点差法．
+\begin{example}[][80mm]
+已知椭圆 $C\colon\dfrac{x^2}4+y^2=1$ 的左、右焦点分别为 $F_1$、$F_2$．
+\begin{parts}
+\item 点 $P$ 在 $C$ 上运动，且 $P$、$F_1$、$F_2$ 三点不共线，求 $\triangle PF_1F_2$ 的重心 $G$ 的轨迹方程；
+\item 过点 $A\left(0,2\right)$ 的直线 $l$ 与 $C$ 交于不同的两点 $B$、$D$，求线段 $BD$ 的中点 $N$ 的轨迹方程．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）\casesplit{$l$ 的斜率是否存在}{\when{不存在}{$l$ 为 $x=0$，中点为 $O$，须补入}\\\when{存在}{$k=\frac{y-2}x$，求方程与 $y$ 的范围}}}
+
+\map{斜率存在时 $N$ 满足的方程\from\paths{\ok{点差法：$\frac x4+ky=0$}\so{}范围由 $N$ 在椭圆内部确定\\\ok{韦达定理：设 $y=kx+2$}\so{}范围由 $\Delta>0$ 确定}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $F_1\left(-\sqrt3,0\right)$，$F_2\left(\sqrt3,0\right)$．
+
+设 $G\left(x,y\right)$，$P\left(x_0,y_0\right)$．
+
+由三角形的重心坐标公式，$x=\dfrac{x_0}3$，$y=\dfrac{y_0}3$，所以 $x_0=3x$，$y_0=3y$．
+
+由\mbox{结论~\ref{c14:locus}（1）}，$P$ 在 $C$ 上，代入得 $\dfrac{9x^2}4+9y^2=1$；$P$、$F_1$、$F_2$ 不共线，即 $y_0\neq0$，也即 $y\neq0$．
+
+反之，该椭圆上满足 $y\neq0$ 的点 $\left(x,y\right)$ 对应 $C$ 上的点 $P\left(3x,3y\right)$，且三点不共线．
+
+\result{所以 $G$ 的轨迹方程为 $\dfrac{9x^2}4+9y^2=1$（$y\neq0$）．}
+\item 按直线 $l$ 的斜率是否存在分类：
+\begin{branches}
+\item[$l$ 的斜率不存在时：]$l$ 为 $x=0$，$B$、$D$ 为 $\left(0,\pm1\right)$，中点为 $O\left(0,0\right)$．
+\item[$l$ 的斜率存在时：]设 $N\left(x,y\right)$．
+
+$N$ 在 $C$ 内部；$l$ 与 $y$ 轴只交于 $A$，$N\neq A$，故 $x\neq0$，$l$ 的斜率 $k=\dfrac{y-2}x$．
+
+由第九课结论（中点弦），$\dfrac x4+ky=0$，即 $\dfrac x4+\dfrac{y\left(y-2\right)}x=0$，整理得
+$$
+\frac{x^2}4+\left(y-1\right)^2=1 .
+$$
+由第九课结论（中点弦），$N$ 在 $C$ 内部，$\dfrac{x^2}4+y^2<1$，以 $\dfrac{x^2}4=2y-y^2$ 代入，得 $y<\dfrac12$；又 $x\neq0$ 时 $2y-y^2>0$，得 $y>0$．
+
+反之，若点 $N\left(x,y\right)$ 满足 $\dfrac{x^2}4+\left(y-1\right)^2=1$ 且 $0<y<\dfrac12$，则 $x\neq0$，$\dfrac{x^2}4+y^2=2y<1$，$N$ 在 $C$ 内部．
+
+由第九课结论（中点弦），以 $N$ 为中点的弦存在，其斜率为 $-\dfrac x{4y}$；由 $N$ 满足的方程，$\dfrac{y-2}x=-\dfrac x{4y}$，故该弦所在直线过 $A$．
+
+点 $O$ 也满足方程 $\dfrac{x^2}4+\left(y-1\right)^2=1$．
+\end{branches}
+
+\result{所以 $N$ 的轨迹方程为 $\dfrac{x^2}4+\left(y-1\right)^2=1$（$0\leq y<\dfrac12$）．}
+\end{parts}
+
+\figurepair{\FigLxivCentroidLocus}{第（1）问：重心 $G$ 的轨迹，剔除 $\left(\pm\frac23,0\right)$}{\FigLxivChordMidLocus}{第（2）问：中点 $N$ 的轨迹，$0\leq y<\frac12$}
+\end{solution}
+
+\begin{remark}
+第（1）问中“三点不共线”对应剔除 $y=0$ 的两点．
+
+第（2）问若设 $l\colon y=kx+2$ 由韦达定理求中点，则由判别式 $4k^2>3$ 确定 $y$ 的范围，结果相同．
+
+斜率不存在的直线对应点 $O$，须补入；端点 $\left(\pm\sqrt3,\dfrac12\right)$ 对应切线，不在轨迹上．
+\end{remark}
+
+\importance{2}
+% 题源ID：L14-MMS2-E13；类别：原题；精确路径：素材/2022二模/1442-松江区高三二模（2022.06）.pdf；题号：T11；范围：保留原题，仅统一符号和排版．
+\begin{example}[2022松江二模·T11][40mm]
+设 $O$ 为坐标原点，$P$ 是以 $F$ 为焦点的抛物线 $y^2=2px$（$p>0$）上任意一点，$M$ 是线段 $PF$ 上的点，且 $\overrightarrow{PM}=4\overrightarrow{MF}$，则直线 $OM$ 斜率的最大值为\blank{$\dfrac12$}．
+\end{example}
+
+\begin{solution}
+$F\left(\dfrac p2,0\right)$．
+
+由\mbox{结论~\ref{c14:set}（2）}，设 $P\left(\dfrac{y_0^2}{2p},y_0\right)$．
+
+由 $\overrightarrow{PM}=4\overrightarrow{MF}$，$\overrightarrow{OM}=\dfrac15\overrightarrow{OP}+\dfrac45\overrightarrow{OF}$，
+$$
+M\left(\frac{y_0^2}{10p}+\frac{2p}5,\frac{y_0}5\right) .
+$$
+
+\method{解法一（基本不等式）}$y_0\leq0$ 时 $k_{OM}\leq0$；$y_0>0$ 时，由基本不等式，
+$$
+k_{OM}=\frac{y_0}{\frac{y_0^2}{2p}+2p}=\frac1{\frac{y_0}{2p}+\frac{2p}{y_0}}\leq\frac12 ,
+$$
+当且仅当 $y_0=2p$ 时取等号．
+
+\result{所以直线 $OM$ 斜率的最大值为 $\dfrac12$．}
+
+\method{解法二（相关点法）}设 $M\left(x,y\right)$，则 $y_0=5y$，$x=\dfrac{5y^2}{2p}+\dfrac{2p}5$，即 $M$ 的轨迹为抛物线 $y^2=\dfrac{2p}5\left(x-\dfrac{2p}5\right)$．
+
+直线 $y=mx$（$m>0$）与该抛物线有公共点，当且仅当 $m^2x^2-\dfrac{2p}5x+\dfrac{4p^2}{25}=0$ 有实数解，即 $\dfrac{4p^2}{25}-\dfrac{16m^2p^2}{25}\geq0$，$m\leq\dfrac12$；$m=\dfrac12$ 时直线与轨迹相切．
+
+\result{所以直线 $OM$ 斜率的最大值为 $\dfrac12$．}
+
+\centerfigure{\FigLxivSlopeOM}{$p=1$ 时 $M$ 的轨迹（虚线）与直线 $y=\frac12x$ 相切于 $M\left(\frac45,\frac25\right)$}
+\end{solution}
+
+\importance{2}
+% 题源ID：L14-MMS2-E14；类别：规范化整理；精确路径：素材/2025一模/10-2025静安一模.pdf；题号：T20；范围：取原第（3）问；原题的抛物线 Γ 由封闭图形给出（AB=4，顶点到 AB 的距离为 2），此处写出以顶点为原点、对称轴为 y 轴所得的方程 x²=2y，删去原第（1）（2）问．
+\begin{example}[2025静安一模·T20（3）][56mm]
+已知抛物线 $\Gamma\colon x^2=2y$．求证：抛物线 $\Gamma$ 的任何两条互相垂直的切线的交点都在同一条直线上．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 所证是“交点都在同一条直线上”，题中未给出这条直线；抛物线的切线与对称轴不平行，斜率存在．
+\xtry 先取特殊的两对垂直切线：斜率为 $\pm1$ 时交点为 $\left(0,-\frac12\right)$；斜率为 $2$、$-\frac12$ 时交点为 $\left(\frac34,-\frac12\right)$．
+\xstuck 两个特殊交点只能提出猜想“直线为 $y=-\frac12$”，不能代替一般的证明．
+\xturn 一般地设出两条切线，证明交点的纵坐标恒为 $-\frac12$：设切点则斜率即切点的横坐标，垂直化为 $x_1x_2=-1$；设斜率则由判别式为零写出切线，再以 $-\frac1k$ 代换 $k$．
+\xpath \map{交点的纵坐标为 $-\frac12$\from\paths{\ok{设切点 $A$、$B$，切线 $x_ix=y+\frac{x_i^2}2$}\so$y=\frac{x_1x_2}2$（解法一）\\[2pt]\ok{交轨法：$y=kx-\frac{k^2}2$，以 $-\frac1k$ 代换 $k$}\so{}消去 $k$（解法二）}}
+\xcheck 解法一两式相减时用到 $x_1\neq x_2$：两条垂直的切线斜率不同，切点不同．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+抛物线的切线与对称轴不平行，斜率存在．
+
+\method{解法一（设切点）}设两个切点为 $A\left(x_1,\dfrac{x_1^2}2\right)$、$B\left(x_2,\dfrac{x_2^2}2\right)$，由\mbox{结论~\ref{c14:tan}（1）}，切线为 $x_1x=y+\dfrac{x_1^2}2$，$x_2x=y+\dfrac{x_2^2}2$，斜率分别为 $x_1$、$x_2$．
+
+两条切线互相垂直，$x_1x_2=-1$．
+
+两式相减，$\left(x_1-x_2\right)x=\dfrac{x_1^2-x_2^2}2$，由 $x_1\neq x_2$ 得交点的横坐标 $x=\dfrac{x_1+x_2}2$，纵坐标 $y=x_1x-\dfrac{x_1^2}2=\dfrac{x_1x_2}2=-\dfrac12$．
+
+\result{所以任何两条互相垂直的切线的交点都在直线 $y=-\dfrac12$ 上．}
+
+\method{解法二（交轨法）}斜率为 $k$ 的直线 $y=kx+m$ 代入 $x^2=2y$，得 $x^2-2kx-2m=0$，由\mbox{结论~\ref{c14:tan}（3）}，相切当且仅当 $\Delta=4k^2+8m=0$，即 $m=-\dfrac{k^2}2$．
+
+两条互相垂直的切线为 $y=kx-\dfrac{k^2}2$，$y=-\dfrac1kx-\dfrac1{2k^2}$（$k\neq0$）．
+
+两式相减，$\left(k+\dfrac1k\right)x=\dfrac12\left(k^2-\dfrac1{k^2}\right)$，得 $x=\dfrac12\left(k-\dfrac1k\right)$，代入第一式得 $y=-\dfrac12$．
+
+\result{所以任何两条互相垂直的切线的交点都在直线 $y=-\dfrac12$ 上．}
+
+\centerfigure{\FigLxivPerpParabola}{两组互相垂直的切线的交点都在准线 $y=-\frac12$ 上}
+\end{solution}
+
+\begin{remark}
+直线 $y=-\dfrac12$ 是抛物线的准线．
+
+反之，准线上任一点 $P\left(x_0,-\dfrac12\right)$ 处，切线的斜率满足 $k^2-2x_0k-1=0$，以 $-\dfrac1k$ 代换 $k$ 方程不变，两条切线互相垂直，故交点的轨迹是整条准线．
+\end{remark}

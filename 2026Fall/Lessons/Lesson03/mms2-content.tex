@@ -1,0 +1,894 @@
+% 第三课 函数性质与综合应用（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见 Lessons/Lesson03/SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{定义域与值域}
+
+函数 $y=f\left(g\left(x\right)\right)$ 的\term{定义域}为 $\left\{x\in D_g\mid g\left(x\right)\in D_f\right\}$，其中 $D_f$、$D_g$ 分别是 $f\left(x\right)$、$g\left(x\right)$ 的定义域．
+
+\begin{conclusion}[抽象函数的定义域与值域]\label{c:domain}
+\begin{points}
+\item 设 $g\left(x\right)$ 为一次函数．若 $y=f\left(g\left(x\right)\right)$ 的定义域为 $E$，则 $f\left(x\right)$ 的定义域为 $g\left(x\right)$ 在 $E$ 上的值域．求 $y=f\left(h\left(x\right)\right)$ 的定义域，解 $h\left(x\right)\in D_f$，并与 $h\left(x\right)$ 自身的定义域取交集．
+\item 奇函数在 $x=0$ 处有定义时 $f\left(0\right)=0$；奇函数在 $\left(-\infty,0\right)$ 上的值域与在 $\left(0,+\infty\right)$ 上的值域关于原点对称．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c:domain}（1）}：$x\in E$ 当且仅当 $g\left(x\right)\in D_f$，所以 $g\left(E\right)\subseteq D_f$；$g\left(x\right)$ 为一次函数时，每个实数 $u$ 都有唯一的 $x$ 使 $g\left(x\right)=u$，若 $u\in D_f$，则此 $x\in E$，故 $D_f\subseteq g\left(E\right)$．
+\end{derivation}
+
+\begin{explanation}
+求值域须说明两个方面：每个函数值都属于所求集合；所求集合中的每个数都是某个自变量的函数值．
+
+用基本不等式只得到前一方面，后一方面还须由单调性或连续性说明．
+
+奇函数在 $x>0$ 时的值域为 $A$、$0$ 属于定义域时，它在 $\R$ 上的值域为 $A\cup\left\{0\right\}\cup\left\{-y\mid y\in A\right\}$．
+\end{explanation}
+
+\begin{attention}
+“$y=f\left(2x-1\right)$ 的定义域为 $\left[0,2\right]$”指 $x\in\left[0,2\right]$，括号内的 $2x-1$ 的范围 $\left[-1,3\right]$ 才是 $f\left(x\right)$ 的定义域；同一个 $f$ 对括号内的整体有相同的限制．
+
+$y=f\left(x^2\right)+f\left(x-2\right)$ 的定义域须两个括号内的式子同时属于 $D_f$，取交集．
+
+用基本不等式求值域时，等号点须属于定义域：$x>0$ 时 $2^x+\dfrac9{2^x+1}=\left(2^x+1\right)+\dfrac9{2^x+1}-1\geq5$，等号在 $2^x+1=3$，即 $x=1$ 处取得．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS2-E01；类别：原创；精确路径：—；题号：—；范围：由复合函数的定义域求原函数及另一复合函数的定义域（据旧稿第 1 题改写，增加和函数的定义域）．
+\begin{example}[][52mm]
+已知函数 $y=f\left(2x-1\right)$ 的定义域为 $\left[0,2\right]$．
+\begin{parts}
+\item 求函数 $y=f\left(x\right)$ 的定义域；
+\item 分别求函数 $y=f\left(\sqrt x\right)$ 与 $y=f\left(x^2\right)+f\left(x-2\right)$ 的定义域．
+\end{parts}
+\end{example}
+
+\begin{solution}
+\begin{parts}
+\item 设 $f\left(x\right)$ 的定义域为 $D$．
+
+由复合函数定义域的定义，$f\left(2x-1\right)$ 有意义当且仅当 $2x-1\in D$，满足这一条件的 $x$ 的集合为 $\left[0,2\right]$．
+
+$x\mapsto2x-1$ 是一次函数，由\mbox{结论~\ref{c:domain}（1）}，$D=\left\{2x-1\mid x\in\left[0,2\right]\right\}=\left[-1,3\right]$．
+
+\result{所以 $f\left(x\right)$ 的定义域为 $\left[-1,3\right]$．}
+\item $y=f\left(\sqrt x\right)$ 有意义，当且仅当 $x\geq0$ 且 $-1\leq\sqrt x\leq3$，即 $0\leq x\leq9$，定义域为 $\left[0,9\right]$．
+
+$y=f\left(x^2\right)+f\left(x-2\right)$ 有意义，当且仅当 $-1\leq x^2\leq3$ 且 $-1\leq x-2\leq3$，即 $-\sqrt3\leq x\leq\sqrt3$ 且 $1\leq x\leq5$．
+
+取交集，定义域为 $\left[1,\sqrt3\right]$．
+
+\result{所以 $y=f\left(\sqrt x\right)$ 的定义域为 $\left[0,9\right]$，$y=f\left(x^2\right)+f\left(x-2\right)$ 的定义域为 $\left[1,\sqrt3\right]$．}
+
+\centerfigure{\FigDomainMeet}{$\left[-\sqrt3,\sqrt3\right]\cap\left[1,5\right]=\left[1,\sqrt3\right]$}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$\left[0,2\right]$ 是 $x$ 的范围，不是 $2x-1$ 的范围．
+
+同一个 $f$ 对括号内的整体有相同的限制：$2x-1$、$\sqrt x$、$x^2$、$x-2$ 都须属于 $\left[-1,3\right]$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS2-E02；类别：原题；精确路径：素材/2023二模/07-2023虹口二模.pdf；题号：T8；范围：保留原题．
+\begin{example}[2023虹口二模·T8][40mm][\aux{\FigOddRange}]
+对于定义在 $\R$ 上的奇函数 $y=f\left(x\right)$，当 $x>0$ 时，$f\left(x\right)=2^x+\dfrac9{2^x+1}$，则该函数的值域为\blank{$\left(-\infty,-5\right]\cup\left\{0\right\}\cup\left[5,+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：奇函数，只给出 $x>0$ 时的解析式}{先求 $x>0$ 时的值域，$x<0$ 时的值域与之关于原点对称，再补上 $f\left(0\right)=0$．}
+
+\cue{特征：$2^x$ 与 $2^x+1$ 同时出现}{令 $t=2^x+1>2$，$f\left(x\right)=t+\frac9t-1$，由对勾函数的单调性（解法一）或基本不等式（解法二，另证每个值都取到）求值域．}
+\end{thinkmap}
+
+\begin{solution}
+先求 $x>0$ 时 $f\left(x\right)$ 的值域．
+
+令 $t=2^x+1$，由指数函数的单调性，$t$ 随 $x$ 严格递增，取遍 $\left(2,+\infty\right)$，且
+$$
+f\left(x\right)=t+\frac9t-1 .
+$$
+
+\method{解法一（对勾函数的单调性）}由第二课结论《基本不等式与函数 $y=x+\dfrac kx$》（2），$y=t+\dfrac9t$ 在 $\left(2,3\right]$ 上严格递减，在 $\left[3,+\infty\right)$ 上严格递增，最小值为 $6$（$t=3$，即 $x=1$ 时取得）．
+
+$y=t+\dfrac9t$ 在 $\left(2,3\right]$ 上的值域为 $\left[6,\dfrac{13}2\right)$，在 $\left[3,+\infty\right)$ 上的值域为 $\left[6,+\infty\right)$．
+
+所以 $x>0$ 时 $f\left(x\right)$ 的值域为 $\left[5,+\infty\right)$．
+
+\method{解法二（基本不等式）}由基本不等式，$t+\dfrac9t\geq2\sqrt9=6$，当且仅当 $t=3$，即 $x=1$ 时取等号，所以 $x>0$ 时 $f\left(x\right)\geq5$，且 $f\left(1\right)=5$．
+
+任取 $c>5$，则 $f\left(1\right)-c<0$；取 $x_c=\log_2c>1$，则 $f\left(x_c\right)-c>2^{x_c}-c=0$．
+
+$f\left(x\right)$ 在 $\left[1,x_c\right]$ 上的图像是连续曲线，由零点存在定理，$f\left(x\right)=c$ 有解．
+
+所以 $x>0$ 时 $f\left(x\right)$ 的值域为 $\left[5,+\infty\right)$．
+
+由奇函数的定义，$x<0$ 时 $f\left(x\right)=-f\left(-x\right)$，值域为 $\left(-\infty,-5\right]$；由\mbox{结论~\ref{c:domain}（2）}，$f\left(0\right)=0$．
+
+\result{所以 $f\left(x\right)$ 的值域为 $\left(-\infty,-5\right]\cup\left\{0\right\}\cup\left[5,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+奇函数在 $x=0$ 处有定义时 $f\left(0\right)=0$，须单独写入值域．
+
+$x\to0^+$ 时 $f\left(x\right)$ 趋于 $\dfrac{11}2$，两段图像在 $x=0$ 处不连续，值域不能写成一个区间．
+
+解法一由单调性同时得到最小值与值域；解法二由基本不等式得到最小值，须另外说明 $\left[5,+\infty\right)$ 中的数都能取到．
+\end{remark}
+
+\section{单调性的证明与复合函数的单调性}
+
+设区间 $I$ 包含于 $f\left(x\right)$ 的定义域．若对 $I$ 中任意 $x_1<x_2$，都有 $f\left(x_1\right)<f\left(x_2\right)$，则称 $f\left(x\right)$ 在 $I$ 上是\term{严格增函数}；严格减函数的定义类似．
+
+\begin{conclusion}[严格单调函数与复合函数]\label{c:strict}
+\begin{points}
+\item 设 $f\left(x\right)$ 在区间 $I$ 上是严格增函数，$x_1,x_2\in I$，则 $f\left(x_1\right)<f\left(x_2\right)\Longleftrightarrow x_1<x_2$，$f\left(x_1\right)=f\left(x_2\right)\Longleftrightarrow x_1=x_2$；严格减函数的第一个等价式中不等号反向．
+\item 设 $u=g\left(x\right)$ 在区间 $I$ 上严格单调，$g\left(I\right)$ 包含于区间 $J$，$y=f\left(u\right)$ 在 $J$ 上严格单调，则 $y=f\left(g\left(x\right)\right)$ 在 $I$ 上严格单调；内、外两层单调性相同时严格递增，相反时严格递减．
+\item 求复合函数的单调区间：求定义域；求内层函数的单调区间；在定义域内按内层函数值所属的外层单调区间划分；由\mbox{结论~\ref{c:strict}（2）}写出结论．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+用定义证明单调性时，作差后提取因式 $x_2-x_1$（或与它同号的 $2^{x_2}-2^{x_1}$ 等），剩余因式的符号由 $x_1$、$x_2$ 所在的区间确定；含参数时，剩余因式在区间上恒正的条件即参数的范围，如 $H\left(t\right)=t+\dfrac a{t+1}$ 作差后，条件为 $a<\left(t_1+1\right)\left(t_2+1\right)$ 对 $1<t_1<t_2$ 成立，下确界 $4$ 取不到，故 $a\leq4$．
+
+关系式涉及积 $f\left(xy\right)$ 时，设 $x_2=tx_1$（$t>1$），由 $f\left(x_2\right)-f\left(x_1\right)=f\left(t\right)$ 判断符号．
+
+说明函数不是严格增函数，须给出一对具体的 $x_1<x_2$，使 $f\left(x_1\right)\geq f\left(x_2\right)$．
+\end{explanation}
+
+\begin{attention}
+单调区间须包含于定义域；两个严格增区间不能合并写成并集．
+
+复合函数的内层函数值须属于外层函数的定义域．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS2-E03；类别：原创；精确路径：—；题号：—；范围：含绝对值的复合函数的定义域与全部单调区间（旧稿第 5 题，题面保留）．
+\begin{example}[][52mm]
+求函数 $F\left(x\right)=\sqrt{2-\left\lvert x^2-1\right\rvert}$ 的定义域与单调区间．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：外层 $y=\sqrt u$ 严格增，内层含绝对值 $\left\lvert x^2-1\right\rvert$}{$F\left(x\right)$ 的单调性与内层 $u=2-\left\lvert x^2-1\right\rvert$ 相同；内层在翻折处 $x=\pm1$ 与 $x^2$ 的对称轴 $x=0$ 处改变单调性，在定义域内以这三点划分区间．}
+\end{thinkmap}
+
+\begin{solution}
+由偶次根式有意义，$\left\lvert x^2-1\right\rvert\leq2$，即 $-2\leq x^2-1\leq2$，得 $x^2\leq3$，定义域为 $\left[-\sqrt3,\sqrt3\right]$．
+
+\method{解法一（复合函数单调性）}分段写出解析式．
+\begin{branches}
+\item[$\left\lvert x\right\rvert\leq1$ 时：]$\left\lvert x^2-1\right\rvert=1-x^2$，$F\left(x\right)=\sqrt{1+x^2}$；
+\item[$1\leq\left\lvert x\right\rvert\leq\sqrt3$ 时：]$F\left(x\right)=\sqrt{3-x^2}$．
+\end{branches}
+
+外层函数 $y=\sqrt u$ 在 $\left[0,+\infty\right)$ 上严格递增．
+
+在 $\left[0,1\right]$ 上，内层 $u=1+x^2$ 严格递增；在 $\left[1,\sqrt3\right]$ 上，内层 $u=3-x^2$ 严格递减．
+
+由\mbox{结论~\ref{c:strict}（2）}，$F\left(x\right)$ 在 $\left[0,1\right]$ 上严格递增，在 $\left[1,\sqrt3\right]$ 上严格递减．
+
+$F\left(-x\right)=F\left(x\right)$，定义域关于原点对称，$F\left(x\right)$ 是偶函数，图像关于 $y$ 轴对称．
+
+所以 $F\left(x\right)$ 在 $\left[-1,0\right]$ 上严格递减，在 $\left[-\sqrt3,-1\right]$ 上严格递增．
+
+\result{所以 $F\left(x\right)$ 的定义域为 $\left[-\sqrt3,\sqrt3\right]$，严格增区间为 $\left[-\sqrt3,-1\right]$、$\left[0,1\right]$，严格减区间为 $\left[-1,0\right]$、$\left[1,\sqrt3\right]$．}
+
+\method{解法二（图像变换）}将 $y=x^2-1$ 的图像在 $x$ 轴下方的部分沿 $x$ 轴翻折，得 $y=\left\lvert x^2-1\right\rvert$ 的图像（左图）．
+
+它在 $\left(-\infty,-1\right]$、$\left[0,1\right]$ 上严格递减，在 $\left[-1,0\right]$、$\left[1,+\infty\right)$ 上严格递增．
+
+$u=2-\left\lvert x^2-1\right\rvert$ 的单调性与之相反；在定义域 $\left[-\sqrt3,\sqrt3\right]$ 内，$u$ 在 $\left[-\sqrt3,-1\right]$、$\left[0,1\right]$ 上严格递增，在 $\left[-1,0\right]$、$\left[1,\sqrt3\right]$ 上严格递减．
+
+$y=\sqrt u$ 严格递增，$F\left(x\right)$ 的单调性与 $u$ 相同．
+
+\figurepair{\FigAbsSquare}{$\left\lvert x^2-1\right\rvert\leq2$ 的解为 $\left[-\sqrt3,\sqrt3\right]$}{\FigSqrtAbs}{$F\left(x\right)$ 在 $x=-1,0,1$ 处改变单调性}
+
+\result{所得单调区间与解法一相同．}
+\end{solution}
+
+\begin{remark}
+内层函数 $\left\lvert x^2-1\right\rvert$ 在 $x=\pm1$ 处由翻折改变单调性，在 $x=0$ 处因 $x^2$ 改变单调性，所以单调区间的分界点有三个．
+
+解法一逐段写出解析式，结论严格；解法二由图像变换读出分界点，适用于含绝对值的复合函数．
+
+两个严格增区间不能合并写成并集．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS2-E04；类别：规范化整理；精确路径：素材/2021二模/073-2021奉贤二模.pdf；题号：T9；范围：“单调递增”改为“严格递增”，其余保留．
+\begin{example}[2021奉贤二模·T9][40mm]
+若函数 $y=3^x+\dfrac a{3^x+1}$ 在 $\left(0,+\infty\right)$ 内严格递增，则实数 $a$ 的取值范围是\blank{$\left(-\infty,4\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$3^x$ 整体出现}{令 $t=3^x$，$t$ 随 $x$ 严格增且取遍 $\left(1,+\infty\right)$，原函数严格增当且仅当 $H\left(t\right)=t+\frac a{t+1}$ 在 $\left(1,+\infty\right)$ 上严格增．}
+
+\map{\goal{要使 $H\left(t\right)$ 严格增}\from\paths{\ok{定义法：$a<\left(t_1+1\right)\left(t_2+1\right)$ 对 $1<t_1<t_2$ 成立}\\[2pt]\ok{对勾函数：$s=t+1>2$，$a>0$ 时须 $\sqrt a\leq2$}}}
+\end{thinkmap}
+
+\begin{solution}
+令 $t=3^x$，由指数函数的单调性，$t$ 随 $x$ 严格递增，且 $x$ 取遍 $\left(0,+\infty\right)$ 时 $t$ 取遍 $\left(1,+\infty\right)$．
+
+记 $H\left(t\right)=t+\dfrac a{t+1}$，则原函数为 $F\left(x\right)=H\left(3^x\right)$．
+
+若 $H\left(t\right)$ 在 $\left(1,+\infty\right)$ 上严格递增，由\mbox{结论~\ref{c:strict}（2）}，原函数在 $\left(0,+\infty\right)$ 上严格递增．
+
+若存在 $1<t_1<t_2$ 使 $H\left(t_1\right)\geq H\left(t_2\right)$，则 $x_1=\log_3t_1<x_2=\log_3t_2$，且 $F\left(x_1\right)\geq F\left(x_2\right)$，$F\left(x\right)$ 不是严格增函数．
+
+所以原函数在 $\left(0,+\infty\right)$ 上严格递增，当且仅当 $H\left(t\right)$ 在 $\left(1,+\infty\right)$ 上严格递增．
+
+\method{解法一（定义法）}任取 $1<t_1<t_2$，
+$$
+H\left(t_2\right)-H\left(t_1\right)=\left(t_2-t_1\right)\left[1-\frac a{\left(t_1+1\right)\left(t_2+1\right)}\right].
+$$
+\begin{branches}
+\item[$a\leq4$ 时：]$\left(t_1+1\right)\left(t_2+1\right)>4\geq a$，上式为正，$H\left(t\right)$ 严格递增．
+\item[$a>4$ 时：]$\sqrt a-1>1$，取 $1<t_1<t_2<\sqrt a-1$，则 $\left(t_1+1\right)\left(t_2+1\right)<a$，上式为负，$H\left(t\right)$ 不是严格增函数．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left(-\infty,4\right]$．}
+
+\method{解法二（对勾函数）}令 $s=t+1\in\left(2,+\infty\right)$，则 $H\left(t\right)=s+\dfrac as-1$，$s$ 随 $t$ 严格递增．
+\begin{branches}
+\item[$a\leq0$ 时：]$y=s$ 严格递增，$y=\dfrac as$ 在 $a<0$ 时严格递增、在 $a=0$ 时为常数，所以 $H\left(t\right)$ 严格递增．
+\item[$a>0$ 时：]由第二课结论《基本不等式与函数 $y=x+\dfrac kx$》（2），$y=s+\dfrac as$ 在 $\left(2,+\infty\right)$ 上严格递增，当且仅当 $\left(2,+\infty\right)\subseteq\left[\sqrt a,+\infty\right)$，即 $\sqrt a\leq2$，$0<a\leq4$．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left(-\infty,4\right]$．}
+
+\centerfigure{\FigHookPair}{$s>2$ 时 $s+\frac4s$ 严格递增；$s+\frac9s$ 在 $s=3$ 处取最小值}
+\end{solution}
+
+\begin{remark}
+$a=4$ 时 $\left(t_1+1\right)\left(t_2+1\right)>4$ 仍严格成立，端点 $4$ 可取．
+
+解法一须对 $a>4$ 给出一对具体的 $t_1<t_2$；解法二利用对勾函数的单调区间，比较 $\sqrt a$ 与区间端点 $2$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS2-E05；类别：原创；精确路径：—；题号：—；范围：乘法型抽象函数的单调性证明与不等式（旧稿第 6 题，增加 f(2)=1 及第（2）问）．
+\begin{example}[][64mm]
+函数 $f\left(x\right)$ 的定义域为 $\left(0,+\infty\right)$，对任意 $x,y\in\left(0,+\infty\right)$，都有 $f\left(xy\right)=f\left(x\right)+f\left(y\right)$；当 $x>1$ 时，$f\left(x\right)>0$；且 $f\left(2\right)=1$．
+\begin{parts}
+\item 求 $f\left(1\right)$，并证明 $f\left(x\right)$ 在 $\left(0,+\infty\right)$ 上是严格增函数；
+\item 解不等式 $f\left(x\right)+f\left(x-3\right)\leq2$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（1）特征：关系式为 $f\left(xy\right)=f\left(x\right)+f\left(y\right)$，已知 $x>1$ 时 $f\left(x\right)>0$}{取 $x=y=1$ 得 $f\left(1\right)$；证单调性时以商 $\frac{x_2}{x_1}>1$ 联系两点，$f\left(x_2\right)-f\left(x_1\right)=f\left(\frac{x_2}{x_1}\right)>0$．}
+
+\map{（2）\goal{要将不等式化为 $f\left(x\left(x-3\right)\right)\leq f\left(4\right)$}\from\need{$x>3$（定义域）\\$f\left(x\right)+f\left(x-3\right)=f\left(x\left(x-3\right)\right)$\\$2=2f\left(2\right)=f\left(4\right)$}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 取 $x=y=1$，得 $f\left(1\right)=2f\left(1\right)$，$f\left(1\right)=0$．
+
+任取 $0<x_1<x_2$，令 $t=\dfrac{x_2}{x_1}$，则 $t>1$，$x_2=x_1t$．
+
+由已知关系，$f\left(x_2\right)=f\left(x_1\right)+f\left(t\right)$，又 $f\left(t\right)>0$，所以 $f\left(x_2\right)>f\left(x_1\right)$．
+
+\result{由严格增函数的定义，$f\left(x\right)$ 在 $\left(0,+\infty\right)$ 上是严格增函数．}
+\item 取 $x=y=2$，得 $f\left(4\right)=2f\left(2\right)=2$．
+
+不等式有意义须 $x>0$ 且 $x-3>0$，即 $x>3$．
+
+此时 $f\left(x\right)+f\left(x-3\right)=f\left(x\left(x-3\right)\right)$，不等式化为 $f\left(x\left(x-3\right)\right)\leq f\left(4\right)$．
+
+由\mbox{结论~\ref{c:strict}（1）}，它等价于 $x\left(x-3\right)\leq4$，即 $\left(x-4\right)\left(x+1\right)\leq0$，$-1\leq x\leq4$．
+
+\result{与 $x>3$ 取交集，解集为 $\left(3,4\right]$．}
+
+\centerfigure{\FigProductFour}{$x>3$ 时 $x^2-3x\leq4$ 的解集为 $\left(3,4\right]$}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+关系式涉及积 $xy$，证明单调性时以 $\dfrac{x_2}{x_1}$ 表示两个自变量的关系．
+
+解不等式须先写出定义域条件 $x>3$，再用 $f\left(4\right)=2$ 将右边化为函数值．
+\end{remark}
+
+\section{奇偶性的判定与应用}
+
+若 $f\left(x\right)$ 的定义域 $D$ 关于原点对称，且对任意 $x\in D$ 都有 $f\left(-x\right)=-f\left(x\right)$，则称 $f\left(x\right)$ 为\term{奇函数}；若都有 $f\left(-x\right)=f\left(x\right)$，则称 $f\left(x\right)$ 为\term{偶函数}．
+
+\begin{conclusion}[奇偶性的判定]\label{c:parity}
+\begin{points}
+\item 说明函数不是奇函数（偶函数），须指出定义域不关于原点对称，或给出一个使 $f\left(-x\right)=-f\left(x\right)$（$f\left(-x\right)=f\left(x\right)$）不成立的 $x$．
+\item 奇函数在 $x=0$ 处有定义时 $f\left(0\right)=0$；偶函数满足 $f\left(x\right)=f\left(\left\lvert x\right\rvert\right)$．
+\item 由奇偶性求参数：可先由特殊值求出候选值，再验证等式对定义域内一切 $x$ 成立．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+在关于原点对称的公共定义域上，两个奇函数的积、两个偶函数的积为偶函数，奇函数与偶函数的积为奇函数；奇函数的绝对值为偶函数．
+
+常见的奇函数可先写出再验证：$\lg\left(x+\sqrt{x^2+1}\right)$（$x$ 与 $-x$ 对应的真数之积为 $1$），$\dfrac{a^x-1}{a^x+1}$（$a>0$，$a\neq1$），$x^3+kx$，$x+\sin x$．
+\end{explanation}
+
+\begin{attention}
+$f\left(0\right)=0$ 只在 $0$ 属于定义域时可用；由特殊值得到的参数值只是必要条件，须验证充分性．
+\end{attention}
+
+\importance{2}
+% 题源ID：L03-MMS2-E06；类别：原题；精确路径：素材/2022一模/137-2022静安一模.pdf；题号：T15；范围：保留原题与四个选项．
+\begin{example}[2022静安一模·T15][36mm]
+函数 $y=x^2+\left\lvert\lg\left(x+\sqrt{x^2+1}\right)\right\rvert+1$ 的图像\choice{$\mathrm C$}
+\begin{choices}
+\task 关于原点对称
+\task 关于 $x$ 轴对称
+\task 关于 $y$ 轴对称
+\task 关于直线 $y=x$ 对称
+\end{choices}
+\end{example}
+
+\begin{solution}
+\method{解法一（偶函数的定义）}对任意 $x\in\R$，$\sqrt{x^2+1}>\left\lvert x\right\rvert\geq-x$，所以 $x+\sqrt{x^2+1}>0$，定义域为 $\R$，关于原点对称．
+
+记 $\varphi\left(x\right)=\lg\left(x+\sqrt{x^2+1}\right)$．
+
+由 $\left(\sqrt{x^2+1}-x\right)\left(\sqrt{x^2+1}+x\right)=1$，得
+$$
+\varphi\left(-x\right)=\lg\left(\sqrt{x^2+1}-x\right)=\lg\frac1{x+\sqrt{x^2+1}}=-\varphi\left(x\right),
+$$
+所以 $\left\lvert\varphi\left(-x\right)\right\rvert=\left\lvert\varphi\left(x\right)\right\rvert$，$f\left(-x\right)=f\left(x\right)$．
+
+由偶函数的定义，函数为偶函数，图像关于 $y$ 轴对称．
+
+\result{故选 C．}
+
+\method{解法二（特殊值排除）}$f\left(0\right)=0+\left\lvert\lg1\right\rvert+1=1\neq0$，函数不是奇函数，排除 $\mathrm A$．
+
+图像关于 $x$ 轴对称时，点 $\left(0,1\right)$ 与 $\left(0,-1\right)$ 都在图像上，与函数的定义矛盾，排除 $\mathrm B$．
+
+图像关于直线 $y=x$ 对称时，点 $\left(1,0\right)$ 在图像上，但 $f\left(1\right)\geq1^2+1=2\neq0$，排除 $\mathrm D$．
+
+\result{故选 C．}
+\end{solution}
+
+\begin{remark}
+$\lg\left(x+\sqrt{x^2+1}\right)$ 是奇函数：$x$ 与 $-x$ 对应的真数之积为 $1$，对数互为相反数．
+
+解法一给出图像关于 $y$ 轴对称的证明；解法二只说明其余三个选项不成立，适用于选择题．
+\end{remark}
+
+\importance{3}
+% 题源ID：L03-MMS2-E07；类别：原题；精确路径：素材/2024二模/14-2024ğĈĈÖĥŝÄ£.pdf（2024黄浦二模）；题号：T17；范围：保留原题两问．
+\begin{example}[2024黄浦二模·T17][64mm]
+设 $a\in\R$，函数 $f\left(x\right)=\dfrac{2^x+a}{2^x-1}$．
+\begin{parts}
+\item 求 $a$ 的值，使得 $y=f\left(x\right)$ 为奇函数；
+\item 若 $f\left(2\right)=a$，求满足 $f\left(x\right)>a$ 的实数 $x$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）必要：$f\left(-1\right)=-f\left(1\right)$\so$-\left(1+2a\right)=-\left(a+2\right)$\so$a=1$\quad\no{用 $f\left(0\right)=0$}{$0$ 不在定义域内}}
+
+\map{充分：\goal{$a=1$ 时 $f\left(-x\right)=-f\left(x\right)$ 对一切 $x\neq0$ 成立}\from$\frac{2^{-x}+1}{2^{-x}-1}=\frac{1+2^x}{1-2^x}$（分子分母同乘 $2^x$）}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 定义域为 $\left\{x\mid x\neq0\right\}$，关于原点对称．
+
+\method{解法一（定义法）}
+$$
+f\left(-x\right)=\frac{2^{-x}+a}{2^{-x}-1}=\frac{1+a\cdot2^x}{1-2^x}.
+$$
+由奇函数的定义，$f\left(-x\right)=-f\left(x\right)=\dfrac{2^x+a}{1-2^x}$ 对一切 $x\neq0$ 成立，即 $1+a\cdot2^x=2^x+a$，$\left(a-1\right)\left(2^x-1\right)=0$．
+
+$x\neq0$ 时 $2^x-1\neq0$．
+
+\result{所以 $a=1$．}
+
+\method{解法二（先特殊后一般）}由奇函数的定义，$f\left(-1\right)=-f\left(1\right)$．
+
+$f\left(1\right)=a+2$，$f\left(-1\right)=\dfrac{\frac12+a}{\frac12-1}=-\left(1+2a\right)$，于是 $1+2a=a+2$，$a=1$．
+
+验证：$a=1$ 时 $f\left(-x\right)=\dfrac{2^{-x}+1}{2^{-x}-1}=\dfrac{1+2^x}{1-2^x}=-f\left(x\right)$ 对一切 $x\neq0$ 成立，$f\left(x\right)$ 是奇函数．
+
+\result{所以 $a=1$．}
+\item 由 $f\left(2\right)=\dfrac{4+a}3=a$，得 $a=2$．
+
+不等式 $\dfrac{2^x+2}{2^x-1}>2$ 化为 $\dfrac{4-2^x}{2^x-1}>0$，即 $1<2^x<4$．
+
+由指数函数 $y=2^x$ 严格递增，得 $0<x<2$．
+
+\result{所以 $x$ 的取值范围是 $\left(0,2\right)$．}
+
+\centerfigure{\FigOddExpGraph}{$a=2$：$f\left(x\right)=1+\frac3{2^x-1}$，$f\left(x\right)>2$ 的解集为 $\left(0,2\right)$}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+由奇函数求参数，解法二由特殊值得到候选值，须验证等式对定义域内一切 $x$ 成立；本题 $0$ 不在定义域内，不能用 $f\left(0\right)=0$．
+\end{remark}
+
+\section{分段函数}
+
+\term{分段函数}在定义域的不同部分有不同的解析式，它是一个函数；其定义域是各段定义域的并集，值域是各段值域的并集．
+
+\begin{conclusion}[分段函数]\label{c:piece}
+\begin{points}
+\item 设 $f\left(x\right)$ 在 $D_1$、$D_2$ 上的值域 $A_1$、$A_2$ 分别是以实数 $m_1$、$m_2$ 为左端点的区间．$f\left(x\right)$ 存在最小值，当且仅当 $m_1$、$m_2$ 中较小的一个属于相应的区间（$m_1=m_2$ 时，至少属于其中一个区间），此时最小值为 $\min\left\{m_1,m_2\right\}$．
+\item 设 $f\left(x\right)$ 在 $\left(-\infty,b\right)$、$\left[b,+\infty\right)$ 上的解析式分别为 $f_1\left(x\right)$、$f_2\left(x\right)$，且 $f_1\left(x\right)$ 在 $\left(-\infty,b\right]$ 上的图像是连续曲线．$f\left(x\right)$ 在 $\R$ 上严格递增，当且仅当 $f_1\left(x\right)$、$f_2\left(x\right)$ 在相应区间上严格递增，且 $f_1\left(b\right)\leq f_2\left(b\right)$；严格递减时，当且仅当两段严格递减，且 $f_1\left(b\right)\geq f_2\left(b\right)$．
+\item 解分段函数的方程或不等式：按自变量所在的段分别写出解析式并求解，每段的解与该段取交集，再取各段结果的并集．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c:piece}（2）}（严格递增）：当 $f_1\left(b\right)\leq f_2\left(b\right)$ 时，对 $x_1<b\leq x_2$，$f\left(x_1\right)<f_1\left(b\right)\leq f_2\left(b\right)\leq f\left(x_2\right)$．
+
+当 $f_1\left(b\right)>f_2\left(b\right)$ 时，由 $f_1\left(x\right)$ 的图像在 $x=b$ 处连续，存在 $x_1<b$ 使 $f_1\left(x_1\right)>f_2\left(b\right)$，$f\left(x\right)$ 不是严格增函数．
+\end{derivation}
+
+\begin{explanation}
+分段函数在 $\R$ 上严格单调，须同时写出三个条件：两段各自的单调性（一次函数看斜率的符号，指数函数看底数与 $1$ 的大小）与分段点处的比较；只写分段点处的条件会多出参数的范围．
+
+判断最小值是否存在时，写出每段的下确界及能否取到：在 $\left(2,+\infty\right)$ 上严格递增的段，下确界为解析式在 $x=2$ 处的值，取不到；$0<a<1$ 时 $2a^{x-1}$（$x>2$）严格递减，下确界 $0$ 取不到．
+
+下确界取不到时，须另一段的最小值不大于它．
+\end{explanation}
+
+\begin{attention}
+$f_1\left(b\right)$ 不是左段的函数值，所以\mbox{结论~\ref{c:piece}（2）}中允许取等号．
+
+指数函数的底数 $a=1$ 时为常数函数，须单独讨论．
+\end{attention}
+
+\importance{2}
+% 题源ID：L03-MMS2-E08；类别：规范化整理；精确路径：素材/2025一模/01-2025黄浦一模.pdf；题号：T9；范围：原卷 PDF 中“$x\geq0$”的“$\geq$”字形缺失，由另一段 $x<0$ 及原卷答案 $(-1,0)$ 确定，其余不变．
+\begin{example}[2025黄浦一模·T9][36mm]
+若 $f\left(x\right)=x^3$，$g\left(x\right)=\begin{cases}f\left(x\right),&x\geq0,\\f\left(-x\right),&x<0,\end{cases}$ 则不等式 $g\left(x\right)<-x$ 的解集为\blank{$\left(-1,0\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$g\left(x\right)=\left\lvert x\right\rvert^3\geq0$，右边 $-x$ 在 $x\geq0$ 时非正}{$x\geq0$ 时不等式不成立，只须在 $x<0$ 上求解，令 $t=-x$ 化为 $t^3<t$（解法二）；也可按段求解再取并集（解法一）；$g\left(x\right)$ 在 $\R$ 上不单调，不能整体去掉函数符号．}
+\end{thinkmap}
+
+\begin{solution}
+由 $f\left(x\right)=x^3$，$x\geq0$ 时 $g\left(x\right)=x^3$，$x<0$ 时 $g\left(x\right)=\left(-x\right)^3=-x^3$．
+
+\method{解法一（分段求解）}由\mbox{结论~\ref{c:piece}（3）}，按 $x$ 所在的段分别求解．
+\begin{branches}
+\item[$x\geq0$ 时：]不等式为 $x^3<-x$，即 $x\left(x^2+1\right)<0$，得 $x<0$，与 $x\geq0$ 无公共部分，无解．
+\item[$x<0$ 时：]不等式为 $-x^3<-x$，即 $x\left(x-1\right)\left(x+1\right)>0$，得 $-1<x<0$ 或 $x>1$，与 $x<0$ 取交集得 $-1<x<0$．
+\end{branches}
+
+\result{取并集，解集为 $\left(-1,0\right)$．}
+
+\method{解法二（先定符号）}$g\left(x\right)=\left\lvert x\right\rvert^3\geq0$．
+
+若 $x\geq0$，则 $-x\leq0\leq g\left(x\right)$，不等式不成立，所以 $x<0$．
+
+令 $t=-x>0$，不等式化为 $t^3<t$，即 $t^2<1$，得 $0<t<1$，$-1<x<0$．
+
+\result{所以解集为 $\left(-1,0\right)$．}
+\end{solution}
+
+\begin{remark}
+两段上的不等式不同，每段求得的解须与该段取交集，再取并集；$x\geq0$ 一段求得的 $x<0$ 须舍去．
+
+$g\left(x\right)$ 是偶函数，在 $\R$ 上不单调，右边 $-x$ 也不是 $g$ 的函数值，不能整体去掉函数符号；解法二由 $g\left(x\right)\geq0$ 先确定 $x<0$，只剩一段．
+\end{remark}
+
+\importance{3}
+% 题源ID：L03-MMS2-E09；类别：原创；精确路径：—；题号：—；范围：分段函数严格递减求参数，分段点两侧比较及左段端点取不到（替换旧稿第 8 题）．
+\begin{example}[][44mm]
+已知 $a>0$ 且 $a\neq1$，函数
+$$
+f\left(x\right)=\begin{cases}\left(2a-1\right)x+3a,&x<1,\\ a^x,&x\geq1\end{cases}
+$$
+是 $\R$ 上的严格减函数，求 $a$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{目标：$f\left(x\right)$ 在 $\R$ 上严格减}\from\need{右段严格减\from$0<a<1$\\左段严格减\from$2a-1<0$\\分段点处\from\paths{\ok{$5a-1\geq a$}（结论~\ref{c:piece}（2））\\\no{$5a-1>a$}{左段取不到 $x=1$，等号可取}}}}
+\end{thinkmap}
+
+\begin{solution}
+右段 $y=a^x$ 在 $\left[1,+\infty\right)$ 上严格递减，由指数函数的单调性，$0<a<1$．
+
+左段 $y=\left(2a-1\right)x+3a$ 在 $\left(-\infty,1\right)$ 上严格递减，须 $2a-1<0$，即 $a<\dfrac12$．
+
+分段点两侧：左段在 $\left(-\infty,1\right]$ 上的图像是连续曲线，$f_1\left(1\right)=5a-1$，$f_2\left(1\right)=a$．
+
+由\mbox{结论~\ref{c:piece}（2）}，须
+$$
+5a-1\geq a,\qquad\text{即}\quad a\geq\frac14 .
+$$
+
+\result{综上，$a$ 的取值范围是 $\left[\dfrac14,\dfrac12\right)$．}
+
+\figurepair{\FigPieceDecA}{$a=\frac14$：左段趋于 $\frac14$，右段从 $\frac14$ 开始，严格递减}{\FigPieceDecB}{$a=\frac15$：在 $x=1$ 处函数值上升}
+\end{solution}
+
+\begin{remark}
+左段在 $x=1$ 处的值 $5a-1$ 取不到，所以 $5a-1=a$ 时仍严格递减．
+
+$a<\dfrac14$ 时，取 $x_1=1-\dfrac{1-4a}{2\left(1-2a\right)}<1$，则 $f\left(x_1\right)=a-\dfrac{1-4a}2<a=f\left(1\right)$，函数值上升．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS2-E10；类别：原题；精确路径：素材/2024二模/10-2024松江二模.pdf；题号：T11；范围：保留原题．
+\begin{example}[2024松江二模·T11][44mm]
+已知 $0<a<2$，函数
+$$
+y=\begin{cases}\left(a-2\right)x+4a+1,&x\leq2,\\ 2a^{x-1},&x>2,\end{cases}
+$$
+若该函数存在最小值，则实数 $a$ 的取值范围是\blank{$\left(0,\dfrac12\right]\cup\left\{1\right\}$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：左段是严格减的一次函数，右段的单调性由底数决定}{左段值域为 $\left[6a-3,+\infty\right)$，最小值可取；右段按 $a$ 与 $1$ 的大小分类，在 $a=1$ 处单调性改变．}
+
+\map{\goal{函数存在最小值}\from\paths{\ok{比较两段值域的左端点及能否取到（结论~\ref{c:piece}（1））}\\[2pt]\no{取两段最小值中较小者}{右段可能没有最小值}}}
+
+\map{\casesplit{底数 $a$ 与 $1$ 的大小}{\when{$0<a<1$}{右段值域 $\left(0,2a\right)$，$0$ 取不到\so$6a-3\leq0$}\\\when{$a=1$}{右段恒为 $2$，最小值为 $2$}\\\when{$1<a<2$}{右段值域 $\left(2a,+\infty\right)$，$2a<6a-3$，无最小值}}}
+\end{thinkmap}
+
+\begin{solution}
+左段：$a-2<0$，$y$ 在 $\left(-\infty,2\right]$ 上严格递减，值域为 $\left[6a-3,+\infty\right)$，最小值 $6a-3$ 在 $x=2$ 处取得．
+
+右段（$x>2$）：
+\begin{branches}
+\item[$0<a<1$ 时：]严格递减，值域为 $\left(0,2a\right)$；
+\item[$a=1$ 时：]恒等于 $2$；
+\item[$1<a<2$ 时：]严格递增，值域为 $\left(2a,+\infty\right)$．
+\end{branches}
+
+由\mbox{结论~\ref{c:piece}（1）}，按 $a$ 分类．
+\begin{branches}
+\item[$0<a<1$ 时：]两段值域的左端点为 $6a-3$（可取）与 $0$（不可取），函数存在最小值当且仅当 $6a-3\leq0$，即 $0<a\leq\dfrac12$．
+\item[$a=1$ 时：]值域为 $\left[3,+\infty\right)\cup\left\{2\right\}$，最小值为 $2$．
+\item[$1<a<2$ 时：]$6a-3-2a=4a-3>0$，较小的左端点 $2a$ 不可取，函数没有最小值．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left(0,\dfrac12\right]\cup\left\{1\right\}$．}
+
+\figurepair{\FigMinExistA}{$a=\frac12$：最小值 $0$ 在 $x=2$ 处取得}{\FigMinExistB}{$a=\frac34$：函数值趋于 $0$，没有最小值}
+\end{solution}
+
+\begin{remark}
+底数 $a=1$ 时右段为常数函数，须单独讨论．
+
+$a=\dfrac12$ 时左段的最小值 $0$ 等于右段的下界，由左段取得，所以 $\dfrac12$ 可取．
+\end{remark}
+
+\section{对称中心}
+
+若对定义域内任意 $x$，都有 $2m-x$ 属于定义域，且 $f\left(x\right)+f\left(2m-x\right)=2n$，则称点 $\left(m,n\right)$ 为 $f\left(x\right)$ 的图像的\term{对称中心}．
+
+\begin{conclusion}[对称中心]\label{c:center}
+\begin{points}
+\item 对定义域内一切 $x$，$f\left(a+x\right)+f\left(b-x\right)=2c$ 当且仅当 $f\left(x\right)$ 的图像关于点 $\left(\dfrac{a+b}2,c\right)$ 对称．
+\item $f\left(x\right)$ 的图像关于点 $\left(m,n\right)$ 对称，当且仅当 $g\left(x\right)=f\left(x+m\right)-n$ 为奇函数；此时 $x_1+x_2=2m\Rightarrow f\left(x_1\right)+f\left(x_2\right)=2n$．
+\item 若 $f\left(x\right)$ 的图像关于点 $\left(m,n\right)$ 对称，且 $f\left(x\right)$ 是严格单调函数，则 $f\left(x_1\right)+f\left(x_2\right)=2n\Longleftrightarrow x_1+x_2=2m$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigCenterCubic}{$y=x^3-3x^2+3$ 关于点 $\left(1,1\right)$ 对称：$x_A+x_B=2$ 时 $y_A+y_B=2$}
+
+\begin{derivation}
+\begin{points}
+\item 设 $x\in D$ 时 $a+b-x\in D$．
+
+在 $f\left(a+x\right)+f\left(b-x\right)=2c$ 中取 $x=x_0-a$，得 $f\left(a+b-x_0\right)=2c-f\left(x_0\right)$，即图像上的点 $\left(x_0,y_0\right)$ 关于点 $\left(\dfrac{a+b}2,c\right)$ 的对称点也在图像上．
+\item $y=f\left(x+m\right)-n$ 的图像由 $y=f\left(x\right)$ 的图像平移得到，点 $\left(m,n\right)$ 对应原点．
+
+$g\left(x\right)$ 为奇函数，即 $f\left(m+x\right)-n=-\left[f\left(m-x\right)-n\right]$，也即 $f\left(m+x\right)+f\left(m-x\right)=2n$．
+\item $f\left(x\right)$ 严格单调时，由 $f\left(x_2\right)=2n-f\left(x_1\right)=f\left(2m-x_1\right)$ 及\mbox{结论~\ref{c:strict}（1）}得 $x_2=2m-x_1$．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+求对称中心：设对称中心为 $\left(m,n\right)$，令 $f\left(m+x\right)+f\left(m-x\right)=2n$ 对一切 $x$ 成立，比较系数确定 $m$、$n$；或将 $f\left(x+m\right)-n$ 展开，令其为奇函数．
+
+三次函数 $y=ax^3+bx^2+cx+d$ 的对称中心的横坐标为 $-\dfrac b{3a}$，可先写出再验证．
+
+函数值求和时，将自变量之和为 $2m$ 的项两两配对；项数为奇数时，未配对的中间项为 $f\left(m\right)=n$．
+
+图像关于点 $\left(m,n\right)$ 对称的函数，在 $m$ 两侧的单调性相同：在 $\left[m,+\infty\right)$ 上严格递增，则在 $\R$ 上严格递增．
+\end{explanation}
+
+\begin{attention}
+由函数值之和推出自变量之和，须 $f\left(x\right)$ 严格单调．
+
+“$f\left(x+1\right)-2$ 为奇函数”给出的对称中心是 $\left(1,2\right)$，不是 $\left(-1,-2\right)$．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS2-E11；类别：原创；精确路径：—；题号：—；范围：由平移后的奇函数确定对称中心、配对求和，并结合单调性解不等式（旧稿第 14 题，增加第（2）问）．
+\begin{example}[][64mm]
+函数 $f\left(x\right)$ 的定义域为 $\R$，且 $g\left(x\right)=f\left(x+1\right)-2$ 为奇函数．
+\begin{parts}
+\item 求 $f\left(1\right)$ 及 $f\left(-2\right)+f\left(-1\right)+f\left(0\right)+f\left(1\right)+f\left(2\right)+f\left(3\right)+f\left(4\right)$ 的值；
+\item 若 $f\left(x\right)$ 在 $\left[1,+\infty\right)$ 上是严格增函数，解不等式 $f\left(x\right)+f\left(x-3\right)>4$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（1）特征：$f\left(x+1\right)-2$ 为奇函数}{图像关于点 $\left(1,2\right)$ 对称，$f\left(1+x\right)+f\left(1-x\right)=4$；除 $f\left(1\right)=2$ 外各项的值不能确定，将自变量之和为 $2$ 的项两两配对．}
+
+\map{（2）\goal{要解 $f\left(x\right)+f\left(x-3\right)>4$}\from\paths{\ok{化为 $f\left(x\right)>f\left(5-x\right)$}\from$f\left(x\right)$ 在 $\R$ 上严格增（由对称性）\\[2pt]\ok{化为奇函数：$g\left(x-1\right)>g\left(4-x\right)$}\from$g\left(x\right)$ 在 $\R$ 上严格增}}
+\end{thinkmap}
+
+\begin{solution}
+由奇函数的定义，$g\left(-x\right)=-g\left(x\right)$，即 $f\left(1-x\right)-2=-f\left(1+x\right)+2$，所以对任意 $x$，
+$$
+f\left(1+x\right)+f\left(1-x\right)=4 .
+$$
+由\mbox{结论~\ref{c:center}（1）}，$f\left(x\right)$ 的图像关于点 $\left(1,2\right)$ 对称．
+\begin{parts}
+\item 取 $x=0$，得 $f\left(1\right)=2$．
+
+分别取 $x=3,2,1$，得 $f\left(4\right)+f\left(-2\right)=4$，$f\left(3\right)+f\left(-1\right)=4$，$f\left(2\right)+f\left(0\right)=4$．
+
+\centerfigure{\FigCenterExample}{以 $f\left(x\right)=2+\frac{\left(x-1\right)^3}8$ 为例：自变量之和为 $2$ 时函数值之和为 $4$}
+
+\result{所以 $f\left(1\right)=2$，所求的和为 $3\times4+2=14$．}
+\item \method{解法一（对称性证单调）}先证 $f\left(x\right)$ 在 $\R$ 上严格递增．
+
+由 $f\left(1+x\right)+f\left(1-x\right)=4$ 得 $f\left(x\right)=4-f\left(2-x\right)$．
+
+任取 $x_1<x_2\leq1$，则 $2-x_1>2-x_2\geq1$，$f\left(2-x_1\right)>f\left(2-x_2\right)$，所以 $f\left(x_1\right)<f\left(x_2\right)$，$f\left(x\right)$ 在 $\left(-\infty,1\right]$ 上严格递增．
+
+又 $f\left(x\right)$ 在 $\left[1,+\infty\right)$ 上严格递增，$x_1<1<x_2$ 时 $f\left(x_1\right)<f\left(1\right)<f\left(x_2\right)$，所以 $f\left(x\right)$ 是 $\R$ 上的严格增函数．
+
+不等式化为 $f\left(x\right)>4-f\left(x-3\right)=f\left(2-\left(x-3\right)\right)=f\left(5-x\right)$．
+
+由\mbox{结论~\ref{c:strict}（1）}，它等价于 $x>5-x$，即 $x>\dfrac52$．
+
+\result{所以解集为 $\left(\dfrac52,+\infty\right)$．}
+
+\method{解法二（化为奇函数）}$f\left(x\right)$ 在 $\left[1,+\infty\right)$ 上严格递增，所以 $g\left(x\right)=f\left(x+1\right)-2$ 在 $\left[0,+\infty\right)$ 上严格递增；$g\left(x\right)$ 是奇函数，由奇函数的定义，$g\left(x\right)$ 在 $\R$ 上严格递增．
+
+由 $f\left(x\right)=g\left(x-1\right)+2$，不等式化为
+$$
+g\left(x-1\right)+g\left(x-4\right)>0,\qquad\text{即}\quad g\left(x-1\right)>-g\left(x-4\right)=g\left(4-x\right).
+$$
+
+由\mbox{结论~\ref{c:strict}（1）}，$x-1>4-x$，$x>\dfrac52$．
+
+\result{所以解集为 $\left(\dfrac52,+\infty\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一由对称性证明 $f\left(x\right)$ 在 $\R$ 上严格递增；解法二将问题化为奇函数 $g\left(x\right)$ 的抽象不等式，奇函数在 $\left[0,+\infty\right)$ 上的单调性推广到 $\R$ 更为简便．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS2-E12；类别：规范化整理；精确路径：素材/2021一模/110-2021长宁一模.pdf；题号：T20（1）（3）；范围：取原第（1）（3）问，删去原第（2）问（不等式有解问题见第二课）；“探究……是否都有对称中心？若是……；若不是，证明你的结论”改为“判断……的图像是否都有对称中心；若是……；若不是，说明理由”（题干不用问号），其余条件保留．
+\begin{example}[2021长宁一模·T20（1）（3）][76mm]
+设 $f\left(x\right)=x^3+ax^2-2x$，其中常数 $a\in\R$．
+\begin{parts}
+\item 判断函数 $y=f\left(x\right)$ 的奇偶性，并说明理由；
+\item 已知：若对函数 $y=h\left(x\right)$ 定义域内的任意 $x$，都有 $h\left(x\right)+h\left(2m-x\right)=2n$，则函数 $y=h\left(x\right)$ 的图像有对称中心 $\left(m,n\right)$．利用以上结论判断：对于任意的实数 $a$，函数 $y=f\left(x\right)$ 的图像是否都有对称中心；若是，求出对称中心的坐标（用 $a$ 表示）；若不是，说明理由．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）三次函数含参数 $a$；$a=0$ 时 $f\left(x\right)$ 为奇函数，对称中心为原点；所求为每个 $a$ 对应的中心 $\left(m,n\right)$，或说明某个 $a$ 不存在中心．
+\xtry 按题设结论，将 $f\left(x\right)+f\left(2m-x\right)$ 展开为 $x$ 的多项式，令其恒等于 $2n$．
+\xstuck 展开后 $x^2$、$x$ 与常数项的系数都含 $m$、$a$，得到三个方程，展开与比较的计算量大，且须说明方程组对每个 $a$ 都有解．
+\xturn 以对称的变量表示：令 $x=m+t$，$f\left(m+t\right)+f\left(m-t\right)$ 中 $t$ 的奇次项相互抵消，只剩 $t^2$ 项与常数项．
+\xpath \map{$\left(6m+2a\right)t^2+2f\left(m\right)\equiv2n$\so$m=-\frac a3$，$n=f\left(m\right)$}（平移为奇函数时，令偶次项系数为零，结果相同）
+\xcheck $m=-\frac a3$ 对每个实数 $a$ 都存在，$a=0$ 时回到原点；$a=3$ 时中心为 $\left(-1,4\right)$，与图一致．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 定义域为 $\R$．
+\begin{branches}
+\item[$a=0$ 时：]$f\left(-x\right)=-x^3+2x=-f\left(x\right)$，由奇函数的定义，$f\left(x\right)$ 是奇函数．
+\item[$a\neq0$ 时：]$f\left(1\right)=a-1$，$f\left(-1\right)=a+1$．
+
+$f\left(-1\right)\neq f\left(1\right)$，$f\left(x\right)$ 不是偶函数；$f\left(-1\right)+f\left(1\right)=2a\neq0$，$f\left(x\right)$ 不是奇函数．
+\end{branches}
+
+\result{所以 $a=0$ 时 $f\left(x\right)$ 是奇函数；$a\neq0$ 时 $f\left(x\right)$ 既不是奇函数也不是偶函数．}
+\item \method{解法一（待定系数）}设 $m$、$n$ 为实数，对任意 $t$，
+$$
+f\left(m+t\right)+f\left(m-t\right)=\left(6m+2a\right)t^2+2m^3+2am^2-4m .
+$$
+
+取 $m=-\dfrac a3$，则 $6m+2a=0$，上式恒等于 $2\left(m^3+am^2-2m\right)=2f\left(m\right)$．
+
+令 $n=f\left(m\right)=\dfrac{2a^3}{27}+\dfrac{2a}3$，以 $x=m+t$ 代入，得 $f\left(x\right)+f\left(2m-x\right)=2n$ 对任意 $x$ 成立．
+
+\result{由已知结论，对任意实数 $a$，$f\left(x\right)$ 的图像都有对称中心 $\left(-\dfrac a3,\dfrac{2a^3}{27}+\dfrac{2a}3\right)$．}
+
+\method{解法二（平移为奇函数）}展开，得
+$$
+f\left(x+m\right)-n=x^3+\left(3m+a\right)x^2+\left(3m^2+2am-2\right)x+\left(m^3+am^2-2m-n\right).
+$$
+
+记 $G\left(x\right)=f\left(x+m\right)-n$，则 $G\left(x\right)+G\left(-x\right)=2\left(3m+a\right)x^2+2\left(m^3+am^2-2m-n\right)$．
+
+$G\left(x\right)$ 是奇函数，当且仅当上式对一切 $x$ 为零，即 $3m+a=0$ 且 $n=m^3+am^2-2m=f\left(m\right)$．
+
+所以 $m=-\dfrac a3$，$n=\dfrac{2a^3}{27}+\dfrac{2a}3$．
+
+\result{由\mbox{结论~\ref{c:center}（2）}，对称中心为 $\left(-\dfrac a3,\dfrac{2a^3}{27}+\dfrac{2a}3\right)$．}
+
+\centerfigure{\FigCubicCenter}{$a=3$：对称中心为 $M\left(-1,4\right)$}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$f\left(m+t\right)+f\left(m-t\right)$ 中 $t$ 的奇次项相互抵消，它是关于 $t$ 的二次多项式，与 $t$ 无关当且仅当 $t^2$ 的系数为零．
+
+三次函数的对称中心的横坐标为 $-\dfrac a3$．
+
+解法一使用题设给出的结论；解法二使用\mbox{结论~\ref{c:center}（2）}，由多项式为奇函数的条件比较系数．
+\end{remark}
+
+\section{解抽象不等式}
+
+\begin{conclusion}[奇偶性与单调性]\label{c:parmono}
+\begin{points}
+\item 若奇函数 $f\left(x\right)$ 在 $\left[0,b\right]$ 上严格递增（严格递减），则 $f\left(x\right)$ 在 $\left[-b,b\right]$ 上严格递增（严格递减）．
+\item 若偶函数 $f\left(x\right)$ 在 $\left[0,b\right]$ 上严格递增，则对 $x_1,x_2\in\left[-b,b\right]$，$f\left(x_1\right)<f\left(x_2\right)\Longleftrightarrow\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$．
+\end{points}
+以上 $\left[0,b\right]$、$\left[-b,b\right]$ 可分别以 $\left[0,+\infty\right)$、$\R$ 代替．
+\end{conclusion}
+
+\begin{conclusion}[解抽象不等式]\label{c:abs}
+写出各自变量的定义域条件；由奇偶性将不等式化为 $f\left(u\right)<f\left(v\right)$（偶函数化为 $f\left(\left\lvert u\right\rvert\right)<f\left(\left\lvert v\right\rvert\right)$）；由严格单调性化为 $u$、$v$ 的大小关系；与定义域条件取交集．
+\end{conclusion}
+
+\begin{derivation}
+设奇函数 $f\left(x\right)$ 在 $\left[0,b\right]$ 上严格递增．
+
+任取 $-b\leq x_1<x_2\leq0$，则 $0\leq-x_2<-x_1\leq b$，$f\left(-x_2\right)<f\left(-x_1\right)$，即 $f\left(x_1\right)<f\left(x_2\right)$；又 $x_1<0<x_2$ 时 $f\left(x_1\right)<f\left(0\right)<f\left(x_2\right)$．
+
+若偶函数 $f\left(x\right)$ 在 $\left[0,b\right]$ 上严格递增，则 $f\left(x_1\right)<f\left(x_2\right)$，即 $f\left(\left\lvert x_1\right\rvert\right)<f\left(\left\lvert x_2\right\rvert\right)$，由\mbox{结论~\ref{c:strict}（1）}，它等价于 $\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$．
+\end{derivation}
+
+\begin{explanation}
+题设为 $f\left(u\right)+f\left(v\right)<0$ 时，先判断 $f\left(x\right)$ 是否为奇函数：是奇函数时化为 $f\left(u\right)<f\left(-v\right)$，再由单调性去掉函数符号；如 $f\left(x\right)=3x+\sin x$ 与 $f\left(x\right)=\dfrac{1-2^x}{1+2^x}$ 都是奇函数，前者严格递增，后者严格递减．
+
+偶函数化为 $\left\lvert u\right\rvert<\left\lvert v\right\rvert$ 后，两边非负，可平方去掉绝对值，不必按 $u$、$v$ 的符号分类．
+\end{explanation}
+
+\begin{attention}
+$u$、$v$ 须属于定义域及同一单调区间；偶函数去掉函数符号时比较的是绝对值．
+
+定义域为 $\left(-1,1\right)$ 时，$u$、$v$ 都须属于 $\left(-1,1\right)$，这一条件常被遗漏．
+
+去掉函数符号后得到的恒成立问题，如 $k<2t^2-2t$ 对一切 $t$ 成立，最小值 $-\dfrac12$ 能取到，故 $k=-\dfrac12$ 不满足．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS2-E13；类别：改编；精确路径：素材/2021一模/116-2021ׁמֶײׂ»ִ£.pdf（卷头：上海市杨浦区2021届高三一模）；题号：T8；范围：保留题设“偶函数，x≥0 时 f(x)=2^x−1”，补“定义在 R 上”；所求不等式由 f(x)>1（只需比较 |x| 与 1）改为 f(2x−1)<f(x+1)，答案改为 (0,2)．原 PDF“x≥0”中的“≥”字形缺失，由原答案 (-∞,-1)∪(1,+∞) 确定．
+\begin{example}[2021杨浦一模·T8][44mm]
+$f\left(x\right)$ 是定义在 $\R$ 上的偶函数，当 $x\geq0$ 时，$f\left(x\right)=2^x-1$，则不等式 $f\left(2x-1\right)<f\left(x+1\right)$ 的解集为\blank{$\left(0,2\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：偶函数，$x\geq0$ 时 $f\left(x\right)=2^x-1$ 严格增}{函数值的大小由自变量的绝对值决定（结论~\ref{c:parmono}（2）），不等式化为 $\left\lvert2x-1\right\rvert<\left\lvert x+1\right\rvert$，两边非负，平方求解．}
+\end{thinkmap}
+
+\begin{solution}
+由指数函数的单调性，$f\left(x\right)=2^x-1$ 在 $\left[0,+\infty\right)$ 上严格递增．
+
+由\mbox{结论~\ref{c:parmono}（2）}，不等式等价于
+$$
+\left\lvert2x-1\right\rvert<\left\lvert x+1\right\rvert .
+$$
+
+两边都非负，它等价于 $\left(2x-1\right)^2<\left(x+1\right)^2$，即 $3x^2-6x<0$，$3x\left(x-2\right)<0$，得 $0<x<2$．
+
+\result{所以解集为 $\left(0,2\right)$．}
+
+\centerfigure{\FigTwoV}{$\left\lvert2x-1\right\rvert<\left\lvert x+1\right\rvert$ 的解集为 $\left(0,2\right)$}
+\end{solution}
+
+\begin{remark}
+偶函数在 $\left[0,+\infty\right)$ 上严格递增时，函数值的大小由自变量的绝对值决定．
+
+若去掉绝对值，由 $2x-1<x+1$ 得 $x<2$，会计入 $x=-1$ 等不满足的数：$f\left(-3\right)=f\left(3\right)=7>f\left(0\right)=0$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS2-E14；类别：原题；精确路径：素材/2024一模/157-2024虹口一模.pdf；题号：T9；范围：保留原题．
+\begin{example}[2024虹口一模·T9][44mm]
+已知 $y=f\left(x\right)$ 是定义在 $\left(-1,1\right)$ 上的函数，若 $f\left(x\right)=3x+\sin x$，且 $f\left(1-a^2\right)+f\left(1-a\right)<0$，则实数 $a$ 的取值范围为\blank{$\left(1,\sqrt2\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：两个函数值之和小于 $0$，$f\left(x\right)=3x+\sin x$ 由两个奇函数相加，且在 $\left(-1,1\right)$ 上两项都严格增}{由奇偶性化为 $f\left(1-a^2\right)<f\left(a-1\right)$，由严格单调性去掉函数符号；代入解析式含 $\sin$，不能用代数方法求解．}
+
+\map{\goal{去掉函数符号}\from\need{$1-a^2<a-1$（严格增）\\$1-a^2$、$a-1\in\left(-1,1\right)$（定义域）}}
+\end{thinkmap}
+
+\begin{solution}
+定义域 $\left(-1,1\right)$ 关于原点对称，$f\left(-x\right)=-3x-\sin x=-f\left(x\right)$，$f\left(x\right)$ 是奇函数．
+
+由一次函数的单调性，$y=3x$ 在 $\left(-1,1\right)$ 上严格递增；$\left(-1,1\right)\subseteq\left[-\dfrac\pi2,\dfrac\pi2\right]$，由正弦函数的单调性，$y=\sin x$ 在 $\left(-1,1\right)$ 上严格递增．
+
+两个严格增函数之和是严格增函数，所以 $f\left(x\right)$ 在 $\left(-1,1\right)$ 上严格递增．
+
+由奇函数的定义，不等式化为 $f\left(1-a^2\right)<-f\left(1-a\right)=f\left(a-1\right)$．
+
+由\mbox{结论~\ref{c:strict}（1）}及定义域，它等价于
+$$
+-1<1-a^2<1,\qquad -1<a-1<1,\qquad 1-a^2<a-1 .
+$$
+
+第一式得 $0<a^2<2$，第二式得 $0<a<2$，第三式得 $a^2+a-2>0$，即 $a<-2$ 或 $a>1$．
+
+取交集，$1<a<\sqrt2$．
+
+\result{所以 $a$ 的取值范围为 $\left(1,\sqrt2\right)$．}
+\end{solution}
+
+\begin{remark}
+两个自变量 $1-a^2$、$a-1$ 都必须属于定义域 $\left(-1,1\right)$，否则函数值没有意义；遗漏这一条件会得到 $a>1$ 或 $a<-2$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L03-MMS2-E15；类别：原题；精确路径：素材/2021一模/118-2021金山一模.pdf；题号：T19；范围：保留原题两问．
+\begin{example}[2021金山一模·T19][100mm]
+已知定义域为 $\R$ 的函数 $f\left(x\right)=\dfrac{1-2^x}{1+2^x}$．
+\begin{parts}
+\item 判断函数 $f\left(x\right)$ 在 $\R$ 上的单调性，并用函数单调性的定义证明；
+\item 若对于任意 $t\in\R$，不等式 $f\left(t^2-2t\right)+f\left(t^2-k\right)<0$ 恒成立，求实数 $k$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）\goal{要使不等式恒成立}\from$t^2-2t>k-t^2$ 恒成立\from\need{$f\left(x\right)$ 为奇函数\\$f\left(x\right)$ 严格减（第（1）问）}}
+
+\map{\goal{$2t^2-2t-k>0$ 恒成立}\from\paths{\ok{分离参数：$k<\left(2t^2-2t\right)_{\min}$}\\[2pt]\ok{判别式：$\Delta=4+8k<0$}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $f\left(x\right)$ 在 $\R$ 上是严格减函数．
+
+证明如下：任取 $x_1<x_2$，
+$$
+f\left(x_2\right)-f\left(x_1\right)=\frac{\left(1-2^{x_2}\right)\left(1+2^{x_1}\right)-\left(1-2^{x_1}\right)\left(1+2^{x_2}\right)}{\left(1+2^{x_1}\right)\left(1+2^{x_2}\right)}=\frac{2\left(2^{x_1}-2^{x_2}\right)}{\left(1+2^{x_1}\right)\left(1+2^{x_2}\right)}.
+$$
+
+由指数函数 $y=2^x$ 严格递增，$2^{x_1}<2^{x_2}$，所以 $f\left(x_2\right)<f\left(x_1\right)$．
+
+\result{由严格减函数的定义，$f\left(x\right)$ 在 $\R$ 上是严格减函数．}
+\item $f\left(-x\right)=\dfrac{1-2^{-x}}{1+2^{-x}}=\dfrac{2^x-1}{2^x+1}=-f\left(x\right)$，定义域关于原点对称，$f\left(x\right)$ 是奇函数．
+
+不等式化为 $f\left(t^2-2t\right)<-f\left(t^2-k\right)=f\left(k-t^2\right)$．
+
+由第（1）问及\mbox{结论~\ref{c:strict}（1）}，它等价于
+$$
+t^2-2t>k-t^2,\qquad\text{即}\quad 2t^2-2t-k>0 .
+$$
+
+\method{解法一（分离参数）}不等式即 $k<2t^2-2t$ 对任意 $t$ 成立．
+
+$2t^2-2t=2\left(t-\dfrac12\right)^2-\dfrac12$ 的最小值为 $-\dfrac12$（$t=\dfrac12$ 时取得）．
+
+\result{所以 $k$ 的取值范围是 $\left(-\infty,-\dfrac12\right)$．}
+
+\method{解法二（判别式法）}二次函数 $y=2t^2-2t-k$ 的图像开口向上，$y>0$ 对任意 $t$ 成立，当且仅当判别式 $4+8k<0$，即 $k<-\dfrac12$．
+
+\result{所以 $k$ 的取值范围是 $\left(-\infty,-\dfrac12\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$f\left(x\right)$ 严格递减，去掉函数符号时不等号反向．
+
+第（1）问也可将 $f\left(x\right)$ 化为 $-1+\dfrac2{1+2^x}$，由复合函数的单调性判断，但题目要求用定义证明．
+
+第（2）问 $k$ 须小于 $2t^2-2t$ 的最小值；最小值可以取到，所以 $k=-\dfrac12$ 不满足题意；解法二用判别式，不需要求最小值点．
+\end{remark}

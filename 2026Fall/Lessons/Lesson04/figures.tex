@@ -1,0 +1,378 @@
+% 第四课图形（两个班共用）。所有坐标均由函数解析式算出，横纵单位相同。
+% \aux{...} 中的图只在教师版出现。
+
+% 平移缩距：取 T=3，x+kT=0.6，x+(k+1)T=3.6，中点 2.1；y=3.1 位于右半段，
+% 到较近端点 x+(k+1)T 的距离为 0.5，不超过 T/2=1.5。
+\newcommand{\FigShiftNearest}{%
+\begin{tikzpicture}[x=1.45cm,y=1.45cm]
+\draw[mms/axis] (-0.1,0)--(4.4,0);
+\draw[mms/segment] (0.6,0)--(2.1,0);
+\draw[mms/segment2] (2.1,0)--(3.6,0);
+\foreach \p in {0.6,3.6} \draw[mms/line] (\p,-.07)--(\p,.07);
+\draw[mms/guide] (2.1,-.12)--(2.1,.3);
+\node[mms/point] at (3.1,0) {};
+\node[above] at (3.1,.03) {$y$};
+\node[below] at (0.6,-.05) {$x+kT$}; \node[below] at (3.6,-.05) {$x+\left(k+1\right)T$};
+\node[above] at (1.35,.03) {$\frac T2$}; \node[above] at (2.6,.03) {$\frac T2$};
+\end{tikzpicture}}
+
+% 虹口（2022二模）T12：f 为奇函数，图像关于 x=1 对称，[0,2] 上 f=x(2-x)，周期 4。
+% [-2,0]：x(x+2)；[2,4]：-(x-2)(4-x)；[4,6]：(x-4)(6-x)。
+% k1=1+sqrt2/2=1.7071，2k1=3.4142，f(k1)=1/2；k2=5/2-sqrt2/4=2.1464，2k2=4.2929，f(2k2)=1/2。
+\newcommand{\HOhkGraph}{%
+\draw[mms/axis] (-0.6,0)--(5.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.25)--(0,1.45) node[above] {$y$};
+\draw[mms/curve,domain=-0.45:0,samples=20] plot (\x,{\x*(\x+2)});
+\draw[mms/curve,domain=0:2,samples=60] plot (\x,{\x*(2-\x)});
+\draw[mms/curve,domain=2:4,samples=60] plot (\x,{-(\x-2)*(4-\x)});
+\draw[mms/curve,domain=4:5.55,samples=50] plot (\x,{(\x-4)*(6-\x)});
+\draw[mms/guide] (0,1)--(1,1)--(1,0);
+\draw[mms/guide] (0,.5)--(5.5,.5);
+\node[left] at (0,1) {$1$}; \node[left] at (0,.5) {$\frac12$};
+\node[below left] at (0,0) {$O$};
+\foreach \p/\l in {2/2,4/4} \node[below] at (\p,0) {$\l$};}
+\newcommand{\FigHkLeft}{%
+\begin{tikzpicture}[scale=1.05]
+\HOhkGraph
+\draw[mms/segment2] (1.7071,0)--(3.4142,0);
+\draw[mms/guide] (1.7071,0)--(1.7071,.5);
+\node[mms/point] at (1.7071,.5) {};
+\node[above] at (1.62,-.02) {\small$k$}; \node[above] at (3.41,-.02) {\small$2k$};
+\end{tikzpicture}}
+\newcommand{\FigHkRight}{%
+\begin{tikzpicture}[scale=1.05]
+\HOhkGraph
+\draw[mms/segment2] (2.1464,0)--(4.2929,0);
+\draw[mms/guide] (4.2929,0)--(4.2929,.5);
+\node[mms/point] at (4.2929,.5) {};
+\node[above] at (2.15,-.02) {\small$k$}; \node[below right] at (4.22,0) {\small$2k$};
+\end{tikzpicture}}
+
+% 黄浦（2022二模）T12，取 n=3：p(x)=f(x)-x，在 [m-1,m] 上 p=(x-m+1)(m-x)。
+% lambda_3=5-2sqrt6=0.101021，切点 (sqrt6, 0.247449)；交点 x=0、0.898979、1.131652、1.767327。
+\newcommand{\FigArches}{%
+\begin{tikzpicture}[scale=2.3]
+\draw[mms/axis] (-0.1,0)--(3.25,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.08)--(0,0.42) node[above] {$y$};
+\foreach \m in {1,2,3} \draw[mms/curve,domain=\m-1:\m,samples=40] plot (\x,{(\x-\m+1)*(\m-\x)});
+\draw[mms/curve2] (0,0)--(3.1,{3.1*0.101021});
+\foreach \x/\y in {0/0,0.898979/0.090817,1.131652/0.114320,1.767327/0.178538,2.449490/0.247449}
+  \node[mms/point] at (\x,\y) {};
+\foreach \p in {1,2,3} \node[below] at (\p,0) {$\p$};
+\node[below left] at (0,0) {$O$};
+\node[above right] at (2.97,.3) {$y=\lambda x$};
+\end{tikzpicture}}
+
+% 上海中学（2023学年高一期末）T10：|log_3 x|（0<x<3），4-x（x>=3）；
+% 取 t=1/2：a=3^{-1/2}=0.5774，b=3^{1/2}=1.7321，c=7/2。
+\newcommand{\FigLogThree}{%
+\begin{tikzpicture}[scale=.9]
+\draw[mms/axis] (-0.15,0)--(4.65,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.5)--(0,1.95) node[above] {$y$};
+\draw[mms/curve,domain=0.165:1,samples=60] plot (\x,{-ln(\x)/ln(3)});
+\draw[mms/curve,domain=1:3,samples=60] plot (\x,{ln(\x)/ln(3)});
+\draw[mms/curve] (3,1)--(4.42,-0.42);
+\draw[mms/guide] (0,1)--(3,1);
+\draw[mms/guide] (0,.5)--(4.2,.5) node[right] {$y=t$};
+\foreach \x/\l in {0.5774/a,1.7321/b,3.5/c}{\draw[mms/guide] (\x,.5)--(\x,0); \node[mms/point] at (\x,.5) {}; \node[below] at (\x,0) {$\l$};}
+\node[mms/closed point] at (3,1) {};
+\node[left] at (0,1) {$1$}; \node[below] at (1,0) {$1$}; \node[below] at (3,0) {$3$}; \node[below] at (4,0) {$4$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 松江（2021二模）T16，取 a=-4：x<=-2 时 f=1/x-2x-4，-2<=x<0 时 f=1/x+2x+4。
+% f(-2)=-1/2，f(-sqrt2/2)=4-2sqrt2=1.1716；y=0.8 与图像交于 x=-2.5929、-1.1742、-0.4258。
+\newcommand{\FigNonMonotone}{%
+\begin{tikzpicture}[scale=.78]
+\draw[mms/axis] (-3.45,0)--(0.35,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.15)--(0,2.35) node[above] {$y$};
+\draw[mms/curve,domain=-3.2:-2,samples=40] plot (\x,{1/\x-2*\x-4});
+\draw[mms/curve,domain=-2:-0.213,samples=80] plot (\x,{1/\x+2*\x+4});
+\draw[mms/guide] (-3.3,.8)--(0,.8);
+\foreach \x in {-2.5929,-1.1742,-0.4258} \node[mms/point] at (\x,.8) {};
+\draw[mms/guide] (-2,-.5)--(-2,0); \draw[mms/guide] (-0.7071,1.1716)--(-0.7071,0);
+\node[above] at (-2,0) {$\frac a2$}; \node[below] at (-0.62,0) {$-\frac{\sqrt2}2$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例5：f 以 4 为周期，[-2,2) 上 f=|x|；g(x)=f(2x-1)。
+% [0,4] 上 g 的折点 (0,1)、(1/2,0)、(3/2,2)、(5/2,0)、(7/2,2)、(4,1)；g=1/2 的根 1/4、3/4、9/4、11/4。
+\newcommand{\FigScaledG}{%
+\begin{tikzpicture}[scale=.7]
+\draw[mms/axis] (-0.15,0)--(4.5,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.2)--(0,2.45) node[above] {$y$};
+\draw[mms/curve] (0,1)--(0.5,0)--(1.5,2)--(2.5,0)--(3.5,2)--(4,1);
+\draw[mms/guide] (0,.5)--(4.2,.5) node[right] {$y=\frac12$};
+\foreach \x in {0.25,0.75,2.25,2.75} \node[mms/point] at (\x,.5) {};
+\foreach \x/\l in {1.5/\frac32,2.5/\frac52,4/4} \node[below] at (\x,0) {$\l$};
+\node[left] at (0,2) {$2$}; \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例6：f 为以 2 为周期的偶函数，[0,1] 上 f=x；[-1,3] 上折点 (-1,1)、(0,0)、(1,1)、(2,0)、(3,1)。
+% 直线 y=k(x+1) 过 P(-1,0)；k=1/4 时交点 x=-1/5、1/3、7/5、3；k=1/2 时过 (1,1)。
+\newcommand{\FigZigzagLine}{%
+\begin{tikzpicture}[scale=.88]
+\draw[mms/axis] (-1.4,0)--(3.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.2)--(0,1.55) node[above] {$y$};
+\draw[mms/curve] (-1,1)--(0,0)--(1,1)--(2,0)--(3,1);
+\draw[mms/curve2] (-1,0)--(3.3,1.075);
+\draw[mms/guide] (-1,0)--(1.45,1.225);
+\foreach \x/\y in {-0.2/0.2,0.3333/0.3333,1.4/0.6,3/1} \node[mms/point] at (\x,\y) {};
+\node[mms/point] at (-1,0) {};
+\node[below] at (-1,0) {$P$}; \node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 松江（2022二模）T12：g 为奇函数且 g(2+x)=g(2-x)，[0,2] 上 g=log_2(x+1)，周期 8；f=2^{-|x-2|}。
+% [0,4] 上交点 x=0.2244、3.7756（y=0.2921）；[8,12] 上交点 x=8.0108、11.9993。
+\newcommand{\FigSjPeriodEight}{%
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[mms/axis] (-0.4,0)--(13.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.85)--(0,1.95) node[above] {$y$};
+\draw[mms/curve,domain=0:2,samples=40] plot (\x,{ln(\x+1)/ln(2)});
+\draw[mms/curve,domain=2:4,samples=40] plot (\x,{ln(5-\x)/ln(2)});
+\draw[mms/curve,domain=4:6,samples=40] plot (\x,{-ln(\x-3)/ln(2)});
+\draw[mms/curve,domain=6:8,samples=40] plot (\x,{-ln(9-\x)/ln(2)});
+\draw[mms/curve,domain=8:10,samples=40] plot (\x,{ln(\x-7)/ln(2)});
+\draw[mms/curve,domain=10:12,samples=40] plot (\x,{ln(13-\x)/ln(2)});
+\draw[mms/curve,domain=12:13.2,samples=30] plot (\x,{-ln(\x-11)/ln(2)});
+\draw[mms/curve2,domain=0:2,samples=40] plot (\x,{2^(\x-2)});
+\draw[mms/curve2,domain=2:13.2,samples=120] plot (\x,{2^(2-\x)});
+\foreach \x/\y in {0.2244/0.2921,3.7756/0.2921,8.0108/0.0156,11.9993/0.0010} \node[mms/point] at (\x,\y) {};
+\foreach \p in {2,4,8,12} \node[below] at (\p,0) {$\p$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例12：偶函数，f(x+2)=f(x)，[0,1] 上 f=x^2+1；[2k-1,2k+1] 上 f=(x-2k)^2+1。
+% f=10/9 的点 x=1/3、5/3、7/3、11/3；解集 (1/3,5/3)∪(7/3,11/3)。
+\newcommand{\FigEvenParabola}{%
+\begin{tikzpicture}[scale=.95]
+\draw[mms/axis] (-1.3,0)--(4.45,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.15)--(0,2.4) node[above] {$y$};
+\draw[mms/curve,domain=-1:1,samples=40] plot (\x,{\x*\x+1});
+\draw[mms/curve,domain=1:3,samples=40] plot (\x,{(\x-2)^2+1});
+\draw[mms/curve,domain=3:4,samples=30] plot (\x,{(\x-4)^2+1});
+\draw[mms/guide] (-1.2,1.1111)--(4.2,1.1111);
+\draw[mms/segment2] (0.3333,0)--(1.6667,0);
+\draw[mms/segment2] (2.3333,0)--(3.6667,0);
+\foreach \x in {0.3333,1.6667,2.3333,3.6667} {\node[mms/point] at (\x,1.1111) {}; \draw[mms/guide] (\x,1.1111)--(\x,0);}
+\node[left] at (0,2) {$2$}; \node[below] at (2,0) {$2$}; \node[below] at (4,0) {$4$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例13：f 以 2 为周期，[0,2) 上 f=x。y=f(3x-1) 在 [0,2) 上分四段：
+% [0,1/3)：3x+1；[1/3,1)：3x-1；[1,5/3)：3x-3；[5/3,2)：3x-5。与 y=x 交于 (1/2,1/2)、(3/2,3/2)。
+\newcommand{\FigSawtooth}{%
+\begin{tikzpicture}[scale=1.35]
+\draw[mms/axis] (-0.12,0)--(2.35,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.12)--(0,2.3) node[above] {$y$};
+\draw[mms/curve2] (0,0)--(2,2);
+\draw[mms/curve] (0,1)--(0.3333,2) (0.3333,0)--(1,2) (1,0)--(1.6667,2) (1.6667,0)--(2,1);
+\foreach \p in {(0.3333,2),(1,2),(1.6667,2),(2,1),(2,2)} \node[mms/open point] at \p {};
+\foreach \p in {(0,1),(0.3333,0),(1,0),(1.6667,0)} \node[mms/closed point] at \p {};
+\draw[mms/segment2] (0.3333,0)--(0.5,0) (1,0)--(1.5,0) (1.6667,0)--(2,0);
+\draw[mms/guide] (0.5,.5)--(0.5,0) (1.5,1.5)--(1.5,0);
+\node[below] at (0.5,0) {\small$\frac12$}; \node[below] at (1.5,0) {\small$\frac32$};
+\node[below] at (2,0) {\small$2$}; \node[left] at (0,2) {\small$2$};
+\node[below left] at (0,0) {\small$O$};
+\end{tikzpicture}}
+
+% ===================== 解析配图（两个班的教师版） =====================
+
+% MMS1 例1（2023青浦一模 T15）论断③的反例：取 T=1，f(x)=[x/2]；
+% [-2,0) 上为 -1，[0,2) 上为 0，[2,4) 上为 1，左端点取到、右端点取不到；a=0.6 时取 b=a+1=1.6。
+\newcommand{\FigFloorSteps}{%
+\begin{tikzpicture}[scale=.62]
+\draw[mms/axis] (-2.6,0)--(4.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.5)--(0,1.8) node[above] {$y$};
+\draw[mms/curve] (-2,-1)--(0,-1) (0,0)--(2,0) (2,1)--(4,1);
+\foreach \x/\y in {-2/-1,0/0,2/1} \node[mms/closed point] at (\x,\y) {};
+\foreach \x/\y in {0/-1,2/0,4/1} \node[mms/open point] at (\x,\y) {};
+\draw[mms/mark,-{Stealth[length=1.4mm]}] (0.6,0.35) to[bend left=40] (1.6,0.35);
+\node[above] at (1.1,0.55) {$+1$};
+\foreach \x in {-2,2,4} \node[below] at (\x,0) {$\x$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例3：反例 f(x)=2x+1-[x]，[n,n+1) 上为 2x+1-n，从 (n,n+1) 升至 (n+1,n+3)（取不到）；
+% 与 y=x+1 只在整数点相交。
+\newcommand{\FigCounterSaw}{%
+\begin{tikzpicture}[scale=.5]
+\draw[mms/axis] (-1.5,0)--(3.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.4)--(0,5.6) node[above] {$y$};
+\draw[mms/aux] (-1,0)--(3.3,4.3) node[right] {$y=x+1$};
+\draw[mms/curve] (-1,0)--(0,2) (0,1)--(1,3) (1,2)--(2,4) (2,3)--(3,5);
+\foreach \x/\y in {-1/0,0/1,1/2,2/3} \node[mms/closed point] at (\x,\y) {};
+\foreach \x/\y in {0/2,1/3,2/4,3/5} \node[mms/open point] at (\x,\y) {};
+\foreach \x in {1,2,3} \node[below] at (\x,0) {$\x$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例5 解法二，取 n=3：psi_1(x)=1-x（0<x<=1），psi_2(x)=3-x-2/x（[1,2]），psi_3(x)=5-x-6/x（[2,3]）；
+% 最大值 lambda_2=3-2sqrt2=0.17157（x=sqrt2），lambda_3=5-2sqrt6=0.10102（x=sqrt6=2.44949）；
+% y=lambda_3 与各段交于 x=0.89898、1.13165、1.76733、2.44949（相切）。
+% 拱形高度不超过 0.18，纵向单位取横向的 4 倍；psi_1 只画出 y<=0.36 的部分。
+\newcommand{\FigPsiHumps}{%
+\begin{tikzpicture}[x=2.1cm,y=8.4cm]
+\draw[mms/axis] (-0.1,0)--(3.3,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.02)--(0,0.4) node[above] {$y$};
+\draw[mms/curve] (0.64,0.36)--(1,0);
+\draw[mms/curve,domain=1:2,samples=50] plot (\x,{3-\x-2/\x});
+\draw[mms/curve,domain=2:3,samples=50] plot (\x,{5-\x-6/\x});
+\draw[mms/curve2] (0,0.10102)--(3.1,0.10102) node[right] {$y=\lambda_3$};
+\foreach \x in {0.89898,1.13165,1.76733,2.44949} \node[mms/point] at (\x,0.10102) {};
+\foreach \p in {1,2,3} \node[below] at (\p,0) {$\p$};
+\node[below left] at (0,0) {$O$};
+\node[above] at (1.41421,0.17157) {$\psi_2$}; \node[above] at (2.44949,0.105) {$\psi_3$}; \node[right] at (0.7,0.3) {$\psi_1$};
+\end{tikzpicture}}
+
+% MMS1 例9 解法二：h(x)=x+1+2/x，x<-1 或 0<x<2。x=0.44 时 5.985；
+% (0,2) 上最小值 h(sqrt2)=1+2sqrt2=3.828，h(2^-)=4（取不到）；
+% (-∞,-1) 上最大值 h(-sqrt2)=1-2sqrt2=-1.828，x=-4.2 时 -3.676，h(-1^-)=-2（取不到）。
+\newcommand{\FigSepH}{%
+\begin{tikzpicture}[scale=.38]
+\draw[mms/axis] (-4.8,0)--(3,0) node[right] {$x$};
+\draw[mms/axis] (0,-4.2)--(0,6.8) node[above] {$y$};
+\draw[mms/curve,domain=0.44:1.995,samples=60] plot (\x,{\x+1+2/\x});
+\draw[mms/curve,domain=-4.2:-1.005,samples=60] plot (\x,{\x+1+2/\x});
+\draw[mms/aux] (-4.6,3.8284)--(2.6,3.8284) node[right] {$1+2\sqrt2$};
+\draw[mms/aux] (-4.6,-1.8284)--(2.6,-1.8284) node[right] {$1-2\sqrt2$};
+\node[mms/open point] at (2,4) {}; \node[mms/open point] at (-1,-2) {};
+\node[above right] at (2,4) {$\left(2,4\right)$}; \node[below right] at (-1,-2) {$\left(-1,-2\right)$};
+\node[mms/point] at (1.4142,3.8284) {}; \node[mms/point] at (-1.4142,-1.8284) {};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例10（3）：c=0.8 时 f(x)=c d(x)，d(x) 为 x 到最近偶数的距离；
+% 折点 (-2,0)、(-1,0.8)、(0,0)、(1,0.8)、(2,0)、(3,0.8)，端点 (-2.3,0.24)、(3.3,0.56)。
+\newcommand{\FigZigzagC}{%
+\begin{tikzpicture}[scale=.6]
+\draw[mms/axis] (-2.6,0)--(3.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.3)--(0,1.4) node[above] {$y$};
+\draw[mms/curve] (-2.3,0.24)--(-2,0)--(-1,0.8)--(0,0)--(1,0.8)--(2,0)--(3,0.8)--(3.3,0.56);
+\draw[mms/guide] (1,0.8)--(1,0) (0,0.8)--(1,0.8);
+\node[mms/point] at (1,0.8) {}; \node[mms/point] at (0,0) {};
+\node[left] at (0,0.8) {$c$}; \node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$}; \node[below] at (-2,0) {$-2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+
+% MMS2 例10（2021嘉定二模 T11），a=-1：x<2 时 g(x)=2^{-|x+1|}，峰值 (-1,1)，g(2^-)=1/8（取不到），
+% g(-4)=1/8，g(-6.5)=0.0221；x>=2 时 f(x)=x/(2x^2+8)，f(2)=1/8，f(7)=0.0660。纵向单位取横向的 4 倍。
+\newcommand{\FigUniquePreB}{%
+\begin{tikzpicture}[x=.38cm,y=1.52cm]
+\draw[mms/axis] (-7,0)--(8,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.08)--(0,1.25) node[above] {$y$};
+\draw[mms/curve,domain=-6.5:-1,samples=50] plot (\x,{pow(2,\x+1)});
+\draw[mms/curve,domain=-1:1.98,samples=50] plot (\x,{pow(2,-\x-1)});
+\draw[mms/curve2,domain=2:7.5,samples=40] plot (\x,{\x/(2*\x*\x+8)});
+\draw[mms/aux] (-6.8,0.125)--(7.6,0.125);
+\node[mms/open point] at (2,0.125) {}; \node[mms/point] at (-4,0.125) {};
+\node[above] at (-4,0.13) {$-4$}; \node[above right] at (2,0.13) {$y=\frac18$};
+\draw[mms/guide] (-1,1)--(-1,0) node[below] {$-1$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例2（2023松江二模 T11）：f 为奇函数，周期 2，(-1,0) 上 f=sqrt(-x)；
+% (0,1) 上 -sqrt x，(1,2) 上 sqrt(2-x)，(-2,-1) 上 -sqrt(x+2)；f(0)=f(±1)=f(±2)=0。
+% x=-1/2 时 f=sqrt(1/2)=0.70711。
+\newcommand{\FigOddSqrtPeriod}{%
+\begin{tikzpicture}[scale=.9]
+\draw[mms/axis] (-2.5,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=-2:-1.0001,samples=40] plot (\x,{-sqrt(\x+2)});
+\draw[mms/curve,domain=-0.9999:0,samples=40] plot (\x,{sqrt(-\x)});
+\draw[mms/curve,domain=0:0.9999,samples=40] plot (\x,{-sqrt(\x)});
+\draw[mms/curve,domain=1.0001:2,samples=40] plot (\x,{sqrt(2-\x)});
+\foreach \p in {(-1,1),(-1,-1),(1,1),(1,-1)} \node[mms/open point] at \p {};
+\foreach \p in {(-1,0),(1,0)} \node[mms/closed point] at \p {};
+\draw[mms/guide] (-0.5,0.70711)--(-0.5,0);
+\node[mms/point] at (-0.5,0.70711) {};
+\node[below] at (-0.5,0) {$-\frac12$}; \node[below right] at (1,0) {$1$}; \node[below left] at (-1,0) {$-1$};
+\node[below] at (2,0) {$2$}; \node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例3（2022静安一模 T12）：已知 [2,3] 上 f=2x（4 到 6）；平移得 [0,1] 上 2x+4，
+% 由偶函数得 [-1,0] 上 4-2x，再平移得 [1,2] 上 8-2x。折点 (-1,6)、(0,4)、(1,6)、(2,4)、(3,6)。
+\newcommand{\FigEvenZigzag}{%
+\begin{tikzpicture}[scale=.42]
+\draw[mms/axis] (-1.6,0)--(3.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.4)--(0,7.2) node[above] {$y$};
+\draw[mms/curve] (-1,6)--(0,4)--(1,6)--(2,4);
+\draw[mms/curve2] (2,4)--(3,6);
+\draw[mms/guide] (1,6)--(1,0) (0,6)--(1,6) (3,6)--(3,0);
+\node[left] at (0,6) {$6$}; \node[left] at (0,4) {$4$};
+\foreach \x in {1,2,3} \node[below] at (\x,0) {$\x$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例4（2021青浦二模 T10）：f(x)=sin(2πx/3)(2cos(2πx/3)+1)=sin(2πx/3)+sin(4πx/3)，
+% 最大值约 1.760（x≈0.447），(0,6) 内零点 1、1.5、2、3、4、4.5、5。
+\newcommand{\FigSevenZeros}{%
+\begin{tikzpicture}[scale=.6]
+\draw[mms/axis] (-0.4,0)--(6.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.1)--(0,2.2) node[above] {$y$};
+\draw[mms/curve,domain=0:6,samples=200] plot (\x,{sin(120*\x)+sin(240*\x)});
+\foreach \x in {1,1.5,2,3,4,4.5,5} \node[mms/point] at (\x,0) {};
+\foreach \x in {3,6} \node[below] at (\x,0) {$\x$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例11：f 以 2 为周期，[0,2) 上 f=|x-1|；[0,4] 上折点 (0,1)、(1,0)、(2,1)、(3,0)、(4,1)；
+% f(f(x))=1-f(x)：折点 (0,0)、(1,1)、(2,0)、(3,1)、(4,0)；与 y=1/2 交于 x=1/2、3/2、5/2、7/2。
+\newcommand{\FigComposePeriodic}{%
+\begin{tikzpicture}[scale=.85]
+\draw[mms/axis] (-0.2,0)--(4.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.2)--(0,1.5) node[above] {$y$};
+\draw[mms/aux] (0,1)--(1,0)--(2,1)--(3,0)--(4,1);
+\draw[mms/curve] (0,0)--(1,1)--(2,0)--(3,1)--(4,0);
+\draw[mms/curve2] (0,0.5)--(4.3,0.5) node[right] {$y=\frac12$};
+\foreach \x in {0.5,1.5,2.5,3.5} \node[mms/point] at (\x,0.5) {};
+\node[mms/open point] at (4,0) {};
+\foreach \x in {1,2,3,4} \node[below] at (\x,0) {$\x$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例7（2025普陀一模 T12）：f(x)=|x-1/x+ln x|（x>0），g(x)=x-1/x+ln x 严格增，g(1/x)=-g(x)；
+% 取 a=2、b=1/2：f(2)=f(1/2)=3/2+ln2=2.19315；f(0.3)=4.2373，f(3.4)=4.3297，f(1)=0。
+\newcommand{\FigEqualLog}{%
+\begin{tikzpicture}[scale=.6]
+\draw[mms/axis] (-0.3,0)--(4,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.3)--(0,4.8) node[above] {$y$};
+\draw[mms/curve,domain=0.3:1,samples=60] plot (\x,{-(\x-1/\x+ln(\x))});
+\draw[mms/curve,domain=1:3.4,samples=60] plot (\x,{\x-1/\x+ln(\x)});
+\draw[mms/aux] (0,2.19315)--(3.5,2.19315);
+\draw[mms/guide] (0.5,2.19315)--(0.5,0) (2,2.19315)--(2,0);
+\node[mms/point] at (0.5,2.19315) {}; \node[mms/point] at (2,2.19315) {}; \node[mms/point] at (1,0) {};
+\node[below] at (0.5,0) {$b$}; \node[below] at (1,0) {$1$}; \node[below] at (2,0) {$a$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例7：h(x)=x+2/x，h(0.55)=4.1864，h(1)=h(2)=3，h(3)=11/3，h(4)=4.5，h(4.6)=5.0348；
+% 直线 y=3 与 y=11/3 之间的 a 使正整数解恰为 1、2。
+\newcommand{\FigIntSol}{%
+\begin{tikzpicture}[scale=.55]
+\draw[mms/axis] (-0.3,0)--(5.3,0) node[right] {$n$};
+\draw[mms/axis] (0,-0.3)--(0,5.6) node[above] {$y$};
+\draw[mms/curve,domain=0.55:4.6,samples=60] plot (\x,{\x+2/\x}) node[right] {$y=x+\frac2x$};
+\draw[mms/aux] (0,3)--(4.8,3); \draw[mms/aux] (0,11/3)--(4.8,11/3);
+\node[left] at (0,3) {$3$}; \node[left] at (0,3.8) {$\frac{11}3$};
+\foreach \n/\v in {1/3,2/3,3/3.66667,4/4.5} {\node[mms/point] at (\n,\v) {}; \draw[mms/guide] (\n,\v)--(\n,0); \node[below] at (\n,0) {$\n$};}
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例8（2023徐汇二模 T15）：x<=0 时 f=-x^2-2x，最大值 f(-1)=1，f(-2.6)=-1.56；x>0 时 f=|ln x|，
+% f(0.11)=2.2073，f(7.6)=2.0281。y=1/2 交于 x=-1.7071、-0.2929、0.6065、1.6487；y=2 交于 x=0.1353、7.3891。
+\newcommand{\FigXuhuiGraph}{%
+\begin{tikzpicture}[scale=.42]
+\draw[mms/axis] (-3,0)--(8.3,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.9)--(0,2.9) node[above] {$y$};
+\draw[mms/curve,domain=-2.6:0,samples=50] plot (\x,{-\x*\x-2*\x});
+\draw[mms/curve,domain=0.11:7.6,samples=120] plot (\x,{abs(ln(\x))});
+\draw[mms/aux] (-2.8,0.5)--(7.9,0.5) node[right] {$y=\frac12$};
+\draw[mms/aux] (-2.8,2)--(7.9,2) node[right] {$y=2$};
+\foreach \x in {-1.7071,-0.2929,0.6065,1.6487} \node[mms/point] at (\x,0.5) {};
+\foreach \x in {0.1353,7.3891} \node[mms/point] at (\x,2) {};
+\node[below] at (-2,0) {$-2$}; \node[below] at (1,0) {$1$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}

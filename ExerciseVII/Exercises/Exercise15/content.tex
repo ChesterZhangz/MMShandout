@@ -1,0 +1,279 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 15：导数、切线与牛顿迭代（对应 2027Winter 第七课、第八课）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{15}
+\label{ex:15}
+
+研究切线及由切线得到的迭代，对应寒假讲义第七课与第八课，核心方法有两个，例1、例2分别示范：
+\begin{points}
+  \item 切线问题从切点出发：设切点的横坐标为 $t$，写出切线方程，将切线经过某点、两条切线重合、切线与 $x$ 轴的交点等条件化为 $t$ 满足的方程；切线的条数是不同切线的个数，须另行判断不同的切点是否给出同一条切线．
+  \item 以切线与 $x$ 轴的交点逐次逼近函数的零点，得到牛顿迭代，误差由不动点处的二重因式决定．
+\end{points}
+真题解答使用教材中的求导法则与导数的单调性结论，习题最后由连续的定义证明它们．
+
+\begin{definition}[导数与切线]\label{def:ev15:derivative}%
+  设函数 $f$ 在含至少两个数的区间 $I$ 上有定义，$x_0\in I$．若存在实数 $L$，使函数 $u\colon I\to\R$（$x\neq x_0$ 时 $u\left(x\right)=\dfrac{f\left(x\right)-f\left(x_0\right)}{x-x_0}$，$u\left(x_0\right)=L$）在 $x_0$ 处连续（定义~\ref{def:ev12:continuity}），则称 $f$ 在 $x_0$ 处可导，$L$ 称为 $f$ 在 $x_0$ 处的导数，记为 $f'\left(x_0\right)$（满足要求的 $L$ 至多一个，在第~\ref{task:ev15:rules}~题（1）中证明）．若 $f$ 在 $I$ 的每一点处可导，则称 $f$ 在 $I$ 上可导，函数 $f'\colon I\to\R$，$x\mapsto f'\left(x\right)$ 称为 $f$ 的导函数．直线 $y=f\left(x_0\right)+f'\left(x_0\right)\left(x-x_0\right)$ 称为曲线 $y=f\left(x\right)$ 在点 $\left(x_0,f\left(x_0\right)\right)$ 处的切线．
+\end{definition}
+
+% 题源ID：EVII-15-E01；类别：原创；精确路径：Exercises/Exercise15/content.tex；题号：例1；范围：过点(0,b)作曲线y=x^4−2x^2的切线：切线过定点化为切点横坐标的方程，再由斜率与纵截距都相等求出唯一的一条在两点处相切的直线y=−1，据此由根的个数得到切线的条数；教学功能：切线的条数与重合的切线，支撑第1、3题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.7cm}\EVFigXVExTangents\end{minipage}}]
+%
+设 $b\in\R$．求过点 $P\left(0,b\right)$ 可以作曲线 $y=x^4-2x^2$ 的切线的条数．
+\end{example}
+\begin{analysis}
+切点横坐标 $t$ 满足的方程有几个根，不一定就有几条切线：曲线 $y=x^4-2x^2$ 在 $x=\pm1$ 处有同一条切线 $y=-1$．
+
+所以先由斜率与纵截距都相等，求出全部在两点处相切的直线，再数根．切线都经过 $P$，纵截距都为 $b$，方程化为 $t^2$ 的二次方程，按 $b$ 讨论正根的个数．
+\end{analysis}
+\begin{solution}
+对 $x\neq t$，$\dfrac{\left(x^4-2x^2\right)-\left(t^4-2t^2\right)}{x-t}=x^3+x^2t+xt^2+t^3-2\left(x+t\right)$，它是多项式，由定理~\ref{thm:ev12:operations}连续，在 $x=t$ 处的值为 $4t^3-4t$．
+
+由定义~\ref{def:ev15:derivative}，切点为 $\left(t,t^4-2t^2\right)$ 的切线为 $y=k\left(t\right)x+m\left(t\right)$，其中 $k\left(t\right)=4t^3-4t$，$m\left(t\right)=-3t^4+2t^2$．它经过 $P$ 当且仅当 $3t^4-2t^2+b=0$．
+
+设 $s\neq t$ 处的切线相同，则 $k\left(s\right)=k\left(t\right)$ 且 $m\left(s\right)=m\left(t\right)$，即 $s^2+st+t^2=1$，且 $\left(s^2-t^2\right)\left(3s^2+3t^2-2\right)=0$．若 $s=-t$，则 $t^2=1$；若 $s\neq-t$，则 $s^2+t^2=\dfrac23$，$st=\dfrac13$，$\left(s-t\right)^2=0$，矛盾．所以只有 $t=\pm1$ 给出同一条切线 $y=-1$，此时 $b=-1$．
+
+令 $w=t^2\geq0$，方程化为 $3w^2-2w+b=0$．
+\begin{branches}
+  \item[$b>\dfrac13$ 时：]无实根，切线 $0$ 条；
+  \item[$b=\dfrac13$ 时：]$w=\dfrac13$，$t=\pm\dfrac{\sqrt3}3$，切线 $2$ 条；
+  \item[$0<b<\dfrac13$ 时：]两根之和为 $\dfrac23$、之积为 $\dfrac b3$，两根都为正，$t$ 有 $4$ 个值，切线 $4$ 条；
+  \item[$b=0$ 时：]$w=0$ 或 $\dfrac23$，切线 $3$ 条；
+  \item[$b<0$ 时：]恰有一个正根，$t$ 有 $2$ 个值，$b\neq-1$ 时切线 $2$ 条，$b=-1$ 时 $t=\pm1$，切线只有 $y=-1$ 这 $1$ 条．
+\end{branches}
+\end{solution}
+
+% 题源ID：EVII-15-E02；类别：原创；数学来源：经典结论（牛顿迭代求立方根）；精确路径：Exercises/Exercise15/content.tex；题号：例2；范围：由切线与x轴的交点得到求2的立方根的递推，误差在不动点处有二重因式，归纳得单调有界，误差每步不超过上一步的平方；教学功能：牛顿迭代的递推、误差的平方关系与单调性，支撑第2题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigXVExNewton\end{minipage}}]
+%
+设 $c$ 为方程 $x^3=2$ 的正根，$x_1=\dfrac32$；曲线 $y=x^3-2$ 在点 $\left(x_n,x_n^3-2\right)$ 处的切线与 $x$ 轴交于点 $\left(x_{n+1},0\right)$（$n\in\N^*$）．证明：对任意 $n\in\N^*$，$c<x_{n+1}<x_n$，且 $x_{n+1}-c<\left(x_n-c\right)^2$．
+\end{example}
+\begin{analysis}
+由切线方程，$x_{n+1}=N\left(x_n\right)$，$N\left(x\right)=x-\dfrac{x^3-2}{3x^2}$，$c$ 是 $N$ 的不动点（定义~\ref{def:ev10:fixed-point}）．
+
+与\ref{ex:10}节的不动点法相同，研究 $N\left(x\right)-c$ 的因式：切线在切点附近贴近曲线，$N\left(x\right)-c$ 含二重因式 $\left(x-c\right)^2$，另一个因式的符号决定迭代从哪一侧逼近，它的大小决定误差的平方关系．
+\end{analysis}
+\begin{proof}
+$x^3-2$ 在 $\left[1,\dfrac32\right]$ 上连续（定理~\ref{thm:ev12:operations}）且两端的值异号，由定理~\ref{thm:ev12:zero}，$x^3=2$ 在 $\left(1,\dfrac32\right)$ 内有根；$x^3$ 在 $\left(0,+\infty\right)$ 上严格递增，故正根唯一，$1<c<\dfrac32$．$x\neq a$ 时 $\dfrac{x^3-a^3}{x-a}=x^2+ax+a^2$，与例1同理，$y=x^3-2$ 在 $x=a$ 处的导数为 $3a^2$．
+
+设 $x_n>c$，则 $3x_n^2\neq0$，切线 $y=x_n^3-2+3x_n^2\left(x-x_n\right)$ 与 $x$ 轴的交点为 $x_{n+1}=\dfrac{2x_n^3+2}{3x_n^2}$．由 $2=c^3$，
+$$
+  x_{n+1}-c=\dfrac{2x_n^3-3cx_n^2+c^3}{3x_n^2}=\dfrac{\left(x_n-c\right)^2\left(2x_n+c\right)}{3x_n^2}>0 ,
+$$
+且 $x_{n+1}-x_n=-\dfrac{x_n^3-c^3}{3x_n^2}<0$．
+
+由 $x_1>c$ 及数学归纳法，对任意 $n$，$c<x_{n+1}<x_n$．又 $2x_n+c<3x_n$，故 $\dfrac{2x_n+c}{3x_n^2}<\dfrac1{x_n}<\dfrac1c<1$，所以 $x_{n+1}-c<\left(x_n-c\right)^2$．
+\end{proof}
+% 题源ID：EVII-15-P01；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/14-2024ğĈĈÖĥŝÄ£.pdf（2024黄浦二模，文件名编码损坏，页眉为上海市黄浦区2024届高三二模数学试卷；题面第4页，答案第7—8页；已回看题面与答案图像且一致）；题号：T21（2）；范围：取原第（2）问，题干保留原题对自公切线的定义（删去引号与同切点的名称），原问拆为唯一零点 (a) 与不存在自公切线 (b) 两问，统一符号与排版；教学功能：重合的切线斜率与纵截距都相等，由导数的符号得到单调性与唯一零点（讲义第七课板块一）．
+\needlines{16}
+\difficulty{2}
+\begin{exercise}[2024黄浦二模·T21（2）]
+\label{task:ev15:self-tangent}%
+若函数 $y=f\left(x\right)$ 的图像上两个不同点处的切线互相重合，则称该切线为函数 $y=f\left(x\right)$ 的图像的自公切线．设 $a\in\R$，$g\left(x\right)=\tan x-x+a$（$-\dfrac\pi2<x<\dfrac\pi2$）．
+
+\begin{parts}
+  \item
+  证明：$g$ 在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 上为严格增函数，且有唯一零点．
+  \answerspace{17}
+
+  \needlines{14}
+  \item
+  证明：函数 $y=g\left(x\right)$ 的图像不存在自公切线．
+  \answerspace{19}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $g'\left(x\right)$ 只在一点为 $0$，在该点两侧分别讨论；零点的存在可考虑 $g\left(x\right)\cos x$ 在 $\left[-\dfrac\pi2,\dfrac\pi2\right]$ 两端的值．
+  \item 仿照例1，两条切线重合即斜率与纵截距都相等；先由斜率相等得出两切点横坐标的关系，再比较纵截距 $g\left(x\right)-xg'\left(x\right)$．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item $g'\left(x\right)=\dfrac1{\cos^2x}-1=\tan^2x$，在 $\left(-\dfrac\pi2,0\right)$ 与 $\left(0,\dfrac\pi2\right)$ 上都为正，由教材中导数与单调性的关系，$g$ 在这两个区间上分别为严格增函数．
+
+  又 $0<x<\dfrac\pi2$ 时 $\tan x>x$，故 $g\left(x\right)-g\left(0\right)=\tan x-x>0$；$-\dfrac\pi2<x<0$ 时 $g\left(x\right)-g\left(0\right)=-\left(\tan\left(-x\right)-\left(-x\right)\right)<0$．
+
+  任取 $x_1<x_2$：若二者在 $0$ 的同侧（其一可为 $0$），由上两段得 $g\left(x_1\right)<g\left(x_2\right)$；若 $x_1<0<x_2$，则 $g\left(x_1\right)<g\left(0\right)<g\left(x_2\right)$．所以 $g$ 为严格增函数，至多有一个零点．
+
+  令 $g_1\left(x\right)=\sin x-\left(x-a\right)\cos x$，$x\in\left[-\dfrac\pi2,\dfrac\pi2\right]$，由正弦、余弦函数连续及定理~\ref{thm:ev12:operations}，$g_1$ 连续，$g_1\left(-\dfrac\pi2\right)=-1<0<1=g_1\left(\dfrac\pi2\right)$．由定理~\ref{thm:ev12:zero}，存在 $c\in\left(-\dfrac\pi2,\dfrac\pi2\right)$ 使 $g_1\left(c\right)=0$；又 $\cos c>0$，$g\left(c\right)=\dfrac{g_1\left(c\right)}{\cos c}=0$．所以 $g$ 有唯一零点．
+  \item 假设图像在 $x_1\neq x_2$ 两处的切线重合．斜率相等，即 $\tan^2x_1=\tan^2x_2$．
+
+  由第（1）问，$\tan x=g\left(x\right)+x-a$ 是两个严格增函数之和，严格递增，$\tan x_1\neq\tan x_2$，故 $\tan x_2=-\tan x_1=\tan\left(-x_1\right)$，从而 $x_2=-x_1\neq0$．题设对 $x_1,x_2$ 对称，故不妨设 $0<x_1<\dfrac\pi2$．
+
+  切线 $y=g\left(x_1\right)+g'\left(x_1\right)\left(x-x_1\right)$ 的纵截距为 $m\left(x_1\right)$，其中 $m\left(x\right)=g\left(x\right)-xg'\left(x\right)=\tan x-x+a-x\tan^2x$．纵截距相等，即 $m\left(x_1\right)=m\left(-x_1\right)$，而
+  $$
+    m\left(x_1\right)-m\left(-x_1\right)=2\left(\tan x_1-\dfrac{x_1}{\cos^2x_1}\right)=\dfrac{\sin2x_1-2x_1}{\cos^2x_1} ,
+  $$
+  故 $\sin2x_1=2x_1$．
+
+  于是 $0<2x_1=\sin2x_1\leq1<\dfrac\pi2$，而 $0<u<\dfrac\pi2$ 时 $\sin u<u$，矛盾．所以图像不存在自公切线．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（1）问中 $g'$ 在 $x=0$ 处为 $0$，不能对整个区间利用导数为正的结论，须在 $0$ 两侧分别讨论，再与 $g\left(0\right)$ 比较．第（2）问的关键是将切线重合拆成斜率与纵截距两个等式：斜率 $\tan^2x$ 是偶函数，从而两个切点限定为关于原点对称的一对．
+\end{remark}
+
+% 题源ID：EVII-15-P02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/01-2024浦东二模.pdf（第4页；原卷无答案，独立验算）；题号：T21（2）（3）；范围：取原第（2）（3）问（依次记为 (a)(b)），题干保留原题对N数列的定义（删去引号），统一符号与排版；教学功能：牛顿迭代的递推，误差比值每步平方；由迭代中绝对值的单调性排除周期，找出唯一的周期轨道（讲义第八课板块三、第七课板块一）．
+\needlines{17}
+\difficulty{2}
+\begin{exercise}[2024浦东二模·T21（2）（3）]
+\label{task:ev15:newton}%
+已知函数 $y=f\left(x\right)$ 及其导函数 $y=f'\left(x\right)$ 的定义域均为 $D$，设 $x_0\in D$，曲线 $y=f\left(x\right)$ 在点 $\left(x_0,f\left(x_0\right)\right)$ 处的切线交 $x$ 轴于点 $\left(x_1,0\right)$．当 $n\geq1$ 时，设曲线 $y=f\left(x\right)$ 在点 $\left(x_n,f\left(x_n\right)\right)$ 处的切线交 $x$ 轴于点 $\left(x_{n+1},0\right)$．依此类推，称得到的数列 $\left\{x_n\right\}$ 为函数 $y=f\left(x\right)$ 关于 $x_0$ 的 N 数列．
+
+\begin{parts}
+  \item
+  若 $f\left(x\right)=x^2-4$，$\left\{x_n\right\}$ 是函数 $y=f\left(x\right)$ 关于 $x_0=3$ 的 N 数列，记 $a_n=\log_3\dfrac{x_n+2}{x_n-2}$，证明：$\left\{a_n\right\}$ 是等比数列，并求出其公比．
+  \answerspace{14}
+
+  \needlines{17}
+  \item
+  若 $f\left(x\right)=\dfrac x{a+x^2}$，则对任意给定的非零实数 $a$，是否存在 $x_0\neq0$，使得函数 $y=f\left(x\right)$ 关于 $x_0$ 的 N 数列 $\left\{x_n\right\}$ 为周期数列？若存在，求出所有满足条件的 $x_0$；若不存在，说明理由．
+  \answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 写出 $x_{n+1}$ 关于 $x_n$ 的表达式，仿照例2，分别将 $x_{n+1}-2$ 与 $x_{n+1}+2$ 写成含平方因式的形式，并对 $x_n>2$ 归纳．
+  \item 写出 $x_{n+1}$ 与 $x_n$ 的关系，比较 $\left\lvert x_{n+1}\right\rvert$ 与 $\left\lvert x_n\right\rvert$ 的大小；按 $a>0$、$a<0$ 分类，周期数列中 $\left\lvert x_n\right\rvert$ 不能严格单调．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 公比为 $2$．
+
+  $f'\left(x\right)=2x$．若 $x_n>2$，切线 $y=x_n^2-4+2x_n\left(x-x_n\right)$ 交 $x$ 轴于 $x_{n+1}=\dfrac{x_n^2+4}{2x_n}$，且
+  $$
+    x_{n+1}-2=\dfrac{\left(x_n-2\right)^2}{2x_n}>0\text{，}\quad x_{n+1}+2=\dfrac{\left(x_n+2\right)^2}{2x_n} .
+  $$
+
+  由 $x_0=3>2$ 及数学归纳法，各项 $x_n>2$，$a_n$ 有意义，且 $\dfrac{x_{n+1}+2}{x_{n+1}-2}=\left(\dfrac{x_n+2}{x_n-2}\right)^2$，即 $a_{n+1}=2a_n$．又 $a_0=\log_35\neq0$，故各项 $a_n=2^n\log_35\neq0$，$\left\{a_n\right\}$ 是公比为 $2$ 的等比数列．
+  \item $a>0$ 时存在，满足条件的 $x_0$ 为 $\sqrt{\dfrac a3}$ 与 $-\sqrt{\dfrac a3}$；$a<0$ 时不存在．
+
+  $D=\left\{x\mid a+x^2\neq0\right\}$，$f'\left(x\right)=\dfrac{a-x^2}{\left(a+x^2\right)^2}$．若 $x_n\in D$ 且 $x_n^2\neq a$，切线与 $x$ 轴的交点为 $x_{n+1}=x_n-\dfrac{f\left(x_n\right)}{f'\left(x_n\right)}=-\dfrac{2x_n^3}{a-x_n^2}$；若 $x_n^2=a$，切线平行于 $x$ 轴且不过原点，数列在此中止，不是周期数列．
+
+  由 $x_0\neq0$ 归纳，各项不为 $0$，且 $\left\lvert x_{n+1}\right\rvert=r\left(x_n\right)\left\lvert x_n\right\rvert$，其中 $r\left(x\right)=\dfrac{2x^2}{\left\lvert a-x^2\right\rvert}$．若对一切 $n$ 都有 $\left\lvert x_{n+1}\right\rvert<\left\lvert x_n\right\rvert$（或都有 $>$），则对任意 $T\in\N^*$，$x_T\neq x_0$，数列不是周期数列．
+  \begin{branches}
+    \item[$a>0$ 时：]$x^2<\dfrac a3$ 时 $2x^2<a-x^2$，$r\left(x\right)<1$；$\dfrac a3<x^2<a$ 时 $2x^2>a-x^2$，$x^2>a$ 时 $2x^2>x^2-a$，都有 $r\left(x\right)>1$．按 $x_0^2$ 与 $\dfrac a3$ 的大小再分三种情形：
+    \begin{branches}
+      \item[$x_0^2<\dfrac a3$ 时：]归纳得 $\left\lvert x_{n+1}\right\rvert<\left\lvert x_n\right\rvert$，各项都满足 $x_n^2<\dfrac a3$，不是周期数列；
+      \item[$x_0^2>\dfrac a3$ 时：]只要数列未中止，就有 $\left\lvert x_{n+1}\right\rvert>\left\lvert x_n\right\rvert$，各项都满足 $x_n^2>\dfrac a3$，不是周期数列；
+      \item[$x_0^2=\dfrac a3$ 时：]$x_1=-\dfrac{2x_0\cdot\dfrac a3}{\dfrac{2a}3}=-x_0$；$x_1^2=\dfrac a3$，以 $x_1$ 代替 $x_0$ 重复该计算，得 $x_2=x_0$，数列为 $x_0,-x_0,x_0,\ldots$，是周期数列．
+    \end{branches}
+    \item[$a<0$ 时：]$f'\left(x\right)\neq0$，$r\left(x\right)=\dfrac{2x^2}{x^2-a}$，$r\left(x\right)<1$ 当且仅当 $x^2<-a$，$r\left(x\right)>1$ 当且仅当 $x^2>-a$，而 $x^2=-a$ 时 $x\notin D$．与 $a>0$ 时前两种情形的归纳相同，$\left\lvert x_n\right\rvert$ 严格单调，不存在满足条件的 $x_0$．
+  \end{branches}
+\end{parts}
+\end{solution}
+\begin{remark}
+第（1）问的 N 数列是求 $\sqrt4$ 的牛顿迭代，与例2一样，误差在不动点处有二重因式：$x_n-2$ 与 $x_n+2$ 每步都平方后除以 $2x_n$，比值的对数每步加倍；考察比值 $\dfrac{x_n-2}{x_n+2}$ 与\ref{ex:10}节不动点法中考察 $\dfrac{x_n-\lambda}{x_n-\mu}$ 的想法相同．第（2）问中 $r\left(x\right)$ 与 $1$ 的大小只由 $x^2$ 决定，而 $x_n^2$ 始终留在同一侧，这是排除周期的不变量．
+\end{remark}
+
+% 题源ID：EVII-15-P04；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise15/content.tex；题号：第4题；范围：原13节第1题精简：保留可导必连续、和与数乘及积的求导法则与多项式的导函数，删去绝对值函数在0处不可导一问（移入点评）；第三轮将原例1（导数定义中的数至多一个、x^n的导数）并入；第五轮改为引导式小问：(a) 给出公共的 δ 与所取的点，证明定义中的数至多一个，(b) 给出等式 f(x)=f(x0)+(x-x0)u(x)，证明可导必连续及和与数乘的法则，(c) 给出积的差商的分解，证明积的法则，再归纳得 x^n 的导数，第六轮把x^n的导数改为n≥2时为nx^(n−1)、y=x的导函数为1（避免0的0次幂），可导性改为在任一含至少两个数的区间上；教学功能：将可导写成 f(x)=f(x0)+(x-x0)u(x)，由连续函数的运算得到求导法则（讲义第七课板块一）．
+\needlines{25}
+\begin{theorem}[导数的运算法则]\label{thm:ev15:rules}%
+  设函数 $f,g$ 在含至少两个数的区间 $I$ 上有定义，在 $x_0\in I$ 处可导，$c$ 为常数，则 $f$ 在 $x_0$ 处连续；$f+g$、$cf$、$fg$ 在 $x_0$ 处可导，且 $\left(f+g\right)'\left(x_0\right)=f'\left(x_0\right)+g'\left(x_0\right)$，$\left(cf\right)'\left(x_0\right)=cf'\left(x_0\right)$，$\left(fg\right)'\left(x_0\right)=f'\left(x_0\right)g\left(x_0\right)+f\left(x_0\right)g'\left(x_0\right)$．特别地，函数 $y=x$ 在任一含至少两个数的区间上可导，导函数为常值函数 $y=1$；对整数 $n\geq2$，函数 $y=x^n$ 在任一含至少两个数的区间上可导，导函数为 $y=nx^{n-1}$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev15:rules}%
+设 $f,g,I,x_0$ 满足定理~\ref{thm:ev15:rules}的条件，$u,v$ 分别为定义~\ref{def:ev15:derivative}中对 $f,g$ 作出的函数．
+
+\begin{parts}
+  \item
+  设实数 $L_1,L_2$ 都满足定义~\ref{def:ev15:derivative}中对 $L$ 的要求，相应的函数为 $u_1,u_2$．任取 $\varepsilon>0$，取 $\delta>0$，使 $x\in I$ 且 $\left\lvert x-x_0\right\rvert<\delta$ 时 $\left\lvert u_i\left(x\right)-L_i\right\rvert<\varepsilon$（$i=1,2$）；再在 $I$ 中取一个满足 $0<\left\lvert x-x_0\right\rvert<\delta$ 的 $x$，证明 $\left\lvert L_1-L_2\right\rvert<2\varepsilon$，从而定义中的 $L$ 至多一个．
+  \answerspace{16}
+
+  \needlines{9}
+  \item
+  证明：对任意 $x\in I$，$f\left(x\right)=f\left(x_0\right)+\left(x-x_0\right)u\left(x\right)$，并由定理~\ref{thm:ev12:operations}（2）证明 $f$ 在 $x_0$ 处连续；再写出 $x\neq x_0$ 时 $f+g$ 与 $cf$ 的差商，证明和与数乘的求导法则．
+  \answerspace{9}
+
+  \needlines{12}
+  \item
+  将 $x\neq x_0$ 时 $fg$ 的差商写成 $u\left(x\right)g\left(x\right)+f\left(x_0\right)v\left(x\right)$，利用第（2）问证明积的求导法则；再用数学归纳法证明：对整数 $n\geq2$，$y=x^n$ 的导函数为 $y=nx^{n-1}$．
+  \answerspace{13}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 对 $u_1,u_2$ 分别得到的两个 $\delta$ 取较小者；所取的 $x$ 可写成 $x_0+t\left(y-x_0\right)$，其中 $y\in I$，$y\neq x_0$，$0<t\leq1$；再利用定理~\ref{thm:ev12:triangle}．
+  \item 等式对 $x=x_0$ 与 $x\neq x_0$ 分别验证；$x-x_0$ 与常值函数连续．
+  \item $f\left(x\right)g\left(x\right)-f\left(x_0\right)g\left(x_0\right)=\left(f\left(x\right)-f\left(x_0\right)\right)g\left(x\right)+f\left(x_0\right)\left(g\left(x\right)-g\left(x_0\right)\right)$；归纳步骤中将 $x^{k+1}$ 写成 $x\cdot x^k$．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item $u_1,u_2$ 在 $x\neq x_0$ 处都等于差商，故彼此相同．对 $u_1,u_2$ 分别取 $\delta_1,\delta_2$，令 $\delta=\min\left\{\delta_1,\delta_2\right\}$ 即满足要求．
+
+  取 $y\in I$，$y\neq x_0$，再取 $t\in\left(0,1\right]$ 使 $t\left\lvert y-x_0\right\rvert<\delta$，则 $x=x_0+t\left(y-x_0\right)$ 属于区间 $I$，且 $0<\left\lvert x-x_0\right\rvert<\delta$．由定理~\ref{thm:ev12:triangle}，
+  $$
+    \left\lvert L_1-L_2\right\rvert\leq\left\lvert L_1-u_1\left(x\right)\right\rvert+\left\lvert u_2\left(x\right)-L_2\right\rvert<2\varepsilon .
+  $$
+  若 $L_1\neq L_2$，取 $\varepsilon=\dfrac{\left\lvert L_1-L_2\right\rvert}2$，得 $\left\lvert L_1-L_2\right\rvert<\left\lvert L_1-L_2\right\rvert$，矛盾．所以 $L_1=L_2$．
+  \item $x\neq x_0$ 时由 $u$ 的定义得等式；$x=x_0$ 时两边都等于 $f\left(x_0\right)$．$u$ 在 $x_0$ 处连续，$x-x_0$ 与常值函数连续，由定理~\ref{thm:ev12:operations}（2），$f$ 在 $x_0$ 处连续．
+
+  $x\neq x_0$ 时 $f+g$ 的差商为 $u\left(x\right)+v\left(x\right)$，$cf$ 的差商为 $cu\left(x\right)$．由定理~\ref{thm:ev12:operations}（2），$u+v$、$cu$ 在 $x_0$ 处连续，在 $x_0$ 处的值分别为 $f'\left(x_0\right)+g'\left(x_0\right)$、$cf'\left(x_0\right)$，由定义~\ref{def:ev15:derivative}得和与数乘的法则．
+  \item $x\neq x_0$ 时，由所给分解，$fg$ 的差商为 $h\left(x\right)=u\left(x\right)g\left(x\right)+f\left(x_0\right)v\left(x\right)$，令 $h\left(x_0\right)=f'\left(x_0\right)g\left(x_0\right)+f\left(x_0\right)g'\left(x_0\right)$，则对一切 $x\in I$ 都有这一表达式．由第（2）问，$g$ 在 $x_0$ 处连续，故 $h$ 在 $x_0$ 处连续，即得积的法则．
+
+  常值函数的差商恒为 $0$，导数为 $0$；$y=x$ 的差商恒为 $1$，导数为 $1$．对 $n\geq2$ 归纳：$n=2$ 时，由积的法则，$\left(x\cdot x\right)'=1\cdot x+x\cdot1=2x$；设 $\left(x^k\right)'=kx^{k-1}$（$k\geq2$），由积的法则，$\left(x\cdot x^k\right)'=1\cdot x^k+x\cdot kx^{k-1}=\left(k+1\right)x^k$．由数学归纳法（起点为 $2$），结论对一切整数 $n\geq2$ 成立．
+\end{parts}
+\end{proof}
+\begin{remark}
+定义~\ref{def:ev15:derivative}即高中所说的差商的极限：补充定义 $u\left(x_0\right)$ 后连续．第（2）问中的等式将可导化为连续，积的法则由它得到；由数乘与和的法则及归纳法，多项式 $a_nx^n+\cdots+a_1x+a_0$ 的导函数为 $na_nx^{n-1}+\cdots+a_1$．反之，连续不一定可导：$y=\left\lvert x\right\rvert$ 在 $0$ 处连续，但 $x>0$ 与 $x<0$ 时差商分别为 $1$ 与 $-1$，补充哪个数都不连续．
+\end{remark}
+
+% 题源ID：EVII-15-P05；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise15/content.tex；题号：第5题；范围：原13节第4题，对其他题目的引用改为定理名或 \EVTaskRef；第五轮改为引导式小问：(a) 给出对差商函数应用局部保号性，(b) 给出二分的保留规则并证明区间套与不变量，(c) 对公共点应用 (a) 导出矛盾，与13节例2的方法相同；教学功能：由导数为正得到局部的大小关系，用二分区间套证明导数为正的函数在区间上严格递增（讲义板块一、二）．
+\needlines{14}
+\begin{theorem}[导数与单调性]\label{thm:ev15:monotone}%
+  设函数 $f$ 在含至少两个数的区间 $I$ 上可导，且对任意 $x\in I$，$f'\left(x\right)>0$，则 $f$ 在 $I$ 上为严格增函数（定义~\ref{def:foundation:monotonicity}）．
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev15:monotone}%
+设函数 $f$ 在含至少两个数的区间 $I$ 上有定义．
+
+\begin{parts}
+  \item
+  设 $x_0\in I$，$f$ 在 $x_0$ 处可导，$f'\left(x_0\right)>0$，$u$ 为定义~\ref{def:ev15:derivative}中的函数．对 $u$ 应用定理~\ref{thm:ev12:sign}，并利用 $f\left(x\right)-f\left(x_0\right)=\left(x-x_0\right)u\left(x\right)$，证明：存在 $\delta>0$，使对任意 $x\in I$，当 $x_0<x<x_0+\delta$ 时 $f\left(x\right)>f\left(x_0\right)$，当 $x_0-\delta<x<x_0$ 时 $f\left(x\right)<f\left(x_0\right)$．
+  \answerspace{7}
+
+  \needlines{13}
+  \item
+  设 $f$ 在 $I$ 上可导，且对任意 $x\in I$，$f'\left(x\right)>0$．假设存在 $I$ 中的 $a<b$ 使 $f\left(a\right)\geq f\left(b\right)$．令 $\left[a_1,b_1\right]=\left[a,b\right]$，记 $m_n$ 为 $\left[a_n,b_n\right]$ 的中点：若 $f\left(a_n\right)\geq f\left(m_n\right)$，令 $\left[a_{n+1},b_{n+1}\right]=\left[a_n,m_n\right]$，否则令 $\left[a_{n+1},b_{n+1}\right]=\left[m_n,b_n\right]$．证明：对一切 $n\in\N^*$，$f\left(a_n\right)\geq f\left(b_n\right)$，且 $\left[a_n,b_n\right]$（$n\in\N^*$）是长度趋于 $0$ 的区间套．
+  \answerspace{12}
+
+  \needlines{10}
+  \item
+  在第（2）问的假设下，设 $c$ 为所得区间套的公共点．对 $c$ 应用第（1）问，取 $n$ 使 $b_n-a_n$ 小于相应的 $\delta$，导出矛盾，从而证明定理~\ref{thm:ev15:monotone}．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 由定理~\ref{thm:ev12:sign}，$x$ 接近 $x_0$ 时 $u\left(x\right)>0$；再看 $x-x_0$ 的符号．
+  \item 仿照\ref{ex:13}节例2：$f\left(a_n\right)\geq f\left(b_n\right)$ 时，$f\left(a_n\right)\geq f\left(m_n\right)$ 与 $f\left(m_n\right)>f\left(a_n\right)\geq f\left(b_n\right)$ 必有一个成立；区间长度为 $\dfrac{b-a}{2^{n-1}}$．
+  \item $c-\delta<a_n\leq c\leq b_n<c+\delta$，且 $a_n,b_n$ 不能都等于 $c$；分别比较 $f\left(a_n\right)$、$f\left(c\right)$、$f\left(b_n\right)$．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item $u$ 在 $x_0$ 处连续，$u\left(x_0\right)=f'\left(x_0\right)>0$．由定理~\ref{thm:ev12:sign}，存在 $\delta>0$，使 $x\in I$，$\left\lvert x-x_0\right\rvert<\delta$ 时 $u\left(x\right)>0$．
+
+  由第~\ref{task:ev15:rules}~题（2），$f\left(x\right)-f\left(x_0\right)=\left(x-x_0\right)u\left(x\right)$；$x_0<x<x_0+\delta$ 时它为正，$x_0-\delta<x<x_0$ 时它为负．
+  \item 对 $n$ 归纳证明 $f\left(a_n\right)\geq f\left(b_n\right)$．$n=1$ 时由假设成立．设 $f\left(a_k\right)\geq f\left(b_k\right)$：
+  \begin{branches}
+    \item[$f\left(a_k\right)\geq f\left(m_k\right)$ 时：]$f\left(a_{k+1}\right)=f\left(a_k\right)\geq f\left(m_k\right)=f\left(b_{k+1}\right)$；
+    \item[$f\left(a_k\right)<f\left(m_k\right)$ 时：]$f\left(a_{k+1}\right)=f\left(m_k\right)>f\left(a_k\right)\geq f\left(b_k\right)=f\left(b_{k+1}\right)$．
+  \end{branches}
+
+  两种情形下 $\left[a_{n+1},b_{n+1}\right]\subseteq\left[a_n,b_n\right]$，且长度减半，$b_n-a_n=\dfrac{b-a}{2^{n-1}}$．由定理~\ref{thm:ev10:bernoulli}，$2^{n-1}\geq n$，再由定理~\ref{thm:ev11:archimedes}，这是长度趋于 $0$ 的区间套（定义~\ref{def:ev11:nested}）．
+  \item 由定理~\ref{thm:ev11:nested}，公共点 $c$ 存在，且 $c\in\left[a,b\right]\subseteq I$．对 $c$ 取第（1）问中的 $\delta$，再取 $n$ 使 $b_n-a_n<\delta$，则 $c-\delta<a_n\leq c\leq b_n<c+\delta$．
+
+  由第（1）问，$a_n<c$ 时 $f\left(a_n\right)<f\left(c\right)$，$c<b_n$ 时 $f\left(c\right)<f\left(b_n\right)$．$a_n<b_n$，两个等号 $a_n=c$、$c=b_n$ 不能同时成立，故 $f\left(a_n\right)<f\left(b_n\right)$，与第（2）问矛盾．
+
+  所以对 $I$ 中任意 $a<b$，$f\left(a\right)<f\left(b\right)$，$f$ 在 $I$ 上为严格增函数．
+\end{parts}
+\end{proof}
+\begin{remark}
+高中利用导数判断单调性，依据正是定理~\ref{thm:ev15:monotone}；这里的证明与\ref{ex:13}节例2及有界性定理、最值定理的证明同样采用二分区间套与反证法．定理要求定义域为区间：$f\left(x\right)=-\dfrac1x$ 在 $\left(-\infty,0\right)$ 与 $\left(0,+\infty\right)$ 上导数都为正，但 $f\left(-1\right)>f\left(1\right)$．
+\end{remark}
+
+\answertable

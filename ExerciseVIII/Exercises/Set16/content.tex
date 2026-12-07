@@ -1,0 +1,442 @@
+% !FRR editorial-standard: 2026-07
+% ExerciseVIII 第十六套（第十四课 统计与概率之后，6月5日交，限时70分钟，第三阶段）：题位按 planning/stage3-plan.md 第四节第十六套一行；专题第9、14、17题．
+% 题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{16}
+
+\section{填空题}
+\sectionnote{本大题共有11题，满分49分，第1—6题每题4分，第7—11题每题5分．}
+
+% 题源ID：EVIII-S16-T01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2021一模/121-2021黄浦一模.pdf（第1页，答案第5页）；题号：T1；范围：仅统一符号与排版．教学功能：由元素的互异性排除 x=1（方案 A2）．
+\begin{exercise}[2021黄浦一模·T1]
+已知集合 $A=\left\{x,x^2\right\}$（$x\in\R$），若 $1\in A$，则 $x=$\blank[3em]{$-1$}．
+\end{exercise}
+\begin{approach}
+求出参数后代回集合，检验元素的互异性（秋季第一课\enspace 集合的元素与区间运算）．
+\end{approach}
+\begin{solution}
+若 $x=1$，则 $x^2=1$，集合 $A$ 的两个元素相同，不满足互异性，舍去．若 $x^2=1$ 且 $x\neq1$，则 $x=-1$，此时 $A=\left\{-1,1\right\}$，符合题意．所以 $x=-1$．
+\end{solution}
+
+% 题源ID：EVIII-S16-T02；类别：改编；精确路径：高中数学试卷/高三下学期/一二三模/上海市华东师范大学第一附属中学2023届高三三模数学试题（含解析）/上海市华东师范大学第一附属中学2023届高三三模数学试题（解析版）.docx（转为PDF后第1页，答案与解析同页）；题号：T2；范围：设问由“求 |z|”改为“求 z”，使解题必须求出 −2 的平方根（原题可由 |z|²=|z²| 绕过）；条件不变．教学功能：复数的平方根，由复数相等列方程组（方案 E9）．
+\begin{exercise}[2023华东师大一附中三模·T2]
+若复数 $z$ 满足 $z+\dfrac2z=0$，则 $z=$\blank[5em]{$\pm\sqrt2\mathrm i$}．
+\end{exercise}
+\begin{approach}
+设 $z=a+b\mathrm i$，由实部、虚部分别相等化为实数方程组（秋季第七课\enspace 复数的概念与代数运算）．
+\end{approach}
+\begin{solution}
+由 $z\neq0$，方程化为 $z^2=-2$．设 $z=a+b\mathrm i$（$a$、$b\in\R$），则 $a^2-b^2+2ab\mathrm i=-2$，由复数相等得 $a^2-b^2=-2$，$ab=0$．若 $b=0$，则 $a^2=-2$，无实数解；所以 $a=0$，$b^2=2$，$z=\pm\sqrt2\mathrm i$．
+\end{solution}
+
+% 题源ID：EVIII-S16-T03；类别：原创；精确路径：—；题号：—；范围：本套原创题之一（2021—2025届各区模考与本机名校三模、联考中未找到“sinα±cosα 与平方关系”的未用填空题）．由 sinθ−cosθ 平方得 sinθcosθ=3/8>0，结合 0<θ<π 判断 sinθ+cosθ>0．教学功能：sinα±cosα 与 sinαcosα 的互化，由符号确定开方取值（方案 D5）．
+\begin{exercise}
+已知 $\sin\theta-\cos\theta=\dfrac12$，且 $0<\theta<\pi$，则 $\sin\theta+\cos\theta=$\blank[4em]{$\dfrac{\sqrt7}2$}．
+\end{exercise}
+\begin{approach}
+$\sin\theta\pm\cos\theta$ 与 $\sin\theta\cos\theta$ 通过平方互化，开方前由 $\sin\theta\cos\theta$ 的符号与角的范围确定正负（秋季第六课\enspace 恒等变换与给值求值）．
+\end{approach}
+\begin{solution}
+将已知等式两边平方，得 $1-2\sin\theta\cos\theta=\dfrac14$，所以 $2\sin\theta\cos\theta=\dfrac34>0$．又 $0<\theta<\pi$，$\sin\theta>0$，故 $\cos\theta>0$，从而 $\sin\theta+\cos\theta>0$．由 $\left(\sin\theta+\cos\theta\right)^2=1+2\sin\theta\cos\theta=\dfrac74$，得 $\sin\theta+\cos\theta=\dfrac{\sqrt7}2$．
+\end{solution}
+
+% 题源ID：EVIII-S16-T04；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2021一模/118-2021金山一模.pdf（第1页，答案第4页，原答案 2√2）；题号：T9（本卷作第4题）；范围：仅统一符号与排版．撤换记录：原用 2023静安一模·T3（两平行线间的距离，先由平行求 m），主编复查：与第十七套第4题（两直线平行求参数）同型，撤下．教学功能：点到直线的距离；由 a−2b+c=0 看出直线过定点 (1,−2)，最大距离为定点与 P 的距离，并检验能取到（方案 G2）．
+\begin{exercise}[2021金山一模·T9]
+已知实数 $a$、$b$、$c$ 成等差数列，则点 $P\left(-1,0\right)$ 到直线 $ax+by+c=0$ 的最大距离是\blank[3em]{$2\sqrt2$}．
+\end{exercise}
+\begin{approach}
+系数满足一个线性关系的直线族过定点，点到动直线的距离不超过它到定点的距离，再构造垂直的情形说明最大值能取到（寒假 MMS2 第五课\enspace 代数式的几何意义：距离、斜率与截距）．
+\end{approach}
+\begin{solution}
+由 $a$、$b$、$c$ 成等差数列，得 $a-2b+c=0$，即 $a\cdot1+b\cdot\left(-2\right)+c=0$，所以直线 $ax+by+c=0$ 恒过点 $Q\left(1,-2\right)$．点 $P$ 到该直线的距离 $d\leq\left\lvert PQ\right\rvert=\sqrt{2^2+2^2}=2\sqrt2$，当且仅当直线与 $PQ$ 垂直时取等号．$\overrightarrow{PQ}=\left(2,-2\right)$，取法向量 $\left(a,b\right)=\left(1,-1\right)$，则 $c=2b-a=-3$，$1$、$-1$、$-3$ 成等差数列，直线 $x-y-3=0$ 满足条件．所以最大距离是 $2\sqrt2$．
+\end{solution}
+
+% 题源ID：EVIII-S16-T05；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/166-2024浦东一模.pdf（第1页，答案第5页）；题号：T10（本卷作第5题）；范围：原图按原卷重绘（按 y=2sin(x/2+π/6) 精确取点，标注与原卷一致）；“如图”移至题首统一为“（如图）”的写法；其余不变．教学功能：由图像上的最高点、最低点与 y 轴交点依次确定 A、ω、φ（方案 D2）．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，标出与 y 轴的交点及第一个最高点、最低点．
+\begin{exercise}[2024浦东一模·T10][0pt][{%
+\begin{tikzpicture}[x=2.55mm,y=4.0mm,font=\footnotesize,line cap=round]
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.5mm]}] (-2.4,0)--(13.2,0) node[right,inner sep=1pt] {$x$};
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.5mm]}] (0,-2.7)--(0,3.0) node[above,inner sep=1pt] {$y$};
+  \draw[mmsMuted,line width=.4pt,dash pattern=on .8mm off .6mm] (0,2)--(2.0944,2)--(2.0944,0) (0,-2)--(8.3776,-2)--(8.3776,0);
+  \draw[mmsInk,line width=.6pt,domain=-1.75:11.95,samples=140,smooth] plot (\x,{2*sin(deg(\x/2+pi/6))});
+  \node[left,inner sep=1.5pt] at (0,2) {$2$};
+  \node[left,inner sep=1.5pt] at (0,1) {$1$};
+  \node[left,inner sep=1.5pt] at (0,-2) {$-2$};
+  \node[below left,inner sep=1pt] at (0,0) {$O$};
+  \node[below,inner sep=1.5pt] at (2.0944,0) {$x_0$};
+  \node[above,inner sep=1.5pt] at (8.3776,0) {$x_0+2\pi$};
+\end{tikzpicture}}]
+  已知函数 $y=A\sin\left(\omega x+\varphi\right)$（$A>0$，$\omega>0$，$0<\varphi<\dfrac{\pi}2$）的图像与 $y$ 轴的交点为 $\left(0,1\right)$，并已知其在 $y$ 轴右侧的第一个最高点和第一个最低点的坐标分别为 $\left(x_0,2\right)$ 和 $\left(x_0+2\pi,-2\right)$（如图）．记 $y=f\left(x\right)$，则 $f\left(\dfrac{\pi}3\right)=$\blank[3em]{$\sqrt3$}．
+\end{exercise}
+\begin{approach}
+由图像依次读出振幅、周期与一个特殊点，再用 $\varphi$ 的范围确定唯一的初相（秋季第六课\enspace 正弦型函数的图像与性质）．
+\end{approach}
+\begin{solution}
+由最高点、最低点的纵坐标得 $A=2$．相邻的最高点与最低点的横坐标相差半个周期，所以 $\dfrac T2=2\pi$，$T=4\pi$，$\omega=\dfrac{2\pi}T=\dfrac12$．由 $f\left(0\right)=2\sin\varphi=1$ 及 $0<\varphi<\dfrac{\pi}2$，得 $\varphi=\dfrac{\pi}6$．所以 $f\left(x\right)=2\sin\left(\dfrac x2+\dfrac{\pi}6\right)$，$f\left(\dfrac{\pi}3\right)=2\sin\dfrac{\pi}3=\sqrt3$．
+\end{solution}
+
+% 题源ID：EVIII-S16-T06；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2021二模/078-2021闵行二模.pdf（第1页，答案第5页，原答案 −160）；题号：T7（本卷作第6题）；范围：设问由“中间一项的系数”改为“二项式系数最大的项”，答案由系数 −160 改为项 −160/x³；二项式不变．教学功能：二项式系数最大的项与系数最大的项的区别（方案 I1）．
+\begin{exercise}[2021闵行二模·T7]
+在 $\left(1-\dfrac2x\right)^6$ 的二项展开式中，二项式系数最大的项为\blank[4em]{$-\dfrac{160}{x^3}$}．
+\end{exercise}
+\begin{approach}
+二项式系数只与 $n$、$r$ 有关，$n$ 为偶数时中间一项的二项式系数最大；求系数最大的项则要将符号与常数因子一起比较（寒假第一课\enspace 二项式系数的性质与赋值法）．
+\end{approach}
+\begin{solution}
+$n=6$ 为偶数，二项式系数 $\mathrm C_6^r$ 在 $r=3$ 时最大，即第 $4$ 项．该项为 $T_4=\mathrm C_6^3\left(-\dfrac2x\right)^3=-\dfrac{160}{x^3}$．注意各项的系数 $\mathrm C_6^r\left(-2\right)^r$ 中最大的是 $r=4$ 时的 $240$，“系数最大的项”是 $\dfrac{240}{x^4}$，与本题所求不同．
+\end{solution}
+
+% 题源ID：EVIII-S16-T07；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2022二模/1442-松江区高三二模（2022.06）.pdf（2022松江二模，第1页，答案第5页）；题号：T8（本卷作第7题）；范围：原图按原卷重绘；“如图所示”改为“（如图）”，“若 E 是 D₁C₁ 的中点”改为“E 是 D₁C₁ 的中点”；“反三角函数表示”改为“反三角函数值表示”．教学功能：平移为相交直线求异面直线所成的角（方案 H1）．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，标出 D₁C₁ 的中点 E 与直线 A₁C₁、DE．
+\begin{exercise}[2022松江二模·T8][0pt][{%
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (1.5,0); \coordinate (C) at (2.05,.5); \coordinate (D) at (.55,.5);
+  \coordinate (A1) at (0,1.5); \coordinate (B1) at (1.5,1.5); \coordinate (C1) at (2.05,2); \coordinate (D1) at (.55,2);
+  \coordinate (E) at ($(D1)!.5!(C1)$);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(D)--(C) (D)--(D1) (D)--(E);
+  \draw[mmsInk,line width=.6pt] (A)--(B)--(B1)--(A1)--cycle (B)--(C)--(C1)--(B1) (A1)--(D1)--(C1) (A1)--(C1);
+  \foreach \p/\q/\t in {A/below left/A,B/below right/B,C/right/C,D/left/D,A1/left/A_1,B1/below right/B_1,C1/above right/C_1,D1/above left/D_1,E/above/E}{
+    \fill[mmsInk] (\p) circle[radius=.22mm]; \node[\q,inner sep=1.5pt] at (\p) {$\t$};}
+\end{tikzpicture}}]
+  在正方体 $ABCD-A_1B_1C_1D_1$ 中，$E$ 是棱 $D_1C_1$ 的中点（如图），则异面直线 $A_1C_1$ 与 $DE$ 所成角的大小为\blank[6em]{$\arccos\dfrac{\sqrt{10}}{10}$}（结果用反三角函数值表示）．
+\end{exercise}
+\begin{approach}
+取中点作中位线，将异面直线平移为相交直线，在三角形中求角；角为锐角或直角，余弦取绝对值（秋季第十一课\enspace 异面直线所成的角与线面角）．
+\end{approach}
+\begin{solution}
+设正方体的棱长为 $2$，取 $A_1D_1$ 的中点 $F$，连接 $EF$、$DF$．$EF$ 是 $\triangle D_1A_1C_1$ 的中位线，$EF\parallel A_1C_1$，所以 $\angle DEF$（或其补角）为所求的角．$EF=\dfrac12A_1C_1=\sqrt2$，$DE=DF=\sqrt{2^2+1^2}=\sqrt5$．在等腰 $\triangle DEF$ 中，$\cos\angle DEF=\dfrac{\frac12EF}{DE}=\dfrac{\sqrt2}{2\sqrt5}=\dfrac{\sqrt{10}}{10}>0$，所以所求角的大小为 $\arccos\dfrac{\sqrt{10}}{10}$．
+\end{solution}
+
+% 题源ID：EVIII-S16-T08；类别：原题；精确路径：高中数学试卷/高三下学期/一二三模/上海市华东师范大学第一附属中学2023届高三三模数学试题（含解析）/上海市华东师范大学第一附属中学2023届高三三模数学试题（解析版）.docx（转为PDF后第4页，答案与解析同页，原答案 4）；题号：T8；范围：仅统一符号与排版．教学功能：用抛物线的定义把到焦点的距离化为到准线的距离，再与圆心到准线的距离比较（方案 G7）．
+\begin{exercise}[2023华东师大一附中三模·T8]
+已知 $F$ 是抛物线 $C:y^2=4x$ 的焦点，$P$ 是抛物线 $C$ 上一动点，$Q$ 是曲线 $x^2+y^2-8x-2y+16=0$ 上一动点，则 $\left\lvert PF\right\rvert+\left\lvert PQ\right\rvert$ 的最小值为\blank[3em]{$4$}．
+\end{exercise}
+\begin{approach}
+抛物线上的点到焦点的距离等于到准线的距离，将折线 $NPM$ 拉直；圆上动点到 $P$ 的距离用到圆心的距离减半径表示（秋季第八课\enspace 抛物线的定义与焦点弦）．
+\end{approach}
+\begin{solution}
+曲线 $x^2+y^2-8x-2y+16=0$ 即圆 $\left(x-4\right)^2+\left(y-1\right)^2=1$，圆心 $M\left(4,1\right)$，半径为 $1$．抛物线的准线为 $x=-1$，设 $P$ 在准线上的射影为 $N$，则 $\left\lvert PF\right\rvert=\left\lvert PN\right\rvert$．又 $\left\lvert PQ\right\rvert\geq\left\lvert PM\right\rvert-1$，所以
+$$
+\left\lvert PF\right\rvert+\left\lvert PQ\right\rvert\geq\left\lvert PN\right\rvert+\left\lvert PM\right\rvert-1\geq4-\left(-1\right)-1=4 ,
+$$
+其中 $\left\lvert PN\right\rvert+\left\lvert PM\right\rvert$ 不小于 $M$ 到准线的距离 $5$．当 $P$ 为直线 $y=1$ 与抛物线的交点 $\left(\dfrac14,1\right)$、$Q$ 为线段 $PM$ 与圆的交点时等号成立，最小值为 $4$．
+\end{solution}
+
+% 题源ID：EVIII-S16-T09；类别：原创；精确路径：—；题号：—；范围：本套原创题之二（2021—2025届各区模考与本机名校三模、联考的选填题中未找到“由两组的平均数、方差求合并后方差”的题）．甲班20人（平均数8，方差4）、乙班30人（平均数6，方差3），合并后平均数6.8，方差4.36．教学功能：分层样本的平均数与方差公式（方案 J7，本套专题）．
+\begin{exercise}
+从甲、乙两班分别随机抽取 $20$ 名、$30$ 名学生调查每周的课外阅读时间（单位：小时），甲班样本的平均数为 $8$、方差为 $4$，乙班样本的平均数为 $6$、方差为 $3$，则这 $50$ 个数据的方差为\blank[3em]{$4.36$}．
+\end{exercise}
+\begin{approach}
+每层的平方和等于该层的 $n_i\left[s_i^2+\left(\overline x_i-\overline x\right)^2\right]$，合并后的方差不是两层方差的加权平均，还要加上各层平均数偏离总平均数的部分（寒假第三课\enspace 平均数、方差与分层抽样）．
+\end{approach}
+\begin{solution}
+$50$ 名学生的平均数为 $\overline x=\dfrac{20\times8+30\times6}{50}=6.8$．由分层样本的方差公式，
+$$
+s^2=\dfrac1{50}\left\{20\left[4+\left(8-6.8\right)^2\right]+30\left[3+\left(6-6.8\right)^2\right]\right\}=\dfrac{20\times5.44+30\times3.64}{50}=4.36 .
+$$
+\end{solution}
+
+% 题源ID：EVIII-S16-T10；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2021一模/107-2021崇明一模.pdf（第1页，答案第5页，原答案 48）；题号：T8（本卷作第10题）；范围：“其中奇数的个数”改为“其中偶数的个数”（末位为 0 时首位不受 0 的限制，须分类），答案由 48 改为 52；数字与位数不变．教学功能：含 0 的数字排列，特殊位置优先并分类（方案 I5）．
+\begin{exercise}[2021崇明一模·T8]
+用数字 $0$、$1$、$2$、$3$、$4$、$5$ 组成无重复数字的三位数，其中偶数的个数为\blank[3em]{$52$}（结果用数值表示）．
+\end{exercise}
+\begin{approach}
+个位与百位都受限制且限制相关（$0$ 不能作百位），按个位是否为 $0$ 分类，每类中先排特殊位置（寒假第一课\enspace 排列与组合）．
+\end{approach}
+\begin{solution}
+个位数字为 $0$ 时，百位、十位从其余 $5$ 个数字中选排，有 $\mathrm A_5^2=20$ 个．个位数字为 $2$ 或 $4$ 时，百位不能为 $0$ 与个位数字，有 $4$ 种选法，十位有 $4$ 种选法，共 $2\times4\times4=32$ 个．所以偶数共有 $20+32=52$ 个．
+\end{solution}
+
+% 题源ID：EVIII-S16-T11；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/02-2024嘉定二模.pdf（第1—2页，答案第5页，选择题答案 B）；题号：T15（本卷作第11题）；范围：选择题改为填空题：删去太阳高度角与时间的对照表和四个时刻选项，设问由“时刻 t 最可能为”改为“求太阳高度角（精确到 0.1°）”（原卷答案 10:00 对应表中 62.29°，与本题算得的 63.0° 相符）；“嘉定某学习小组”改为“某学习小组”；原图按原卷重绘（点位取自原卷图，与原卷一样为示意图）．教学功能：空间背景的三角应用：把阴影问题化为平面内到角两边距离已知的点，再用正弦定理、余弦定理（方案 D12）．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，标出两面墙、墙高与两条阴影宽度（按原卷图的点位重绘）．
+\begin{exercise}[2024嘉定二模·T15][0pt][{%
+\begin{tikzpicture}[x=.52cm,y=.52cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (Ot) at (4,-1); \coordinate (O) at (4,-5.12); \coordinate (Lt) at (1.2,-2.37); \coordinate (L) at (1.2,-6.5);
+  \coordinate (Rt) at (8.15,-1); \coordinate (R) at (8.15,-5.12);
+  \coordinate (S1) at (3.85,-7.2); \coordinate (P) at (5.4,-6.48); \coordinate (S2) at (7.6,-6.48);
+  \coordinate (M) at (2.32,-5.95); \coordinate (N) at (6.05,-5.12);
+  \fill[mmsRule!55] (L)--(S1)--(P)--(S2)--(R)--(O)--cycle;
+  \draw[mmsInk,line width=.6pt] (L)--(O)--(R) (O)--(Ot) (Lt)--(Ot)--(Rt);
+  \draw[mmsInk,line width=.5pt] (S1)--(P)--(S2);
+  \draw[mmsInk,line width=.45pt,dash pattern=on .9mm off .7mm] (P)--(M) (P)--(N);
+  \draw[mmsInk,line width=.35pt] ($(M)+(.276,-.047)$)--($(M)+(.276,-.047)+(.251,.124)$)--($(M)+(.251,.124)$);
+  \draw[mmsInk,line width=.35pt] ($(N)+(-.121,-.253)$)--($(N)+(-.121,-.253)+(.28,0)$)--($(N)+(.28,0)$);
+  \node[left,inner sep=2pt] at (4,-3.12) {$3$};
+  \node[below,inner sep=1.5pt] at (3.68,-6.3) {$1.5$};
+  \node[right,inner sep=1.5pt] at (5.72,-5.85) {$1$};
+\end{tikzpicture}}]
+  某学习小组开展测量太阳高度角的数学活动．太阳高度角是指某时刻太阳光线和地平面所成的角．测量时，假设太阳光线均为平行的直线，地面为水平平面．如图，两竖直墙面所成的二面角为 $120^\circ$，墙的高度均为 $3$ 米．在某时刻，实地测得在太阳光线照射下两面墙在地面的阴影宽度分别为 $1.5$ 米、$1$ 米，则此时的太阳高度角约为\blank[3em]{$63.0^\circ$}（精确到 $0.1^\circ$）．
+\end{exercise}
+\begin{approach}
+先将空间的阴影问题化为地面上的平面问题：竖直棱的影长决定高度角；四点共圆将两段距离与 $120^\circ$ 角放进同一个三角形，再用余弦定理与正弦定理（寒假 MMS2 第七课\enspace 空间问题平面化；秋季第七课\enspace 正弦定理、余弦定理与边角互化）．
+\end{approach}
+\begin{solution}
+设两墙的交线与地面交于点 $O$，交线的顶端在地面上的影子为 $P$，则 $OP$ 是 $3$ 米高的竖直线段的影长，太阳高度角 $\theta$ 满足 $\tan\theta=\dfrac3{OP}$．两面墙顶边的影子分别是地面上与墙脚平行、相距 $1.5$ 米和 $1$ 米的直线，它们交于 $P$，所以 $P$ 到两条墙脚线的距离分别为 $1.5$、$1$，且 $P$ 在两墙脚线所成的 $120^\circ$ 角内．
+
+设 $P$ 在两条墙脚线上的射影为 $M$、$N$，则 $O$、$M$、$P$、$N$ 在以 $OP$ 为直径的圆上，$\angle MPN=180^\circ-120^\circ=60^\circ$．在 $\triangle MPN$ 中，$MN^2=1.5^2+1^2-2\times1.5\times1\times\cos60^\circ=\dfrac74$，$MN=\dfrac{\sqrt7}2$．由正弦定理，$OP=\dfrac{MN}{\sin\angle MON}=\dfrac{\sqrt7/2}{\sqrt3/2}=\dfrac{\sqrt{21}}3$．所以 $\tan\theta=\dfrac{9}{\sqrt{21}}=\dfrac{3\sqrt{21}}7\approx1.964$，$\theta\approx63.0^\circ$．
+\end{solution}
+
+\section{选择题}
+\sectionnote{本大题共有3题，满分13分，第13、14题每题4分，第15题5分．}
+\setexercisenumber{13}
+
+% 题源ID：EVIII-S16-T13；类别：改编；精确路径：高中数学试卷/高三下学期/一二三模/上海市大同中学2023届高三三模数学试题（含解析）/上海市大同中学2023届高三三模数学试题（解析版）.docx（转为PDF后第2页，答案与解析同页）；题号：T4（本卷作第13题）；范围：原题为填空题“写出全称量词命题‘所有的 a∈A 满足性质 p’的否定”；本卷保留“全称量词命题的否定是存在量词命题（反之亦然）”这一考查核心，改为判断型选择题：四个选项均为具体的量词命题，判断哪一个的否定为真命题．教学功能：写出量词命题的否定并判断真假（方案 A5）．
+\begin{exercise}[2023大同中学三模·T4]
+下列命题中，其否定为真命题的是\choice{$\mathrm B$}
+\begin{choices}(2)
+  \task $\forall x\in\R$，$x^2-x+1>0$
+  \task $\exists x\in\R$，$x^2+2x+2\leq0$
+  \task $\forall x\in\Z$，$x^2\geq x$
+  \task $\exists x\in\left(0,+\infty\right)$，$x+\dfrac1x\leq2$
+\end{choices}
+\end{exercise}
+\begin{approach}
+全称量词命题的否定是存在量词命题，存在量词命题的否定是全称量词命题；判断否定的真假，等价于判断原命题的真假（秋季第一课\enspace 量词命题与命题的否定）．
+\end{approach}
+\begin{solution}
+一个命题与它的否定恰有一个为真，所以只需找出原命题为假的选项．A：$x^2-x+1=\left(x-\dfrac12\right)^2+\dfrac34>0$，原命题为真．B：$x^2+2x+2=\left(x+1\right)^2+1>0$，不存在使之成立的 $x$，原命题为假，其否定“$\forall x\in\R$，$x^2+2x+2>0$”为真．C：整数 $x$ 满足 $x^2-x=x\left(x-1\right)\geq0$（$x$ 与 $x-1$ 是相邻的整数，不可能一正一负），原命题为真．D：$x=1$ 时 $x+\dfrac1x=2$，原命题为真．选 $\mathrm B$．
+\end{solution}
+
+% 题源ID：EVIII-S16-T14；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/157-2024虹口一模.pdf（第2页，答案第6页，选择题答案 C）；题号：T14；范围：删去 AQI 分级表与“监测某化工厂……科学兴趣小组”的背景，改为一句说明“AQI 越大空气质量越差，AQI 不超过 50 时为‘优’”（判断各选项只用到这两条）；折线图按原卷重绘（20 个点的纵坐标为按原图网格量得的读数：140，133，64，26，39，34，58，66，92，130，166，140，206，235，280，122，162，74，26，39）；四个选项不变．撤换记录：原用 2023徐汇二模·T6 改编的“数据 2xᵢ−1 的数字特征”判断题，主编复查：与第十五套第13题（Y=aX+b 的期望与方差）同型，撤下．教学功能：读折线图，判断中位数、变化趋势、频率与极差（方案 J8 的替换：折线图，本册首次）．
+% !FRR necessary-exercise-figure: 折线图给出本题的全部数据，读图是解题任务．
+\begin{exercise}[2024虹口一模·T14][0pt][{%
+\begin{tikzpicture}[x=2.3mm,y=.105mm,font=\scriptsize,line cap=round,line join=round]
+  \foreach \v in {50,100,...,300}{
+    \draw[mmsRule,line width=.3pt] (0,\v)--(21,\v);
+    \node[anchor=east] at (-.2,\v) {$\v$};}
+  \node[anchor=east] at (-.2,0) {$0$};
+  \draw[mmsMuted,line width=.45pt,-{Stealth[length=1.4mm]}] (0,0)--(21.8,0) node[anchor=north east,yshift=-1.5mm] {日期};
+  \draw[mmsMuted,line width=.45pt,-{Stealth[length=1.4mm]}] (0,0)--(0,330) node[anchor=south] {AQI};
+  \foreach \d in {1,...,20}{\node[anchor=north,font=\tiny,inner sep=1.5pt] at (\d,-3) {$\d$};}
+  \draw[mmsInk,line width=.55pt] (1,140) -- (2,133) -- (3,64) -- (4,26) -- (5,39) -- (6,34) -- (7,58) -- (8,66) -- (9,92) -- (10,130) -- (11,166) -- (12,140) -- (13,206) -- (14,235) -- (15,280) -- (16,122) -- (17,162) -- (18,74) -- (19,26) -- (20,39);
+  \foreach \d/\v in {1/140,2/133,3/64,4/26,5/39,6/34,7/58,8/66,9/92,10/130,11/166,12/140,13/206,14/235,15/280,16/122,17/162,18/74,19/26,20/39}{\fill[mmsInk] ($(\d,\v)+(-.45mm,-.45mm)$) rectangle ++(.9mm,.9mm);}
+\end{tikzpicture}}]
+  空气质量指数 AQI 越大，空气质量越差，AQI 不超过 $50$ 时空气质量为“优”．某地 10 月 1 日至 20 日的 AQI 如图中折线所示，则下列叙述中正确的是\choice{$\mathrm A$}
+  \begin{choices}(1)
+    \task 这 $20$ 天中空气质量为“优”的天数占 $25\%$
+    \task 10 月 4 日到 10 月 11 日，空气质量越来越好
+    \task 这 $20$ 天中 AQI 的中位数略大于 $150$
+    \task 10 月上旬 AQI 的极差大于中旬 AQI 的极差
+  \end{choices}
+\end{exercise}
+\begin{approach}
+读折线图时先数出高于、低于关键线（$50$、$100$、$150$）的点的个数，再判断中位数与频率，不必精确读出每个值；极差只看最高点与最低点（寒假第三课\enspace 百分位数与频率分布直方图）．
+\end{approach}
+\begin{solution}
+A：AQI 不超过 $50$ 的有 $4$ 日、$5$ 日、$6$ 日、$19$ 日、$20$ 日，共 $5$ 天，占 $\dfrac5{20}=25\%$，A 正确．B：$4$ 日到 $11$ 日 AQI 总体上升（由约 $26$ 升到约 $166$），空气质量变差，B 错误．C：AQI 大于 $100$ 的有 $10$ 日至 $17$ 日（$16$ 日约 $122$）与 $1$ 日、$2$ 日，共 $10$ 天，其余 $10$ 天都小于 $100$，将 $20$ 个数据从小到大排列，第 $10$、$11$ 个数据分别约为 $92$（$9$ 日）与 $122$（$16$ 日），中位数约为 $107$，远小于 $150$，C 错误．D：上旬（$1$—$10$ 日）的极差约为 $140-26=114$，中旬（$11$—$20$ 日）的极差约为 $280-26=254$，D 错误．选 $\mathrm A$．
+\end{solution}
+
+% 题源ID：EVIII-S16-T15；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2021一模/112-2021闵行一模.pdf（第2页，答案第5页，原答案 D）；题号：T15；范围：原题为“已知 S△IPF₁−S△IPF₂=(√3/2)S△IF₁F₂，求渐近线方程”（四个选项为四个方程，属求值型）；本卷保留“双曲线右支上的动点、焦点三角形的内心与三个小三角形的面积”这一情境，取定双曲线 x²/4−y²/5=1，改为判断型：四个选项分别检验内心的横坐标、面积差是否为定值、面积差与 S₃ 的比、焦点三角形面积的最小值．教学功能：双曲线的定义与焦点三角形内切圆的切线长（方案 G8）．
+\begin{exercise}[2021闵行一模·T15]
+已知 $F_1$、$F_2$ 分别为双曲线 $\Gamma:\dfrac{x^2}4-\dfrac{y^2}5=1$ 的左、右焦点，点 $P$ 是 $\Gamma$ 的右支上不在 $x$ 轴上的动点，点 $I$ 是 $\triangle PF_1F_2$ 的内心（三角形内切圆的圆心）．记 $\triangle IPF_1$、$\triangle IPF_2$、$\triangle IF_1F_2$ 的面积分别为 $S_1$、$S_2$、$S_3$，则下列结论中正确的是\choice{$\mathrm C$}
+\begin{choices}(2)
+  \task 点 $I$ 的横坐标不是定值
+  \task $S_1-S_2$ 为定值
+  \task $S_1-S_2=\dfrac23S_3$
+  \task $\triangle PF_1F_2$ 的面积存在最小值
+\end{choices}
+\end{exercise}
+\begin{approach}
+内切圆的切线长将双曲线定义中的“距离之差”转移到 $F_1F_2$ 上，得到切点即顶点；三个小三角形的高都是内切圆半径 $r$，面积之比化为边长之比（秋季第八课\enspace 双曲线的定义与焦点三角形）．
+\end{approach}
+\begin{solution}
+$a=2$，$b=\sqrt5$，$c=3$．设内切圆与 $PF_1$、$PF_2$、$F_1F_2$ 分别切于 $D$、$E$、$T$，半径为 $r$．由切线长相等，$\left\lvert F_1T\right\rvert-\left\lvert F_2T\right\rvert=\left\lvert F_1D\right\rvert-\left\lvert F_2E\right\rvert=\left\lvert PF_1\right\rvert-\left\lvert PF_2\right\rvert=2a=4$，又 $\left\lvert F_1T\right\rvert+\left\lvert F_2T\right\rvert=6$，所以 $\left\lvert F_1T\right\rvert=5$，$T\left(2,0\right)$．$IT\perp x$ 轴，点 $I$ 的横坐标恒为 $2$，A 错误．
+
+$S_1-S_2=\dfrac r2\left(\left\lvert PF_1\right\rvert-\left\lvert PF_2\right\rvert\right)=2r$，$S_3=\dfrac r2\cdot2c=3r$，所以 $S_1-S_2=\dfrac23S_3$，C 正确．取 $P\left(3,\dfrac52\right)$，$\left\lvert PF_2\right\rvert=\dfrac52$，$\left\lvert PF_1\right\rvert=\dfrac{13}2$，$\triangle PF_1F_2$ 的面积为 $\dfrac{15}2$、周长为 $15$，$r=1$，$S_1-S_2=2$；取 $P\left(4,\sqrt{15}\right)$，$\left\lvert PF_2\right\rvert=4$，$\left\lvert PF_1\right\rvert=8$，面积为 $3\sqrt{15}$、周长为 $18$，$r=\dfrac{\sqrt{15}}3$，$S_1-S_2=\dfrac{2\sqrt{15}}3$．所以 $S_1-S_2$ 不是定值，B 错误．$\triangle PF_1F_2$ 的面积为 $3\left\lvert y_P\right\rvert$，$\left\lvert y_P\right\rvert$ 可取任意小的正数，面积没有最小值，D 错误．选 $\mathrm C$．
+\end{solution}
+
+\section{解答题}
+\sectionnote{本大题共有4题，满分60分，第17—19题每题14分，第20题18分；解答下列各题必须写出必要的步骤．}
+\setexercisenumber{17}
+
+% 题源ID：EVIII-S16-T17；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/10-2023徐汇二模.pdf（第3页，答案第6页）；题号：T17；范围：删去开头“雅言传承文明，经典滋润人生……”的宣传语，只保留调查情境与数据表（数据不变）；按上海卷第17题的格式由两问 6/8 改为三问 4/4/6：新增第（1）问分层抽样与分组数据的平均数、第（2）问由表求条件概率 P(B|A) 与 P(B|Ā)；原第（1）问“完成列联表并判断是否有 95% 的把握”作第（3）问，“完成下列列联表”改为“列出列联表”（不印空表，留出作答空间），表述改为“依据显著性水平 α=0.05 的独立性检验”；删去原第（2）问二项分布．撤换记录：第（2）问原为“从支持者中分层抽取 8 人再任选 2 人，求至少 1 人在 50 周岁及以上的概率”，主编复查：与第九、十、十一套第17题的概率小问同型（分层抽样后任取 2 人），改为由表求条件概率．教学功能：分层抽样与分组数据的平均数，由列联数据求条件概率，列联表与独立性检验（本套专题；2024 秋考 T19、2026 春考 T17 型）．
+\begin{exercise}[2023徐汇二模·T17]
+\partmarks{4,4,6}
+某社区拟开展“诵读国学经典”活动．为了解不同年龄的人对此项活动所持的态度，研究人员随机抽取了 $300$ 人，统计结果如下表：
+
+\begin{datatable}{cccccc}
+年龄分组（周岁） & $\left[20,30\right)$ & $\left[30,40\right)$ & $\left[40,50\right)$ & $\left[50,60\right)$ & $\left[60,70\right]$\\
+\midrule
+人数 & $30$ & $75$ & $105$ & $60$ & $30$\\
+持支持态度的人数 & $24$ & $66$ & $90$ & $42$ & $18$\\
+\end{datatable}
+
+附：$\chi^2=\dfrac{n\left(ad-bc\right)^2}{\left(a+b\right)\left(c+d\right)\left(a+c\right)\left(b+d\right)}$，其中 $n=a+b+c+d$；$P\left(\chi^2\geq3.841\right)\approx0.05$．
+
+\begin{parts}
+\item 按年龄分组用分层抽样的方法从这 $300$ 人中抽取 $20$ 人，求年龄在 $\left[40,50\right)$ 内的应抽取的人数，并估计这 $300$ 人的平均年龄（同一组中的数据用该组区间的中点值作代表）；\answerspace{8}
+\item 从这 $300$ 人中随机抽取 $1$ 人，记事件 $A$ 为“抽到的人持支持态度”，事件 $B$ 为“抽到的人年龄在 $50$ 周岁及以上”．求 $P\left(B\mid A\right)$ 与 $P\left(B\mid\overline A\right)$；\answerspace{8}
+\item 列出 $2\times2$ 列联表（按“年龄在 $50$ 周岁及以上、$50$ 周岁以下”与“持支持态度、持不支持态度”分类），并依据显著性水平 $\alpha=0.05$ 的独立性检验，判断能否认为年龄与所持态度有关．\answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问分层抽样按比例分配，分组数据的平均数用组中值估计（寒假第三课\enspace 平均数、方差与分层抽样）；第（2）问在古典概型中，条件概率 $P\left(B\mid A\right)$ 等于 $AB$ 包含的人数与 $A$ 包含的人数之比，两个条件概率不相等提示年龄与态度可能有关，第（3）问再作检验（寒假第二课\enspace 条件概率与全概率公式）；第（3）问先列表，再按零假设、计算 $\chi^2$、与临界值比较、下结论的步骤书写（寒假第三课\enspace 列联表与独立性检验）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 抽样比为 $\dfrac{20}{300}=\dfrac1{15}$，年龄在 $\left[40,50\right)$ 内的应抽取 $105\times\dfrac1{15}=7$（人）．\score{2}
+
+  这 $300$ 人的平均年龄约为 $\dfrac{25\times30+35\times75+45\times105+55\times60+65\times30}{300}=\dfrac{13350}{300}=44.5$（周岁）．\score{2}
+  \item 持支持态度的有 $24+66+90+42+18=240$ 人，其中 $50$ 周岁及以上的有 $42+18=60$ 人，所以 $P\left(B\mid A\right)=\dfrac{n\left(AB\right)}{n\left(A\right)}=\dfrac{60}{240}=\dfrac14$．\score{2}
+
+  持不支持态度的有 $300-240=60$ 人，其中 $50$ 周岁及以上的有 $\left(60-42\right)+\left(30-18\right)=30$ 人，所以 $P\left(B\mid\overline A\right)=\dfrac{30}{60}=\dfrac12$．\score{2}
+  \item 列联表如下：
+
+  \begin{datatable}{cccc}
+& 年龄在 $50$ 周岁及以上 & 年龄在 $50$ 周岁以下 & 合计\\
+\midrule
+持支持态度 & $60$ & $180$ & $240$\\
+持不支持态度 & $30$ & $30$ & $60$\\
+\midrule
+合计 & $90$ & $210$ & $300$\\
+\end{datatable}
+  \score{2}
+
+  零假设 $H_0$：年龄与所持态度无关．
+$$
+  \chi^2=\dfrac{300\times\left(60\times30-180\times30\right)^2}{240\times60\times90\times210}=\dfrac{100}7\approx14.29 .
+$$
+\score{2}
+
+  因为 $14.29>3.841$，所以依据显著性水平 $\alpha=0.05$ 的独立性检验，推断 $H_0$ 不成立，即认为年龄与所持态度有关，此推断犯错误的概率不超过 $0.05$．\score{2}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S16-T18；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/156-2024闵行一模.pdf（第2页，答案第5页）；题号：T17（本卷作第18题）；范围：保留“底面为正方形、侧面 PAD⊥底面 ABCD、PA=PD”的四棱锥，边长取 2，删去条件 PA=PD=(√2/2)a 与点 E、F；第（1）问由“证明 EF∥平面 PAD”改为“证明 AB⊥PD”（线线垂直），第（2）问由“求 PB 与底面所成角的正切值”改为“由体积 4/3 求二面角 P−BD−A 的大小”（上海卷第18题求角的大小）；原图按原卷重绘（去掉 E、F）．教学功能：面面垂直的性质定理证线面垂直、线线垂直；由体积求高，三垂线法作二面角的平面角（2026 秋考 T18 型）．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意侧面 PAD 与底面垂直、P 在 AD 一侧的正上方．
+\begin{exercise}[2024闵行一模·T17][0pt][{%
+\begin{tikzpicture}[x=1.2cm,y=1.2cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.4,0); \coordinate (C) at (3.2,.75); \coordinate (D) at (.8,.75);
+  \coordinate (P) at (.4,1.575);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(D)--(C) (P)--(D);
+  \draw[mmsInk,line width=.6pt] (P)--(A)--(B)--(C)--cycle (P)--(B);
+  \foreach \p/\q in {A/below left,B/below right,C/right,D/above left,P/above}{
+    \fill[mmsInk] (\p) circle[radius=.22mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+\end{tikzpicture}}]
+\partmarks{6,8}
+在四棱锥 $P-ABCD$ 中，底面 $ABCD$ 是边长为 $2$ 的正方形，侧面 $PAD\perp$ 底面 $ABCD$，且 $PA=PD$（如图）．
+
+\begin{parts}
+\item 求证：$AB\perp PD$；\answerspace{12}
+\item 若四棱锥 $P-ABCD$ 的体积为 $\dfrac43$，求二面角 $P-BD-A$ 的大小．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问由面面垂直的性质定理，将“平面内垂直于交线的直线”转化为线面垂直，再得线线垂直（秋季第十课\enspace 面面垂直的判定与性质）；第（2）问先由体积求高，再过垂足 $O$ 作棱 $BD$ 的垂线，用三垂线定理作出平面角（秋季第十一课\enspace 二面角：平面角的作法与向量求法）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 因为平面 $PAD\perp$ 平面 $ABCD$，平面 $PAD\cap$ 平面 $ABCD=AD$，\score{2}
+
+  $AB\subset$ 平面 $ABCD$，$AB\perp AD$，所以 $AB\perp$ 平面 $PAD$．\score{2}
+
+  又 $PD\subset$ 平面 $PAD$，所以 $AB\perp PD$．\score{2}
+  \item 取 $AD$ 的中点 $O$，连接 $PO$．由 $PA=PD$，得 $PO\perp AD$；又平面 $PAD\perp$ 平面 $ABCD$，交线为 $AD$，所以 $PO\perp$ 平面 $ABCD$．\score{2}
+
+  由 $V=\dfrac13\times2^2\times PO=\dfrac43$，得 $PO=1$．\score{1}
+
+  在平面 $ABCD$ 内作 $OH\perp BD$，垂足为 $H$，连接 $PH$．因为 $PO\perp BD$，$OH\perp BD$，$PO\cap OH=O$，所以 $BD\perp$ 平面 $POH$，从而 $BD\perp PH$．所以 $\angle PHO$ 是二面角 $P-BD-A$ 的平面角．\score{3}
+
+  在 $\mathrm{Rt}\triangle OHD$ 中，$OD=1$，$\angle ODH=45^\circ$，$OH=\dfrac{\sqrt2}2$．\score{1}
+
+  在 $\mathrm{Rt}\triangle POH$ 中，$\tan\angle PHO=\dfrac{PO}{OH}=\sqrt2$，所以二面角 $P-BD-A$ 的大小为 $\arctan\sqrt2$．\score{1}
+
+  也可建系：以 $O$ 为原点，$OA$ 为 $x$ 轴，过 $O$ 且平行于 $AB$ 的直线为 $y$ 轴，$OP$ 为 $z$ 轴，则 $D\left(-1,0,0\right)$，$B\left(1,2,0\right)$，$P\left(0,0,1\right)$．平面 $PBD$ 的一个法向量为 $\overrightarrow n=\left(1,-1,-1\right)$，平面 $ABD$ 的一个法向量为 $\overrightarrow m=\left(0,0,1\right)$，$\dfrac{\left\lvert\overrightarrow m\cdot\overrightarrow n\right\rvert}{\left\lvert\overrightarrow m\right\rvert\left\lvert\overrightarrow n\right\rvert}=\dfrac{\sqrt3}3$．由图，二面角 $P-BD-A$ 为锐角，其大小为 $\arccos\dfrac{\sqrt3}3$（与 $\arctan\sqrt2$ 相等）．
+\end{parts}
+\centerfigure{%
+  \begin{tikzpicture}[x=1.65cm,y=1.65cm,font=\footnotesize,line cap=round,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.4,0); \coordinate (C) at (3.2,.75); \coordinate (D) at (.8,.75);
+    \coordinate (P) at (.4,1.575); \coordinate (O) at (.4,.375); \coordinate (H) at (1.2,.5625);
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(D)--(C) (P)--(D);
+    \draw[mmsInk,line width=.6pt] (P)--(A)--(B)--(C)--cycle (P)--(B);
+    \draw[mmsAccent,line width=.6pt] (P)--(O)--(H)--(P) (B)--(D);
+    \foreach \p/\q in {A/below left,B/below right,C/right,D/above left,P/above,O/below right,H/below right}{
+      \fill[mmsInk] (\p) circle[radius=.22mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+  \end{tikzpicture}}{辅助线}
+\end{solution}
+
+% 题源ID：EVIII-S16-T19；类别：原创；精确路径：—；题号：—；范围：本套原创题之三（2023—2024届各区模考与本机名校三模、联考中未用的函数与导数解答题没有“解分式不等式，再由切线、垂线与曲线无公共点求参数”的题；2025届第19题按规定不用）．f(x)=(x+3)/(x+1)：（1）f(x)≥x+1 的解集 (−∞,−2]∪(−1,1]；（2）在 (1,2) 处的切线斜率 −1/2，垂线 l₂:y=2x，与 y=ae^x 无公共点 ⇔ a>2/e．教学功能：分式不等式的穿根法；切线与垂线的方程；方程无解化为参数不在函数的值域内（2026 秋考 T19 型）．
+\begin{exercise}
+\partmarks{6,8}
+已知函数 $f\left(x\right)=\dfrac{x+3}{x+1}$．
+
+\begin{parts}
+\item 解不等式 $f\left(x\right)\geq x+1$；\answerspace{12}
+\item 记曲线 $y=f\left(x\right)$ 在点 $\left(1,f\left(1\right)\right)$ 处的切线为 $l_1$，过点 $\left(1,f\left(1\right)\right)$ 且与 $l_1$ 垂直的直线为 $l_2$．若直线 $l_2$ 与曲线 $y=a\mathrm e^x$ 没有公共点，求实数 $a$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问移项通分后不能去分母，化为整式不等式并排除分母的零点（秋季第二课\enspace 一元二次不等式与分式不等式）；第（2）问先由导数写出切线斜率，垂线的斜率为其负倒数（秋季第十七课\enspace 切线）；“没有公共点”化为方程无解，分离参数后与函数的值域比较，值域要由单调性与取值说明取遍（秋季第十六课\enspace 分离参数）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 不等式化为 $\dfrac{x+3}{x+1}-\left(x+1\right)\geq0$，即 $\dfrac{-x^2-x+2}{x+1}\geq0$，也即 $\dfrac{\left(x+2\right)\left(x-1\right)}{x+1}\leq0$．\score{3}
+
+  它等价于 $\left(x+2\right)\left(x-1\right)\left(x+1\right)\leq0$ 且 $x\neq-1$，\score{1}
+
+  解得 $x\leq-2$ 或 $-1<x\leq1$．所以不等式的解集为 $\left(-\infty,-2\right]\cup\left(-1,1\right]$．\score{2}
+  \item $f\left(1\right)=2$，$f'\left(x\right)=\dfrac{\left(x+1\right)-\left(x+3\right)}{\left(x+1\right)^2}=-\dfrac2{\left(x+1\right)^2}$，$f'\left(1\right)=-\dfrac12$．\score{2}
+
+  所以 $l_2$ 的斜率为 $2$，$l_2:y-2=2\left(x-1\right)$，即 $y=2x$．\score{1}
+
+  $l_2$ 与曲线 $y=a\mathrm e^x$ 没有公共点，当且仅当方程 $a\mathrm e^x=2x$，即 $a=\dfrac{2x}{\mathrm e^x}$ 没有实数解．\score{1}
+
+  设 $g\left(x\right)=\dfrac{2x}{\mathrm e^x}$，则 $g'\left(x\right)=\dfrac{2\left(1-x\right)}{\mathrm e^x}$．当 $x<1$ 时 $g'\left(x\right)>0$，当 $x>1$ 时 $g'\left(x\right)<0$，所以 $g\left(x\right)$ 在 $\left(-\infty,1\right]$ 上严格增，在 $\left[1,+\infty\right)$ 上严格减，最大值为 $g\left(1\right)=\dfrac2{\mathrm e}$．\score{2}
+
+  又 $g\left(0\right)=0$，对任意 $t>0$，$g\left(-t\right)=-2t\mathrm e^t<-2t$，$g$ 在 $\left(-\infty,0\right]$ 上取遍 $\left(-\infty,0\right]$ 中的值；$x>0$ 时 $0<g\left(x\right)\leq\dfrac2{\mathrm e}$，且 $g$ 在 $\left[0,1\right]$ 上取遍 $\left[0,\dfrac2{\mathrm e}\right]$．所以 $g\left(x\right)$ 的值域为 $\left(-\infty,\dfrac2{\mathrm e}\right]$．\score{1}
+
+  方程无解当且仅当 $a>\dfrac2{\mathrm e}$，所以 $a$ 的取值范围是 $\left(\dfrac2{\mathrm e},+\infty\right)$．\score{1}
+\end{parts}
+边界检验：$a=\dfrac2{\mathrm e}$ 时，$y=\dfrac2{\mathrm e}\mathrm e^x$ 在 $x=1$ 处的切线恰为 $y=2x$，有一个公共点，不合题意．
+\end{solution}
+
+% 题源ID：EVIII-S16-T20；类别：原创；精确路径：—；题号：—；范围：本套原创题之四（2023—2024届未用的抛物线第20题——2023青浦二模、2024黄浦一模等——没有“中点条件求斜率”与“比值为定值的 λ 是否存在”的设问；2025届第20题按规定不用）．Γ:y²=8x：（1）由 |MF|=4 求 p=4；（2）过焦点的弦中点纵坐标为 2，点差法得斜率 2；（3）过焦点的直线交准线于 P，1/|PA|+1/|PB|=2/|PF|，λ=2 存在．教学功能：抛物线的定义与焦半径；点差法；把共线线段之比化为横坐标之差，用韦达定理判断是否为定值（2026 春考 T20（2）、2026 秋考 T20（3）型）．
+\begin{exercise}
+\partmarks{4,6,8}
+已知抛物线 $\Gamma:y^2=2px$（$p>0$）的焦点为 $F$，点 $M\left(2,y_0\right)$ 在 $\Gamma$ 上，且 $\left\lvert MF\right\rvert=4$．
+
+\begin{parts}
+\item 求 $\Gamma$ 的方程，并写出焦点 $F$ 的坐标与 $\Gamma$ 的准线方程；\answerspace{8}
+\item 过点 $F$ 的直线 $l$ 与 $\Gamma$ 交于 $A$、$B$ 两点，若线段 $AB$ 的中点的纵坐标为 $2$，求直线 $l$ 的斜率；\answerspace{12}
+\item 设斜率存在且不为 $0$ 的直线 $l$ 经过点 $F$，与 $\Gamma$ 交于 $A$、$B$ 两点，与 $\Gamma$ 的准线交于点 $P$．判断是否存在实数 $\lambda$，使得对任意这样的直线 $l$，都有 $\dfrac1{\left\lvert PA\right\rvert}+\dfrac1{\left\lvert PB\right\rvert}=\dfrac{\lambda}{\left\lvert PF\right\rvert}$；若存在，求出 $\lambda$ 的值；若不存在，说明理由．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问用抛物线的定义写焦半径（秋季第八课\enspace 抛物线的定义与焦点弦）；第（2）问已知弦的中点求斜率用点差法，并检验直线与抛物线确有两个交点（秋季第九课\enspace 中点弦与点差法）；第（3）问同一直线上的线段长都化为“$\sqrt{1+k^2}\times$横坐标之差”，目标式关于 $x_1$、$x_2$ 对称，用韦达定理化简（秋季第十三课\enspace 对称结构与非对称结构）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 由抛物线的定义，$\left\lvert MF\right\rvert=2+\dfrac p2=4$，\score{2}
+
+  所以 $p=4$，$\Gamma$ 的方程为 $y^2=8x$；\score{1}
+
+  焦点 $F\left(2,0\right)$，准线方程为 $x=-2$．\score{1}
+  \item 若 $l$ 垂直于 $x$ 轴，则 $AB$ 的中点为 $F\left(2,0\right)$，纵坐标为 $0$，不合题意．\score{1}
+
+  设 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$，则 $y_1+y_2=4$，且 $x_1\neq x_2$．\score{1}
+
+  由 $y_1^2=8x_1$，$y_2^2=8x_2$，两式相减得 $\left(y_1-y_2\right)\left(y_1+y_2\right)=8\left(x_1-x_2\right)$，\score{2}
+
+  所以直线 $l$ 的斜率 $k=\dfrac{y_1-y_2}{x_1-x_2}=\dfrac8{y_1+y_2}=2$．\score{1}
+
+  检验：$l:y=2\left(x-2\right)$，代入 $y^2=8x$ 得 $y^2-4y-16=0$，判别式 $16+64>0$，两根之和为 $4$，符合题意．所以直线 $l$ 的斜率为 $2$．\score{1}
+  \item 设 $l:y=k\left(x-2\right)$（$k\neq0$），令 $x=-2$，得 $P\left(-2,-4k\right)$．\score{1}
+
+  代入 $y^2=8x$，得 $k^2x^2-\left(4k^2+8\right)x+4k^2=0$，判别式 $\left(4k^2+8\right)^2-16k^4=64\left(k^2+1\right)>0$．\score{1}
+
+  设 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$，则 $x_1+x_2=4+\dfrac8{k^2}$，$x_1x_2=4$，且 $x_1>0$，$x_2>0$．\score{1}
+
+  $P$、$A$、$B$、$F$ 都在直线 $l$ 上，横坐标都不小于 $-2$，所以 $\left\lvert PA\right\rvert=\sqrt{1+k^2}\,\left(x_1+2\right)$，$\left\lvert PB\right\rvert=\sqrt{1+k^2}\,\left(x_2+2\right)$，$\left\lvert PF\right\rvert=4\sqrt{1+k^2}$．\score{2}
+
+  于是
+$$
+  \dfrac1{\left\lvert PA\right\rvert}+\dfrac1{\left\lvert PB\right\rvert}=\dfrac1{\sqrt{1+k^2}}\cdot\dfrac{x_1+x_2+4}{\left(x_1+2\right)\left(x_2+2\right)} .
+$$
+\score{1}
+
+  而 $\left(x_1+2\right)\left(x_2+2\right)=x_1x_2+2\left(x_1+x_2\right)+4=2\left(x_1+x_2+4\right)$，所以 $\dfrac1{\left\lvert PA\right\rvert}+\dfrac1{\left\lvert PB\right\rvert}=\dfrac1{2\sqrt{1+k^2}}=\dfrac2{\left\lvert PF\right\rvert}$．\score{1}
+
+  所以存在 $\lambda=2$；由于对每一条这样的直线都有 $\left\lvert PF\right\rvert\left(\dfrac1{\left\lvert PA\right\rvert}+\dfrac1{\left\lvert PB\right\rvert}\right)=2$，满足条件的 $\lambda$ 只有 $2$．\score{1}
+\end{parts}
+\end{solution}
+
+\answertable

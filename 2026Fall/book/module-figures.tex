@@ -1,0 +1,165 @@
+% 各模块页的配图（2026Fall）。命令名 \ModuleFig<名称>，每幅都是一个 tikzpicture，宽 ≤150mm、高 ≤64mm。
+% 坐标均由所注数据算出；颜色只用 mmsMain、mmsAccent、mmsSoft、mmsMuted、mmsInk、mmsRule（随配色变化），
+% 线型取自 styles/mms.sty 的 mms/axis、mms/guide、mms/curve 等。代码内不含井号。
+
+% 一、AM–GM 的半圆证明（欧几里得 VI.13）。A(0,0)，B(4.5,0)，C(6.5,0)，a=AB=4.5，b=BC=2；
+% 圆心 O(3.25,0)，半径 3.25=(a+b)/2；D(4.5,3)：1.25^2+3^2=1.5625+9=10.5625=3.25^2，即 BD=sqrt(ab)=sqrt(9)=3；
+% 顶点 E(3.25,3.25)，OE=(a+b)/2。DA 方向单位向量 (-0.83205,-0.55470)，DC 方向 (0.55470,-0.83205)，
+% 内积 0（AD⊥DC）；D 处直角标记边长 .3：(4.25038,2.83359)、(4.41679,2.58397)、(4.66641,2.75038)。
+% 每单位 1.35cm，半圆宽 8.78cm、高 4.39cm。
+\newcommand{\ModuleFigSets}{%
+\begin{tikzpicture}[x=1.35cm,y=1.35cm,every node/.style={font=\footnotesize}]
+\draw[mms/curve] (0,0) arc[start angle=180,end angle=0,radius=3.25];
+\draw[mms/line] (0,0)--(6.5,0);
+\draw[mms/line,line width=.4pt] (0,0)--(4.5,3)--(6.5,0);
+\draw[mms/segment2] (4.5,0)--(4.5,3);
+\draw[mms/segment] (3.25,0)--(3.25,3.25);
+\draw[mms/mark] (4.5,.2)--(4.7,.2)--(4.7,0);
+\draw[mms/mark] (4.25038,2.83359)--(4.41679,2.58397)--(4.66641,2.75038);
+\foreach \px/\py in {0/0,4.5/0,6.5/0,3.25/0,4.5/3,3.25/3.25} \node[mms/point] at (\px,\py) {};
+\node[below] at (0,0) {$A$}; \node[below] at (4.5,0) {$B$}; \node[below] at (6.5,0) {$C$};
+\node[below] at (3.25,0) {$O$};
+\node[above right=1pt] at (4.5,3) {$D$}; \node[above] at (3.25,3.25) {$E$};
+\node[anchor=west,text=mmsAccent] at (4.6,1.15) {$\sqrt{ab}$};
+\node[anchor=west,text=mmsMain] at (3.33,1.15) {$\dfrac{a+b}2$};
+\draw[decorate,decoration={brace,mirror,amplitude=3pt},mmsMuted,line width=.5pt] (0,-.62)--(4.5,-.62) node[midway,below=5pt,text=mmsInk] {$a$};
+\draw[decorate,decoration={brace,mirror,amplitude=3pt},mmsMuted,line width=.5pt] (4.5,-.62)--(6.5,-.62) node[midway,below=5pt,text=mmsInk] {$b$};
+\end{tikzpicture}}
+
+% 二、y=2^x 与 y=log_2 x 关于 y=x 对称。窗口 [-3,4.6]^2，每单位 .76cm；
+% 2^x 取 x∈[-3,2.20163]（log_2 4.6=2.20163，此处 y=4.6），log_2 x 取 x∈[0.125,4.6]（2^-3=0.125）。
+% 点 (0,1)、(1,2) 在 2^x 上，镜像 (1,0)、(2,1) 在对数曲线上；连线 (0,1)-(1,0)、(1,2)-(2,1) 的方向 (1,-1)
+% 与 y=x 的方向 (1,1) 内积为 0（垂直），中点 (.5,.5)、(1.5,1.5) 在 y=x 上。
+\newcommand{\ModuleFigFunctions}{%
+\begin{tikzpicture}[x=.76cm,y=.76cm,every node/.style={font=\footnotesize}]
+\draw[mms/axis] (-3.1,0)--(4.85,0) node[right] {$x$};
+\draw[mms/axis] (0,-3.1)--(0,4.85) node[right] {$y$};
+\draw[mms/guide] (-3,-3)--(4.6,4.6);
+\draw[mms/curve,domain=-3:2.20163,samples=80,variable=\t] plot ({\t},{2^\t});
+\draw[mms/curve2,domain=-3:2.20163,samples=80,variable=\t] plot ({2^\t},{\t});
+\draw[mms/guide] (0,1)--(1,0) (1,2)--(2,1);
+\foreach \px/\py in {0/1,1/2,1/0,2/1} \node[mms/point] at (\px,\py) {};
+\node[above left] at (0,0) {$O$};
+\node[anchor=east,text=mmsMain] at (2.05,4.62) {$y=2^{x}$};
+\node[anchor=east,text=mmsAccent] at (4.65,1.05) {$y=\log_2x$};
+\node[below right,text=mmsMuted] at (-2.3,-2.3) {$y=x$};
+\end{tikzpicture}}
+
+% 三、割线趋于切线。f(x)=x^2，P(1,1)，Q_1(2.5,6.25)、Q_2(2,4)、Q_3(1.5,2.25)；
+% 割线斜率 (6.25-1)/1.5=3.5，(4-1)/1=3，(2.25-1)/.5=2.5；切线 y=2x-1（斜率 2，过 P）。
+% 割线 y=1+m(x-1) 取窗口 x∈[-.3,2.6]、y∈[0,7] 内的部分（用 \clip 截取）。横轴每单位 2.6cm，纵轴每单位 .75cm。
+\newcommand{\ModuleFigDerivatives}{%
+\begin{tikzpicture}[x=2.6cm,y=.75cm,every node/.style={font=\footnotesize}]
+\draw[mms/axis] (-.45,0)--(2.85,0) node[right] {$x$};
+\draw[mms/axis] (0,-.1)--(0,7.15) node[above] {$y$};
+\begin{scope}
+\clip (-.3,0) rectangle (2.6,7);
+\draw[mmsMuted,line width=.4pt] (-.3,{1+3.5*(-1.3)})--(2.6,{1+3.5*1.6});
+\draw[mmsMuted,line width=.4pt] (-.3,{1+3*(-1.3)})--(2.6,{1+3*1.6});
+\draw[mmsMuted,line width=.7pt] (-.3,{1+2.5*(-1.3)})--(2.6,{1+2.5*1.6});
+\draw[mms/curve2] (-.3,{1+2*(-1.3)})--(2.6,{1+2*1.6});
+\end{scope}
+\draw[mms/curve,domain=-.3:2.6,samples=60] plot (\x,{\x*\x});
+\foreach \px/\py in {1/1,2.5/6.25,2/4,1.5/2.25} \node[mms/point] at (\px,\py) {};
+\node[below right=1pt] at (1,1) {$P$};
+\node at (2.371,6.585) {$Q_1$};
+\node at (1.803,4.562) {$Q_2$};
+\node at (1.303,2.812) {$Q_3$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 四、数列 a_n=n*0.8^n（n=1…14）与函数 y=x*0.8^x（x∈[0,14.5]，虚线）。
+% a_1…a_14=0.8,1.28,1.5360,1.6384,1.6384,1.5729,1.4379,1.2583,1.0737,0.8590,0.6872,0.5498,0.4398,0.3518；
+% 连续函数在 x=1/ln1.25=4.4814 取最大 1.6487；离散最大值 a_4=a_5=1.6384（强调色）。
+% 横轴每单位 .75cm，纵轴每单位 2.2cm。
+\newcommand{\ModuleFigSequences}{%
+\begin{tikzpicture}[x=.75cm,y=2.2cm,every node/.style={font=\footnotesize}]
+\draw[mms/axis] (-.4,0)--(15.2,0) node[right] {$n$};
+\draw[mms/axis] (0,-.05)--(0,1.95) node[above] {$a_n$};
+\draw[mms/guide,domain=0:14.5,samples=100] plot (\x,{\x*0.8^\x});
+\foreach \n in {1,...,14} \node[mms/closed point] at (\n,{\n*0.8^\n}) {};
+\foreach \n in {4,5} \node[mms/closed point2] at (\n,1.6384) {};
+\node[above left=2pt] at (4,1.6384) {$a_4$};
+\node[above right=2pt] at (5,1.6384) {$a_5$};
+\foreach \n in {1,5,10} {\draw[mms/tick] (\n,0)--(\n,-.04); \node[below=1pt] at (\n,-.03) {$\n$};}
+\draw[mms/tick] (0,1)--(-.25,1); \node[left=1pt] at (-.25,1) {$1$};
+\node[anchor=west] at (7.5,1.6) {$y=x\cdot0.8^{x}$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 五、单位圆展开成正弦曲线（等比例）。圆心 O(0,0)，R=1.3cm；θ=π/3=60°，P=(1.3cos60°,1.3sin60°)=(.65,1.12583)；
+% 正弦曲线 y=1.3sin t，位于 x=2.1+1.3t（t∈[0,2π]，x 从 2.1 到 10.26814，横向长度等于弧长）；
+% t=π/3 处 x=2.1+1.3π/3=3.46136，y=1.12583（与 P 等高）；
+% π/2、π、3π/2、2π 处 x=4.14204、6.18407、8.22611、10.26814。
+\newcommand{\ModuleFigTrig}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize}]
+\draw[mms/axis] (-1.6,0)--(10.8,0) node[right] {$t$};
+\draw[mms/axis] (0,-1.55)--(0,1.7);
+\draw[mms/axis] (2.1,-1.55)--(2.1,1.7);
+\draw[mms/curve] (0,0) circle (1.3);
+\draw[mms/curve,domain=0:360,samples=73,variable=\t] plot ({2.1+1.3*\t*pi/180},{1.3*sin(\t)});
+\draw[mms/guide] (.65,1.12583)--(3.46136,1.12583);
+\draw[mms/segment] (0,0)--(.65,1.12583);
+\draw[mms/segment2] (.65,1.12583)--(.65,0);
+\draw[mms/segment2] (3.46136,1.12583)--(3.46136,0);
+\draw[mms/mark] (.32,0) arc[start angle=0,end angle=60,radius=.32];
+\node at (.47,.21) {$\theta$};
+\node[mms/point] at (.65,1.12583) {};
+\node[mms/closed point] at (3.46136,1.12583) {};
+\node[above right=1pt] at (.65,1.12583) {$P$};
+\node[anchor=west,text=mmsAccent] at (3.55,.56) {$\sin\theta$};
+\foreach \px/\lab in {3.46136/{\dfrac\pi3},4.14204/{\dfrac\pi2},6.18407/{\pi},8.22611/{\dfrac{3\pi}2},10.26814/{2\pi}}{%
+  \draw[mms/tick] (\px,0)--(\px,-.08); \node[below=1pt] at (\px,-.08) {$\lab$};}
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 六、正方体 ABCD-A_1B_1C_1D_1 的斜二测画法与截面 -x+y+z=1/2（垂直于对角线 BD_1）。
+% (x,y,z) ↦ s(x+0.5y cos45°, z+0.5y sin45°)，s=3.2cm，0.5cos45°·s=1.13137。
+% A(0,0)、B(3.2,0)、C(4.33137,1.13137)、D(1.13137,1.13137)、A1(0,3.2)、B1(3.2,3.2)、C1(4.33137,4.33137)、D1(1.13137,4.33137)。
+% 截面过中心 (.5,.5,.5)，法向量 (-1,1,1) 即 BD_1 的方向；六个顶点为不含 B、D_1 的六条棱的中点：
+% AD 中点 (0,.5,0)→(.56569,.56569)，AA1 中点 (0,0,.5)→(0,1.6)，A1B1 中点 (.5,0,1)→(1.6,3.2)，
+% B1C1 中点 (1,.5,1)→(3.76569,3.76569)，C1C 中点 (1,1,.5)→(4.33137,2.73137)，CD 中点 (.5,1,0)→(2.73137,1.13137)。
+% 前面、上面、右面上的三边画实线；后面 y=1、底面 z=0、左面 x=0 上的三边画虚线。中心→(2.16569,2.16569)，在 BD_1 的像上。
+% （截面 x+y+z=3/2 在此投影下几乎与视线平行，且 AC_1 的像与 D、B_1 重合，故不用。）
+\newcommand{\ModuleFigSolid}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize}]
+\fill[mms/face] (.56569,.56569)--(0,1.6)--(1.6,3.2)--(3.76569,3.76569)--(4.33137,2.73137)--(2.73137,1.13137)--cycle;
+\draw[mms/hidden] (1.13137,1.13137)--(0,0) (1.13137,1.13137)--(4.33137,1.13137) (1.13137,1.13137)--(1.13137,4.33137);
+\draw[mms/line] (0,0)--(3.2,0)--(4.33137,1.13137)--(4.33137,4.33137)--(1.13137,4.33137)--(0,3.2)--cycle;
+\draw[mms/line] (0,3.2)--(3.2,3.2)--(3.2,0) (3.2,3.2)--(4.33137,4.33137);
+\draw[mms/guide] (3.2,0)--(1.13137,4.33137);
+\draw[draw=mmsMain,line width=.9pt] (0,1.6)--(1.6,3.2)--(3.76569,3.76569)--(4.33137,2.73137);
+\draw[draw=mmsMain,line width=.9pt,dash pattern=on 1.3mm off 1mm] (4.33137,2.73137)--(2.73137,1.13137)--(.56569,.56569)--(0,1.6);
+\node[mms/point] at (2.16569,2.16569) {};
+\node[right=1pt] at (2.16569,2.16569) {$O$};
+\node[below left] at (0,0) {$A$}; \node[below] at (3.2,0) {$B$}; \node[right] at (4.33137,1.13137) {$C$};
+\node[above left=-1pt] at (1.13137,1.13137) {$D$};
+\node[left] at (0,3.2) {$A_1$}; \node[below left=-1pt] at (3.2,3.2) {$B_1$};
+\node[above right] at (4.33137,4.33137) {$C_1$}; \node[above] at (1.13137,4.33137) {$D_1$};
+\end{tikzpicture}}
+
+% 七、共焦点共准线的圆锥曲线。焦点 F(0,0)，准线 l：x=-2（p=2），r=e*p/(1-e cosθ)。
+% e=1/2：r=1/(1-.5cosθ)，椭圆，x 从 -2/3 到 2；e=1：抛物线 y^2=4(x+1)，顶点 (-1,0)，
+% 由 x=y^2/4-1 取 y∈[-3,3]；e=8/5：r=3.2/(1-1.6cosθ)，包住 F 的一支，顶点 x=-16/13=-1.2308，
+% 渐近方向 cosθ=5/8（θ=51.318°），取 θ∈[85°,275°]；窗口 x∈[-2.6,4.2]、y∈[-3,3]。
+% M(0,2)：2^2=4=4(0+1)，在抛物线上；|MF|=2，M 到 l 的垂线段（到 (-2,2)）长 2。每单位 1.05cm。
+\newcommand{\ModuleFigConics}{%
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,every node/.style={font=\footnotesize}]
+\begin{scope}
+\clip (-2.6,-3) rectangle (4.2,3);
+\draw[mms/line] (-2,-3)--(-2,3);
+\draw[mms/curve,domain=0:360,samples=121,variable=\t] plot ({cos(\t)/(1-.5*cos(\t))},{sin(\t)/(1-.5*cos(\t))});
+\draw[mms/curve2,domain=-3:3,samples=61,variable=\t] plot ({\t*\t/4-1},{\t});
+\draw[mms/line,domain=85:275,samples=96,variable=\t] plot ({3.2*cos(\t)/(1-1.6*cos(\t))},{3.2*sin(\t)/(1-1.6*cos(\t))});
+\end{scope}
+\draw[mms/guide] (0,0)--(0,2)--(-2,2);
+\draw[mms/mark] (-2,1.85)--(-1.85,1.85)--(-1.85,2);
+\node[mms/point] at (0,0) {};
+\node[mms/closed point2] at (0,2) {};
+\node[below left] at (0,0) {$F$};
+\node[below right=1pt] at (0,2) {$M$};
+\node[left] at (-2,2.7) {$l$};
+\node[anchor=west] at (2.1,0) {$e=\dfrac12$};
+\node[anchor=west] at (1.2,-2.65) {$e=1$};
+\node[anchor=east] at (-.75,-2.6) {$e=\dfrac85$};
+\end{tikzpicture}}

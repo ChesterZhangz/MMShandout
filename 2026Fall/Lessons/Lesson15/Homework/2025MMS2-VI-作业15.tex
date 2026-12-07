@@ -1,0 +1,276 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第十五课《图形的构成逻辑与几何特征》（MMS2）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-3, class=MMS2, series=课后作业, number=作业 15, title=图形的构成逻辑与几何特征, short title=构成逻辑与几何特征}
+\input{figures-hw15}
+\begin{document}
+\maketitle
+
+\section{对称、垂直平分与圆的性质}
+
+% 题源ID：HW15-MMS2-P01；类别：原题；
+% 精确路径：素材/2021二模/074-2021嘉定二模.pdf；题号：T10；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；答案与原卷参考答案一致；对应讲义板块：对称与垂直平分．
+\difficulty{1}
+\begin{exercise}[2021嘉定二模·T10]
+已知点 $A$、$B$ 是双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的左、右顶点，点 $P$ 是该双曲线上异于 $A$、$B$ 的另外一点．若 $\triangle ABP$ 是顶角为 $120^\circ$ 的等腰三角形，则该双曲线的渐近线方程是\blank[7em]{$y=\pm x$}．
+\end{exercise}
+\begin{solution}
+若顶点为 $P$，则 $\left\lvert PA\right\rvert=\left\lvert PB\right\rvert$，$P$ 在线段 $AB$ 的垂直平分线即 $y$ 轴上．
+
+$y$ 轴与双曲线没有公共点，所以顶点为 $A$ 或 $B$．
+
+双曲线关于 $y$ 轴对称，交换 $A$、$B$ 的位置不改变题设，下面讨论顶点为 $B$ 的情形．
+
+由 $\left\lvert BP\right\rvert=\left\lvert BA\right\rvert=2a$，$\angle ABP=120^\circ$，射线 $BP$ 与 $x$ 轴正方向所成的角为 $60^\circ$．
+
+于是 $P\left(a+2a\cos60^\circ,\pm2a\sin60^\circ\right)$，即 $P\left(2a,\pm\sqrt3a\right)$．
+
+\centerfigure{\FigHwxvbA}{顶角为 $120^\circ$ 的等腰三角形 $ABP$}
+
+代入双曲线方程，得 $4-\dfrac{3a^2}{b^2}=1$，$b=a$．
+
+因此，渐近线方程是 $y=\pm x$．
+\end{solution}
+
+% 题源ID：HW15-MMS2-P02；类别：规范化整理；
+% 精确路径：素材/2021一模/110-2021长宁一模.pdf；题号：T9；原PDF页码：1；
+% 范围：原题“P、Q 是以 OF 为直径的圆与双曲线 Γ 渐近线的两个交点”中该圆与两条渐近线还有公共点 O，改为“两个异于 O 的交点”；答案与原卷参考答案一致；对应讲义板块：圆的性质．
+\difficulty{1}
+\begin{exercise}[2020长宁一模·T9]
+设 $F$ 为双曲线 $\Gamma\colon x^2-\dfrac{y^2}{b^2}=1$（$b>0$）的右焦点，$O$ 为坐标原点，$P$、$Q$ 是以 $OF$ 为直径的圆与双曲线 $\Gamma$ 的渐近线的两个异于 $O$ 的交点．若 $\left\lvert PQ\right\rvert=\left\lvert OF\right\rvert$，则 $b=$\blank[7em]{$1$}．
+\end{exercise}
+\begin{solution}
+设 $c=\sqrt{1+b^2}$，$F\left(c,0\right)$．
+
+$F$ 不在渐近线上，$P$ 异于 $O$、$F$ 且在以 $OF$ 为直径的圆上，由圆周角定理，$\angle OPF=90^\circ$，$P$ 是 $F$ 在一条渐近线上的射影．
+
+两条渐近线关于 $x$ 轴对称，不妨设 $P$ 在渐近线 $bx-y=0$ 上．
+
+\centerfigure{\FigHwxvbB}{以 $OF$ 为直径的圆与渐近线}
+
+由点到直线的距离公式，$\left\lvert PF\right\rvert=\dfrac{bc}{\sqrt{b^2+1}}=b$，从而 $\left\lvert OP\right\rvert=\sqrt{c^2-b^2}=1$．
+
+圆与两条渐近线都关于 $x$ 轴对称，所以 $P$、$Q$ 关于 $x$ 轴对称．
+
+于是 $\left\lvert PQ\right\rvert$ 等于 $P$ 到 $x$ 轴距离的 $2$ 倍．
+
+在 $\mathrm{Rt}\triangle OPF$ 中，斜边 $OF$ 上的高为 $\dfrac{\left\lvert OP\right\rvert\cdot\left\lvert PF\right\rvert}{\left\lvert OF\right\rvert}=\dfrac bc$，所以 $\left\lvert PQ\right\rvert=\dfrac{2b}c$．
+
+由 $\dfrac{2b}c=c$，得 $1+b^2=2b$．
+
+因此，$b=1$．
+\end{solution}
+
+% 题源ID：HW15-MMS2-P03；类别：改编；
+% 精确路径：素材/外省模考/2025学年第一学期-宁波市高考模拟考试.pdf；题号：T7；原PDF页码：2；
+% 范围：外省题；原题为单项选择题（四个选项、恰一个正确），保留题干与四个选项，仅统一符号与排版；原卷未附答案，答案独立求解；对应讲义板块：圆的性质．
+\difficulty{2}
+\begin{exercise}[2025浙江省宁波市高考模拟考试·T7]
+双曲线 $E\colon\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的左、右焦点分别为 $F_1$、$F_2$，点 $P$ 是以 $F_1F_2$ 为直径的圆与双曲线 $E$ 的一个交点．若 $\left\lvert PF_1\right\rvert+\left\lvert PF_2\right\rvert=\dfrac54\left\lvert F_1F_2\right\rvert$，则双曲线 $E$ 的离心率为\choice{$\mathrm D$}
+\begin{choices}(4)
+\task $\dfrac{39}{16}$
+\task $\dfrac{\sqrt{39}}4$
+\task $\dfrac{16}7$
+\task $\dfrac{4\sqrt7}7$
+\end{choices}
+\end{exercise}
+\begin{solution}
+$P$ 在以 $F_1F_2$ 为直径的圆上且异于 $F_1$、$F_2$，由圆周角定理，$PF_1\perp PF_2$．
+
+由勾股定理，$\left\lvert PF_1\right\rvert^2+\left\lvert PF_2\right\rvert^2=4c^2$．
+
+\centerfigure{\FigHwxvbC}{以 $F_1F_2$ 为直径的圆与双曲线的交点 $P$}
+
+由双曲线的定义，$\left\lvert\left\lvert PF_1\right\rvert-\left\lvert PF_2\right\rvert\right\rvert=2a$；由题设，$\left\lvert PF_1\right\rvert+\left\lvert PF_2\right\rvert=\dfrac52c$．
+
+两式平方相加，得
+$$
+\frac{25}4c^2+4a^2=2\left(\left\lvert PF_1\right\rvert^2+\left\lvert PF_2\right\rvert^2\right)=8c^2 ,
+$$
+即 $4a^2=\dfrac74c^2$，$e^2=\dfrac{16}7$．
+
+因此，$e=\dfrac{4\sqrt7}7$，答案为 $\mathrm D$．
+\end{solution}
+
+\section{平行、相似与比例}
+
+% 题源ID：HW15-MMS2-P04；类别：原题；
+% 精确路径：素材/2023一模/148-2023宝山一模.pdf；题号：T10；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；答案与原卷参考答案一致；对应讲义板块：平行、相似与比例．
+\difficulty{2}
+\begin{exercise}[2022宝山一模·T10]
+双曲线 $C$ 的左、右焦点分别为 $F_1$、$F_2$，点 $A$ 在 $y$ 轴上．双曲线 $C$ 与线段 $AF_1$ 交于点 $P$，与线段 $AF_2$ 交于点 $Q$，直线 $AF_1$ 平行于双曲线 $C$ 的渐近线，且 $\left\lvert AP\right\rvert:\left\lvert PQ\right\rvert=5:6$，则双曲线 $C$ 的离心率为\blank[7em]{$\dfrac53$}．
+\end{exercise}
+\begin{solution}
+设 $C\colon\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$，$F_1\left(-c,0\right)$，$F_2\left(c,0\right)$．
+
+$C$ 关于 $x$ 轴对称，不妨设 $A$ 在 $y$ 轴正半轴上，则直线 $AF_1$ 的斜率为 $\dfrac ba$，$AF_1\colon y=\dfrac ba\left(x+c\right)$．
+
+\centerfigure{\FigHwxvbD}{双曲线与点 $A$、$P$、$Q$}
+
+代入 $b^2x^2-a^2y^2=a^2b^2$，得 $-2cx-c^2=a^2$，所以 $x_P=-\dfrac{a^2+c^2}{2c}$．
+
+由 $a<c$，得 $-c<x_P<0$，$P$ 在线段 $AF_1$ 上．
+
+直线 $AF_2$ 与 $AF_1$ 关于 $y$ 轴对称，双曲线也关于 $y$ 轴对称，所以 $Q$ 与 $P$ 关于 $y$ 轴对称，$\left\lvert PQ\right\rvert=2\left\lvert x_P\right\rvert=\dfrac{a^2+c^2}c$．
+
+$A$、$P$ 在斜率为 $\dfrac ba$ 的直线上，由共线线段之比化为横坐标之差，得
+$$
+\left\lvert AP\right\rvert=\sqrt{1+\frac{b^2}{a^2}}\,\left\lvert x_P-0\right\rvert=\frac ca\cdot\frac{a^2+c^2}{2c}=\frac{a^2+c^2}{2a} .
+$$
+
+所以 $\dfrac{\left\lvert AP\right\rvert}{\left\lvert PQ\right\rvert}=\dfrac c{2a}=\dfrac56$．
+
+因此，双曲线 $C$ 的离心率为 $\dfrac53$．
+\end{solution}
+
+% 题源ID：HW15-MMS2-P05；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学静安区一模卷20251203.pdf；题号：T20；原PDF页码：5；
+% 范围：取第（1）（3）问，删去第（2）问；删去原题图，“四边形 ABCD”改写为“以 A、B、C、D 为顶点的凸四边形”（无图时同一支上两点的记号顺序不确定）；原卷未附答案，答案独立求解；对应讲义板块：平行、相似与比例．
+\difficulty{3}
+\begin{exercise}[2025静安一模·T20（1）（3）]
+在平面直角坐标系 $xOy$ 中，已知双曲线 $\Gamma\colon\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的焦距为 $4$，点 $\left(\sqrt6,1\right)$ 在 $\Gamma$ 上．
+  \begin{parts}
+\item 求双曲线 $\Gamma$ 的方程；\answerspace{5}
+\item 设过双曲线 $\Gamma$ 的左焦点 $F_1$ 的直线 $AB$ 交 $\Gamma$ 的左支于点 $A$、$B$，过 $\Gamma$ 的右焦点 $F_2$ 的直线 $CD$ 交 $\Gamma$ 的右支于点 $C$、$D$．若直线 $CD\parallel AB$，且以 $A$、$B$、$C$、$D$ 为顶点的凸四边形的面积为 $4\sqrt6$，求直线 $AB$ 的方程．\answerspace{22}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 由焦距为 $4$，得半焦距 $c=2$，$a^2+b^2=4$．
+
+由点 $\left(\sqrt6,1\right)$ 在 $\Gamma$ 上，得 $\dfrac6{a^2}-\dfrac1{b^2}=1$．
+
+消去 $b^2$，得 $a^4-11a^2+24=0$，$a^2=3$ 或 $a^2=8$；$a^2=8$ 时 $b^2<0$，舍去．
+
+因此，$\Gamma$ 的方程为 $\dfrac{x^2}3-y^2=1$．
+
+\item 由 (a) 的结论，$F_1\left(-2,0\right)$，$F_2\left(2,0\right)$．
+
+直线 $AB$ 与左支有两个交点，不与 $x$ 轴重合，设 $AB\colon x=ty-2$，$A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$．
+
+代入 $x^2-3y^2=3$，得
+$$
+\left(t^2-3\right)y^2-4ty+1=0 ,
+$$
+其中 $t^2\neq3$，$\Delta=12\left(t^2+1\right)>0$．
+
+由韦达定理，
+$$
+y_1+y_2=\frac{4t}{t^2-3},\qquad y_1y_2=\frac1{t^2-3} .
+$$
+
+由 $x_i=ty_i-2$，得
+$$
+x_1x_2=\frac{-3t^2-12}{t^2-3},\qquad x_1+x_2=\frac{12}{t^2-3} .
+$$
+
+$A$、$B$ 都在左支上当且仅当 $x_1x_2>0$ 且 $x_1+x_2<0$，即 $t^2<3$．
+
+设 $A$、$B$ 关于原点的对称点分别为 $A'$、$B'$．
+
+$\Gamma$ 关于原点中心对称，所以 $A'$、$B'$ 在右支上，直线 $A'B'$ 经过 $F_1$ 的对称点 $F_2$ 且与 $AB$ 平行．
+
+过 $F_2$ 且与 $AB$ 平行的直线唯一，所以直线 $CD$ 与直线 $A'B'$ 重合；它与右支只有两个交点，所以 $\left\{C,D\right\}=\left\{A',B'\right\}$．
+
+\centerfigure{\FigHwxvbE}{直线 $AB$、$CD$ 与双曲线 $\Gamma$}
+
+四边形 $ABA'B'$ 的对角线 $AA'$、$BB'$ 互相平分于 $O$，所以它是平行四边形，以 $A$、$B$、$C$、$D$ 为顶点的凸四边形为平行四边形 $ABA'B'$．
+
+它的面积等于 $\left\lvert AB\right\rvert$ 与两平行线 $AB$、$A'B'$ 间距离 $d$ 的乘积，而 $d$ 等于 $O$ 到 $AB$ 的距离的 $2$ 倍，所以 $d=\dfrac4{\sqrt{1+t^2}}$．
+
+由弦长公式，
+$$
+\left\lvert AB\right\rvert=\sqrt{1+t^2}\,\left\lvert y_1-y_2\right\rvert=\sqrt{1+t^2}\cdot\frac{\sqrt{12\left(t^2+1\right)}}{3-t^2}=\frac{2\sqrt3\left(1+t^2\right)}{3-t^2} .
+$$
+
+所以面积
+$$
+S=\left\lvert AB\right\rvert\cdot d=\frac{8\sqrt3\sqrt{1+t^2}}{3-t^2} .
+$$
+
+由 $S=4\sqrt6$，得 $2\left(1+t^2\right)=\left(3-t^2\right)^2$，即
+$$
+t^4-8t^2+7=0 ,
+$$
+解得 $t^2=1$ 或 $t^2=7$；由 $t^2<3$，得 $t=\pm1$．
+
+因此，直线 $AB$ 的方程为 $x-y+2=0$ 或 $x+y+2=0$．
+\end{parts}
+\end{solution}
+
+\section{综合运用}
+
+% 题源ID：HW15-MMS2-P06；类别：原题；
+% 精确路径：素材/2022二模/1448-普陀区高三二模（2022.06）.pdf；题号：T20；原PDF页码：4；
+% 范围：保留原题三问，仅统一符号与排版；答案与原卷参考答案一致；对应讲义板块：综合运用（第（2）问为对称与垂直平分，第（3）问为平行、相似与比例）．
+\difficulty{3}
+\begin{exercise}[2022普陀二模·T20]
+设 $F_1$、$F_2$ 分别是双曲线 $\Gamma\colon\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的左、右两焦点，过点 $F_2$ 的直线 $l\colon x-my-t=0$（$m$、$t\in\R$）与 $\Gamma$ 的右支交于 $M$、$N$ 两点，$\Gamma$ 过点 $\left(-2,3\right)$，且它的虚轴的端点与焦点的距离为 $\sqrt7$．
+  \begin{parts}
+\item 求双曲线 $\Gamma$ 的方程；\answerspace{5}
+\item 当 $\left\lvert MF_1\right\rvert=\left\lvert F_2F_1\right\rvert$ 时，求实数 $m$ 的值；\answerspace{10}
+\item 设点 $M$ 关于坐标原点 $O$ 的对称点为 $P$，当 $\overrightarrow{MF_2}=\dfrac12\overrightarrow{F_2N}$ 时，求 $\triangle PMN$ 的面积 $S$ 的值．\answerspace{11}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 虚轴的端点 $\left(0,b\right)$ 与焦点 $\left(c,0\right)$ 的距离为 $\sqrt{b^2+c^2}=\sqrt{a^2+2b^2}$，所以 $a^2+2b^2=7$．
+
+由 $\Gamma$ 过点 $\left(-2,3\right)$，得 $\dfrac4{a^2}-\dfrac9{b^2}=1$．
+
+以 $a^2=7-2b^2$ 代入，得 $2b^4+15b^2-63=0$，所以 $b^2=3$，$a^2=1$．
+
+因此，$\Gamma$ 的方程为 $x^2-\dfrac{y^2}3=1$．
+
+\item 由 (a) 的结论，半焦距 $c=2$，$F_1\left(-2,0\right)$，$F_2\left(2,0\right)$；$l$ 过 $F_2$，所以 $t=2$．
+
+由双曲线的定义，$\left\lvert MF_1\right\rvert-\left\lvert MF_2\right\rvert=2$，又 $\left\lvert MF_1\right\rvert=\left\lvert F_2F_1\right\rvert=4$，所以 $\left\lvert MF_2\right\rvert=2$．
+
+$\triangle MF_1F_2$ 是以 $F_1$ 为顶点的等腰三角形，记底边 $MF_2$ 的中点为 $H$，由等腰三角形三线合一，$F_1H\perp MF_2$，底边上的高 $\left\lvert F_1H\right\rvert=\sqrt{4^2-1^2}=\sqrt{15}$．
+
+\centerfigure{\FigHwxvbF}{等腰三角形 $F_1MF_2$ 与底边上的高 $F_1H$}
+
+这条高等于 $F_1$ 到直线 $l$ 的距离，由点到直线的距离公式，$\dfrac{\left\lvert-2-2\right\rvert}{\sqrt{1+m^2}}=\sqrt{15}$，所以 $m^2=\dfrac1{15}$．
+
+检验：右支上满足 $\left\lvert MF_2\right\rvert=2$ 的点为 $M\left(\dfrac32,\pm\dfrac{\sqrt{15}}2\right)$，此时 $\left\lvert MF_1\right\rvert=4$．
+
+直线 $MF_2$ 的方程为 $x\pm\dfrac{\sqrt{15}}{15}y-2=0$，$\left\lvert m\right\rvert=\dfrac{\sqrt{15}}{15}<\dfrac{\sqrt3}3$，$l$ 与右支交于两点．
+
+因此，$m=\pm\dfrac{\sqrt{15}}{15}$．
+
+\item 设 $M\left(x_1,y_1\right)$，$N\left(x_2,y_2\right)$．
+
+将 $l\colon x=my+2$ 代入 $3x^2-y^2=3$，得
+$$
+\left(3m^2-1\right)y^2+12my+9=0 .
+$$
+
+由韦达定理，
+$$
+y_1+y_2=-\frac{12m}{3m^2-1},\qquad y_1y_2=\frac9{3m^2-1} .
+$$
+
+由 $\overrightarrow{MF_2}=\dfrac12\overrightarrow{F_2N}$，比较纵坐标，得 $y_2=-2y_1$．
+
+代入两根之和，得 $y_1=\dfrac{12m}{3m^2-1}$；代入两根之积，得 $-2y_1^2=\dfrac9{3m^2-1}$．
+
+消去 $y_1$，得 $-288m^2=9\left(3m^2-1\right)$，所以 $m^2=\dfrac1{35}$．
+
+此时 $\left\lvert m\right\rvert<\dfrac{\sqrt3}3$，$l$ 与右支交于两点，且 $\left\lvert y_1\right\rvert=\dfrac{12\left\lvert m\right\rvert}{1-3m^2}=\dfrac{3\sqrt{35}}8$．
+
+\centerfigure{\FigHwxvbG}{直线 $l$ 与双曲线右支的交点 $M$、$N$}
+
+$O$ 是 $PM$ 的中点，$\triangle PMN$ 与 $\triangle OMN$ 有公共顶点 $N$，底边 $PM$、$OM$ 共线，所以 $S=2S_{\triangle OMN}$．
+
+由 $S_{\triangle OMN}=\dfrac12\left\lvert OF_2\right\rvert\cdot\left\lvert y_1-y_2\right\rvert=3\left\lvert y_1\right\rvert$，得 $S=6\left\lvert y_1\right\rvert$．
+
+因此，$\triangle PMN$ 的面积 $S=\dfrac{9\sqrt{35}}4$．
+\end{parts}
+\end{solution}
+
+\end{document}

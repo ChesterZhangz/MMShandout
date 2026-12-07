@@ -1,0 +1,234 @@
+% !FRR editorial-standard: 2026-07
+\unit{09}
+\label{ex:09}
+
+研究含两个变量的任意与存在命题，对应寒假讲义第四课．核心方法是由内向外逐层化归：固定外层变量，将内层的量词化为与某个最值或某个集合的比较，再处理外层．化归时须判断所用的最值能否取到，取不到时回到量词判断端点；描述这种情形的下确界在第~\ref{task:ev09:infimum}~题中定义．
+
+% 题源ID：EVII-09-E01；类别：原创；精确路径：Exercises/Exercise09/content.tex；题号：例1；范围：2026-11-11 第三轮重新设计，替换原例1（任意—存在与值域包含的抽象引理）；二次函数与对勾函数的两层量词，内层存在化为能取到的最大值，外层任意再化为 f 的最大值，分析中对照内层任意化为最小值与同区间两变量化为最大值减最小值；教学功能：由内向外逐层化归，支撑第1、3、4题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigIXExMax\end{minipage}}]
+%
+设 $a\in\R$，$f\left(x\right)=x^2-2x+a$，$g\left(x\right)=x+\dfrac1x$．若对任意 $x_1\in\left[0,3\right]$，存在 $x_2\in\left[\dfrac12,2\right]$，使 $f\left(x_1\right)\leq g\left(x_2\right)$，求 $a$ 的取值范围．
+\end{example}
+\begin{analysis}
+固定外层的 $x_1$，先处理内层：存在 $x_2$ 使 $g\left(x_2\right)\geq f\left(x_1\right)$，当且仅当 $f\left(x_1\right)$ 不超过 $g$ 的最大值，前提是最大值能取到；外层是任意命题，再化为 $f$ 的最大值．
+
+内层为任意命题时才化为 $g$ 的最小值，在这里误用最小值会使所求范围偏小．同一区间上的两个任意变量，如 $f\left(x_1\right)-f\left(x_2\right)\leq1$，化为最大值减最小值．
+\end{analysis}
+\begin{solution}
+对 $x\in\left[\dfrac12,2\right]$，$\dfrac52-g\left(x\right)=-\dfrac{\left(2x-1\right)\left(x-2\right)}{2x}\geq0$，且 $g\left(2\right)=\dfrac52$，故 $g$ 的最大值为 $\dfrac52$．
+
+固定 $x_1$．若 $f\left(x_1\right)\leq\dfrac52$，取 $x_2=2$ 即可；若 $f\left(x_1\right)>\dfrac52$，则每个 $g\left(x_2\right)\leq\dfrac52<f\left(x_1\right)$．
+
+所以条件即 $\forall x_1\in\left[0,3\right],\ f\left(x_1\right)\leq\dfrac52$．$f\left(x\right)=\left(x-1\right)^2+a-1$，$x\in\left[0,3\right]$ 时 $-1\leq x-1\leq2$，$f$ 的最大值为 $f\left(3\right)=a+3$．由定理~\ref{thm:ev05:extremum-criterion}（2），条件即 $a+3\leq\dfrac52$，所求范围为 $\left(-\infty,-\dfrac12\right]$．
+\end{solution}
+
+% 题源ID：EVII-09-E02；类别：原创；精确路径：Exercises/Exercise09/content.tex；题号：例2；范围：2026-11-11 第三轮重新设计，替换原例2（最小值存在时交换量词的抽象结论）；λ 取遍实数时 2λ^2/(λ^2+1) 取遍 [0,2)，2 取不到；先任意后存在的等式化为 [0,2)⊆[0,t^2)，t 的最小值为 √2；先存在后任意的不等式化为 x^2≥2，t>√2；2026-11-12 第六轮：解中补出右边的值都属于 [0,2) 的一方向；教学功能：最值取不到时回到量词判断端点，量词次序改变端点的取舍，支撑第2、4、5题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigIXExSup\end{minipage}}]
+%
+设 $t>0$．
+\begin{parts}
+  \item 若对任意实数 $\lambda$，存在 $x\in\left[0,t\right)$，使 $x^2=\dfrac{2\lambda^2}{\lambda^2+1}$，求 $t$ 的最小值；
+  \item 若存在 $x\in\left[0,t\right)$，使对任意实数 $\lambda$，都有 $x^2\geq\dfrac{2\lambda^2}{\lambda^2+1}$，求 $t$ 的取值范围．
+\end{parts}
+\end{example}
+\begin{analysis}
+先求右边的取值集合：$\dfrac{2\lambda^2}{\lambda^2+1}=2-\dfrac2{\lambda^2+1}$ 取遍 $\left[0,2\right)$，$2$ 取不到．（1）化为 $\left[0,2\right)$ 包含于 $x^2$ 的值域；（2）中 $x$ 先选定，$x^2$ 须不小于 $\left[0,2\right)$ 中的每个数．$2$ 不是最大值，端点须回到量词判断．
+\end{analysis}
+\begin{solution}
+记 $U=\left[0,2\right)$．由 $\lambda^2+1\geq1$ 得 $0<\dfrac2{\lambda^2+1}\leq2$，故右边 $2-\dfrac2{\lambda^2+1}\in U$；反之，对 $c\in U$，取 $\lambda=\sqrt{\dfrac c{2-c}}$，右边等于 $c$．所以右边的取值集合为 $U$．又 $0\leq x<t$ 时 $0\leq x^2<t^2$，对 $c\in\left[0,t^2\right)$，$x=\sqrt c\in\left[0,t\right)$ 使 $x^2=c$，所以 $x^2$ 在 $\left[0,t\right)$ 上的值域为 $\left[0,t^2\right)$．
+\begin{parts}
+  \item 条件即 $U\subseteq\left[0,t^2\right)$．$t\geq\sqrt2$ 时成立；$0<t<\sqrt2$ 时，$c=\dfrac{t^2+2}2\in U$，而 $c\geq t^2$．所以 $t$ 的最小值为 $\sqrt2$．
+  \item 固定 $x$．$x^2\geq2$ 时 $x^2$ 大于 $U$ 中每个数；$x^2<2$ 时 $\dfrac{x^2+2}2\in U$ 大于 $x^2$．所以条件即存在 $x\in\left[0,t\right)$ 使 $x^2\geq2$，即 $x\geq\sqrt2$，所求范围为 $\left(\sqrt2,+\infty\right)$．
+\end{parts}
+\end{solution}
+% 题源ID：EVII-09-P01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/09-2023金山二模.pdf（第1页，答案第5页）；题号：T11；范围：保留原题，仅统一符号和排版；教学功能：任意—存在化为与能取到的最大值的比较，再对恒成立分离参数（讲义第四课板块三）．
+\difficulty{2}
+\begin{exercise}[2023金山二模·T11]
+已知函数 $y=f\left(x\right)$ 和 $y=g\left(x\right)$ 的表达式分别为 $f\left(x\right)=\sqrt{-x^2-4x}$，$g\left(x\right)=x\left\lvert x^2-a\right\rvert$，若对任意 $x_1\in\left[1,\sqrt2\right]$，总存在 $x_2\in\left[-3,0\right]$，使得 $g\left(x_1\right)<f\left(x_2\right)$，则实数 $a$ 的取值范围是\blank[5em]{$\left(2-\sqrt2,3\right)$}．
+\end{exercise}
+\begin{hint}
+仿照例1由内向外处理：先求 $f$ 在 $\left[-3,0\right]$ 上的最大值，说明内层的存在量词等价于 $g\left(x_1\right)$ 小于这个最大值；再对 $\left[1,\sqrt2\right]$ 上的恒成立分离参数，并检验最值能否取到．
+\end{hint}
+\begin{solution}
+对 $x\in\left[-3,0\right]$，$-x^2-4x=4-\left(x+2\right)^2\in\left[0,4\right]$，且 $x=-2$ 时等于 $4$，故 $f$ 的最大值为 $f\left(-2\right)=2$．
+
+对固定的 $x_1$，存在 $x_2$ 使 $g\left(x_1\right)<f\left(x_2\right)$ 当且仅当 $g\left(x_1\right)<2$：若 $g\left(x_1\right)<2$，取 $x_2=-2$；若 $g\left(x_1\right)\geq2$，则对每个 $x_2$，$f\left(x_2\right)\leq2\leq g\left(x_1\right)$．
+
+所以条件等价于：对任意 $x\in\left[1,\sqrt2\right]$，$x\left\lvert x^2-a\right\rvert<2$，即
+$$
+  x^2-\dfrac2x<a<x^2+\dfrac2x .
+$$
+$y=x^2$ 与 $y=-\dfrac2x$ 在 $\left[1,\sqrt2\right]$ 上都是严格增函数，故 $x^2-\dfrac2x$ 在 $\left[1,\sqrt2\right]$ 上是严格增函数，最大值 $2-\sqrt2$ 在 $x=\sqrt2$ 处取到；$x^2+\dfrac2x-3=\dfrac{\left(x-1\right)^2\left(x+2\right)}x\geq0$，最小值 $3$ 在 $x=1$ 处取到．
+
+由定理~\ref{thm:ev05:extremum-criterion}（3），所求范围为 $2-\sqrt2<a<3$，即 $\left(2-\sqrt2,3\right)$．
+\end{solution}
+\begin{remark}
+所求范围的两个端点都不包含：$f$ 的最大值能取到，内层的严格不等式化为 $g\left(x_1\right)<2$；两个最值都能取到，外层的严格不等式化为 $a>2-\sqrt2$ 与 $a<3$．
+\end{remark}
+
+% 题源ID：EVII-09-P03；类别：规范化整理；精确路径：课程LaTeX/上海高考数学合集/原卷/2016理科_01.pdf（第4页）；题号：T22（3）；范围：取原第（3）问，保留题干中函数的定义，删去第（1）（2）问，其余不变；教学功能：两个变量都是任意的命题化为最大值与最小值之差，外层的任意再化为关于 t 的函数的最大值（讲义第四课板块三）．
+\needlines{10}
+\difficulty{2}
+\begin{exercise}[2016上海高考·T22（3）]
+\label{task:ev09:log}%
+已知 $a\in\R$，函数 $f\left(x\right)=\log_2\left(\dfrac1x+a\right)$．设 $a>0$，若对任意 $t\in\left[\dfrac12,1\right]$，函数 $f\left(x\right)$ 在区间 $\left[t,t+1\right]$ 上的最大值与最小值的差不超过 $1$，求 $a$ 的取值范围．
+
+\begin{parts}
+  \item
+  证明 $f$ 在 $\left(0,+\infty\right)$ 上严格递减，并写出 $f$ 在 $\left[t,t+1\right]$ 上的最大值与最小值．
+  \answerspace{6}
+
+  \needlines{9}
+  \item
+  对固定的 $t\in\left[\dfrac12,1\right]$，将“$f$ 在 $\left[t,t+1\right]$ 上的最大值与最小值的差不超过 $1$”化为 $a$ 满足的不等式．
+  \answerspace{8}
+
+  \needlines{10}
+  \item
+  求 $a$ 的取值范围．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 比较 $0<x_1<x_2$ 时的 $\dfrac1{x_1}+a$ 与 $\dfrac1{x_2}+a$，再利用 $y=\log_2x$ 的单调性．
+  \item 利用对数的运算性质与 $y=\log_2x$ 的单调性去掉对数，再将 $a$ 单独放在不等号的一侧．
+  \item 仿照例1：外层对任意 $t$ 成立，化为与某个函数在 $\left[\dfrac12,1\right]$ 上的最值的比较，并指出最值在何处取到．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item $a>0$，对 $x>0$，$\dfrac1x+a>0$，$f$ 在 $\left(0,+\infty\right)$ 上有定义．若 $0<x_1<x_2$，则 $\dfrac1{x_1}+a>\dfrac1{x_2}+a>0$，由 $y=\log_2x$ 严格递增，$f\left(x_1\right)>f\left(x_2\right)$，$f$ 在 $\left(0,+\infty\right)$ 上严格递减．所以 $f$ 在 $\left[t,t+1\right]$ 上的最大值为 $f\left(t\right)$，最小值为 $f\left(t+1\right)$．
+  \item 由（1），条件为 $f\left(t\right)-f\left(t+1\right)\leq1$，即 $\dfrac1t+a\leq2\left(\dfrac1{t+1}+a\right)$，亦即
+  $$
+    a\geq\dfrac1t-\dfrac2{t+1}=\dfrac{1-t}{t\left(t+1\right)} .
+  $$
+  \item $a$ 的取值范围为 $\left[\dfrac23,+\infty\right)$．
+
+  记 $h\left(t\right)=\dfrac{1-t}{t\left(t+1\right)}$，由（2），条件即：对任意 $t\in\left[\dfrac12,1\right]$，$a\geq h\left(t\right)$．对 $t\in\left[\dfrac12,1\right]$，
+  $$
+    \dfrac23-h\left(t\right)=\dfrac{2t^2+5t-3}{3t\left(t+1\right)}=\dfrac{\left(2t-1\right)\left(t+3\right)}{3t\left(t+1\right)}\geq0 ,
+  $$
+  且 $t=\dfrac12$ 时取等号，所以 $h$ 在 $\left[\dfrac12,1\right]$ 上的最大值为 $h\left(\dfrac12\right)=\dfrac23$．由定理~\ref{thm:ev05:extremum-criterion}（2），条件成立当且仅当 $a\geq\dfrac23$．
+\end{parts}
+\end{solution}
+\begin{remark}
+题中有两层量词：$f$ 在 $\left[t,t+1\right]$ 上的最大值与最小值之差不超过 $1$，即对任意 $x_1,x_2\in\left[t,t+1\right]$，$f\left(x_1\right)-f\left(x_2\right)\leq1$，两个变量都是任意的，化为最大值减最小值（第（1）问）；外层对任意 $t$ 成立，再化为 $h$ 的最大值（第（3）问）．两处最值都能取到，所以结果中的不等号可以取等．
+\end{remark}
+
+% 题源ID：EVII-09-P04；类别：原创；精确路径：Exercises/Exercise09/content.tex；题号：P04；范围：高中任意—存在双变量题型，值域无最小值时不能化为与最小值的比较，等号须直接判断；f 的最小值就地证明，不再引用已删的双量词定理；2026-11-12 第五轮改为引导式三问：(a) 求 g 的值域与 f 的最小值，(b) 固定 x_1 把内层存在化为 f(x_1)>1 再求范围，(c) 先存在后任意的范围；难度由 \mi 降为 \st；2026-11-12 第六轮：(a) 无最小值引用定义 7.1；教学功能：端点取不到时的订正．
+\needlines{11}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev09:open}%
+设 $a\in\R$，$f\left(x\right)=x+\dfrac4x+a$，$x\in\left[1,4\right]$；$g\left(x\right)=2^x$，$x\in\left(0,2\right]$（已知 $y=2^x$ 在 $\R$ 上为严格增函数，值域为 $\left(0,+\infty\right)$）．
+
+\begin{parts}
+  \item
+  证明：$g$ 的值域为 $\left(1,4\right]$，它没有最小值；$f$ 在 $\left[1,4\right]$ 上的最小值为 $a+4$．
+  \answerspace{9}
+
+  \needlines{10}
+  \item
+  对固定的 $x_1\in\left[1,4\right]$，证明：存在 $x_2\in\left(0,2\right]$ 使 $f\left(x_1\right)\geq g\left(x_2\right)$，当且仅当 $f\left(x_1\right)>1$．由此求全部实数 $a$，使对任意 $x_1\in\left[1,4\right]$，存在 $x_2\in\left(0,2\right]$，满足 $f\left(x_1\right)\geq g\left(x_2\right)$．
+  \answerspace{8}
+
+  \needlines{10}
+  \item
+  求全部实数 $a$，使存在 $x_1\in\left[1,4\right]$，对任意 $x_2\in\left(0,2\right]$，都有 $f\left(x_1\right)\leq g\left(x_2\right)$，并证明．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 由 $y=2^x$ 严格递增得到 $g\left(x\right)$ 的范围，再对范围内的每个数找出原像；$f$ 的最小值用作差 $x+\dfrac4x-4$ 说明，并指出取到它的点．
+  \item 必要性利用 $g\left(x_2\right)>1$；充分性对给定的 $f\left(x_1\right)>1$，在 $\left(1,4\right]$ 中取一个不超过 $f\left(x_1\right)$ 的数作为 $g\left(x_2\right)$．再对外层用定理~\ref{thm:ev05:extremum-criterion}．
+  \item 仿照第（2）问，先对固定的 $x_1$ 判断 $f\left(x_1\right)$ 何时不超过 $g$ 的每个函数值，再处理外层的存在量词．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item $y=2^x$ 在 $\R$ 上为严格增函数，故对 $x\in\left(0,2\right]$，$1=2^0<2^x\leq2^2=4$．任取 $s\in\left(1,4\right]$，存在 $x$ 使 $2^x=s$，由单调性 $x\in\left(0,2\right]$．故 $g$ 的值域为 $\left(1,4\right]$．这个集合中每个数 $s$ 都大于 $\dfrac{1+s}2\in\left(1,4\right]$，所以它没有最小值（定义~\ref{def:foundation:extrema}）．
+
+  对 $x\in\left[1,4\right]$，$x+\dfrac4x-4=\dfrac{\left(x-2\right)^2}x\geq0$，且 $x=2$ 时取等号，所以 $f$ 在 $\left[1,4\right]$ 上的最小值为 $f\left(2\right)=a+4$．
+  \item 若存在 $x_2$ 使 $f\left(x_1\right)\geq g\left(x_2\right)$，则 $f\left(x_1\right)\geq g\left(x_2\right)>1$；反之，若 $f\left(x_1\right)>1$，取 $s=\min\left\{f\left(x_1\right),4\right\}\in\left(1,4\right]$ 及 $x_2=\log_2s\in\left(0,2\right]$，则 $g\left(x_2\right)=s\leq f\left(x_1\right)$．
+
+  所以条件等价于对任意 $x_1\in\left[1,4\right]$，$f\left(x_1\right)>1$，由第（1）问及定理~\ref{thm:ev05:extremum-criterion}（1）（3），即 $a+4>1$．因此所求范围为 $\left(-3,+\infty\right)$．
+  \item 对固定的 $x_1$，对任意 $x_2$ 都有 $f\left(x_1\right)\leq g\left(x_2\right)$，当且仅当 $f\left(x_1\right)\leq1$．
+  \begin{branches}
+    \item[$f\left(x_1\right)\leq1$ 时：]$f\left(x_1\right)<g\left(x_2\right)$ 对一切 $x_2$ 成立；
+    \item[$f\left(x_1\right)>1$ 时：]取 $s=\min\left\{\dfrac{1+f\left(x_1\right)}2,4\right\}\in\left(1,4\right]$，则 $s<f\left(x_1\right)$，$x_2=\log_2s$ 使 $f\left(x_1\right)>g\left(x_2\right)$．
+  \end{branches}
+  所以条件等价于存在 $x_1\in\left[1,4\right]$ 使 $f\left(x_1\right)\leq1$，由第（1）问及定理~\ref{thm:ev05:extremum-criterion}（1），即 $a+4\leq1$．因此所求范围为 $\left(-\infty,-3\right]$．
+\end{parts}
+\end{proof}
+\begin{remark}
+若 $g$ 的定义域为 $\left[0,2\right]$，$g$ 有最小值 $g\left(0\right)=1$，仿照例1逐层化归，第（2）问的条件化为 $f$ 的最小值 $a+4\geq1$．定义域为 $\left(0,2\right]$ 时 $g$ 没有最小值，$a=-3$ 时 $f\left(2\right)=1$，不存在 $x_2$ 使 $1\geq g\left(x_2\right)$，故 $a=-3$ 不满足第（2）问的条件，却满足第（3）问的条件；照搬有最小值时的形式写成 $a+4\geq1$，会将 $a=-3$ 误判为第（2）问的解．
+\end{remark}
+
+% 题源ID：EVII-09-P05；类别：原创；精确路径：Exercises/Exercise09/content.tex；题号：P05；范围：下确界的局部定义、唯一性、与最小值的关系，以及最小值可能不存在时的双量词一般判据；原第 a、b 两问合并为证明定理一问；2026-11-12 第五轮改为引导式三问：(a) 按定义验证 (1,4] 的下确界为 1，(b) 按给定的 ε 与步骤证明定理 9.1，(c) 一般判据；删去点评中指向第11节的句子；2026-11-12 第六轮：定义 9.1 只定义下界与下确界（集合的最小值改用定义 7.1），(c) 写明 A,B 为非空数集与 f、g 为函数；教学功能：定义 9.1、定理 9.1（T，def:ev09:infimum、thm:ev09:infimum）．
+\needlines{15}
+\begin{definition}[下界与下确界]\label{def:ev09:infimum}%
+  设 $S$ 为非空数集，$m\in\R$．若对任意 $s\in S$ 都有 $s\geq m$，则称 $m$ 为 $S$ 的一个下界．若 $m$ 是 $S$ 的下界，且对任意 $\varepsilon\in\left(0,+\infty\right)$，存在 $s\in S$ 使 $s<m+\varepsilon$，则称 $m$ 为 $S$ 的下确界．
+\end{definition}
+\begin{theorem}[下确界的基本性质]\label{thm:ev09:infimum}%
+  设 $S$ 为非空数集．
+  \begin{points}
+    \item 若 $S$ 的下确界存在，则它唯一；
+    \item $S$ 有最小值（定义~\ref{def:foundation:extrema}），当且仅当 $S$ 的下确界存在且属于 $S$，此时最小值即为下确界．
+  \end{points}
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev09:infimum}%
+本题中的数集都是 $\R$ 的非空子集．
+
+\begin{parts}
+  \item
+  按定义~\ref{def:ev09:infimum}证明：$1$ 是集合 $\left(1,4\right]$ 的下确界．
+  \answerspace{5}
+
+  \needlines{12}
+  \item
+  证明定理~\ref{thm:ev09:infimum}：对（1），假设 $u<v$ 都是 $S$ 的下确界，对下确界 $u$ 取 $\varepsilon=v-u$ 导出矛盾；对（2），先证明 $S$ 的最小值满足下确界定义中的两个条件，再利用（1）．
+  \answerspace{13}
+
+  \needlines{14}
+  \item
+  设 $A,B$ 为非空数集，函数 $f\colon A\to\R$，$g\colon B\to\R$（定义~\ref{def:foundation:function}），$g$ 的值域 $g\left(B\right)$ 有下确界 $m$．记命题 $\forall x_1\in A,\ \exists x_2\in B,\ f\left(x_1\right)\geq g\left(x_2\right)$ 为 $r$．证明：若 $m\in g\left(B\right)$，则 $r$ 为真当且仅当对任意 $x_1\in A$，$f\left(x_1\right)\geq m$；若 $m\notin g\left(B\right)$，则 $r$ 为真当且仅当对任意 $x_1\in A$，$f\left(x_1\right)>m$．
+  \answerspace{13}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 下界的条件按定义验证；对给定的 $\varepsilon>0$，在 $\left(1,4\right]$ 中找一个小于 $1+\varepsilon$ 的数，该数须不超过 $4$．
+  \item 对定理的（1），由 $u$ 是下确界得到的 $s$ 与 $v$ 是下界相矛盾；对（2），充分性由下确界是下界得到．
+  \item 按 $m\in g\left(B\right)$ 与 $m\notin g\left(B\right)$ 两种情形，分别证明两个方向；$f\left(x_1\right)>m$ 时，对 $\varepsilon=f\left(x_1\right)-m$ 利用下确界的定义．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 对任意 $s\in\left(1,4\right]$，$s>1$，故 $1$ 是下界．任给 $\varepsilon>0$，取 $s=\min\left\{1+\dfrac\varepsilon2,4\right\}$，则 $s\in\left(1,4\right]$，且 $s\leq1+\dfrac\varepsilon2<1+\varepsilon$．所以 $1$ 是 $\left(1,4\right]$ 的下确界．
+  \item \begin{points}
+    \item 设 $m_1,m_2$ 都是 $S$ 的下确界．若 $m_1\neq m_2$，由公理~\ref{ax:ev01:order}，二者中恰有一个较小，记较小者为 $u$、较大者为 $v$．
+
+    对下确界 $u$ 取 $\varepsilon=v-u>0$，存在 $s\in S$ 使 $s<u+\varepsilon=v$，与 $v$ 是下界时 $s\geq v$ 矛盾．所以 $m_1=m_2$．
+    \item 必要性：设 $s_0$ 为 $S$ 的最小值，则对任意 $s\in S$，$s\geq s_0$；对任意 $\varepsilon>0$，$s_0\in S$ 且 $s_0<s_0+\varepsilon$．故 $s_0$ 是 $S$ 的下确界，由（1），下确界即 $s_0$，属于 $S$．
+
+    充分性：设下确界 $m\in S$．由下确界的定义，对任意 $s\in S$，$s\geq m$，所以 $m$ 是 $S$ 的最小值．
+  \end{points}
+  \item \begin{branches}
+    \item[$m\in g\left(B\right)$ 时：]必要性：任取 $x_1\in A$，存在 $x_2\in B$ 使 $f\left(x_1\right)\geq g\left(x_2\right)\geq m$．
+
+    充分性：取 $x_2\in B$ 使 $g\left(x_2\right)=m$，则对任意 $x_1\in A$，$f\left(x_1\right)\geq m=g\left(x_2\right)$．
+    \item[$m\notin g\left(B\right)$ 时：]必要性：任取 $x_1\in A$，存在 $x_2\in B$ 使 $f\left(x_1\right)\geq g\left(x_2\right)$；$g\left(x_2\right)\geq m$ 且 $g\left(x_2\right)\neq m$，故 $f\left(x_1\right)>m$．
+
+    充分性：任取 $x_1\in A$，令 $\varepsilon=f\left(x_1\right)-m>0$，由下确界的定义，存在 $x_2\in B$ 使 $g\left(x_2\right)<m+\varepsilon=f\left(x_1\right)$．
+  \end{branches}
+\end{parts}
+\end{proof}
+\begin{remark}
+第（1）问的集合正是第~\ref{task:ev09:open}~题中 $g$ 的值域：下确界 $1$ 存在而不属于这个集合，由定理~\ref{thm:ev09:infimum}（2），它没有最小值，与第~\ref{task:ev09:open}~题第（1）问的结论一致．第（3）问中，$m\in g\left(B\right)$ 时，由定理~\ref{thm:ev09:infimum}（2），$m$ 是 $g$ 的最小值，判据化为 $\forall x_1\in A,\ f\left(x_1\right)\geq m$，与例1中内层化为能取到的最值一致；$m\notin g\left(B\right)$ 时判据化为 $\forall x_1\in A,\ f\left(x_1\right)>m$，第~\ref{task:ev09:open}~题第（2）问是 $m=1$ 的情形．
+\end{remark}
+
+\answertable

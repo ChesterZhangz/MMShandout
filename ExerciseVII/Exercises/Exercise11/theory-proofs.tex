@@ -1,0 +1,6 @@
+% !FRR editorial-standard: 2026-07
+\begin{theoremproof}{thm:ev11:archimedes}
+  假设存在实数 $c$，使每个正整数 $n$ 都满足 $n\leq c$．则集合 $T=\left\{-n\mid n\in\N^*\right\}$ 非空，且对任意 $n\in\N^*$，$-n\geq-c$，即 $-c$ 是 $T$ 的下界．由公理~\ref{ax:ev11:completeness}，$T$ 有下确界 $m$（定义~\ref{def:ev09:infimum}）．
+
+  在下确界的定义中取 $\varepsilon=1$，存在 $n\in\N^*$ 使 $-n<m+1$，即 $-\left(n+1\right)<m$．而 $n+1\in\N^*$，故 $-\left(n+1\right)\in T$，与 $m$ 是 $T$ 的下界矛盾．所以对任意实数 $c$，存在正整数 $N>c$．
+\end{theoremproof}

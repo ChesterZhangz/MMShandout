@@ -1,0 +1,259 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 02：概率：条件概率与独立性（对应 2027Winter 第二课前两个板块）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+% 2026-11-12第六轮修订：样本点的概率记为 w(ω)（原 p(ω) 与成功概率 p 同字母）；条件概率的定义移到例2前，独立重复试验的定义移入第5题；审查记录见 planning/audit/Exercise02.md．
+\unit{02}
+\label{ex:02}
+
+对应寒假讲义第二课的前两个板块．含参数的概率问题常要求由独立性求出参数，或对参数的全部取值比较两个概率．示范两种方法：在同一样本空间中求出有关事件的概率，将独立性化为参数满足的方程（例1）；按随机选择分为互斥的情形，将两种方案的概率写成参数的式子，将差化为符号确定的式子（例2）．
+
+\begin{definition}[有限样本空间与概率]\label{def:ev02:probability}%
+  设 $\Omega$ 是非空有限集．若对每个 $\omega\in\Omega$ 给定实数 $w\left(\omega\right)\geq0$，且 $\displaystyle\sum_{\omega\in\Omega}w\left(\omega\right)=1$，则称 $\Omega$（连同这些 $w\left(\omega\right)$）为有限样本空间，$\omega$ 称为样本点，$w\left(\omega\right)$ 称为样本点 $\omega$ 的概率，$\Omega$ 的子集称为事件．事件 $A$ 的概率为 $P\left(A\right)=\displaystyle\sum_{\omega\in A}w\left(\omega\right)$，规定 $P\left(\varnothing\right)=0$．
+
+  $A\cap B$ 记为 $AB$，称为积事件，多个事件的积事件同样定义为它们的交集；$A\cup B$ 称为和事件；$AB=\varnothing$ 时称 $A,B$ 互斥；$\overline A=\complement_\Omega A$ 称为 $A$ 的对立事件．各 $w\left(\omega\right)$ 都相等时，$w\left(\omega\right)=\dfrac1{\left\lvert\Omega\right\rvert}$，$P\left(A\right)=\dfrac{\left\lvert A\right\rvert}{\left\lvert\Omega\right\rvert}$，这一概率模型称为古典概型．
+\end{definition}
+
+\begin{definition}[事件的独立]\label{def:ev02:independence}%
+  若 $P\left(AB\right)=P\left(A\right)P\left(B\right)$，则称事件 $A,B$ 相互独立．设整数 $n\geq2$，若事件 $A_1,A_2,\ldots,A_n$ 中任意两个相互独立，则称它们两两独立；若对任意整数 $2\leq m\leq n$ 及 $1\leq i_1<i_2<\cdots<i_m\leq n$，$P\left(A_{i_1}A_{i_2}\cdots A_{i_m}\right)=P\left(A_{i_1}\right)P\left(A_{i_2}\right)\cdots P\left(A_{i_m}\right)$，则称 $A_1,A_2,\ldots,A_n$ 相互独立．只有一个事件时，也约定该事件组相互独立．
+\end{definition}
+
+% 题源ID：EVII-02-E01；类别：原创；数学来源：自编；精确路径：Exercises/Exercise02/content.tex；题号：例1；范围：2026-11-11第三轮修订新编，替换原例1（对立事件、单调性与加法公式；习题中改由定义~\ref{def:ev02:probability}直接得到）；不放回取两球，第一次取到红球与两次同色相互独立当且仅当红球与白球个数相等；2026-11-12第六轮修订：“数对”改为“有序对”，样本点个数注明由分步乘法计数原理得到；教学功能：示范在同一个有序样本空间中计数，把独立性化为参数的方程并求出全部解，辨析独立性与取法是否有放回无关，支撑第1、3题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.6cm}\EVFigIIExTree\end{minipage}}]
+%
+袋中有 $m$ 个红球和 $n$ 个白球（$m,n\in\N^*$），各球除颜色外完全相同．从袋中不放回地依次取出 $2$ 个球，记 $A$ 为第一次取到红球，$B$ 为两次取到的球颜色相同．求使事件 $A$ 与 $B$ 相互独立的全部有序对 $\left(m,n\right)$．
+\end{example}
+\begin{analysis}
+相互独立由等式 $P\left(AB\right)=P\left(A\right)P\left(B\right)$ 定义（定义~\ref{def:ev02:independence}），须由计算判断，不能因第二次取球受第一次影响就断定 $A$ 与 $B$ 不独立．$A$ 涉及第一次取到的球，三个概率都在有序两球组成的样本空间中求出；代入定义得到 $m,n$ 的方程，约去正的因式，每一步都是等价变形，所得的解既必要又充分．
+\end{analysis}
+\begin{solution}
+将球编号，记 $N=m+n\geq2$．以依次取出的两个球组成的有序对为样本点，由公理~\ref{ax:ev01:counting}（2），共 $N\left(N-1\right)$ 个，各样本点的概率相等；由公理~\ref{ax:ev01:counting}（1）（2），$A$、$B$、$AB$ 分别含 $m\left(N-1\right)$、$m\left(m-1\right)+n\left(n-1\right)$、$m\left(m-1\right)$ 个样本点．由定义~\ref{def:ev02:probability}，$P\left(A\right)=\dfrac mN$，$P\left(B\right)=\dfrac{m\left(m-1\right)+n\left(n-1\right)}{N\left(N-1\right)}$，$P\left(AB\right)=\dfrac{m\left(m-1\right)}{N\left(N-1\right)}$．
+
+$A$ 与 $B$ 相互独立，当且仅当 $\dfrac{m\left(m-1\right)}{N\left(N-1\right)}=\dfrac mN\cdot\dfrac{m\left(m-1\right)+n\left(n-1\right)}{N\left(N-1\right)}$．由 $m>0$，它等价于 $\left(m-1\right)N=m\left(m-1\right)+n\left(n-1\right)$，即 $\left(m-1\right)n=n\left(n-1\right)$；由 $n>0$，又等价于 $m=n$．
+
+所以所求有序对为 $\left(k,k\right)$，$k\in\N^*$（$k=1$ 时 $P\left(B\right)=P\left(AB\right)=0$，等式仍成立）．
+\end{solution}
+
+\begin{definition}[条件概率]\label{def:ev02:conditional}%
+  设 $A,B$ 为事件，$P\left(B\right)>0$，称 $P\left(A\mid B\right)=\dfrac{P\left(AB\right)}{P\left(B\right)}$ 为在事件 $B$ 发生的条件下事件 $A$ 发生的条件概率．
+\end{definition}
+
+% 题源ID：EVII-02-E02；类别：原创；数学来源：自编；精确路径：Exercises/Exercise02/content.tex；题号：例2；范围：2026-11-11第三轮修订新编，替换原例2（乘法公式与全概率公式；全概率公式移入第4题，作为定理与贝叶斯公式一并证明）；两种测试方案：随机选一个题库答两题，或两个题库各答一题；按所选题库分为互斥情形，由条件概率的定义求概率，作差得完全平方并讨论等号；指出方案一中两题答对的事件不独立；2026-11-12第六轮修订：题设中“在所用题库确定的条件下相互独立”在解中写成条件概率的等式（条件独立未另行定义），事件改记为H、E_1、E_2（原C与组合数记号同字母），“同理”改为写明所用的分解；教学功能：示范按随机选择分类求概率、对参数的全部取值比较两种方案，支撑第2、3、4题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.5cm}\EVFigIIExSchemes\end{minipage}}]
+%
+某测试有甲、乙两个题库，从甲题库答题时每题答对的概率为 $p_1$，从乙题库答题时每题答对的概率为 $p_2$（$0<p_1,p_2<1$）；在所用题库确定的条件下，所答各题是否答对相互独立．方案一：等可能地选取一个题库，从中答两题；方案二：两个题库各答一题．两种方案都以两题全部答对为通过．对 $p_1,p_2$ 的全部取值，比较两种方案通过的概率．
+\end{example}
+\begin{analysis}
+方案一按选中的题库分为两个互斥的事件，在每个事件中两题来自同一个题库，由条件概率的定义写出积事件的概率．比较时作差，化为符号确定的式子，并写出等号成立的全部情形．
+
+方案一中每题答对的概率确为 $\dfrac{p_1+p_2}2$，但两题来自同一个题库，答对两题的事件不独立，通过的概率不能写成 $\left(\dfrac{p_1+p_2}2\right)^2$．
+\end{analysis}
+\begin{solution}
+记 $H$ 为方案一中选中甲题库，$E_1,E_2$ 分别为方案一中答对第一题、第二题，则 $P\left(H\right)=P\left(\overline H\right)=\dfrac12$．题设中的概率与独立性都是在所选题库确定的条件下给出的，即 $P\left(E_1\mid H\right)=P\left(E_2\mid H\right)=p_1$，$P\left(E_1E_2\mid H\right)=p_1^2$；将 $H$ 换为 $\overline H$、$p_1$ 换为 $p_2$，同样成立．
+
+由定义~\ref{def:ev02:conditional}，$P\left(HE_1E_2\right)=\dfrac{p_1^2}2$，$P\left(\overline HE_1E_2\right)=\dfrac{p_2^2}2$．这两个事件互斥，并为 $E_1E_2$，由定义~\ref{def:ev02:probability}，方案一通过的概率为 $T_1=\dfrac{p_1^2+p_2^2}2$．方案二中两题答对的事件相互独立，通过的概率为 $T_2=p_1p_2$．
+
+$T_1-T_2=\dfrac{\left(p_1-p_2\right)^2}2\geq0$，等号成立当且仅当 $p_1=p_2$．所以 $p_1\neq p_2$ 时方案一通过的概率较大，$p_1=p_2$ 时两者相等．
+
+对 $E_1$、$E_2$ 分别按 $H$、$\overline H$ 作同样的分解，得 $P\left(E_1\right)=P\left(E_2\right)=\dfrac{p_1+p_2}2$，而 $T_1-P\left(E_1\right)P\left(E_2\right)=\left(\dfrac{p_1-p_2}2\right)^2$，故 $p_1\neq p_2$ 时 $E_1,E_2$ 不相互独立．
+\end{solution}
+% 题源ID：EVII-02-P01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/11-2025金山一模.pdf（第1页，答案第5页）；题号：T11；范围：保留原题，统一符号与排版；2026-11-12第五轮修订：教师解答中n≥4时2^(n−1)>n+1改由二项式定理证明，不用数学归纳法；教学功能：用乘法等式判定两个事件的独立性，化为关于 n 的方程，并证明方程的正整数解唯一（讲义板块一）．
+\difficulty{2}
+\begin{exercise}[2025金山一模·T11]
+\label{task:ev02:coins}%
+抛掷一枚质地均匀的硬币 $n$ 次（其中 $n$ 为大于等于 $2$ 的整数），设事件 $A$：$n$ 次中既有正面朝上又有反面朝上，事件 $B$：$n$ 次中至多有一次正面朝上，若事件 $A$ 与事件 $B$ 是独立的，则 $n$ 的值为\blank[3em]{$3$}．
+\end{exercise}
+\begin{hint}
+仿照例1，在 $2^n$ 个等可能结果中分别求 $P\left(A\right)$、$P\left(B\right)$ 与 $P\left(AB\right)$，由 $P\left(AB\right)=P\left(A\right)P\left(B\right)$ 得到关于 $n$ 的方程；再将 $2^{n-1}=\left(1+1\right)^{n-1}$ 用二项式定理展开，与 $n+1$ 比较大小．
+\end{hint}
+\begin{solution}
+$n$ 次抛掷的结果共 $2^n$ 个，等可能．$\overline A$ 为全部正面朝上或全部反面朝上，$P\left(A\right)=1-\dfrac2{2^n}$；$B$ 为没有或恰有一次正面朝上，$P\left(B\right)=\dfrac{n+1}{2^n}$；由 $n\geq2$，$AB$ 为恰有一次正面朝上，$P\left(AB\right)=\dfrac n{2^n}$．
+
+$A$ 与 $B$ 独立当且仅当 $\dfrac n{2^n}=\left(1-\dfrac2{2^n}\right)\dfrac{n+1}{2^n}$，即 $n\cdot2^n=\left(2^n-2\right)\left(n+1\right)$，也即 $2^{n-1}=n+1$．
+\begin{branches}
+  \item[$n\leq3$ 时：]$n=2$ 时 $2\neq3$，$n=3$ 时 $4=4$，只有 $n=3$ 满足．
+  \item[$n\geq4$ 时：]由二项式定理（定理~\ref{thm:ev01:binomial}）与定理~\ref{thm:ev01:formula}（1），$2^{n-1}=\left(1+1\right)^{n-1}\geq1+\mathrm C_{n-1}^1+\mathrm C_{n-1}^2=n+\dfrac{\left(n-1\right)\left(n-2\right)}2\geq n+3>n+1$．
+\end{branches}
+
+所以 $n=3$．
+\end{solution}
+
+% 题源ID：EVII-02-P02；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/07-2025徐汇一模.pdf（第3页）；题号：T19；范围：保留原题两个小题（原（1）（2）依次记为(a)(b)），删去课程名称上的引号，统一符号与排版；2026-11-12第六轮修订：教师解答中对立事件的独立性改由题设“相互之间没有影响”说明，并注明第3题的定理给出一般证明（原解答引用了后文定理而未注明），事件改记为G_i；教学功能：由独立性与全概率公式求两种方案的通过概率，并对全部参数证明大小关系（讲义板块一、二）．
+\needlines{20}
+\difficulty{2}
+\begin{exercise}[2025徐汇一模·T19]
+\label{task:ev02:schemes}%
+某企业招聘员工，指定英语听说、信息技术、逻辑推理作为三门考试课程．有两种考试方案：
+
+方案一：参加三门课程的考试，至少有两门及格为通过；
+
+方案二：在三门课程中，随机选取两门，并参加这两门课程的考试，两门都及格为通过．
+
+假设某应聘者参加三门指定课程考试及格的概率分别是 $p_1$、$p_2$、$p_3$（$p_i\in\left(0,1\right)$，$i=1,2,3$），且三门课程考试是否及格相互之间没有影响．
+
+\begin{parts}
+  \item
+  分别求该应聘者选方案一考试通过的概率 $T_1$ 和选方案二考试通过的概率 $T_2$．
+  \answerspace{19}
+
+  \needlines{9}
+  \item
+  试比较该应聘者在上述两种方案下考试通过的概率的大小，并说明理由．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 方案一按恰有两门及格与三门都及格分为互斥的情形；方案二仿照例2，按选取的两门课程分为互斥的情形，由条件概率的定义写出各情形的概率．
+  \item 仿照例2作差：化简 $T_1-T_2$，比较 $p_1p_2+p_2p_3+p_3p_1$ 与 $3p_1p_2p_3$，利用 $0<p_i<1$ 判断差的符号．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 记 $G_i$ 为第 $i$ 门课程考试及格（$i=1,2,3$）．三门课程考试是否及格相互之间没有影响，即 $G_1,G_2,G_3$ 相互独立，且将其中任意几个换为对立事件后仍相互独立（这一结论可由定义~\ref{def:ev02:independence}与互斥事件概率的可加性证明）．方案一通过即恰有两门及格或三门都及格，这四个事件两两互斥，故
+  $$
+    T_1=p_1p_2\left(1-p_3\right)+p_1p_3\left(1-p_2\right)+p_2p_3\left(1-p_1\right)+p_1p_2p_3=p_1p_2+p_2p_3+p_3p_1-2p_1p_2p_3 .
+  $$
+
+  方案二中，选取的两门课程为 $\left\{1,2\right\}$、$\left\{2,3\right\}$、$\left\{3,1\right\}$ 的概率各为 $\dfrac13$，在各情形下通过的条件概率分别为 $p_1p_2$、$p_2p_3$、$p_3p_1$．由定义~\ref{def:ev02:conditional}，选取 $\left\{1,2\right\}$ 且通过的概率为 $\dfrac13p_1p_2$，将下标 $1,2,3$ 依次轮换，其余两种情形同理；这三个事件两两互斥，并为方案二通过，由定义~\ref{def:ev02:probability}，$T_2=\dfrac13\left(p_1p_2+p_2p_3+p_3p_1\right)$．
+  \item $T_1>T_2$，即方案一通过的概率较大．由（1），
+  $$
+    \begin{aligned}
+      T_1-T_2&=\dfrac23\left(p_1p_2+p_2p_3+p_3p_1\right)-2p_1p_2p_3\\
+      &=\dfrac23\left(p_1p_2\left(1-p_3\right)+p_2p_3\left(1-p_1\right)+p_3p_1\left(1-p_2\right)\right) .
+    \end{aligned}
+  $$
+
+  由 $p_i\in\left(0,1\right)$，右边括号内各项都是正数，所以 $T_1>T_2$，且这一结论对任意 $p_1,p_2,p_3\in\left(0,1\right)$ 都成立．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（2）问的结论与三门课程及格的概率无关，比较时须对全部参数证明，不能只代入几组数值．方案二与例2的方案一相同：按随机选取的课程分为互斥的情形，在每种情形中再利用独立性．
+\end{remark}
+
+% 题源ID：EVII-02-P04；类别：原创；数学来源：经典问题（基础比率与检测的后验概率）；精确路径：Exercises/Exercise02/content.tex；题号：第4题；范围：由原第30节第3题精简（2026-11-10第二轮修订）；2026-11-11第三轮修订：原例2被替换，全概率公式（含乘法公式）移入本题作为定理并入(a)；2026-11-12第五轮修订改为引导式：(a)题干给出由条件概率的定义写出积事件的概率、按所属的B_i分解A，(b)题干给出对D与其对立事件应用贝叶斯公式、比较时利用x/(1−x)的单调性，(c)求阈值（少给提示）；2026-11-12第六轮修订：阳性事件改记为V（原T与本节的T_1、T_2同字母），定理中补n∈N^*，“严格递增”改用第0章“严格增函数”；数据为自编，与2027Winter讲义中的检测题不同；教学功能：全概率公式与贝叶斯公式，后验比与基础比率（讲义板块二）．
+\needlines{23}
+\begin{theorem}[全概率公式]\label{thm:ev02:total}%
+  设 $n\in\N^*$，事件 $B_1,B_2,\ldots,B_n$ 两两互斥，$B_1\cup B_2\cup\cdots\cup B_n=\Omega$，$P\left(B_i\right)>0$（$i=1,2,\ldots,n$），则对任意事件 $A$，$P\left(AB_i\right)=P\left(B_i\right)P\left(A\mid B_i\right)$（$i=1,2,\ldots,n$），且 $P\left(A\right)=\displaystyle\sum_{i=1}^nP\left(B_i\right)P\left(A\mid B_i\right)$．
+\end{theorem}
+\begin{theorem}[贝叶斯公式]\label{thm:ev02:bayes}%
+  在定理~\ref{thm:ev02:total}的条件下，若 $P\left(A\right)>0$，则对 $k=1,2,\ldots,n$，$P\left(B_k\mid A\right)=\dfrac{P\left(B_k\right)P\left(A\mid B_k\right)}{\displaystyle\sum_{i=1}^nP\left(B_i\right)P\left(A\mid B_i\right)}$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev02:bayes}%
+对某种疾病进行检测，记事件 $D$ 为受检者患病，$V$ 为检测结果呈阳性．设 $P\left(D\right)=r$，$P\left(V\mid D\right)=s$，$P\left(V\mid\overline D\right)=f$，其中 $0<r<1$，$0<s\leq1$，$0<f<1$．
+
+\begin{parts}
+  \item
+  由定义~\ref{def:ev02:conditional}写出 $P\left(AB_i\right)$；再将 $A$ 中的样本点按所属的 $B_i$ 分为两两互斥的 $AB_1,AB_2,\ldots,AB_n$，证明定理~\ref{thm:ev02:total}与定理~\ref{thm:ev02:bayes}．
+  \answerspace{14}
+
+  \needlines{13}
+  \item
+  对 $D,\overline D$ 应用定理~\ref{thm:ev02:bayes}，证明 $\dfrac{P\left(D\mid V\right)}{P\left(\overline D\mid V\right)}=\dfrac r{1-r}\cdot\dfrac sf$；再利用 $P\left(\overline D\mid V\right)=1-P\left(D\mid V\right)$ 及函数 $g\left(x\right)=\dfrac x{1-x}$ 是 $\left(0,1\right)$ 上的严格增函数，证明 $P\left(D\mid V\right)>r$ 当且仅当 $s>f$．
+  \answerspace{14}
+
+  \needlines{10}
+  \item
+  设 $s=0.95$，$f=0.02$，求使 $P\left(D\mid V\right)\geq\dfrac12$ 的 $r$ 的全部取值．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $P\left(A\right)$ 是 $A$ 中样本点的概率之和，按 $AB_1,\ldots,AB_n$ 分组求和；再由条件概率的定义写出 $P\left(B_k\mid A\right)$，分母用定理~\ref{thm:ev02:total}代入．
+  \item 先由定理~\ref{thm:ev02:total}求 $P\left(V\right)$，再写出 $P\left(D\mid V\right)$ 与 $P\left(\overline D\mid V\right)$ 后相除；$DV$ 与 $\overline DV$ 的并是什么？比较 $g\left(P\left(D\mid V\right)\right)$ 与 $g\left(r\right)$．
+  \item $P\left(D\mid V\right)\geq\dfrac12$ 等价于 $P\left(D\mid V\right)$ 与 $P\left(\overline D\mid V\right)$ 之间的什么关系？利用（2）中的等式．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 由定义~\ref{def:ev02:conditional}，$P\left(AB_i\right)=P\left(B_i\right)P\left(A\mid B_i\right)$．每个样本点恰属于一个 $B_i$，故 $A$ 中的样本点按所属的 $B_i$ 分为两两互斥的 $AB_1,\ldots,AB_n$；由定义~\ref{def:ev02:probability}，$P\left(A\right)$ 是 $A$ 中样本点的概率之和，分组求和即得定理~\ref{thm:ev02:total}：
+  $$
+    P\left(A\right)=\displaystyle\sum_{i=1}^nP\left(AB_i\right)=\displaystyle\sum_{i=1}^nP\left(B_i\right)P\left(A\mid B_i\right) .
+  $$
+
+  由定义~\ref{def:ev02:conditional}，$P\left(B_k\mid A\right)=\dfrac{P\left(AB_k\right)}{P\left(A\right)}=\dfrac{P\left(B_k\right)P\left(A\mid B_k\right)}{P\left(A\right)}$，由定理~\ref{thm:ev02:total}代入分母，即得定理~\ref{thm:ev02:bayes}．
+  \item $D,\overline D$ 互斥，并为 $\Omega$，$P\left(D\right)=r>0$，$P\left(\overline D\right)=1-r>0$．由定理~\ref{thm:ev02:total}，$P\left(V\right)=rs+\left(1-r\right)f>0$．由定理~\ref{thm:ev02:bayes}，$P\left(D\mid V\right)=\dfrac{rs}{P\left(V\right)}>0$，$P\left(\overline D\mid V\right)=\dfrac{\left(1-r\right)f}{P\left(V\right)}>0$，相除即得所证等式．
+
+  $DV$ 与 $\overline DV$ 互斥，并为 $V$，由定义~\ref{def:ev02:probability}，$P\left(DV\right)+P\left(\overline DV\right)=P\left(V\right)$，故 $P\left(\overline D\mid V\right)=1-P\left(D\mid V\right)$，且 $0<P\left(D\mid V\right)<1$．
+
+  对 $0<x<y<1$，$g\left(y\right)-g\left(x\right)=\dfrac{y-x}{\left(1-x\right)\left(1-y\right)}>0$，$g$ 是 $\left(0,1\right)$ 上的严格增函数（定义~\ref{def:foundation:monotonicity}）．所以 $P\left(D\mid V\right)>r$ 当且仅当 $\dfrac{P\left(D\mid V\right)}{P\left(\overline D\mid V\right)}>\dfrac r{1-r}$，由所证等式即 $\dfrac sf>1$，也即 $s>f$．
+  \item 全部取值为 $\left[\dfrac2{97},1\right)$．
+
+  由（2），$P\left(\overline D\mid V\right)=1-P\left(D\mid V\right)>0$，故 $P\left(D\mid V\right)\geq\dfrac12$ 当且仅当 $P\left(D\mid V\right)\geq P\left(\overline D\mid V\right)$，由（2）中的等式即
+  $$
+    \dfrac r{1-r}\cdot\dfrac{95}2\geq1 ,
+  $$
+  也即 $95r\geq2-2r$，$r\geq\dfrac2{97}$．结合 $0<r<1$，得 $r\in\left[\dfrac2{97},1\right)$．
+\end{parts}
+\end{solution}
+\begin{remark}
+全概率公式按互斥的情形分解事件，例2中方案一的计算即其特例．第（2）问的等式说明：检测结果为阳性后，患病与未患病的概率之比等于检测前的比乘以 $\dfrac sf$．$P\left(V\mid D\right)=0.95$ 与 $P\left(D\mid V\right)$ 是两个不同的条件概率；例如患病率 $r=0.001$ 时，$P\left(D\mid V\right)=\dfrac{95}{2093}<0.05$，阳性者患病的概率不到 $5\%$，误判来自忽略了基础比率 $r$．
+\end{remark}
+
+% 题源ID：EVII-02-P05；类别：原创；数学来源：经典问题（帕斯卡与费马的分赌注问题）；精确路径：Exercises/Exercise02/content.tex；题号：第5题；范围：沿用原第30节第5题，组合数公式改引定理；定义“独立重复试验”于2026-11-11第三轮修订移至本节开头；2026-11-12第五轮修订改为引导式三问：(a)证明甲先胜满所需局数当且仅当前a+b−1局中甲至少胜a局，(b)题干给出把前N位与其余各位分开时概率的乘积分解，证明P(E_n)的公式与n无关，(c)p为二分之一的具体分赌注问题及按已胜局数之比分配的反例；原“p为二分之一且a<b时甲的份额大于二分之一”一问移入点评；难度由\di降为\mi；2026-11-12第六轮修订：定义“独立重复试验”移入本题（本节只有本题使用），样本点的概率记为w；补乙获胜的事件F_n的定义（原题只在小问中提到）；t限定为正整数；教学功能：独立重复试验与二项分布概率（讲义板块五）．
+\needlines{24}
+\begin{definition}[独立重复试验]\label{def:ev02:trials}%
+  设 $n\in\N^*$，$0<p<1$．以 $\left\{0,1\right\}^n$（定义~\ref{def:foundation:tuples}）为样本空间，对恰含 $k$ 个 $1$ 的 $\omega$ 令 $w\left(\omega\right)=p^k\left(1-p\right)^{n-k}$（由\ref{ex:01}节例1与定理~\ref{thm:ev01:binomial}，这些数之和为 $\left(p+1-p\right)^n=1$），这一概率模型称为 $n$ 次独立重复试验；$\omega=\left(\varepsilon_1,\ldots,\varepsilon_n\right)$ 中 $\varepsilon_i=1$ 表示第 $i$ 次试验成功，$p$ 称为每次试验成功的概率．
+\end{definition}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev02:points}%
+甲、乙两人进行比赛，每局甲胜的概率为 $p$（$0<p<1$），没有平局，先胜满约定局数者获得全部赌注．比赛在甲还需胜 $a$ 局、乙还需胜 $b$ 局（$a,b\in\N^*$）时中止，赌注按两人继续比赛时各自获胜的概率分配．记 $N=a+b-1$．以 $n$ 次独立重复试验（$n\geq N$）描述继续进行的 $n$ 局，$\varepsilon_i=1$ 表示其中第 $i$ 局甲胜．记 $E_n$ 为存在正整数 $t\leq n$，使前 $t$ 局中甲胜 $a$ 局且乙胜的局数少于 $b$ 的事件，即甲获胜；类似地，记 $F_n$ 为存在正整数 $t\leq n$，使前 $t$ 局中乙胜 $b$ 局且甲胜的局数少于 $a$ 的事件，即乙获胜．
+
+\begin{parts}
+  \item
+  证明：$\omega\in E_n$ 当且仅当 $\omega$ 的前 $N$ 位中至少有 $a$ 个 $1$；并证明 $F_n=\overline{E_n}$．
+  \answerspace{12}
+
+  \needlines{18}
+  \item
+  将 $\omega$ 的前 $N$ 位组成的串记为 $u$，其余 $n-N$ 位组成的串记为 $v$．由定义~\ref{def:ev02:trials}，$w\left(\omega\right)=w_N\left(u\right)w_{n-N}\left(v\right)$，其中 $w_N,w_{n-N}$ 分别是 $N$ 次与 $n-N$ 次独立重复试验中样本点的概率（$n=N$ 时 $w\left(\omega\right)=w_N\left(u\right)$）．利用（1）证明
+  $$
+    P\left(E_n\right)=\displaystyle\sum_{j=a}^N\mathrm C_N^jp^j\left(1-p\right)^{N-j} ,
+  $$
+  从而 $P\left(E_n\right)$ 与 $n$ 无关．
+  \answerspace{16}
+
+  \needlines{9}
+  \item
+  设 $p=\dfrac12$，约定先胜 $3$ 局者获胜，比赛中止时甲已胜 $1$ 局、乙未胜．求甲应得赌注的比例，并说明按已胜局数之比分配赌注违背按两人继续比赛时各自获胜的概率分配的原则．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 若 $\omega\in E_n$，甲胜满 $a$ 局时比赛至多进行了几局？反之，在前 $N$ 局中取甲胜满 $a$ 局的那一局．前 $N$ 局中甲、乙能否都达到所需局数，能否都达不到？
+  \item 由（1），$E_n$ 是否发生只取决于 $u$；先对 $v$ 求和，再按 $u$ 中 $1$ 的个数分类，利用\ref{ex:01}节例1．
+  \item 写出 $a,b$ 与 $N$，利用（2）．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 若 $\omega\in E_n$，则前 $t$ 局中甲胜 $a$ 局、乙至多胜 $b-1$ 局，故 $t\leq a+b-1=N$，前 $N$ 局中甲至少胜 $a$ 局．
+
+  反之，若前 $N$ 局中甲至少胜 $a$ 局，取 $t$ 为甲胜满 $a$ 局的那一局，则 $t\leq N$，前 $t$ 局中乙胜的局数不超过 $t-a\leq N-a=b-1$，故 $\omega\in E_n$．
+
+  交换甲、乙的地位，同理，$\omega\in F_n$ 当且仅当前 $N$ 局中乙至少胜 $b$ 局，即甲至多胜 $N-b=a-1$ 局．前 $N$ 局中甲胜的局数不少于 $a$ 与不多于 $a-1$ 恰有一个成立，故 $F_n=\overline{E_n}$．
+  \item 记 $U$ 为至少含 $a$ 个 $1$ 的 $N$ 位串的全体．由（1），$\omega\in E_n$ 当且仅当 $u\in U$．
+  \begin{branches}
+    \item[$n=N$ 时：]$P\left(E_n\right)=\displaystyle\sum_{u\in U}w_N\left(u\right)$．
+    \item[$n>N$ 时：]先对 $v$ 求和，内层和是 $n-N$ 次独立重复试验中全部样本点的概率之和，由定义~\ref{def:ev02:trials}等于 $1$，故
+    $$
+      P\left(E_n\right)=\displaystyle\sum_{u\in U}w_N\left(u\right)\displaystyle\sum_vw_{n-N}\left(v\right)=\displaystyle\sum_{u\in U}w_N\left(u\right) .
+    $$
+  \end{branches}
+
+  由\ref{ex:01}节例1，恰含 $j$ 个 $1$ 的 $N$ 位串有 $\mathrm C_N^j$ 个，概率都是 $p^j\left(1-p\right)^{N-j}$．按 $u$ 中 $1$ 的个数 $j=a,a+1,\ldots,N$ 分类，即得所证公式，右边与 $n$ 无关．
+  \item $\dfrac{11}{16}$．
+
+  $a=2$，$b=3$，$N=4$，由（2），甲的比例为 $\dfrac{\mathrm C_4^2+\mathrm C_4^3+\mathrm C_4^4}{2^4}=\dfrac{11}{16}$．
+
+  由（1），乙获胜的概率为 $P\left(F_n\right)=1-\dfrac{11}{16}=\dfrac5{16}>0$．按已胜局数之比 $1:0$ 分配，甲得全部赌注，乙一无所得，与乙继续比赛时获胜的概率为正不符．
+\end{parts}
+\end{solution}
+\begin{remark}
+比赛实际进行的局数不确定，设想补赛满 $a+b-1$ 局后，胜负只由前 $a+b-1$ 局决定，问题化为 $a+b-1$ 次独立重复试验中的计数．$p=\dfrac12$ 且 $a<b$ 时，由定理~\ref{thm:ev01:formula}（1），$\displaystyle\sum_{j=0}^{a-1}\mathrm C_N^j=\displaystyle\sum_{j=b}^N\mathrm C_N^j$，两人比例之差为 $\dfrac1{2^N}\displaystyle\sum_{j=a}^{b-1}\mathrm C_N^j>0$，还需胜的局数较少的一方应得较多．这是帕斯卡与费马在1654年的通信中解决的分赌注问题．
+\end{remark}
+
+\answertable

@@ -1,0 +1,477 @@
+% 第一课图形（两个班共用）。坐标由所注方程算出，横纵单位一致。
+% 数轴图：实心点表示端点属于集合，空心点表示端点不属于集合。
+
+% 知识梳理（两班）：I=[1,3)，J=(1,4]；左端点 1 重合，1∈I，1∉J。
+\newcommand{\FigEndpointRule}{%
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\draw[mms/axis] (-.3,0)--(5,0) node[right] {$x$};
+\foreach \x in {1,3,4} \draw[mmsMuted,line width=.4pt] (\x,.07)--(\x,-.07) node[below,text=mmsInk] {$\x$};
+\draw[mms/guide] (1,1.05)--(1,0);
+\draw[mms/segment] (1,.85)--(3,.85);
+\node[mms/closed point] at (1,.85) {}; \node[mms/open point] at (3,.85) {};
+\node[left] at (.6,.85) {$I$};
+\draw[mms/segment2] (1,.42)--(4,.42);
+\node[mms/open point,draw=mmsAccent] at (1,.42) {}; \node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (4,.42) {};
+\node[left] at (.6,.42) {$J$};
+\end{tikzpicture}}
+
+% 知识梳理（MMS1）：I_1=[-2,-1]，I_2=[1,3]，c=0 介于二者之间且不属于并集；I=[1.5,2.5]⊆I_2。
+\newcommand{\FigSplitUnion}{%
+\begin{tikzpicture}[x=.75cm,y=.8cm]
+\draw[mms/axis] (-2.8,0)--(4,0) node[right] {$x$};
+\draw[mms/segment] (-2,0)--(-1,0); \draw[mms/segment] (1,0)--(3,0);
+\foreach \x in {-2,-1,1,3} \node[mms/closed point] at (\x,0) {};
+\node[below] at (-1.5,-.05) {$I_1$}; \node[below] at (2,-.05) {$I_2$};
+\draw[mmsMuted,line width=.4pt] (0,.07)--(0,-.07) node[below,text=mmsInk] {$c$};
+\draw[mms/segment2] (1.5,.5)--(2.5,.5);
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (1.5,.5) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (2.5,.5) {};
+\node[above] at (2,.52) {$I$};
+\end{tikzpicture}}
+
+% 知识梳理（MMS2）：全集 U 为矩形，B 为椭圆（中心 (2,1.3)，半轴 1.5、1），A 在 B 内部。
+\newcommand{\FigVennSubset}{%
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\draw[mms/line] (0,0) rectangle (4.2,2.6);
+\node[below left] at (4.2,2.6) {$U$};
+\draw[mms/curve2] (2,1.3) ellipse[x radius=1.5,y radius=1];
+\fill[mmsSoft] (1.7,1.3) ellipse[x radius=.75,y radius=.55];
+\draw[mms/curve] (1.7,1.3) ellipse[x radius=.75,y radius=.55];
+\node at (1.7,1.3) {$A$}; \node at (3.05,1.3) {$B$};
+\end{tikzpicture}}
+
+% MMS1 例2：带形区域 -2≤x+y≤1；a=-11/7 时圆心 C(-11/7,-15/7)，半径 6√2/7≈1.2122，
+% 切点 T(-5/7,-9/7) 在直线 x+y=-2 上；圆心在直线 y=2x+1 上移动。
+\newcommand{\FigStripDisk}{%
+\begin{tikzpicture}[x=.42cm,y=.42cm]
+\fill[mmsSoft] (-4,2)--(-1,2)--(2,-1)--(2,-4)--cycle;
+\draw[mms/axis] (-4.3,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-4.3)--(0,2.6) node[above] {$y$};
+\draw[mms/line] (-4,2)--(2,-4) node[right] {$x+y=-2$};
+\draw[mms/line] (-1,2)--(2,-1) node[right] {$x+y=1$};
+\draw[mms/guide] (-2.6,-4.2)--(.65,2.3);
+\node[left] at (-2.45,-3.9) {$y=2x+1$};
+\fill[mmsAccent,opacity=.15] (-1.5714,-2.1429) circle (1.2122);
+\draw[mms/curve2] (-1.5714,-2.1429) circle (1.2122);
+\node[mms/point] at (-1.5714,-2.1429) {}; \node[above left] at (-1.5714,-2.1429) {$C$};
+\node[mms/point] at (-.7143,-1.2857) {}; \draw[mmsMuted,line width=.3pt] (-.62,-1.2857)--(.3,-1.2857); \node[right] at (.25,-1.2857) {$T$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例4（t=3）：f(x)=x/(x-1)。I_1=[4/3,3/2]，I_2=[3,4]；
+% f(3)=3/2，f(4)=4/3，f(3/2)=3，f(4/3)=4。渐近线 x=1，y=1。
+\newcommand{\FigInvolutionCross}{%
+\begin{tikzpicture}[x=.48cm,y=.48cm]
+\draw[mms/axis] (-.4,0)--(5,0) node[right] {$x$};
+\draw[mms/axis] (0,-.4)--(0,5.4) node[above] {$y$};
+\draw[mms/guide] (1,-.2)--(1,5.2); \draw[mms/guide] (-.2,1)--(4.9,1);
+\draw[mms/curve,domain=1.24:4.8,samples=80] plot (\x,{\x/(\x-1)});
+\draw[mms/guide] (3,0)--(3,1.5)--(0,1.5); \draw[mms/guide] (4,0)--(4,1.3333)--(0,1.3333);
+\draw[mms/guide] (1.5,0)--(1.5,3)--(0,3); \draw[mms/guide] (1.3333,0)--(1.3333,4)--(0,4);
+\draw[mms/segment] (1.3333,0)--(1.5,0); \draw[mms/segment] (3,0)--(4,0);
+\draw[mms/segment2] (0,1.3333)--(0,1.5); \draw[mms/segment2] (0,3)--(0,4);
+\foreach \p in {(3,1.5),(4,1.3333),(1.5,3),(1.3333,4)} \node[mms/point] at \p {};
+\node[below] at (1.42,-.05) {$I_1$}; \node[below] at (3.5,-.05) {$I_2$};
+\node[left] at (0,1.42) {$f\left(I_2\right)$}; \node[left] at (0,3.5) {$f\left(I_1\right)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例4（t=(1+√5)/2≈1.618）：I_2=[1.618,2.618]，f(I_2)=I_2；
+% I_1=[(11-√145)/12,(11-√145)/12+1/6]≈[-0.087,0.080]，f(I_1)=I_1。不动点 (0,0)、(2,2)。
+\newcommand{\FigInvolutionSelf}{%
+\begin{tikzpicture}[x=.48cm,y=.48cm]
+\draw[mms/axis] (-1.9,0)--(3.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.9)--(0,3.9) node[above] {$y$};
+\draw[mms/guide] (1,-1.8)--(1,3.8); \draw[mms/guide] (-1.8,1)--(3.7,1);
+\draw[mms/guide] (-1.7,-1.7)--(3.5,3.5) node[above] {$y=x$};
+\draw[mms/curve,domain=-1.7:.62,samples=60] plot (\x,{\x/(\x-1)});
+\draw[mms/curve,domain=1.38:3.5,samples=60] plot (\x,{\x/(\x-1)});
+\draw[mms/segment] (1.618,0)--(2.618,0); \draw[mms/segment2] (0,1.618)--(0,2.618);
+\draw[mms/segment] (-.087,0)--(.080,0);
+\node[mms/point] at (2,2) {}; \node[right] at (2,2) {$\left(2,2\right)$};
+\node[below] at (2.118,-.05) {$I_2$}; \node[left] at (0,2.118) {$f\left(I_2\right)$};
+\node[below left,fill=white,inner sep=1pt] at (-.08,-.08) {$I_1$};
+\end{tikzpicture}}
+
+% MMS1 例9（结论①）：区间 [1,2] 上 y=log_2 x ≥ y=x-1 ≥ y=(x-1)^2，三者在 (1,0)、(2,1) 处相交。
+\newcommand{\FigBetterLine}{%
+\begin{tikzpicture}[x=1.6cm,y=1.6cm]
+\draw[mms/axis] (-.15,0)--(2.45,0) node[right] {$x$};
+\draw[mms/axis] (0,-.25)--(0,1.4) node[above] {$y$};
+\draw[mms/guide] (2,0)--(2,1)--(0,1);
+\draw[mms/curve2] (.85,-.15)--(2.2,1.2) node[right] {$y=x-1$};
+\draw[mms/curve,domain=1:2,samples=40] plot (\x,{ln(\x)/ln(2)});
+\draw[mms/curve,domain=1:2,samples=40] plot (\x,{(\x-1)*(\x-1)});
+\node[above left] at (1.45,.536) {$y=\log_2x$};
+\draw[mmsMuted,line width=.3pt] (1.8,.64)--(2.06,.46); \node[right] at (2.04,.42) {$y=\left(x-1\right)^2$};
+\node[mms/point] at (1,0) {}; \node[mms/point] at (2,1) {};
+\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$}; \node[left] at (0,1) {$1$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例3（a=4）：A=(2,4]，B=[a-2,a-1)=[2,3)。
+\newcommand{\FigLogRangeFail}{%
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\draw[mms/axis] (.6,0)--(5,0) node[right] {$x$};
+\foreach \x in {2,3,4} \draw[mmsMuted,line width=.4pt] (\x,.07)--(\x,-.07) node[below,text=mmsInk] {$\x$};
+\draw[mms/guide] (2,1.05)--(2,0);
+\draw[mms/segment] (2,.85)--(4,.85);
+\node[mms/open point] at (2,.85) {}; \node[mms/closed point] at (4,.85) {};
+\node[left] at (1.4,.85) {$A$};
+\draw[mms/segment2] (2,.42)--(3,.42);
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (2,.42) {}; \node[mms/open point,draw=mmsAccent] at (3,.42) {};
+\node[left] at (1.4,.42) {$B$};
+\end{tikzpicture}}
+
+% MMS2 例3（a=5）：A=(2,4]，B=[3,4)。
+\newcommand{\FigLogRangeOk}{%
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\draw[mms/axis] (.6,0)--(5,0) node[right] {$x$};
+\foreach \x in {2,3,4} \draw[mmsMuted,line width=.4pt] (\x,.07)--(\x,-.07) node[below,text=mmsInk] {$\x$};
+\draw[mms/guide] (4,1.05)--(4,0);
+\draw[mms/segment] (2,.85)--(4,.85);
+\node[mms/open point] at (2,.85) {}; \node[mms/closed point] at (4,.85) {};
+\node[left] at (1.4,.85) {$A$};
+\draw[mms/segment2] (3,.42)--(4,.42);
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (3,.42) {}; \node[mms/open point,draw=mmsAccent] at (4,.42) {};
+\node[left] at (1.4,.42) {$B$};
+\end{tikzpicture}}
+
+% MMS2 例11（2023学年上海中学高三期中·T8）：g(x)=x+4/x，x∈[1,3]；g(1)=5，g(2)=4，g(3)=13/3≈4.333。
+\newcommand{\FigHookRange}{%
+\begin{tikzpicture}[x=.8cm,y=.7cm]
+\draw[mms/axis] (-.3,0)--(3.8,0) node[right] {$x_1$};
+\draw[mms/axis] (0,-.3)--(0,5.7) node[above] {$y$};
+\draw[mms/guide] (0,4)--(3.4,4); \draw[mms/guide] (0,5)--(3.4,5);
+\draw[mms/guide] (1,0)--(1,5); \draw[mms/guide] (2,0)--(2,4); \draw[mms/guide] (3,0)--(3,4.3333);
+\draw[mms/curve,domain=1:3,samples=60] plot (\x,{\x+4/\x});
+\foreach \p in {(1,5),(2,4),(3,4.3333)} \node[mms/point] at \p {};
+\node[left] at (0,4) {$4$}; \node[left] at (0,5) {$5$}; \node[right] at (3,4.3333) {$\frac{13}3$};
+\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例12（a=2）：f(x)=x^2-x+3（x≤1），x+2/x（x>1）；y=|x/2+2| 在窗口内即 y=x/2+2，
+% 与 y=x+2/x 相切于 (2,3)。
+\newcommand{\FigAbsTouchRight}{%
+\begin{tikzpicture}[x=.5cm,y=.5cm]
+\draw[mms/axis] (-1.9,0)--(5,0) node[right] {$x$};
+\draw[mms/axis] (0,-.4)--(0,7.4) node[above] {$y$};
+\draw[mms/curve,domain=-1.5:1,samples=50] plot (\x,{\x*\x-\x+3});
+\draw[mms/curve,domain=1:4.6,samples=60] plot (\x,{\x+2/\x}) node[above] {$y=f\left(x\right)$};
+\draw[mms/curve2] (-1.8,1.1)--(4.8,4.4) node[below right] {$y=\left\lvert\frac x2+2\right\rvert$};
+\node[mms/point] at (2,3) {}; \node[below right] at (2,3) {$\left(2,3\right)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例12（a=-47/16）：y=|x/2-47/16|，顶点 (47/8,0)；左支 y=47/16-x/2 与 y=x^2-x+3 相切于 (1/4,45/16)。
+\newcommand{\FigAbsTouchLeft}{%
+\begin{tikzpicture}[x=.42cm,y=.42cm]
+\draw[mms/axis] (-1.9,0)--(7.3,0) node[right] {$x$};
+\draw[mms/axis] (0,-.4)--(0,7.4) node[above] {$y$};
+\draw[mms/curve,domain=-1.5:1,samples=50] plot (\x,{\x*\x-\x+3});
+\draw[mms/curve,domain=1:6.6,samples=60] plot (\x,{\x+2/\x}) node[above] {$y=f\left(x\right)$};
+\draw[mms/curve2] (-1.8,3.8375)--(5.875,0)--(7,.5625) node[above right] {$y=\left\lvert\frac x2-\frac{47}{16}\right\rvert$};
+\node[below] at (5.6,-.1) {$\frac{47}8$};
+\node[mms/point] at (.25,2.8125) {}; \node[below left] at (.25,2.8125) {$\left(\frac14,\frac{45}{16}\right)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例5（教师版解析）：t=-1 时 h(x)=x^2+2x-1，顶点 (-1,-2)，零点 -1-√2≈-2.4142、-1+√2≈0.4142；
+% h(-1)=-2，h(0)=-1，P=[-1,0] 包含于 Q=[-1-√2,-1+√2]，且 Q 含 P 外的点．
+\newcommand{\FigQuadCover}{%
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\draw[mms/axis] (-3,0)--(1.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.3)--(0,1.5) node[above] {$y$};
+\draw[mms/curve,domain=-2.8:.8,samples=60] plot (\x,{\x*\x+2*\x-1}) node[right] {$y=h\left(x\right)$};
+\draw[mms/segment2] (-2.4142,0)--(.4142,0);
+\draw[mms/segment] (-1,-.12)--(0,-.12);
+\node[mms/closed point] at (-1,-.12) {}; \node[mms/closed point] at (0,-.12) {};
+\node[below] at (-.5,-.15) {$P$};
+\node[mms/point] at (-2.4142,0) {}; \node[mms/point] at (.4142,0) {};
+\node[above left] at (-2.4142,0) {$x_1$}; \node[below right] at (.4142,0) {$x_2$};
+\draw[mms/guide] (-1,0)--(-1,-2); \node[mms/point] at (-1,-2) {}; \node[below] at (-1,-2) {$h\left(-1\right)$};
+\node[mms/point] at (0,-1) {}; \node[right] at (0,-1) {$h\left(0\right)$};
+\end{tikzpicture}}
+
+% MMS1 例10（教师版解析）：y=x^3 上 P(1.1,1.331) 与 Q(-1.1,-1.331) 关于原点对称，O、P、Q 共线．
+\newcommand{\FigCubeSymmetric}{%
+\begin{tikzpicture}[x=.75cm,y=.75cm]
+\draw[mms/axis] (-1.8,0)--(1.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.1)--(0,2.2) node[above] {$y$};
+\draw[mms/curve,domain=-1.25:1.25,samples=60] plot (\x,{\x*\x*\x}) node[above] {$y=x^3$};
+\draw[mms/line] (-1.5,-1.815)--(1.5,1.815);
+\node[mms/point] at (1.1,1.331) {}; \node[left] at (1.1,1.331) {$P$};
+\node[mms/point] at (-1.1,-1.331) {}; \node[right] at (-1.1,-1.331) {$Q$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例1（教师版解析）：a 轴上的分界点 -2、1、2。数轴上方的数为 card(A∪B)：
+% a<-2 或 a>2 时为 4；-2<a<1 与 1<a<2 时为 2；分界点 a=-2、1、2 处（橙色）依次为 3、1、2。
+% 上方线段为第（1）问 A∪B=A 的范围 (-2,2]（-2 处空心，2 处实心）。
+\newcommand{\FigCardCount}{%
+\begin{tikzpicture}[x=.95cm,y=.95cm]
+\draw[mms/axis] (-3.8,0)--(3.9,0) node[right] {$a$};
+\foreach \x in {-2,1,2} \draw[mmsMuted,line width=.4pt] (\x,.07)--(\x,-.07) node[below,text=mmsInk] {$\x$};
+\node[above] at (-3,0) {$4$}; \node[above] at (-.5,0) {$2$};
+\node[above] at (1.5,0) {$2$}; \node[above] at (3,0) {$4$};
+\foreach \x/\n in {-2/3,1/1,2/2} {\draw[mms/guide] (\x,0)--(\x,.5); \node[above,text=mmsAccent] at (\x,.45) {$\n$};}
+\draw[mms/segment] (-2,1.15)--(2,1.15);
+\node[mms/open point] at (-2,1.15) {}; \node[mms/closed point] at (2,1.15) {};
+\node[above] at (0,1.15) {$A\cup B=A$};
+\end{tikzpicture}}
+
+% MMS1 例4（教师版解析）：a>1 时 A=(1,+∞)。y=x^2（k=2）、y=1（k=0）、y=1/x（k=-1）都过 (1,1)；
+% k=-1 时 x∈(1,+∞) 的像为 (0,1)，在 y 轴上以橙色线段标出（两端取不到）。
+\newcommand{\FigPowerImage}{%
+\begin{tikzpicture}[x=.85cm,y=.85cm]
+\draw[mms/axis] (-.3,0)--(3.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,3.6) node[above] {$y$};
+\draw[mms/curve,domain=0:1.8,samples=50] plot (\x,{\x*\x}) node[right] {$k=2$};
+\draw[mms/curve] (0,1)--(3.4,1) node[right] {$k=0$};
+\draw[mms/curve2,domain=.3:3.4,samples=60] plot (\x,{1/\x}) node[above] {$k=-1$};
+\draw[mms/guide] (1,0)--(1,1);
+\draw[mms/segment] (1,0)--(3.4,0); \node[mms/open point] at (1,0) {};
+\node[below] at (2.2,0) {$A$};
+\draw[mms/segment2] (0,0)--(0,1);
+\node[mms/open point,draw=mmsAccent] at (0,1) {}; \node[mms/open point,draw=mmsAccent] at (0,0) {};
+\node[left] at (0,.5) {$B$};
+\node[mms/point] at (1,1) {};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例6（教师版解析）：f(b)=log_2 b（b>0），|2b+1|（b≤0），f(0)=1；
+% 折线 y=min{3,3-b}：b≤0 时 y=3，b>0 时 y=3-b。交点 (-2,3)（|2·(-2)+1|=3）与 (2,1)（log_2 2=1=3-2）。
+% b∈[0.4,3.3] 时 log_2 b 由 -1.32 增至 1.72；S=[-2,2] 在 b 轴上标出。
+\newcommand{\FigXuhuiS}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\draw[mms/axis] (-3.3,0)--(3.9,0) node[right] {$b$};
+\draw[mms/axis] (0,-1.6)--(0,4.4) node[above] {$y$};
+\draw[mms/curve2] (-3.1,3)--(0,3)--(3.4,-.4);
+\draw[mms/curve] (-2.4,3.8)--(-.5,0)--(0,1);
+\draw[mms/curve,domain=.4:3.3,samples=60] plot (\x,{ln(\x)/ln(2)});
+\node[mms/closed point] at (0,1) {};
+\draw[mms/guide] (-2,3)--(-2,0); \draw[mms/guide] (2,1)--(2,0);
+\node[mms/point] at (-2,3) {}; \node[mms/point] at (2,1) {};
+\draw[mms/segment] (-2,0)--(2,0);
+\node[mms/closed point] at (-2,0) {}; \node[mms/closed point] at (2,0) {};
+\node[below] at (-2,0) {$-2$}; \node[below] at (2.15,0) {$2$};
+\node[above right] at (.15,3) {$y=\min\left\{3,3-b\right\}$};
+\node[right] at (3.3,1.72) {$y=f\left(b\right)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例7（教师版解析）：条件化为 x_1≥2 时 |x_1-a|≥a/7。
+% 左图 a=7/4：y=|x_1-7/4|，x_1≥2 的部分为实线，最小值 |2-7/4|=1/4=a/7 在 x_1=2 处取到。
+\newcommand{\FigVTouch}{%
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\draw[mms/axis] (-.3,0)--(4.7,0) node[right] {$x_1$};
+\draw[mms/axis] (0,-.3)--(0,2.6) node[above] {$y$};
+\draw[mms/guide] (.2,1.55)--(1.75,0)--(2,.25);
+\draw[mms/curve] (2,.25)--(4.2,2.45);
+\node[above left] at (3.6,1.85) {$y=\left\lvert x_1-a\right\rvert$};
+\draw[mms/curve2] (0,.25)--(4.4,.25) node[above] {$y=\frac a7$};
+\node[mms/point] at (2,.25) {};
+\node[below] at (2,0) {$2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 右图 a=3：y=|x_1-3| 的顶点 (3,0) 在 [2,+∞) 内，最小值 0<a/7=3/7≈0.4286。
+\newcommand{\FigVCross}{%
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\draw[mms/axis] (-.3,0)--(4.7,0) node[right] {$x_1$};
+\draw[mms/axis] (0,-.3)--(0,2.6) node[above] {$y$};
+\draw[mms/guide] (.6,2.4)--(2,1);
+\draw[mms/curve] (2,1)--(3,0)--(4.4,1.4);
+\draw[mms/curve2] (0,.4286)--(4.4,.4286);
+\node[above right] at (0,.4286) {$y=\frac a7$};
+\draw[mms/guide] (2,0)--(2,1);
+\node[mms/point] at (3,0) {};
+\node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例8（教师版解析）：g(x)=2^{-|x-a|}，x<2；浅色带为 F=(0,1/8]。
+% 函数值在 (0,1] 内而横坐标跨度约 8，等单位时 F 的宽度不足 1mm，无法辨认，故纵轴单位取横轴单位的 4 倍。
+% 左图 a=3：g(x)=2^{x-3} 在 (-∞,2) 上严格增，x=2 处的值 2^{2-a}=1/2 取不到；F⊆(0,1/2)。
+\newcommand{\FigUniqueInc}{%
+\begin{tikzpicture}[x=.5cm,y=2cm]
+\fill[mmsSoft] (-5,0) rectangle (2.4,.125);
+\draw[mms/axis] (-5.4,0)--(3,0) node[right] {$x$};
+\draw[mms/axis] (0,-.08)--(0,1.2) node[above] {$y$};
+\draw[mms/curve,domain=-5:2,samples=60] plot (\x,{pow(2,\x-3)});
+\draw[mms/guide] (0,.5)--(2,.5); \draw[mms/guide] (2,0)--(2,.5);
+\draw[mms/guide] (-5,.125)--(2.4,.125);
+\node[mms/open point] at (2,.5) {};
+\node[left] at (0,.5) {$2^{2-a}$};
+\node[above right] at (2.4,.125) {$\frac18$};
+\node[below] at (2,0) {$2$};
+\end{tikzpicture}}
+
+% 右图 a=-1：g(x)=2^{-|x+1|}，峰值 (-1,1)；左支经过 (-4,1/8)，右支在 x=2 处的值 2^{-3}=1/8 取不到。
+\newcommand{\FigUniqueTwo}{%
+\begin{tikzpicture}[x=.5cm,y=2cm]
+\fill[mmsSoft] (-5,0) rectangle (2.4,.125);
+\draw[mms/axis] (-5.4,0)--(3,0) node[right] {$x$};
+\draw[mms/axis] (0,-.08)--(0,1.2) node[above] {$y$};
+\draw[mms/curve,domain=-5:-1,samples=50] plot (\x,{pow(2,\x+1)});
+\draw[mms/curve,domain=-1:2,samples=50] plot (\x,{pow(2,-\x-1)});
+\draw[mms/guide] (-5,.125)--(2.4,.125);
+\draw[mms/guide] (-1,0)--(-1,1);
+\node[mms/point] at (-4,.125) {};
+\node[mms/open point] at (2,.125) {};
+\node[above right] at (2.4,.125) {$\frac18$};
+\node[below] at (-1,0) {$-1$}; \node[below] at (2,0) {$2$};
+\end{tikzpicture}}
+
+% MMS2 例2（教师版解析）：a=3 时 M=[-3,3]（两端实心），N=(-a,a)=(-3,3)（两端空心）；
+% 端点 ±3 属于 M 而不属于 N，故 M⊄N。
+\newcommand{\FigSinNEdge}{%
+\begin{tikzpicture}[x=.6cm,y=.6cm]
+\draw[mms/axis] (-4.4,0)--(4.6,0) node[right] {$x$};
+\foreach \x in {-3,0,3} \draw[mmsMuted,line width=.4pt] (\x,.1)--(\x,-.1) node[below,text=mmsInk] {$\x$};
+\draw[mms/guide] (-3,1.35)--(-3,0); \draw[mms/guide] (3,1.35)--(3,0);
+\draw[mms/segment] (-3,1.1)--(3,1.1);
+\node[mms/closed point] at (-3,1.1) {}; \node[mms/closed point] at (3,1.1) {};
+\node[left] at (-3.4,1.1) {$M$};
+\draw[mms/segment2] (-3,.55)--(3,.55);
+\node[mms/open point,draw=mmsAccent] at (-3,.55) {}; \node[mms/open point,draw=mmsAccent] at (3,.55) {};
+\node[left] at (-3.4,.55) {$N$};
+\end{tikzpicture}}
+
+% MMS2 例4（教师版解析）：A=[-2,5]，B=[m+1,2m-1)。左图 m=3：B=[4,5)⊆A（右端点 5∉B）。
+\newcommand{\FigHalfOpenIn}{%
+\begin{tikzpicture}[x=.5cm,y=.5cm]
+\draw[mms/axis] (-3.2,0)--(8,0) node[right] {$x$};
+\foreach \x in {-2,4,5} \draw[mmsMuted,line width=.4pt] (\x,.1)--(\x,-.1) node[below,text=mmsInk] {$\x$};
+\draw[mms/guide] (5,1.35)--(5,0);
+\draw[mms/segment] (-2,1.1)--(5,1.1);
+\node[mms/closed point] at (-2,1.1) {}; \node[mms/closed point] at (5,1.1) {};
+\node[left] at (-2.4,1.1) {$A$};
+\draw[mms/segment2] (4,.55)--(5,.55);
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (4,.55) {}; \node[mms/open point,draw=mmsAccent] at (5,.55) {};
+\node[left] at (-2.4,.55) {$B$};
+\end{tikzpicture}}
+
+% 右图 m=4：B=[5,7)，左端点 5 同属 A、B，A∩B={5}。
+\newcommand{\FigHalfOpenTouch}{%
+\begin{tikzpicture}[x=.5cm,y=.5cm]
+\draw[mms/axis] (-3.2,0)--(8,0) node[right] {$x$};
+\foreach \x in {-2,5,7} \draw[mmsMuted,line width=.4pt] (\x,.1)--(\x,-.1) node[below,text=mmsInk] {$\x$};
+\draw[mms/guide] (5,1.35)--(5,0);
+\draw[mms/segment] (-2,1.1)--(5,1.1);
+\node[mms/closed point] at (-2,1.1) {}; \node[mms/closed point] at (5,1.1) {};
+\node[left] at (-2.4,1.1) {$A$};
+\draw[mms/segment2] (5,.55)--(7,.55);
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (5,.55) {}; \node[mms/open point,draw=mmsAccent] at (7,.55) {};
+\node[left] at (-2.4,.55) {$B$};
+\end{tikzpicture}}
+
+% MMS2 例6（教师版解析）：y=2^x（严格增）与 y=2-log_2 x（严格减）交于 (1,2)；
+% x=2.3 时 2^x≈4.92；x=0.2 时 2-log_2 x≈4.32，x=2.6 时≈0.62。α 的解集 (0,1] 标在 x 轴上。
+\newcommand{\FigExpLogCross}{%
+\begin{tikzpicture}[x=.7cm,y=.7cm]
+\draw[mms/axis] (-.3,0)--(3.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,5.3) node[above] {$y$};
+\draw[mms/curve,domain=0:2.3,samples=60] plot (\x,{pow(2,\x)}) node[right] {$y=2^x$};
+\draw[mms/curve2,domain=.2:2.6,samples=60] plot (\x,{2-ln(\x)/ln(2)}) node[right] {$y=2-\log_2x$};
+\draw[mms/guide] (1,0)--(1,2)--(0,2);
+\node[mms/point] at (1,2) {};
+\draw[mms/segment] (0,0)--(1,0);
+\node[mms/open point] at (0,0) {}; \node[mms/closed point] at (1,0) {};
+\node[below] at (1,0) {$1$}; \node[left] at (0,2) {$2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例7（2023学年上海中学高三期中·T17，教师版解析）：m=-4 时 A=(-∞,-13)∪(4,+∞)，B=(-∞,2)∪[4,+∞)；
+% 横轴单位 .26cm，画出 [-15,6]；4 为 A 的开端点、B 的闭端点，A⊆B。
+\newcommand{\FigCondCover}{%
+\begin{tikzpicture}[x=.26cm,y=.55cm]
+\draw[mms/axis] (-15.5,0)--(7.5,0) node[right] {$x$};
+\foreach \x in {-13,2,4} \draw[mmsMuted,line width=.4pt] (\x,.1)--(\x,-.1) node[below,text=mmsInk] {$\x$};
+\draw[mms/guide] (4,1.35)--(4,0);
+\draw[mms/segment] (-15,1.1)--(2,1.1); \draw[mms/segment] (4,1.1)--(7,1.1);
+\node[mms/open point] at (2,1.1) {}; \node[mms/closed point] at (4,1.1) {};
+\node[left] at (-15.4,1.1) {$B$};
+\draw[mms/segment2] (-15,.55)--(-13,.55); \draw[mms/segment2] (4,.55)--(7,.55);
+\node[mms/open point,draw=mmsAccent] at (-13,.55) {}; \node[mms/open point,draw=mmsAccent] at (4,.55) {};
+\node[left] at (-15.4,.55) {$A$};
+\end{tikzpicture}}
+
+% MMS2 例8（2）（教师版解析）：a=1/2 时浅色带 a-1/2≤y≤a+1/2 即 0≤y≤1；
+% y=x^2（0≤x≤1）的值域为 [0,1]，端点 (0,0)、(1,1) 在带的边界上。
+\newcommand{\FigSquareBand}{%
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+\fill[mmsSoft] (0,0) rectangle (1.3,1);
+\draw[mms/axis] (-.2,0)--(1.5,0) node[right] {$x$};
+\draw[mms/axis] (0,-.2)--(0,1.35) node[above] {$y$};
+\draw[mms/guide] (0,1)--(1.3,1) node[right] {$y=a+\frac12$};
+\draw[mms/curve,domain=0:1,samples=40] plot (\x,{\x*\x});
+\draw[mms/guide] (1,0)--(1,1);
+\node[mms/point] at (0,0) {}; \node[mms/point] at (1,1) {};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below left] at (-.02,0) {$y=a-\frac12$};
+\end{tikzpicture}}
+
+% MMS2 例10（教师版解析）：u(x)=|x-2|+|x-3|：x<2 时 5-2x，2≤x≤3 时 1，x>3 时 2x-5；
+% 折点 (2,1)、(3,1)；x=0.9 与 x=4.1 时 u=3.2。
+\newcommand{\FigAbsSumFlat}{%
+\begin{tikzpicture}[x=.6cm,y=.6cm]
+\draw[mms/axis] (-.3,0)--(5.3,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,3.7) node[above] {$y$};
+\draw[mms/curve] (.9,3.2)--(2,1)--(3,1)--(4.1,3.2) node[right] {$y=u\left(x\right)$};
+\draw[mms/guide] (0,1)--(2,1); \draw[mms/guide] (2,0)--(2,1); \draw[mms/guide] (3,0)--(3,1);
+\node[mms/point] at (2,1) {}; \node[mms/point] at (3,1) {};
+\node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$}; \node[left] at (0,1) {$1$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例13（2024松江一模·T10，教师版解析）：m=8 时 F=[m-7,m+9]=[1,17]，G=[1,2]；左端点重合。
+% 横轴单位 .3cm，画出 [0,18]。
+\newcommand{\FigLineBand}{%
+\begin{tikzpicture}[x=.3cm,y=.55cm]
+\draw[mms/axis] (-.6,0)--(19,0) node[right] {$y$};
+\draw[mmsMuted,line width=.4pt] (1,.1)--(1,-.1) node[below left=-1pt,text=mmsInk] {$1$};
+\draw[mmsMuted,line width=.4pt] (2,.1)--(2,-.1) node[below right=-1pt,text=mmsInk] {$2$};
+\draw[mmsMuted,line width=.4pt] (17,.1)--(17,-.1) node[below,text=mmsInk] {$17$};
+\draw[mms/guide] (1,1.35)--(1,0);
+\draw[mms/segment] (1,1.1)--(17,1.1);
+\node[mms/closed point] at (1,1.1) {}; \node[mms/closed point] at (17,1.1) {};
+\node[right] at (17.3,1.1) {$F$};
+\draw[mms/segment2] (1,.55)--(2,.55);
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (1,.55) {}; \node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (2,.55) {};
+\node[right] at (2.4,.55) {$G$};
+\end{tikzpicture}}
+
+% ------------------------------------------------------------------ MMS1 新增图（2026-11-10 去重）
+% 2025长宁二模·T12（MMS1 例8，2026-11-10 由第五课移入）：g 为奇函数，x∈(0,1] 时 g=q(x)=x^2-mx-m+5，x∈[-1,0) 时 g=-q(-x)，g(0)=0。
+% m=2.5：q(0+)=2.5（取不到），q(1)=1，q 在 (0,1] 上递减；G={0}∪[1,2.5)∪(-2.5,-1]。
+\newcommand{\FigMSoneOddGapFail}{%
+\begin{tikzpicture}[x=0.56cm,y=0.56cm]
+\draw[mms/axis] (-1.5,0)--(1.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.9)--(0,3.0) node[above] {$y$};
+\draw[mms/curve,domain=0.002:1,samples=40] plot (\x,{\x*\x-2.5*\x+2.5});
+\draw[mms/curve,domain=-1:-0.002,samples=40] plot (\x,{-(\x*\x+2.5*\x+2.5)});
+\draw[mms/segment2] (0,1)--(0,2.5); \draw[mms/segment2] (0,-1)--(0,-2.5);
+\node[mms/open point] at (0,2.5) {}; \node[mms/open point] at (0,-2.5) {};
+\node[mms/point] at (1,1) {}; \node[mms/point] at (-1,-1) {}; \node[mms/point] at (0,0) {};
+\draw[mms/guide] (0,1)--(1,1) (0,-1)--(-1,-1);
+\node[left] at (0,1) {$1$}; \node[right] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[above] at (-1,0) {$-1$};
+\end{tikzpicture}}
+
+% m=4：q=x^2-4x+1，q(0+)=1（取不到），q(1)=-2；x∈[-1,0) 时 g=-(x^2+4x+1)，g(0-)=-1（取不到），g(-1)=2。
+% G={0}∪[-2,1)∪(-1,2]=[-2,2]。
+\newcommand{\FigMSoneOddGapOK}{%
+\begin{tikzpicture}[x=0.56cm,y=0.56cm]
+\draw[mms/axis] (-1.5,0)--(1.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.9)--(0,3.0) node[above] {$y$};
+\draw[mms/curve,domain=0.002:1,samples=40] plot (\x,{\x*\x-4*\x+1});
+\draw[mms/curve,domain=-1:-0.002,samples=40] plot (\x,{-(\x*\x+4*\x+1)});
+\draw[mms/segment2] (0,-2)--(0,2);
+\node[mms/open point] at (0.002,1) {}; \node[mms/open point] at (-0.002,-1) {};
+\node[mms/point] at (1,-2) {}; \node[mms/point] at (-1,2) {}; \node[mms/point] at (0,0) {};
+\draw[mms/guide] (0,-2)--(1,-2) (0,2)--(-1,2);
+\node[left] at (0,-2) {$-2$}; \node[right] at (0,2) {$2$};
+\node[above] at (1,0) {$1$}; \node[below] at (-1,0) {$-1$};
+\end{tikzpicture}}

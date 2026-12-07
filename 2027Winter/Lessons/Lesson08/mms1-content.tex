@@ -1,0 +1,1108 @@
+% 第八课 不动点与迭代（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms1.md，验算见 checks/verify_mms1.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 题干之后的【方法】（approach）只在教师版显示。
+
+\maketitle
+
+\begin{preface}{\PrefaceFigEight}{$f\!\left(x\right)=\sqrt{2+x}$，$x_1=0$ 时的蛛网图：$\left\{x_n\right\}$ 严格递增，趋于不动点 $2$}
+由递推关系 $x_{n+1}=f\!\left(x_n\right)$ 给出的数列，通项一般无法求出，但它的单调性与收敛性可以由函数 $f\!\left(x\right)$ 的性质确定．在同一坐标系中作 $y=f\!\left(x\right)$ 的图像与直线 $y=x$，按迭代规则作出折线（蛛网图），可以先判断数列的变化趋势，再用数学归纳法与单调有界定理加以证明．若数列收敛于 $L$ 且 $f\!\left(x\right)$ 在 $L$ 处连续，则 $L$ 是 $f\!\left(x\right)$ 的不动点．
+
+压缩映射的不动点定理由波兰数学家巴拿赫于 1922 年给出，它同时给出了不动点的存在性、唯一性与迭代的误差估计．本课依次讨论不动点与稳定点、蛛网图与单调迭代、压缩与收敛速度、不动点与通项．
+\end{preface}
+
+\section{不动点与稳定点}
+
+设函数 $f\left(x\right)$ 的定义域为 $D$．若 $x_0\in D$ 且 $f\left(x_0\right)=x_0$，则称 $x_0$ 为 $f\left(x\right)$ 的\term{不动点}；若 $x_0\in D$，$f\left(x_0\right)\in D$ 且 $f\left(f\left(x_0\right)\right)=x_0$，则称 $x_0$ 为 $f\left(x\right)$ 的\term{稳定点}．
+
+\begin{conclusion}[不动点与稳定点]\label{c8:fix}
+\begin{points}
+\item $x_0$ 是 $f\left(x\right)$ 的不动点，当且仅当点 $\left(x_0,x_0\right)$ 是 $y=f\left(x\right)$ 的图像与直线 $y=x$ 的公共点．不动点都是稳定点．
+\item 若 $x_0$ 是稳定点而不是不动点，记 $x_1=f\left(x_0\right)$，则 $x_1\neq x_0$，$f\left(x_1\right)=x_0$，$x_1$ 也是稳定点；点 $\left(x_0,x_1\right)$ 与 $\left(x_1,x_0\right)$ 都在 $y=f\left(x\right)$ 的图像上，且关于直线 $y=x$ 对称．
+\item 若 $f\left(x\right)$ 在 $D$ 上严格增，则 $f\left(x\right)$ 的稳定点都是不动点，方程 $f\left(f\left(x\right)\right)=x$ 与 $f\left(x\right)=x$ 的解集相同．
+\item 若 $f\left(x\right)$ 是多项式，则多项式 $f\left(f\left(x\right)\right)-x$ 能被 $f\left(x\right)-x$ 整除．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[值域为自身的单调函数]\label{c8:closed}
+设 $f\left(x\right)$ 在 $\left[a,b\right]$ 上单调，且 $\left\{f\left(x\right)\mid x\in\left[a,b\right]\right\}=\left[a,b\right]$．若 $f\left(x\right)$ 在 $\left[a,b\right]$ 上严格增，则 $f\left(a\right)=a$，$f\left(b\right)=b$；若 $f\left(x\right)$ 在 $\left[a,b\right]$ 上严格减，则 $f\left(a\right)=b$，$f\left(b\right)=a$．
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c8:fix}（3）}用反证法．
+
+设 $x_0$ 是稳定点．
+
+若 $f\left(x_0\right)>x_0$，由 $f\left(x_0\right)\in D$ 及 $f\left(x\right)$ 严格增，得 $f\left(f\left(x_0\right)\right)>f\left(x_0\right)>x_0$，与 $f\left(f\left(x_0\right)\right)=x_0$ 矛盾．
+
+若 $f\left(x_0\right)<x_0$，不等号全部反向，同样得到矛盾．
+
+所以 $f\left(x_0\right)=x_0$．
+
+\mbox{结论~\ref{c8:fix}（4）}：记 $u=f\left(x\right)$，则 $f\left(f\left(x\right)\right)-x=\left[f\left(u\right)-f\left(x\right)\right]+\left[f\left(x\right)-x\right]$．
+
+对每个正整数 $k$，$u^k-x^k$ 含因式 $u-x$，故 $f\left(u\right)-f\left(x\right)$ 含因式 $u-x=f\left(x\right)-x$，右边两项都能被 $f\left(x\right)-x$ 整除．
+
+结论~\ref{c8:closed}：$f\left(x\right)$ 严格增时，它在 $\left[a,b\right]$ 上的最小值为 $f\left(a\right)$，最大值为 $f\left(b\right)$；值域为 $\left[a,b\right]$，故 $f\left(a\right)=a$，$f\left(b\right)=b$．
+
+$f\left(x\right)$ 严格减时，最小值为 $f\left(b\right)$，最大值为 $f\left(a\right)$，故 $f\left(b\right)=a$，$f\left(a\right)=b$，即端点 $a$、$b$ 是一对稳定点．
+\end{derivation}
+
+\begin{explanation}
+$f\left(x\right)$ 严格增时，由\mbox{结论~\ref{c8:fix}（3）}，条件 $f\left(f\left(x_0\right)\right)=x_0$ 化为 $f\left(x_0\right)=x_0$，二重复合化为一重，再分离参数（例~1 化为 $a=\mathrm e^{y_0}+y_0-y_0^2$）．
+
+$f\left(x\right)$ 是不单调的多项式时，不必展开四次式求根：$f\left(f\left(x\right)\right)-x$ 除以 $f\left(x\right)-x$，商式的实根给出成对的稳定点（例~2 中商式为 $x^2-x+1-a$，两根 $u$、$v$ 满足 $f\left(u\right)=v$）．
+
+数不同实根的个数时，须先求两个因式的公共根：两个二次式相减得一次方程，解出公共根再代回求参数（例~2 中公共根为 $\dfrac12$，对应 $a=\dfrac34$）；只按两个判别式计数，会在这一参数值处多算一个根．
+\end{explanation}
+
+\begin{attention}
+仅当 $f\left(x\right)$ 严格增时，才能由 $f\left(f\left(x_0\right)\right)=x_0$ 推出 $f\left(x_0\right)=x_0$．
+
+$f\left(x\right)=-x$ 在 $\R$ 上严格减，每个实数都是它的稳定点，而不动点只有 $0$．
+
+同一原因，严格减函数与其反函数的图像的公共点可以不在直线 $y=x$ 上：$y=\left(\dfrac1{16}\right)^x$ 与 $y=\log_{\frac1{16}}x$ 的图像都过 $\left(\dfrac12,\dfrac14\right)$ 与 $\left(\dfrac14,\dfrac12\right)$，这是\mbox{结论~\ref{c8:fix}（2）}中的一对稳定点．
+
+$x_0$ 的范围须同时由 $x_0\in D$、$f\left(x_0\right)\in D$ 与函数值的符号确定：例~1 中 $f\left(x\right)$ 是算术平方根，$y_0=f\left(y_0\right)\geq0$，范围由 $\left[-2,2\right]$ 缩为 $\left[0,2\right]$．
+\end{attention}
+
+\importance{3}
+% 题源ID：L08-MMS1-E01；类别：改编；精确路径：`2027Winter/references/2013四川卷（理）.pdf`（网址 https://gaokao-math.pages.dev/普通高考/2013/2013四川理.pdf，非官方排版，第1页；与原卷照片 https://img.eol.cn/html/g/2013gkst/sc/sxl2.jpg 对照）；题号：理T10；范围：曲线 y=sin x 改为 y=2sin x，四选一改为填空，答案由 [1,e] 变为 [1,e^2-2]，须在 [0,2] 上判断 h(y)=e^y+y-y^2 的单调性；其余条件不变．
+\begin{example}[2013四川卷（理）·T10改编][40mm]
+设函数 $f\left(x\right)=\sqrt{\mathrm e^x+x-a}$（$a\in\R$，$\mathrm e$ 为自然对数的底数）．若曲线 $y=2\sin x$ 上存在点 $\left(x_0,y_0\right)$，使得 $f\left(f\left(y_0\right)\right)=y_0$，则 $a$ 的取值范围是\blank{$\left[1,\mathrm e^2-2\right]$}．
+\end{example}
+
+\begin{approach}
+$f\left(x\right)$ 严格增，$f\left(f\left(y_0\right)\right)=y_0$ 化为 $f\left(y_0\right)=y_0$；分离参数后求 $h\left(y\right)=\mathrm e^y+y-y^2$ 的值域，$y_0$ 的范围由 $y_0=f\left(y_0\right)\geq0$ 缩为 $\left[0,2\right]$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件是二重复合 $f\left(f\left(y_0\right)\right)=y_0$，且 $y_0=2\sin x_0\in\left[-2,2\right]$；$f\left(x\right)=\sqrt{\mathrm e^x+x-a}$ 在定义域上严格增．
+\xtry 两次平方去掉根号，解方程求 $a$．
+\xstuck 得到 $\mathrm e^{f\left(y_0\right)}+f\left(y_0\right)-a=y_0^2$，$f\left(y_0\right)$ 本身含根号与指数，嵌套的方程无法分离 $a$．
+\xturn 增函数的稳定点都是不动点（\mbox{结论~\ref{c8:fix}（3）}），二重复合化为一重：$f\left(y_0\right)=y_0$．
+\xpath \map{$f\left(y_0\right)=y_0$\so$a=\mathrm e^{y_0}+y_0-y_0^2$\so{}右边在 $\left[0,2\right]$ 上严格增}
+\xcheck $y_0$ 的范围还受 $y_0=f\left(y_0\right)\geq0$ 限制，为 $\left[0,2\right]$；遗漏时误得 $\left[\mathrm e^{-2}-6,\mathrm e^2-2\right]$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $D=\left\{x\mid\mathrm e^x+x-a\geq0\right\}$ 为 $f\left(x\right)$ 的定义域．
+
+由指数函数与一次函数的单调性，$\mathrm e^x+x-a$ 在 $\R$ 上严格增，故 $f\left(x\right)$ 在 $D$ 上严格增．
+
+由 $f\left(f\left(y_0\right)\right)=y_0$ 知 $y_0\in D$，$f\left(y_0\right)\in D$．
+
+由\mbox{结论~\ref{c8:fix}（3）}，$f\left(y_0\right)=y_0$．
+
+于是 $y_0=f\left(y_0\right)\geq0$；又 $y_0=2\sin x_0\leq2$，故 $y_0\in\left[0,2\right]$．
+
+$y_0\geq0$ 时，$f\left(y_0\right)=y_0$ 等价于 $\mathrm e^{y_0}+y_0-a=y_0^2$，即
+$$
+a=\mathrm e^{y_0}+y_0-y_0^2 .
+$$
+
+记 $h\left(y\right)=\mathrm e^y+y-y^2$，$y\in\left[0,2\right]$，则 $h'\left(y\right)=\mathrm e^y+1-2y$．
+
+由切线不等式 $\mathrm e^y\geq1+y$，得 $h'\left(y\right)\geq2-y$，故 $0\leq y<2$ 时 $h'\left(y\right)>0$．
+
+所以 $h\left(y\right)$ 在 $\left[0,2\right]$ 上严格增，值域为 $\left[h\left(0\right),h\left(2\right)\right]=\left[1,\mathrm e^2-2\right]$．
+
+反之，若 $a\in\left[1,\mathrm e^2-2\right]$，取 $y_0\in\left[0,2\right]$ 使 $h\left(y_0\right)=a$，则 $\mathrm e^{y_0}+y_0-a=y_0^2\geq0$，$f\left(y_0\right)=y_0$，从而 $f\left(f\left(y_0\right)\right)=y_0$；再取 $x_0$ 使 $2\sin x_0=y_0$，点 $\left(x_0,y_0\right)$ 满足要求．
+
+\result{所以 $a$ 的取值范围是 $\left[1,\mathrm e^2-2\right]$．}
+\end{solution}
+
+\begin{remark}
+$y_0$ 的范围由两个条件共同确定：曲线 $y=2\sin x$ 给出 $y_0\in\left[-2,2\right]$，算术平方根非负给出 $y_0\geq0$．
+
+遗漏后者，会在 $\left[-2,2\right]$ 上求 $h\left(y\right)$ 的值域，误得 $\left[\mathrm e^{-2}-6,\mathrm e^2-2\right]$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L08-MMS1-E02；类别：原创；精确路径：—；题号：—；范围：二次函数的稳定点，由 f(x)-x 整除 f(f(x))-x 分解四次式；两个因式有公共根的临界值 a=3/4；a<-1/4 时方程无实根，条件为空真．
+\begin{example}[][75mm]
+设 $a\in\R$，$f\left(x\right)=a-x^2$．
+\begin{parts}
+\item 若方程 $f\left(f\left(x\right)\right)=x$ 的每一个实数根都是 $f\left(x\right)$ 的不动点，求 $a$ 的取值范围；
+\item 证明：方程 $f\left(f\left(x\right)\right)=x$ 有四个不同的实数根的充要条件是 $a>\dfrac34$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+$f\left(f\left(x\right)\right)-x$ 除以 $f\left(x\right)-x$ 得商式 $x^2-x+1-a$；（1）化为商式的实根都是不动点；（2）计数前先求两个因式的公共根．
+\end{approach}
+
+\begin{thinkmap}
+\map{（1）\goal{目标：$a$ 的范围}\from{}$q\left(x\right)$ 的实根都是 $p\left(x\right)$ 的根\from\paths{\ok{$f\left(x\right)-x$ 整除 $f\left(f\left(x\right)\right)-x$}\so$-p\left(x\right)q\left(x\right)$\\[2pt]\no{求解四次方程}{含参四次方程无法求根}}}
+
+\map{\casesplit{$q\left(x\right)$ 的判别式 $4a-3$ 的符号}{\when{$a<\frac34$}{$q$ 无实根，成立}\\\when{$a=\frac34$}{$q$ 的根 $\frac12$ 也是 $p$ 的根，成立}\\\when{$a>\frac34$}{$q$ 的两根都不是 $p$ 的根，不成立}}}
+\end{thinkmap}
+
+\begin{solution}
+由\mbox{结论~\ref{c8:fix}（4）}，$f\left(f\left(x\right)\right)-x$ 能被 $f\left(x\right)-x=-\left(x^2+x-a\right)$ 整除．
+
+作多项式除法，得
+$$
+f\left(f\left(x\right)\right)-x=a-\left(a-x^2\right)^2-x=-\left(x^2+x-a\right)\left(x^2-x+1-a\right) .
+$$
+
+记 $p\left(x\right)=x^2+x-a$，$q\left(x\right)=x^2-x+1-a$，判别式分别为 $\Delta_1=1+4a$，$\Delta_2=4a-3$．
+
+$f\left(x\right)$ 的不动点是 $p\left(x\right)$ 的实数根．
+
+若 $x$ 同时是 $p\left(x\right)$ 与 $q\left(x\right)$ 的根，两式相减得 $2x-1=0$，$x=\dfrac12$，代入 $p\left(x\right)=0$ 得 $a=\dfrac34$．
+
+故 $a\neq\dfrac34$ 时两个因式没有公共根．
+\begin{parts}
+\item 条件等价于：$q\left(x\right)$ 的每一个实数根都是 $p\left(x\right)$ 的根．
+
+\begin{branches}
+\item[$a<\dfrac34$ 时：]$\Delta_2<0$，$q\left(x\right)$ 没有实数根，条件成立；其中 $a<-\dfrac14$ 时方程 $f\left(f\left(x\right)\right)=x$ 没有实数根，条件也成立．
+\item[$a=\dfrac34$ 时：]$q\left(x\right)=\left(x-\dfrac12\right)^2$，唯一的根 $\dfrac12$ 满足 $p\left(\dfrac12\right)=0$，条件成立．
+\item[$a>\dfrac34$ 时：]$q\left(x\right)$ 有两个不同的实数根，它们都不是 $p\left(x\right)$ 的根，条件不成立．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left(-\infty,\dfrac34\right]$．}
+\item 充分性．
+
+$a>\dfrac34$ 时 $\Delta_1>0$，$\Delta_2>0$，$p\left(x\right)$、$q\left(x\right)$ 各有两个不同的实数根，且没有公共根，故方程有四个不同的实数根．
+
+必要性．
+
+方程的实数根都是 $p\left(x\right)$ 或 $q\left(x\right)$ 的根．
+
+若 $a<\dfrac34$，则 $q\left(x\right)$ 没有实数根，方程至多有两个实数根；若 $a=\dfrac34$，则方程的实数根为 $-\dfrac32$ 与 $\dfrac12$，只有两个．
+
+所以方程有四个不同的实数根时，$a>\dfrac34$．
+
+\result{所以方程 $f\left(f\left(x\right)\right)=x$ 有四个不同的实数根的充要条件是 $a>\dfrac34$．}
+
+\centerfigure{\FigAParabolaMirror}{$a=1$：$y=1-x^2$ 与 $x=1-y^2$ 有四个公共点，$\left(0,1\right)$、$\left(1,0\right)$ 是一对稳定点}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$a>\dfrac34$ 时，设 $q\left(x\right)$ 的两根为 $u$、$v$，则 $u+v=1$；由 $u^2=u-1+a$ 得 $f\left(u\right)=a-u^2=1-u=v$，交换 $u$、$v$ 得 $f\left(v\right)=u$．
+
+这是\mbox{结论~\ref{c8:fix}（2）}中关于直线 $y=x$ 对称的一对点．
+
+只按两个判别式的符号计数而不检验公共根，会将 $a=\dfrac34$ 误判为有三个不同的实数根．
+\end{remark}
+
+\section{蛛网图与单调迭代}
+
+设区间 $I$ 满足 $\left\{f\left(x\right)\mid x\in I\right\}\subseteq I$，$x_1\in I$．由 $x_{n+1}=f\left(x_n\right)$（$n\in\N^*$）得到的数列 $\left\{x_n\right\}$ 的各项都属于 $I$．
+
+\begin{conclusion}[蛛网图]\label{c8:cobweb}
+在同一坐标系中作 $y=f\left(x\right)$ 的图像与直线 $y=x$．由点 $\left(x_n,x_n\right)$ 作与 $y$ 轴平行的直线，交图像于点 $\left(x_n,x_{n+1}\right)$；再由该点作与 $x$ 轴平行的直线，交直线 $y=x$ 于点 $\left(x_{n+1},x_{n+1}\right)$．依次重复，所得折线称为迭代的\term{蛛网图}，折线在直线 $y=x$ 上的转折点的横坐标依次为 $x_1,x_2,x_3,\cdots$．
+\end{conclusion}
+
+\figurepair{\FigALogCobweb}{\label{f8:log}$f\left(x\right)=\ln x+2$ 严格增：$x_1=1$ 时 $\left\{x_n\right\}$ 严格增且趋于不动点 $\alpha$}{\FigAExpCobweb}{$f\left(x\right)=\mathrm e^{-x}$ 严格减：$x_1=0$ 时 $x_n$ 在不动点 $\alpha$ 两侧交替}
+
+\begin{conclusion}[单调函数的迭代]\label{c8:mono}
+设区间 $I$ 满足 $\left\{f\left(x\right)\mid x\in I\right\}\subseteq I$，$x_1\in I$，$x_{n+1}=f\left(x_n\right)$（$n\in\N^*$），$\alpha\in I$ 是 $f\left(x\right)$ 的不动点．
+\begin{points}
+\item 若 $f\left(x\right)$ 在 $I$ 上严格增，则 $x_2>x_1$ 时 $\left\{x_n\right\}$ 严格增，$x_2<x_1$ 时 $\left\{x_n\right\}$ 严格减；$x_1<\alpha$ 时各项都小于 $\alpha$，$x_1>\alpha$ 时各项都大于 $\alpha$．
+\item 若 $f\left(x\right)$ 在 $I$ 上严格减，则 $x_3>x_1$ 时 $\left\{x_{2n-1}\right\}$ 严格增、$\left\{x_{2n}\right\}$ 严格减，$x_3<x_1$ 时 $\left\{x_{2n-1}\right\}$ 严格减、$\left\{x_{2n}\right\}$ 严格增；对一切 $n$，$x_n<\alpha$ 当且仅当 $x_{n+1}>\alpha$．
+\item 单调有界数列必有极限（第五课单调有界定理）．若 $\lim\limits_{n\to\infty}x_n=L\in I$，且 $f\left(x\right)$ 在 $L$ 处连续，则 $f\left(L\right)=L$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c8:mono}（1）}：$x_{n+2}-x_{n+1}=f\left(x_{n+1}\right)-f\left(x_n\right)$，由 $f\left(x\right)$ 严格增，它与 $x_{n+1}-x_n$ 同号，对 $n$ 用数学归纳法．
+
+由 $x_n<\alpha$ 及 $f\left(x\right)$ 严格增，得 $x_{n+1}=f\left(x_n\right)<f\left(\alpha\right)=\alpha$，故各项位于 $\alpha$ 的同侧．
+
+\mbox{结论~\ref{c8:mono}（2）}：两个严格减函数的复合是严格增函数，$x_{n+2}=f\left(f\left(x_n\right)\right)$，对奇数项与偶数项分别应用（1）．
+
+由 $x_3>x_1$ 及 $f\left(x\right)$ 严格减，得 $x_4=f\left(x_3\right)<f\left(x_1\right)=x_2$，故两个子列的单调性相反．
+
+由 $x_n<\alpha$ 得 $x_{n+1}>f\left(\alpha\right)=\alpha$；由 $x_n\geq\alpha$ 得 $x_{n+1}\leq\alpha$．
+
+\mbox{结论~\ref{c8:mono}（3）}：在 $x_{n+1}=f\left(x_n\right)$ 两边取极限，左边趋于 $L$；由连续函数的数列刻画（第六课），右边趋于 $f\left(L\right)$．
+
+由极限的唯一性，$f\left(L\right)=L$．
+\end{derivation}
+
+\begin{explanation}
+增函数的迭代只须比较 $x_2$ 与 $x_1$ 定单调方向，有界性以不动点为界：例~3 中 $a_n<1$，例~7 中 $x_n<\alpha<y_n$，例~10 中 $a_n<q$，都由“$x_n<\alpha\Rightarrow f\left(x_n\right)<f\left(\alpha\right)=\alpha$”归纳得到．
+
+区间 $I$ 取从 $x_1$ 到数列移动方向上最近的不动点：例~10 中取 $\left[1,q\right)$，在其上验证 $f\left(\left[1,q\right)\right)\subseteq\left[1,q\right)$，各项有定义与有界性同时得到．
+
+有多个不动点时，极限由 $I$ 确定（例~10 中 $L\geq1>p$，故 $L=q$）．
+
+蛛网图用于判断单调方向与极限，证明时须写出相应的归纳推理．
+
+条件要求不等式对一切 $n$ 成立时，界由极限（不动点）确定，验证前几项只得到必要条件：例~10 中 $c=\dfrac{18}5$ 时 $a_2<3$，而 $a_3>3$．
+\end{explanation}
+
+\begin{attention}
+求极限之前须证明极限存在：数列 $x_1=2$，$x_{n+1}=3x_n-2$ 的通项为 $1+3^{n-1}$，没有极限，而方程 $x=3x-2$ 有解 $1$．
+
+$f\left(x\right)$ 严格减时，$\left\{x_n\right\}$ 一般不单调，须对奇、偶子列分别讨论．
+
+两个子列的极限都是 $f\left(f\left(x\right)\right)$ 的不动点，可能是一对稳定点而不是不动点，此时 $\left\{x_n\right\}$ 没有极限：$f\left(x\right)=1-x$，$x_1=0$ 时数列为 $0,1,0,1,\cdots$．
+\end{attention}
+
+\importance{2}
+% 题源ID：L08-MMS1-E03；类别：规范化整理；精确路径：2027Winter/references/2008全国Ⅰ卷（理）.pdf（网址 https://gaokao-math.pages.dev/普通高考/2008/2008大纲1理(河北,河南,山西,广西).pdf；2008年普通高等学校招生全国统一考试理科数学（全国卷Ⅰ），非官方排版，第2页，题面已与页面图像核对）；题号：T22；范围：保留原题三问，补写“$n\in\N^*$”，“整数 $k$”写作“正整数 $k$”（不等式右边为正数，二者等价）；所用网页版无答案，答案为独立求解，见 checks/verify_mms1.py．
+\begin{example}[2008全国Ⅰ卷（理）·T22][90mm]
+设函数 $f\left(x\right)=x-x\ln x$．数列 $\left\{a_n\right\}$ 满足 $0<a_1<1$，$a_{n+1}=f\left(a_n\right)$（$n\in\N^*$）．
+\begin{parts}
+\item 证明：函数 $f\left(x\right)$ 在区间 $\left(0,1\right)$ 上是增函数；
+\item 证明：$a_n<a_{n+1}<1$；
+\item 设 $b\in\left(a_1,1\right)$，正整数 $k\geq\dfrac{a_1-b}{a_1\ln b}$．证明：$a_{k+1}>b$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（2）以不动点 $1$ 为界归纳：$a_n<1$ 时 $a_{n+1}=f\left(a_n\right)<f\left(1\right)=1$；（3）反设 $a_{k+1}\leq b$，将 $a_{k+1}-a_1$ 写成 $k$ 个增量之和，每个增量都大于常数 $-a_1\ln b$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{（2）特征：$f\left(x\right)$ 在 $\left(0,1\right]$ 上严格增，唯一的不动点为 $1$，且 $a_1<1$}{由\mbox{结论~\ref{c8:mono}（1）}，$a_2>a_1$ 时数列严格增，且各项都在不动点 $1$ 的左侧．}
+
+\begin{explore}
+\xobs （3）所证为“$k$ 步之后越过 $b$”，$k$ 的下界含 $a_1$ 与 $\ln b$；每一步的增量为 $a_{i+1}-a_i=-a_i\ln a_i$．
+\xtry 从 $a_1$ 出发，逐项估计 $a_2$、$a_3$、$\cdots$ 的下界．
+\xstuck 每一步的下界都含上一步的对数，$k$ 步后得到 $k$ 层嵌套的式子，无法与 $b$ 比较．
+\xturn 将 $a_{k+1}$ 写成 $a_1$ 与 $k$ 个增量之和；只要各项都小于 $b$，每个增量都大于常数 $-a_1\ln b$（$a_i\geq a_1$，$-\ln a_i>-\ln b$）．
+\xpath \map{反设 $a_{k+1}\leq b$\so$a_1\leq a_i<b$（$i\leq k$）\so$a_{k+1}-a_1>-ka_1\ln b\geq b-a_1$\so{}矛盾}
+\xcheck $\frac{a_1-b}{a_1\ln b}>0$，两边乘以 $-a_1\ln b>0$ 时不等号方向不变．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $f'\left(x\right)=1-\left(\ln x+1\right)=-\ln x$．
+
+$0<x<1$ 时 $\ln x<0$，$f'\left(x\right)>0$．
+
+\result{所以 $f\left(x\right)$ 在区间 $\left(0,1\right)$ 上是增函数．}
+\item 方程 $f\left(x\right)=x$ 即 $x\ln x=0$，在 $\left(0,+\infty\right)$ 上的解为 $x=1$，$1$ 是 $f\left(x\right)$ 的不动点．
+
+$f\left(x\right)$ 在 $\left(0,1\right]$ 上连续，由（1），$f\left(x\right)$ 在 $\left(0,1\right]$ 上严格增．
+
+对 $n$ 用数学归纳法证明 $0<a_n<a_{n+1}<1$．
+
+若 $0<a_n<1$，则 $\ln a_n<0$，$a_{n+1}-a_n=-a_n\ln a_n>0$．
+
+又由 $f\left(x\right)$ 在 $\left(0,1\right]$ 上严格增，$a_{n+1}=f\left(a_n\right)<f\left(1\right)=1$．
+
+于是 $0<a_n<a_{n+1}<1$，$a_{n+1}\in\left(0,1\right)$；由 $0<a_1<1$，归纳的起点成立．
+
+\result{所以对一切 $n\in\N^*$，$a_n<a_{n+1}<1$．}
+\item 用反证法．
+
+假设 $a_{k+1}\leq b$．
+
+由（2），$a_1<a_2<\cdots<a_{k+1}\leq b$，故 $i=1,2,\cdots,k$ 时，$a_1\leq a_i<b<1$．
+
+于是 $-\ln a_i>-\ln b>0$，结合 $a_i\geq a_1>0$，得
+$$
+a_{i+1}-a_i=a_i\left(-\ln a_i\right)\geq a_1\left(-\ln a_i\right)>-a_1\ln b\qquad\left(i=1,2,\cdots,k\right) .
+$$
+
+对 $i=1,2,\cdots,k$ 相加，得 $a_{k+1}-a_1>-ka_1\ln b$．
+
+由 $k\geq\dfrac{a_1-b}{a_1\ln b}$ 及 $-a_1\ln b>0$，得 $-ka_1\ln b\geq-\left(a_1-b\right)=b-a_1$．
+
+于是 $a_{k+1}>a_1+\left(b-a_1\right)=b$，与假设矛盾．
+
+\result{所以 $a_{k+1}>b$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+由（2），$\left\{a_n\right\}$ 严格增且有上界 $1$，由\mbox{结论~\ref{c8:mono}（3）}，其极限是 $f\left(x\right)$ 在 $\left[a_1,1\right]$ 上的不动点 $1$．
+
+（3）估计越过 $b$ 所需的步数：数列位于 $b$ 以下时，每一步至少前进 $-a_1\ln b$，故步数不大于 $\dfrac{b-a_1}{-a_1\ln b}+1$．
+
+$f'\left(1\right)=0$，由结论~\ref{c8:rate}，$\dfrac{1-a_{n+1}}{1-a_n}\to0$；（3）的估计用于数列尚未接近不动点的阶段．
+\end{remark}
+
+\importance{3}
+% 题源ID：L08-MMS1-E04；类别：规范化整理；精确路径：课程LaTeX/上海高考数学合集/原卷/2022年普通高等学校招生全国统一考试 上海数学试卷.pdf（第2页）；题号：T12；范围：原题“若 a>0，满足集合 A=……，则 a 的取值范围为”改述为“若对满足上述条件的任意函数 f(x)，都有……，则正数 a 的取值范围为”，明确量词；条件写明“对任意 x≥0”；答案 [(√5-1)/2,+∞) 不变．
+\begin{example}[2022上海高考·T12][45mm]
+已知函数 $f\left(x\right)$ 的定义域为 $\left[0,+\infty\right)$，且对任意 $x\geq0$，$f\left(x\right)=f\left(\dfrac1{x+1}\right)$．记 $f\left(x\right)$ 的值域为 $A$．若对满足上述条件的任意函数 $f\left(x\right)$，都有 $A=\left\{y\mid y=f\left(x\right),\,x\in\left[0,a\right]\right\}$，则正数 $a$ 的取值范围为\blank{$\left[\dfrac{\sqrt5-1}2,+\infty\right)$}．
+\end{example}
+
+\begin{approach}
+函数值相等的点组成 $g\left(x\right)=\dfrac1{x+1}$ 的迭代轨道，题设化为每条轨道都与 $\left[0,a\right]$ 相交；$g\left(x\right)$ 严格减，$x>\alpha$ 时 $g\left(x\right)<\alpha$；必要性以仅在不动点 $\alpha$ 处取 $1$ 的函数为反例．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件对“任意”满足 $f\left(x\right)=f\left(\frac1{x+1}\right)$ 的函数成立；这样的 $f\left(x\right)$ 不唯一，求不出解析式．
+\xtry 取具体的函数（如常数函数）验证，求 $a$ 的范围．
+\xstuck 常数函数对任意 $a$ 都满足，得不到 $a$ 的下界．
+\xturn 函数值相等的点组成迭代轨道 $x,g\left(x\right),g\left(g\left(x\right)\right),\cdots$（$g\left(x\right)=\frac1{x+1}$），题设化为每条轨道都与 $\left[0,a\right]$ 相交；减函数 $g\left(x\right)$ 的轨道在不动点 $\alpha=\frac{\sqrt5-1}2$ 两侧交替．
+\xpath \map{\need{$a\geq\alpha$ 满足\from$x>\alpha\so g\left(x\right)<\alpha$\\[3pt]$0<a<\alpha$ 不满足\from{}反例：$f\left(\alpha\right)=1$，其余 $f\left(x\right)=0$}}
+\xcheck 不动点 $\alpha$ 自成一条轨道；反例满足 $f\left(x\right)=f\left(g\left(x\right)\right)$，依据是 $g\left(x\right)=\alpha$ 当且仅当 $x=\alpha$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $g\left(x\right)=\dfrac1{x+1}$，$\alpha=\dfrac{\sqrt5-1}2$．
+
+$g\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格减，值域为 $\left(0,1\right]$；方程 $g\left(x\right)=x$ 即 $x^2+x-1=0$，在 $\left[0,+\infty\right)$ 上的解为 $\alpha$．
+
+由 $f\left(x\right)=f\left(g\left(x\right)\right)$ 对一切 $x\geq0$ 成立，$x$，$g\left(x\right)$，$g\left(g\left(x\right)\right)$，$\cdots$ 的函数值都相等．
+
+题设即：对每个这样的 $f\left(x\right)$ 与每个 $x\geq0$，存在 $t\in\left[0,a\right]$，使 $f\left(t\right)=f\left(x\right)$．
+
+充分性．
+
+设 $a\geq\alpha$，任取 $x\geq0$．
+
+若 $x\leq a$，取 $t=x$．
+
+若 $x>a$，则 $x>\alpha$，由 $g\left(x\right)$ 严格减，$t=g\left(x\right)<g\left(\alpha\right)=\alpha\leq a$，且 $f\left(t\right)=f\left(x\right)$．
+
+所以 $f\left(x\right)$ 在 $\left[0,a\right]$ 上取遍 $A$ 中的每一个值．
+
+必要性．
+
+设 $0<a<\alpha$．
+
+令 $f\left(\alpha\right)=1$，$x\neq\alpha$ 时 $f\left(x\right)=0$．
+
+由 $g\left(x\right)$ 严格减，$g\left(x\right)=\alpha$ 当且仅当 $x=\alpha$，故对一切 $x\geq0$，$f\left(g\left(x\right)\right)=f\left(x\right)$，$f\left(x\right)$ 满足条件．
+
+此时 $A=\left\{0,1\right\}$，而 $\alpha\notin\left[0,a\right]$，$\left\{y\mid y=f\left(x\right),\,x\in\left[0,a\right]\right\}=\left\{0\right\}\neq A$．
+
+\result{所以 $a$ 的取值范围是 $\left[\dfrac{\sqrt5-1}2,+\infty\right)$．}
+
+\centerfigure{\FigAReciprocal}{$g\left(x\right)=\tfrac1{x+1}$：由 $x=2$ 出发的各点在 $\alpha$ 两侧交替，第二个点已属于 $\left[0,\alpha\right]$}
+\end{solution}
+
+\begin{remark}
+不动点 $\alpha$ 自成一条轨道，决定了 $a$ 的最小值．
+
+题设对“任意函数 $f\left(x\right)$”成立，必要性须构造一个满足条件的函数作为反例；只对 $f\left(x\right)$ 为常数等特殊函数验证，得不到 $a$ 的下界．
+\end{remark}
+
+\importance{3}
+% 题源ID：L08-MMS1-E05；类别：改编；精确路径：课程LaTeX/上海高考数学合集/原卷/2023年秋季高考数学试题(1).pdf（第4页）；题号：T21；范围：原题“直到产生一个正整数 k，使得 a_k<0”在 a_k=0 时无法继续作图，改为“若某一项 a_k≤0，则停止作图”；第（2）问增加“作法必在有限步内停止”的证明；第（3）问“是否存在……？若是，请求出所有 k 的值；若不是，请说明理由”改为“判断是否存在……；若存在，求出 k 的全部可能值；若不存在，说明理由”；删去“我们”“试”．
+\begin{example}[2023上海高考·T21改编][100mm][\aux{\FigALogStair}]
+已知曲线 $\Gamma$：$y=\ln x$．任取正数 $a_1$，作数列 $\left\{a_n\right\}$ 如下：若 $a_m>0$，过点 $\left(a_m,\ln a_m\right)$ 作 $\Gamma$ 的切线，记切线与 $y$ 轴的交点为 $\left(0,a_{m+1}\right)$；重复这一作法，若某一项 $a_k\leq0$，则停止作图，所得数列为 $a_1,a_2,\cdots,a_k$．
+\begin{parts}
+\item 证明：对数列中的任意一项 $a_m$（$m\geq2$），$a_m=\ln a_{m-1}-1$；
+\item 比较 $a_m$ 与 $a_{m-1}-2$（$m\geq2$）的大小，并证明：对任意正数 $a_1$，上述作图必在有限步内停止；
+\item 判断是否存在正数 $a_1$，使所得数列的项数 $k\geq3$，且 $a_1,a_2,\cdots,a_k$ 成等差数列；若存在，求出 $k$ 的全部可能值；若不存在，说明理由．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（2）由 $\ln x\leq x-1$ 得 $a_m\leq a_{m-1}-2$，每作一次切线至少减少 $2$（$x\mapsto\ln x-1$ 没有不动点）；（3）公差相等化为 $g\left(a_1\right)=\cdots=g\left(a_{k-1}\right)$（$g\left(x\right)=\ln x-x$），$g\left(x\right)$ 先增后减，同一函数值至多有两个原像，故 $k\leq3$；$k=3$ 的存在性由零点存在定理证明．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{要证有限步停止}\from$a_m\leq a_1-2\left(m-1\right)$\from$a_m\leq a_{m-1}-2$\from\paths{\ok{$\ln x\leq x-1$}\\\no{求通项}{没有通项公式}}}
+
+\begin{explore}
+\xobs （3）成等差即相邻两项之差相等；由（1），$a_{m+1}-a_m=g\left(a_m\right)-1$（$g\left(x\right)=\ln x-x$）；还须 $a_k\leq0$，作图停止．
+\xtry 设公差为 $d$，由 $a_2=\ln a_1-1=a_1+d$ 与 $a_3=\ln a_2-1=a_1+2d$ 联立，求 $a_1$、$d$．
+\xstuck 这是超越方程组，解不出 $a_1$，也无法据此说明 $k$ 的取值．
+\xturn 公差相等化为函数值相等：$g\left(a_1\right)=g\left(a_2\right)=\cdots=g\left(a_{k-1}\right)$；$g\left(x\right)$ 先增后减，同一函数值至多两个原像，故 $k-1\leq2$．
+\xpath \map{\need{$k\geq4$ 不可能\from$g\left(x\right)=c$ 至多两个解\\[3pt]$k=3$ 可取\from{}零点存在定理：$\psi\left(t\right)=g\left(\ln t-1\right)-g\left(t\right)$ 有零点}}
+\xcheck $k=3$ 时还须 $a_2>0\geq a_3$：由 $a_2<1<a_1$ 得 $a_1\in\left(\mathrm e,\mathrm e^2\right)$，此时 $a_3=2a_2-a_1<0$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由 $\left(\ln x\right)'=\dfrac1x$，$\Gamma$ 在点 $\left(a_{m-1},\ln a_{m-1}\right)$（$a_{m-1}>0$）处的切线方程为 $y=\ln a_{m-1}+\dfrac1{a_{m-1}}\left(x-a_{m-1}\right)$．\result{令 $x=0$，得 $a_m=\ln a_{m-1}-1$．}
+\item 令 $u\left(x\right)=\ln x-x+1$，$x>0$，则 $u'\left(x\right)=\dfrac1x-1$，$u\left(x\right)$ 在 $\left(0,1\right]$ 上严格增，在 $\left[1,+\infty\right)$ 上严格减，最大值为 $u\left(1\right)=0$．
+
+故 $\ln x\leq x-1$，当且仅当 $x=1$ 时取等号．
+
+由（1），$a_m=\ln a_{m-1}-1\leq a_{m-1}-2$，当且仅当 $a_{m-1}=1$ 时取等号．
+
+若作图不停止，则各项都为正数，且对一切 $m\geq2$，$a_m\leq a_1-2\left(m-1\right)$．
+
+取正整数 $m>\dfrac{a_1}2+1$，得 $a_m<0$，矛盾．\result{所以作图必在有限步内停止（题图为 $a_1=4$ 的情形，$a_3<0$）．}
+\item 记 $g\left(x\right)=\ln x-x$，$x>0$．
+
+由（1），对 $1\leq m\leq k-1$，$a_{m+1}-a_m=g\left(a_m\right)-1$．
+
+所以 $a_1,a_2,\cdots,a_k$ 成等差数列当且仅当
+$$
+g\left(a_1\right)=g\left(a_2\right)=\cdots=g\left(a_{k-1}\right) .
+$$
+
+$g'\left(x\right)=\dfrac1x-1$，$g\left(x\right)$ 在 $\left(0,1\right]$ 上严格增，在 $\left[1,+\infty\right)$ 上严格减，故对任意实数 $c$，方程 $g\left(x\right)=c$ 在 $\left(0,+\infty\right)$ 上至多有两个解．
+
+由（2），$a_1>a_2>\cdots>a_{k-1}>0$．
+
+若 $k\geq4$，则 $a_1$、$a_2$、$a_3$ 是方程 $g\left(x\right)=g\left(a_1\right)$ 的三个不同的正数解，矛盾．
+
+再证 $k=3$ 可以取到．
+
+须找 $a_1$，使 $a_2=\ln a_1-1>0$，$g\left(a_1\right)=g\left(a_2\right)$，且 $a_3\leq0$．
+
+由 $g\left(x\right)$ 的单调性，$a_1>a_2$ 且 $g\left(a_1\right)=g\left(a_2\right)$ 时 $a_2<1<a_1$，又 $0<\ln a_1-1<1$，故在 $\left(\mathrm e,\mathrm e^2\right)$ 内寻找 $a_1$．
+
+令 $\psi\left(t\right)=g\left(\ln t-1\right)-g\left(t\right)=\ln\left(\ln t-1\right)-2\ln t+t+1$，$t\in\left(\mathrm e,\mathrm e^2\right]$．
+
+$\psi\left(\mathrm e^2\right)=\mathrm e^2-3>0$．
+
+取 $t_1=\mathrm e^{1+\mathrm e^{-10}}\in\left(\mathrm e,\mathrm e^2\right)$，则
+$$
+\psi\left(t_1\right)=-10-2\left(1+\mathrm e^{-10}\right)+\mathrm e^{1+\mathrm e^{-10}}+1<-11+\mathrm e^2<0 .
+$$
+$\psi\left(t\right)$ 在 $\left[t_1,\mathrm e^2\right]$ 上连续，由零点存在定理，存在 $t_0\in\left(t_1,\mathrm e^2\right)$，使 $\psi\left(t_0\right)=0$．
+
+取 $a_1=t_0$，则 $a_2=\ln t_0-1\in\left(0,1\right)$，$g\left(a_2\right)=g\left(a_1\right)$，$a_3-a_2=a_2-a_1$，$a_3=2a_2-a_1<2-\mathrm e<0$，作图在 $k=3$ 时停止，$a_1,a_2,a_3$ 成等差数列．
+
+\result{所以存在满足条件的 $a_1$，$k$ 的值只能为 $3$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+比较 $x\mapsto\ln x+2$（图~\ref{f8:log}）：$\ln x+c-x$ 的最大值为 $c-1$，当且仅当 $c\geq1$ 时 $x\mapsto\ln x+c$ 有不动点；本题 $c=-1$，没有不动点，数列不能收敛．
+\end{remark}
+
+\section{压缩与收敛速度}
+
+设 $f\left(x\right)$ 在区间 $I$ 上有定义．若存在常数 $q\in\left(0,1\right)$，使对任意 $x,y\in I$，都有 $\left\lvert f\left(x\right)-f\left(y\right)\right\rvert\leq q\left\lvert x-y\right\rvert$，则称 $f\left(x\right)$ 是 $I$ 上的\term{压缩函数}，$q$ 称为\term{压缩系数}．
+
+\begin{conclusion}[压缩函数与迭代]\label{c8:contract}
+\begin{points}
+\item 若 $f\left(x\right)$ 在区间 $I$ 上可导，且存在常数 $q\in\left(0,1\right)$，使对一切 $x\in I$，$\left\lvert f'\left(x\right)\right\rvert\leq q$，则 $f\left(x\right)$ 是 $I$ 上压缩系数为 $q$ 的压缩函数．
+\item 设 $f\left(x\right)$ 是 $\left[a,b\right]$ 上压缩系数为 $q$ 的压缩函数，且 $\left\{f\left(x\right)\mid x\in\left[a,b\right]\right\}\subseteq\left[a,b\right]$，则 $f\left(x\right)$ 在 $\left[a,b\right]$ 上有唯一的不动点 $\alpha$；对任意 $x_1\in\left[a,b\right]$，数列 $x_{n+1}=f\left(x_n\right)$ 满足 $\left\lvert x_n-\alpha\right\rvert\leq q^{n-1}\left\lvert x_1-\alpha\right\rvert$，从而 $\lim\limits_{n\to\infty}x_n=\alpha$．
+\item 设 $f\left(x\right)$ 是 $I$ 上压缩系数为 $q$ 的压缩函数，数列 $\left\{x_n\right\}$、$\left\{y_n\right\}$ 的各项都属于 $I$，且 $x_{n+1}=f\left(x_n\right)$，$y_{n+1}=f\left(y_n\right)$，则 $\left\lvert y_n-x_n\right\rvert\leq q^{n-1}\left\lvert y_1-x_1\right\rvert$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[收敛速度]\label{c8:rate}
+设 $\alpha$ 是 $f\left(x\right)$ 的不动点，$f\left(x\right)$ 在 $\alpha$ 处可导，数列 $x_{n+1}=f\left(x_n\right)$ 收敛于 $\alpha$，且各项都不等于 $\alpha$，则
+$$
+\lim_{n\to\infty}\frac{x_{n+1}-\alpha}{x_n-\alpha}=f'\left(\alpha\right) .
+$$
+因此，若 $\left\lvert f'\left(\alpha\right)\right\rvert>1$，则不存在各项都不等于 $\alpha$ 且收敛于 $\alpha$ 的这样的数列．
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c8:contract}（1）}：对 $x,y\in I$，$x\neq y$，由拉格朗日中值定理，存在介于 $x$、$y$ 之间的 $\xi$，使 $f\left(x\right)-f\left(y\right)=f'\left(\xi\right)\left(x-y\right)$，故 $\left\lvert f\left(x\right)-f\left(y\right)\right\rvert\leq q\left\lvert x-y\right\rvert$．
+
+\mbox{结论~\ref{c8:contract}（2）}的存在性：由 $\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert\leq q\left\lvert x-x_0\right\rvert$，$f\left(x\right)$ 在 $\left[a,b\right]$ 上连续．
+
+令 $u\left(x\right)=f\left(x\right)-x$，则 $u\left(a\right)\geq0$，$u\left(b\right)\leq0$，由零点存在定理（第六课），$u\left(x\right)$ 在 $\left[a,b\right]$ 上有零点．
+
+唯一性：若 $\alpha$、$\beta$ 都是不动点，则 $\left\lvert\alpha-\beta\right\rvert=\left\lvert f\left(\alpha\right)-f\left(\beta\right)\right\rvert\leq q\left\lvert\alpha-\beta\right\rvert$，由 $q<1$ 得 $\alpha=\beta$．
+
+误差估计：$\left\lvert x_{n+1}-\alpha\right\rvert=\left\lvert f\left(x_n\right)-f\left(\alpha\right)\right\rvert\leq q\left\lvert x_n-\alpha\right\rvert$，对 $n$ 归纳．
+
+由 $0<q<1$，$\lim\limits_{n\to\infty}q^{n-1}=0$，由夹逼准则得 $\lim\limits_{n\to\infty}x_n=\alpha$．
+
+\mbox{结论~\ref{c8:contract}（3）}：$\left\lvert y_{n+1}-x_{n+1}\right\rvert=\left\lvert f\left(y_n\right)-f\left(x_n\right)\right\rvert\leq q\left\lvert y_n-x_n\right\rvert$，对 $n$ 归纳．
+
+结论~\ref{c8:rate}：$\dfrac{x_{n+1}-\alpha}{x_n-\alpha}=\dfrac{f\left(x_n\right)-f\left(\alpha\right)}{x_n-\alpha}$，由导数的定义及函数极限的数列刻画，它趋于 $f'\left(\alpha\right)$．
+
+若 $\left\lvert f'\left(\alpha\right)\right\rvert>1$，则存在正整数 $N$，$n>N$ 时 $\left\lvert x_{n+1}-\alpha\right\rvert>\left\lvert x_n-\alpha\right\rvert>0$，$\left\lvert x_n-\alpha\right\rvert$ 从第 $N+1$ 项起严格增，不能趋于 $0$，矛盾．
+\end{derivation}
+
+\begin{explanation}
+压缩系数 $q$ 须在数列各项所在的整个区间上估计：先由单调迭代确定各项所在的区间，再求 $\left\lvert f'\left(x\right)\right\rvert$ 在其上的上界（例~6 中区间为 $\left[0,1\right]$，$q=1-\cos1$；例~7 中区间为 $\left[0,\dfrac12\right]$，$q=\dfrac12$）．
+
+题目给出的系数是这一上界，大于 $\left\lvert f'\left(\alpha\right)\right\rvert$（例~7 中 $f'\left(\alpha\right)\approx0.167$），不能以 $f'\left(\alpha\right)$ 代替．
+
+估计差商 $\dfrac{f\left(y\right)-f\left(x\right)}{y-x}$ 有两种方法：中值定理化为 $\left\lvert f'\left(x\right)\right\rvert$ 的上界，适用于一般的可导函数；$f\left(x\right)$ 是多项式时，差商可因式分解后由配方估计，不依赖中值定理（例~7 解法二）．
+
+比值放缩 $x_{n+1}\leq cx_n$ 只能得到 $c^n$ 阶的界；$\dfrac{x_{n+1}}{x_n}$ 从上方趋于 $f'\left(\alpha\right)$ 时，与 $\left(f'\left(\alpha\right)\right)^n$ 同阶的上界不能由比值放缩证明（例~8 中 $\dfrac{x_{n+1}}{x_n}>\dfrac12$），须改用 $\dfrac1{x_n}$ 的一次递推不等式．
+
+$f'\left(\alpha\right)=0$ 时，误差之比趋于 $0$，须与误差的高次幂比较（例~6 中 $a_{n+1}$ 与 $\dfrac{a_n^3}6$ 同阶）．
+
+$q$ 必须是与 $x$、$y$ 无关的常数：$f\left(x\right)=x+\dfrac1x$ 在 $\left[1,+\infty\right)$ 上满足 $x\neq y$ 时 $\left\lvert f\left(x\right)-f\left(y\right)\right\rvert<\left\lvert x-y\right\rvert$，且 $f\left(\left[1,+\infty\right)\right)\subseteq\left[1,+\infty\right)$，但方程 $f\left(x\right)=x$ 无解．
+\end{explanation}
+
+\begin{attention}
+\mbox{结论~\ref{c8:contract}（2）}要求 $f\left(x\right)$ 将闭区间映入自身．
+
+$f\left(x\right)=\dfrac x2$ 是 $\left(0,1\right)$ 上的压缩函数，且将 $\left(0,1\right)$ 映入自身，但不动点 $0$ 不在 $\left(0,1\right)$ 内．
+
+模考题中“压缩函数”的定义可能允许系数等于 $1$（如例~\ref{e8:cm}），此时\mbox{结论~\ref{c8:contract}（2）}不适用，须按题设的定义推理．
+\end{attention}
+
+\importance{2}
+% 题源ID：L08-MMS1-E06；类别：改编；精确路径：2027Winter/references/2006湖南卷（理）.pdf（网址 https://gaokao-math.pages.dev/普通高考/2006/2006湖南理.pdf；2006年普通高等学校招生全国统一考试理科数学（湖南卷），非官方排版，第2页，题面已与页面图像核对）；题号：T19；范围：保留原题第（1）（2）问，“$n=1,2,3,\cdots$”写作“$n\in\N^*$”，“$a_{n+1}<\frac16a_n^3$”的证明要求不变；增加第（3）问（求 $\lim\frac{a_{n+1}}{a_n^3}$，体现不动点处 $f'(0)=0$ 时的收敛速度）；答案为独立求解，见 checks/verify_mms1.py．
+\begin{example}[2006湖南卷（理）·T19改编][80mm]
+已知函数 $f\left(x\right)=x-\sin x$，数列 $\left\{a_n\right\}$ 满足 $0<a_1<1$，$a_{n+1}=f\left(a_n\right)$（$n\in\N^*$）．
+\begin{parts}
+\item 证明：$0<a_{n+1}<a_n<1$；
+\item 证明：$a_{n+1}<\dfrac16a_n^3$；
+\item 求 $\lim\limits_{n\to\infty}\dfrac{a_{n+1}}{a_n^3}$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）以不动点 $0$ 为界：$a_{n+1}=f\left(a_n\right)>f\left(0\right)=0$；（2）$x-\sin x<\dfrac{x^3}6$ 由逐次求导证明；（3）$f'\left(0\right)=0$，比值须与 $a_n^3$ 比较；下界须与上界有相同的主项 $\dfrac{x^3}6$，取 $\sin x<x-\dfrac{x^3}6+\dfrac{x^5}{120}$ 夹逼．
+\end{approach}
+
+\begin{thinkmap}
+\cue{（1）特征：$f'\left(x\right)=1-\cos x\geq0$，$f\left(x\right)$ 在 $\left[0,1\right]$ 上严格增，唯一的不动点为 $0$}{由\mbox{结论~\ref{c8:mono}（1）}，$a_2<a_1$ 时数列严格减，且各项都在不动点 $0$ 的右侧．}
+
+\map{（2）\goal{要证 $x-\sin x<\frac{x^3}6$（$x>0$）}\from\need{两边在 $x=0$ 处相等\\导数 $1-\cos x<\frac{x^2}2$\from$h\left(x\right)=\cos x-1+\frac{x^2}2$ 严格增}}
+
+\begin{explore}
+\xobs （3）所求是 $a_{n+1}$ 与 $a_n^3$ 之比的极限；不动点 $0$ 处 $f'\left(0\right)=f''\left(0\right)=0$，由结论~\ref{c8:rate}，$\frac{a_{n+1}}{a_n}\to0$，比值须与 $a_n^3$ 比较．
+\xtry 由（2）得上界 $\frac{a_{n+1}}{a_n^3}<\frac16$，再由 $\sin x<x$ 求下界．
+\xstuck $\sin x<x$ 只给出 $a_{n+1}>0$，下界为 $0$，与上界 $\frac16$ 不能夹逼．
+\xturn 下界须与上界有相同的主项 $\frac{x^3}6$：取 $\sin x$ 的更精确的上界 $\sin x<x-\frac{x^3}6+\frac{x^5}{120}$（$x>0$），误差为 $x^5$ 阶．
+\xpath \map{$\frac16-\frac{a_n^2}{120}<\frac{a_{n+1}}{a_n^3}<\frac16$\so{}由 $a_n\to0$ 夹逼}
+\xcheck $a_n\to0$ 须先证明：由（1），数列单调有界，极限 $L\in\left[0,1\right)$ 满足 $\sin L=0$，故 $L=0$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $f'\left(x\right)=1-\cos x$，$0<x<1$ 时 $f'\left(x\right)>0$；$f\left(x\right)$ 在 $\left[0,1\right]$ 上连续，故在 $\left[0,1\right]$ 上严格增．
+
+对 $n$ 用数学归纳法证明 $0<a_n<1$ 且 $0<a_{n+1}<a_n$．
+
+若 $0<a_n<1$，则 $\sin a_n>0$，$a_{n+1}=a_n-\sin a_n<a_n<1$．
+
+又 $a_{n+1}=f\left(a_n\right)>f\left(0\right)=0$，故 $0<a_{n+1}<a_n<1$；由 $0<a_1<1$，归纳的起点成立．
+
+\result{所以对一切 $n\in\N^*$，$0<a_{n+1}<a_n<1$．}
+\item 先证明 $x>0$ 时 $\cos x>1-\dfrac{x^2}2$．
+
+$\left(x-\sin x\right)'=1-\cos x\geq0$，且只在孤立点处为零，故 $x-\sin x$ 在 $\left[0,+\infty\right)$ 上严格增，$x>0$ 时 $x-\sin x>0$．
+
+记 $h\left(x\right)=\cos x-1+\dfrac{x^2}2$，则 $h\left(0\right)=0$，$h'\left(x\right)=x-\sin x>0$（$x>0$），故 $x>0$ 时 $h\left(x\right)>0$．
+
+记 $g\left(x\right)=x-\sin x-\dfrac{x^3}6$，则 $g\left(0\right)=0$，$g'\left(x\right)=1-\cos x-\dfrac{x^2}2=-h\left(x\right)<0$（$x>0$）．
+
+所以 $g\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格减，$x>0$ 时 $g\left(x\right)<0$，即 $x-\sin x<\dfrac{x^3}6$．
+
+\result{由 $a_n>0$，$a_{n+1}=a_n-\sin a_n<\dfrac16a_n^3$．}
+\item 所求极限为 $\dfrac16$．
+
+由（1），$\left\{a_n\right\}$ 严格减且 $a_n>0$，由单调有界定理，$\lim\limits_{n\to\infty}a_n=L$ 存在，且 $L\in\left[0,1\right)$．
+
+$f\left(x\right)$ 连续，由\mbox{结论~\ref{c8:mono}（3）}，$L-\sin L=L$，$\sin L=0$，故 $L=0$．
+
+记 $\varphi\left(x\right)=x-\dfrac{x^3}6+\dfrac{x^5}{120}-\sin x$，则 $\varphi\left(0\right)=\varphi'\left(0\right)=\varphi''\left(0\right)=0$，且
+$$
+\varphi'''\left(x\right)=\cos x-1+\frac{x^2}2=h\left(x\right)>0\qquad\left(x>0\right) .
+$$
+
+于是 $\varphi''\left(x\right)$、$\varphi'\left(x\right)$、$\varphi\left(x\right)$ 依次在 $\left[0,+\infty\right)$ 上严格增，$x>0$ 时都为正，即 $\sin x<x-\dfrac{x^3}6+\dfrac{x^5}{120}$．
+
+故 $a_{n+1}=a_n-\sin a_n>\dfrac{a_n^3}6-\dfrac{a_n^5}{120}$．
+
+结合（2），
+$$
+\frac16-\frac{a_n^2}{120}<\frac{a_{n+1}}{a_n^3}<\frac16 .
+$$
+
+\result{由 $a_n\to0$ 及夹逼准则，$\lim\limits_{n\to\infty}\dfrac{a_{n+1}}{a_n^3}=\dfrac16$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$0\leq x\leq1$ 时 $0\leq f'\left(x\right)\leq1-\cos1<1$，由\mbox{结论~\ref{c8:contract}（1）（2）}，$f\left(x\right)$ 是 $\left[0,1\right]$ 上的压缩函数，$a_n\leq\left(1-\cos1\right)^{n-1}a_1\to0$；这一估计比（2）粗．
+
+由（2）及 $a_n<1$，$a_{n+1}<\dfrac16a_n$；由（3），误差之比 $\dfrac{a_{n+1}}{a_n}$ 趋于 $f'\left(0\right)=0$，每一步的误差约为上一步误差的立方的 $\dfrac16$，收敛快于任何公比为正的等比数列．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS1-E07；类别：改编；精确路径：素材/2025二模/09-2025奉贤二模.pdf（题面第5页，答案第8—9页）；题号：T21（3）；范围：取原第（3）问；原第（2）问为第（3）问提供“f(x)-x 在 (0,1/2) 上严格减、有唯一零点”，改写为本题第（1）问（不动点唯一与两列迭代的大小关系），不动点记为 α；原题求和号内 b_n 改为 b_i；“求证”改为“证明”；结论与原卷一致．
+\begin{example}[2025奉贤二模·T21（3）改编][80mm][\aux{\FigACubicSqueeze}]
+已知函数 $f\left(x\right)=x^3-x^2+\dfrac12x+\dfrac14$．设 $x_1=0$，$x_{n+1}=f\left(x_n\right)$，$y_1=\dfrac12$，$y_{n+1}=f\left(y_n\right)$，$b_n=y_n-x_n$（$n\in\N^*$）．
+\begin{parts}
+\item 证明：$f\left(x\right)$ 在 $\left(0,\dfrac12\right)$ 内有唯一的不动点 $\alpha$，且对任意 $n\in\N^*$，$x_n<x_{n+1}<\alpha<y_{n+1}<y_n$；
+\item 证明：对任意 $n\in\N^*$，$\sum\limits_{i=1}^nb_i\in\left(0,1\right)$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）$f\left(x\right)$ 严格增，由 $x_1<x_2<\alpha<y_2<y_1$ 归纳；（2）证 $b_{n+1}<\dfrac12b_n$：差商 $\dfrac{f\left(y_n\right)-f\left(x_n\right)}{y_n-x_n}$ 用中值定理（$0<f'\left(x\right)<\dfrac12$）或因式分解与配方估计，$x_n$、$y_n\in\left[0,\dfrac12\right]$ 由（1）保证．
+\end{approach}
+
+\begin{thinkmap}
+\map{（1）\goal{要证 $x_n<x_{n+1}<\alpha<y_{n+1}<y_n$}\from\paths{\ok{增函数迭代保持顺序，归纳}\from\need{$f\left(x\right)$ 严格增，$f\left(\alpha\right)=\alpha$\\$x_1<x_2<\alpha<y_2<y_1$}\\[2pt]\no{求通项}{三次递推没有通项公式}}}
+
+\begin{explore}
+\xobs （2）$b_n=y_n-x_n$ 是两列迭代之差，所证为部分和小于 $1$，而 $b_1=\frac12$．
+\xtry 求出 $x_n$、$y_n$ 的通项，再求和．
+\xstuck 三次递推没有通项公式．
+\xturn 部分和有界只须 $b_n$ 被公比小于 $1$ 的等比数列控制：若 $b_{n+1}<\frac12b_n$，则和小于 $\frac12+\frac14+\cdots<1$；比值 $\frac{b_{n+1}}{b_n}$ 是 $f\left(x\right)$ 在 $x_n$、$y_n$ 之间的差商．
+\xpath \map{$\frac{b_{n+1}}{b_n}=\frac{f\left(y_n\right)-f\left(x_n\right)}{y_n-x_n}$\so\paths{\ok{解法一：中值定理，$0<f'\left(x\right)<\frac12$}\\\ok{解法二：因式分解，配方估计}}\so$b_{n+1}<\frac12b_n$}
+\xcheck 差商的估计要求 $x_n$、$y_n$ 都在 $\left[0,\frac12\right]$ 内，由（1）保证；$f'\left(0\right)=\frac12$，开区间内 $f'\left(x\right)<\frac12$，故比值严格小于 $\frac12$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $f'\left(x\right)=3x^2-2x+\dfrac12=3\left(x-\dfrac13\right)^2+\dfrac16>0$，$f\left(x\right)$ 在 $\R$ 上严格增．
+
+令 $u\left(x\right)=f\left(x\right)-x=x^3-x^2-\dfrac12x+\dfrac14$，则 $u'\left(x\right)=3x^2-2x-\dfrac12$．
+
+$u'\left(x\right)$ 的图像是开口向上的抛物线，$u'\left(0\right)=-\dfrac12$，$u'\left(\dfrac12\right)=-\dfrac34$，故 $x\in\left[0,\dfrac12\right]$ 时 $u'\left(x\right)<0$，$u\left(x\right)$ 严格减．
+
+又 $u\left(0\right)=\dfrac14>0$，$u\left(\dfrac12\right)=-\dfrac18<0$，由零点存在定理，$u\left(x\right)$ 在 $\left(0,\dfrac12\right)$ 内有唯一零点 $\alpha$，即唯一的不动点．
+
+$x_2=f\left(0\right)=\dfrac14$，$y_2=f\left(\dfrac12\right)=\dfrac38$．
+
+由 $u\left(\dfrac14\right)=\dfrac5{64}>0$，$u\left(\dfrac38\right)=-\dfrac{13}{512}<0$ 及 $u\left(x\right)$ 严格减，得 $\dfrac14<\alpha<\dfrac38$，故 $x_1<x_2<\alpha<y_2<y_1$．
+
+设 $x_n<x_{n+1}<\alpha<y_{n+1}<y_n$．
+
+由 $f\left(x\right)$ 严格增及 $f\left(\alpha\right)=\alpha$，得 $x_{n+1}<x_{n+2}<\alpha<y_{n+2}<y_{n+1}$．\result{由数学归纳法，结论对一切 $n\in\N^*$ 成立．}
+\item 由（1），$0\leq x_n<\alpha<y_n\leq\dfrac12$，$b_n>0$．
+
+下证 $b_{n+1}<\dfrac12b_n$．
+
+\method{解法一（拉格朗日中值定理）}存在 $\xi_n\in\left(x_n,y_n\right)\subseteq\left(0,\dfrac12\right)$，使 $b_{n+1}=f\left(y_n\right)-f\left(x_n\right)=f'\left(\xi_n\right)b_n$．
+
+$f'\left(x\right)$ 的图像是开口向上的抛物线，$f'\left(0\right)=\dfrac12$，$f'\left(\dfrac12\right)=\dfrac14$，故 $x\in\left(0,\dfrac12\right)$ 时 $0<f'\left(x\right)<\dfrac12$，从而 $0<b_{n+1}<\dfrac12b_n$．
+
+\method{解法二（因式分解）}记 $s=x_n+y_n\in\left(0,1\right)$．
+
+由 $x_ny_n\geq0$，
+$$
+\frac{b_{n+1}}{b_n}=\frac{f\left(y_n\right)-f\left(x_n\right)}{y_n-x_n}=y_n^2+x_ny_n+x_n^2-s+\frac12\leq s^2-s+\frac12=\left(s-\frac12\right)^2+\frac14<\frac12 .
+$$
+
+由 $b_{n+1}<\dfrac12b_n$ 及 $b_1=\dfrac12$，得 $b_n\leq\left(\dfrac12\right)^n$．
+
+所以
+$$
+0<\sum_{i=1}^nb_i\leq\frac12+\frac1{2^2}+\cdots+\frac1{2^n}=1-\frac1{2^n}<1 .
+$$
+
+\result{所以对任意 $n\in\N^*$，$\sum\limits_{i=1}^nb_i\in\left(0,1\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$\alpha\approx0.3445$，$f'\left(\alpha\right)\approx0.167$；由结论~\ref{c8:rate}，$\dfrac{b_{n+1}}{b_n}$ 实际趋于 $f'\left(\alpha\right)$，$\sum\limits_{i=1}^nb_i$ 的极限约为 $0.651$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS1-E08；类别：改编；精确路径：`2027Winter/references/2017浙江卷.pdf`（网址 https://gaokao-math.pages.dev/普通高考/2017/2017浙江.pdf，非官方排版，第2页；题面另见 https://gaokaowiki.com/math/真题/浙江/2017/q22/）；题号：T22；范围：首项由 x_1=1 改为 x_1=1/2，第（3）问相应由 1/2^{n-1}≤x_n≤1/2^{n-2} 改为 1/2^n≤x_n≤4/(3·2^n)；第（1）（2）问不变；答案经独立验算．
+\begin{example}[2017浙江卷·T22改编][100mm]
+已知数列 $\left\{x_n\right\}$ 满足 $x_1=\dfrac12$，$x_n=x_{n+1}+\ln\left(1+x_{n+1}\right)$（$n\in\N^*$）．证明：当 $n\in\N^*$ 时，
+\begin{parts}
+\item $0<x_{n+1}<x_n$；
+\item $2x_{n+1}-x_n\leq\dfrac{x_nx_{n+1}}2$；
+\item $\dfrac1{2^n}\leq x_n\leq\dfrac4{3\cdot2^n}$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（2）$x_{n+1}$ 不能以 $x_n$ 表示，改以 $t=x_{n+1}$ 表示 $x_n$，化为 $\psi\left(t\right)\geq0$；（3）下界由 $\ln\left(1+t\right)\leq t$ 得 $x_{n+1}\geq\dfrac12x_n$；上界由（2）化为 $\dfrac1{x_{n+1}}\geq\dfrac2{x_n}-\dfrac12$，以不动点 $\dfrac12$ 平移（\mbox{结论~\ref{c8:frac}（1）}）．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{要证 $2x_{n+1}-x_n\leq\frac{x_nx_{n+1}}2$}\from\paths{\ok{以 $x_n=t+\ln\left(1+t\right)$ 代入（$t=x_{n+1}$）}\so$\psi\left(t\right)\geq0$\\[2pt]\no{以 $x_n$ 表示 $x_{n+1}$}{$t+\ln\left(1+t\right)=x_n$ 无法解出 $t$}}}
+
+\map{\goal{$\psi\left(t\right)=t^2+\left(t+2\right)\ln\left(1+t\right)-2t\geq0$}\from\need{$\psi\left(0\right)=0$\\$\psi'\left(t\right)\geq2t$\from$\ln\left(1+t\right)\geq\frac t{1+t}$}}
+
+\begin{explore}
+\xobs （3）下界 $\frac1{2^n}$ 与上界 $\frac4{3\cdot2^n}$ 同阶，相邻两项之比趋于 $\frac12$；不动点为 $0$．
+\xtry 仿照下界作比值放缩：找常数 $c$，使 $x_{n+1}\leq cx_n$．
+\xstuck $\frac{x_{n+1}}{x_n}>\frac12$，只能取 $c>\frac12$，所得上界 $c^{n-1}x_1$ 的阶高于 $\frac1{2^n}$，证不出所给上界．
+\xturn 利用（2）：两边除以 $x_nx_{n+1}$，化为 $\frac1{x_{n+1}}\geq\frac2{x_n}-\frac12$，是 $\frac1{x_n}$ 的一次递推不等式，以其不动点 $\frac12$ 平移（\mbox{结论~\ref{c8:frac}（1）}的方法）．
+\xpath \map{$\frac1{x_{n+1}}-\frac12\geq2\left(\frac1{x_n}-\frac12\right)$\so$\frac1{x_n}-\frac12\geq3\cdot2^{n-2}$\so$x_n<\frac4{3\cdot2^n}$}
+\xcheck $n=1$ 时 $\frac1{x_1}-\frac12=\frac32=3\cdot2^{-1}$，归纳起点成立；下界由 $\ln\left(1+t\right)\leq t$ 得 $x_{n+1}\geq\frac12x_n$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $h\left(t\right)=t+\ln\left(1+t\right)$，$t>-1$．
+
+$h\left(t\right)$ 在 $\left(-1,+\infty\right)$ 上严格增，$h\left(0\right)=0$，且 $x_n=h\left(x_{n+1}\right)$．
+\begin{parts}
+\item 对 $n$ 用数学归纳法．
+
+$x_1=\dfrac12>0$．
+
+若 $x_n>0$，则 $h\left(x_{n+1}\right)=x_n>0=h\left(0\right)$，由 $h\left(t\right)$ 严格增，$x_{n+1}>0$．
+
+于是 $\ln\left(1+x_{n+1}\right)>0$，$x_n-x_{n+1}=\ln\left(1+x_{n+1}\right)>0$．\result{所以 $0<x_{n+1}<x_n$．}
+\item 记 $t=x_{n+1}>0$，以 $x_n=t+\ln\left(1+t\right)$ 代入，所证不等式等价于
+$$
+\psi\left(t\right)=t^2+\left(t+2\right)\ln\left(1+t\right)-2t\geq0 .
+$$
+
+$\psi'\left(t\right)=2t+\ln\left(1+t\right)+\dfrac{t+2}{1+t}-2=2t+\ln\left(1+t\right)-\dfrac t{1+t}$．
+
+令 $w\left(t\right)=\ln\left(1+t\right)-\dfrac t{1+t}$，则 $w'\left(t\right)=\dfrac t{\left(1+t\right)^2}\geq0$（$t\geq0$），$w\left(t\right)\geq w\left(0\right)=0$．
+
+故 $t>0$ 时 $\psi'\left(t\right)\geq2t>0$，$\psi\left(t\right)$ 在 $\left[0,+\infty\right)$ 上严格增，$\psi\left(t\right)>\psi\left(0\right)=0$．\result{所以 $2x_{n+1}-x_n\leq\dfrac{x_nx_{n+1}}2$．}
+\item 下界．
+
+由切线不等式 $\ln\left(1+t\right)\leq t$（$t>-1$），$x_n=x_{n+1}+\ln\left(1+x_{n+1}\right)\leq2x_{n+1}$，即 $x_{n+1}\geq\dfrac12x_n$．
+
+故 $x_n\geq\dfrac{x_1}{2^{n-1}}=\dfrac1{2^n}$．
+
+上界．（2）中的不等式两边除以 $x_nx_{n+1}>0$，得 $\dfrac2{x_n}-\dfrac1{x_{n+1}}\leq\dfrac12$，即
+$$
+\frac1{x_{n+1}}-\frac12\geq2\left(\frac1{x_n}-\frac12\right) .
+$$
+
+由 $\dfrac1{x_1}-\dfrac12=\dfrac32$ 及数学归纳法，$\dfrac1{x_n}-\dfrac12\geq\dfrac32\cdot2^{n-1}=3\cdot2^{n-2}$．
+
+故 $\dfrac1{x_n}>3\cdot2^{n-2}$，$x_n<\dfrac1{3\cdot2^{n-2}}=\dfrac4{3\cdot2^n}$．
+
+\result{所以 $\dfrac1{2^n}\leq x_n\leq\dfrac4{3\cdot2^n}$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+数列满足 $x_{n+1}=h^{-1}\left(x_n\right)$，不动点为 $0$．
+
+由反函数的导数，$\left(h^{-1}\right)'\left(0\right)=\dfrac1{h'\left(0\right)}=\dfrac12$；由结论~\ref{c8:rate}，$\dfrac{x_{n+1}}{x_n}\to\dfrac12$，第（3）问的上、下界与 $\dfrac1{2^n}$ 同阶．
+
+原题 $x_1=1$ 时，同一方法给出 $\dfrac1{2^{n-1}}\leq x_n\leq\dfrac1{2^{n-2}}$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS1-E09；类别：规范化整理；精确路径：素材/2022一模/122-2022崇明一模.pdf（题面第4页，答案第6—7页）；题号：T21；范围：原题常数 α 改记为 q，以免与本课的不动点记号冲突；“闭函数”“压缩函数”加引号；第（3）问“是否存在……，若存在……，若不存在，说明理由”改为“判断是否存在……；若存在……；若不存在，说明理由”；其余不变，答案与原卷答案一致．
+\begin{example}[2022崇明一模·T21][100mm]
+\label{e8:cm}%
+对于定义域为 $D$ 的函数 $y=f\left(x\right)$ 及区间 $I\subseteq D$：若 $\left\{y\mid y=f\left(x\right),\,x\in I\right\}=I$，则称 $y=f\left(x\right)$ 为 $I$ 上的“闭函数”；若存在常数 $q\in\left(0,1\right]$，使对任意的 $x_1,x_2\in I$，都有 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert\leq q\left\lvert x_1-x_2\right\rvert$，则称 $y=f\left(x\right)$ 为 $I$ 上的“压缩函数”．
+\begin{parts}
+\item 判断命题“函数 $f\left(x\right)=\sqrt x$（$x\in\left[0,1\right]$）既是 $\left[0,1\right]$ 上的闭函数，又是 $\left[0,1\right]$ 上的压缩函数”的真假，并说明理由；
+\item 已知函数 $y=f\left(x\right)$ 是区间 $\left[0,1\right]$ 上的闭函数，且是区间 $\left[0,1\right]$ 上的压缩函数，求函数 $y=f\left(x\right)$ 在区间 $\left[0,1\right]$ 上的解析式，并说明理由；
+\item 给定常数 $k>0$，以及关于 $x$ 的函数 $f\left(x\right)=\left\lvert1-\dfrac kx\right\rvert$，判断是否存在实数 $a$、$b$（$a<b$），使得 $y=f\left(x\right)$ 是区间 $\left[a,b\right]$ 上的闭函数；若存在，求出 $a$、$b$ 的值；若不存在，说明理由．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）取 $x_1=\dfrac{q^2}4$、$x_2=0$ 否定压缩性（$\sqrt x$ 在 $0$ 附近的差商无界）；（2）值域为 $\left[0,1\right]$ 迫使 $\left\{s,t\right\}=\left\{0,1\right\}$，再由两侧夹逼；（3）按 $k$ 与 $\left[a,b\right]$ 的位置分类，每段上 $f\left(x\right)$ 单调，由结论~\ref{c8:closed}，严格增时端点为不动点，严格减时端点为一对稳定点．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{目标：$f\left(x\right)$ 的解析式}\from\paths{\ok{先定 $f\left(0\right)$、$f\left(1\right)$，再两侧夹逼}\\[2pt]\no{用结论~\ref{c8:closed}}{题设没有给出 $f\left(x\right)$ 单调}}}
+
+\map{\goal{定 $f\left(0\right)$、$f\left(1\right)$ 并夹逼}\from\need{$\left\{s,t\right\}=\left\{0,1\right\}$\from$1\leq q\left\lvert s-t\right\rvert\leq1$（$f\left(s\right)=0$，$f\left(t\right)=1$）\\$\left\lvert f\left(x\right)-f\left(0\right)\right\rvert\leq x$，$\left\lvert f\left(1\right)-f\left(x\right)\right\rvert\leq1-x$}}
+
+\begin{explore}
+\xobs （3）$f\left(x\right)=\left\lvert1-\frac kx\right\rvert$ 在 $\left[a,b\right]$ 上的值域须恰为 $\left[a,b\right]$；$f\left(x\right)\geq0$，定义域不含 $0$，故 $a>0$．
+\xtry 直接求 $f\left(x\right)$ 在 $\left[a,b\right]$ 上的值域，列方程．
+\xstuck $f\left(x\right)$ 在 $\left(0,k\right]$ 上严格减、在 $\left[k,+\infty\right)$ 上严格增，值域的表达式随 $\left[a,b\right]$ 与 $k$ 的位置改变．
+\xturn 按 $k$ 与区间的位置分类，每段上 $f\left(x\right)$ 单调，由结论~\ref{c8:closed}：严格增时端点是不动点，严格减时端点是一对稳定点．
+\xpath \map{\casesplit{$k$ 与 $\left[a,b\right]$ 的位置}{\when{$k\leq a$}{$a$、$b$ 是 $x^2-x+k=0$ 的两根}\\\when{$b\leq k$}{$f\left(a\right)=b$，$f\left(b\right)=a$\so$a=b$，矛盾}\\\when{$a<k<b$}{$0=f\left(k\right)\in\left[a,b\right]$，与 $a>0$ 矛盾}}}
+\xcheck 第一种情形须 $\Delta=1-4k>0$，并检验所得的 $a\geq k$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $\sqrt x$ 在 $\left[0,1\right]$ 上严格增，值域为 $\left[0,1\right]$，是 $\left[0,1\right]$ 上的闭函数．
+
+若存在 $q\in\left(0,1\right]$ 满足条件，取 $x_1=\dfrac{q^2}4\in\left(0,1\right)$，$x_2=0$，则 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert=\dfrac q2$，$q\left\lvert x_1-x_2\right\rvert=\dfrac{q^3}4$．
+
+由 $q^2\leq1<2$ 得 $\dfrac q2>\dfrac{q^3}4$，矛盾．\result{故 $\sqrt x$ 不是 $\left[0,1\right]$ 上的压缩函数，命题为假命题．}
+\item 由闭函数的定义，$f\left(x\right)$ 在 $\left[0,1\right]$ 上的值域为 $\left[0,1\right]$，存在 $s,t\in\left[0,1\right]$，使 $f\left(s\right)=0$，$f\left(t\right)=1$．
+
+于是
+$$
+1=\left\lvert f\left(s\right)-f\left(t\right)\right\rvert\leq q\left\lvert s-t\right\rvert\leq\left\lvert s-t\right\rvert\leq1 ,
+$$
+故 $\left\lvert s-t\right\rvert=1$，$\left\{s,t\right\}=\left\{0,1\right\}$．
+
+\begin{branches}
+\item[$f\left(0\right)=0$，$f\left(1\right)=1$ 时：]对任意 $x\in\left[0,1\right]$，$f\left(x\right)=\left\lvert f\left(x\right)-f\left(0\right)\right\rvert\leq x$，$1-f\left(x\right)=\left\lvert f\left(1\right)-f\left(x\right)\right\rvert\leq1-x$，故 $f\left(x\right)=x$．
+\item[$f\left(0\right)=1$，$f\left(1\right)=0$ 时：]$1-f\left(x\right)=\left\lvert f\left(0\right)-f\left(x\right)\right\rvert\leq x$，$f\left(x\right)=\left\lvert f\left(x\right)-f\left(1\right)\right\rvert\leq1-x$，故 $f\left(x\right)=1-x$．
+\end{branches}
+
+$f\left(x\right)=x$ 与 $f\left(x\right)=1-x$ 的值域都是 $\left[0,1\right]$，且取 $q=1$ 时满足压缩函数的定义．\result{所以 $f\left(x\right)=x$ 或 $f\left(x\right)=1-x$（$x\in\left[0,1\right]$）．}
+\item $f\left(x\right)$ 的定义域为 $\left\{x\mid x\neq0\right\}$，故 $\left[a,b\right]\subseteq\left(-\infty,0\right)$ 或 $\left[a,b\right]\subseteq\left(0,+\infty\right)$．
+
+$f\left(x\right)\geq0$，值域 $\left[a,b\right]\subseteq\left[0,+\infty\right)$，故 $a>0$．
+
+按 $k$ 与区间的位置分三种情形．
+\begin{branches}
+\item[$k\leq a<b$ 时：]此时 $f\left(x\right)=1-\dfrac kx$ 在 $\left[a,b\right]$ 上严格增，由结论~\ref{c8:closed}，$f\left(a\right)=a$，$f\left(b\right)=b$，即 $a$、$b$ 是方程 $x^2-x+k=0$ 的两个不同的根．
+
+须 $\Delta=1-4k>0$，即 $0<k<\dfrac14$，此时
+$$
+a=\frac{1-\sqrt{1-4k}}2,\qquad b=\frac{1+\sqrt{1-4k}}2 .
+$$
+
+再检验 $a\geq k$：它等价于 $\sqrt{1-4k}\leq1-2k$，两边非负，平方得 $1-4k\leq1-4k+4k^2$，成立．
+\item[$a<b\leq k$ 时：]此时 $f\left(x\right)=\dfrac kx-1$ 在 $\left[a,b\right]$ 上严格减，由结论~\ref{c8:closed}，$f\left(a\right)=b$，$f\left(b\right)=a$，即 $k=a+ab=b+ab$，得 $a=b$，矛盾．
+\item[$a<k<b$ 时：]$f\left(k\right)=0$ 属于值域 $\left[a,b\right]$，得 $a\leq0$，与 $a>0$ 矛盾．
+\end{branches}
+
+\result{所以 $0<k<\dfrac14$ 时存在，$a=\dfrac{1-\sqrt{1-4k}}2$，$b=\dfrac{1+\sqrt{1-4k}}2$；$k\geq\dfrac14$ 时不存在．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+本题的“压缩函数”允许 $q=1$，与结论~\ref{c8:contract}的定义不同．
+
+第（2）问中值域为 $\left[0,1\right]$ 迫使 $q=1$；若要求 $q<1$，由 $1\leq q\left\lvert s-t\right\rvert<1$，这样的函数不存在．
+\end{remark}
+
+\section{不动点与通项、变换的轨道}
+
+\begin{conclusion}[线性与线性分式递推]\label{c8:frac}
+\begin{points}
+\item 设 $p\neq0$，$p\neq1$，$\lambda=\dfrac q{1-p}$ 是 $f\left(x\right)=px+q$ 的不动点，则 $f\left(x\right)-\lambda=p\left(x-\lambda\right)$；数列 $x_{n+1}=px_n+q$ 的通项为 $x_n=\lambda+p^{n-1}\left(x_1-\lambda\right)$．
+\item 设 $f\left(x\right)=\dfrac{ax+b}{cx+d}$（$c\neq0$，$ad-bc\neq0$）有两个不同的不动点 $\lambda$、$\mu$，则对 $f\left(x\right)$ 的定义域中的 $x$（$x\neq\mu$），
+$$
+\frac{f\left(x\right)-\lambda}{f\left(x\right)-\mu}=k\cdot\frac{x-\lambda}{x-\mu},\qquad k=\frac{a-c\lambda}{a-c\mu} .
+$$
+本课承认这一结论．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[换元与变换的轨道]\label{c8:conj}
+\begin{points}
+\item 设函数 $h\left(t\right)$、$g\left(t\right)$ 满足：对一切 $t\in T$，$g\left(t\right)\in T$，且 $f\left(h\left(t\right)\right)=h\left(g\left(t\right)\right)$．若 $x_1=h\left(t_1\right)$（$t_1\in T$），$x_{n+1}=f\left(x_n\right)$，$t_{n+1}=g\left(t_n\right)$，则 $x_n=h\left(t_n\right)$．
+\item $f\left(x\right)=x^2-2$ 与 $f\left(x\right)=2x^2-1$ 的迭代见第九课（切比雪夫多项式）．设 $0<\alpha<\dfrac\pi2$，$f\left(x\right)=\dfrac{x+\tan\alpha}{1-x\tan\alpha}$，则 $x=\tan\theta$ 时 $f\left(x\right)=\tan\left(\theta+\alpha\right)$（$\theta+\alpha\neq\dfrac\pi2+k\pi$，$k\in\Z$），即取 $h\left(\theta\right)=\tan\theta$，$g\left(\theta\right)=\theta+\alpha$，$f\left(x\right)$ 的迭代对应 $\theta\mapsto\theta+\alpha$．
+\item 设变换 $R$ 将平面点集 $G$ 映为 $G$，则 $G$ 中每一点 $P$ 的\term{轨道} $P$，$R\left(P\right)$，$R\left(R\left(P\right)\right)$，$\cdots$ 都在 $G$ 中．$R$ 为绕原点 $O$ 旋转 $\dfrac{2\pi}m$（$m\geq2$ 为整数）时，点 $P\neq O$ 的轨道是以 $O$ 为中心的正 $m$ 边形的 $m$ 个顶点．
+\item 平面点集 $G$ 是某个函数的图像，当且仅当 $G$ 中任意两个不同的点横坐标不同．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c8:frac}（1）}：$f\left(x\right)-\lambda=px+q-\dfrac q{1-p}=px-\dfrac{pq}{1-p}=p\left(x-\lambda\right)$，故 $\left\{x_n-\lambda\right\}$ 是公比为 $p$ 的等比数列（$x_1\neq\lambda$ 时）．
+
+\mbox{结论~\ref{c8:conj}（1）}：若 $x_n=h\left(t_n\right)$，则 $x_{n+1}=f\left(h\left(t_n\right)\right)=h\left(g\left(t_n\right)\right)=h\left(t_{n+1}\right)$，对 $n$ 归纳．
+
+\mbox{结论~\ref{c8:conj}（3）}：由 $R\left(G\right)=G$，$P\in G$ 时 $R\left(P\right)\in G$，对作用次数归纳．
+
+旋转 $\dfrac{2\pi}m$ 时，$R^k\left(P\right)$ 到 $O$ 的距离都等于 $\left\lvert OP\right\rvert$，极角依次增加 $\dfrac{2\pi}m$，作用 $m$ 次回到 $P$．
+\end{derivation}
+
+\begin{explanation}
+线性分式递推 $x_{n+1}=\dfrac{ax_n+b}{cx_n+d}$ 按不动点的个数选方法：两个不动点 $\lambda$、$\mu$ 时，$\left\{\dfrac{x_n-\lambda}{x_n-\mu}\right\}$ 是公比为 $k=f'\left(\lambda\right)$ 的等比数列（与结论~\ref{c8:rate}一致）；只有一个不动点 $\lambda$ 时，$\left\{\dfrac1{x_n-\lambda}\right\}$ 是等差数列；没有实数不动点时，例~11 的形式 $\dfrac{x+t}{1-tx}$ 以 $x=\tan\theta$ 换元化为角的平移，数列可能是周期数列．
+
+题目给出 $b_n=\dfrac1{a_n-2}$ 一类的代换时，代换中的常数是不动点（例~10 中 $2$）；取倒数后得到的一次递推 $b_{n+1}=4b_n+2$ 再以其不动点 $-\dfrac23$ 平移．
+\end{explanation}
+
+\begin{attention}
+用线性分式递推求通项时，须说明各项都不等于不动点 $\mu$，且都不使分母为零（例~10 由归纳得 $1\leq a_n<2$）；首项为不动点时，比值无意义，数列为常数列．
+
+以 $x=\tan\theta$ 换元时，$\theta_1$ 取在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 内，并排除使某个 $\theta_1+n\alpha$ 等于 $\dfrac\pi2+k\pi$ 的首项：例~11（1）中 $a_1\neq\pm\dfrac{\sqrt3}3$，（2）中取 $a_1=0$ 时 $a_7$ 无定义．
+\end{attention}
+
+\importance{2}
+% 题源ID：L08-MMS1-E10；类别：规范化整理；精确路径：2027Winter/references/2010全国Ⅰ卷（理）.pdf（网址 https://gaokao-math.pages.dev/普通高考/2010/2010大纲1理(河北,河南,山西,广西).pdf；2010年普通高等学校招生全国统一考试理科数学（全国卷Ⅰ），非官方排版，第2页，题面已与页面图像核对）；题号：T22；范围：保留原题，第（2）问补写“对一切 $n\in\N^*$”；所用网页版无答案，答案为独立求解，见 checks/verify_mms1.py．
+\begin{example}[2010全国Ⅰ卷（理）·T22][95mm]
+已知数列 $\left\{a_n\right\}$ 中，$a_1=1$，$a_{n+1}=c-\dfrac1{a_n}$．
+\begin{parts}
+\item 设 $c=\dfrac52$，$b_n=\dfrac1{a_n-2}$，求数列 $\left\{b_n\right\}$ 的通项公式；
+\item 求使不等式 $a_n<a_{n+1}<3$ 对一切 $n\in\N^*$ 成立的 $c$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）$2$ 是不动点，$a_{n+1}-2=\dfrac{a_n-2}{2a_n}$，取倒数得 $b_n$ 的一次递推；（2）由 $n=1$ 得必要条件 $2<c<4$；$a_1=1$ 位于两个不动点 $p<1<q$ 之间，数列严格增且趋于 $q$，条件化为 $q\leq3$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{（1）特征：$b_n=\frac1{a_n-2}$ 中的 $2$ 是方程 $x=\frac52-\frac1x$ 的根，即不动点}{$a_{n+1}-2=\frac{a_n-2}{2a_n}$，取倒数后 $b_{n+1}$ 是 $b_n$ 的一次式，由\mbox{结论~\ref{c8:frac}（1）}求通项．}
+
+\begin{explore}
+\xobs （2）条件对一切 $n$ 成立，含参数 $c$；$f\left(x\right)=c-\frac1x$ 在 $\left(0,+\infty\right)$ 上严格增，不动点满足 $x^2-cx+1=0$．
+\xtry 由 $n=1$ 得 $1<c-1<3$，即 $2<c<4$；再计算 $a_3$、$a_4$，列出更多的不等式．
+\xstuck 每多算一项，不等式更复杂；有限项的条件不能代替对一切 $n$ 成立．
+\xturn 增函数的迭代由首项与不动点的位置决定（\mbox{结论~\ref{c8:mono}（1）}）：$c>2$ 时两个不动点 $p<1<q$，$a_1=1$ 在二者之间，数列严格增且趋于 $q$；“$a_{n+1}<3$ 对一切 $n$ 成立”化为 $q\leq3$．
+\xpath \map{$2<c<4$\so$a_n\nearrow q$\so{}须 $q=\frac{c+\sqrt{c^2-4}}2\leq3$\so$c\leq\frac{10}3$}
+\xcheck $q>3$ 时极限大于 $3$，必有某项大于 $3$；$c=\frac{10}3$ 时 $q=3$，各项都小于 $3$，右端点可取．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $c=\dfrac52$ 时，方程 $x=\dfrac52-\dfrac1x$ 即 $2x^2-5x+2=0$，不动点为 $2$ 与 $\dfrac12$．
+
+由 $a_1=1$ 及数学归纳法，$1\leq a_n<2$：若 $1\leq a_n<2$，则 $\dfrac12<\dfrac1{a_n}\leq1$，$a_{n+1}=\dfrac52-\dfrac1{a_n}\in\left[\dfrac32,2\right)$．
+
+所以各项都不等于 $0$ 与 $2$，$b_n$ 都有定义，且
+$$
+a_{n+1}-2=\frac12-\frac1{a_n}=\frac{a_n-2}{2a_n} .
+$$
+
+取倒数，得
+$$
+b_{n+1}=\frac{2a_n}{a_n-2}=2+\frac4{a_n-2}=4b_n+2 .
+$$
+
+由\mbox{结论~\ref{c8:frac}（1）}，$b_{n+1}+\dfrac23=4\left(b_n+\dfrac23\right)$；又 $b_1=\dfrac1{1-2}=-1$，$\left\{b_n+\dfrac23\right\}$ 是首项为 $-\dfrac13$、公比为 $4$ 的等比数列．
+
+\result{所以 $b_n=-\dfrac{4^{n-1}+2}3$．}
+\item $c$ 的取值范围是 $\left(2,\dfrac{10}3\right]$．
+\begin{steps}
+\item 由 $n=1$ 得必要条件．
+
+$a_2=c-1$，由 $1<c-1<3$ 得 $2<c<4$．
+\item 以不动点为界．
+
+设 $2<c<4$．
+
+方程 $x=c-\dfrac1x$ 即 $x^2-cx+1=0$，判别式 $c^2-4>0$，两根 $p=\dfrac{c-\sqrt{c^2-4}}2$、$q=\dfrac{c+\sqrt{c^2-4}}2$ 满足 $pq=1$，$0<p<1<q$．
+
+记 $f\left(x\right)=c-\dfrac1x$，它在 $\left(0,+\infty\right)$ 上严格增，$f\left(q\right)=q$．
+
+$x\in\left[1,q\right)$ 时，$f\left(x\right)\geq f\left(1\right)=c-1>1$，$f\left(x\right)<f\left(q\right)=q$，故 $f\left(\left[1,q\right)\right)\subseteq\left[1,q\right)$．
+
+由 $a_1=1$ 及数学归纳法，各项都属于 $\left[1,q\right)$，都有定义．
+
+又 $a_2=c-1>a_1$，由\mbox{结论~\ref{c8:mono}（1）}，$\left\{a_n\right\}$ 严格增，且各项都小于 $q$．
+\item 确定 $c$ 的范围．
+
+由单调有界定理，$\lim\limits_{n\to\infty}a_n=L$ 存在，$L\in\left[1,q\right]$．
+
+$f\left(x\right)$ 在 $L$ 处连续，由\mbox{结论~\ref{c8:mono}（3）}，$L$ 是不动点；由 $L\geq1>p$，得 $L=q$．
+
+若 $q\leq3$，则对一切 $n$，$a_n<a_{n+1}<q\leq3$，满足条件．
+
+若 $q>3$，由 $\lim\limits_{n\to\infty}a_n=q>3$，存在 $n$ 使 $a_{n+1}>3$，不满足条件．
+
+$q\leq3$ 即 $\sqrt{c^2-4}\leq6-c$；由 $6-c>0$，两边平方得 $c^2-4\leq36-12c+c^2$，即 $c\leq\dfrac{10}3$．
+\end{steps}
+
+\result{所以 $c$ 的取值范围是 $\left(2,\dfrac{10}3\right]$．}
+
+\centerfigure{\FigACobwebC}{$c=\tfrac{10}3$：不动点为 $\tfrac13$ 与 $3$，由 $a_1=1$ 出发的数列严格增且趋于 $3$}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+（1）中 $b_{n+1}=4b_n+2$ 的系数 $4=\dfrac1{f'\left(2\right)}$（$f'\left(x\right)=\dfrac1{x^2}$）；也可由\mbox{结论~\ref{c8:frac}（2）}以两个不动点作比：$\dfrac{a_{n+1}-2}{a_{n+1}-\frac12}=\dfrac14\cdot\dfrac{a_n-2}{a_n-\frac12}$．
+
+右端点 $\dfrac{10}3$ 由极限 $q\leq3$ 确定，逐项验证前几项得不到；$c=\dfrac{18}5$ 时 $a_2=\dfrac{13}5<3$，而 $a_3=\dfrac{18}5-\dfrac5{13}=\dfrac{209}{65}>3$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L08-MMS1-E11；类别：原创；精确路径：—；题号：—；范围：以 $x=\tan\theta$ 换元，线性分式递推 $a_{n+1}=\frac{a_n+t}{1-ta_n}$ 对应 $\theta\mapsto\theta+\alpha$（$t=\tan\alpha$）；求使各项都有定义的首项，由正切函数的周期确定数列的最小正周期，由最小正周期反求 $t$；替换原 $x_{n+1}=x_n^2-2$ 的换元题（去重方案 Q19，与第九课例 2 同为余弦倍角换元）．
+\begin{example}[][90mm]
+设 $t>0$，数列 $\left\{a_n\right\}$ 满足 $a_{n+1}=\dfrac{a_n+t}{1-ta_n}$（$n\in\N^*$）．
+\begin{parts}
+\item 设 $t=\sqrt3$，求使 $\left\{a_n\right\}$ 的各项都有定义的 $a_1$ 的全部取值，并求此时 $\left\{a_n\right\}$ 的最小正周期；
+\item 若存在 $a_1$，使 $\left\{a_n\right\}$ 的各项都有定义，且 $\left\{a_n\right\}$ 是最小正周期为 $12$ 的周期数列，求 $t$ 的全部取值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+换元 $a_n=\tan\theta_n$，迭代对应 $\theta\mapsto\theta+\alpha$（$t=\tan\alpha$）；最小正周期是使 $T\alpha\in\pi\Z$ 的最小正整数 $T$，与 $a_1$ 无关；各项有定义须排除 $\theta_1+n\alpha=\dfrac\pi2+k\pi$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{（1）特征：$\frac{a_n+t}{1-ta_n}$ 是两角和的正切公式的形式，$\sqrt3=\tan\frac\pi3$}{换元 $a_n=\tan\theta_n$，迭代对应 $\theta\mapsto\theta+\frac\pi3$；不动点法不适用（$\sqrt3x^2+\sqrt3=0$ 无实根）．}
+
+\map{（2）\goal{目标：$t$ 的全部取值}\from{}$12$ 是使 $T\alpha\in\pi\Z$ 的最小正整数\from\paths{\ok{$t=\tan\alpha$，$a_n=\tan\left(\theta_1+\left(n-1\right)\alpha\right)$}\\[2pt]\no{计算 $12$ 次复合}{含参数，无法化简}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $\alpha=\arctan t\in\left(0,\dfrac\pi2\right)$，$t=\tan\alpha$，$f\left(x\right)=\dfrac{x+\tan\alpha}{1-x\tan\alpha}$．
+
+任一实数 $a_1$ 可写为 $a_1=\tan\theta_1$，$\theta_1\in\left(-\dfrac\pi2,\dfrac\pi2\right)$．
+
+设 $x=\tan\theta$．
+
+若 $\theta+\alpha\neq\dfrac\pi2+k\pi$（$k\in\Z$），由两角和的正切公式，$f\left(x\right)=\tan\left(\theta+\alpha\right)$；若 $\theta+\alpha=\dfrac\pi2+k\pi$，则 $\tan\theta=\dfrac1{\tan\alpha}$，$1-x\tan\alpha=0$，$f\left(x\right)$ 无定义．
+
+由\mbox{结论~\ref{c8:conj}（1）（2）}与数学归纳法：$a_1$，$a_2$，$\cdots$，$a_n$ 都有定义时，$a_k=\tan\left(\theta_1+\left(k-1\right)\alpha\right)$（$k\leq n$），且 $a_{n+1}$ 有定义当且仅当 $\theta_1+n\alpha\neq\dfrac\pi2+k\pi$（$k\in\Z$）．
+
+各项都有定义时，由 $\tan u=\tan v\iff u-v\in\pi\Z$（$u$、$v$ 都在正切函数的定义域内），对正整数 $T$，
+$$
+a_{n+T}=a_n\ \left(n\in\N^*\right)\iff T\alpha\in\pi\Z ,\qquad\left(*\right) ,
+$$
+这一条件与 $a_1$ 无关．
+\begin{parts}
+\item $t=\sqrt3$ 时 $\alpha=\dfrac\pi3$．
+
+各项都有定义，当且仅当对一切 $n\in\N^*$，$\theta_1\neq\dfrac\pi2-\dfrac{n\pi}3+k\pi$（$k\in\Z$）．
+
+$\dfrac{n\pi}3$ 除以 $\pi$ 的余数只有 $0$、$\dfrac\pi3$、$\dfrac{2\pi}3$ 三种，这些值在 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 内的只有 $\dfrac\pi6$（$n=1$）与 $-\dfrac\pi6$（$n=2$），故条件为 $\theta_1\neq\pm\dfrac\pi6$，即 $a_1\neq\pm\dfrac{\sqrt3}3$．
+
+由 $\left(*\right)$，$a_{n+T}=a_n$ 对一切 $n$ 成立当且仅当 $\dfrac{T\pi}3\in\pi\Z$，即 $3\mid T$．
+
+\result{所以 $a_1$ 的取值范围是 $\left\{x\mathrel{}\middle|\mathrel{}x\in\R,\ x\neq\pm\dfrac{\sqrt3}3\right\}$，此时 $\left\{a_n\right\}$ 的最小正周期为 $3$．}
+\item 由 $\left(*\right)$，$\left\{a_n\right\}$ 的最小正周期为 $12$，当且仅当 $12\alpha\in\pi\Z$，且 $0<T<12$ 时 $T\alpha\notin\pi\Z$．
+
+$12\alpha\in\pi\Z$ 即 $\alpha=\dfrac{p\pi}{12}$（$p\in\Z$），由 $0<\alpha<\dfrac\pi2$ 得 $1\leq p\leq5$．
+
+若 $p$ 与 $12$ 有公因数 $d>1$，则 $T=\dfrac{12}d<12$ 满足 $T\alpha=\dfrac pd\pi\in\pi\Z$，不满足；若 $p$ 与 $12$ 互质，$T\alpha=\dfrac{Tp}{12}\pi\in\pi\Z$ 推出 $12\mid T$，满足．
+
+故 $p=1$ 或 $p=5$，$\alpha=\dfrac\pi{12}$ 或 $\dfrac{5\pi}{12}$．
+
+下面说明存在 $a_1$ 使各项都有定义：取 $\theta_1=\dfrac\pi{24}$，则 $\theta_1+n\alpha$ 是 $\dfrac\pi{24}$ 的奇数倍，而 $\dfrac\pi2+k\pi$ 是 $\dfrac\pi{24}$ 的偶数倍，二者不相等．
+
+由两角差的正切公式，$\tan\dfrac\pi{12}=\tan\left(\dfrac\pi3-\dfrac\pi4\right)=\dfrac{\sqrt3-1}{1+\sqrt3}=2-\sqrt3$，$\tan\dfrac{5\pi}{12}=\dfrac1{\tan\frac\pi{12}}=2+\sqrt3$．
+
+\result{所以 $t$ 的全部取值为 $2-\sqrt3$ 与 $2+\sqrt3$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$f\left(x\right)=\dfrac{x+t}{1-tx}$ 没有实数不动点（方程化为 $t\left(x^2+1\right)=0$），与例~10 的两个不动点的情形不同：迭代对应角的平移 $\theta\mapsto\theta+\alpha$，$\dfrac\alpha\pi$ 为有理数时数列是周期数列，为无理数时数列不是周期数列．
+
+（2）中取 $a_1=0$ 不可行：$\alpha=\dfrac\pi{12}$ 时 $\theta_1+6\alpha=\dfrac\pi2$，$a_7$ 无定义．
+\end{remark}
+
+\importance{3}
+% 题源ID：L08-MMS1-E12；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2018年上海高考数学试卷.pdf（第2页）；另见 课程LaTeX/上海高考数学合集/papers/fall/2018.tex；题号：T16；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2018上海高考·T16][40mm]
+设 $D$ 是含数 $1$ 的有限实数集，$f\left(x\right)$ 是定义在 $D$ 上的函数．若 $f\left(x\right)$ 的图像绕原点逆时针旋转 $\dfrac\pi6$ 后与原图像重合，则在以下各项中，$f\left(1\right)$ 的可能取值只能是\choice{$\mathrm B$}
+\begin{choices}(4)
+\task $\sqrt3$
+\task $\dfrac{\sqrt3}2$
+\task $\dfrac{\sqrt3}3$
+\task $0$
+\end{choices}
+\end{example}
+
+\begin{approach}
+点 $\left(1,f\left(1\right)\right)$ 旋转所得的 $12$ 个点都在图像上，横坐标须两两不同；两点横坐标相同当且仅当极角之和为 $2\pi$ 的整数倍，问题化为初始极角是否为 $\dfrac\pi{12}$ 的整数倍．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 图像绕原点旋转 $\frac\pi6$ 后与自身重合，点 $P\left(1,f\left(1\right)\right)$ 的轨道（$12$ 个点）都在图像上；函数图像上不同的点横坐标不同．
+\xtry 对每个选项逐个旋转，计算 $12$ 个点的坐标，判断能否构成函数的图像．
+\xstuck 计算繁琐，且排除选项须找出横坐标相同的两点，构造又须说明 $12$ 个横坐标两两不同．
+\xturn 圆上两个不同的点横坐标相同，当且仅当它们关于 $x$ 轴对称，即极角之和是 $2\pi$ 的整数倍；问题化为初始极角 $\theta_0$ 是否为 $\frac\pi{12}$ 的整数倍．
+\xpath \map{$\theta_0=\frac\pi3,\ \frac\pi6,\ 0$ 是 $\frac\pi{12}$ 的倍数\so{}排除 A、C、D；\ B：$\theta_0\in\left(\frac\pi6,\frac\pi4\right)$}
+\xcheck B 项还须构造：取 $D$ 为 $12$ 个点的横坐标组成的集合，图像即这 $12$ 个点．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $f\left(x\right)$ 的图像为 $G$，$R$ 为绕原点逆时针旋转 $\dfrac\pi6$．
+
+由题设，$R\left(G\right)=G$．
+
+点 $P\left(1,f\left(1\right)\right)\in G$，$P\neq O$．
+
+由\mbox{结论~\ref{c8:conj}（3）}，$P$ 的轨道 $P_k=R^k\left(P\right)$（$k=0,1,\cdots,11$）都在 $G$ 中，它们是以 $O$ 为中心的正十二边形的顶点；设 $P$ 的极角为 $\theta_0$，则 $P_k$ 的极角为 $\theta_0+\dfrac{k\pi}6$．
+
+由\mbox{结论~\ref{c8:conj}（4）}，这 $12$ 个点的横坐标两两不同．
+
+圆上两个不同的点横坐标相同，当且仅当它们关于 $x$ 轴对称，即极角之和是 $2\pi$ 的整数倍．
+\begin{labelled}
+\item[A：]$f\left(1\right)=\sqrt3$，$\theta_0=\dfrac\pi3$，$P_1$、$P_7$ 的极角为 $\dfrac\pi2$、$\dfrac{3\pi}2$，都在 $y$ 轴上，横坐标都为 $0$，不可能．
+\item[C：]$f\left(1\right)=\dfrac{\sqrt3}3$，$\theta_0=\dfrac\pi6$，$P_2$、$P_8$ 都在 $y$ 轴上，不可能．
+\item[D：]$f\left(1\right)=0$，$\theta_0=0$，$P_3$、$P_9$ 都在 $y$ 轴上，不可能．
+\item[B：]$f\left(1\right)=\dfrac{\sqrt3}2$．
+
+由 $\dfrac{\sqrt3}3<\dfrac{\sqrt3}2<1$ 及正切函数的单调性，$\theta_0\in\left(\dfrac\pi6,\dfrac\pi4\right)$．
+
+$P_i$、$P_j$（$i\neq j$）关于 $x$ 轴对称，须 $2\theta_0+\dfrac{\left(i+j\right)\pi}6$ 是 $2\pi$ 的整数倍，即 $\theta_0$ 是 $\dfrac\pi{12}$ 的整数倍，而 $\left(\dfrac\pi6,\dfrac\pi4\right)$ 内没有 $\dfrac\pi{12}$ 的整数倍．
+
+故 $12$ 个点的横坐标两两不同，依次为 $\pm1$，$\pm\dfrac{\sqrt3}4$，$\pm\dfrac14$，$\pm\dfrac{\sqrt3}2$，$\pm\dfrac54$，$\pm\dfrac{3\sqrt3}4$．
+
+取 $D$ 为这 $12$ 个横坐标组成的集合，$f\left(x\right)$ 在每个横坐标处取对应点的纵坐标，则 $1\in D$，图像为这 $12$ 个点，旋转 $\dfrac\pi6$ 后与自身重合．
+\end{labelled}
+
+\result{故选 $\mathrm B$．}
+
+\figurepair{\FigARotGood}{$f\left(1\right)=\tfrac{\sqrt3}2$：$12$ 个点的横坐标两两不同}{\FigARotBad}{$f\left(1\right)=\tfrac{\sqrt3}3$：$P_2$、$P_8$ 的横坐标相同}
+\end{solution}
+
+\begin{remark}
+同样的推理表明：若图像绕原点旋转 $\dfrac{2\pi}m$（$m\geq3$ 为整数）后与自身重合，则图像上任一点 $P\neq O$ 的极角都不是 $\dfrac\pi m$ 的整数倍；$m=12$ 时排除了 A、C、D 三项的 $\dfrac{4\pi}{12}$、$\dfrac{2\pi}{12}$、$0$．
+\end{remark}

@@ -1,0 +1,901 @@
+% 第五课 数形结合思想（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms2.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 题干后的 approach（【方法】）只在教师版显示。
+
+\maketitle
+
+\section{图像的位置关系：比较大小与解不等式}
+
+不等式 $f\left(x\right)>g\left(x\right)$ 的解集与几个数的大小顺序，可由函数图像的上下、左右位置读出．
+
+\begin{conclusion}[图像的上下位置]\label{c5:pos}
+设 $f\left(x\right)$、$g\left(x\right)$ 在区间 $D$ 上连续．
+\begin{points}
+\item 不等式 $f\left(x\right)>g\left(x\right)$ 在 $D$ 上的解集，是曲线 $y=f\left(x\right)$ 位于曲线 $y=g\left(x\right)$ \term{上方}的部分所对应的 $x$ 的集合．两曲线公共点的横坐标是 $f\left(x\right)-g\left(x\right)$ 的零点；在相邻两个零点之间，$f\left(x\right)-g\left(x\right)$ 的符号不变，取其中一点的函数值即可确定．
+\item 比较同一自变量处的几个函数值，比较竖直线 $x=x_0$ 与各曲线交点的上下顺序；比较满足 $f_1\left(x_1\right)=f_2\left(x_2\right)=c$ 的几个自变量，比较水平线 $y=c$ 与各曲线交点的左右顺序．
+\item 若在 $D$ 上 $\psi\left(x\right)<\varphi\left(x\right)\leq g\left(x\right)$，则曲线 $y=\psi\left(x\right)$ 与 $y=g\left(x\right)$ 在 $D$ 上没有公共点；$\varphi\left(x\right)$ 常取曲线 $y=g\left(x\right)$ 的切线，称为\term{隔离直线}．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c5:pos}（1）}：记 $F\left(x\right)=f\left(x\right)-g\left(x\right)$．
+
+若 $F\left(x\right)$ 在两个相邻零点之间取值异号，由零点存在定理，其间另有零点，矛盾．
+
+\mbox{结论~\ref{c5:pos}（3）}：$\psi\left(x\right)<\varphi\left(x\right)\leq g\left(x\right)$ 给出 $\psi\left(x\right)<g\left(x\right)$，方程 $\psi\left(x\right)=g\left(x\right)$ 在 $D$ 上无解．
+\end{derivation}
+
+\begin{explanation}
+不等式两边是不同类型的函数（如 $2^x$ 与 $x^2$、$\log_2x$ 与 $\sqrt x$），不能用代数变形求解时：将不等式化为两个函数的大小比较，必要时先换元，使两个函数的图像易于作出；求出两曲线的全部公共点（试值后由单调性说明没有其他公共点）；在公共点分成的每个区间内取一点，确定上下位置，写出解集．
+
+公共点是否属于解集由不等号是否含等号决定．
+
+几个数由同一参数决定时（如 2025全国一卷·T8 中 $x=2^{k-2}$，$y=3^{k-3}$，$z=5^{k-5}$），取对数化为参数的一次函数；大小顺序只在直线的交点处改变，由交点的横坐标可写出全部可能的顺序．
+\end{explanation}
+
+\begin{attention}
+图像仅能用于发现公共点与上下位置，公共点的个数与位置仅能由解析式确定（试值、单调性、零点存在定理），不能依据草图下结论（草图往往不按比例，上海卷也常常不给图）：$y=2^x$ 与 $y=x^2$ 在 $\left(2,4\right)$ 上的纵向距离不超过 $1.1$（$x=3$ 时为 $1$），在 $x<0$ 时还有一个公共点，描点作图容易漏判．
+
+题设中的范围（如“在第一象限内”“$x>0$”）须写入曲线的定义域．
+\end{attention}
+
+\importance{2}
+% 题源ID：L05-MMS2-E01；类别：原题；精确路径：FirstRoundReview/素材/高考补充/2025年全国一卷数学公开原题与解析.pdf（第2页）；题号：T8；范围：保留原题与四个选项，仅统一符号和排版．
+\begin{example}[2025全国一卷·T8][36mm][\aux{\FigBLogLines}]
+若实数 $x$、$y$、$z$ 满足 $2+\log_2x=3+\log_3y=5+\log_5z$，则 $x$、$y$、$z$ 的大小关系不可能是\choice{$\mathrm B$}
+\begin{choices}(4)
+\task $x>y>z$
+\task $x>z>y$
+\task $y>x>z$
+\task $y>z>x$
+\end{choices}
+\end{example}
+
+\begin{approach}
+解法一：特殊值排除；解法二：数形结合（\mbox{结论~\ref{c5:pos}（2）}，取对数后比较竖直线 $k=k_0$ 与三条直线交点的上下位置）．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：三式相等，含三个未知数}{设公共值为 $k$，则 $x=2^{k-2}$，$y=3^{k-3}$，$z=5^{k-5}$；问题化为“$k$ 变化时哪一种顺序始终不出现”．}
+
+\cue{特征：底数、指数都不同的幂比较大小}{取对数，$\ln x$、$\ln y$、$\ln z$ 都是 $k$ 的一次函数，比较竖直线 $k=k_0$ 与三条直线交点的上下位置．}
+
+\map{\goal{要判断哪种顺序不可能}\from\paths{\ok{特殊值排除}：取 $k=2,6,8$ 依次得 A、C、D，排除这三项\\[2pt]\ok{直线的交点}：$x>z>y$ 要求 $k<k_2$ 且 $k>k_3$，而 $k_3>k_2$\\[2pt]\no{由单调性比较三个幂}{底数与指数都不同}}}
+\end{thinkmap}
+
+\begin{solution}
+记三式的公共值为 $k$，则 $x=2^{k-2}$，$y=3^{k-3}$，$z=5^{k-5}$，每个实数 $k$ 对应唯一的一组 $x$、$y$、$z$．
+
+\method{解法一（特殊值排除）}
+\begin{labelled}
+\item[A：]$k=2$ 时，$x=1$，$y=\dfrac13$，$z=\dfrac1{125}$，$x>y>z$；
+\item[C：]$k=6$ 时，$x=16$，$y=27$，$z=5$，$y>x>z$；
+\item[D：]$k=8$ 时，$x=64$，$y=243$，$z=125$，$y>z>x$．
+\end{labelled}
+
+\result{A、C、D 都可能成立，故选 $\mathrm B$．}
+
+\method{解法二（数形结合）}由对数函数的单调性，$x$、$y$、$z$ 的大小顺序与
+$$
+\ln x=\left(k-2\right)\ln2,\qquad\ln y=\left(k-3\right)\ln3,\qquad\ln z=\left(k-5\right)\ln5
+$$
+的大小顺序相同．
+
+三者都是 $k$ 的一次函数，图像是斜率依次为 $\ln2<\ln3<\ln5$ 的三条直线．
+
+由 $\left(k-2\right)\ln2>\left(k-5\right)\ln5$ 得 $k<k_2$，其中 $k_2=2+\dfrac{3\ln5}{\ln\frac52}$；由 $\left(k-5\right)\ln5>\left(k-3\right)\ln3$ 得 $k>k_3$，其中 $k_3=3+\dfrac{2\ln5}{\ln\frac53}$．
+
+由 $\left(\dfrac52\right)^2=\dfrac{25}4>\dfrac{125}{27}=\left(\dfrac53\right)^3$ 得 $2\ln\dfrac52>3\ln\dfrac53$，即 $\dfrac2{\ln\frac53}>\dfrac3{\ln\frac52}$，故 $k_3>k_2$．\result{$x>z>y$ 要求 $k<k_2$ 且 $k>k_3$，不可能成立，故选 $\mathrm B$．}
+
+右图中三条直线两两交于 $k_1<k_2<k_3$，$k$ 增大时次序依次为 $x>y>z$，$y>x>z$，$y>z>x$，$z>y>x$．
+\end{solution}
+
+\begin{remark}
+解法一由三个特殊值说明 A、C、D 可能成立；解法二证明 $x>z>y$ 不可能成立，并由直线交点的横坐标写出全部可能的顺序，若改为填空题“写出所有可能的顺序”，只能用解法二．
+
+比较 $p^{k-m}$ 型幂的大小，可取对数化为一次函数．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E02；类别：原创；精确路径：—；题号：—；范围：换元 $t=\sqrt x$ 后化为 $y=2^t$ 与 $y=t^2$（$t>0$）图像的上下位置；公共点 $t=2$、$t=4$ 由试值得到，没有其他公共点由 $\varphi(t)=t\ln2-2\ln t$ 先减后增说明；解法二对 $\sqrt x-\log_2x$ 求导．
+\begin{example}[][32mm]
+不等式 $\log_2x<\sqrt x$ 的解集为\blank{$\left(0,4\right)\cup\left(16,+\infty\right)$}．
+\end{example}
+
+\begin{approach}
+解法一：换元 $t=\sqrt x$，\mbox{结论~\ref{c5:pos}（1）}（比较 $y=2^t$ 与 $y=t^2$ 的上下位置）；解法二：构造函数 $\sqrt x-\log_2x$，求导后试值．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$\log_2x$ 与 $\sqrt x$ 是不同类型的函数，不能用代数变形求解}{比较两曲线的上下位置；换元 $t=\sqrt x$ 后 $\log_2x=\log_2t^2$，化为 $y=2^t$ 与 $y=t^2$（$t>0$）的上下位置．}
+
+\map{\goal{解 $\log_2x<\sqrt x$}\from\paths{\ok{换元后比较 $y=2^t$ 与 $y=t^2$（解法一）}\\[2pt]\ok{构造 $F\left(x\right)=\sqrt x-\log_2x$，先减后增，试值 $F\left(4\right)=F\left(16\right)=0$（解法二）}\\[2pt]\no{两边平方}{$\log_2x$ 可能为负，平方不是等价变形}}}
+
+\map{\goal{求 $2^t>t^2$ 的正数解}\from{}公共点恰为 $t=2$、$t=4$\from\need{试值：$\varphi\left(2\right)=\varphi\left(4\right)=0$\\$\varphi\left(t\right)=t\ln2-2\ln t$ 先减后增，至多两个零点}}
+\end{thinkmap}
+
+\begin{solution}
+不等式的定义域为 $\left(0,+\infty\right)$．
+
+\method{解法一（图像的位置关系）}令 $t=\sqrt x$，$t>0$，$t$ 与 $x$ 一一对应，$\log_2x=2\log_2t=\log_2t^2$．
+
+不等式化为 $\log_2t^2<t=\log_22^t$，由 $y=\log_2u$ 严格增，即 $t^2<2^t$．
+
+问题化为：曲线 $y=2^t$ 在哪些 $t>0$ 处位于曲线 $y=t^2$ 的上方．
+
+$t>0$ 时，两边取自然对数，$2^t>t^2\iff\varphi\left(t\right)>0$，其中 $\varphi\left(t\right)=t\ln2-2\ln t$．
+
+$\varphi'\left(t\right)=\ln2-\dfrac2t$，$\varphi\left(t\right)$ 在 $\left(0,\dfrac2{\ln2}\right]$ 上严格减，在 $\left[\dfrac2{\ln2},+\infty\right)$ 上严格增，至多有两个零点．
+
+$\varphi\left(2\right)=2\ln2-2\ln2=0$，$\varphi\left(4\right)=4\ln2-2\ln4=0$，故两曲线在 $t>0$ 上的公共点恰为 $t=2$ 与 $t=4$．
+
+由\mbox{结论~\ref{c5:pos}（1）}，$\varphi\left(t\right)$ 在 $\left(0,2\right)$、$\left(2,4\right)$、$\left(4,+\infty\right)$ 上各自不变号：
+$$
+\varphi\left(1\right)=\ln2>0,\qquad\varphi\left(3\right)=\ln\frac89<0,\qquad\varphi\left(8\right)=2\ln2>0 .
+$$
+故 $t^2<2^t\iff0<t<2$ 或 $t>4$．
+
+\centerfigure{\FigBExpSquare}{$t>0$ 时，曲线 $y=2^t$ 在 $\left(0,2\right)$ 与 $\left(4,+\infty\right)$ 上位于 $y=t^2$ 的上方}
+
+\result{由 $x=t^2$，解集为 $\left(0,4\right)\cup\left(16,+\infty\right)$．}
+
+\method{解法二（构造函数）}记 $F\left(x\right)=\sqrt x-\log_2x$（$x>0$），
+$$
+F'\left(x\right)=\frac1{2\sqrt x}-\frac1{x\ln2}=\frac{\sqrt x\ln2-2}{2x\ln2} .
+$$
+记 $x_1=\left(\dfrac2{\ln2}\right)^2$，$F\left(x\right)$ 在 $\left(0,x_1\right]$ 上严格减，在 $\left[x_1,+\infty\right)$ 上严格增，至多有两个零点．
+
+$F\left(4\right)=2-2=0$，$F\left(16\right)=4-4=0$；由 $\dfrac12<\ln2<1$ 得 $2<\dfrac2{\ln2}<4$，$4<x_1<16$．
+
+故 $F\left(x\right)>0\iff0<x<4$ 或 $x>16$．
+
+\result{所以解集为 $\left(0,4\right)\cup\left(16,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+换元后 $\log_2x<\sqrt x$ 与 $t^2<2^t$ 同解，原不等式的分界点 $4$、$16$ 是 $y=2^t$ 与 $y=t^2$ 的公共点 $t=2$、$t=4$ 的平方．
+
+$y=2^t$ 与 $y=t^2$ 在 $t<0$ 上还有一个公共点，本题 $t>0$，不予考虑．
+\end{remark}
+
+\importance{3}
+% 题源ID：L05-MMS2-E03；类别：规范化整理；精确路径：2027Winter/references/2026上海高考（回忆版）.pdf（回忆版，https://gaokao-math.pages.dev/普通高考/2026/2026上海.pdf，第3页）；题号：T19；范围：回忆版题面已核对，保留两问；第（1）问补写“不等式”，第（2）问补写“若”，其余仅统一符号和排版；原卷无答案，答案自解．
+\begin{example}[2026上海高考（回忆版）·T19][90mm][\aux{\FigBRotateTangent}]
+已知 $a\in\R$，函数 $f\left(x\right)=x^2+ax+3$，$g\left(x\right)=4x+\dfrac1{x^2}$．
+\begin{parts}
+\item 已知 $f\left(1\right)=4$，求不等式 $f\left(x\right)+\dfrac1{x^2}>g\left(x\right)$ 的解集；
+\item 已知 $a\neq0$，$l_1$ 是曲线 $y=f\left(x\right)$ 在点 $\left(0,3\right)$ 处的切线，$l_2$ 是过点 $\left(0,3\right)$ 且垂直于 $l_1$ 的直线．若曲线 $y=g\left(x\right)$ 与 $l_1$、$l_2$ 在第一象限内均无公共点，求 $a$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（2）解法一：数形结合（以过 $P$ 的切线为隔离直线，\mbox{结论~\ref{c5:pos}（1）（3）}；切线的求法见秋季第十七课结论《切线方程与公切线》）；解法二：分离参数与换元．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）$l_1$：$y=ax+3$ 与 $l_2$：$y=-\frac1ax+3$ 都经过 $P\left(0,3\right)$，斜率分别为 $a$、$-\frac1a$；要求两条直线与曲线 $y=g\left(x\right)$ 在第一象限内都没有公共点．
+\xtry 分别联立：$ax+3=4x+\frac1{x^2}$ 化为 $\left(4-a\right)x^3-3x^2+1=0$ 没有正根，再对斜率 $-\frac1a$ 重复一次．
+\xstuck 三次方程的系数含参数，没有正根的条件须按 $4-a$ 的符号讨论单调性；同样的讨论还要对 $-\frac1a$ 再做一遍．
+\xturn 两条直线都过定点 $P$，可统一为“过 $P$、斜率为 $k$ 的直线与曲线在第一象限内没有公共点”，先求 $k$ 的范围；直线绕 $P$ 转动，由无公共点变为有公共点的临界位置是过 $P$ 的切线．
+\xpath \map{\goal{$k$ 的分界值}\from\paths{\ok{过 $P$ 的切线：$g\left(t\right)-tg'\left(t\right)=3$，$t=1$，斜率 $2$（解法一）}\\[2pt]\ok{分离参数：$4-k=3s-s^3$（$s=\frac1x$）没有正根（解法二）}}}
+\xcheck $k<2$ 时直线在切线 $y=2x+3$ 下方，曲线在切线上方，没有公共点；$k\geq2$ 时由零点存在定理（或 $3s-s^3$ 的值域）有公共点；最后解 $a<2$ 且 $-\frac1a<2$，须按 $a$ 的符号分类．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由 $f\left(1\right)=4+a=4$ 得 $a=0$．
+
+不等式化为 $x^2+3+\dfrac1{x^2}>4x+\dfrac1{x^2}$，即
+$$
+x^2-4x+3>0\quad\text{且}\quad x\neq0 ,
+$$
+\result{解集为 $\left(-\infty,0\right)\cup\left(0,1\right)\cup\left(3,+\infty\right)$．}
+\item 由 $f'\left(x\right)=2x+a$ 得 $f'\left(0\right)=a$，$l_1$：$y=ax+3$；$a\neq0$，$l_2$：$y=-\dfrac1ax+3$．
+
+两条直线都经过点 $P\left(0,3\right)$．
+
+$x>0$ 时 $g\left(x\right)>0$，故曲线 $y=g\left(x\right)$ 与直线 $y=kx+3$ 在第一象限内的公共点，与方程 $kx+3=g\left(x\right)$ 的正根一一对应．
+
+下面证明：该方程没有正根当且仅当 $k<2$．
+
+\method{解法一（数形结合）}由导数的几何意义，曲线在点 $\left(t,g\left(t\right)\right)$（$t>0$）处的切线经过 $P$，当且仅当
+$$
+3=g\left(t\right)-tg'\left(t\right)=4t+\frac1{t^2}-t\left(4-\frac2{t^3}\right)=\frac3{t^2} ,
+$$
+得 $t=1$．
+
+切点为 $T\left(1,5\right)$，切线为 $y=2x+3$．
+
+$x>0$ 时，$g\left(x\right)-\left(2x+3\right)=\dfrac{2x^3-3x^2+1}{x^2}=\dfrac{\left(x-1\right)^2\left(2x+1\right)}{x^2}\geq0$，曲线在切线上方，只在 $T$ 处与切线相交．
+
+\begin{branches}
+\item[$k<2$ 时：]对 $x>0$，$kx+3<2x+3\leq g\left(x\right)$，无公共点（右图中 $a=1$，$l_1$、$l_2$ 都在切线下方）．
+\item[$k=2$ 时：]有公共点 $T$．
+\item[$k>2$ 时：]记 $d\left(x\right)=g\left(x\right)-kx-3$，则 $d\left(1\right)=2-k<0$；取 $x_0=\dfrac1{k+3}\in\left(0,1\right)$，$d\left(x_0\right)>\left(k+3\right)^2-k-3>0$，由零点存在定理，$\left(x_0,1\right)$ 内有公共点的横坐标．
+\end{branches}
+
+\method{解法二（分离参数与换元）}$x>0$ 时，$kx+3=4x+\dfrac1{x^2}\iff4-k=\dfrac3x-\dfrac1{x^3}$．
+
+令 $s=\dfrac1x$，$s$ 与 $x$ 在 $\left(0,+\infty\right)$ 上一一对应，方程化为 $4-k=u\left(s\right)$，$u\left(s\right)=3s-s^3$．
+
+$u'\left(s\right)=3\left(1-s^2\right)$，$u\left(s\right)$ 在 $\left(0,1\right)$ 上严格增，在 $\left(1,+\infty\right)$ 上严格减，最大值 $u\left(1\right)=2$；$s\to0$ 时 $u\left(s\right)\to0$，$s\to+\infty$ 时 $u\left(s\right)\to-\infty$．
+
+$u\left(s\right)$ 在 $\left(0,+\infty\right)$ 上的值域为 $\left(-\infty,2\right]$，故方程有正根当且仅当 $4-k\leq2$，即 $k\geq2$．
+
+于是题设等价于 $a<2$ 且 $-\dfrac1a<2$．
+\begin{branches}
+\item[$a>0$ 时：]$-\dfrac1a<0<2$ 成立，得 $0<a<2$；
+\item[$a<0$ 时：]两边同乘 $a$ 得 $-1>2a$，即 $a<-\dfrac12$．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left(-\infty,-\dfrac12\right)\cup\left(0,2\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一由过 $P$ 的切线得到分界斜率 $2$，两个方向分别由“曲线在切线上方”与零点存在定理证明；解法二由 $3s-s^3$ 的值域一次给出等价条件．
+
+第（1）问须去掉 $x=0$；解 $-\dfrac1a<2$ 须按 $a$ 的符号讨论．
+\end{remark}
+
+\section{代数式的几何意义：距离、斜率与截距}
+
+\begin{conclusion}[距离、斜率与截距]\label{c5:geo}
+\begin{points}
+\item 圆心为 $O_1$、半径为 $r$ 的圆上的点到定点 $Q$ 的距离，最小值为 $\left\lvert|QO_1|-r\right\rvert$，最大值为 $|QO_1|+r$；到定直线的距离，最小值为 $\max\left\{d-r,0\right\}$，最大值为 $d+r$，其中 $d$ 为圆心到直线的距离．
+\item 平行直线 $Ax+By+C_1=0$ 与 $Ax+By+C_2=0$ 间的距离为 $\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}$；点 $P$ 到线段 $MN$ 的距离：$P$ 在直线 $MN$ 上的射影在线段上时为点到直线的距离，否则为 $|PM|$、$|PN|$ 中的较小者．
+\item $\frac{y-n}{x-m}$（$x\neq m$）是点 $\left(x,y\right)$ 与 $\left(m,n\right)$ 连线的\term{斜率}；$t=Ax+By$（$B\neq0$）与直线 $Ax+By=t$ 在 $y$ 轴上的\term{截距} $\frac tB$ 一一对应．在光滑弧段上求最值时，考察动直线与弧相切的位置及弧段端点．曲线有折点时还须比较折点，开端点或使分母为零的点不能作为取到最值的位置．
+\item 互为\term{反函数}的两个函数的图像关于直线 $y=x$ 对称．$y=f\left(x\right)$ 严格增时，它与其反函数图像的公共点都在直线 $y=x$ 上；严格减时不一定．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+由三角形的三边关系，$\left\lvert|QO_1|-r\right\rvert\leq|PQ|\leq|QO_1|+r$，等号在 $P$ 为直线 $QO_1$ 与圆的交点时成立；到定直线的距离在过圆心且垂直于该直线的直径的两个端点处取得最值．
+
+射影 $H$ 不在线段 $MN$ 上时，设 $N$ 在 $M$、$H$ 之间，线段上的点到 $P$ 的距离随它与 $H$ 的距离减小而减小，最小值为 $|PN|$．
+
+$B\neq0$ 时，直线 $Ax+By=t$ 即 $y=-\dfrac ABx+\dfrac tB$．
+
+双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ 在第一象限内的点满足 $\left(bx-ay\right)\left(bx+ay\right)=a^2b^2$，到渐近线 $bx-ay=0$ 的距离为 $\dfrac{a^2b^2}{c\,\left(bx+ay\right)}$；点远离顶点时 $x$、$y$ 都增大，$bx+ay$ 无上界，故这一距离严格减且趋于 $0$，但始终大于 $0$（例题 2025上海高考·T15 用到）．
+
+\mbox{结论~\ref{c5:geo}（4）}：设 $\left(x_0,y_0\right)$ 是公共点，则 $f\left(x_0\right)=y_0$，$f\left(y_0\right)=x_0$；$f\left(x\right)$ 严格增时，若 $x_0<y_0$，则 $y_0=f\left(x_0\right)<f\left(y_0\right)=x_0$，矛盾，同样 $x_0>y_0$ 也不可能，故 $x_0=y_0$．
+
+严格减的反例：$y=\left(\frac1{16}\right)^x$ 与 $y=\log_{\frac1{16}}x$ 有公共点 $\left(\frac12,\frac14\right)$ 与 $\left(\frac14,\frac12\right)$，都不在直线 $y=x$ 上．
+\end{derivation}
+
+\begin{explanation}
+代数式含平方和的算术平方根、两个差的比或一次式，且变量满足某曲线（或曲线的一部分）的方程时，写出代数式的几何意义（距离、斜率、截距）以及动点所在的曲线和曲线的端点，作出曲线与动直线，由图形求最值，并说明最值能否取到．
+
+动点趋于渐近线时，距离只能无限接近极限值而取不到（2025上海高考·T15 中面积的下确界 $\frac12$ 取不到）．
+\end{explanation}
+
+\begin{attention}
+曲线为一段弧时，切点可能不在弧上，此时最值在端点处取得．
+
+斜率式中 $x=m$ 的点须单独检查，经过这一点的直线斜率不存在．
+
+求点到线段的距离，须先判断射影是否在线段上．
+\end{attention}
+
+\importance{2}
+% 题源ID：L05-MMS2-E04；类别：原题；精确路径：FirstRoundReview/素材/高考补充/2025年全国一卷数学公开原题与解析.pdf（第2页）；题号：T7；范围：保留原题与四个选项，仅统一符号和排版．
+\begin{example}[2025全国一卷·T7][36mm][\aux{\FigBCircleBands}]
+若圆 $x^2+\left(y+2\right)^2=r^2$（$r>0$）上到直线 $y=\sqrt3x+2$ 的距离为 $1$ 的点有且仅有 $2$ 个，则 $r$ 的取值范围是\choice{$\mathrm B$}
+\begin{choices}(4)
+\task $\left(0,1\right)$
+\task $\left(1,3\right)$
+\task $\left(3,+\infty\right)$
+\task $\left(0,+\infty\right)$
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c5:geo}（1）（2）}（圆上的点到直线的距离、平行线间的距离）；解法一：数形结合（两条平行线与圆的公共点）；解法二：三角换元与辅助角公式．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：“到直线的距离为 $1$ 的点”}{这些点组成与 $l$ 平行且距离为 $1$ 的两条直线 $l_1$、$l_2$；所求点数等于圆与 $l_1$、$l_2$ 的公共点个数之和，由圆心到两直线的距离 $1$、$3$ 与 $r$ 比较．}
+\end{thinkmap}
+
+\begin{solution}
+圆心为 $C\left(0,-2\right)$，直线 $l$：$\sqrt3x-y+2=0$，$C$ 到 $l$ 的距离 $d=\dfrac{|0+2+2|}2=2$．
+
+\method{解法一（数形结合）}到 $l$ 的距离为 $1$ 的点组成两条与 $l$ 平行的直线 $\sqrt3x-y+c=0$．
+
+由\mbox{结论~\ref{c5:geo}（2）}，$\dfrac{|c-2|}2=1$，得 $c=0$ 或 $c=4$，即 $l_1$：$\sqrt3x-y=0$，$l_2$：$\sqrt3x-y+4=0$．
+
+$C$ 到 $l_1$、$l_2$ 的距离分别为 $\dfrac{|0+2|}2=1$、$\dfrac{|2+4|}2=3$．
+
+圆与 $l_1$ 的公共点个数：$r>1$ 时为 $2$，$r=1$ 时为 $1$，$r<1$ 时为 $0$；圆与 $l_2$ 的公共点个数：$r>3$ 时为 $2$，$r=3$ 时为 $1$，$r<3$ 时为 $0$．
+
+\result{公共点共 $2$ 个当且仅当 $1<r<3$（右图为 $r=2$ 的情形）．}
+
+\method{解法二（三角换元）}设圆上的点为 $\left(r\cos\theta,-2+r\sin\theta\right)$，$\theta\in\left[0,2\pi\right)$，它到 $l$ 的距离为
+$$
+\frac{|\sqrt3r\cos\theta-\left(-2+r\sin\theta\right)+2|}2=\left\lvert2+r\cos\left(\theta+\frac\pi6\right)\right\rvert .
+$$
+距离为 $1$ 当且仅当 $\cos\left(\theta+\dfrac\pi6\right)=-\dfrac1r$ 或 $-\dfrac3r$．
+
+$\theta+\dfrac\pi6$ 取遍一个周期，$\cos\varphi=c$ 的解的个数在 $|c|<1$、$|c|=1$、$|c|>1$ 时分别为 $2$、$1$、$0$．
+
+\begin{branches}
+\item[$r\leq1$ 时：]两式至多共有 $1$ 个解；
+\item[$1<r<3$ 时：]共 $2$ 个解；
+\item[$r\geq3$ 时：]至少 $3$ 个解．
+\end{branches}
+
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+两种解法都归结为两条平行线（两个方程）与圆的公共点计数；分界值 $1$、$3$ 是圆心到两条平行线的距离 $d-1$、$d+1$（$d=2$）．
+
+只考虑 $l$ 一侧的平行线会漏掉 $r\geq3$ 时增加的点．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E05；类别：原创；精确路径：—；题号：—；范围：同一斜率式在整个圆上与四分之一圆弧上的范围：整个圆上最值在切线处取得；弧上的切点 $T$ 不在弧上，最大值改在端点处取得（原第（2）问中 $x+\sqrt3y$ 的部分已按去重方案 P37 删去）．
+\begin{example}[][70mm]
+已知点 $A\left(2,1\right)$，点 $P\left(x,y\right)$ 在圆 $x^2+y^2=1$ 上．
+\begin{parts}
+\item 求 $\dfrac{y-1}{x-2}$ 的取值范围；
+\item 若点 $P$ 还满足 $x\geq0$，$y\geq0$，求 $\dfrac{y-1}{x-2}$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c5:geo}（3）}（斜率的几何意义）；（1）圆心到直线的距离确定相切的位置；（2）比较切点与圆弧的端点．
+\end{approach}
+
+\begin{thinkmap}
+\map{（1）\goal{目标：直线 $AP$ 的斜率 $k$ 的范围}\from{}过 $A$ 的直线与圆有公共点\from{}圆心到直线的距离不大于 $1$}
+
+\map{（2）\goal{目标：弧上的范围}\from\paths{\ok{比较切点与弧的端点}（切点 $T$ 不在弧上，最大值在 $P_1$ 处）\\[2pt]\no{沿用第（1）问}{$\frac43$ 在 $T$ 处取得}}}
+\end{thinkmap}
+
+\begin{solution}
+$|x|\leq1$，故 $x\neq2$．
+
+记 $k=\dfrac{y-1}{x-2}$，它是直线 $AP$ 的斜率．
+\begin{parts}
+\item 过 $A$ 且斜率为 $k$ 的直线 $kx-y+1-2k=0$ 与圆有公共点，当且仅当圆心到它的距离不大于 $1$：
+$$
+\frac{|1-2k|}{\sqrt{k^2+1}}\leq1\iff3k^2-4k\leq0\iff0\leq k\leq\frac43 .
+$$
+\result{$k$ 的取值范围是 $\left[0,\dfrac43\right]$，两个端点对应切点 $P_2\left(0,1\right)$ 与 $T\left(\dfrac45,-\dfrac35\right)$．}
+\item $P$ 在以 $P_1\left(1,0\right)$、$P_2\left(0,1\right)$ 为端点的四分之一圆弧上，切点 $T$ 不在弧上．
+
+弧上 $1-y\geq0$，$2-x>0$，故 $k\geq0$，等号在 $P_2$ 处成立；$k\leq1\iff1-y\leq2-x\iff x-y\leq1$，由 $x\leq1$，$y\geq0$ 知其成立，等号在 $P_1$ 处成立．
+
+$P$ 由 $P_1$ 沿弧运动到 $P_2$ 时，直线 $AP$ 连续转动，$k$ 取遍 $\left[0,1\right]$．
+
+\centerfigure{\FigBArcSlope}{斜率的最值在端点 $P_1$、$P_2$ 处取得，切点 $T$ 不在弧上}
+
+\result{所以 $\dfrac{y-1}{x-2}$ 的取值范围是 $\left[0,1\right]$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+动点只在一段弧上时，须检查切点是否在弧上，不在弧上时最值在端点处取得；$P_2$ 既是切点又是端点，给出最小值 $0$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L05-MMS2-E06；类别：规范化整理；精确路径：2027Winter/references/2025上海高考.pdf（非官方排版，https://gaokao-math.pages.dev/普通高考/2025/2025上海.pdf，第1页）；题号：T15；范围：题面与选项已核对，保留原题，仅统一符号和排版．
+\begin{example}[2025上海高考·T15][36mm]
+已知点 $A\left(0,1\right)$、$B\left(1,2\right)$，若动点 $C$ 在曲线 $x^2-y^2=1$（$x\geq1$，$y\geq0$）上，则 $\triangle ABC$ 的面积\choice{$\mathrm A$}
+\begin{choices}(2)
+\task 有最大值，无最小值
+\task 无最大值，有最小值
+\task 有最大值，有最小值
+\task 无最大值，无最小值
+\end{choices}
+\end{example}
+
+\begin{approach}
+点到直线的距离，双曲线上的点到渐近线的距离；解法一：代数变形 $x-y=\dfrac1{x+y}$；解法二：数形结合（$AB$ 与渐近线平行）．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$AB$ 的斜率为 $1$，与渐近线 $y=x$ 平行}{$C$ 到 $AB$ 的距离等于两平行线间的距离 $\frac1{\sqrt2}$ 加上 $C$ 到渐近线的距离；$C$ 到渐近线的距离在顶点处最大，$C$ 远离顶点时趋于 $0$ 而取不到．}
+
+\cue{特征：$x^2-y^2=\left(x-y\right)\left(x+y\right)=1$}{$x-y=\frac1{x+y}$，面积 $\frac{x-y+1}2$ 化为 $x+y$ 的单调函数（解法一）．}
+\end{thinkmap}
+
+\begin{solution}
+直线 $AB$：$x-y+1=0$，$|AB|=\sqrt2$．
+
+设 $C\left(x,y\right)$，由 $x\geq1$，$y\geq0$，$x^2-y^2=1$ 得 $x>y\geq0$，$C$ 到 $AB$ 的距离 $d=\dfrac{x-y+1}{\sqrt2}$，面积
+$$
+S=\frac12|AB|\cdot d=\frac{x-y+1}2 .
+$$
+
+\method{解法一（代数变形）}由 $\left(x-y\right)\left(x+y\right)=1$ 得 $x-y=\dfrac1{x+y}$．
+
+$C$ 沿曲线运动时 $y$ 取遍 $\left[0,+\infty\right)$，$x+y=\sqrt{1+y^2}+y$ 关于 $y$ 严格增，取遍 $\left[1,+\infty\right)$．
+
+故 $x-y$ 取遍 $\left(0,1\right]$，$S$ 取遍 $\left(\dfrac12,1\right]$：最大值 $1$ 在 $C\left(1,0\right)$ 处取到，下界 $\dfrac12$ 取不到．
+
+\method{解法二（数形结合）}$AB$ 的斜率为 $1$，与渐近线 $y=x$ 平行，两直线间的距离为 $\dfrac1{\sqrt2}$．
+
+曲线在直线 $y=x$ 下方，$AB$ 在其上方，故 $d$ 等于 $\dfrac1{\sqrt2}$ 加上 $C$ 到渐近线的距离．
+
+$C$ 到渐近线的距离为 $\dfrac1{\sqrt2\,\left(x+y\right)}$，$C$ 远离顶点时 $x+y$ 无上界，这一距离严格减且趋于 $0$，故 $d$ 的最大值在顶点 $C_0\left(1,0\right)$ 处取得，$d$ 大于 $\dfrac1{\sqrt2}$ 且无最小值．
+
+\centerfigure{\FigBHyperArea}{$AB$ 与渐近线 $y=x$ 平行；$C$ 远离顶点时到 $AB$ 的距离减小并趋于两平行线间的距离}
+
+\result{所以面积有最大值 $1$，无最小值，故选 $\mathrm A$．}
+\end{solution}
+
+\begin{remark}
+面积的下确界 $\dfrac12$ 对应两平行线间的距离，动点只能无限接近而取不到；若 $AB$ 不与渐近线平行，距离无上界，面积无最大值．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E07；类别：原题；精确路径：FirstRoundReview/素材/2025一模/16-2025普陀一模.pdf（第1页，答案第6页）；题号：T11；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025普陀一模·T11][40mm][\aux{\FigBInverseSym}]
+设 $t\in\R$，直线 $l$：$x+y-t=0$ 与曲线 $C_1$：$y=\dfrac14x^2$（$0\leq x\leq4$）和曲线 $C_2$：$y=2x^{\frac12}$ 分别交于 $P$、$Q$ 两点，则 $|PQ|$ 的最大值是\blank{$\sqrt2$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c5:geo}（4）}（反函数图像的对称性）；点到直线的距离；解法一：数形结合（$P$、$Q$ 关于直线 $y=x$ 对称）；解法二：分别求交点，换元 $s=\sqrt{1+t}$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$y=\frac14x^2$（$0\leq x\leq4$）与 $y=2\sqrt x$ 互为反函数，$l$ 的斜率为 $-1$}{$l$ 与直线 $y=x$ 垂直，$P$、$Q$ 关于 $y=x$ 对称，$\left\lvert PQ\right\rvert$ 等于 $P$ 到直线 $y=x$ 的距离的 $2$ 倍．}
+
+\map{\goal{求 $\left\lvert PQ\right\rvert$ 的最大值}\from\paths{\ok{对称性：$\left\lvert PQ\right\rvert=\sqrt2-\frac{\sqrt2}4\left(p-2\right)^2$（解法一）}\\[2pt]\ok{分别求交点：$s=\sqrt{1+t}$，$\left\lvert PQ\right\rvert=\sqrt2\left(s-1\right)\left(3-s\right)$（解法二）}}}
+\end{thinkmap}
+
+\begin{solution}
+$x+\dfrac{x^2}4$ 在 $\left[0,4\right]$ 上严格增，值域为 $\left[0,8\right]$，故 $l$ 与 $C_1$ 有公共点当且仅当 $0\leq t\leq8$；$x+2\sqrt x$ 在 $\left[0,+\infty\right)$ 上严格增，$l$ 与 $C_2$ 至多有一个公共点．
+
+\method{解法一（数形结合）}函数 $y=\dfrac14x^2$（$0\leq x\leq4$）的反函数为 $y=2\sqrt x$（$0\leq x\leq4$），它的图像是 $C_2$ 的一部分．
+
+设 $P\left(p,\dfrac{p^2}4\right)$，$0\leq p\leq4$，由\mbox{结论~\ref{c5:geo}（4）}，$P$ 关于直线 $y=x$ 的对称点 $\left(\dfrac{p^2}4,p\right)$ 在 $C_2$ 上；它的两坐标之和仍为 $t$，也在 $l$ 上，故它与 $Q$ 重合．
+
+$|PQ|$ 等于 $P$ 到直线 $y=x$ 的距离的 $2$ 倍：
+$$
+|PQ|=2\cdot\frac{p-\frac{p^2}4}{\sqrt2}=\sqrt2-\frac{\sqrt2}4\left(p-2\right)^2\leq\sqrt2 ,
+$$
+等号在 $p=2$，即 $t=3$ 时成立，此时 $P\left(2,1\right)$、$Q\left(1,2\right)$（右图）．
+
+\method{解法二（分别求交点）}记 $s=\sqrt{1+t}\in\left[1,3\right]$．
+
+由 $p^2+4p-4t=0$，$p\geq0$ 得 $p=2s-2$；由 $\left(\sqrt q\right)^2+2\sqrt q-t=0$ 得 $\sqrt q=s-1$，$q=\left(s-1\right)^2$．
+
+$l$ 的斜率为 $-1$，故
+$$
+|PQ|=\sqrt2|p-q|=\sqrt2\left(s-1\right)\left(3-s\right)\leq\sqrt2\left(\frac{\left(s-1\right)+\left(3-s\right)}2\right)^2=\sqrt2 ,
+$$
+等号在 $s=2$ 时成立．
+
+\result{所以 $|PQ|$ 的最大值是 $\sqrt2$．}
+\end{solution}
+
+\begin{remark}
+解法一利用反函数图像的对称性，不需求交点；解法二须分别解两个方程，换元后 $|PQ|$ 为 $s$ 的二次函数．
+\end{remark}
+
+\section{向量与复数条件的轨迹化}
+
+\begin{conclusion}[条件的轨迹化]\label{c5:vec}
+\begin{points}
+\item 由复数或向量的条件求最值时，先将条件化为动点满足的几何关系，求出动点的\term{轨迹}（直线、线段、圆、椭圆），再将所求量化为轨迹上点的坐标或到定点的距离，在图上求最值．
+\item \term{复数乘法的旋转意义}：复数 $\mathrm iz$ 对应的向量，由 $z$ 对应的向量绕原点按逆时针方向旋转 $\dfrac\pi2$ 得到；$\left\lvert\mathrm iz\right\rvert=\left\lvert z\right\rvert$．
+\item 设 $z_1\neq z_2$，$2a>\left\lvert z_1-z_2\right\rvert$，满足 $\left\lvert z-z_1\right\rvert+\left\lvert z-z_2\right\rvert=2a$ 的点 $Z$ 的轨迹是以 $Z_1$、$Z_2$ 为焦点、长轴长为 $2a$ 的椭圆；椭圆上的点在长轴方向上的数量投影，最大值与最小值在长轴的两个端点处取得．
+\item $\left\lvert\vec a\right\rvert=1$ 时，以 $\vec a$ 的方向为 $x$ 轴正方向建立平面直角坐标系，$\vec a\cdot\vec c$ 等于向量 $\vec c$ 的横坐标，即 $\vec c$ 在 $\vec a$ 方向上的\term{数量投影}．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c5:vec}（2）}：设 $z=x+y\mathrm i$，则 $\mathrm iz=-y+x\mathrm i$，对应的向量为 $\left(-y,x\right)$．
+
+$\left(x,y\right)\cdot\left(-y,x\right)=0$，两向量的模都是 $\sqrt{x^2+y^2}$，且 $\left(-y,x\right)$ 位于 $\left(x,y\right)$ 按逆时针方向旋转 $\dfrac\pi2$ 的一侧（例如 $\left(1,0\right)$ 旋转为 $\left(0,1\right)$）．
+
+\mbox{结论~\ref{c5:vec}（3）}：由椭圆的定义得轨迹；以椭圆的中心为原点、长轴为 $x$ 轴，椭圆上的点的横坐标取遍 $\left[-a,a\right]$．
+
+\mbox{结论~\ref{c5:vec}（4）}：$\vec a=\left(1,0\right)$，$\vec c=\left(x,y\right)$ 时，$\vec a\cdot\vec c=x$．
+\end{derivation}
+
+\begin{explanation}
+条件为复数的模、复数等式、向量的旋转、线性表示或数量积的等式，所求为模、距离、数量积或坐标的最值与范围时，将复数对应的点、向量的终点视为动点，由条件写出动点的轨迹及其端点，再将所求量化为轨迹上点的坐标、投影或到定点的距离．
+
+向量旋转用乘以 $\mathrm i$（或旋转后的坐标 $\left(-y,x\right)$）表示；一般地，$z\left(\cos\theta+\mathrm i\sin\theta\right)$ 对应的向量由 $z$ 对应的向量按逆时针方向旋转 $\theta$ 得到．
+
+求出的轨迹须恰为满足条件的点的全体，轨迹的端点是否属于轨迹决定所求范围的开闭：2024松江二模·T10 中线段的两个端点都不属于轨迹，所求区间两端都取不到．
+\end{explanation}
+
+\begin{attention}
+旋转方向须与题设一致：顺时针旋转 $\dfrac\pi2$ 对应乘以 $-\mathrm i$．
+
+由数量积为零得到垂直，须先说明两个向量都不是零向量．
+\end{attention}
+
+\importance{2}
+% 题源ID：L05-MMS2-E08；类别：规范化整理；精确路径：FirstRoundReview/素材/2025一模/11-2025金山一模.pdf（第1页，答案第5页）；题号：T12；范围：原卷中的单位向量“$i=(1,0)$”改写为 $\vec e=(1,0)$，避免与虚数单位混淆；其余不变，答案与原卷答案一致．
+\begin{example}[2025金山一模·T12][36mm]
+已知 $O$ 为坐标原点，向量 $\overrightarrow{OA}$、$\overrightarrow{OB}$ 满足 $\left\lvert\overrightarrow{OA}\right\rvert+\left\lvert\overrightarrow{OB}\right\rvert=8$，将 $\overrightarrow{OA}$ 绕点 $O$ 按逆时针方向旋转 $90^\circ$，得到向量 $\overrightarrow{OC}$．若 $\overrightarrow{OB}+\overrightarrow{OC}=\left(-3,3\right)$，$\vec e=\left(1,0\right)$，则 $\left(\overrightarrow{OA}+\overrightarrow{OB}\right)\cdot\vec e$ 的最大值为\blank{$4\sqrt2$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c5:vec}（2）}（旋转化为乘以 $\mathrm i$）；\mbox{结论~\ref{c5:vec}（1）（3）}（点 $A$ 的轨迹为椭圆，所求为长轴方向上的投影）．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件含模的和 $\left\lvert\overrightarrow{OA}\right\rvert+\left\lvert\overrightarrow{OB}\right\rvert=8$、旋转与向量和；所求 $\left(\overrightarrow{OA}+\overrightarrow{OB}\right)\cdot\vec e$ 是一个横坐标．
+\xtry 设 $\left\lvert\overrightarrow{OA}\right\rvert=r$，$\left\lvert\overrightarrow{OB}\right\rvert=8-r$，再设两个方向角，代入 $\overrightarrow{OB}+\overrightarrow{OC}=\left(-3,3\right)$．
+\xstuck 三个变量受两个含三角函数的方程约束，所求式中仍有两个角，难以化为一元函数．
+\xturn 以 $\overrightarrow{OA}$ 为主元：旋转给出 $c=\mathrm ia$，$\overrightarrow{OB}=\left(-3,3\right)-\overrightarrow{OC}$ 由 $\overrightarrow{OA}$ 确定，$\left\lvert\overrightarrow{OB}\right\rvert$ 是点 $A$ 到定点 $F\left(3,3\right)$ 的距离．
+\xpath \map{$\left\lvert OA\right\rvert+\left\lvert AF\right\rvert=8$\so{}$A$ 在以 $O$、$F$ 为焦点的椭圆上\so{}求 $x+y$ 的最大值}
+\xcheck $\left\lvert OF\right\rvert=3\sqrt2<8$，椭圆存在；所求为 $x+y-3$，$x+y$ 是长轴方向投影的 $\sqrt2$ 倍，投影的最大值在长轴端点 $\left(\frac32+2\sqrt2,\frac32+2\sqrt2\right)$ 处取得，所求最大值为 $4\sqrt2$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $\overrightarrow{OA}$、$\overrightarrow{OB}$、$\overrightarrow{OC}$ 对应的复数分别为 $a$、$b$、$c$，$a=x+y\mathrm i$（$x,y\in\R$）．
+
+由\mbox{结论~\ref{c5:vec}（2）}，$c=\mathrm ia$．
+
+条件 $\overrightarrow{OB}+\overrightarrow{OC}=\left(-3,3\right)$ 即 $b+\mathrm ia=-3+3\mathrm i$，故
+$$
+b=-3+3\mathrm i-\mathrm ia=-\mathrm i\left[a-\left(3+3\mathrm i\right)\right] ,\qquad\left\lvert b\right\rvert=\left\lvert a-\left(3+3\mathrm i\right)\right\rvert .
+$$
+
+记 $F\left(3,3\right)$，条件 $\left\lvert a\right\rvert+\left\lvert b\right\rvert=8$ 即 $\left\lvert OA\right\rvert+\left\lvert AF\right\rvert=8$．
+
+$\left\lvert OF\right\rvert=3\sqrt2<8$，由\mbox{结论~\ref{c5:vec}（3）}，$A$ 的轨迹是以 $O$、$F$ 为焦点、长轴长为 $8$ 的椭圆，中心 $M\left(\dfrac32,\dfrac32\right)$，长轴在直线 $y=x$ 上．
+
+所求量：$a+b=a-\mathrm ia-3+3\mathrm i$，$\mathrm ia=-y+x\mathrm i$，实部为 $x+y-3$，即
+$$
+\left(\overrightarrow{OA}+\overrightarrow{OB}\right)\cdot\vec e=x+y-3 .
+$$
+
+$x+y=\sqrt2\cdot\dfrac{x+y}{\sqrt2}$，$\dfrac{x+y}{\sqrt2}$ 是 $\overrightarrow{OA}$ 在长轴方向 $\left(\dfrac{\sqrt2}2,\dfrac{\sqrt2}2\right)$ 上的数量投影．
+
+由\mbox{结论~\ref{c5:vec}（3）}，它的最大值在长轴端点 $A_0=M+4\left(\dfrac{\sqrt2}2,\dfrac{\sqrt2}2\right)=\left(\dfrac32+2\sqrt2,\dfrac32+2\sqrt2\right)$ 处取得，为 $\dfrac{3}{\sqrt2}+4$．
+
+于是 $x+y$ 的最大值为 $3+4\sqrt2$．
+
+\centerfigure{\FigBEllipseLocus}{$A$ 在以 $O$、$F\left(3,3\right)$ 为焦点的椭圆上，$x+y$ 在长轴端点 $A_0$ 处最大}
+
+\result{所以 $\left(\overrightarrow{OA}+\overrightarrow{OB}\right)\cdot\vec e$ 的最大值为 $4\sqrt2$．}
+\end{solution}
+
+\begin{remark}
+旋转关系 $c=\mathrm ia$ 将条件中的 $\overrightarrow{OB}$ 化为 $A$ 到定点 $F$ 的距离，$\left\lvert\overrightarrow{OA}\right\rvert+\left\lvert\overrightarrow{OB}\right\rvert=8$ 由此成为椭圆的定义．
+
+所求的一次式 $x+y$ 恰为长轴方向的投影，最大值在长轴端点处取得；若一次式的方向与长轴不平行，须用切线或三角换元求最值．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E09；类别：规范化整理；精确路径：2027Winter/references/2026天津.pdf（非官方排版，https://gaokao-math.pages.dev/普通高考/2026/，第2页）；题号：T14；范围：保留原题两空，向量由黑体改写为 $\vec a$ 形式，其余不变．
+\begin{example}[2026天津卷·T14][36mm][\aux{\FigBProjection}]
+已知 $|\vec a|=\vec a\cdot\vec b=1$，$|\vec b|>1$，记 $\vec c=\lambda\vec a+\mu\vec b$．当 $\vec a+\vec b-\vec c=\vec0$ 时，$\lambda+\mu=$\blank{$2$}；当 $|\vec a+\vec b-\vec c|=1$ 时，$\lambda+\mu$ 的取值范围为\blank[5em]{$\left[1,3\right]$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c5:vec}（4）}（数量投影）；解法一：数形结合（$\lambda+\mu=\vec a\cdot\vec c$ 为 $\vec c$ 的横坐标）；解法二：换元与配方．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{要求 $\lambda+\mu$ 的范围}\from\paths{\ok{投影 $\lambda+\mu=\vec a\cdot\vec c$}\from{}$C$ 的横坐标，$C$ 在圆 $\left\lvert DC\right\rvert=1$ 上\\[2pt]\ok{换元 $u=1-\lambda$，$v=1-\mu$，配方}\\[2pt]\no{求出 $\lambda$、$\mu$}{只有一个方程}}}
+\end{thinkmap}
+
+\begin{solution}
+若 $\vec b=s\vec a$，则 $\vec a\cdot\vec b=s=1$，$|\vec b|=1$，矛盾，故 $\vec a$、$\vec b$ 不共线．
+
+由 $\vec a\cdot\vec a=1$，$\vec a\cdot\vec b=1$ 得
+$$
+\vec a\cdot\vec c=\lambda\,\vec a\cdot\vec a+\mu\,\vec a\cdot\vec b=\lambda+\mu .
+$$
+
+第一空：$\vec c=\vec a+\vec b$ 时，$\lambda+\mu=\vec a\cdot\left(\vec a+\vec b\right)=2$．
+
+\method{解法一（数形结合）}以 $\vec a$ 的方向为 $x$ 轴正方向建立坐标系，$\vec a=\left(1,0\right)$．
+
+由 $\vec a\cdot\vec b=1$，$\vec b=\left(1,m\right)$，$|\vec b|>1$ 即 $m\neq0$．
+
+记 $\overrightarrow{OD}=\vec a+\vec b=\left(2,m\right)$，$\overrightarrow{OC}=\vec c$．
+
+$|\vec a+\vec b-\vec c|=1$ 即 $|DC|=1$，$C$ 在以 $D$ 为圆心、$1$ 为半径的圆上．
+
+由\mbox{结论~\ref{c5:vec}（4）}，$\lambda+\mu=\vec a\cdot\vec c$ 等于 $C$ 的横坐标，取遍 $\left[2-1,2+1\right]=\left[1,3\right]$（右图中 $m=1.5$，$B$ 在直线 $x=1$ 上）．
+
+\method{解法二（换元与配方）}记 $u=1-\lambda$，$v=1-\mu$，$\beta=|\vec b|^2>1$，则 $\vec a+\vec b-\vec c=u\vec a+v\vec b$，
+$$
+|u\vec a+v\vec b|^2=u^2+2uv+\beta v^2=\left(u+v\right)^2+\left(\beta-1\right)v^2=1 .
+$$
+故 $\left(u+v\right)^2\leq1$；反之，对任意 $w\in\left[-1,1\right]$，取 $v=\sqrt{\dfrac{1-w^2}{\beta-1}}$，$u=w-v$，等式成立．
+
+$u+v$ 取遍 $\left[-1,1\right]$，$\lambda+\mu=2-\left(u+v\right)$ 取遍 $\left[1,3\right]$．
+
+\result{所以第一空为 $2$，第二空为 $\left[1,3\right]$．}
+\end{solution}
+
+\begin{remark}
+解法二由配方得到范围，须说明每个值都能取到．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E10；类别：原题；精确路径：FirstRoundReview/素材/2024二模/10-2024松江二模.pdf（第1页，答案第5页）；题号：T10；范围：保留原题，仅统一符号和排版．
+\begin{example}[2024松江二模·T10][36mm][\aux{\FigBMedianFoot}]
+已知正三角形 $ABC$ 的边长为 $2$，点 $D$ 满足 $\overrightarrow{CD}=m\overrightarrow{CA}+n\overrightarrow{CB}$，且 $m>0$，$n>0$，$2m+n=1$，则 $|\overrightarrow{CD}|$ 的取值范围是\blank{$\left(1,2\right)$}．
+\end{example}
+
+\begin{approach}
+三点共线的系数条件（见秋季第七课结论《三点共线与系数》）；解法一：轨迹化（$D$ 的轨迹为不含端点的线段，\mbox{结论~\ref{c5:vec}（1）}）；解法二：数量积运算，化为二次函数．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$2m+n=1$，$\overrightarrow{CA}$、$\overrightarrow{CB}$ 的系数之和不是 $1$}{将 $m\overrightarrow{CA}$ 写为 $2m\overrightarrow{CE}$（$E$ 为 $CA$ 的中点），系数之和为 $1$，$D$ 在线段 $EB$ 上且不含端点；再由 $BE\perp CA$ 得 $\left\lvert CD\right\rvert^2=1+\left\lvert ED\right\rvert^2$．}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（数形结合）}设 $E$ 为 $CA$ 的中点，则 $\overrightarrow{CA}=2\overrightarrow{CE}$，$\overrightarrow{CD}=2m\overrightarrow{CE}+n\overrightarrow{CB}$．
+
+由 $2m+n=1$，$2m>0$，$n>0$ 及三点共线的系数条件，$D$ 在线段 $EB$ 上且不与 $E$、$B$ 重合（右图）．
+
+$BE$ 是正三角形的中线，$BE\perp CA$，故 $CE\perp ED$，$|CD|^2=|CE|^2+|ED|^2=1+|ED|^2$．
+
+$|ED|$ 取遍 $\left(0,\sqrt3\right)$，$|CD|^2$ 取遍 $\left(1,4\right)$．
+
+\method{解法二（数量积运算）}$\overrightarrow{CA}\cdot\overrightarrow{CB}=2\times2\cos\dfrac\pi3=2$．
+
+由 $n=1-2m$，$0<m<\dfrac12$，
+$$
+|\overrightarrow{CD}|^2=4m^2+4n^2+4mn=12m^2-12m+4=12\left(m-\frac12\right)^2+1 ,
+$$
+它在 $\left(0,\dfrac12\right)$ 上严格减，取遍 $\left(1,4\right)$．
+
+\result{所以 $|\overrightarrow{CD}|$ 的取值范围是 $\left(1,2\right)$．}
+\end{solution}
+
+\begin{remark}
+区间端点 $1$、$2$ 分别对应 $D$ 位于 $E$、$B$ 处，而 $E$、$B$ 都不属于轨迹，故区间两端都取不到．
+\end{remark}
+
+\importance{3}
+% 题源ID：L05-MMS2-E11；类别：原题；精确路径：FirstRoundReview/素材/2025一模/16-2025普陀一模.pdf（第1页，答案第6页）；题号：T10；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025普陀一模·T10][40mm]
+设平面上四点 $P$、$Q$、$M$、$N$ 满足 $|PM|=|PN|=4$，$|PQ|=2$．若 $\overrightarrow{QM}\cdot\overrightarrow{QN}=0$，则 $|MN|$ 的最小值为\blank{$2\sqrt7-2$}．
+\end{example}
+
+\begin{approach}
+极化恒等式（见秋季第七课结论《极化恒等式与向量最值》）；轨迹化（中点 $R$ 的轨迹为圆，\mbox{结论~\ref{c5:vec}（1）}）与\mbox{结论~\ref{c5:geo}（1）}（定点到圆上点的距离）；解法一：平面几何（直角三角形斜边上的中线、等腰三角形的中线）；解法二：极化恒等式与向量运算．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $M$、$N$ 在以 $P$ 为圆心、$4$ 为半径的圆上，$Q$ 在圆内且 $\left\lvert PQ\right\rvert=2$；条件为 $QM\perp QN$，所求为弦长 $\left\lvert MN\right\rvert$ 的最小值．
+\xtry 以 $P$ 为原点，设 $M\left(4\cos\alpha,4\sin\alpha\right)$、$N\left(4\cos\beta,4\sin\beta\right)$，由 $\overrightarrow{QM}\cdot\overrightarrow{QN}=0$ 列出关于 $\alpha$、$\beta$ 的方程．
+\xstuck 得 $16\cos\left(\alpha-\beta\right)-8\left(\cos\alpha+\cos\beta\right)+4=0$，须和差化积，再由 $\left\lvert\cos\frac{\alpha+\beta}2\right\rvert\leq1$ 求 $\cos\frac{\alpha-\beta}2$ 的范围，运算较长，也不能确定最小值的位置．
+\xturn $\angle MQN$ 为直角，取斜边 $MN$ 的中点 $R$，则 $\left\lvert RQ\right\rvert=\left\lvert RM\right\rvert=\frac12\left\lvert MN\right\rvert$；$R$ 又是弦 $MN$ 的中点，$PR\perp MN$，$\left\lvert PR\right\rvert^2+\left\lvert RM\right\rvert^2=16$．
+\xpath \map{$\left\lvert PR\right\rvert^2+\left\lvert RQ\right\rvert^2=16$\so{}$R$ 在圆 $\left(x-1\right)^2+y^2=7$ 上，$Q$ 在圆内\so$\left\lvert RQ\right\rvert\geq\sqrt7-1$}
+\xcheck 等号在 $R\left(1+\sqrt7,0\right)$ 处取得，此时 $M$、$N$ 关于直线 $PQ$ 对称，代入验证 $\left\lvert PM\right\rvert=\left\lvert PN\right\rvert=4$，$QM\perp QN$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由 $|PM|=|PN|=4\neq|PQ|$ 知 $M\neq Q$，$N\neq Q$；若 $M=N$，则 $\overrightarrow{QM}\cdot\overrightarrow{QN}=|\overrightarrow{QM}|^2>0$，故 $M\neq N$．
+
+记 $MN$ 的中点为 $R$．
+
+\method{解法一（平面几何）}$\overrightarrow{QM}\cdot\overrightarrow{QN}=0$，$QM\perp QN$，$R$ 是直角三角形 $MQN$ 斜边的中点，$|RQ|=|RM|=\dfrac12|MN|$．
+
+由 $|PM|=|PN|$，$PR\perp MN$（$P=R$ 时下式也成立），$|PR|^2+|RM|^2=|PM|^2=16$，于是
+$$
+|PR|^2+|RQ|^2=16 .
+$$
+
+\method{解法二（极化恒等式）}由极化恒等式，$\overrightarrow{QM}\cdot\overrightarrow{QN}=|\overrightarrow{QR}|^2-|\overrightarrow{RM}|^2=0$，得 $|RQ|=|RM|$．
+
+又 $\overrightarrow{PM}=\overrightarrow{PR}+\overrightarrow{RM}$，$\overrightarrow{PN}=\overrightarrow{PR}-\overrightarrow{RM}$，两式平方相加得 $32=2|\overrightarrow{PR}|^2+2|\overrightarrow{RM}|^2$，同样得到 $|PR|^2+|RQ|^2=16$．
+
+建立坐标系，$P\left(0,0\right)$，$Q\left(2,0\right)$，$R\left(x,y\right)$，则 $x^2+y^2+\left(x-2\right)^2+y^2=16$，即
+$$
+\left(x-1\right)^2+y^2=7 ,
+$$
+$R$ 在以 $PQ$ 的中点 $O_1\left(1,0\right)$ 为圆心、$\sqrt7$ 为半径的圆上．
+
+$|O_1Q|=1<\sqrt7$，由\mbox{结论~\ref{c5:geo}（1）}，$|RQ|\geq\sqrt7-1$，$|MN|=2|RQ|\geq2\sqrt7-2$．
+
+取到等号：$R\left(1+\sqrt7,0\right)$，$M\left(1+\sqrt7,\sqrt7-1\right)$，$N\left(1+\sqrt7,1-\sqrt7\right)$，此时 $|PM|^2=|PN|^2=\left(1+\sqrt7\right)^2+\left(\sqrt7-1\right)^2=16$，$\overrightarrow{QM}\cdot\overrightarrow{QN}=\left(\sqrt7-1\right)^2-\left(\sqrt7-1\right)^2=0$．
+
+\figurepair{\FigBMidLocus}{一般位置：$|RQ|=|RM|$，$R$ 在圆 $\left(x-1\right)^2+y^2=7$ 上}{\FigBMidLocusMin}{$R\left(1+\sqrt7,0\right)$ 时 $|RQ|$ 最小}
+
+\result{所以 $|MN|$ 的最小值为 $2\sqrt7-2$．}
+\end{solution}
+
+\begin{remark}
+解法二用极化恒等式与平行四边形的边与对角线的关系，不需讨论垂直．
+
+$M$、$N$ 关于直线 $PQ$ 对称的位置给出最小值，须由轨迹说明其余位置的 $|MN|$ 不更小．
+\end{remark}
+
+\section{超越方程的图像交点：三角函数与其他函数}
+
+方程 $\sin x=g\left(x\right)$（$g\left(x\right)$ 为一次函数、对数函数、分式函数等）一般不能用整体换元求解，实根个数由两曲线的公共点个数确定．
+
+\begin{conclusion}[三角函数与其他函数图像的交点]\label{c5:sin}
+\begin{points}
+\item 分段：按 $y=\sin x$（或 $y=\left\lvert\sin x\right\rvert$）的单调区间将定义域分段．在一段上，若两函数的单调性相反，则它们的差严格单调，公共点至多一个，由端点处差的符号确定有无；若单调性相同，由差的导数判断差的单调性后再确定．
+\item 关键点：只须比较两曲线在各段端点（$\sin x$ 的最值点、零点）处的上下位置；$\left\lvert g\left(x\right)\right\rvert>1$ 的范围内没有公共点．
+\item \term{对称中心}：若两曲线都关于点 $\left(m,n\right)$ 对称，则 $\left(x_0,y_0\right)$ 为公共点时 $\left(2m-x_0,2n-y_0\right)$ 也是公共点；点 $\left(m,n\right)$ 不是公共点时，$2k$ 个公共点的横坐标之和为 $2km$，纵坐标之和为 $2kn$．
+\item 周期段：在若干个相邻的周期段上公共点的个数相同时，总数等于每段的个数乘以段数，再加上不完整的段上的个数．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c5:sin}（1）}：一段上 $\sin x$ 严格增、$g\left(x\right)$ 严格减时，$\sin x-g\left(x\right)$ 严格增，至多一个零点；端点处异号时，由零点存在定理恰有一个．
+
+\mbox{结论~\ref{c5:sin}（3）}：曲线 $y=f\left(x\right)$ 关于点 $\left(m,n\right)$ 对称，即 $f\left(2m-x\right)=2n-f\left(x\right)$．
+
+若 $f\left(x_0\right)=g\left(x_0\right)=y_0$，则 $f\left(2m-x_0\right)=2n-y_0=g\left(2m-x_0\right)$．
+
+$\left(m,n\right)$ 不是公共点时，公共点两两配对，每对横坐标之和为 $2m$，纵坐标之和为 $2n$．
+\end{derivation}
+
+\begin{explanation}
+所求为实根个数、全部实根之和或使根的个数满足条件的参数范围时，先由 $\left\lvert\sin x\right\rvert\leq1$ 或定义域确定须考虑的范围，再按 $\sin x$ 的单调区间分段，列出各段端点处两函数的值，逐段用\mbox{结论~\ref{c5:sin}（1）}确定公共点个数；有对称中心时只计一侧，再由\mbox{结论~\ref{c5:sin}（3）}得另一侧．
+
+两函数在一段上单调性相同时，也可用凹凸性代替求导：差函数在一段上严格上凸或严格下凸时，至多有两个零点．
+
+$\sin x$ 在 $\left[2k\pi,\left(2k+1\right)\pi\right]$ 上上凸，$g\left(x\right)$ 为一次函数或下凸函数时，$\sin x-g\left(x\right)$ 上凸；$\sin x$ 在 $\left[\left(2k+1\right)\pi,\left(2k+2\right)\pi\right]$ 上下凸，$g\left(x\right)$ 为一次函数或上凸函数（如对数函数）时，差下凸．
+
+段的端点恰为公共点时只计入一段，避免重复计数；对称中心本身是否为公共点须检查．
+\end{explanation}
+
+\begin{attention}
+两函数在一段上单调性相同时，端点处差的符号相反只能说明至少有一个公共点，个数须由差的导数确定．
+
+对称中心不在定义域内（如分式函数的对称中心）时，公共点全部成对．
+\end{attention}
+
+\importance{2}
+% 题源ID：L05-MMS2-E12；类别：原创；精确路径：—；题号：—；范围：$\lvert\sin x\rvert=\frac x{2\pi}$ 的实根个数：$x<0$ 与 $x>2\pi$ 时无根；在 $[0,\frac\pi2]$、$[\frac\pi2,\pi]$、$[\pi,\frac{3\pi}2]$、$[\frac{3\pi}2,2\pi]$ 上逐段计数，含 $x=0$；选项 3 与 5 分别对应漏掉 $x=0$ 与重复计数．
+\begin{example}[][32mm]
+方程 $\left\lvert\sin x\right\rvert=\dfrac x{2\pi}$ 的实根个数为\choice{$\mathrm C$}
+\begin{choices}(4)
+\task $2$
+\task $3$
+\task $4$
+\task $5$
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c5:sin}（1）（2）}（按 $\left\lvert\sin x\right\rvert$ 的单调区间分段，比较关键点处的上下位置）．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$\left\lvert\sin x\right\rvert\leq1$，右边 $\frac x{2\pi}$ 随 $x$ 增大}{$x<0$ 与 $x>2\pi$ 时没有根，只须在 $\left[0,2\pi\right]$ 上按 $\left\lvert\sin x\right\rvert$ 的单调区间分四段计数．}
+
+\map{\casesplit{各段上两函数的单调性}{\when{相反，$\left[\frac\pi2,\pi\right]$、$\left[\frac{3\pi}2,2\pi\right]$}{$d\left(x\right)$ 严格减，端点异号，各一个根}\\[2pt]\when{同增，$\left[0,\frac\pi2\right]$}{$d\left(x\right)$ 先增后减，$d\left(0\right)=0$，只有 $x=0$}\\[2pt]\when{同增，$\left[\pi,\frac{3\pi}2\right]$}{$d\left(x\right)$ 先增后减，$d\left(\pi\right)<0<d\left(\frac{3\pi}2\right)$，一个根}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $d\left(x\right)=\left\lvert\sin x\right\rvert-\dfrac x{2\pi}$．
+
+$x<0$ 时 $\dfrac x{2\pi}<0\leq\left\lvert\sin x\right\rvert$；$x>2\pi$ 时 $\dfrac x{2\pi}>1\geq\left\lvert\sin x\right\rvert$；故实根都在 $\left[0,2\pi\right]$ 上．
+
+关键点处的值：
+$$
+d\left(0\right)=0,\quad d\left(\frac\pi2\right)=\frac34,\quad d\left(\pi\right)=-\frac12,\quad d\left(\frac{3\pi}2\right)=\frac14,\quad d\left(2\pi\right)=-1 .
+$$
+\begin{labelled}
+\item[（i）]$\left[\dfrac\pi2,\pi\right]$ 与 $\left[\dfrac{3\pi}2,2\pi\right]$ 上，$\left\lvert\sin x\right\rvert$ 严格减，$\dfrac x{2\pi}$ 严格增，由\mbox{结论~\ref{c5:sin}（1）}，$d\left(x\right)$ 严格减，端点处异号，各有一个根．
+\item[（ii）]$\left[0,\dfrac\pi2\right]$ 与 $\left[\pi,\dfrac{3\pi}2\right]$ 上，两函数都严格增．
+
+$d'\left(x\right)=\cos\left(x-k\pi\right)-\dfrac1{2\pi}$（$k=0,1$），随 $x$ 增大而严格减，故 $d\left(x\right)$ 先增后减（或单调）．
+
+$\left[0,\dfrac\pi2\right]$ 上 $d\left(0\right)=0$，$d'\left(0\right)>0$，$d\left(\dfrac\pi2\right)>0$：增的部分 $d\left(x\right)>0$，减的部分 $d\left(x\right)\geq d\left(\dfrac\pi2\right)>0$，只有根 $x=0$．
+
+$\left[\pi,\dfrac{3\pi}2\right]$ 上 $d\left(\pi\right)<0<d\left(\dfrac{3\pi}2\right)$：增的部分恰有一个根，减的部分 $d\left(x\right)\geq d\left(\dfrac{3\pi}2\right)>0$，共一个根．
+\end{labelled}
+
+\centerfigure{\FigBAbsSinLine}{$y=\left\lvert\sin x\right\rvert$ 与 $y=\frac x{2\pi}$ 的公共点：原点、$\left(\frac\pi2,\pi\right)$ 与 $\left(\pi,2\pi\right)$ 内的三个点}
+
+\result{实根共 $1+1+1+1=4$ 个，故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+漏掉 $x=0$ 会误选 $\mathrm B$；在 $\left[\pi,\dfrac{3\pi}2\right]$ 上两函数同增，端点异号只说明至少一个根，个数须由 $d'\left(x\right)$ 的单调性确定．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E13；类别：原创；精确路径：—；题号：—；范围：$y=\frac{2x-1}{x-1}$ 与 $y=2-2\sin(\pi x)$ 都关于点 $(1,2)$ 对称；在 $(1,4]$ 上按 $\sin\pi x$ 的单调区间逐段计数得 4 个公共点（含 $x=\frac32$），由对称得 $[-2,1)$ 上另 4 个，纵坐标之和 $4\times4=16$．
+\begin{example}[][36mm]
+函数 $y=\dfrac{2x-1}{x-1}$ 与 $y=2-2\sin\left(\pi x\right)$ 的图像在区间 $\left[-2,4\right]$ 上的公共点个数为\blank{$8$}，所有公共点的纵坐标之和为\blank{$16$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c5:sin}（3）}（两曲线有公共的对称中心 $\left(1,2\right)$）；\mbox{结论~\ref{c5:sin}（1）}（在 $\left(1,4\right]$ 上逐段计数）．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$y=2+\frac1{x-1}$ 与 $y=2-2\sin\left(\pi x\right)$ 都关于点 $\left(1,2\right)$ 对称，区间 $\left[-2,4\right]$ 关于 $x=1$ 对称}{公共点成对，只计 $\left(1,4\right]$，每对纵坐标之和为 $4$；方程 $\frac1{1-x}=2\sin\left(\pi x\right)$ 没有初等解，改为逐段计数．}
+
+\map{\casesplit{$\sin\left(\pi x\right)$ 的符号与单调区间}{\when{$\left(1,\frac32\right]$}{只有 $x=\frac32$}\\\when{$\left(\frac32,2\right]$、$\left[3,\frac72\right]$、$\left[\frac72,4\right]$}{各恰有一个}\\\when{$\left(2,3\right)$}{$2\sin\left(\pi x\right)>0>\frac1{1-x}$，没有}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $f\left(x\right)=\dfrac{2x-1}{x-1}=2+\dfrac1{x-1}$，$g\left(x\right)=2-2\sin\left(\pi x\right)$．
+
+对称性：$f\left(2-x\right)=2-\dfrac1{x-1}=4-f\left(x\right)$，$g\left(2-x\right)=2+2\sin\left(\pi x\right)=4-g\left(x\right)$，两曲线都关于点 $\left(1,2\right)$ 对称；区间 $\left[-2,4\right]$ 也关于 $x=1$ 对称，$x=1$ 不在 $f\left(x\right)$ 的定义域内．
+
+由\mbox{结论~\ref{c5:sin}（3）}，只须求 $\left(1,4\right]$ 上的公共点．
+
+$f\left(x\right)=g\left(x\right)$ 即 $u\left(x\right)=v\left(x\right)$，其中 $u\left(x\right)=\dfrac1{1-x}$，$v\left(x\right)=2\sin\left(\pi x\right)$；$x>1$ 时 $u\left(x\right)<0$ 且严格增．
+
+记 $d\left(x\right)=v\left(x\right)-u\left(x\right)$，$d'\left(x\right)=2\pi\cos\left(\pi x\right)-\dfrac1{\left(x-1\right)^2}$．
+\begin{labelled}
+\item[（i）]$\left(1,\dfrac32\right]$：$u\left(\dfrac32\right)=-2$，$x<\dfrac32$ 时 $u\left(x\right)<-2\leq v\left(x\right)$，只有公共点 $x=\dfrac32$．
+\item[（ii）]$\left[\dfrac32,2\right]$：$\cos\pi x$ 增大，$\dfrac1{\left(x-1\right)^2}$ 减小，$d'\left(x\right)$ 严格增；$d'\left(\dfrac32\right)=-4<0$，$d\left(x\right)$ 先减后增．
+
+$d\left(\dfrac32\right)=0$，$d\left(2\right)=1>0$，故 $\left(\dfrac32,2\right)$ 内恰有一个公共点．
+\item[（iii）]$\left(2,3\right)$：$v\left(x\right)>0>u\left(x\right)$，没有公共点．
+\item[（iv）]$\left[3,\dfrac72\right]$：$v\left(x\right)$ 严格减，$u\left(x\right)$ 严格增，$d\left(3\right)=\dfrac12>0$，$d\left(\dfrac72\right)=-2+\dfrac25<0$，恰有一个．
+\item[（v）]$\left[\dfrac72,4\right]$：$d'\left(x\right)$ 严格增，$d\left(x\right)$ 先减后增（或单调）；$d\left(\dfrac72\right)<0$，$d\left(4\right)=\dfrac13>0$，恰有一个．
+\end{labelled}
+
+故 $\left(1,4\right]$ 上有 $4$ 个公共点，由对称性 $\left[-2,1\right)$ 上也有 $4$ 个，共 $8$ 个，组成 $4$ 对．
+
+\centerfigure{\FigBHyperSin}{两曲线都关于点 $\left(1,2\right)$ 对称，$\left[-2,4\right]$ 上的 $8$ 个公共点两两关于该点对称}
+
+\result{所以公共点个数为 $8$，纵坐标之和为 $4\times4=16$．}
+\end{solution}
+
+\begin{remark}
+横坐标之和为 $4\times2=8$；两曲线的对称中心相同是配对求和的前提，计数时仍须逐段说明每段的公共点个数．
+\end{remark}
+
+\importance{3}
+% 题源ID：L05-MMS2-E14；类别：规范化整理；精确路径：FirstRoundReview/素材/2025二模/13-2025ğĈĈÖĥŝÄ£.pdf（2025黄浦二模，第1页，答案第5页）；题号：T12；范围：原题“设 $a$、$b$ 为常数”中 $b$ 由“对任意的 $b\in(1,2)$”给出，改为“设 $a$ 为常数”；其余不变，答案与原卷答案一致．
+\begin{example}[2025黄浦二模·T12][36mm]
+设 $a$ 为常数，$f\left(x\right)=\left\lvert a+\sin x\right\rvert+\left\lvert a-\sin x\right\rvert$．若对任意的 $b\in\left(1,2\right)$，函数 $y=f\left(x\right)-b$ 在区间 $\left[0,2\pi\right]$ 上恰有 $4$ 个零点，则 $a$ 的取值范围是\blank{$\left[-\dfrac12,\dfrac12\right]$}．
+\end{example}
+
+\begin{approach}
+化简 $f\left(x\right)=2\max\left\{\left\lvert a\right\rvert,\left\lvert\sin x\right\rvert\right\}$；数形结合（水平线 $y=b$ 与平台 $y=2\left\lvert a\right\rvert$ 的位置）；\mbox{结论~\ref{c5:sin}（4）}（$\left\lvert\sin x\right\rvert=c$ 在 $\left[0,2\pi\right]$ 上的解数）．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $f\left(x\right)$ 含两个绝对值与参数 $a$；“对任意 $b\in\left(1,2\right)$ 恰有 $4$ 个零点”是一族水平线 $y=b$ 与曲线 $y=f\left(x\right)$ 的交点个数．
+\xtry 按 $a+\sin x$、$a-\sin x$ 的符号去绝对值，写出分段表达式．
+\xstuck 分界点 $\sin x=\pm a$ 随 $a$ 变化，$a$ 的正负及与 $\pm1$ 的大小都须讨论，图像难以统一作出．
+\xturn 两个绝对值形如 $\left\lvert p+q\right\rvert+\left\lvert p-q\right\rvert$，平方后等于 $4\max\left\{p^2,q^2\right\}$，故 $f\left(x\right)=2\max\left\{\left\lvert a\right\rvert,\left\lvert\sin x\right\rvert\right\}$：曲线 $y=2\left\lvert\sin x\right\rvert$ 中低于 $2\left\lvert a\right\rvert$ 的部分改为水平的平台．
+\xpath \map{\casesplit{平台高度 $2\left\lvert a\right\rvert$ 与 $1$、$2$ 的位置}{\when{$\left\lvert a\right\rvert\geq1$}{$f\left(x\right)\geq2>b$，没有零点}\\\when{$\frac12<\left\lvert a\right\rvert<1$}{取 $b=2\left\lvert a\right\rvert$，零点有无穷多个}\\\when{$\left\lvert a\right\rvert\leq\frac12$}{$f\left(x\right)=b\iff\left\lvert\sin x\right\rvert=\frac b2$，恰有 $4$ 个}}}
+\xcheck $\left\lvert a\right\rvert=\frac12$ 时平台高度为 $1\notin\left(1,2\right)$，端点可取；“对任意 $b$”要求每一条水平线都不与平台重合．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+对实数 $p$、$q$，$\left(\left\lvert p+q\right\rvert+\left\lvert p-q\right\rvert\right)^2=2p^2+2q^2+2\left\lvert p^2-q^2\right\rvert=4\max\left\{p^2,q^2\right\}$，故
+$$
+f\left(x\right)=2\max\left\{\left\lvert a\right\rvert,\left\lvert\sin x\right\rvert\right\} .
+$$
+曲线 $y=f\left(x\right)$ 由 $y=2\left\lvert\sin x\right\rvert$ 中低于 $2\left\lvert a\right\rvert$ 的部分换为水平线段 $y=2\left\lvert a\right\rvert$ 得到．
+\begin{branches}
+\item[$\left\lvert a\right\rvert\geq1$ 时：]$f\left(x\right)=2\left\lvert a\right\rvert\geq2>b$，没有零点，不合题意．
+\item[$\dfrac12<\left\lvert a\right\rvert<1$ 时：]取 $b=2\left\lvert a\right\rvert\in\left(1,2\right)$，满足 $\left\lvert\sin x\right\rvert\leq\left\lvert a\right\rvert$ 的 $x$ 都是零点，零点有无穷多个，不合题意．
+\item[$\left\lvert a\right\rvert\leq\dfrac12$ 时：]对 $b\in\left(1,2\right)$，$\dfrac b2\in\left(\dfrac12,1\right)$，$\dfrac b2>\left\lvert a\right\rvert$，故 $f\left(x\right)=b\iff\left\lvert\sin x\right\rvert=\dfrac b2$．
+
+$\sin x=\dfrac b2$ 在 $\left(0,\pi\right)$ 内有两个解，$\sin x=-\dfrac b2$ 在 $\left(\pi,2\pi\right)$ 内有两个解，共 $4$ 个零点．
+\end{branches}
+
+\centerfigure{\FigBMaxSin}{$\left\lvert a\right\rvert\leq\frac12$：平台 $y=2\left\lvert a\right\rvert$ 低于 $y=b$，交点只在 $y=2\left\lvert\sin x\right\rvert$ 上，共 $4$ 个}
+
+\result{所以 $a$ 的取值范围是 $\left[-\dfrac12,\dfrac12\right]$．}
+\end{solution}
+
+\begin{remark}
+$\left\lvert a\right\rvert=\dfrac12$ 时平台高度为 $1$，不属于 $\left(1,2\right)$，端点可取．
+
+“对任意 $b$”要求每一条水平线都与平台不重合；只验证某一个 $b$ 会漏去 $\dfrac12<\left\lvert a\right\rvert<1$ 的反例．
+\end{remark}

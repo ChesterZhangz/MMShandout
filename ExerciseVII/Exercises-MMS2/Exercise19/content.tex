@@ -1,0 +1,299 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业第19节：选择题——特殊值、排除与反例；对应寒假讲义第十课（MMS2）板块一至三．题源记录见本目录 SOURCES.md．
+\unit{19}
+\label{m2:ex:19}
+
+对应寒假讲义第十课的前三个板块：特殊值与特殊位置、排除法、判断题的反例构造．特殊值只能否定断言恒成立的结论，确定结论成立须对一般情形证明；由图像排除选项时，只使用对称性、特殊点处函数值的符号、变化趋势等可靠特征；判断结论为假，须举出满足全部条件而结论不成立的对象．
+
+% 题源ID：EVII-M2-19-P01；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/155-2024黄浦一模.pdf（题面第2页，参考答案第5页）；题号：T15；范围：原卷选项 A 的不等号字形缺失，据参考答案 D 与题意补为“a²+b²≥2”（若为“≤2”则 A、D 均正确）；其余不变，答案与参考答案 D 一致．
+\difficulty{1}
+\begin{exercise}[2024黄浦一模·T15]
+若实数 $a$、$b$ 满足 $a^2+b^2=1+\left\lvert ab\right\rvert$，则必有\choice{$\mathrm D$}
+\begin{choices}(4)
+  \task $a^2+b^2\geq2$
+  \task $a^2-b^2\leq1$
+  \task $a-b\leq1$
+  \task $a+b\leq2$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm D$．用满足条件的特殊值否定 $\mathrm A$、$\mathrm B$、$\mathrm C$，再证明 $\mathrm D$：
+\begin{labelled}
+  \item[A：] $a=1$，$b=0$ 满足条件，$a^2+b^2=1<2$，不成立；
+  \item[B：] $a=\dfrac87$，$b=\dfrac37$ 满足 $a^2+b^2-ab=\dfrac{64-24+9}{49}=1$，而 $a^2-b^2=\dfrac{55}{49}>1$，不成立；
+  \item[C：] $a=1$，$b=-1$ 满足条件，$a-b=2>1$，不成立；
+  \item[D：] 按 $ab$ 的符号分类．
+  \begin{branches}
+    \item[$ab\geq0$ 时：] 条件为 $a^2+b^2-ab=1$，$\left(a+b\right)^2=1+3ab\leq1+\dfrac34\left(a+b\right)^2$，得 $\left(a+b\right)^2\leq4$，$a+b\leq2$；
+    \item[$ab<0$ 时：] 条件为 $a^2+b^2+ab=1$，$\left(a+b\right)^2=1+ab<1$，$a+b<1$．
+  \end{branches}
+  因此 $a+b\leq2$．
+\end{labelled}
+\end{solution}
+\begin{remark}
+特殊值只能否定结论；选项 $\mathrm B$ 的反例须在条件确定的曲线上寻找 $a$ 远大于 $b$ 的点．单项选择题否定三个选项后即可确定答案，再给出 $\mathrm D$ 的证明作为检验．
+\end{remark}
+
+% 题源ID：EVII-M2-19-P02；类别：原创；精确路径：—；题号：—；范围：特殊位置法：取∠BAC=90°，外心为 BC 中点，得 AO·BC=(AC²−AB²)/2=6；一般情形由外心在 AB、AC 上的投影为中点证明；错误选项分别对应符号相反、平方和与漏乘 1/2．
+\difficulty{2}
+\begin{exercise}
+已知 $O$ 为 $\triangle ABC$ 的外心，$AB=2$，$AC=4$，则 $\overrightarrow{AO}\cdot\overrightarrow{BC}$ 的值为\choice{$\mathrm A$}
+\begin{choices}(4)
+  \task $6$
+  \task $-6$
+  \task $10$
+  \task $12$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm A$．
+\begin{labelled}
+  \item[特殊位置：] 题目断言 $\overrightarrow{AO}\cdot\overrightarrow{BC}$ 是定值，取 $\angle BAC=90^\circ$，外心 $O$ 为 $BC$ 的中点，$\overrightarrow{AO}=\dfrac12\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$，$\overrightarrow{AO}\cdot\overrightarrow{BC}=\dfrac12\left(\overrightarrow{AC}+\overrightarrow{AB}\right)\cdot\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=\dfrac{16-4}2=6$；
+  \item[一般情形：] $O$ 在 $AB$、$AC$ 上的射影分别为两边的中点，故 $\overrightarrow{AO}\cdot\overrightarrow{AB}=\dfrac12AB^2=2$，$\overrightarrow{AO}\cdot\overrightarrow{AC}=\dfrac12AC^2=8$，$\overrightarrow{AO}\cdot\overrightarrow{BC}=8-2=6$．
+\end{labelled}
+$-6$ 是 $\overrightarrow{AO}\cdot\overrightarrow{CB}$ 的值；$10$ 是 $\dfrac{AB^2+AC^2}2$；$12$ 漏乘了 $\dfrac12$．
+\end{solution}
+\begin{remark}
+题目给出的值与三角形的形状无关时，可取特殊位置求值；特殊位置须满足全部条件，求得的值再由一般情形验证．
+\end{remark}
+
+% 题源ID：EVII-M2-19-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/05-2025虹口一模.pdf（题面物理第2页，参考答案物理第5页）；题号：T14；范围：仅统一符号和排版．教学功能：用定义和小样本反例辨析概率事件关系．
+\difficulty{1}
+\begin{exercise}[2025虹口一模·T14]
+已知事件 $A$ 和事件 $B$ 满足 $A\cap B=\varnothing$，则下列说法正确的是\choice{$\mathrm B$}
+\begin{choices}(2)
+  \task 事件 $A$ 和事件 $B$ 独立
+  \task 事件 $A$ 和事件 $B$ 互斥
+  \task 事件 $A$ 和事件 $B$ 对立
+  \task 事件 $\overline A$ 和事件 $\overline B$ 互斥
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm B$．$A\cap B=\varnothing$ 即两事件互斥，故 $\mathrm B$ 正确．对其余选项，取等可能样本空间 $\Omega=\left\{1,2,3\right\}$，$A=\left\{1\right\}$，$B=\left\{2\right\}$．则 $P\left(AB\right)=0\neq\dfrac19=P\left(A\right)P\left(B\right)$，故 $\mathrm A$ 不一定成立；$A\cup B\neq\Omega$，故 $\mathrm C$ 不一定成立；$\overline A\cap\overline B=\left\{3\right\}\neq\varnothing$，故 $\mathrm D$ 不一定成立．
+\end{solution}
+
+% 题源ID：EVII-M2-19-P08；类别：规范化整理；精确路径：2027Winter/references/2026北京.pdf（题面物理第1页；本地固定副本共4页，未附参考答案）；题号：T7；范围：将中文引号中的条件改为直接表述，补全选项的条件名称；数学条件与四选项次序不变．教学功能：区分逐项不等式与存在一个对所有项都适用的常数．
+\difficulty{1}
+\begin{exercise}[2026北京·T7]
+设 $\left\{a_n\right\}$、$\left\{b_n\right\}$ 均为无穷数列，则存在常数 $M$，使得 $a_n\leq M\leq b_n$（$n=1,2,\ldots$）这一条件是条件 $a_n\leq b_n$（$n=1,2,\ldots$）的\choice{$\mathrm A$}
+\begin{choices}(2)
+  \task 充分不必要条件
+  \task 必要不充分条件
+  \task 充要条件
+  \task 既不充分也不必要条件
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm A$．若存在常数 $M$，使对任意正整数 $n$ 都有 $a_n\leq M\leq b_n$，则对任意正整数 $n$ 都有 $a_n\leq b_n$，故前一条件充分．\par 反之，取 $a_n=n$，$b_n=n+1$，逐项都有 $a_n\leq b_n$，但不存在对所有正整数 $n$ 都满足 $n\leq M$ 的实数 $M$．因此前一条件不必要，选 $\mathrm A$，其余选项均不符．
+\end{solution}
+
+% 题源ID：EVII-M2-19-P09；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/04-2025虹口二模.pdf（题面物理第2页，参考答案物理第5页）；题号：T13；范围：数学条件与选项次序不变，将原中文引号改为条件表述并补全选项的条件名称．教学功能：验证一个方向并以特殊值否定另一个方向．
+\difficulty{1}
+\begin{exercise}[2025虹口二模·T13]
+若 $a$ 是实数，则条件 $a^2>1$ 是条件 $a>2$ 的\choice{$\mathrm C$}
+\begin{choices}(2)
+  \task 充要条件
+  \task 充分不必要条件
+  \task 必要不充分条件
+  \task 既非充分又非必要条件
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm C$．若 $a>2$，则 $a^2>4>1$，故前一条件是必要条件．\par 取 $a=-2$，则 $a^2>1$ 成立而 $a>2$ 不成立，故前一条件不充分．因此 $\mathrm C$ 正确；$\mathrm A$、$\mathrm B$ 所要求的充分性不成立，$\mathrm D$ 所要求的不必要性不成立．
+\end{solution}
+
+% 题源ID：EVII-M2-19-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/04-2025虹口二模.pdf（题面物理第2页，参考答案物理第5页）；题号：T14；范围：仅统一符号和排版．教学功能：先核对定义域对称性，再用特殊值或恒等式判断奇偶性．
+\difficulty{1}
+\begin{exercise}[2025虹口二模·T14]
+下列函数中为奇函数的是\choice{$\mathrm D$}
+\begin{choices}(4)
+  \task $y=\sqrt x$
+  \task $y=x^{-2}$
+  \task $y=\sin\left(x+\dfrac\pi2\right)$
+  \task $y=\tan\left(x+\pi\right)$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm D$．
+\begin{labelled}
+  \item[A：] 定义域为 $\left[0,+\infty\right)$，不关于原点对称，故不是奇函数；
+  \item[B：] 在 $x=1,-1$ 处都取值 $1$，不满足奇函数的取值关系；
+  \item[C：] 在 $x=0$ 处取值 $1\neq0$，不是奇函数；
+  \item[D：] 函数式等于 $\tan x$，定义域为 $\left\{x\mathrel{}\middle|\mathrel{} x\neq\dfrac\pi2+k\pi,\ k\in\mathbb Z\right\}$，关于原点对称，且 $\tan\left(-x\right)=-\tan x$，故为奇函数．
+\end{labelled}
+\end{solution}
+
+% 题源ID：EVII-M2-19-P11；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/10-2025静安一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T13；范围：将中文引号中的条件改为直接表述，补全选项的条件名称；数学条件与四选项次序不变．教学功能：用一个负数反例否定充分性，同时证明必要性．
+\difficulty{1}
+\begin{exercise}[2025静安一模·T13]
+设 $a$、$b\in\R$，则条件 $a+b>0$ 是条件 $a>0$ 且 $b>0$ 的\choice{$\mathrm B$}
+\begin{choices}(2)
+  \task 充分不必要条件
+  \task 必要不充分条件
+  \task 充要条件
+  \task 既不充分也不必要条件
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm B$．若 $a>0$ 且 $b>0$，则 $a+b>0$，故条件 $a+b>0$ 必要．\par 取 $a=2$，$b=-1$，有 $a+b=1>0$，但 $b>0$ 不成立，故条件 $a+b>0$ 不充分．因此它是必要不充分条件，其余三个选项均不符．
+\end{solution}
+
+% 题源ID：EVII-M2-19-P03；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/167-2024嘉定一模.pdf（题面第2页，参考答案第5页）；题号：T15；范围：选择题改为解答题：四个选项改为四个命题，要求判断真假，真命题给出证明，假命题举出反例；命题内容不变，结论与参考答案 D 一致．
+\difficulty{2}
+\begin{exercise}[2024嘉定一模·T15]
+已知等差数列 $\left\{a_n\right\}$ 的公差为 $d$，$f\left(x\right)=\left\lvert x-a_1\right\rvert+\left\lvert x-a_2\right\rvert$（$x\in\R$）．判断下列命题的真假；真命题给出证明，假命题举出反例．
+
+\begin{parts}
+  \item
+  函数 $y=f\left(x\right)$ 可能是奇函数；
+  \answerspace{4}
+
+  \item
+  若函数 $y=f\left(x\right)$ 是偶函数，则 $d=0$；
+  \answerspace{4}
+
+  \item
+  若 $d=0$，则函数 $y=f\left(x\right)$ 是偶函数；
+  \answerspace{4}
+
+  \item
+  若 $d\neq0$，则函数 $y=f\left(x\right)$ 的图像是轴对称图形．
+  \answerspace{5}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 假命题．若 $f$ 是奇函数，则 $f\left(0\right)=\left\lvert a_1\right\rvert+\left\lvert a_2\right\rvert=0$，$a_1=a_2=0$，$f\left(x\right)=2\left\lvert x\right\rvert$，而 $f\left(1\right)=2\neq-f\left(-1\right)=-2$，矛盾．故 $f$ 不可能是奇函数．
+  \item 假命题．取 $a_1=-1$，$a_2=1$，$d=2\neq0$，$f\left(x\right)=\left\lvert x+1\right\rvert+\left\lvert x-1\right\rvert$，$f\left(-x\right)=f\left(x\right)$，$f$ 是偶函数．
+  \item 假命题．取 $a_1=a_2=1$，$d=0$，$f\left(x\right)=2\left\lvert x-1\right\rvert$，$f\left(1\right)=0\neq f\left(-1\right)=4$，$f$ 不是偶函数．
+  \item 真命题．对任意 $x\in\R$，$f\left(a_1+a_2-x\right)=\left\lvert a_2-x\right\rvert+\left\lvert a_1-x\right\rvert=f\left(x\right)$，故图像关于直线 $x=\dfrac{a_1+a_2}2$ 对称．
+\end{parts}
+\end{solution}
+\begin{remark}
+（2）（3）的反例都须满足命题的条件：（2）的反例是偶函数而 $d\neq0$，（3）的反例 $d=0$ 而不是偶函数．（4）的结论对 $d=0$ 也成立，条件 $d\neq0$ 不影响真假．
+\end{remark}
+
+% 题源ID：EVII-M2-19-P04；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/138-2023松江一模.pdf（题面第1—2页，参考答案第6页）；题号：T14；范围：原题由解析式 y=(x²−1)eˣ 选图像（答案 C）；改为给出该函数的精确图像，由四个解析式中排除三个，并对余下的函数求极值点验证图像特征；图按 y=(x²−1)eˣ 用 TikZ 精确绘制．
+\difficulty{2}
+\begin{exercise}
+已知函数 $y=f\left(x\right)$ 的部分图像如图所示，$f\left(x\right)$ 是下列四个函数之一：
+\begin{statements}
+  \item $f\left(x\right)=\left(1-x^2\right)\mathrm e^x$；
+  \item $f\left(x\right)=\left(x^2-1\right)\mathrm e^x$；
+  \item $f\left(x\right)=\left(x^2-1\right)\mathrm e^{-x}$；
+  \item $f\left(x\right)=\left(x^2-1\right)\mathrm e^{\left\lvert x\right\rvert}$．
+\end{statements}
+
+% !FRR necessary-exercise-figure: 读图本身是解题任务，图像特征（零点、f(0) 的符号、左侧趋于 0、右侧迅速增大、不对称）是排除的依据，文字不能等价替代．
+\begin{center}
+  \begin{tikzpicture}[x=0.9cm,y=0.72cm]
+    \draw[mms/axis] (-5.2,0)--(2.2,0) node[below] {$x$};
+    \draw[mms/axis] (0,-1.7)--(0,3.4) node[left] {$y$};
+    \foreach \t in {-4,-3,-2,-1,1} \draw[mms/tick] (\t,0)--(\t,0.12);
+    \node[below left] at (-1,0) {$-1$};
+    \node[below right] at (0.95,0) {$1$};
+    \node[below] at (-3,0) {$-3$};
+    \node[below left] at (0,0) {$O$};
+    \draw[draw=mmsMain,line width=.9pt] plot[domain=-5:1.33,samples=160,smooth] (\x,{(\x*\x-1)*exp(\x)});
+  \end{tikzpicture}
+\end{center}
+
+\begin{parts}
+  \item
+  根据图像的特征，指出其中三个函数不可能是 $f\left(x\right)$，并分别说明理由；
+  \answerspace{7}
+
+  \item
+  对余下的函数，求它的极值点，并说明它的零点、单调性与 $x\to-\infty$ 时的变化趋势都与图像一致．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 由图像，$f\left(0\right)<0$；图像不关于 $y$ 轴对称；$x<-1$ 时 $f\left(x\right)>0$ 且 $x$ 减小时 $f\left(x\right)$ 趋于 $0$．
+
+  逐个判断：
+  \begin{statements}
+    \item 在 $x=0$ 处的值为 $1>0$，不可能；
+    \setcounter{statementsi}{2}
+    \item 满足 $f\left(-3\right)=8\mathrm e^3>160$，而图像在 $x=-3$ 处的函数值接近 $0$，不可能；
+    \item 是偶函数，图像关于 $y$ 轴对称，不可能．
+  \end{statements}
+  \item 余下的函数为 $f\left(x\right)=\left(x^2-1\right)\mathrm e^x$，零点为 $\pm1$，$f\left(0\right)=-1$．$f'\left(x\right)=\left(x^2+2x-1\right)\mathrm e^x$，零点为 $x=-1\pm\sqrt2$．
+
+  $f$ 在 $\left(-\infty,-1-\sqrt2\right)$、$\left(-1+\sqrt2,+\infty\right)$ 上严格增，在 $\left(-1-\sqrt2,-1+\sqrt2\right)$ 上严格减；极大值点为 $-1-\sqrt2$，极大值 $\left(2+2\sqrt2\right)\mathrm e^{-1-\sqrt2}\approx0.43$，极小值点为 $-1+\sqrt2$，极小值 $\left(2-2\sqrt2\right)\mathrm e^{\sqrt2-1}\approx-1.25$．
+
+  $x<-1$ 时 $f\left(x\right)>0$，且 $x\to-\infty$ 时 $f\left(x\right)\to0$；$x>1$ 时 $f\left(x\right)$ 迅速增大．这些特征与图像一致．
+\end{parts}
+\end{solution}
+\begin{remark}
+由图像排除解析式，依据的是特殊点处函数值的符号、对称性与变化趋势；从图像读出的近似数值只作辅助，不作为排除的唯一依据．
+\end{remark}
+
+% 题源ID：EVII-M2-19-P05；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/03-2025嘉定二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T13；范围：单项选择改为逐项判断并证明或举反例，四个结论按原次序分为三问；补写 b≠0 使分式有意义；保留本题原 AnswerSpace{4}/{8}/{8}；原卷答案 B，与仅第二个结论不恒成立一致．
+\difficulty{2}
+\begin{exercise}[2025嘉定二模·T13]
+已知实数 $a$、$b$ 满足 $a>b$，且 $b\neq0$．判断下列命题是否成立，成立的给出证明，不成立的举出反例．
+
+\begin{parts}
+  \item
+  $a^3>b^3$．
+  \answerspace{4}
+
+  \item
+  $\dfrac ab>1$．
+  \answerspace{8}
+
+  \item
+  分别判断 $a^2+b^2>2ab$ 与 $2^a>2^b$．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 成立．由 $a>b$，有 $a-b>0$，且 $a$、$b$ 不同时为 $0$，故 $a^2+ab+b^2=\left(a+\dfrac b2\right)^2+\dfrac{3b^2}4>0$．因此 $a^3-b^3=\left(a-b\right)\left(a^2+ab+b^2\right)>0$．
+  \item 不成立．取 $a=-1$，$b=-2$，则 $a>b$ 且 $b\neq0$，但 $\dfrac ab=\dfrac12<1$．
+  \item 两个命题均成立．$a^2+b^2-2ab=\left(a-b\right)^2>0$，故 $a^2+b^2>2ab$；函数 $y=2^x$ 在 $\R$ 上严格增，由 $a>b$ 得 $2^a>2^b$．
+\end{parts}
+\end{solution}
+\begin{remark}
+由 $a>b$ 两边除以 $b$ 时，不等号方向取决于 $b$ 的符号．反例须同时满足 $a>b$ 与 $b\neq0$；其余三个结论须对一般的 $a$、$b$ 证明，不能只检验特殊值．
+\end{remark}
+
+% 题源ID：EVII-M2-19-P06；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/07-2024普陀二模.pdf（题面第2页，参考答案第5页）；题号：T16；范围：原卷“对任意的 n 2”之间的不等号字形缺失，据题意补为 n≥2；选择题改为解答题：两个结论改为两问，先判断等比数列（构造反例），再判断等差数列（证明不存在）；名称中的引号删去；结论与参考答案 D（两个结论都不成立）一致．
+\difficulty{3}
+\begin{exercise}[2024普陀二模·T16]
+设 $S_n$ 是数列 $\left\{a_n\right\}$ 的前 $n$ 项和（$n\in\N^*$）．若数列 $\left\{a_n\right\}$ 满足：对任意的 $n\geq2$，存在大于 $1$ 的整数 $m$，使得 $\left(S_m-a_n\right)\left(S_m-a_{n+1}\right)<0$ 成立，则称数列 $\left\{a_n\right\}$ 是 $G$ 数列．
+
+\begin{parts}
+  \item
+  判断是否存在等比数列 $\left\{a_n\right\}$ 是 $G$ 数列，并说明理由；
+  \answerspace{8}
+
+  \item
+  判断是否存在等差数列 $\left\{a_n\right\}$ 是 $G$ 数列，并说明理由．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 存在．取 $a_n=\left(-2\right)^{n-1}$，则 $S_2=1-2=-1$．$n\geq2$ 时，$a_n$ 与 $a_{n+1}$ 一正一负，且 $\left\lvert a_n\right\rvert\geq2$，$\left\lvert a_{n+1}\right\rvert\geq4$，故两者中负的一个小于 $-1$，正的一个大于 $-1$，$-1$ 在 $a_n$ 与 $a_{n+1}$ 之间．
+
+  取 $m=2$，则 $\left(S_2-a_n\right)\left(S_2-a_{n+1}\right)<0$，$\left\{\left(-2\right)^{n-1}\right\}$ 是 $G$ 数列．
+  \item 不存在．设等差数列 $\left\{a_n\right\}$ 的公差为 $d$．
+  \begin{branches}
+    \item[$d=0$ 时：] $a_n=a_{n+1}$，$\left(S_m-a_n\right)^2\geq0$，不满足定义；
+    \item[$d\neq0$ 时：] 将每一项都乘以 $-1$，$S_m$ 也变为相反数，定义中的乘积不变，故不妨设 $d>0$．$n\geq2$ 时开区间 $I_n=\left(a_n,a_{n+1}\right)$ 两两不相交，若 $\left\{a_n\right\}$ 是 $G$ 数列，则每个 $I_n$ 中都有某个 $S_{m_n}$（$m_n\geq2$），且 $m_2,m_3,\ldots,m_{N+1}$ 互不相同，对应的 $S_{m_n}$ 都小于 $a_{N+2}$．
+
+    另一方面，$S_m-a_1=\left(m-1\right)\left(a_1+\dfrac{md}2\right)$．取正整数 $M_0\geq\max\left\{2,-\dfrac{4a_1}d\right\}$，$m\geq M_0$ 时 $a_1+\dfrac{md}2\geq\dfrac{md}4$，若又有 $S_m<a_{N+2}=a_1+\left(N+1\right)d$，则 $\dfrac{\left(m-1\right)md}4<\left(N+1\right)d$，$m<1+2\sqrt{N+1}$．
+
+    因此满足 $S_m<a_{N+2}$ 的整数 $m\geq2$ 少于 $M_0+1+2\sqrt{N+1}$ 个．取 $N=\left(M_0+4\right)^2$，则 $2\sqrt{N+1}<2\left(M_0+4\right)+1$，$N>M_0+1+2\sqrt{N+1}$，与上段的 $N$ 个互不相同的 $m_n$ 矛盾．
+  \end{branches}
+  所以不存在等差数列是 $G$ 数列．
+\end{parts}
+\end{solution}
+\begin{remark}
+否定全称结论只需一个反例；判断不存在则须对全部等差数列证明．等差数列的项线性增长，前 $n$ 项和二次增长，相邻两项之间的区间个数远多于落在其中的和的个数．
+\end{remark}
+
+\answertable

@@ -1,0 +1,274 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第11课《空间中的角、距离与条件反求》（MMS1）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-3, class=MMS1, series=课后作业, number=作业 11, title=空间中的角、距离与条件反求, short title=空间角与距离}
+\input{figures-hw11}
+\begin{document}
+\maketitle
+
+\section{线面角、异面直线所成的角与二面角的平面角}
+
+% 题源ID：HW11-MMS1-P01；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学宝山区一模卷20251210.pdf；题号：T11；原PDF页码：2；
+% 范围：删去原题图，以文字补写“A1B1 为上底面圆 O1 的直径，AA1、BB1 为圆柱的母线”，其余条件与设问不变；原卷无参考答案，答案独立求解；对应讲义板块：线面角与异面直线所成的角．
+\difficulty{2}
+\begin{exercise}[2025宝山一模·T11]
+已知点 $P$ 在圆柱 $OO_1$ 的下底面圆 $O$ 的圆周上，$AB$、$A_1B_1$ 分别为下底面圆 $O$、上底面圆 $O_1$ 的直径，$AA_1$、$BB_1$ 为圆柱的母线．若 $\angle AOP=120^\circ$，$OA=3$，直线 $A_1B$ 与下底面所成的角为 $30^\circ$，则异面直线 $A_1B$ 与 $AP$ 所成角的余弦值为\blank[7em]{$\dfrac34$}．
+\end{exercise}
+\begin{solution}
+圆柱的母线垂直于底面，所以 $AA_1\perp$ 下底面，$AB$ 是 $A_1B$ 在下底面内的射影．
+
+于是 $\angle A_1BA$ 是直线 $A_1B$ 与下底面所成的角，$\angle A_1BA=30^\circ$．
+
+由 $AB=2OA=6$，得 $AA_1=AB\tan30^\circ=2\sqrt3$．
+
+在下底面内过 $O$ 作 $Oy\perp AB$，由 $OO_1\perp$ 下底面，$OB$、$Oy$、$OO_1$ 是交于点 $O$ 的两两垂直的三条直线．
+
+以 $O$ 为原点，$OB$、$Oy$、$OO_1$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系（$y$ 轴正方向指向 $P$ 所在的一侧），则 $A\left(-3,0,0\right)$，$B\left(3,0,0\right)$，$A_1\left(-3,0,2\sqrt3\right)$．
+
+由 $\angle AOP=120^\circ$，得 $\angle BOP=60^\circ$，$P\left(\dfrac32,\dfrac{3\sqrt3}2,0\right)$．
+
+\centerfigure{\FigHwxiaA}{圆柱、空间直角坐标系与直线 $A_1B$、$AP$}
+
+由坐标运算，得 $\overrightarrow{A_1B}=\left(6,0,-2\sqrt3\right)$，$\overrightarrow{AP}=\left(\dfrac92,\dfrac{3\sqrt3}2,0\right)$．
+
+于是 $\overrightarrow{A_1B}\cdot\overrightarrow{AP}=27$，$\left\lvert\overrightarrow{A_1B}\right\rvert=4\sqrt3$，$\left\lvert\overrightarrow{AP}\right\rvert=3\sqrt3$．
+
+由异面直线所成角的向量公式，所成角 $\theta$ 满足
+$$
+\cos\theta=\frac{\left\lvert\overrightarrow{A_1B}\cdot\overrightarrow{AP}\right\rvert}{\left\lvert\overrightarrow{A_1B}\right\rvert\,\left\lvert\overrightarrow{AP}\right\rvert}=\frac{27}{4\sqrt3\cdot3\sqrt3}=\frac34 .
+$$
+
+因此，异面直线 $A_1B$ 与 $AP$ 所成角的余弦值为 $\dfrac34$．
+\end{solution}
+
+% 题源ID：HW11-MMS1-P02；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学虹口区一模卷20251202.pdf；题号：T15；原PDF页码：2；
+% 范围：删去原题图（图中信息均已在题干文字中），“则有”写为“下列结论正确的是”；选项 A、B 中“所成角的大小为”写为“所成的角为”，“AE 和 CD”写为“AE 与 CD”，数学内容不变；原卷无参考答案，答案独立求解；对应讲义板块：空间角与二面角的平面角．
+\difficulty{2}
+\begin{exercise}[2025虹口一模·T15]
+已知点 $A$、$B$、$C$、$D$ 在表面积为 $12\pi$ 的球 $O$ 的球面上，且 $O\in BD$，$OA\perp$ 平面 $BCD$，点 $E$ 为 $BC$ 的中点．当二面角 $A$-$BC$-$D$ 的大小为 $\dfrac\pi3$ 时，下列结论正确的是\choice{$\mathrm D$}
+\begin{choices}(2)
+\task 异面直线 $AE$ 与 $CD$ 所成的角为 $\dfrac\pi6$
+\task 直线 $EA$ 与平面 $ABD$ 所成的角为 $\dfrac\pi6$
+\task $\sin\left(2\angle ABE\right)=\dfrac{\sqrt2}3$
+\task $\triangle BED$ 的面积为 $\sqrt2$
+\end{choices}
+\end{exercise}
+\begin{solution}
+由球的表面积公式 $4\pi R^2=12\pi$，得球的半径 $R=\sqrt3$．
+
+由 $O\in BD$，$BD$ 是球的直径，$BD=2\sqrt3$，$OA=\sqrt3$．
+
+平面 $BCD$ 经过球心 $O$，截球面所得的圆以 $BD$ 为直径，$C$ 在这个圆上，由圆周角定理，$\angle BCD=\dfrac\pi2$，即 $CD\perp BC$．
+
+$O$、$E$ 分别为 $BD$、$BC$ 的中点，由三角形中位线定理，$OE\parallel CD$，$OE=\dfrac12CD$，从而 $OE\perp BC$．
+
+由 $OA\perp$ 平面 $BCD$，$OE$ 是 $AE$ 在平面 $BCD$ 内的射影；又 $BC\perp OE$，由三垂线定理，$BC\perp AE$．
+
+射线 $EA$、$EO$ 都垂直于棱 $BC$，$O$ 是线段 $BD$ 的中点，与 $D$ 在直线 $BC$ 的同侧，所以 $\angle AEO$ 是二面角 $A$-$BC$-$D$ 的平面角，$\angle AEO=\dfrac\pi3$．
+
+\centerfigure{\FigHwxiaB}{四面体 $ABCD$ 与二面角 $A$-$BC$-$D$ 的平面角 $\angle AEO$}
+
+在直角三角形 $AOE$ 中，$OE=\dfrac{OA}{\tan\frac\pi3}=1$，$AE=2$．
+
+由 $OE=\dfrac12CD$，得 $CD=2$，从而 $BC=\sqrt{BD^2-CD^2}=2\sqrt2$，$BE=\sqrt2$．
+
+A：由 $OE\parallel CD$，异面直线 $AE$ 与 $CD$ 所成的角等于 $\angle AEO=\dfrac\pi3$，A 错误．
+
+B：由 $OA\perp$ 平面 $BCD$，$OA\subset$ 平面 $ABD$，根据平面与平面垂直的判定定理，平面 $ABD\perp$ 平面 $BCD$，交线为 $BD$．
+
+在平面 $BCD$ 内作 $EH\perp BD$，垂足为 $H$，由平面与平面垂直的性质定理，$EH\perp$ 平面 $ABD$，$\angle EAH$ 是直线 $EA$ 与平面 $ABD$ 所成的角．
+
+$C$ 到 $BD$ 的距离为 $\dfrac{BC\cdot CD}{BD}=\dfrac{2\sqrt6}3$，$E$ 为 $BC$ 的中点，所以 $EH=\dfrac{\sqrt6}3$．
+
+于是 $\sin\angle EAH=\dfrac{EH}{AE}=\dfrac{\sqrt6}6\neq\dfrac12$，B 错误．
+
+C：由 $BC\perp AE$，$AB=\sqrt{OA^2+OB^2}=\sqrt6$，在直角三角形 $AEB$ 中，$\cos\angle ABE=\dfrac{BE}{AB}=\dfrac{\sqrt3}3$，$\sin\angle ABE=\dfrac{\sqrt6}3$．
+
+由二倍角公式，得
+$$
+\sin\left(2\angle ABE\right)=2\cdot\frac{\sqrt6}3\cdot\frac{\sqrt3}3=\frac{2\sqrt2}3\neq\frac{\sqrt2}3 ,
+$$
+
+所以 C 错误．
+
+D：$E$ 为 $BC$ 的中点，$S_{\triangle BED}=\dfrac12S_{\triangle BCD}=\dfrac12\cdot\dfrac12\cdot2\sqrt2\cdot2=\sqrt2$，D 正确．
+
+因此，答案为 $\mathrm D$．
+\end{solution}
+
+\section{点到平面的距离}
+
+% 题源ID：HW11-MMS1-P03；类别：规范化整理；
+% 精确路径：素材/2025二模/13-2025ğĈĈÖĥŝÄ£.pdf（黄浦区二模）；题号：T9；原PDF页码：1；
+% 范围：删去原题图，以文字写明“AB、AC、AD 为正方体的三条棱”“B1、C1、D1 在 α 内”“点 A 位于平面 α 与平面 BCD 之间”，其余数据与设问不变；原卷答案 3.15，与独立求解一致；对应讲义板块：点到平面的距离与异面直线的距离．
+\difficulty{2}
+\begin{exercise}[2025黄浦二模·T9]
+某商场要悬挂一个棱长为 $2$ 米的正方体物件作为装饰．$A$、$B$、$C$、$D$ 为该正方体的顶点，其中 $AB$、$AC$、$AD$ 是正方体的三条棱；$BB_1$、$CC_1$、$DD_1$ 为三根直绳索，均垂直于屋顶所在平面 $\alpha$，且 $B_1$、$C_1$、$D_1$ 在 $\alpha$ 内．若平面 $BCD$ 与平面 $\alpha$ 平行，点 $A$ 位于平面 $\alpha$ 与平面 $BCD$ 之间，且点 $A$ 到 $\alpha$ 的距离为 $2$ 米，则直绳索 $BB_1$ 的长度约为\blank[7em]{$3.15$} 米（结果精确到 $0.01$）．
+\end{exercise}
+\begin{solution}
+正方体的棱 $AB$、$AC$、$AD$ 两两垂直且长为 $2$，所以三棱锥 $A$-$BCD$ 的体积 $V=\dfrac13\cdot\dfrac12\cdot2\cdot2\cdot2=\dfrac43$．
+
+由 $BC=CD=DB=2\sqrt2$，得 $S_{\triangle BCD}=\dfrac{\sqrt3}4\cdot\left(2\sqrt2\right)^2=2\sqrt3$．
+
+设点 $A$ 到平面 $BCD$ 的距离为 $h$，由等体积法，$h=\dfrac{3V}{S_{\triangle BCD}}=\dfrac{2\sqrt3}3$．
+
+过 $A$ 作直线 $l\perp\alpha$，由 $\alpha\parallel$ 平面 $BCD$，得 $l\perp$ 平面 $BCD$；设 $l$ 与 $\alpha$、平面 $BCD$ 分别交于 $M$、$N$．
+
+\centerfigure{\FigHwxiaC}{过点 $A$ 的公垂线 $MN$ 与两个平行平面}
+
+$A$ 位于两个平面之间，所以 $A$ 在线段 $MN$ 上，$MN=AM+AN=2+\dfrac{2\sqrt3}3$．
+
+由 $BB_1\perp\alpha$，$B\in$ 平面 $BCD$，$B_1\in\alpha$，$BB_1$ 与 $MN$ 都是两个平行平面的公垂线段．
+
+两个平行平面的公垂线段的长度都等于这两个平面之间的距离，所以 $BB_1=MN=2+\dfrac{2\sqrt3}3\approx3.15$．
+
+因此，直绳索 $BB_1$ 的长度约为 $3.15$ 米．
+\end{solution}
+
+% 题源ID：HW11-MMS1-P04；类别：规范化整理；
+% 精确路径：素材/2025二模/13-2025ğĈĈÖĥŝÄ£.pdf（黄浦区二模）；题号：T16；原PDF页码：2；
+% 范围：选择题改为填空题，删去四个选项，“d_i 的所有不同值的个数组成的集合”写为“d1、d2、d3、d4 中不同值的个数所组成的集合”；原卷答案 B（{1,2,3}），与独立求解一致；对应讲义板块：点到平面的距离与异面直线的距离．
+\difficulty{3}
+\begin{exercise}[2025黄浦二模·T16]
+给定四面体 $ABCD$．平面 $\alpha$ 满足：① $A$、$B$、$C$、$D$ 四个点均不在平面 $\alpha$ 上，也不在 $\alpha$ 的同侧；② 若平面 $\alpha$ 与四面体 $ABCD$ 的棱有公共点，则该公共点一定是此棱的中点或两个三等分点之一．设 $A$、$B$、$C$、$D$ 四个点到平面 $\alpha$ 的距离依次为 $d_1$、$d_2$、$d_3$、$d_4$，则当 $\alpha$ 变化时，$d_1$、$d_2$、$d_3$、$d_4$ 中不同值的个数所组成的集合为\blank[7em]{$\left\{1,2,3\right\}$}．
+\end{exercise}
+\begin{solution}
+设 $P$、$Q\notin\alpha$，线段 $PQ$ 与 $\alpha$ 交于点 $M$，$P$、$Q$ 在 $\alpha$ 内的射影分别为 $P'$、$Q'$．
+
+由垂直于同一个平面的两条直线平行，$PP'\parallel QQ'$．
+
+$P'$、$M$、$Q'$ 都在平面 $PP'Q'Q$ 与 $\alpha$ 的交线上，由 $\triangle PP'M\sim\triangle QQ'M$，得 $\dfrac{PP'}{QQ'}=\dfrac{PM}{MQ}$．
+
+\centerfigure{\FigHwxiaD}{点 $P$、$Q$ 到平面 $\alpha$ 的距离之比}
+
+由条件②，$M$ 为棱的中点或三等分点时，$\dfrac{PM}{MQ}\in\left\{\dfrac12,1,2\right\}$．
+
+由条件①，按 $\alpha$ 两侧的顶点个数分两类．
+
+第一类：$\alpha$ 的一侧只有一个顶点，交换字母的位置，推理相同，设这个顶点为 $A$．
+
+$\alpha$ 与棱 $AB$、$AC$、$AD$ 各交于一点，由开头所得的距离之比，$d_2$、$d_3$、$d_4\in\left\{\dfrac{d_1}2,d_1,2d_1\right\}$，不同值的个数至多为 $3$．
+
+取 $AB$、$AC$、$AD$ 的中点确定的平面，四个距离相等，个数为 $1$．
+
+取三条棱上靠近 $A$ 的三等分点确定的平面，$d_2=d_3=d_4=2d_1$，个数为 $2$．
+
+取 $AB$ 的中点、$AC$ 上靠近 $A$ 的三等分点、$AD$ 上靠近 $D$ 的三等分点确定的平面，$d_2=d_1$，$d_3=2d_1$，$d_4=\dfrac{d_1}2$，个数为 $3$．
+
+这三个平面都将 $A$ 与 $B$、$C$、$D$ 分在两侧，且只与棱 $AB$、$AC$、$AD$ 相交，满足条件①②．
+
+第二类：$\alpha$ 的两侧各有两个顶点，交换字母的位置，推理相同，设 $A$、$B$ 在一侧，$C$、$D$ 在另一侧，则 $\alpha$ 与棱 $AC$、$AD$、$BC$、$BD$ 相交．
+
+假设四个距离两两不等．
+
+由 $d_3\neq d_1$，$d_4\neq d_1$ 及开头所得的距离之比，$d_3$、$d_4\in\left\{\dfrac{d_1}2,2d_1\right\}$；又 $d_3\neq d_4$，所以 $\left\{d_3,d_4\right\}=\left\{\dfrac{d_1}2,2d_1\right\}$．
+
+同样，由棱 $BC$、$BD$，得 $\left\{d_3,d_4\right\}=\left\{\dfrac{d_2}2,2d_2\right\}$．
+
+于是 $d_3d_4=d_1^2=d_2^2$，$d_1=d_2$，与假设矛盾，所以这一类中不同值的个数至多为 $3$．
+
+因此，所求集合为 $\left\{1,2,3\right\}$．
+\end{solution}
+
+\section{二面角的向量求法与翻折问题}
+
+% 题源ID：HW11-MMS1-P05；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学长宁区一模卷20251216.pdf；题号：T19；原PDF页码：4；
+% 范围：仅取第（2）问，删去第（1）问（求体积）与原题图，保留全部公共条件；原卷无参考答案，答案独立求解；对应讲义板块：二面角的向量求法与锐钝判定．
+\difficulty{2}
+\begin{exercise}[2025长宁一模·T19（2）]
+在四棱锥 $P$-$ABCD$ 中，$PA\perp$ 平面 $ABCD$，$AB\perp AD$，$AD\parallel BC$，$AB=BC=1$，$AD=2$，直线 $PC$ 与平面 $ABCD$ 所成的角的大小为 $\arctan\sqrt2$．点 $Q$ 在线段 $PD$ 上，直线 $PB\parallel$ 平面 $AQC$，求二面角 $Q$-$AC$-$D$ 的余弦值．\answerspace{24}
+\end{exercise}
+\begin{solution}
+由 $PA\perp$ 平面 $ABCD$，$AC$ 是 $PC$ 在平面 $ABCD$ 内的射影，$\angle PCA=\arctan\sqrt2$．
+
+由 $AB\perp AD$，$AD\parallel BC$，得 $AB\perp BC$，$AC=\sqrt2$，$PA=AC\tan\angle PCA=2$．
+
+设 $AC$ 与 $BD$ 交于点 $M$，由 $AD\parallel BC$，得 $\triangle MBC\sim\triangle MDA$，$\dfrac{BM}{MD}=\dfrac{BC}{AD}=\dfrac12$．
+
+$PB\parallel$ 平面 $AQC$，$PB\subset$ 平面 $PBD$，平面 $PBD$ 与平面 $AQC$ 的交线为 $QM$，由直线与平面平行的性质定理，$PB\parallel QM$．
+
+在 $\triangle PBD$ 中，由平行线分线段成比例定理，$\dfrac{PQ}{QD}=\dfrac{BM}{MD}=\dfrac12$．
+
+由 $AB\perp AD$，$PA\perp$ 平面 $ABCD$，$AB$、$AD$、$AP$ 是交于点 $A$ 的两两垂直的三条直线．
+
+以 $A$ 为原点，$AB$、$AD$、$AP$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系，则 $C\left(1,1,0\right)$，$D\left(0,2,0\right)$，$P\left(0,0,2\right)$．
+
+由 $\overrightarrow{PQ}=\dfrac13\overrightarrow{PD}$，得 $Q\left(0,\dfrac23,\dfrac43\right)$．
+
+\centerfigure{\FigHwxiaE}{四棱锥 $P$-$ABCD$ 与空间直角坐标系}
+
+设平面 $AQC$ 的法向量为 $\vec n_1=\left(x,y,z\right)$，由 $\vec n_1\perp\overrightarrow{AC}$，$\vec n_1\perp\overrightarrow{AQ}$，得
+$$
+\begin{cases}
+\vec n_1\cdot\overrightarrow{AC}=x+y=0,\\
+\vec n_1\cdot\overrightarrow{AQ}=\dfrac23y+\dfrac43z=0,
+\end{cases}
+$$
+
+取 $z=1$，得 $\vec n_1=\left(2,-2,1\right)$．
+
+平面 $ACD$ 即平面 $ABCD$，法向量取 $\vec n_2=\left(0,0,1\right)$．
+
+由向量的夹角公式，$\cos\left\langle\vec n_1,\vec n_2\right\rangle=\dfrac{\vec n_1\cdot\vec n_2}{\left\lvert\vec n_1\right\rvert\,\left\lvert\vec n_2\right\rvert}=\dfrac13$．
+
+判定锐钝：$\vec n_1\cdot\overrightarrow{AD}=-4<0$，$\vec n_1$ 指向二面角的外部；$\vec n_2\cdot\overrightarrow{AQ}=\dfrac43>0$，$\vec n_2$ 指向二面角的内部．
+
+两个法向量一个指向内部、一个指向外部，所以二面角 $Q$-$AC$-$D$ 等于 $\left\langle\vec n_1,\vec n_2\right\rangle$．
+
+因此，二面角 $Q$-$AC$-$D$ 的余弦值为 $\dfrac13$．
+\end{solution}
+
+% 题源ID：HW11-MMS1-P06；类别：规范化整理；
+% 精确路径：素材/2024一模/164-2024普陀一模.pdf；题号：T18；原PDF页码：3；
+% 范围：仅取第（2）问，删去第（1）问及其条件 PC=2√2，删去图1、图2并以文字叙述翻折过程；删图后折起位置有两种（∠PEB 为 π/3 或 2π/3），设问改为“求二面角 P-BC-E 的大小的所有可能值”；原卷答案只给出 arctan(2/5) 一种情形，独立求解得 arctan(2/5) 或 arctan(2/7)；对应讲义板块：翻折问题．
+\difficulty{3}
+\begin{exercise}[2023普陀一模·T18（2）]
+在等腰梯形 $ABCD$ 中，$AB\parallel DC$，$AB=2DC=4$，$\angle ABC=\dfrac\pi3$，$DE\perp AB$ 于点 $E$．将 $\triangle ADE$ 沿直线 $DE$ 折起到 $\triangle PDE$ 的位置，得到四棱锥 $P$-$EBCD$．若直线 $PE$ 与平面 $EBCD$ 所成的角为 $\dfrac\pi3$，求二面角 $P$-$BC$-$E$ 的大小的所有可能值．\answerspace{26}
+\end{exercise}
+\begin{solution}
+翻折前，作 $CF\perp AB$，垂足为 $F$，则四边形 $DEFC$ 是矩形，$EF=DC=2$．
+
+等腰梯形的两腰相等、两底角相等，所以 $AE=BF=\dfrac{AB-DC}2=1$，$DE=CF=BF\tan\dfrac\pi3=\sqrt3$，$EB=3$．
+
+翻折前 $DE\perp AE$，$DE\perp EB$，翻折后 $DE\perp PE$，$DE\perp EB$．
+
+$PE$、$EB$ 是平面 $PEB$ 内的两条相交直线，由直线与平面垂直的判定定理，$DE\perp$ 平面 $PEB$．
+
+又 $DE\subset$ 平面 $EBCD$，由平面与平面垂直的判定定理，平面 $PEB\perp$ 平面 $EBCD$，交线为直线 $EB$．
+
+在平面 $PEB$ 内作 $PG\perp$ 直线 $EB$，垂足为 $G$，由平面与平面垂直的性质定理，$PG\perp$ 平面 $EBCD$．
+
+于是 $\angle PEG$ 是直线 $PE$ 与平面 $EBCD$ 所成的角，$\angle PEG=\dfrac\pi3$，$PG=PE\sin\dfrac\pi3=\dfrac{\sqrt3}2$，$EG=PE\cos\dfrac\pi3=\dfrac12$．
+
+由 $PE\perp DE$，$BE\perp DE$，$\angle PEB$ 是二面角 $P$-$DE$-$B$ 的平面角，翻折过程中它可取 $\dfrac\pi3$ 与 $\dfrac{2\pi}3$，两种位置都满足条件．
+
+当 $\angle PEB=\dfrac\pi3$ 时，$G$ 在线段 $EB$ 上，$GB=EB-EG=\dfrac52$．
+
+当 $\angle PEB=\dfrac{2\pi}3$ 时，$G$ 在 $BE$ 的延长线上，$GB=EB+EG=\dfrac72$．
+
+在平面 $EBCD$ 内作 $GH\perp$ 直线 $BC$，垂足为 $H$，连接 $PH$．
+
+\figurepair{\FigHwxiaF}{$\angle PEB=\dfrac\pi3$ 时的二面角 $P$-$BC$-$E$}{\FigHwxiaG}{$\angle PEB=\dfrac{2\pi}3$ 时的二面角 $P$-$BC$-$E$}
+
+$GH$ 是 $PH$ 在平面 $EBCD$ 内的射影，$BC\perp GH$，由三垂线定理，$BC\perp PH$．
+
+两种位置中 $G$ 都在射线 $BE$ 上，与 $E$ 在直线 $BC$ 的同侧，射线 $HP$、$HG$ 都垂直于棱 $BC$，所以 $\angle PHG$ 是二面角 $P$-$BC$-$E$ 的平面角．
+
+由 $\angle GBH=\angle ABC=\dfrac\pi3$，得 $GH=GB\sin\dfrac\pi3=\dfrac{\sqrt3}2GB$．
+
+由 $PG\perp GH$，在直角三角形 $PGH$ 中，$\tan\angle PHG=\dfrac{PG}{GH}=\dfrac1{GB}$．
+
+当 $GB=\dfrac52$ 时，$\tan\angle PHG=\dfrac25$．
+
+当 $GB=\dfrac72$ 时，$\tan\angle PHG=\dfrac27$．
+
+因此，二面角 $P$-$BC$-$E$ 的大小为 $\arctan\dfrac25$ 或 $\arctan\dfrac27$．
+\end{solution}
+
+\end{document}

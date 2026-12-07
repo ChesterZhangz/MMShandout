@@ -1,0 +1,305 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业 08：函数与方程：零点、换元与主元（对应 2027Winter 第四课的方程的根与函数的零点、主元与换元两个板块）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{08}
+\label{m2:ex:08}
+
+对应寒假讲义第四课的方程的根与函数的零点、主元与换元两个板块．方程的实数根即函数的零点，分离参数后化为参数属于某个函数的值域、直线与曲线的公共点个数；以新变量代换整体或以三角函数代换平方和，可以减少变量的个数或降低次数，代换后须写出新变量的范围及它与原变量的对应关系．
+
+% 题源ID：EVII-M2-08-P01；类别：原题；精确路径：MMSHandout/2027Winter/references/2026上海高考（回忆版）.pdf（回忆版，https://gaokao-math.pages.dev/普通高考/2026/2026上海.pdf ，第1页；无答案，答案自解）；题号：T7；范围：回忆版题面，仅统一符号和排版．教学功能：平方和为常数时的三角换元．
+\difficulty{1}
+\begin{exercise}[2026上海高考（回忆版）·T7]
+已知 $a^2+4b^2=1$，则 $ab$ 的最大值为\blank[3em]{$\dfrac14$}．
+\end{exercise}
+\begin{solution}
+$a^2+\left(2b\right)^2=1$，设 $a=\cos\theta$，$2b=\sin\theta$，$\theta\in\left[0,2\pi\right)$，满足条件的每一对 $\left(a,b\right)$ 都对应某个 $\theta$．
+
+$ab=\dfrac12\sin\theta\cos\theta=\dfrac14\sin2\theta\leq\dfrac14$，$\theta=\dfrac\pi4$，即 $a=\dfrac{\sqrt2}2$，$b=\dfrac{\sqrt2}4$ 时取等号．所以 $ab$ 的最大值为 $\dfrac14$．
+\end{solution}
+\begin{remark}
+将条件写成 $a^2+\left(2b\right)^2=1$ 后作三角换元，二元问题化为一元三角函数的最值；也可由 $1=a^2+4b^2\geq4\left\lvert ab\right\rvert$ 得到，等号在 $a=2b$ 时成立．
+\end{remark}
+
+% 题源ID：EVII-M2-08-P02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/外省模考/2025学年第一学期-宁波市高考模拟考试.pdf（第3页；无答案，答案自解）；题号：T13；范围：保留原题，仅统一符号和排版．教学功能：分离参数，零点个数化为直线与曲线的公共点个数．
+\difficulty{2}
+\begin{exercise}[宁波市2025学年第一学期高考模拟·T13]
+已知函数 $f\left(x\right)=x\mathrm e^x-ax-a$ 有两个零点，则实数 $a$ 的取值范围是\blank[5em]{$\left(0,+\infty\right)$}．
+\end{exercise}
+\begin{solution}
+$f\left(-1\right)=-\dfrac1{\mathrm e}\neq0$，故 $x=-1$ 不是零点．$x\neq-1$ 时，$f\left(x\right)=0\iff a=k\left(x\right)$，其中 $k\left(x\right)=\dfrac{x\mathrm e^x}{x+1}$．
+
+$k'\left(x\right)=\dfrac{\mathrm e^x\left(x^2+x+1\right)}{\left(x+1\right)^2}>0$，$k\left(x\right)$ 在 $\left(-\infty,-1\right)$ 与 $\left(-1,+\infty\right)$ 上都严格增．
+
+分两段求 $k\left(x\right)$ 的值域：
+\begin{branches}
+  \item[$x<-1$ 时：] $x\mathrm e^x<0$，$x+1<0$，$k\left(x\right)>0$；$x\to-\infty$ 时 $k\left(x\right)\to0$，$x\to-1^-$ 时 $k\left(x\right)\to+\infty$，$k\left(x\right)$ 在 $\left(-\infty,-1\right)$ 上取遍 $\left(0,+\infty\right)$；
+  \item[$x>-1$ 时：] $x\to-1^+$ 时 $k\left(x\right)\to-\infty$，$x\to+\infty$ 时 $k\left(x\right)\to+\infty$，$k\left(x\right)$ 在 $\left(-1,+\infty\right)$ 上取遍 $\R$．
+\end{branches}
+所以 $a>0$ 时方程 $a=k\left(x\right)$ 在两段上各有一个根，共两个零点；$a\leq0$ 时只有一个零点．$a$ 的取值范围是 $\left(0,+\infty\right)$．
+\end{solution}
+\begin{remark}
+除以 $x+1$ 之前须说明 $x=-1$ 不是零点；两段上的值域分别计算，$a\leq0$ 时左段无根．
+\end{remark}
+
+% 题源ID：EVII-M2-08-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/03-2025嘉定二模.pdf（题面第1页，参考答案第5页；独立验算且与原卷答案一致）；题号：T8；范围：仅统一符号和排版．教学功能：展开复数模的平方，消去共轭交叉项．
+\difficulty{1}
+\begin{exercise}[2025嘉定二模·T8]
+已知复数 $z_1$、$z_2$ 满足 $\left\lvert z_1\right\rvert=1$，$\left\lvert z_2\right\rvert=2$，$\left\lvert z_1-z_2\right\rvert=\sqrt7$，则 $\left\lvert z_1+z_2\right\rvert$ 的值为\blank[3em]{$\sqrt3$}．
+\end{exercise}
+\begin{solution}
+将模的平方写成复数与其共轭复数的乘积，展开并相加，得 $\left\lvert z_1+z_2\right\rvert^2+\left\lvert z_1-z_2\right\rvert^2=2\left\lvert z_1\right\rvert^2+2\left\lvert z_2\right\rvert^2$．
+
+所以 $\left\lvert z_1+z_2\right\rvert^2=2\times1^2+2\times2^2-7=3$．模为非负实数，故所求值为 $\sqrt3$．
+\end{solution}
+
+% 题源ID：EVII-M2-08-P08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/13-2025青浦一模.pdf（题面第1页，参考答案第5页；独立验算且与原卷答案一致）；题号：T4；范围：仅统一符号和排版．教学功能：平行条件化为参数方程，再排除重合直线．
+\difficulty{1}
+\begin{exercise}[2025青浦一模·T4]
+已知直线 $l_1\colon x+\left(1+m\right)y+m-2=0$ 与直线 $l_2\colon mx+2y+8=0$ 平行，则 $m=$\blank[3em]{$1$}．
+\end{exercise}
+\begin{solution}
+两直线的法向量分别为 $\left(1,1+m\right)$、$\left(m,2\right)$，均不为零．两直线平行，必有 $2-m\left(1+m\right)=0$，解得 $m=1$ 或 $m=-2$．
+\begin{branches}
+  \item[$m=1$ 时：] 两直线分别为 $x+2y-1=0$、$x+2y+8=0$，平行且不重合，符合条件；
+  \item[$m=-2$ 时：] 两直线分别为 $x-y-4=0$、$-2x+2y+8=0$，它们重合，不符合条件．
+\end{branches}
+所以 $m=1$．
+\end{solution}
+
+% 题源ID：EVII-M2-08-P09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/03-2025嘉定二模.pdf（题面第1页，参考答案第5页；独立验算且与原卷答案一致）；题号：T4；范围：仅统一符号和排版．教学功能：由相邻部分和之差化简参数条件．
+\difficulty{1}
+\begin{exercise}[2025嘉定二模·T4]
+已知等比数列 $\left\{a_n\right\}$ 的首项为 $1$，公比为 $q$，其前 $n$ 项和为 $S_n$，若 $S_3>S_4$，则 $q$ 的取值范围为\blank[5em]{$\left(-\infty,0\right)$}．
+\end{exercise}
+\begin{solution}
+$S_4-S_3=a_4=q^3$，故 $S_3>S_4$ 当且仅当 $q^3<0$，即 $q<0$．每个 $q<0$ 都使该等比数列成立且满足条件，所求范围为 $\left(-\infty,0\right)$．
+\end{solution}
+
+% 题源ID：EVII-M2-08-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/07-2025徐汇二模.pdf（题面第1页，参考答案第5页；独立验算且与原卷答案一致）；题号：T6；范围：仅统一符号和排版．教学功能：角的范围确定符号，再化为已知量的代数式．
+\difficulty{1}
+\begin{exercise}[2025徐汇二模·T6]
+已知 $\cos\theta=-\dfrac35$，$\theta\in\left(0,\pi\right)$，则 $\tan\left(\theta-\dfrac\pi4\right)$ 的值为\blank[3em]{$7$}．
+\end{exercise}
+\begin{solution}
+由 $\theta\in\left(0,\pi\right)$，$\sin\theta>0$，故 $\sin\theta=\sqrt{1-\dfrac9{25}}=\dfrac45$．于是 $\tan\left(\theta-\dfrac\pi4\right)=\dfrac{\sin\theta-\cos\theta}{\cos\theta+\sin\theta}=\dfrac{\dfrac45+\dfrac35}{-\dfrac35+\dfrac45}=7$，其中分母为 $\dfrac15\neq0$．
+\end{solution}
+
+% 题源ID：EVII-M2-08-P11；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/03-2025嘉定二模.pdf（题面第1页，参考答案第5页；独立验算且与原卷答案一致）；题号：T7；范围：仅统一符号和排版．教学功能：联立直线与圆的方程，消元求交点之差．
+\difficulty{1}
+\begin{exercise}[2025嘉定二模·T7]
+直线 $l\colon y=x+1$ 与圆 $C\colon x^2+y^2-4x-2y=0$ 相交所得的弦长为\blank[4em]{$2\sqrt3$}．
+\end{exercise}
+\begin{solution}
+将 $y=x+1$ 代入圆的方程，得 $2x^2-4x-1=0$，两根为 $x_1=1-\dfrac{\sqrt6}2$、$x_2=1+\dfrac{\sqrt6}2$．对应纵坐标为 $y_1=x_1+1$、$y_2=x_2+1$，故弦长为 $\sqrt{\left(x_2-x_1\right)^2+\left(y_2-y_1\right)^2}=\sqrt{6+6}=2\sqrt3$．
+\end{solution}
+
+% 题源ID：EVII-M2-08-P12；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/12-2025崇明一模.pdf（题面第1页，参考答案第5页；独立验算且与原卷答案一致）；题号：T8；范围：仅统一符号和排版．教学功能：解分段函数方程后检验根所属的区间．
+\difficulty{1}
+\begin{exercise}[2025崇明一模·T8]
+已知 $f\left(x\right)=\begin{cases}2^x-1,&x>1,\\x-1,&x\leq1,\end{cases}$ 关于 $x$ 的方程 $f\left(x\right)=2$ 的解 $x=$\blank[4em]{$\log_2 3$}．
+\end{exercise}
+\begin{solution}
+按分段函数的两段分类：
+\begin{branches}
+  \item[$x>1$ 时：] 方程为 $2^x-1=2$，解得 $x=\log_2 3$；由 $3>2$，$\log_2 3>1$，满足所在区间；
+  \item[$x\leq1$ 时：] 方程为 $x-1=2$，解得 $x=3$，不满足 $x\leq1$，舍去．
+\end{branches}
+故方程的解为 $x=\log_2 3$．
+\end{solution}
+
+% 题源ID：EVII-M2-08-P13；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/12-2025崇明一模.pdf（题面第1页，参考答案第5页；独立验算且与原卷答案一致）；题号：T13；范围：仅统一符号和排版．教学功能：同时检查函数定义域、奇偶性与全局单调性．
+\difficulty{1}
+\begin{exercise}[2025崇明一模·T13]
+下列函数中，在其定义域上既是奇函数又是严格增函数的是\choice{$\mathrm A$}
+\begin{choices}(4)
+  \task $y=x^3$
+  \task $y=\mathrm e^x$
+  \task $y=\lg x$
+  \task $y=\sin x$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm A$．
+\begin{labelled}
+  \item[A：] 对 $f\left(x\right)=x^3$，定义域为 $\R$，$f\left(-x\right)=-f\left(x\right)$．任取 $u<v$，$v^3-u^3=\left(v-u\right)\left(u^2+uv+v^2\right)>0$，其中 $u^2+uv+v^2=\left(u+\dfrac v2\right)^2+\dfrac{3v^2}4>0$（$u,v$ 不同时为 $0$），故它是严格增函数，正确；
+  \item[B：] $y=\mathrm e^x$ 在 $x=0$ 处的函数值为 $1\neq0$，不是奇函数，错误；
+  \item[C：] $y=\lg x$ 的定义域为 $\left(0,+\infty\right)$，不关于原点对称，不是奇函数，错误；
+  \item[D：] $y=\sin x$ 虽是奇函数，但 $\dfrac\pi2<\dfrac{3\pi}2$ 且 $\sin\dfrac\pi2=1>-1=\sin\dfrac{3\pi}2$，在定义域上不严格增，错误．
+\end{labelled}
+\end{solution}
+
+% 题源ID：EVII-M2-08-P03；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/08-2025宝山二模.pdf（第3页，答案第5—6页）；题号：T18；范围：第（2）问不等式的关系符字形缺失，据原卷答案（由 0<a<1 得 2mx≤x²+x+4）补写为“≥”；其余不变，答案与原卷一致．教学功能：换元 t=2^x 解方程；底数小于 1 时脱去指数，分离参数求最值．
+\difficulty{2}
+\begin{exercise}[2025宝山二模·T18]
+已知函数 $f\left(x\right)=a^x$（$a>0$ 且 $a\neq1$）．
+
+\begin{parts}
+  \item
+  若 $f\left(2\right)=4$，求方程 $f\left(x\right)-f\left(-x\right)=2$ 的解；
+  \answerspace{8}
+
+  \item
+  已知 $0<a<1$，若关于 $x$ 的不等式 $\left[f\left(mx\right)\right]^2\geq f\left(x^2+1\right)\cdot f\left(x+3\right)$ 在区间 $\left[1,2\right]$ 上恒成立，求实数 $m$ 的最大值．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 由 $a^2=4$，$a>0$ 得 $a=2$．方程为 $2^x-2^{-x}=2$．
+
+
+  令 $t=2^x$，则 $t>0$，$t$ 与 $x$ 一一对应，方程化为 $t-\dfrac1t=2$，即 $t^2-2t-1=0$，得 $t=1+\sqrt2$ 或 $t=1-\sqrt2$（小于 $0$，舍去）．
+
+
+  所以方程的解为 $x=\log_2\left(1+\sqrt2\right)$．
+  \item 不等式即 $a^{2mx}\geq a^{x^2+1}\cdot a^{x+3}=a^{x^2+x+4}$．$0<a<1$，$y=a^x$ 严格减，不等式等价于 $2mx\leq x^2+x+4$．
+
+
+  $x\in\left[1,2\right]$ 时 $x>0$，等价于 $2m\leq x+\dfrac4x+1$ 对任意 $x\in\left[1,2\right]$ 成立．
+
+
+  $y=x+\dfrac4x$ 在 $\left(0,2\right]$ 上严格减，在 $\left[1,2\right]$ 上的最小值为 $2+2=4$，故 $x+\dfrac4x+1$ 的最小值为 $5$，条件等价于 $2m\leq5$．
+
+
+  所以 $m$ 的最大值为 $\dfrac52$．
+\end{parts}
+\end{solution}
+\begin{remark}
+（1）换元后保留 $t>0$ 的根；（2）底数小于 $1$，脱去指数时不等号反向，再除以正数 $x$ 分离参数，恒成立化为参数不大于函数的最小值．
+\end{remark}
+
+% 题源ID：EVII-M2-08-P04；类别：原创；精确路径：—；题号：—；范围：本节唯一的原创题．整体代换 t=sin x+cos x，sin x cos x=(t²−1)/2；方程有解化为值域，解的个数按每个 t 对应的 x 的个数相加（端点 t=1 对应 x=0、π/2 两个解，t=√2 对应一个解）．教学功能：整体代换后的取值范围与对应个数．
+\difficulty{2}
+\begin{exercise}
+已知关于 $x$ 的方程 $\sin x+\cos x+2\sin x\cos x=m$．
+
+\begin{parts}
+  \item
+  若该方程在区间 $\left[0,\dfrac\pi2\right]$ 上有实数解，求实数 $m$ 的取值范围；
+  \answerspace{8}
+
+  \item
+  若该方程在区间 $\left[0,\dfrac\pi2\right]$ 上恰有两个实数解，求实数 $m$ 的取值范围．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{solution}
+令 $t=\sin x+\cos x=\sqrt2\sin\left(x+\dfrac\pi4\right)$，则 $t^2=1+2\sin x\cos x$，方程化为 $t^2+t-1=m$．
+
+$x\in\left[0,\dfrac\pi2\right]$ 时 $x+\dfrac\pi4\in\left[\dfrac\pi4,\dfrac{3\pi}4\right]$．由正弦函数的图像，方程 $\sqrt2\sin\left(x+\dfrac\pi4\right)=t$ 在 $\left[0,\dfrac\pi2\right]$ 上的解：
+\begin{branches}
+  \item[$t\in\left[1,\sqrt2\right)$ 时：] 恰有两个解（$t=1$ 时为 $x=0$ 与 $x=\dfrac\pi2$）；
+  \item[$t=\sqrt2$ 时：] 只有一个解 $x=\dfrac\pi4$；
+  \item[其余 $t$：] 无解．
+\end{branches}
+\begin{parts}
+  \item
+  记 $h\left(t\right)=t^2+t-1=\left(t+\dfrac12\right)^2-\dfrac54$，它在 $\left[1,\sqrt2\right]$ 上严格增，$h\left(1\right)=1$，$h\left(\sqrt2\right)=1+\sqrt2$．
+
+
+  原方程有解当且仅当 $m$ 属于 $h\left(t\right)$（$1\leq t\leq\sqrt2$）的值域，所以 $m$ 的取值范围为 $\left[1,1+\sqrt2\right]$．
+  \item
+  $h\left(t\right)$ 在 $\left[1,\sqrt2\right]$ 上严格增，$m\in\left[1,1+\sqrt2\right]$ 时方程 $h\left(t\right)=m$ 在 $\left[1,\sqrt2\right]$ 上恰有一个根 $t_0$，原方程的解的个数等于 $\sqrt2\sin\left(x+\dfrac\pi4\right)=t_0$ 的解的个数．
+  \begin{branches}
+    \item[$m\in\left[1,1+\sqrt2\right)$ 时：] $t_0\in\left[1,\sqrt2\right)$，恰有两个解；
+    \item[$m=1+\sqrt2$ 时：] $t_0=\sqrt2$，只有一个解；
+    \item[其余 $m$：] 无解．
+  \end{branches}
+  所以 $m$ 的取值范围为 $\left[1,1+\sqrt2\right)$．
+\end{parts}
+\end{solution}
+\begin{remark}
+整体代换后，新变量的范围由 $x$ 的范围确定；$t$ 与 $x$ 不是一一对应，解的个数须按每个 $t$ 对应的 $x$ 的个数计算．$t=1$ 对应区间的两个端点，$m=1$ 时恰有两个解．
+\end{remark}
+
+% 题源ID：EVII-M2-08-P05；类别：原题；精确路径：https://gaokao-math.pages.dev/普通高考/2017/2017全国1理(河南,河北,山西,江西,湖北,湖南,广东,安徽,福建).pdf（非官方排版，第2页；无答案，答案自解）；题号：T21；范围：保留原题两问，仅统一符号和排版．教学功能：以 t=e^x 为整体分解导数，零点个数由最小值的符号与两侧取点确定．
+\difficulty{2}
+\begin{exercise}[2017全国一卷（理）·T21]
+已知函数 $f\left(x\right)=a\mathrm e^{2x}+\left(a-2\right)\mathrm e^x-x$．
+
+\begin{parts}
+  \item
+  讨论 $f\left(x\right)$ 的单调性；
+  \answerspace{7}
+
+  \item
+  若 $f\left(x\right)$ 有两个零点，求 $a$ 的取值范围．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $f'\left(x\right)=2a\mathrm e^{2x}+\left(a-2\right)\mathrm e^x-1=\left(a\mathrm e^x-1\right)\left(2\mathrm e^x+1\right)$，其中 $2\mathrm e^x+1>0$．
+  \begin{branches}
+    \item[$a\leq0$ 时：] $a\mathrm e^x-1<0$，$f\left(x\right)$ 在 $\R$ 上严格减；
+    \item[$a>0$ 时：] $a\mathrm e^x-1<0\iff x<-\ln a$，$f\left(x\right)$ 在 $\left(-\infty,-\ln a\right]$ 上严格减，在 $\left[-\ln a,+\infty\right)$ 上严格增．
+  \end{branches}
+  \item 按 $a$ 的符号分类：
+  \begin{branches}
+    \item[$a\leq0$ 时：] $f\left(x\right)$ 严格减，至多一个零点，不合题意；
+    \item[$a>0$ 时：] $f\left(x\right)$ 的最小值为 $f\left(-\ln a\right)=\dfrac1a+\dfrac{a-2}a+\ln a=1-\dfrac1a+\ln a$．记 $\varphi\left(a\right)=1-\dfrac1a+\ln a$，它在 $\left(0,+\infty\right)$ 上严格增，$\varphi\left(1\right)=0$．
+    \begin{branches}
+      \item[$a\geq1$ 时：] 最小值不小于 $0$，$a=1$ 时只有零点 $x=0$，$a>1$ 时没有零点，不合题意；
+      \item[$0<a<1$ 时：] 最小值小于 $0$．
+      \begin{labelled}
+        \item[左侧：] $-1<0<-\ln a$，且 $f\left(-1\right)=\dfrac a{\mathrm e^2}+\dfrac{a-2}{\mathrm e}+1>1-\dfrac2{\mathrm e}>0$，由零点存在定理与单调性，$f\left(x\right)$ 在 $\left(-\infty,-\ln a\right)$ 内恰有一个零点；
+        \item[右侧：] 取 $x_0=\ln\left(\dfrac3a-1\right)$，由 $\dfrac3a-1>\dfrac1a$ 得 $x_0>-\ln a$，且 $f\left(x_0\right)=\mathrm e^{x_0}\left(a\mathrm e^{x_0}+a-2\right)\allowbreak-x_0=\mathrm e^{x_0}-x_0>0$，$f\left(x\right)$ 在 $\left(-\ln a,+\infty\right)$ 内恰有一个零点．
+      \end{labelled}
+    \end{branches}
+  \end{branches}
+  所以 $a$ 的取值范围为 $\left(0,1\right)$．
+\end{parts}
+\end{solution}
+\begin{remark}
+以 $\mathrm e^x$ 为整体，导数分解为两个因式的积；判断两侧有零点，须取出函数值为正的具体点，$x_0$ 由 $a\mathrm e^{x_0}+a-2=1$ 选取，$\mathrm e^x>x$ 保证 $f\left(x_0\right)>0$．
+\end{remark}
+
+% 题源ID：EVII-M2-08-P06；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/13-2024崇明二模.pdf（第4页，答案第8页）；题号：T21；范围：保留原题三问；第（3）问“当 n≥2 时”的不等号字形缺失，据原卷答案补写；其余仅统一符号和排版；答案与原卷一致．教学功能：换元 t=√x 将极值点化为二次方程的两根，由根与系数的关系设而不求；递推数列借函数的单调性比较相邻差．
+\difficulty{3}
+\begin{exercise}[2024崇明二模·T21]
+已知 $f\left(x\right)=2\sqrt x-a\ln x-ax-1$．
+
+\begin{parts}
+  \item
+  若 $a=-1$，求曲线 $y=f\left(x\right)$ 在点 $P\left(1,2\right)$ 处的切线方程；
+  \answerspace{5}
+
+  \item
+  若函数 $y=f\left(x\right)$ 存在两个不同的极值点 $x_1$、$x_2$，求证：$f\left(x_1\right)+f\left(x_2\right)>0$；
+  \answerspace{9}
+
+  \item
+  若 $a=1$，$g\left(x\right)=f\left(x\right)+x$，数列 $\left\{a_n\right\}$ 满足 $a_1\in\left(0,1\right)$，$a_{n+1}=g\left(a_n\right)$．求证：当 $n\geq2$ 时，$a_n+a_{n+2}>2a_{n+1}$．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $a=-1$ 时 $f\left(x\right)=2\sqrt x+\ln x+x-1$，$f'\left(x\right)=\dfrac1{\sqrt x}+\dfrac1x+1$，$f'\left(1\right)=3$．所以切线方程为 $y-2=3\left(x-1\right)$，即 $y=3x-1$．
+  \item $f\left(x\right)$ 的定义域为 $\left(0,+\infty\right)$，$f'\left(x\right)=\dfrac1{\sqrt x}-\dfrac ax-a=\dfrac{-a\left(\sqrt x\right)^2+\sqrt x-a}x$．令 $t=\sqrt x$，$t>0$，$t$ 与 $x$ 一一对应且同增，$f'\left(x\right)$ 与 $\varphi\left(t\right)=-at^2+t-a$ 同号．
+  \begin{branches}
+    \item[$a\leq0$ 时：] $t>0$ 时 $\varphi\left(t\right)>0$，$f\left(x\right)$ 严格增，没有极值点；
+    \item[$a>0$ 时：] $f\left(x\right)$ 有两个不同的极值点，当且仅当 $at^2-t+a=0$ 有两个不同的正根 $t_1$、$t_2$（在每个根两侧 $\varphi\left(t\right)$ 变号），即 $\Delta=1-4a^2>0$，$t_1+t_2=\dfrac1a>0$，$t_1t_2=1>0$，得 $0<a<\dfrac12$，且 $x_1=t_1^2$，$x_2=t_2^2$．
+  \end{branches}
+
+
+  由 $\ln x_1+\ln x_2=2\ln\left(t_1t_2\right)=0$，$x_1+x_2=\left(t_1+t_2\right)^2-2t_1t_2=\dfrac1{a^2}-2$，得
+  $$
+    f\left(x_1\right)+f\left(x_2\right)=2\left(t_1+t_2\right)-a\left(\ln x_1+\ln x_2\right)-a\left(x_1+x_2\right)-2=\dfrac1a+2a-2=\dfrac{2\left(a-\dfrac12\right)^2+\dfrac12}a>0 .
+  $$
+  \item $a=1$ 时 $g\left(x\right)=2\sqrt x-\ln x-1$，$g'\left(x\right)=\dfrac{\sqrt x-1}x$，$g\left(x\right)$ 在 $\left(0,1\right]$ 上严格减，在 $\left[1,+\infty\right)$ 上严格增，$x\neq1$ 时 $g\left(x\right)>g\left(1\right)=1$．
+
+
+  由 $0<a_1<1$ 得 $a_2=g\left(a_1\right)>1$；若 $a_n>1$，则 $a_{n+1}=g\left(a_n\right)>1$．由数学归纳法，$n\geq2$ 时 $a_n>1$．
+
+
+  记 $h\left(x\right)=x-g\left(x\right)=\left(\sqrt x-1\right)^2+\ln x$．$x>1$ 时 $h\left(x\right)>0$，且 $h'\left(x\right)=1-\dfrac1{\sqrt x}+\dfrac1x>0$，$h\left(x\right)$ 在 $\left(1,+\infty\right)$ 上严格增．
+
+
+  $n\geq2$ 时，$a_n-a_{n+1}=h\left(a_n\right)>0$，故 $a_n>a_{n+1}>1$；于是 $h\left(a_n\right)>h\left(a_{n+1}\right)$，即 $a_n-a_{n+1}>a_{n+1}-a_{n+2}$，所以 $a_n+a_{n+2}>2a_{n+1}$．
+\end{parts}
+\end{solution}
+\begin{remark}
+（2）以 $t=\sqrt x$ 换元，导数的分子成为二次式，两个极值点对应两个正根；$t_1$、$t_2$ 不必求出，由根与系数的关系代入 $f\left(x_1\right)+f\left(x_2\right)$ 即可．（3）相邻两项的差是同一函数 $h$ 的函数值，比较差的大小化为 $h$ 的单调性．
+\end{remark}
+
+\answertable

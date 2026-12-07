@@ -1,0 +1,249 @@
+{
+  "schema_version": 2,
+  "source": "Exercises/Exercise20/figures-from25.tex",
+  "source_sha256": "a08a769ada9780a51cf031bfe33b5c270c21e1d874dd9a00d9923fa4442202e5",
+  "owner": "Exercises/Exercise25/content.tex (unit body after the introduction)",
+  "labels_in_print_order": [
+    "fig:ev25:three-perpendiculars",
+    "fig:ev25:area",
+    "fig:ev25:unfold",
+    "fig:ev25:unfold-point",
+    "fig:ev25:pyramid-bc",
+    "fig:ev25:dihedral-pyramid"
+  ],
+  "coordinate_unit": "cm along the oblique axes of Chapter 0 (space x=(.9,0), y=(.6,.6), z=(0,.9); dihedral x=(.5,.3), y=(.9,0), z=(0,.9)); printed coordinates are the data below times the per-figure factor k, rounded to 4 decimals",
+  "layout": {
+    "macros": {
+      "EVFigXXVExamples": {
+        "placement": "examples",
+        "labels": [
+          "fig:ev25:unfold-point",
+          "fig:ev25:pyramid-bc"
+        ],
+        "canvas_height_cm": 1.666,
+        "canvas_widths_cm": [
+          2.144,
+          2.832
+        ]
+      },
+      "EVFigXXVThreePerpendiculars": {
+        "placement": "task",
+        "labels": [
+          "fig:ev25:three-perpendiculars"
+        ],
+        "canvas_width_cm": 4.511,
+        "canvas_height_cm": 2.328
+      },
+      "EVFigXXVArea": {
+        "placement": "task",
+        "labels": [
+          "fig:ev25:area"
+        ],
+        "canvas_width_cm": 4.407,
+        "canvas_height_cm": 2.303
+      },
+      "EVFigXXVUnfold": {
+        "placement": "task",
+        "labels": [
+          "fig:ev25:unfold"
+        ],
+        "canvas_width_cm": 2.51,
+        "canvas_height_cm": 2.218
+      },
+      "EVFigXXVDihedralPyramid": {
+        "placement": "task",
+        "labels": [
+          "fig:ev25:dihedral-pyramid"
+        ],
+        "canvas_width_cm": 3.04,
+        "canvas_height_cm": 1.786
+      }
+    },
+    "numeric_coordinates_or_equations_printed": false,
+    "font_or_picture_downscaling": false,
+    "visibility": "hidden edges dashed by face orientation against the projection direction (-2/3, 1, -2/3)"
+  },
+  "figures": {
+    "three_perpendiculars": {
+      "label": "fig:ev25:three-perpendiculars",
+      "P": [
+        -0.75,
+        0.3,
+        1.35
+      ],
+      "O": [
+        -0.75,
+        0.3,
+        0
+      ],
+      "A": [
+        0.6,
+        -0.25,
+        0
+      ],
+      "l_dir": [
+        0.3773,
+        0.9261,
+        0
+      ],
+      "l_perp_OA": true,
+      "l_perp_PA": true
+    },
+    "area": {
+      "label": "fig:ev25:area",
+      "dihedral_deg": 50,
+      "A": [
+        0.15,
+        0.8356,
+        0.9959
+      ],
+      "A'": [
+        0.15,
+        0.8356,
+        0
+      ],
+      "B": [
+        -0.9,
+        0,
+        0
+      ],
+      "C": [
+        1.0,
+        0,
+        0
+      ],
+      "D": [
+        0.15,
+        0,
+        0
+      ],
+      "area_ratio": 0.642788,
+      "cos_theta": 0.642788
+    },
+    "unfold": {
+      "label": "fig:ev25:unfold",
+      "A": [
+        -1.0,
+        0,
+        0
+      ],
+      "B": [
+        1.0,
+        0,
+        0
+      ],
+      "C": [
+        -0.25,
+        -0.95,
+        0
+      ],
+      "D": [
+        0.1,
+        0.55,
+        0.95
+      ],
+      "D'": [
+        0.1,
+        1.0977,
+        0
+      ],
+      "X0": [
+        -0.0876,
+        0.0,
+        0.0
+      ],
+      "AD=AD'": 1.554027,
+      "BD=BD'": 1.419507,
+      "X0D=X0D'": true
+    },
+    "unfold_point": {
+      "label": "fig:ev25:unfold-point",
+      "A": [
+        -1.0,
+        0,
+        0
+      ],
+      "B": [
+        1.0,
+        0,
+        0
+      ],
+      "C": [
+        -0.25,
+        -0.95,
+        0
+      ],
+      "D": [
+        0.1,
+        0.55,
+        0.8
+      ],
+      "D'": [
+        0.1,
+        0.9708,
+        0
+      ],
+      "X": [
+        -0.35,
+        0,
+        0
+      ],
+      "XD=XD'": true
+    },
+    "pyramid_bc": {
+      "label": "fig:ev25:pyramid-bc",
+      "P": [
+        -1.1,
+        -0.35,
+        1.05
+      ],
+      "A": [
+        -1.1,
+        -0.35,
+        0
+      ],
+      "B": [
+        0.55,
+        -0.6,
+        0
+      ],
+      "C": [
+        0.7522,
+        0.7348,
+        0.0
+      ],
+      "PA_perp_base": true,
+      "AB_perp_BC": true
+    },
+    "dihedral_pyramid": {
+      "label": "fig:ev25:dihedral-pyramid",
+      "scale_side_2_to": 1.24,
+      "P": [
+        -0.8,
+        -0.25,
+        0.62
+      ],
+      "A": [
+        -0.8,
+        -0.25,
+        0
+      ],
+      "B": [
+        0.3648,
+        -0.6752,
+        0
+      ],
+      "C": [
+        0.1506,
+        0.5462,
+        0
+      ],
+      "M": [
+        0.2577,
+        -0.0645,
+        0.0
+      ],
+      "PA_over_AB": 0.5
+    }
+  }
+}

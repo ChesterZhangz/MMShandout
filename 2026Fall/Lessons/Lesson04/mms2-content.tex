@@ -1,0 +1,760 @@
+% 第四课 周期性与函数值相等问题（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{周期的性质与由函数关系推出周期}
+
+设函数 $y=f\left(x\right)$ 的定义域为 $D$．若存在非零常数 $T$，使得对任意 $x\in D$，都有 $x+T\in D$，且 $f\left(x+T\right)=f\left(x\right)$，则称 $y=f\left(x\right)$ 为\term{周期函数}，$T$ 为它的一个\term{周期}；若在所有正周期中存在最小的一个，则称它为\term{最小正周期}．图像关于直线 $x=a$ 对称等价于 $f\left(2a-x\right)=f\left(x\right)$，关于点 $\left(b,c\right)$ 对称等价于 $f\left(x\right)+f\left(2b-x\right)=2c$．以下函数的定义域除特别说明外均为 $\R$．
+
+\begin{conclusion}[周期的基本性质]\label{c:period}
+\begin{points}
+\item 若 $T$ 是 $f\left(x\right)$ 的周期，则 $kT$（$k\in\Z$，$k\neq0$）也是周期．
+\item 若 $f\left(x\right)$ 以 $T$ 为周期，$a\neq0$，则 $y=f\left(ax+b\right)$ 以 $\dfrac T{\left\lvert a\right\rvert}$ 为周期；$T$ 是 $f\left(x\right)$ 的最小正周期时，$\dfrac T{\left\lvert a\right\rvert}$ 是 $y=f\left(ax+b\right)$ 的最小正周期．
+\item 以 $T$ 为周期的奇函数满足 $f\left(\dfrac{kT}2\right)=0$（$k\in\Z$）．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[由函数关系推出周期]\label{c:relper}
+\begin{datatable}{@{}ll@{}}
+条件（$a\neq0$；后两行中 $a\neq b$） & 结论\\
+\midrule
+$f\left(x+a\right)=-f\left(x\right)$，或 $f\left(x+a\right)=\pm\dfrac1{f\left(x\right)}$ & $2a$ 是周期\\
+$f\left(x+a\right)=\dfrac{1+f\left(x\right)}{1-f\left(x\right)}$ & $f\left(x+2a\right)=-\dfrac1{f\left(x\right)}$，$4a$ 是周期\\
+图像关于点 $\left(a,c\right)$、$\left(b,c\right)$ 都对称 & $2\left(b-a\right)$ 是周期\\
+图像关于直线 $x=a$ 与点 $\left(b,c\right)$ 都对称 & $f\left(x+2\left(b-a\right)\right)=2c-f\left(x\right)$，$4\left(b-a\right)$ 是周期\\
+\end{datatable}
+\end{conclusion}
+
+\begin{derivation}
+\begin{points}
+\item 由 $f\left(x\right)=f\left(\left(x-T\right)+T\right)=f\left(x-T\right)$ 并反复应用定义，$kT$（$k\in\Z$，$k\neq0$）都是周期．
+\item 设 $g\left(x\right)=f\left(ax+b\right)$，则 $g\left(x+\dfrac T{\left\lvert a\right\rvert}\right)=f\left(ax+b\pm T\right)=f\left(ax+b\right)=g\left(x\right)$．
+
+反之，若 $P>0$ 是 $g\left(x\right)$ 的周期，以 $u=ax+b$ 代换得 $f\left(u+aP\right)=f\left(u\right)$，$\left\lvert a\right\rvert P$ 是 $f\left(x\right)$ 的周期．
+\item 奇函数 $f\left(0\right)=-f\left(0\right)$，$f\left(0\right)=0$；又 $f\left(\dfrac T2\right)=f\left(\dfrac T2-T\right)=f\left(-\dfrac T2\right)=-f\left(\dfrac T2\right)$，所以 $f\left(\dfrac T2\right)=0$．
+\item 表中第二行：连续使用两次 $f\left(x+a\right)=\dfrac{1+f\left(x\right)}{1-f\left(x\right)}$，得 $f\left(x+2a\right)=-\dfrac1{f\left(x\right)}$，从而 $f\left(x+4a\right)=f\left(x\right)$．
+
+第三、四行：若图像关于点 $\left(a,c\right)$、$\left(b,c\right)$ 都对称，则 $f\left(x+2\left(b-a\right)\right)=f\left(2b-\left(2a-x\right)\right)=2c-f\left(2a-x\right)=f\left(x\right)$；若关于直线 $x=a$ 与点 $\left(b,c\right)$ 都对称，则 $f\left(x+2\left(b-a\right)\right)=2c-f\left(2a-x\right)=2c-f\left(x\right)$，再代换一次得周期 $4\left(b-a\right)$．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+两种对称同类（两个对称中心或两条对称轴）时周期为两者距离的 $2$ 倍，异类（一轴一心）时为 $4$ 倍；奇函数按对称中心 $\left(0,0\right)$、偶函数按对称轴 $x=0$ 归类．
+
+表中第二行与正切的和角公式 $\tan\left(x+\dfrac\pi4\right)=\dfrac{1+\tan x}{1-\tan x}$ 同型：平移 $\dfrac\pi4$ 对应题中的 $a$，正切的周期 $\pi$ 对应 $4a$．
+
+奇函数以 $T$ 为周期时，零点除 $kT$ 外还有 $\dfrac T2+kT$（结论（3）），求零点个数时后一类最易遗漏（例~4 中的 $\dfrac32$、$\dfrac92$）．
+\end{explanation}
+
+\begin{attention}
+由函数关系得到的周期不一定是最小正周期：$f\left(x\right)=\cos\dfrac{3\pi x}2$ 是偶函数，图像关于点 $\left(1,0\right)$ 对称，由表中第四行得周期 $4$，而最小正周期为 $\dfrac43$．
+
+使用 $f\left(x+a\right)=\pm\dfrac1{f\left(x\right)}$ 与表中第二行须 $f\left(x\right)\neq0$、$f\left(x\right)\neq1$；只求整数点处的函数值时，也可逐项算出 $f\left(3\right)$、$f\left(4\right)$、…，由数值的重复得到周期（例~1 解法二）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L04-MMS2-E01；类别：原题；精确路径：素材/2022二模/1441-金山区高三二模（2022.06）.pdf；题号：T11；范围：保留原题，仅统一符号和排版．
+\begin{example}[2022金山二模·T11][40mm]
+已知数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$，满足 $2S_n=3a_n-1$（$n\in\N^*$），函数 $y=f\left(x\right)$ 的定义域为 $\R$，对任意 $x\in\R$ 都有 $f\left(x+1\right)=\dfrac{1+f\left(x\right)}{1-f\left(x\right)}$．若 $f\left(2\right)=1-\sqrt2$，则 $f\left(a_{2022}\right)$ 的值为\blank{$\sqrt2-1$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f\left(x+1\right)=\frac{1+f\left(x\right)}{1-f\left(x\right)}$，属于结论~\ref{c:relper} 表中第二行}{连续代换两次得 $f\left(x+2\right)=-\frac1{f\left(x\right)}$，$4$ 是周期；所求化为 $a_{2022}$ 除以 $4$ 的余数．}
+
+\map{\goal{求 $a_{2022}$ 除以 $4$ 的余数}\from$a_{2022}=3^{2021}=3\times9^{1010}$\from$a_n=3a_{n-1}$，$a_1=1$（由 $2S_n=3a_n-1$）}
+
+\map{\goal{周期 $4$ 的两种得法}\from\paths{\ok{推出周期}（须 $f\left(x\right)\neq0,1$）\\[2pt]\ok{逐项计算 $f\left(3\right)$ 至 $f\left(6\right)$}（只得整数点的周期）}}
+\end{thinkmap}
+
+\begin{solution}
+由 $2S_1=3a_1-1$ 得 $a_1=1$；当 $n\geq2$ 时，$2a_n=2S_n-2S_{n-1}=3a_n-3a_{n-1}$，$a_n=3a_{n-1}$．
+
+由等比数列的通项公式，$a_n=3^{n-1}$，$a_{2022}=3^{2021}$．
+
+由二项式定理，$9^{1010}=\left(8+1\right)^{1010}$ 除以 $4$ 的余数为 $1$，所以 $3^{2021}=3\times9^{1010}=4m+3$（$m\in\N$）．
+
+\method{解法一（推出周期）}关系式有意义，须 $f\left(x\right)\neq1$ 对一切 $x$ 成立；以 $x+1$ 代换 $x$，$f\left(x+1\right)\neq1$，即 $\dfrac{1+f\left(x\right)}{1-f\left(x\right)}\neq1$，所以 $f\left(x\right)\neq0$．
+
+于是
+$$
+f\left(x+2\right)=\frac{1+f\left(x+1\right)}{1-f\left(x+1\right)}=\cfrac{\cfrac2{1-f\left(x\right)}}{\cfrac{-2f\left(x\right)}{1-f\left(x\right)}}=-\frac1{f\left(x\right)},\qquad f\left(x+4\right)=-\frac1{f\left(x+2\right)}=f\left(x\right),
+$$
+$4$ 是 $f\left(x\right)$ 的周期．
+
+由周期性，
+$$
+f\left(a_{2022}\right)=f\left(3\right)=\frac{1+f\left(2\right)}{1-f\left(2\right)}=\frac{2-\sqrt2}{\sqrt2}=\sqrt2-1.
+$$
+
+\result{所以 $f\left(a_{2022}\right)$ 的值为 $\sqrt2-1$．}
+
+\method{解法二（逐项计算）}由已知关系，$f\left(n+1\right)$ 由 $f\left(n\right)$ 确定．
+
+依次计算：
+$$
+f\left(3\right)=\sqrt2-1,\quad f\left(4\right)=\frac{\sqrt2}{2-\sqrt2}=\sqrt2+1,\quad f\left(5\right)=\frac{2+\sqrt2}{-\sqrt2}=-\left(\sqrt2+1\right),\quad f\left(6\right)=\frac{-\sqrt2}{2+\sqrt2}=1-\sqrt2 .
+$$
+
+$f\left(6\right)=f\left(2\right)$，由数学归纳法，$f\left(n+4\right)=f\left(n\right)$ 对一切整数 $n\geq2$ 成立．
+
+\result{所以 $f\left(3^{2021}\right)=f\left(4m+3\right)=f\left(3\right)=\sqrt2-1$．}
+\end{solution}
+
+\begin{remark}
+解法一须先说明 $f\left(x\right)\neq0$、$f\left(x\right)\neq1$，代换才有意义；解法二只得到整数点处函数值的周期，适用于只求整数点处函数值的问题．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS2-E02；类别：原题；精确路径：素材/2023二模/16-2023松江二模.pdf；题号：T11；范围：保留原题，仅统一符号和排版．
+\begin{example}[2023松江二模·T11][36mm]
+已知函数 $y=f\left(x\right)$ 为 $\R$ 上的奇函数，且 $f\left(x\right)+f\left(2-x\right)=0$，当 $-1<x<0$ 时，$f\left(x\right)=\sqrt{-x}$，则 $f\left(2023\right)+f\left(\dfrac{2023}2\right)=$\blank{$\dfrac{\sqrt2}2$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：奇函数，且 $f\left(x\right)+f\left(2-x\right)=0$}{图像关于点 $\left(0,0\right)$、$\left(1,0\right)$ 都对称，由结论~\ref{c:relper} 表中第三行，$2$ 是周期；再将 $2023$、$\frac{2023}2$ 平移到已知表达式的区间 $\left(-1,0\right)$ 或对称中心处．}
+\end{thinkmap}
+
+\begin{solution}
+由 $f\left(x\right)+f\left(2-x\right)=0$，图像关于点 $\left(1,0\right)$ 对称；$f\left(x\right)$ 为奇函数，图像关于原点对称．
+
+由奇函数的定义，$f\left(2-x\right)=-f\left(x\right)=f\left(-x\right)$，以 $-x$ 代换 $x$，得 $f\left(2+x\right)=f\left(x\right)$，$2$ 是 $f\left(x\right)$ 的周期．
+
+在 $f\left(x\right)+f\left(2-x\right)=0$ 中令 $x=1$，得 $f\left(1\right)=0$，所以 $f\left(2023\right)=f\left(1+2\times1011\right)=f\left(1\right)=0$．
+
+又 $f\left(\dfrac{2023}2\right)=f\left(-\dfrac12+2\times506\right)=f\left(-\dfrac12\right)=\sqrt{\dfrac12}=\dfrac{\sqrt2}2$．
+
+\result{所以 $f\left(2023\right)+f\left(\dfrac{2023}2\right)=\dfrac{\sqrt2}2$．}
+
+\centerfigure{\FigOddSqrtPeriod}{$f\left(x\right)$ 以 $2$ 为周期，$f\left(\pm1\right)=0$，$f\left(\frac{2023}2\right)=f\left(-\frac12\right)$}
+\end{solution}
+
+\begin{remark}
+两个对称中心 $\left(0,0\right)$、$\left(1,0\right)$ 给出周期 $2\times\left(1-0\right)=2$；图像关于点 $\left(1,0\right)$ 对称且 $f\left(1\right)$ 有定义时，$f\left(1\right)=0$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS2-E03；类别：原题；精确路径：素材/2022一模/137-2022静安一模.pdf；题号：T12；范围：保留原题，仅统一符号和排版．
+\begin{example}[2022静安一模·T12][36mm]
+已知偶函数 $y=f\left(x\right)$ 是实数集上的周期为 $2$ 的周期函数，当 $x\in\left[2,3\right]$ 时，$f\left(x\right)=2x$，则当 $x\in\left[0,2\right]$ 时，$f\left(x\right)=$\blank{$6-2\left\lvert x-1\right\rvert$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：偶函数且以 $2$ 为周期，已知 $\left[2,3\right]$ 上的表达式}{$\left[0,1\right]$ 由周期平移到 $\left[2,3\right]$；$\left[1,2\right]$ 先由偶函数对称到 $\left[-2,-1\right]$，再平移到 $\left[2,3\right]$；分段点 $x=1$ 处两式的值须一致．}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（代数代换）}当 $x\in\left[0,1\right]$ 时，$x+2\in\left[2,3\right]$，由周期性，$f\left(x\right)=f\left(x+2\right)=2\left(x+2\right)=2x+4$．
+
+当 $x\in\left[1,2\right]$ 时，$4-x\in\left[2,3\right]$，由偶函数的定义与周期性，$f\left(x\right)=f\left(-x\right)=f\left(-x+4\right)=2\left(4-x\right)=8-2x$．
+
+两式在 $x=1$ 处都等于 $6$，可以合并．
+
+\result{所以当 $x\in\left[0,2\right]$ 时，$f\left(x\right)=6-2\left\lvert x-1\right\rvert$．}
+
+\method{解法二（图像变换）}将 $\left[2,3\right]$ 上的线段 $y=2x$ 向左平移 $2$ 个单位，得 $\left[0,1\right]$ 上的线段 $y=2x+4$；由偶函数的图像关于 $y$ 轴对称，得 $\left[-1,0\right]$ 上的线段 $y=4-2x$；再向右平移 $2$ 个单位，得 $\left[1,2\right]$ 上的线段 $y=8-2x$．
+
+两段线段组成以 $\left(1,6\right)$ 为顶点、关于直线 $x=1$ 对称的折线．
+
+\result{所以当 $x\in\left[0,2\right]$ 时，$f\left(x\right)=6-2\left\lvert x-1\right\rvert$．}
+
+\centerfigure{\FigEvenZigzag}{由 $\left[2,3\right]$ 上的图像平移、对称得到 $\left[0,2\right]$ 上的图像}
+\end{solution}
+
+\begin{remark}
+偶函数与周期 $2$ 合成，$f\left(2-x\right)=f\left(-x\right)=f\left(x\right)$，图像关于直线 $x=1$ 对称．
+
+分段点 $x=1$ 处两式的值须一致．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS2-E04；类别：规范化整理；精确路径：素材/2021二模/087-2021ÇàĈÖĥŝÄ£.pdf；题号：T10；范围：原设问“零点___个”所求对象不唯一，改为“至少有___个实根”，并在解析中补充恰有 7 个零点的例子；其余条件不变．
+\begin{example}[2021青浦二模·T10][36mm]
+已知函数 $y=f\left(x\right)$ 是定义在 $\R$ 上的以 $3$ 为周期的奇函数，且 $f\left(2\right)=0$，则方程 $f\left(x\right)=0$ 在区间 $\left(0,6\right)$ 内至少有\blank{$7$}个实根．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：以 $3$ 为周期的奇函数}{$f\left(3k-x\right)=-f\left(x\right)$，图像关于每个点 $\left(\frac{3k}2,0\right)$ 对称：对称中心本身是零点（$\frac32$、$\frac92$ 易遗漏），已知零点 $2$ 关于各对称中心的对称点也是零点．}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（代换求零点）}由奇函数的定义，$f\left(0\right)=0$；由周期性，$f\left(3\right)=f\left(0\right)=0$．
+
+由 $f\left(2\right)=0$ 及周期性，$f\left(5\right)=0$；又 $f\left(-2\right)=-f\left(2\right)=0$，所以 $f\left(1\right)=f\left(-2+3\right)=0$，$f\left(4\right)=f\left(1\right)=0$．
+
+由\mbox{结论~\ref{c:period}（3）}，$f\left(\dfrac32\right)=0$，$f\left(\dfrac92\right)=f\left(\dfrac32+3\right)=0$．
+
+于是 $1$、$\dfrac32$、$2$、$3$、$4$、$\dfrac92$、$5$ 都是方程的根．
+
+\result{所以方程在 $\left(0,6\right)$ 内至少有 $7$ 个实根．}
+
+\method{解法二（对称中心）}对任意整数 $k$，$f\left(3k-x\right)=f\left(-x\right)=-f\left(x\right)$，所以 $f\left(x\right)$ 的图像关于点 $\left(\dfrac{3k}2,0\right)$ 对称．
+
+对称中心在 $x$ 轴上且 $f\left(x\right)$ 在该点有定义时，该点为零点：$\dfrac32$、$3$、$\dfrac92$ 是零点．
+
+零点 $2$ 关于对称中心的对称点也是零点：关于 $\left(\dfrac32,0\right)$ 得 $1$，关于 $\left(3,0\right)$ 得 $4$，$1$ 关于 $\left(3,0\right)$ 得 $5$．
+
+\result{所以 $\left(0,6\right)$ 内至少有 $7$ 个零点．}
+
+$7$ 可以取到：函数 $f\left(x\right)=\sin\dfrac{2\pi x}3\left(2\cos\dfrac{2\pi x}3+1\right)$ 是以 $3$ 为周期的奇函数，且 $f\left(2\right)=0$．
+
+它在 $\left(0,6\right)$ 内的零点由 $\sin\dfrac{2\pi x}3=0$ 得 $x=\dfrac32,3,\dfrac92$，由 $\cos\dfrac{2\pi x}3=-\dfrac12$ 得 $x=1,2,4,5$，共 $7$ 个．
+
+\centerfigure{\FigSevenZeros}{$f\left(x\right)=\sin\frac{2\pi x}3+\sin\frac{4\pi x}3$ 在 $\left(0,6\right)$ 内恰有 $7$ 个零点}
+\end{solution}
+
+\begin{remark}
+零点 $\dfrac32$、$\dfrac92$ 易遗漏；奇函数与周期合成为一族对称中心 $\left(\dfrac{3k}2,0\right)$，零点关于每个对称中心成对出现．
+
+题设只能确定根的个数的最小值，取到最小值须给出具体函数．
+\end{remark}
+
+\section{自变量的伸缩与方程的解}
+
+\begin{conclusion}[伸缩换元与交点计数]\label{c:count}
+\begin{points}
+\item 解方程 $f\left(ax+b\right)=c$（$a\neq0$）：令 $u=ax+b$，求出 $f\left(u\right)=c$ 在 $u$ 的对应区间上的全部解 $u_1,u_2,\cdots,u_n$，再由 $x_i=\dfrac{u_i-b}a$ 还原；解的个数不变，且 $\sum x_i=\dfrac{\sum u_i-nb}a$．
+\item 交点计数：按两函数的单调区间与周期将所论区间分段，逐段判断交点个数，再求和；情形相同的各周期段交点个数相同．
+\item 逐段判断 $h\left(x\right)=f\left(x\right)-g\left(x\right)$ 的零点个数：$h\left(x\right)$ 在一段上严格单调且端点值异号时恰有一个零点（见第五课结论《零点与有解》（1））；$f\left(x\right)$、$g\left(x\right)$ 在该段上一增一减时，$h\left(x\right)$ 严格单调．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+计数前先比较两函数的符号，排除不可能有交点的区间：例~7 中 $f\left(x\right)>0$，只须在 $g\left(x\right)>0$ 的区间 $\left(8k,8k+4\right)$ 内计数．
+
+两函数在一段上同增或同减时，$h\left(x\right)$ 的单调性须由导数或估计确定（例~7 中 $\left[8k+2,8k+4\right]$ 上两函数都严格减）；含 $f\left(x\right)$ 对称轴的区间与其余区间情形不同，单独计数．
+
+直线绕定点旋转时，交点个数只在三类位置改变：经过折线的顶点，与曲线相切，与折线的某一段平行．
+
+折线情形的临界斜率是定点与各顶点连线的斜率（例~6 中为 $\dfrac14$、$\dfrac12$）．
+\end{explanation}
+
+\begin{attention}
+临界斜率处，两段共用的顶点同时是两段上的根，只计入一次：例~6 中 $k=\dfrac12$ 时 $\left[0,1\right]$、$\left[1,2\right]$ 上的根同为 $x=1$，方程只有 $2$ 个根．
+
+所论区间为闭区间时，右端点须单独代入（例~5 中检验 $x=4$）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L04-MMS2-E05；类别：原创；精确路径：—；题号：—；范围：自变量伸缩后的最小正周期与换元求根．
+\begin{example}[][70mm][\aux{\FigScaledG}]
+已知 $y=f\left(x\right)$ 是定义在 $\R$ 上、以 $4$ 为周期的函数，当 $x\in\left[-2,2\right)$ 时，$f\left(x\right)=\left\lvert x\right\rvert$．设 $g\left(x\right)=f\left(2x-1\right)$．
+\begin{parts}
+\item 证明 $2$ 是 $g\left(x\right)$ 的周期，并求 $g\left(x\right)$ 的最小正周期；
+\item 求方程 $g\left(x\right)=\dfrac12$ 在区间 $\left[0,4\right]$ 上的所有实根之和．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （1）$g\left(x\right)=f\left(2x-1\right)$ 由 $f$ 经伸缩、平移得到，$g\left(x+2\right)=f\left(\left(2x-1\right)+4\right)=g\left(x\right)$，$2$ 是周期；还须说明任一正周期 $P\geq2$．
+\xtry 由结论~\ref{c:period}（2）写出最小正周期 $\frac42=2$．
+\xstuck 结论（2）要求 $4$ 是 $f\left(x\right)$ 的最小正周期，题设只给出 $f$ 以 $4$ 为周期．
+\xturn 周期将零点平移为零点：$g$ 的零点为 $\frac12+2k$（$k\in\Z$），相邻两个相距 $2$．
+\xpath \map{$P\geq2$\from$P$ 是 $2$ 的正整数倍\from$g\left(\frac12+P\right)=g\left(\frac12\right)=0$}
+\end{explore}
+
+\cue{（2）特征：内层 $2x-1$ 为一次函数}{令 $u=2x-1\in\left[-1,7\right]$，先在 $u$ 轴上求 $f\left(u\right)=\frac12$ 的全部解，再还原（结论~\ref{c:count}（1））．}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $g\left(x+2\right)=f\left(2x+4-1\right)=f\left(\left(2x-1\right)+4\right)=f\left(2x-1\right)=g\left(x\right)$，$2$ 是 $g\left(x\right)$ 的周期．
+
+在 $\left[-2,2\right)$ 上，$f\left(u\right)=0$ 当且仅当 $u=0$；由周期性，$f\left(u\right)=0$ 当且仅当 $u=4k$（$k\in\Z$）．
+
+于是 $g\left(x\right)=0$ 当且仅当 $2x-1=4k$，即 $x=\dfrac12+2k$．
+
+若 $P>0$ 是 $g\left(x\right)$ 的周期，则 $g\left(\dfrac12+P\right)=g\left(\dfrac12\right)=0$，所以 $P=2k$（$k$ 为正整数），$P\geq2$．
+
+\result{所以 $g\left(x\right)$ 的最小正周期为 $2$．}
+\item \method{解法一（换元法）}令 $u=2x-1$，当 $x\in\left[0,4\right]$ 时，$u\in\left[-1,7\right]$．
+
+在 $\left[-2,2\right)$ 上，$f\left(u\right)=\dfrac12$ 的解为 $u=\pm\dfrac12$；由周期性，全部解为 $u=\pm\dfrac12+4k$（$k\in\Z$），其中在 $\left[-1,7\right]$ 内的为 $-\dfrac12$、$\dfrac12$、$\dfrac72$、$\dfrac92$．
+
+由\mbox{结论~\ref{c:count}（1）}，$x=\dfrac{u+1}2$，得 $x=\dfrac14$、$\dfrac34$、$\dfrac94$、$\dfrac{11}4$．
+
+\result{所以所有实根之和为 $\dfrac{1+3+9+11}4=6$．}
+
+\method{解法二（周期平移）}在 $\left[0,2\right)$ 上，$2x-1\in\left[-1,3\right)$．
+
+$2x-1\in\left[-1,2\right)$ 时 $g\left(x\right)=\left\lvert2x-1\right\rvert$；$2x-1\in\left[2,3\right)$ 时 $g\left(x\right)=f\left(2x-5\right)=5-2x$．
+
+由 $\left\lvert2x-1\right\rvert=\dfrac12$ 得 $x=\dfrac14$、$\dfrac34$；由 $5-2x=\dfrac12$ 得 $x=\dfrac94\notin\left[\dfrac32,2\right)$，舍去．
+
+由第（1）问，$g\left(x\right)$ 以 $2$ 为周期，$\left[2,4\right)$ 上的根为 $\dfrac94$、$\dfrac{11}4$；又 $g\left(4\right)=g\left(0\right)=1\neq\dfrac12$．
+
+\result{所以所有实根之和为 $\dfrac14+\dfrac34+\dfrac94+\dfrac{11}4=6$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一不需要先求 $g\left(x\right)$ 的周期；两种解法都须检验区间 $\left[0,4\right]$ 的右端点 $x=4$ 是否为根．
+\end{remark}
+
+\importance{3}
+% 题源ID：L04-MMS2-E06；类别：原创；精确路径：—；题号：—；范围：周期偶函数的折线图像与过定点直线的交点个数．
+\begin{example}[][70mm][\aux{\FigZigzagLine}]
+已知 $y=f\left(x\right)$ 是定义在 $\R$ 上、以 $2$ 为周期的偶函数，当 $x\in\left[0,1\right]$ 时，$f\left(x\right)=x$．若关于 $x$ 的方程 $f\left(x\right)=k\left(x+1\right)$ 在区间 $\left[-1,3\right]$ 上恰有 $4$ 个不同的实根，求实数 $k$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f$ 在 $\left[-1,3\right]$ 上的图像为折线，直线 $y=k\left(x+1\right)$ 过定点 $P\left(-1,0\right)$}{直线绕 $P$ 旋转，根数只在直线经过折线顶点 $\left(1,1\right)$、$\left(3,1\right)$ 时改变；每段上 $k\left(x+1\right)-f\left(x\right)$ 为一次函数，比较端点值即可计数．}
+
+\map{\casesplit{ $k$ 与临界斜率 $\frac14$、$\frac12$ 的大小}{\when{$k\leq0$}{至多 $2$ 个根}\\\when{$0<k\leq\frac14$}{四段各 $1$ 个根，互不重合，共 $4$ 个}\\\when{$\frac14<k<\frac12$}{$\left[2,3\right]$ 上无根，共 $3$ 个}\\\when{$k\geq\frac12$}{至多 $2$ 个}}}
+\end{thinkmap}
+
+\begin{solution}
+由偶函数的定义，当 $x\in\left[-1,0\right]$ 时，$f\left(x\right)=f\left(-x\right)=-x$；由周期性，当 $x\in\left[1,2\right]$ 时，$f\left(x\right)=f\left(x-2\right)=2-x$，当 $x\in\left[2,3\right]$ 时，$f\left(x\right)=f\left(x-2\right)=x-2$．
+
+$f\left(x\right)$ 在 $\left[-1,3\right]$ 上的图像为依次连接 $\left(-1,1\right)$、$\left(0,0\right)$、$\left(1,1\right)$、$\left(2,0\right)$、$\left(3,1\right)$ 的折线；直线 $y=k\left(x+1\right)$ 过定点 $P\left(-1,0\right)$．
+
+\begin{branches}
+\item[$k<0$ 时：]对 $x\in\left(-1,3\right]$，$k\left(x+1\right)<0\leq f\left(x\right)$，又 $f\left(-1\right)=1\neq0$，无根．
+\item[$k=0$ 时：]根为 $0$、$2$，共两个．
+\end{branches}
+
+设 $k>0$，记 $l\left(x\right)=k\left(x+1\right)$．
+
+在折线的每一段上，$l\left(x\right)-f\left(x\right)$ 是不恒为零的一次函数，至多有一个零点，且有零点当且仅当它在两端点处的值异号或有一个为零．
+\begin{branches}
+\item[{$\left[-1,0\right]$ 上：}]$l\left(-1\right)=0<1=f\left(-1\right)$，$l\left(0\right)=k>0=f\left(0\right)$，总有一个交点．
+\item[{$\left[0,1\right]$ 上：}]$l\left(0\right)=k>f\left(0\right)$，$l\left(1\right)=2k$，$f\left(1\right)=1$，有交点当且仅当 $2k\leq1$．
+\item[{$\left[1,2\right]$ 上：}]$l\left(1\right)=2k$，$f\left(1\right)=1$，$l\left(2\right)=3k>0=f\left(2\right)$，有交点当且仅当 $2k\leq1$．
+\item[{$\left[2,3\right]$ 上：}]$l\left(2\right)=3k>f\left(2\right)$，$l\left(3\right)=4k$，$f\left(3\right)=1$，有交点当且仅当 $4k\leq1$．
+\end{branches}
+
+恰有 $4$ 个根，须四段各有一个根且互不重合，即 $4k\leq1$ 且 $2k<1$（$2k=1$ 时 $\left[0,1\right]$、$\left[1,2\right]$ 两段的根同为 $x=1$），得 $0<k\leq\dfrac14$．
+
+\result{所以 $k$ 的取值范围为 $\left(0,\dfrac14\right]$．}
+\end{solution}
+
+\begin{remark}
+直线绕定点 $P$ 旋转时，交点个数在直线经过折线顶点时改变，临界斜率为 $P$ 与顶点连线的斜率：$k=\dfrac14$ 时直线过 $\left(3,1\right)$，$k=\dfrac12$ 时直线过 $\left(1,1\right)$．
+
+逐段比较端点时须检查公共端点是否重复计数．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS2-E07；类别：原题；精确路径：素材/2022二模/1442-松江区高三二模（2022.06）.pdf；题号：T12；范围：保留原题，仅统一符号和排版．
+\begin{example}[2022松江二模·T12][45mm]
+已知函数 $f\left(x\right)=\dfrac1{2^{\left\lvert x-2\right\rvert}}$，$g\left(x\right)$ 是定义在 $\R$ 上的奇函数，且满足 $g\left(2+x\right)=g\left(2-x\right)$，当 $x\in\left[0,2\right]$ 时，$g\left(x\right)=\log_2\left(x+1\right)$．则当 $x\in\left[0,2022\right]$ 时，方程 $f\left(x\right)=g\left(x\right)$ 实根的个数为\blank{$506$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$g$ 为奇函数，图像又关于直线 $x=2$ 对称；方程含指数与对数，根不能求出}{由结论~\ref{c:relper} 得周期 $8$；$f>0$，根只在 $g>0$ 的区间 $\left(8k,8k+4\right)$ 内，按 $k$ 逐段计数（结论~\ref{c:count}（2）（3））．}
+
+\map{\casesplit{区间 $\left(8k,8k+4\right)$ 是否含 $f$ 的对称轴 $x=2$}{\when{$k=0$}{对称轴两侧各 $1$ 个根}\\\when{$1\leq k\leq252$}{两个半段上各 $1$ 个根}}}
+
+$k=0$ 时，$\left[1,2\right]$ 上 $g\geq1\geq f$，根只在 $\left[0,1\right]$ 内，再由两图像都关于 $x=2$ 对称得另一根；$k\geq1$ 时，两个半段上 $h=g-f$ 都严格单调，且端点值异号．$\left[0,2022\right]$ 中含 $253$ 个这样的区间，每个区间内 $2$ 个根．
+\end{thinkmap}
+
+\begin{solution}
+由图像关于直线 $x=2$ 对称与奇函数的定义，
+$$
+g\left(x+4\right)=g\left(2+\left(x+2\right)\right)=g\left(2-\left(x+2\right)\right)=g\left(-x\right)=-g\left(x\right),
+$$
+所以 $g\left(x+8\right)=g\left(x\right)$，$8$ 是 $g\left(x\right)$ 的周期．
+
+在 $\left[0,2\right]$ 上 $g\left(x\right)=\log_2\left(x+1\right)$ 严格增；在 $\left[2,4\right]$ 上 $g\left(x\right)=g\left(4-x\right)=\log_2\left(5-x\right)$ 严格减；在 $\left[4,8\right]$ 上 $g\left(x\right)=-g\left(x-4\right)\leq0$．
+
+所以 $g\left(x\right)>0$ 当且仅当 $x\in\left(8k,8k+4\right)$（$k\in\Z$），且 $g\left(8k\right)=g\left(8k+4\right)=0$．
+
+由 $f\left(x\right)>0$，方程的根都在区间 $\left(8k,8k+4\right)$ 内；$\left[0,2022\right]$ 中含有 $k=0,1,\cdots,252$ 对应的 $253$ 个这样的区间（$8\times252+4=2020$，$8\times253>2022$）．
+
+\centerfigure{\FigSjPeriodEight}{$g\left(x\right)$ 以 $8$ 为周期，每个 $\left(8k,8k+4\right)$ 内有两个交点}
+
+记 $h\left(x\right)=g\left(x\right)-f\left(x\right)$，按 $k$ 分别计数．
+\begin{branches}
+\item[$k=0$ 时：]在 $\left[1,2\right]$ 上，$g\left(x\right)\geq1\geq2^{x-2}=f\left(x\right)$，两个等号分别仅在 $x=1$、$x=2$ 处成立，无根．
+
+在 $\left[0,1\right]$ 上，由导数与单调性的关系，$h'\left(x\right)=\dfrac1{\left(x+1\right)\ln2}-2^{x-2}\ln2\geq\dfrac1{2\ln2}-\dfrac{\ln2}2>0$（$\ln2<1$），$h\left(x\right)$ 严格增；又 $h\left(0\right)=-\dfrac14<0$，$h\left(1\right)=\dfrac12>0$，由零点存在定理，恰有一个根．
+
+$f\left(x\right)$、$g\left(x\right)$ 的图像都关于直线 $x=2$ 对称，所以 $\left[2,4\right]$ 上也恰有一个根．
+
+$k=0$ 时共 $2$ 个根．
+\item[$1\leq k\leq252$ 时：]在 $\left[8k,8k+2\right]$ 上，$g\left(x\right)=\log_2\left(x-8k+1\right)$ 严格增，$f\left(x\right)=2^{2-x}$ 严格减，$h\left(x\right)$ 严格增；$h\left(8k\right)=-f\left(8k\right)<0$，$h\left(8k+2\right)=\log_23-2^{-8k}>0$，恰有一个根．
+
+在 $\left[8k+2,8k+4\right]$ 上，$g\left(x\right)=\log_2\left(8k+5-x\right)$，由导数与单调性的关系，
+$$
+h'\left(x\right)=-\frac1{\left(8k+5-x\right)\ln2}+2^{2-x}\ln2\leq-\frac1{3\ln2}+2^{-8k}\ln2<-\frac13+\frac1{256}<0,
+$$
+$h\left(x\right)$ 严格减；$h\left(8k+2\right)>0$，$h\left(8k+4\right)=-f\left(8k+4\right)<0$，恰有一个根．
+\end{branches}
+
+\result{所以实根的个数为 $2\times253=506$．}
+\end{solution}
+
+\begin{remark}
+计数时只在 $g\left(x\right)>0$ 的区间内找根；$k\geq1$ 的各区间情形相同，$f\left(x\right)$ 的对称轴所在的区间 $\left(0,4\right)$ 单独讨论．
+\end{remark}
+
+\section{等值关系}
+
+对实数 $t$，满足 $f\left(x\right)=t$ 的 $x$ 称为 $t$ 的\term{原像}；$t$ 的原像个数等于直线 $y=t$ 与 $y=f\left(x\right)$ 的图像的交点个数．
+
+\begin{conclusion}[等值问题]\label{c:preimage}
+\begin{points}
+\item 严格单调区间上，$f\left(x_1\right)=f\left(x_2\right)\Longleftrightarrow x_1=x_2$；$f\left(x\right)$ 在区间 $I$ 上严格单调、值域为 $J$ 时，$J$ 中每个数在 $I$ 上恰有一个原像．
+\item 若 $0<x_1<x_2$，$\left\lvert\log_mx_1\right\rvert=\left\lvert\log_mx_2\right\rvert$（$m>1$），则 $x_1x_2=1$．
+\item “对任意 $x_1\in I$，存在唯一 $x_2\in J$，使 $f\left(x_1\right)=g\left(x_2\right)$”：“存在”即值域包含，见第一课结论《双变量量词》（1）；“唯一”还须 $f\left(x\right)$ 在 $I$ 上的值域中每一个值在 $J$ 上恰有一个 $g\left(x\right)$ 的原像．
+\item 设公共值：已知 $f\left(x_1\right)=f\left(x_2\right)=\cdots$ 求相关量时，设公共函数值为 $t$，由直线 $y=t$ 与图像的交点个数确定 $t$ 的范围，用 $t$ 表示各原像．
+\item 关于 $f\left(x\right)$ 的方程 $F\left(f\left(x\right)\right)=0$：先解出 $f\left(x\right)=c_1,c_2,\cdots$（互不相同），方程的解的个数等于各 $c_i$ 的原像个数之和．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c:preimage}（2）}：由对数函数的单调性，$\log_mx_1\neq\log_mx_2$，所以 $\log_mx_1=-\log_mx_2$，即 $x_1x_2=1$．
+
+\mbox{结论~\ref{c:preimage}（5）}：每个 $x$ 只有一个函数值 $f\left(x\right)$，所以 $c_i\neq c_j$ 时方程 $f\left(x\right)=c_i$ 与 $f\left(x\right)=c_j$ 没有公共解．
+\end{derivation}
+
+\begin{explanation}
+函数值相等、自变量不等时，两个自变量之间的常见关系：$\left\lvert\log_ma\right\rvert=\left\lvert\log_mb\right\rvert$ 时 $ab=1$；$\left\lvert m^a-1\right\rvert=\left\lvert m^b-1\right\rvert$ 时 $m^a+m^b=2$；二次函数两侧的等值点关于对称轴对称，和为对称轴横坐标的 $2$ 倍，积由韦达定理用公共值表示（例~8 中 $x_1x_2=a$）．
+
+“对任意 $x_1$，存在唯一 $x_2$”的题目分三步：求 $f\left(x\right)$ 在 $I$ 上的值域 $A$；求 $g\left(x\right)$ 在 $J$ 上恰有一个原像的值组成的集合 $B$（单调的一段上取到而另一段上取不到的值）；由 $A\subseteq B$ 列出参数的条件．
+\end{explanation}
+
+\begin{attention}
+$t$ 的范围由直线 $y=t$ 与各段图像的交点个数确定，范围的端点须逐个代入：例~9 中 $t=0$ 时前两段的原像重合，$t=1$ 时第二段（右端开）没有原像．
+
+参数的端点同样须单独检验：例~10 中 $a=-1$ 可取，$a=5$ 不可取，原因都在于区间 $\left(-\infty,2\right)$ 的右端开．
+\end{attention}
+
+\importance{2}
+% 题源ID：L04-MMS2-E08；类别：原题；精确路径：素材/2023二模/10-2023徐汇二模.pdf；题号：T15；范围：保留原题两个命题与四个选项，仅统一符号和排版（替换代入计算型的 2022崇明二模 T9）．
+\begin{example}[2023徐汇二模·T15][45mm]
+设函数 $f\left(x\right)=\begin{cases}-x^2-2x,&x\leq0,\\\left\lvert\ln x\right\rvert,&x>0,\end{cases}$ 现有如下命题：
+\begin{statements}
+\item 若方程 $f\left(x\right)=a$ 有四个不同的实根 $x_1$、$x_2$、$x_3$、$x_4$，则 $x_1x_2x_3x_4$ 的取值范围是 $\left(0,1\right)$；
+\item 方程 $f^2\left(x\right)-\left(a+\dfrac1a\right)f\left(x\right)+1=0$ 的不同实根的个数只能是 $1$、$2$、$3$、$8$．
+\end{statements}
+下列判断正确的是\choice{$\mathrm C$}
+\begin{choices}(2)
+\task ①和②都是真命题
+\task ①和②都是假命题
+\task ①是真命题，②是假命题
+\task ①是假命题，②是真命题
+\end{choices}
+\end{example}
+
+\begin{solution}
+先求方程 $f\left(x\right)=c$ 的实根个数 $N\left(c\right)$．
+
+左段 $y=-\left(x+1\right)^2+1$（$x\leq0$）在 $\left(-\infty,-1\right]$ 上严格递增，在 $\left[-1,0\right]$ 上严格递减，最大值为 $f\left(-1\right)=1$，且 $f\left(0\right)=0$；右段 $y=\left\lvert\ln x\right\rvert$ 在 $\left(0,1\right]$ 上严格递减，在 $\left[1,+\infty\right)$ 上严格递增，最小值为 $f\left(1\right)=0$，值域为 $\left[0,+\infty\right)$．
+
+由\mbox{结论~\ref{c:preimage}（1）}，逐段计数，得下表（$c=0$ 时根为 $-2$、$0$、$1$；$c=1$ 时根为 $-1$、$\mathrm e^{-1}$、$\mathrm e$）．
+\begin{datatable}{@{}cccccc@{}}
+$c$ 的取值 & $c<0$ & $c=0$ & $0<c<1$ & $c=1$ & $c>1$\\
+\midrule
+$N\left(c\right)$ & $1$ & $3$ & $4$ & $3$ & $2$\\
+\end{datatable}
+\begin{statements}
+\item 由表，方程 $f\left(x\right)=a$ 有四个不同的实根当且仅当 $0<a<1$．
+
+设 $x_1<x_2\leq0<x_3<x_4$．
+
+$x_1$、$x_2$ 是方程 $x^2+2x+a=0$ 的两根，由韦达定理，$x_1x_2=a$．
+
+由 $-\ln x_3=\ln x_4=a$ 得 $\ln\left(x_3x_4\right)=0$，所以 $x_3x_4=1$（\mbox{结论~\ref{c:preimage}（2）}）．
+
+所以 $x_1x_2x_3x_4=a\in\left(0,1\right)$，①是真命题．
+\item 方程化为 $\left[f\left(x\right)-a\right]\left[f\left(x\right)-\dfrac1a\right]=0$（$a\neq0$），即 $f\left(x\right)=a$ 或 $f\left(x\right)=\dfrac1a$．
+
+\method{解法一（分类讨论）}$a$ 与 $\dfrac1a$ 同号，由\mbox{结论~\ref{c:preimage}（5）}计数．
+\begin{branches}
+\item[$a=-1$ 时：]$a=\dfrac1a$，根的个数为 $N\left(-1\right)=1$；
+\item[$a<0$ 且 $a\neq-1$ 时：]根的个数为 $N\left(a\right)+N\left(\dfrac1a\right)=2$；
+\item[$a=1$ 时：]根的个数为 $N\left(1\right)=3$；
+\item[$0<a<1$ 或 $a>1$ 时：]$a$、$\dfrac1a$ 中一个属于 $\left(0,1\right)$，另一个大于 $1$，根的个数为 $4+2=6$．
+\end{branches}
+
+\result{所以不同实根的个数只能是 $1$、$2$、$3$、$6$，②是假命题．}
+
+\method{解法二（举反例）}取 $a=\dfrac12$，方程化为 $f\left(x\right)=\dfrac12$ 或 $f\left(x\right)=2$．
+
+由表，$f\left(x\right)=\dfrac12$ 有 $4$ 个根，$f\left(x\right)=2$ 有 $2$ 个根，两组根互不相同，共 $6$ 个．
+
+\result{所以②是假命题．}
+
+\centerfigure{\FigXuhuiGraph}{$a=\frac12$：直线 $y=\frac12$ 与图像有 $4$ 个交点，$y=2$ 有 $2$ 个交点}
+\end{statements}
+
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+左段图像关于直线 $x=-1$ 对称，两根之和为 $-2$，由韦达定理两根之积为 $a$；右段两根互为倒数．②是关于 $f\left(x\right)$ 的二次方程，先解出 $f\left(x\right)$ 的值，再将各值的原像个数相加．
+
+解法一给出全部可能的个数；解法二举出一个反例，即否定命题．
+\end{remark}
+
+\importance{3}
+% 题源ID：L04-MMS2-E09；类别：原题；精确路径：素材/函数专题补充/2023学年上海中学高一期末原卷.pdf；题号：T10；范围：保留原题，仅统一符号和排版．
+\begin{example}[2023学年上海中学高一期末·T10][40mm]
+已知函数
+$$
+f\left(x\right)=\begin{cases}\left\lvert\log_3x\right\rvert,&0<x<3,\\4-x,&x\geq3,\end{cases}
+$$
+若存在 $0<a<b<c$ 满足 $f\left(a\right)=f\left(b\right)=f\left(c\right)$，则 $\dfrac{f\left(a\right)f\left(c\right)}{abc}$ 的取值范围为\blank{$\left(0,\dfrac13\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f\left(a\right)=f\left(b\right)=f\left(c\right)$}{设公共值 $t$（结论~\ref{c:preimage}（4）），所求式化为 $t$ 的一元函数；以 $a$ 为自变量时 $b$、$c$ 须经对数表示，仍归结为 $t=-\log_3a$．}
+
+\map{\goal{用 $t$ 表示各量}\from\need{$ab=1$\from$\left\lvert\log_3a\right\rvert=\left\lvert\log_3b\right\rvert$，$a<b$\\$c=4-t$\\$0<t<1$\from{}直线 $y=t$ 与三段图像各有一个交点}}
+\end{thinkmap}
+
+\begin{solution}
+设公共函数值为 $t$．
+
+$f\left(x\right)$ 在 $\left(0,1\right]$ 上严格减，值域为 $\left[0,+\infty\right)$；在 $\left[1,3\right)$ 上严格增，值域为 $\left[0,1\right)$；在 $\left[3,+\infty\right)$ 上严格减，值域为 $\left(-\infty,1\right]$．
+
+由\mbox{结论~\ref{c:preimage}（1）}，$t$ 有三个不同的原像，当且仅当直线 $y=t$ 与三段图像各有一个交点，即 $0<t<1$（$t=0$ 时前两段的原像都是 $1$；$t=1$ 时第二段无原像）．
+
+\centerfigure{\FigLogThree}{$0<t<1$ 时直线 $y=t$ 与三段图像各有一个交点}
+
+此时 $a\in\left(0,1\right)$，$b\in\left(1,3\right)$，$c\in\left(3,4\right)$．
+
+由\mbox{结论~\ref{c:preimage}（2）}，$ab=1$；由 $4-c=t$，得 $c=4-t$．
+
+于是
+$$
+\frac{f\left(a\right)f\left(c\right)}{abc}=\frac{t\cdot t}{4-t}=\frac{t^2}{4-t}.
+$$
+
+在 $\left(0,1\right)$ 上，$t^2$ 与 $\dfrac1{4-t}$ 都为正且严格增，所以 $\dfrac{t^2}{4-t}$ 严格增，两端分别对应 $t=0$、$t=1$，均取不到．
+
+\result{所以 $\dfrac{f\left(a\right)f\left(c\right)}{abc}$ 的取值范围为 $\left(0,\dfrac13\right)$．}
+\end{solution}
+
+\begin{remark}
+$t$ 的范围由三段图像的值域共同确定；$t=0$、$t=1$ 时原像个数减少，须排除．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS2-E10；类别：原题；精确路径：素材/2021二模/074-2021嘉定二模.pdf；题号：T11；范围：保留原题，仅统一符号和排版．
+\begin{example}[2021嘉定二模·T11][45mm]
+已知函数
+$$
+f\left(x\right)=\begin{cases}\dfrac x{2x^2+8},&x\geq2,\\[1.2ex]\left(\dfrac12\right)^{\left\lvert x-a\right\rvert},&x<2,\end{cases}
+$$
+若对任意的 $x_1\in\left[2,+\infty\right)$，都存在唯一的 $x_2\in\left(-\infty,2\right)$，满足 $f\left(x_1\right)=f\left(x_2\right)$，则实数 $a$ 的取值范围是\blank{$\left[-1,5\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：“对任意 $x_1$，存在唯一 $x_2$”}{由结论~\ref{c:preimage}（3），$f$ 在 $\left[2,+\infty\right)$ 上的值域 $A=\left(0,\frac18\right]$ 中每个值在 $\left(-\infty,2\right)$ 上恰有一个原像．}
+
+记 $g\left(x\right)=2^{-\left\lvert x-a\right\rvert}$．
+
+$a$ 与 $2$ 的大小决定 $g$ 在 $\left(-\infty,2\right)$ 上是否单调．
+
+\map{\casesplit{ $a$ 与 $2$ 的大小}{\when{$a\geq2$}{$g$ 严格增，须 $\frac18<2^{2-a}$，$a<5$}\\\when{$a<2$}{原像唯一的值组成 $\left(0,2^{a-2}\right]$}\\\qquad 须 $\frac18\leq2^{a-2}$，$a\geq-1$}}
+
+不分类时，可解出 $t\in A$ 的原像 $x=a\pm s$（$s=\log_2\frac1t\geq3$），条件化为 $a-s<2\leq a+s$ 对一切 $s\geq3$ 成立（解法二）．
+\end{thinkmap}
+
+\begin{solution}
+记 $A$ 为 $f\left(x\right)$ 在 $\left[2,+\infty\right)$ 上的值域．
+
+当 $x\geq2$ 时，$f\left(x\right)=\dfrac1{2x+\frac8x}$．
+
+由基本不等式，$2x+\dfrac8x\geq2\sqrt{16}=8$，当且仅当 $x=2$ 时取等号；由对勾函数的单调性，$y=2x+\dfrac8x$ 在 $\left[2,+\infty\right)$ 上严格增且无上界，所以 $A=\left(0,\dfrac18\right]$．
+
+由\mbox{结论~\ref{c:preimage}（3）}，题设等价于：$A$ 中每一个值在 $\left(-\infty,2\right)$ 上恰有一个原像．
+
+记 $g\left(x\right)=\left(\dfrac12\right)^{\left\lvert x-a\right\rvert}=2^{-\left\lvert x-a\right\rvert}$．
+
+\method{解法一（分类讨论）}按 $a$ 与 $2$ 的大小分类．
+\begin{branches}
+\item[$a\geq2$ 时：]在 $\left(-\infty,2\right)$ 上 $g\left(x\right)=2^{x-a}$ 严格增，值域为 $\left(0,2^{2-a}\right)$，每个值至多有一个原像．
+
+须 $A\subseteq\left(0,2^{2-a}\right)$，即 $\dfrac18<2^{2-a}$，$a<5$．
+\item[$a<2$ 时：]$g\left(x\right)$ 在 $\left(-\infty,a\right]$ 上严格增，值域为 $\left(0,1\right]$；在 $\left[a,2\right)$ 上严格减，值域为 $\left(2^{a-2},1\right]$．
+
+所以 $t\in\left(2^{a-2},1\right)$ 有两个原像，$t\in\left(0,2^{a-2}\right]$ 恰有一个原像．
+
+须 $A\subseteq\left(0,2^{a-2}\right]$，即 $\dfrac18\leq2^{a-2}$，$a\geq-1$．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left[-1,2\right)\cup\left[2,5\right)=\left[-1,5\right)$．}
+
+\method{解法二（解出原像）}对 $t\in A$，记 $s=\log_2\dfrac1t$，则 $s$ 取遍 $\left[3,+\infty\right)$．
+
+$g\left(x\right)=t$ 即 $\left\lvert x-a\right\rvert=s$，原像为 $x=a-s$ 与 $x=a+s$．
+
+$a-s<a+s$，所以 $t$ 在 $\left(-\infty,2\right)$ 上恰有一个原像，当且仅当 $a-s<2\leq a+s$．
+
+此式对一切 $s\geq3$ 成立：$a+s\geq2$ 对一切 $s\geq3$ 成立当且仅当 $a\geq-1$；$a-s<2$ 对一切 $s\geq3$ 成立当且仅当 $a<5$．
+
+\result{所以 $a$ 的取值范围是 $\left[-1,5\right)$．}
+
+\centerfigure{\FigUniquePreB}{$a=-1$：$\left(0,\frac18\right]$ 中每个值在 $\left(-\infty,2\right)$ 上恰有一个原像}
+\end{solution}
+
+\begin{remark}
+端点检验：$a=-1$ 时，$\left[a,2\right)$ 不含 $x=2$，值 $\dfrac18$ 只在左侧有原像 $x=-4$，可取；$a=5$ 时，$g\left(x\right)$ 在 $\left(-\infty,2\right)$ 上取不到 $\dfrac18=f\left(2\right)$，不可取．
+
+解法一按 $a$ 与 $2$ 的大小分类；解法二解出两个原像 $a\pm s$，不需要分类．
+\end{remark}
+
+\section{周期函数的方程、不等式与比较}
+
+\begin{conclusion}[周期函数的比较与不等式]\label{c:compose}
+\begin{points}
+\item 设偶函数 $f\left(x\right)$ 以 $T$ 为周期，则每个自变量都可化为 $\left[0,\dfrac T2\right]$ 内函数值相同的数；$f\left(x\right)$ 在 $\left[0,\dfrac T2\right]$ 上单调时，由单调性比较函数值．
+\item 周期函数的不等式在一个周期内的解集确定后，各周期内的解集由平移得到．
+\item 复合方程 $f\left(g\left(x\right)\right)=c$ 的解法见\mbox{结论~\ref{c:preimage}（5）}，其中外层的解须属于内层函数 $g\left(x\right)$ 的值域．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\begin{points}
+\item 对任意 $x$ 与整数 $k$，$f\left(x\right)=f\left(x-kT\right)=f\left(\left\lvert x-kT\right\rvert\right)$，又 $f\left(T-y\right)=f\left(-y\right)=f\left(y\right)$，所以每个自变量都可化为 $\left[0,\dfrac T2\right]$ 内函数值相同的数．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+以 $T$ 为周期的偶函数，$f\left(x\right)$ 只由 $x$ 到最近的 $kT$（$k\in\Z$）的距离 $d\left(x\right)\in\left[0,\dfrac T2\right]$ 决定；$f\left(x\right)$ 在 $\left[0,\dfrac T2\right]$ 上严格增时，比较 $f\left(x\right)$ 即比较 $d\left(x\right)$．
+
+在例~12 中，三个距离依次为 $\dfrac13$、$\dfrac14$、$\sqrt5-2$．
+
+自变量伸缩后的不等式按内层自变量所在的区间分段，分段点由内层自变量取周期的整数倍确定（例~13 中 $3x-1$ 取偶数）．
+\end{explanation}
+
+\begin{attention}
+半开区间的端点是否计入须与题设一致；外层方程的解不在内层函数的值域内时须舍去．
+\end{attention}
+
+\importance{3}
+% 题源ID：L04-MMS2-E11；类别：原创；精确路径：—；题号：—；范围：周期函数的复合方程：外层解须在内层值域内，按参数讨论解的个数（旧稿 V1-C2-S405-E14 改写）．
+\begin{example}[][75mm]
+已知 $y=f\left(x\right)$ 是定义在 $\R$ 上、以 $2$ 为周期的函数，当 $x\in\left[0,2\right)$ 时，$f\left(x\right)=\left\lvert x-1\right\rvert$．
+\begin{parts}
+\item 求方程 $f\left(f\left(x\right)\right)=\dfrac12$ 在区间 $\left[0,4\right)$ 上的解集；
+\item 设 $a\in\R$，求方程 $f\left(f\left(x\right)\right)=a$ 在区间 $\left[0,4\right)$ 上的解的个数．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f$ 的值域 $\left[0,1\right]$ 落在 $f$ 的一个单调段内，该段上 $f\left(u\right)=1-u$}{令 $u=f\left(x\right)$，$f\left(f\left(x\right)\right)=1-f\left(x\right)$，复合方程化为 $f\left(x\right)=1-a$；分两层求解也可，但外层的解须属于值域 $\left[0,1\right]$，分类较多．}
+
+（2）$f$ 在 $\left[0,2\right)$ 上的最小值为 $0$，最大值为 $1$，每个周期内 $f\left(x\right)=c$ 的解数在 $c=0$、$c=1$ 处改变．
+
+\map{\casesplit{ $c=1-a$ 与 $0$、$1$ 的大小}{\when{$0<c<1$}{每个周期 $2$ 个，共 $4$ 个解}\\\when{$c=0$ 或 $c=1$}{每个周期 $1$ 个，共 $2$ 个解}\\\when{$c<0$ 或 $c>1$}{无解}}}
+\end{thinkmap}
+
+\begin{solution}
+由周期性，$f\left(x\right)$ 的值域为 $\left[0,1\right]$．
+
+令 $u=f\left(x\right)$，则 $u\in\left[0,1\right]$，且当 $u\in\left[0,1\right]$ 时，$f\left(u\right)=\left\lvert u-1\right\rvert=1-u$．
+\begin{parts}
+\item \method{解法一（换元法）}$f\left(u\right)=\dfrac12$ 在 $\left[0,2\right)$ 上的解为 $u=\dfrac12$ 与 $u=\dfrac32$，其中 $\dfrac32$ 不在 $f\left(x\right)$ 的值域内，舍去．
+
+解 $f\left(x\right)=\dfrac12$：在 $\left[0,2\right)$ 上，由 $\left\lvert x-1\right\rvert=\dfrac12$ 得 $x=\dfrac12$ 或 $\dfrac32$；由周期性，在 $\left[2,4\right)$ 上 $x=\dfrac52$ 或 $\dfrac72$．
+
+\result{所以解集为 $\left\{\dfrac12,\dfrac32,\dfrac52,\dfrac72\right\}$．}
+
+\method{解法二（化简复合函数）}由 $u=f\left(x\right)\in\left[0,1\right]$，$f\left(f\left(x\right)\right)=1-f\left(x\right)$．
+
+方程化为 $f\left(x\right)=\dfrac12$．
+
+\result{所以解集同解法一，为 $\left\{\dfrac12,\dfrac32,\dfrac52,\dfrac72\right\}$．}
+
+\centerfigure{\FigComposePeriodic}{$y=f\left(f\left(x\right)\right)=1-f\left(x\right)$（实线）与 $y=\frac12$ 交于 $x=\frac12,\frac32,\frac52,\frac72$}
+\item 由 $f\left(f\left(x\right)\right)=1-f\left(x\right)$，方程化为 $f\left(x\right)=1-a$．
+
+记 $c=1-a$，在 $\left[0,2\right)$ 上解 $\left\lvert x-1\right\rvert=c$．
+
+\begin{branches}
+\item[$0<c<1$ 时：]有 $x=1\pm c$ 两解；
+\item[$c=0$ 时：]有 $x=1$ 一解；
+\item[$c=1$ 时：]有 $x=0$ 一解（$x=2\notin\left[0,2\right)$）；
+\item[$c<0$ 或 $c>1$ 时：]无解．
+\end{branches}
+
+由周期性，$\left[2,4\right)$ 上的解为 $\left[0,2\right)$ 上的解加 $2$．
+
+\result{所以当 $0<a<1$ 时有 $4$ 个解；当 $a=0$ 或 $a=1$ 时有 $2$ 个解；当 $a<0$ 或 $a>1$ 时无解．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+分两层求解时，外层方程的解须属于内层函数的值域；先在值域 $\left[0,1\right]$ 上化简 $f\left(f\left(x\right)\right)$，第（2）问的参数讨论随之简化．
+
+半开区间 $\left[0,4\right)$ 的右端点 $x=4$ 不计入．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS2-E12；类别：原创；精确路径：—；题号：—；范围：偶函数与周期归段后比较大小，解周期函数不等式（旧稿 V1-C2-S405-E16 替换）．
+\begin{example}[][75mm][\aux{\FigEvenParabola}]
+已知 $y=f\left(x\right)$ 是定义在 $\R$ 上的偶函数，且对任意实数 $x$，都有 $f\left(x+2\right)=f\left(x\right)$，当 $x\in\left[0,1\right]$ 时，$f\left(x\right)=x^2+1$．
+\begin{parts}
+\item 判断 $f\left(-\dfrac73\right)$、$f\left(\dfrac{17}4\right)$、$f\left(\sqrt5\right)$ 的大小关系，并说明理由；
+\item 求不等式 $f\left(x\right)>\dfrac{10}9$ 在区间 $\left[0,4\right]$ 上的解集．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：偶函数且以 $2$ 为周期，已知 $\left[0,1\right]$ 上严格增的表达式}{（1）将三个自变量都归到 $\left[0,1\right]$ 内（结论~\ref{c:compose}（1）），再由单调性比较；$\sqrt5-2$ 与 $\frac14$ 的大小由平方确定．（2）先写出 $\left[2k-1,2k+1\right]$ 上的表达式 $\left(x-2k\right)^2+1$，再按 $k$ 分段解不等式．}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由偶函数的定义与周期性，$f\left(-\dfrac73\right)=f\left(\dfrac73\right)=f\left(\dfrac13\right)$，$f\left(\dfrac{17}4\right)=f\left(\dfrac14\right)$，$f\left(\sqrt5\right)=f\left(\sqrt5-2\right)$．
+
+由 $4<5<\dfrac{81}{16}$，得 $2<\sqrt5<\dfrac94$，$0<\sqrt5-2<\dfrac14$．
+
+$f\left(x\right)$ 在 $\left[0,1\right]$ 上严格增，且 $0<\sqrt5-2<\dfrac14<\dfrac13<1$．
+
+\result{所以由\mbox{结论~\ref{c:compose}（1）}，$f\left(\sqrt5\right)<f\left(\dfrac{17}4\right)<f\left(-\dfrac73\right)$．}
+\item 当 $x\in\left[-1,0\right]$ 时，$f\left(x\right)=f\left(-x\right)=x^2+1$，所以在 $\left[-1,1\right]$ 上 $f\left(x\right)=x^2+1$．
+
+由周期性，当 $x\in\left[2k-1,2k+1\right]$（$k\in\Z$）时，$f\left(x\right)=\left(x-2k\right)^2+1$．
+
+于是 $f\left(x\right)>\dfrac{10}9$ 等价于 $\left\lvert x-2k\right\rvert>\dfrac13$．
+
+\begin{branches}
+\item[{$\left[0,1\right]$ 上（$k=0$）：}]解为 $\left(\dfrac13,1\right]$；
+\item[{$\left[1,3\right]$ 上（$k=1$）：}]解为 $\left[1,\dfrac53\right)\cup\left(\dfrac73,3\right]$；
+\item[{$\left[3,4\right]$ 上（$k=2$）：}]解为 $\left[3,\dfrac{11}3\right)$．
+\end{branches}
+
+\result{所以解集为 $\left(\dfrac13,\dfrac53\right)\cup\left(\dfrac73,\dfrac{11}3\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+比较大小时，先用偶函数与周期将自变量归到同一单调区间 $\left[0,1\right]$；$\sqrt5-2$ 与 $\dfrac14$ 的大小须通过平方比较确定．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS2-E13；类别：原创；精确路径：—；题号：—；范围：自变量伸缩后的周期归段与分段不等式（旧稿 V1-C2-S405-E15 改写）．
+\begin{example}[][70mm][\aux{\FigSawtooth}]
+已知 $y=f\left(x\right)$ 是定义在 $\R$ 上、以 $2$ 为周期的函数，当 $x\in\left[0,2\right)$ 时，$f\left(x\right)=x$．求不等式 $f\left(3x-1\right)<f\left(x\right)$ 在区间 $\left[0,2\right)$ 上的解集．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$x\in\left[0,2\right)$ 时右边为 $x$，左边的内层 $3x-1$ 取遍 $\left[-1,5\right)$，跨越多个周期}{按 $3x-1$ 所在的区间 $\left[2k,2k+2\right)$ 分段，分段点 $x=\frac13$、$1$、$\frac53$ 由 $3x-1$ 取偶数确定，各段上 $f\left(3x-1\right)=3x-1-2k$．}
+\end{thinkmap}
+
+\begin{solution}
+当 $x\in\left[0,2\right)$ 时，$f\left(x\right)=x$，$3x-1\in\left[-1,5\right)$．
+
+由周期性，当 $u\in\left[2k,2k+2\right)$（$k\in\Z$）时，$f\left(u\right)=u-2k$．
+
+按 $3x-1$ 所在区间分段：
+\begin{branches}
+\item[$0\leq x<\dfrac13$ 时：]$3x-1\in\left[-1,0\right)$，$f\left(3x-1\right)=3x+1$，由 $3x+1<x$ 得 $x<-\dfrac12$，无解；
+\item[$\dfrac13\leq x<1$ 时：]$3x-1\in\left[0,2\right)$，$f\left(3x-1\right)=3x-1$，由 $3x-1<x$ 得 $x<\dfrac12$，解为 $\left[\dfrac13,\dfrac12\right)$；
+\item[$1\leq x<\dfrac53$ 时：]$3x-1\in\left[2,4\right)$，$f\left(3x-1\right)=3x-3$，由 $3x-3<x$ 得 $x<\dfrac32$，解为 $\left[1,\dfrac32\right)$；
+\item[$\dfrac53\leq x<2$ 时：]$3x-1\in\left[4,5\right)$，$f\left(3x-1\right)=3x-5$，由 $3x-5<x$ 得 $x<\dfrac52$，解为 $\left[\dfrac53,2\right)$．
+\end{branches}
+
+\result{所以解集为 $\left[\dfrac13,\dfrac12\right)\cup\left[1,\dfrac32\right)\cup\left[\dfrac53,2\right)$．}
+\end{solution}
+
+\begin{remark}
+$y=f\left(3x-1\right)$ 以 $\dfrac23$ 为周期，分段点由 $3x-1$ 取偶数确定；各段端点的开闭与 $f\left(x\right)$ 在 $\left[2k,2k+2\right)$ 上的定义一致．
+\end{remark}

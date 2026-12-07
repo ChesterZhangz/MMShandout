@@ -1,0 +1,124 @@
+% 各模块页的配图（春季）。命令名 \ModuleFig<名称>。
+% 坐标均由所注数据算出；颜色只用 mmsMain、mmsAccent、mmsSoft、mmsMuted、mmsInk、mmsRule（随配色变化）。
+% 每幅图（含标注）都在 150 mm × 64 mm 之内。
+
+% 测量模块：刘徽《海岛算经》第一题的示意（比例是自拟的，但前后一致）。
+% 地面 y=0，岛峰 P(0,4.2)；前表 x=7.2，后表 x=9.6，高都是 h=0.6；
+% 人眼贴地：E1(8.4,0) 在前表后 a1=1.2，E2(11.2,0) 在后表后 a2=1.6；表间距 d=9.6-7.2=2.4。
+% 公式 H=h·d/(a2-a1)+h=0.6·2.4/0.4+0.6=4.2。
+% 检查：E1 与前表顶 (7.2,0.6) 的斜率 0.6/(7.2-8.4)=-0.5，延长到 x=0 得 y=0.5·8.4=4.2；
+% E2 与后表顶 (9.6,0.6) 的斜率 0.6/(9.6-11.2)=-0.375，延长到 x=0 得 y=0.375·11.2=4.2，
+% 两条视线都恰好过 P。岛的多边形 (-1.9,0),(-1.2,1.1),(-0.7,2.2),(-0.35,3.3),(0,4.2),(0.45,3.2),
+% (0.9,2.2),(1.4,1.0),(1.9,0)，右坡比视线陡，视线落在岛外。每单位 0.95 cm。
+\newcommand{\ModuleFigMeasure}{%
+\begin{tikzpicture}[x=.95cm,y=.95cm,every node/.style={font=\footnotesize}]
+\fill[mms/face] (-1.9,0)--(-1.2,1.1)--(-.7,2.2)--(-.35,3.3)--(0,4.2)--(.45,3.2)--(.9,2.2)--(1.4,1)--(1.9,0)--cycle;
+\draw[mmsInk,line width=.6pt,line join=round] (-1.9,0)--(-1.2,1.1)--(-.7,2.2)--(-.35,3.3)--(0,4.2)--(.45,3.2)--(.9,2.2)--(1.4,1)--(1.9,0);
+\draw[mms/line] (-2.9,0)--(12.2,0);
+\draw[mms/guide] (8.4,0)--(0,4.2);
+\draw[mms/guide] (11.2,0)--(0,4.2);
+\draw[mmsInk,line width=1.6pt] (7.2,0)--(7.2,.6);
+\draw[mmsInk,line width=1.6pt] (9.6,0)--(9.6,.6);
+\node[anchor=south west,inner sep=1pt] at (7.2,.62) {前表};
+\node[anchor=south west,inner sep=1pt] at (9.6,.62) {后表};
+\node[mms/point] at (0,4.2) {};
+\node[above=1pt] at (0,4.2) {$P$};
+\node[mms/point] at (8.4,0) {};
+\node[mms/point] at (11.2,0) {};
+\node[anchor=south west,inner sep=1pt] at (8.42,.05) {$E_1$};
+\node[anchor=south west,inner sep=1pt] at (11.22,.05) {$E_2$};
+% 标注线（mmsMuted）
+\draw[mmsMuted,line width=.45pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (6.8,0)--(6.8,.6) node[midway,left=1pt] {$h$};
+\draw[mmsMuted,line width=.45pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (-2.4,0)--(-2.4,4.2) node[midway,left=1pt] {$H$};
+\draw[mmsMuted,line width=.45pt,dash pattern=on 1.2mm off .9mm] (-2.4,4.2)--(-.12,4.2);
+\draw[mmsMuted,line width=.3pt] (7.2,0)--(7.2,-.95) (8.4,0)--(8.4,-.45) (9.6,0)--(9.6,-.95) (11.2,0)--(11.2,-.45);
+\draw[mmsMuted,line width=.45pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (7.2,-.4)--(8.4,-.4) node[midway,fill=white,inner sep=1pt] {$a_1$};
+\draw[mmsMuted,line width=.45pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (9.6,-.4)--(11.2,-.4) node[midway,fill=white,inner sep=1pt] {$a_2$};
+\draw[mmsMuted,line width=.45pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (7.2,-.9)--(9.6,-.9) node[midway,fill=white,inner sep=1pt] {$d$};
+\end{tikzpicture}}
+
+% 最优模块：费马原理。A(0,2.5)，B(7,-2.5)，界面 y=0，v1:v2=3:2。
+% 用时 T(x)=√(x²+6.25)/3+√((7-x)²+6.25)/2，三分法求最小值：x=5.12861，T=3.46325
+% （直线 AB 与界面交于 x=3.5，T=3.58430，更慢）。
+% 此时 sinα=x/√(x²+6.25)=0.898890，α=64.0125°；sinβ=(7-x)/√((7-x)²+6.25)=0.599260，β=36.8169°；
+% 比值 sinα/sinβ=1.500000=v1/v2，折射定律成立。
+% 角弧半径 0.7：α 弧由 90° 到 154.0125°，标签在 122.0063°、半径 1.05；
+% β 弧由 -90° 到 -53.1831°，标签在 -71.5916°、半径 1.05。每单位 1.15 cm。
+\newcommand{\ModuleFigOptimum}{%
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,every node/.style={font=\footnotesize}]
+\path[mms/face] (-1.2,-2.75) rectangle (8.2,0);
+\draw[mms/line] (-1.2,0)--(8.2,0);
+\draw[mms/guide] (0,2.5)--(7,-2.5);
+\draw[mms/guide] (5.12861,-2.1)--(5.12861,2.1);
+\draw[mmsMain,line width=1.5pt,line join=round] (0,2.5)--(5.12861,0)--(7,-2.5);
+\draw[mms/mark] (5.12861,.7) arc[start angle=90,end angle=154.0125,radius=.7];
+\draw[mms/mark] (5.12861,-.7) arc[start angle=-90,end angle=-53.1831,radius=.7];
+\node at (4.5724,.8906) {$\alpha$};
+\node at (5.4600,-.9964) {$\beta$};
+\node[mms/point] at (0,2.5) {};
+\node[mms/point] at (7,-2.5) {};
+\node[mms/point] at (5.12861,0) {};
+\node[anchor=east,inner sep=3pt] at (0,2.5) {$A$};
+\node[anchor=west,inner sep=3pt] at (7,-2.5) {$B$};
+\node[anchor=north east,inner sep=2pt] at (5.05,-.03) {$P$};
+\node at (6.6,1.4) {$v_1$};
+\node at (1.5,-1.6) {$v_2$};
+\end{tikzpicture}}
+
+% 针模块：蒲丰投针。平行线 y=0,1.4,2.8,4.2,5.6（d=1.4 cm），针长 l=1 cm，共 14 根。
+% 针与线夹角 φ（与水平线所成角），中心到最近线距离 δ；相交当且仅当 δ ≤ (l/2)|sin φ|。
+% 针 1：中心 (0.7,0.15)，φ=35°，δ=0.150 ≤ 0.287，相交
+% 针 2：中心 (1.7,0.95)，φ=70°，δ=0.450 ≤ 0.470，相交
+% 针 3：中心 (2.6,1.75)，φ=-20°，δ=0.350 > 0.171，不相交
+% 针 4：中心 (3.5,2.85)，φ=55°，δ=0.050 ≤ 0.410，相交
+% 针 5：中心 (4.4,3.45)，φ=-65°，δ=0.650 > 0.453，不相交
+% 针 6：中心 (5.3,4.1)，φ=15°，δ=0.100 ≤ 0.129，相交
+% 针 7：中心 (6.1,5.45)，φ=-40°，δ=0.150 ≤ 0.321，相交
+% 针 8：中心 (7.0,0.55)，φ=80°，δ=0.550 > 0.492，不相交
+% 针 9：中心 (7.9,2.25)，φ=-35°，δ=0.550 > 0.287，不相交
+% 针 10：中心 (8.8,3.05)，φ=10°，δ=0.250 > 0.087，不相交
+% 针 11：中心 (9.5,4.35)，φ=60°，δ=0.150 ≤ 0.433，相交
+% 针 12：中心 (2.9,4.9)，φ=-75°，δ=0.700 > 0.483，不相交
+% 针 13：中心 (5.7,2.2)，φ=50°，δ=0.600 > 0.383，不相交
+% 针 14：中心 (9.6,1.2)，φ=-55°，δ=0.200 ≤ 0.410，相交
+% 共 7 根相交，7 根不相交。端点 = 中心 ± 0.5(cos φ, sin φ)。
+% d 的标注线在 x=10.8，介于 y=1.4 与 y=2.8 两条线之间；l 标在针 3 上方。
+\newcommand{\ModuleFigNeedle}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize}]
+\foreach \y in {0,1.4,2.8,4.2,5.6} \draw[mms/line] (-.4,\y)--(10.3,\y);
+\foreach \a/\b/\c/\d in {2.130/1.921/3.070/1.579, 4.189/3.903/4.611/2.997, 6.913/.058/7.087/1.042, 7.490/2.537/8.310/1.963, 8.308/2.963/9.292/3.137, 2.771/5.383/3.029/4.417, 5.379/1.817/6.021/2.583}
+  \draw[mmsInk,line width=.9pt] (\a,\b)--(\c,\d);
+\foreach \a/\b/\c/\d in {.290/-.137/1.110/.437, 1.529/.480/1.871/1.420, 3.213/2.440/3.787/3.260, 4.817/3.971/5.783/4.229, 5.717/5.771/6.483/5.129, 9.250/3.917/9.750/4.783, 9.313/1.610/9.887/.790}
+  \draw[mmsAccent,line width=.9pt] (\a,\b)--(\c,\d);
+\node at (2.6,2.2) {$l$};
+\draw[mmsMuted,line width=.3pt] (10.3,1.4)--(10.95,1.4) (10.3,2.8)--(10.95,2.8);
+\draw[mmsMuted,line width=.45pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (10.8,1.4)--(10.8,2.8) node[midway,right=1pt] {$d$};
+\end{tikzpicture}}
+
+% 五边形模块：外接圆半径 R=2.6 cm，A 在顶，逆时针 A,B,C,D,E 在 90°,162°,234°,306°,18°：
+% A(0,2.6)，B(-2.47275,0.80344)，C(-1.52824,-2.10344)，D(1.52824,-2.10344)，E(2.47275,0.80344)。
+% 对角线 AC∶AB=1.618034=(1+√5)/2。内五边形顶点（对角线交点）(-0.58374,0.80344)，(-0.94451,-0.30689)，
+% (0,-0.99311)，(0.94451,-0.30689)，(0.58374,0.80344)。
+% AC 方向 252°，AD 方向 288°，夹角 36°；角弧半径 0.9，起点 A+0.9(cos252°,sin252°)=(-0.27812,1.74405)；
+% 标签 36° 在 A 正下方 1.5 处 (0,1.1)。
+\newcommand{\ModuleFigPentagon}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize}]
+\coordinate (A) at (0,2.6);
+\coordinate (B) at (-2.47275,.80344);
+\coordinate (C) at (-1.52824,-2.10344);
+\coordinate (D) at (1.52824,-2.10344);
+\coordinate (E) at (2.47275,.80344);
+\fill[mms/face] (-.58374,.80344)--(-.94451,-.30689)--(0,-.99311)--(.94451,-.30689)--(.58374,.80344)--cycle;
+\draw[mms/line,line join=round] (A)--(B)--(C)--(D)--(E)--cycle;
+\draw[mms/curve] (A)--(C) (A)--(D) (B)--(D) (B)--(E) (C)--(E);
+\draw[mms/segment2] (A)--(B);
+\draw[mms/segment] (A)--(C);
+\draw[mms/mark] (-.27812,1.74405) arc[start angle=252,end angle=288,radius=.9];
+\node at (0,1.1) {$36^\circ$};
+\node[above=1pt] at (A) {$A$};
+\node[left=2pt] at (B) {$B$};
+\node[below left=1pt] at (C) {$C$};
+\node[below right=1pt] at (D) {$D$};
+\node[right=2pt] at (E) {$E$};
+\node[anchor=west] at (3.4,0) {$\dfrac{AC}{AB}=\dfrac{1+\sqrt5}2$};
+\end{tikzpicture}}

@@ -1,0 +1,472 @@
+% !FRR editorial-standard: 2026-07
+% ExerciseVIII 第十套（第九课计数与古典概型的建模之后，5月1日交，限时75分钟）．
+% 专题：第4题排列数与组合数方程（校考补充题型），第6题二项式定理求余数，第9题几何计数，第10题集合与函数的计数，第17题计数建模下的古典概型与分布．
+% 间隔复习：第19题（第八课 导数，设为“极值与不等式的证明”）．
+% 题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{10}
+
+\section{填空题}
+\sectionnote{本大题共有11题，满分49分，第1—6题每题4分，第7—11题每题5分．}
+
+% 题源ID：EVIII-S10-T01；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/15-2025静安二模.pdf（第1页，答案第5页）；题号：T1；范围：补集符号由 \overline{A} 改为 \complement_{\R}A（规范5.6节），答案由描述法改写为区间的并；其余不变．教学功能：补集与区间端点的归属．
+\begin{exercise}[2025静安二模·T1]
+已知全集为 $\R$，集合 $A=\left\{x\mid-2<x\leq1\right\}$，则 $\complement_{\R}A=$\blank[8em]{$\left(-\infty,-2\right]\cup\left(1,+\infty\right)$}．
+\end{exercise}
+\begin{solution}
+$\complement_{\R}A$ 由不属于 $A$ 的实数组成．$-2\notin A$，所以 $-2\in\complement_{\R}A$；$1\in A$，所以 $1\notin\complement_{\R}A$．故 $\complement_{\R}A=\left\{x\mid x\leq-2\text{ 或 }x>1\right\}=\left(-\infty,-2\right]\cup\left(1,+\infty\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/145-2023徐汇一模.pdf（第1页，答案第5页）；题号：T3（本卷作第2题）；范围：原卷PDF中不等号未显示，由参考答案 [−2,1] 确定为“≥”；仅统一符号与排版．教学功能：分母恒正时去分母化为一元二次不等式．
+\begin{exercise}[2023徐汇一模·T3]
+不等式 $\dfrac{x+5}{x^2+2x+3}\geq1$ 的解集为\blank[4em]{$\left[-2,1\right]$}．
+\end{exercise}
+\begin{approach}
+分式不等式先判断分母的符号：分母恒正时去分母不改变不等号方向，分母符号不定时移项通分（秋季第二课\enspace 一元二次不等式与分式不等式）．
+\end{approach}
+\begin{solution}
+$x^2+2x+3=\left(x+1\right)^2+2>0$，两边同乘以 $x^2+2x+3$，不等号方向不变，原不等式等价于 $x+5\geq x^2+2x+3$，即 $x^2+x-2\leq0$，$\left(x+2\right)\left(x-1\right)\leq0$，所以 $-2\leq x\leq1$，解集为 $\left[-2,1\right]$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T03；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/144-2023青浦一模.pdf（第1页，答案第5页）；题号：T2（本卷作第3题）；范围：仅统一符号与排版．教学功能：复数除法化为代数形式，读取实部与虚部．
+\begin{exercise}[2023青浦一模·T2]
+若复数 $z=\dfrac{a+\mathrm i}{\mathrm i}$（其中 $\mathrm i$ 为虚数单位）的实部与虚部相等，则实数 $a=$\blank[3em]{$-1$}．
+\end{exercise}
+\begin{solution}
+$z=\dfrac{\left(a+\mathrm i\right)\left(-\mathrm i\right)}{\mathrm i\cdot\left(-\mathrm i\right)}=1-a\mathrm i$，实部为 $1$，虚部为 $-a$．由 $-a=1$，得 $a=-1$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T04；类别：原创；精确路径：—；题号：—；范围：校考补充题型“排列数与组合数方程”（计划第五节第3部分），2023—2025届模考中无此题型；上标取二次式与一次式，两种情形各产生一个须舍去的根．教学功能：由 C_n^m=C_n^k 得 m=k 或 m+k=n，并检验上标为不超过 n 的自然数．
+\begin{exercise}
+已知 $\mathrm C_{16}^{x^2-x}=\mathrm C_{16}^{5x-5}$，则正整数 $x$ 的值为\blank[5em]{$1$ 或 $3$}．
+\end{exercise}
+\begin{approach}
+由组合数的性质 $\mathrm C_n^m=\mathrm C_n^{n-m}$，两个上标相等或互补，两种情形都要考虑；解出后逐一检验上标是不超过 $n$ 的自然数（寒假第一课\enspace 排列与组合）．
+\end{approach}
+\begin{solution}
+由组合数的定义，$x^2-x$、$5x-5$ 都是不超过 $16$ 的自然数．由 $\mathrm C_{16}^m=\mathrm C_{16}^k$，得 $m=k$ 或 $m+k=16$．
+
+若 $x^2-x=5x-5$，则 $x^2-6x+5=0$，$x=1$ 或 $x=5$．$x=5$ 时 $x^2-x=20>16$，舍去；$x=1$ 时两个上标都是 $0$，符合．
+
+若 $\left(x^2-x\right)+\left(5x-5\right)=16$，则 $x^2+4x-21=0$，$x=3$ 或 $x=-7$（舍去）．$x=3$ 时两个上标为 $6$、$10$，符合．
+
+所以 $x=1$ 或 $x=3$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T05；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/06-2023静安二模.pdf（第1页，答案第5页）；题号：T7（本卷作第5题）；范围：仅统一符号与排版．教学功能：由偶函数的恒等式确定参数，再换元求值域．
+\begin{exercise}[2023静安二模·T7]
+已知函数 $f\left(x\right)=\dfrac{a^x}{2^x+1}$（$a>0$）为偶函数，则函数 $f\left(x\right)$ 的值域为\blank[4em]{$\left(0,\dfrac12\right]$}．
+\end{exercise}
+\begin{approach}
+奇偶性由 $f\left(-x\right)=f\left(x\right)$ 对定义域内任意 $x$ 成立确定参数（秋季第三课\enspace 奇偶性的判定与应用）；分子分母同除以 $2^{\frac x2}$ 后换元，用基本不等式求值域（秋季第五课\enspace 换元求值域与最值）．
+\end{approach}
+\begin{solution}
+$f\left(-x\right)=\dfrac{a^{-x}}{2^{-x}+1}=\dfrac{a^{-x}\cdot2^x}{2^x+1}$．$f\left(-x\right)=f\left(x\right)$ 对任意 $x\in\R$ 成立，当且仅当 $a^{-x}\cdot2^x=a^x$，即 $\left(\dfrac2{a^2}\right)^x=1$ 对任意 $x$ 成立，所以 $a^2=2$，$a=\sqrt2$．
+
+此时 $f\left(x\right)=\dfrac{2^{\frac x2}}{2^x+1}=\dfrac1{2^{\frac x2}+2^{-\frac x2}}$．令 $t=2^{\frac x2}$，$t$ 取遍 $\left(0,+\infty\right)$，$t+\dfrac1t\geq2$，当且仅当 $t=1$ 时取等号，且 $t+\dfrac1t$ 取遍 $\left[2,+\infty\right)$，所以值域为 $\left(0,\dfrac12\right]$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T06；类别：原创；精确路径：—；题号：—；范围：校考补充题型“二项式定理求余数与整除”（计划第五节第3部分），2023—2025届模考中无此题型；底数凑成 9−1，末项为负，余数须加上除数．教学功能：用二项式定理求余数．
+\begin{exercise}
+$2^{2026}$ 除以 $9$ 所得的余数为\blank[3em]{$7$}．
+\end{exercise}
+\begin{approach}
+将底数写成除数的倍数加减 $1$，展开后只有末项不含除数的因数；末项为负时，商减 $1$、余数加上除数（寒假第一课\enspace 二项展开式的通项）．
+\end{approach}
+\begin{solution}
+$2^{2026}=2\cdot8^{675}=2\left(9-1\right)^{675}$．由二项式定理，
+$$
+\left(9-1\right)^{675}=\mathrm C_{675}^0\cdot9^{675}-\mathrm C_{675}^1\cdot9^{674}+\cdots+\mathrm C_{675}^{674}\cdot9-1 .
+$$
+除末项外各项都是 $9$ 的倍数，所以 $\left(9-1\right)^{675}=9M-1$（$M$ 为正整数），$2^{2026}=18M-2=9\left(2M-1\right)+7$，余数为 $7$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/15-2025静安二模.pdf（第1页，答案第5页）；题号：T9（本卷作第7题）；范围：仅统一符号与排版．教学功能：建立三次函数模型，用导数求最大值（选填中的导数题）．
+\begin{exercise}[2025静安二模·T9]
+用总长为 $14.8\,\mathrm m$ 的钢条制作一个长方体容器的框架，且容器底面的长边比短边长 $0.5\,\mathrm m$（不计损耗）．若要使该容器的容积最大，则容器的高为\blank[3em]{$1.2$}$\mathrm m$．
+\end{exercise}
+\begin{approach}
+目标函数在开区间内只有一个极值点且为极大值点时，它即为最大值点（秋季第十七课\enspace 极值与最值）．
+\end{approach}
+\begin{solution}
+设底面短边长为 $x\,\mathrm m$，则长边长为 $\left(x+0.5\right)\,\mathrm m$，高为 $h\,\mathrm m$．由 $4\left(x+x+0.5+h\right)=14.8$，得 $h=3.2-2x$，$0<x<1.6$．容积
+$$
+V\left(x\right)=x\left(x+0.5\right)\left(3.2-2x\right)=-2x^3+2.2x^2+1.6x .
+$$
+$V'\left(x\right)=-6x^2+4.4x+1.6=-\dfrac25\left(15x+4\right)\left(x-1\right)$．当 $0<x<1$ 时 $V'\left(x\right)>0$，当 $1<x<1.6$ 时 $V'\left(x\right)<0$，所以 $x=1$ 时容积最大，此时高为 $3.2-2=1.2\,\mathrm m$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/152-2023静安一模.pdf（第1页，答案第6页）；题号：T6（本卷作第8题）；范围：仅统一符号与排版．教学功能：组合计数下的古典概型，三条线段构成三角形的判定．
+\begin{exercise}[2023静安一模·T6]
+现有 $5$ 根细木棍，长度分别为 $1$、$3$、$5$、$7$、$9$（单位：$\mathrm{cm}$），从中任取 $3$ 根，能搭成一个三角形的概率是\blank[3em]{$\dfrac3{10}$}．
+\end{exercise}
+\begin{approach}
+三边按大小排列后只需检验较短两边之和大于最长边；按是否含最短的木棍分类计数（寒假第二课\enspace 古典概型与事件的关系）．
+\end{approach}
+\begin{solution}
+从 $5$ 根中任取 $3$ 根共有 $\mathrm C_5^3=10$ 种等可能的取法．长度为 $a<b<c$ 的三根能搭成三角形，当且仅当 $a+b>c$．含长度 $1$ 时，$b$、$c$ 为不同的奇数，$c\geq b+2>b+1$，不能搭成；不含长度 $1$ 的 $4$ 种取法中，$3+5<9$ 不能搭成，$\left\{3,5,7\right\}$、$\left\{3,7,9\right\}$、$\left\{5,7,9\right\}$ 能搭成．所求概率为 $\dfrac3{10}$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T09；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/142-2023嘉定一模.pdf（第1页，答案第5页）；题号：T9；范围：原图按原卷重绘（底面正六边形按斜投影精确作出，虚实线与原图一致，原图未画 A′B）；其余不变．教学功能：几何计数，按平行平面截得的交线平行判断两条面对角线是否共面．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配正六棱柱图，标出各顶点的位置与字母．
+\begin{exercise}[2023嘉定一模·T9][0pt][{%
+\begin{tikzpicture}[x={(9.5mm,0mm)},y={(2.4mm,4mm)},z={(0mm,9.5mm)},font=\footnotesize,line cap=round,line join=round]
+  \foreach \n/\a in {A/180,B/240,C/300,D/0,E/60,F/120}{
+    \coordinate (\n) at ({cos(\a)},{sin(\a)},0);
+    \coordinate (\n') at ({cos(\a)},{sin(\a)},.9);}
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(F)--(E)--(D) (F)--(F') (E)--(E');
+  \draw[mmsInk,line width=.6pt] (A')--(B')--(C')--(D')--(E')--(F')--cycle (A)--(B)--(C)--(D) (A)--(A') (B)--(B') (C)--(C') (D)--(D');
+  \foreach \p/\q in {A/left,B/below,C/below,D/right,A'/left,B'/above right,C'/above,D'/right,E'/above right,F'/above}{
+    \fill[mmsInk] (\p) circle[radius=.22mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+  \fill[mmsInk] (E) circle[radius=.22mm]; \node[below left,inner sep=1pt] at (E) {$E$};
+  \fill[mmsInk] (F) circle[radius=.22mm]; \node[below,inner sep=1.5pt] at (F) {$F$};
+\end{tikzpicture}}]
+  如图为正六棱柱 $ABCDEF-A'B'C'D'E'F'$．其 $6$ 个侧面的 $12$ 条面对角线所在直线中，与直线 $A'B$ 异面的共有\blank[3em]{$5$}条．
+\end{exercise}
+\begin{approach}
+两条直线异面当且仅当它们不共面；判断共面时利用“两个平行平面被第三个平面所截，交线平行”，将空间问题化为底面正六边形中的平行关系（寒假 MMS2 第七课\enspace 空间问题平面化）．
+\end{approach}
+\begin{solution}
+每条侧面对角线的一个端点在下底面、另一个端点在上底面，记为 $P$、$Q'$，$Q$ 为 $Q'$ 在下底面上的射影．若 $P\neq B$，$Q\neq A$，且直线 $A'B$ 与 $PQ'$ 共面，则这个平面与上、下底面的交线 $A'Q'$、$BP$ 平行，从而 $AQ\parallel BP$；反之，若 $AQ\parallel BP$，则 $A'Q'\parallel BP$，$A'$、$Q'$、$P$、$B$ 四点共面．
+
+除 $A'B$ 外的 $11$ 条中，$AB'$、$BC'$、$FA'$ 与 $A'B$ 有公共点；$CD'$（$AD\parallel BC$）、$DE'$（$AE\parallel BD$）、$EF'$（$AF\parallel BE$）与 $A'B$ 共面．其余五条 $B'C$、$C'D$、$D'E$、$E'F$、$F'A$ 对应的 $AB$ 与 $BC$、$AC$ 与 $BD$、$AD$ 与 $BE$、$AE$ 与 $BF$、$AF$ 与 $BA$ 都不平行，与 $A'B$ 异面．共 $5$ 条．
+\end{solution}
+
+% 题源ID：EVIII-S10-T10；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/144-2023青浦一模.pdf（第1页，答案第5页）；题号：T8（本卷作第10题）；范围：补写“在所有这样的函数中任取一个”，明确等可能的对象；其余不变．教学功能：映射的计数（值域限定排除常值函数），按增函数、减函数的定义分类．
+\begin{exercise}[2023青浦一模·T8]
+若函数 $y=f\left(x\right)$ 的定义域和值域分别为 $A=\left\{1,2,3\right\}$ 和 $B=\left\{1,2\right\}$，在所有这样的函数中任取一个，则它是单调函数的概率为\blank[3em]{$\dfrac23$}．
+\end{exercise}
+\begin{approach}
+先用分步乘法计数原理数出所有映射，再减去值域不满足要求的映射（寒假第一课\enspace 两个计数原理）．
+\end{approach}
+\begin{solution}
+这样的函数由 $f\left(1\right)$、$f\left(2\right)$、$f\left(3\right)$ 确定，每个值取 $1$ 或 $2$，共 $2^3=8$ 种；值域为 $B$，要求 $1$、$2$ 都取到，去掉两个常值函数，共 $6$ 个函数，等可能．
+
+按增函数的定义（$x_1<x_2$ 时 $f\left(x_1\right)\leq f\left(x_2\right)$），满足条件的增函数为 $\left(f\left(1\right),f\left(2\right),f\left(3\right)\right)=\left(1,1,2\right)$、$\left(1,2,2\right)$；同样，减函数为 $\left(2,2,1\right)$、$\left(2,1,1\right)$．共 $4$ 个单调函数，所求概率为 $\dfrac46=\dfrac23$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T11；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/06-2025嘉定一模.pdf（第1页，答案第5页）；题号：T11；范围：原图按原卷重绘（取 θ=44°，与原图比例一致）；“如图所示”改为“（如图）”；θ 的范围改写为不等式；其余不变．教学功能：由切线与半径垂直建立费用函数，用导数求最小值．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配桥的剖面图，标出圆弧、切点与圆心．
+\begin{exercise}[2025嘉定一模·T11][0pt][{%
+\begin{tikzpicture}[x=3.2mm,y=3.2mm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (O) at (0,0); \coordinate (A) at ({-4*sin(44)},{4*cos(44)}); \coordinate (B) at ({4*sin(44)},{4*cos(44)});
+  \coordinate (D) at ({-4/sin(44)},0); \coordinate (E) at ({4/sin(44)},0); \coordinate (C) at (0,4);
+  \draw[mmsMuted,line width=.45pt,dash pattern=on 1mm off .8mm] (-6.6,0)--(6.6,0);
+  \draw[mmsMuted,line width=.45pt,dash pattern=on 1mm off .8mm] (A) arc[start angle=134,end angle=406,radius=4];
+  \draw[mmsInk,line width=.65pt] (D)--(A) arc[start angle=134,end angle=46,radius=4] --(E);
+  \foreach \p/\q in {A/above left,B/above right,C/above,D/below,E/below,O/below}{
+    \fill[mmsInk] (\p) circle[radius=.22mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+\end{tikzpicture}}]
+  某公园为了美化环境，计划建造一座拱桥 $DACBE$．已知该桥的剖面（如图）共包括一段圆弧形桥面 $\overset{\frown}{ACB}$ 和两段长度相等的直线型桥面 $AD$、$BE$，圆弧形桥面 $\overset{\frown}{ACB}$ 所在圆的半径为 $4$ 米，圆心 $O$ 在 $DE$ 上，且 $AD$ 和 $BE$ 所在直线与圆 $O$ 分别在连结点 $A$ 和 $B$ 处相切．已知直线型桥面的修建费用是每米 $0.4$ 万元，弧形桥面 $\overset{\frown}{ACB}$ 的修建费用是每米 $2.5$ 万元．设 $\angle ADO=\theta$，根据空间限制及桥面坡度的限制，$\arcsin\dfrac13\leq\theta\leq\dfrac{\pi}6$，则当桥面修建总费用最低时 $\theta$ 的值为\blank[4em]{$\arcsin\dfrac25$}．
+\end{exercise}
+\begin{approach}
+以角为自变量表示长度与弧长，求导后由导数的符号确定最小值点，并检验它属于给定区间（秋季第十七课\enspace 极值与最值）．
+\end{approach}
+\begin{solution}
+$AD$ 与圆 $O$ 相切于 $A$，$OA\perp AD$，$AD=\dfrac4{\tan\theta}$，$\angle AOD=\dfrac{\pi}2-\theta$；由对称，$BE=AD$，$\angle BOE=\dfrac{\pi}2-\theta$，所以 $\angle AOB=2\theta$，$\overset{\frown}{ACB}$ 的长为 $8\theta$．总费用（单位：万元）
+$$
+y=0.4\cdot\dfrac{8}{\tan\theta}+2.5\cdot8\theta=\dfrac{3.2\cos\theta}{\sin\theta}+20\theta .
+$$
+$y'=-\dfrac{3.2}{\sin^2\theta}+20=\dfrac{20\left(\sin^2\theta-0.16\right)}{\sin^2\theta}$．当 $\arcsin\dfrac13\leq\theta<\arcsin\dfrac25$ 时 $y'<0$，当 $\arcsin\dfrac25<\theta\leq\dfrac{\pi}6$ 时 $y'>0$，所以 $\theta=\arcsin\dfrac25$ 时总费用最低．
+\end{solution}
+
+\section{选择题}
+\sectionnote{本大题共有3题，满分13分，第13、14题每题4分，第15题5分．}
+\setexercisenumber{13}
+
+% 题源ID：EVIII-S10-T13；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/06-2023静安二模.pdf（第2页，答案第5页，选择题答案 D）；题号：T16（本卷作第13题）；范围：题干“函数 y=x ln x（ ）”改为“关于函数 y=x ln x，下列结论中正确的是”；选项 A、C 补写区间 (0,+∞)，区间端点 1/e 写作 e^{−1}，其余选项文字不变．教学功能：由导数的符号判断函数的单调区间．
+\begin{exercise}[2023静安二模·T16]
+关于函数 $y=x\ln x$，下列结论中正确的是\choice{$\mathrm D$}
+\begin{choices}(1)
+  \task 在 $\left(0,+\infty\right)$ 上是严格增函数
+  \task 在 $\left(0,\mathrm e^{-1}\right)$ 上是严格增函数，在 $\left(\mathrm e^{-1},+\infty\right)$ 上是严格减函数
+  \task 在 $\left(0,+\infty\right)$ 上是严格减函数
+  \task 在 $\left(0,\mathrm e^{-1}\right)$ 上是严格减函数，在 $\left(\mathrm e^{-1},+\infty\right)$ 上是严格增函数
+\end{choices}
+\end{exercise}
+\begin{approach}
+求导后解 $y'>0$ 与 $y'<0$，在定义域内得到单调区间（秋季第十七课\enspace 单调性）．
+\end{approach}
+\begin{solution}
+定义域为 $\left(0,+\infty\right)$，$y'=\ln x+1$．当 $0<x<\dfrac1{\mathrm e}$ 时 $y'<0$，当 $x>\dfrac1{\mathrm e}$ 时 $y'>0$，所以函数在 $\left(0,\dfrac1{\mathrm e}\right)$ 上严格减，在 $\left(\dfrac1{\mathrm e},+\infty\right)$ 上严格增．选 $\mathrm D$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T14；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/167-2024嘉定一模.pdf（第1页，答案第5页，选择题答案 B）；题号：T14；范围：“如下表所示，则正确的选项为”改为“如下表，则下列结论中正确的是”；表格与选项不变．教学功能：中位数、平均数与方差的计算与比较．
+\begin{exercise}[2024嘉定一模·T14]
+两位跳水运动员甲和乙，某次比赛中的得分如下表，则下列结论中正确的是\choice{$\mathrm B$}
+
+\begin{datatable}{cccccc}
+& 第一跳 & 第二跳 & 第三跳 & 第四跳 & 第五跳\\
+\midrule
+甲 & $85.5$ & $96$ & $86.4$ & $75.9$ & $94.4$\\
+乙 & $79.5$ & $80$ & $95.7$ & $94.05$ & $86.4$\\
+\end{datatable}
+\begin{choices}(2)
+  \task 甲和乙的中位数相等，甲的均分小于乙
+  \task 甲的均分大于乙，甲的方差大于乙
+  \task 甲的均分大于乙，甲的方差等于乙
+  \task 甲的均分大于乙，甲的方差小于乙
+\end{choices}
+\end{exercise}
+\begin{solution}
+两人得分从小到大排列后，中位数都是 $86.4$．甲的均分为 $\dfrac{438.2}5=87.64$，乙的均分为 $\dfrac{435.65}5=87.13$，甲的均分大于乙，A 错误．
+两人的方差分别为
+$$
+\begin{aligned}
+s_{\text{甲}}^2&=\dfrac{2.14^2+8.36^2+1.24^2+11.74^2+6.76^2}5=51.9064\\
+s_{\text{乙}}^2&=\dfrac{7.63^2+7.13^2+8.57^2+6.92^2+0.73^2}5=46.1836 .
+\end{aligned}
+$$
+甲的方差大于乙．选 $\mathrm B$．
+\end{solution}
+
+% 题源ID：EVIII-S10-T15；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/167-2024嘉定一模.pdf（第2页，答案第5页，选择题答案 C）；题号：T16（本卷作第15题）；范围：“是 AB⊥CD 的充要条件的共有（ ）个”改为“其中是‘AB⊥CD’的充要条件的个数为”；三个条件列为①②③；其余不变．教学功能：用向量恒等式把异面直线垂直化为四条棱长的关系，逐一判断充要条件．
+\begin{exercise}[2024嘉定一模·T16]
+已知四面体 $ABCD$ 中，$AB=BC$，$AD=CD$．对于下列三个条件：
+\begin{statements}
+  \item $AD\perp BC$；
+  \item $AC=BD$；
+  \item $AB^2+CD^2=AC^2+BD^2$．
+\end{statements}
+其中是“$AB\perp CD$”的充要条件的个数为\choice{$\mathrm C$}
+\begin{choices}(4)
+  \task $0$
+  \task $1$
+  \task $2$
+  \task $3$
+\end{choices}
+\end{exercise}
+\begin{approach}
+将垂直化为数量积为零，用以一个顶点为起点的三个向量表示所有棱（秋季第十课\enspace 向量法证明位置关系）；否定充要条件只需对“不必要”或“不充分”构造一个反例（寒假 MMS2 第十课\enspace 判断题的反例构造）．
+\end{approach}
+\begin{solution}
+记 $\overrightarrow b=\overrightarrow{AB}$，$\overrightarrow c=\overrightarrow{AC}$，$\overrightarrow d=\overrightarrow{AD}$，则
+$$
+AD^2+BC^2-AC^2-BD^2=\left\lvert\overrightarrow d\right\rvert^2+\left\lvert\overrightarrow c-\overrightarrow b\right\rvert^2-\left\lvert\overrightarrow c\right\rvert^2-\left\lvert\overrightarrow d-\overrightarrow b\right\rvert^2=2\overrightarrow b\cdot\left(\overrightarrow d-\overrightarrow c\right)=2\overrightarrow{AB}\cdot\overrightarrow{CD} ,
+$$
+所以 $AB\perp CD\Leftrightarrow AD^2+BC^2=AC^2+BD^2$．交换字母 $B$、$D$，同理 $AD\perp BC\Leftrightarrow AB^2+CD^2=AC^2+BD^2$．
+
+由 $AB=BC$，$AD=CD$，得 $AD^2+BC^2=AB^2+CD^2$，所以 $AB\perp CD\Leftrightarrow$③，且 ①$\Leftrightarrow$③$\Leftrightarrow AB\perp CD$．
+
+② 不是必要条件：取 $A\left(-1,0,0\right)$，$C\left(1,0,0\right)$，$B\left(0,2,0\right)$，$D\left(0,\dfrac12,1\right)$，则 $AB=BC=\sqrt5$，$AD=CD=\dfrac32$，$\overrightarrow{AB}\cdot\overrightarrow{CD}=\left(1,2,0\right)\cdot\left(-1,\dfrac12,1\right)=0$，但 $AC=2$，$BD=\dfrac{\sqrt{13}}2$．所以充要条件有 $2$ 个，选 $\mathrm C$．
+\end{solution}
+
+\section{解答题}
+\sectionnote{本大题共有4题，满分60分，第17—19题每题14分，第20题18分；解答下列各题必须写出必要的步骤．}
+\setexercisenumber{17}
+
+% 题源ID：EVIII-S10-T17；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/02-2024嘉定二模.pdf（第3页，答案第5页）；题号：T19（本卷作第17题）；范围：按上海卷第17题的格式（planning/item-style.md 第三节）改为三问 4/4/6：第（1）问补充列联表并求中老年组中选择跟团游的频率（新增）；第（2）问为原第（1）问的独立性检验；第（3）问由“分层抽取 14 人再取 7 人，求中老年与青壮年人数之差的绝对值 X 的分布与期望”改为“分层抽取 7 人再选 2 人，求至少 1 人是青壮年的概率”；删去“我们”；补写 χ² 的计算公式；临界值表改写为 P(χ²≥k)、k 两行并移到设问之前；数据不变．教学功能：读列联表求频率；独立性检验；分层抽样的人数与古典概型（对立事件）．
+\begin{exercise}[2024嘉定二模·T19]
+\partmarks{4,4,6}
+据文化和旅游部发布的数据显示，2023 年国内出游人次达 $48.91$ 亿次，总花费 $4.91$ 万亿元．人们选择的出游方式不尽相同，有自由行，也有跟团游．为了了解年龄因素是否影响出游方式的选择，按年龄将成年人群分为青壮年组（大于等于 $14$ 岁，小于 $40$ 岁）和中老年组（大于等于 $40$ 岁）．现在 $S$ 市随机抽取 $170$ 名成年市民进行调查，得到如下表的数据：
+
+\begin{datatable}{cccc}
+& 青壮年 & 中老年 & 合计\\
+\midrule
+自由行 & $60$ & $40$ &\\
+跟团游 & $20$ & $50$ &\\
+\midrule
+合计 & & &\\
+\end{datatable}
+
+附：$\chi^2=\dfrac{n\left(ad-bc\right)^2}{\left(a+b\right)\left(c+d\right)\left(a+c\right)\left(b+d\right)}$，其中 $n=a+b+c+d$．
+
+\begin{datatable}{cccc}
+$P\left(\chi^2\geq k\right)$ & $0.10$ & $0.05$ & $0.025$\\
+\midrule
+$k$ & $2.706$ & $3.841$ & $5.024$\\
+\end{datatable}
+
+\begin{parts}
+\item 补充 $2\times2$ 列联表，并求样本的中老年组中选择跟团游的频率；\answerspace{6}
+\item 判断能否有 $95\%$ 的把握认为年龄与出游方式的选择有关，并说明理由；\answerspace{6}
+\item 用分层抽样的方法从样本中选择跟团游的 $70$ 人中抽取 $7$ 人，再从这 $7$ 人中随机选取 $2$ 人，求选取的 $2$ 人中至少有 $1$ 人是青壮年的概率．\answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（2）问计算 $\chi^2$ 后与临界值 $3.841$ 比较（寒假第三课\enspace 列联表与独立性检验）；第（3）问先按比例确定各层人数（寒假第三课\enspace 平均数、方差与分层抽样），“至少有 $1$ 人”用对立事件计数（寒假第二课\enspace 古典概型与事件的关系）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 补充后的列联表：自由行一行合计 $100$，跟团游一行合计 $70$；青壮年一列合计 $80$，中老年一列合计 $90$，总计 $170$．\score{2}
+
+  样本的中老年组共 $90$ 人，其中选择跟团游的有 $50$ 人，频率为 $\dfrac{50}{90}=\dfrac59$．\score{2}
+  \item $\chi^2=\dfrac{170\times\left(60\times50-40\times20\right)^2}{100\times70\times80\times90}\approx16.33$．\score{2}
+
+  $16.33>3.841$，所以有 $95\%$ 的把握认为年龄与出游方式的选择有关．\score{2}
+  \item 选择跟团游的 $70$ 人中青壮年 $20$ 人、中老年 $50$ 人，按 $\dfrac7{70}=\dfrac1{10}$ 的比例抽取，青壮年 $2$ 人、中老年 $5$ 人．\score{2}
+
+  从 $7$ 人中随机选取 $2$ 人，共有 $\mathrm C_7^2=21$ 种等可能的结果．\score{1}
+
+  “至少有 $1$ 人是青壮年”的对立事件是“$2$ 人都是中老年”，含 $\mathrm C_5^2=10$ 种结果．\score{1}
+
+  所求概率 $P=1-\dfrac{10}{21}=\dfrac{11}{21}$．\score{2}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S10-T18；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/142-2023嘉定一模.pdf（第2页，答案第5页）；题号：T17（本卷作第18题）；范围：第（2）问由“求点 A 到平面 A₁BD 的距离”改为“求二面角 A₁-BD-C₁ 的大小”（按计划第六节本套第18题“二面角”）；原图按原卷重绘（按斜二测作出，原图中 A₁D 画作虚线，它在前侧面内，按可见线改为实线）；第（1）问不变．教学功能：线面垂直证面面垂直；由第（1）问的线面垂直作出二面角的平面角．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配正四棱柱，画出截面 A₁BD 与对角线 AC、A₁C₁．
+\begin{exercise}[2023嘉定一模·T17][0pt][{%
+\begin{tikzpicture}[x={(9mm,0mm)},y={(3.2mm,3.2mm)},z={(0mm,9mm)},font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (0,0,0); \coordinate (D) at (2,0,0); \coordinate (C) at (2,2,0); \coordinate (B) at (0,2,0);
+  \coordinate (A1) at (0,0,3); \coordinate (D1) at (2,0,3); \coordinate (C1) at (2,2,3); \coordinate (B1) at (0,2,3);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(B)--(C) (B)--(B1) (A1)--(B) (B)--(D) (A)--(C);
+  \draw[mmsInk,line width=.6pt] (A)--(D)--(C)--(C1)--(B1)--(A1)--cycle (A1)--(D1)--(C1) (D)--(D1) (A1)--(C1) (A1)--(D);
+  \foreach \p/\q/\l in {A/below left/A,D/below right/D,C/right/C,A1/left/A_1,D1/right/D_1,C1/above right/C_1,B1/above/B_1}{
+    \fill[mmsInk] (\p) circle[radius=.22mm]; \node[\q,inner sep=1.5pt] at (\p) {$\l$};}
+  \fill[mmsInk] (B) circle[radius=.22mm]; \node[left,inner sep=1.5pt] at (B) {$B$};
+\end{tikzpicture}}]
+\partmarks{6,8}
+如图，已知正四棱柱 $ABCD-A_1B_1C_1D_1$，底面正方形 $ABCD$ 的边长为 $2$，$AA_1=3$．
+
+\begin{parts}
+\item 求证：平面 $AA_1C_1C\perp$ 平面 $A_1BD$；\answerspace{12}
+\item 求二面角 $A_1-BD-C_1$ 的大小．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问由线面垂直得面面垂直（秋季第十课\enspace 面面垂直的判定与性质）；第（2）问 $BD$ 垂直于平面 $AA_1C_1C$，该平面与棱 $BD$ 的交点 $O$ 处的两条射线 $OA_1$、$OC_1$ 构成平面角，用“垂面法”作出二面角（秋季第十一课\enspace 二面角：平面角的作法与向量求法）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item $AA_1\perp$ 平面 $ABCD$，$BD\subset$ 平面 $ABCD$，所以 $AA_1\perp BD$．\score{2}
+
+  四边形 $ABCD$ 是正方形，$AC\perp BD$．$AA_1$ 与 $AC$ 是平面 $AA_1C_1C$ 内的两条相交直线，所以 $BD\perp$ 平面 $AA_1C_1C$．\score{2}
+
+  又 $BD\subset$ 平面 $A_1BD$，所以平面 $AA_1C_1C\perp$ 平面 $A_1BD$．\score{2}
+  \item 设 $AC$ 与 $BD$ 交于点 $O$，连接 $OA_1$、$OC_1$（如下图）．由（1），$BD\perp$ 平面 $AA_1C_1C$，而 $OA_1$、$OC_1$ 都在平面 $AA_1C_1C$ 内，所以 $BD\perp OA_1$，$BD\perp OC_1$．\score{2}
+
+  $O$ 在棱 $BD$ 上，所以 $\angle A_1OC_1$ 是二面角 $A_1-BD-C_1$ 的平面角．\score{2}
+
+  $AO=CO=\sqrt2$，$OA_1=\sqrt{AO^2+AA_1^2}=\sqrt{11}$，同样 $OC_1=\sqrt{11}$，$A_1C_1=AC=2\sqrt2$．\score{2}
+
+  在 $\triangle A_1OC_1$ 中，$\cos\angle A_1OC_1=\dfrac{11+11-8}{2\times11}=\dfrac7{11}$，所以二面角 $A_1-BD-C_1$ 的大小为 $\arccos\dfrac7{11}$．\score{2}
+
+  也可建立空间直角坐标系，求得平面 $A_1BD$ 与平面 $C_1BD$ 的法向量 $\left(3,3,2\right)$、$\left(3,3,-2\right)$，夹角的余弦为 $\dfrac7{11}$，再由图形判断二面角为锐角．
+\end{parts}
+\centerfigure{%
+  \begin{tikzpicture}[x={(10mm,0mm)},y={(3.5mm,3.5mm)},z={(0mm,10mm)},font=\footnotesize,line cap=round,line join=round]
+    \coordinate (A) at (0,0,0); \coordinate (D) at (2,0,0); \coordinate (C) at (2,2,0); \coordinate (B) at (0,2,0);
+    \coordinate (A1) at (0,0,3); \coordinate (D1) at (2,0,3); \coordinate (C1) at (2,2,3); \coordinate (B1) at (0,2,3);
+    \coordinate (O) at (1,1,0);
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(B)--(C) (B)--(B1) (A1)--(B) (B)--(D) (A)--(C) (C1)--(B);
+    \draw[mmsInk,line width=.6pt] (A)--(D)--(C)--(C1)--(B1)--(A1)--cycle (A1)--(D1)--(C1) (D)--(D1) (A1)--(C1) (A1)--(D) (C1)--(D);
+    \draw[mmsAccent,line width=.6pt,dash pattern=on 1mm off .8mm] (A1)--(O)--(C1);
+    \foreach \p/\q/\l in {A/below left/A,D/below right/D,C/right/C,A1/left/A_1,D1/above/D_1,C1/above right/C_1,B1/above/B_1}{
+      \fill[mmsInk] (\p) circle[radius=.22mm]; \node[\q,inner sep=1.5pt] at (\p) {$\l$};}
+    \fill[mmsInk] (B) circle[radius=.22mm]; \node[left,inner sep=1.5pt] at (B) {$B$};
+    \fill[mmsInk] (O) circle[radius=.22mm]; \node[below,inner sep=2pt] at (O) {$O$};
+  \end{tikzpicture}}{辅助线}
+\end{solution}
+
+% 题源ID：EVIII-S10-T19；类别：原创；精确路径：—；题号：—；范围：本套第3道原创题（2023—2025届模考中符合本题型的导数解答题均已在讲义、寒假作业或一轮复习册中使用，原选的 2024崇明二模·T21 已用于寒假作业 MMS2 第八次，撤下）；按上海卷第19题的格式为两问 6/8，不设两个变量的不等式证明；第（2）问取“方程有解”（主编 2026-11-11 指定，避开第二阶段各套已用的零点个数、恒成立、区间上单调与“两个极值点”）．f(x)=x²−2x+a ln x：（1）给定参数求极值；（2）关于 x 的方程 f(x)=x² 有实数解时求 a 的取值范围，化为 a ln x=2x，分离参数后求 2x/ln x 在 (0,1)∪(1,+∞) 上的值域．教学功能：求极值；方程有解化为函数的值域，分离参数时先排除使系数为零的 x=1．
+\begin{exercise}
+\partmarks{6,8}
+已知函数 $f\left(x\right)=x^2-2x+a\ln x$，其中 $a$ 为实数．
+
+\begin{parts}
+\item 当 $a=-4$ 时，求函数 $y=f\left(x\right)$ 的极值；\answerspace{12}
+\item 若关于 $x$ 的方程 $f\left(x\right)=x^2$ 有实数解，求实数 $a$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问由导数的符号确定极值（秋季第十七课\enspace 极值与最值）；第（2）问“方程有实数解”化为参数属于某个函数的值域（秋季第一课\enspace 恒成立与有解），分离参数前先单独检验使 $\ln x=0$ 的 $x=1$，再分别求 $h\left(x\right)$ 在 $\left(0,1\right)$、$\left(1,+\infty\right)$ 上的值域（秋季第十六课\enspace 分离参数）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 函数的定义域为 $\left(0,+\infty\right)$．$a=-4$ 时，$f'\left(x\right)=2x-2-\dfrac4x$．\score{2}
+
+  $f'\left(x\right)=\dfrac{2\left(x^2-x-2\right)}x=\dfrac{2\left(x-2\right)\left(x+1\right)}x$，当 $0<x<2$ 时 $f'\left(x\right)<0$，当 $x>2$ 时 $f'\left(x\right)>0$，$f\left(x\right)$ 在 $\left(0,2\right]$ 上严格减，在 $\left[2,+\infty\right)$ 上严格增．\score{2}
+
+  所以 $f\left(x\right)$ 的极小值为 $f\left(2\right)=4-4-4\ln2=-4\ln2$，无极大值．\score{2}
+  \item 方程 $f\left(x\right)=x^2$ 即 $a\ln x=2x$，$x>0$．\score{1}
+
+  $x=1$ 时左边为 $0$，右边为 $2$，$x=1$ 不是解．当 $x\neq1$ 时，方程化为 $a=\dfrac{2x}{\ln x}$，$x\in\left(0,1\right)\cup\left(1,+\infty\right)$．原方程有实数解，当且仅当 $a$ 属于函数 $h\left(x\right)=\dfrac{2x}{\ln x}$ 的值域．\score{1}
+
+  $h'\left(x\right)=\dfrac{2\ln x-2}{\left(\ln x\right)^2}=\dfrac{2\left(\ln x-1\right)}{\left(\ln x\right)^2}$．\score{2}
+
+  当 $0<x<1$ 时，$\ln x<0$，$h'\left(x\right)>0$，$h\left(x\right)$ 严格增，且 $h\left(x\right)<0$；当 $x\to0^+$ 时，$2x\to0$，$\ln x\to-\infty$，$h\left(x\right)\to0$；当 $x\to1^-$ 时，$h\left(x\right)\to-\infty$．所以 $h\left(x\right)$ 在 $\left(0,1\right)$ 上的值域为 $\left(-\infty,0\right)$．\score{2}
+
+  当 $1<x<\mathrm e$ 时 $h'\left(x\right)<0$，当 $x>\mathrm e$ 时 $h'\left(x\right)>0$，$h\left(x\right)$ 在 $\left(1,+\infty\right)$ 上的最小值为 $h\left(\mathrm e\right)=2\mathrm e$；当 $x\to1^+$ 或 $x\to+\infty$ 时，$h\left(x\right)\to+\infty$．所以 $h\left(x\right)$ 在 $\left(1,+\infty\right)$ 上的值域为 $\left[2\mathrm e,+\infty\right)$．\score{1}
+
+  所以 $a$ 的取值范围是 $\left(-\infty,0\right)\cup\left[2\mathrm e,+\infty\right)$．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S10-T20；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/143-2023普陀一模.pdf（第3页，答案第5页）；题号：T20；范围：保留原卷题干（椭圆 x²/9+y²/5=1，直线 y=k₁x 交 Γ 于 A、B）与图1；三问均改写：原第（1）问“记 d 为 A 到直线 2x+9=0 的距离，求证 |AF₁|/d 为定值”涉及教材以外的准线（planning/item-style.md 第三节），改为“若 AF₂⊥x 轴，求 k₁ 的值”；原第（2）问“当 AF₂⊥BF₂ 时，求 |AF₂|·|BF₂| 的值”条件不可能成立（原卷参考答案注明“条件有问题”：以 F₁F₂ 为直径的圆 x²+y²=4 与 Γ 无公共点），改为“求 |AF₂|·|BF₂| 的取值范围”；原第（3）问“作 BM⊥x 轴，OM 的中点 N，AN 交 Γ 于 P，求 |k₁−k₂| 的最小值”为定值、最值型，按上海卷第20题第（3）问的题型（item-style 第三节：由钝角等几何条件求参数范围）改为“A 在 y 轴右侧，直线 AF₂ 交 Γ 于另一点 C，若 ∠ACB 为钝角，求 k₁ 的取值范围”；图1按原卷重绘（取 A(1,2√10/3)），图2按新第（3）问作出（取 A(5/2,√55/6)，C 为直线 AF₂ 与 Γ 的另一个交点的精确位置）．教学功能：由焦点的横坐标求椭圆上的点；焦半径与椭圆的对称性；A、B 关于原点对称时 CA·CB=|OC|²−|OA|²，钝角化为到原点距离的比较，再用韦达定理由已知交点求另一个交点．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；图1按原卷示意焦点与 A、B；图2示意第（3）问中 C 的位置与 ∠ACB．
+\begin{exercise}[2023普陀一模·T20][0pt][{%
+\begin{tikzpicture}[x=5mm,y=5mm,font=\footnotesize,line cap=round,line join=round]
+  \begin{scope}
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.5mm]}] (-3.9,0)--(4,0) node[right,inner sep=1pt] {$x$};
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.5mm]}] (0,-2.9)--(0,3) node[above,inner sep=1pt] {$y$};
+    \draw[mmsInk,line width=.6pt] (0,0) ellipse[x radius=3,y radius=2.236];
+    \coordinate (A) at (1,2.108); \coordinate (B) at (-1,-2.108); \coordinate (F1) at (-2,0); \coordinate (F2) at (2,0);
+    \draw[mmsInk,line width=.5pt] (A)--(B)--(F2)--cycle;
+    \fill[mmsInk] (A) circle[radius=.22mm] node[above right,inner sep=1pt] {$A$};
+    \fill[mmsInk] (B) circle[radius=.22mm] node[below left,inner sep=1pt] {$B$};
+    \fill[mmsInk] (F1) circle[radius=.22mm] node[below,inner sep=2pt] {$F_1$};
+    \fill[mmsInk] (F2) circle[radius=.22mm] node[below right,inner sep=1pt] {$F_2$};
+    \node[below right,inner sep=1.5pt] at (0,0) {$O$};
+    \node at (0,-3.6) {图1};
+  \end{scope}
+  \begin{scope}[xshift=43mm]
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.5mm]}] (-3.9,0)--(4,0) node[right,inner sep=1pt] {$x$};
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.5mm]}] (0,-2.9)--(0,3) node[above,inner sep=1pt] {$y$};
+    \draw[mmsInk,line width=.6pt] (0,0) ellipse[x radius=3,y radius=2.236];
+    \coordinate (A) at (2.5,1.236); \coordinate (B) at (-2.5,-1.236); \coordinate (C) at (1.167,-2.060); \coordinate (F2) at (2,0);
+    \draw[mmsInk,line width=.5pt] (A)--(B)--(C)--cycle;
+    \fill[mmsInk] (A) circle[radius=.22mm] node[above right,inner sep=1pt] {$A$};
+    \fill[mmsInk] (B) circle[radius=.22mm] node[below left,inner sep=1pt] {$B$};
+    \fill[mmsInk] (C) circle[radius=.22mm] node[below,inner sep=2pt] {$C$};
+    \fill[mmsInk] (F2) circle[radius=.22mm] node[above left,inner sep=1pt] {$F_2$};
+    \node[above left,inner sep=1.5pt] at (0,0) {$O$};
+    \node at (0,-3.6) {图2};
+  \end{scope}
+\end{tikzpicture}}]
+\partmarks{4,6,8}
+在 $xOy$ 坐标平面内，已知椭圆 $\Gamma:\dfrac{x^2}9+\dfrac{y^2}5=1$ 的左、右焦点分别为 $F_1$、$F_2$，直线 $y=k_1x$（$k_1\neq0$）与 $\Gamma$ 相交于 $A$、$B$ 两点（如图）．
+
+\begin{parts}
+\item 若 $AF_2\perp x$ 轴，求 $k_1$ 的值；\answerspace{8}
+\item 求 $\left\lvert AF_2\right\rvert\cdot\left\lvert BF_2\right\rvert$ 的取值范围；\answerspace{12}
+\item 设点 $A$ 在 $y$ 轴的右侧，直线 $AF_2$ 与 $\Gamma$ 的另一个交点为 $C$．若 $\angle ACB$ 为钝角，求 $k_1$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问将焦点的横坐标 $x=c$ 代入椭圆方程求点的坐标；第（2）问用焦半径 $\left\lvert AF_1\right\rvert=a+ex_0$ 与椭圆、焦点关于原点的对称性（秋季第八课\enspace 椭圆的定义、焦半径与焦点三角形）；第（3）问 $A$、$B$ 关于原点对称，$\overrightarrow{CA}\cdot\overrightarrow{CB}=\left\lvert OC\right\rvert^2-\left\lvert OA\right\rvert^2$，钝角化为数量积为负，再化为横坐标的比较（秋季第九课\enspace 设而不求与向量条件）；$A$ 是已知的交点，由两根之积求另一个交点 $C$ 的横坐标，不必解方程（秋季第十四课\enspace 已知一个交点求另一个交点）．第（3）问的结论与第（1）问对应：$\angle ACB$ 为钝角当且仅当 $A$ 在 $F_2$ 的右侧，边界 $k_1=\pm\dfrac56$ 即 $AF_2\perp x$ 轴．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 由 $a^2=9$，$b^2=5$，得 $c=\sqrt{a^2-b^2}=2$，$F_2\left(2,0\right)$．\score{1}
+
+  $AF_2\perp x$ 轴，所以点 $A$ 的横坐标为 $2$，代入 $\Gamma$ 的方程，得 $y^2=5\left(1-\dfrac49\right)=\dfrac{25}9$，$A\left(2,\pm\dfrac53\right)$．\score{2}
+
+  $A$ 在直线 $y=k_1x$ 上，$k_1=\dfrac{y_A}{x_A}=\pm\dfrac56$．\score{1}
+  \item 设 $A\left(x_0,y_0\right)$，则 $y_0^2=5-\dfrac59x_0^2$，$-3<x_0<3$．直线 $y=k_1x$ 与 $\Gamma$ 都关于原点对称，所以 $B\left(-x_0,-y_0\right)$；$F_1\left(-2,0\right)$、$F_2\left(2,0\right)$ 也关于原点对称，所以 $\left\lvert BF_2\right\rvert=\left\lvert AF_1\right\rvert$．\score{1}
+
+  $\left\lvert AF_1\right\rvert=\sqrt{\left(x_0+2\right)^2+y_0^2}=\sqrt{\dfrac49x_0^2+4x_0+9}=\left\lvert\dfrac23x_0+3\right\rvert=3+\dfrac23x_0$，$\left\lvert AF_2\right\rvert=2a-\left\lvert AF_1\right\rvert=3-\dfrac23x_0$．\score{2}
+
+  所以
+$$
+\left\lvert AF_2\right\rvert\cdot\left\lvert BF_2\right\rvert=\left(3-\dfrac23x_0\right)\left(3+\dfrac23x_0\right)=9-\dfrac49x_0^2 .
+$$
+\score{1}
+
+  将 $y=k_1x$ 代入 $\Gamma$ 的方程，得 $x_0^2=\dfrac{45}{5+9k_1^2}$．$k_1^2$ 取遍 $\left(0,+\infty\right)$ 时，$x_0^2$ 取遍 $\left(0,9\right)$，所以 $\left\lvert AF_2\right\rvert\cdot\left\lvert BF_2\right\rvert$ 的取值范围是 $\left(5,9\right)$．\score{2}
+  \item 由（2），$B\left(-x_0,-y_0\right)$，此处 $0<x_0<3$．设 $C\left(x_C,y_C\right)$，则
+$$
+\overrightarrow{CA}\cdot\overrightarrow{CB}=\left(x_0-x_C\right)\left(-x_0-x_C\right)+\left(y_0-y_C\right)\left(-y_0-y_C\right)=\left(x_C^2+y_C^2\right)-\left(x_0^2+y_0^2\right) .
+$$
+直线 $AB$ 与 $\Gamma$ 只有 $A$、$B$ 两个公共点，$C\neq A$；若 $C=B$，则 $F_2$ 在直线 $AB$ 上，$k_1=0$，矛盾．所以 $C$ 不在直线 $AB$ 上，$\angle ACB$ 为钝角当且仅当 $\overrightarrow{CA}\cdot\overrightarrow{CB}<0$．\score{2}
+
+  $\Gamma$ 上的点 $\left(x,y\right)$ 满足 $x^2+y^2=x^2+5-\dfrac59x^2=5+\dfrac49x^2$，所以 $\angle ACB$ 为钝角当且仅当 $x_C^2<x_0^2$．\score{1}
+
+  若 $x_0=2$，则 $C\left(2,-y_0\right)$，$x_C^2=x_0^2$，$\angle ACB$ 为直角．若 $x_0\neq2$，直线 $AF_2$ 为 $y=t\left(x-2\right)$，$t=\dfrac{y_0}{x_0-2}$，代入 $\Gamma$ 的方程，得 $\left(5+9t^2\right)x^2-36t^2x+36t^2-45=0$，$x_0x_C=\dfrac{36t^2-45}{5+9t^2}$．由 $t^2=\dfrac{5\left(9-x_0^2\right)}{9\left(x_0-2\right)^2}$，得 $x_0x_C=\dfrac{x_0\left(36-13x_0\right)}{13-4x_0}$，即 $x_C=\dfrac{36-13x_0}{13-4x_0}$．\score{2}
+
+  $x_C^2<x_0^2\Leftrightarrow\left(36-13x_0\right)^2<x_0^2\left(13-4x_0\right)^2\Leftrightarrow\left(4x_0^2-26x_0+36\right)\left(36-4x_0^2\right)<0$．由 $0<x_0<3$，$36-4x_0^2>0$，所以 $2x_0^2-13x_0+18<0$，$2<x_0<\dfrac92$．结合 $0<x_0<3$，得 $2<x_0<3$．\score{2}
+
+  $k_1^2=\dfrac{y_0^2}{x_0^2}=\dfrac5{x_0^2}-\dfrac59$ 随 $x_0$ 的增大而减小，$x_0\in\left(2,3\right)$ 时 $k_1^2\in\left(0,\dfrac{25}{36}\right)$，所以 $k_1$ 的取值范围是 $\left(-\dfrac56,0\right)\cup\left(0,\dfrac56\right)$．\score{1}
+\end{parts}
+\end{solution}
+
+\answertable

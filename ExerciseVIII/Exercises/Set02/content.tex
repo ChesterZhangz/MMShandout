@@ -1,0 +1,385 @@
+% !FRR editorial-standard: 2026-07
+% ExerciseVIII 第二套（第二课圆锥曲线的参数范围之后，3月13日交，限时80分钟）：专题题位为第7、15、20题（圆锥曲线）．
+% 题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{02}
+
+\section{填空题}
+\sectionnote{本大题共有11题，满分49分，第1—6题每题4分，第7—11题每题5分．}
+
+% 题源ID：EVIII-S02-T01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/10-2023徐汇二模.pdf（第1页，答案第6页）；题号：T1；范围：仅统一符号与排版．教学功能：描述法表示的集合先读出元素的范围（定义域），再求并集．
+\begin{exercise}[2023徐汇二模·T1]
+已知集合 $A=\left\{x\mid \left\lvert x\right\rvert<3\right\}$，$B=\left\{x\mid y=\sqrt{2-x}\right\}$，则 $A\cup B=$\blank[5em]{$\left(-\infty,3\right)$}．
+\end{exercise}
+\begin{solution}
+$A=\left(-3,3\right)$；$B$ 是使 $\sqrt{2-x}$ 有意义的 $x$ 的集合，由 $2-x\geq0$ 得 $B=\left(-\infty,2\right]$．所以 $A\cup B=\left(-\infty,3\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S02-T02；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/158-2024徐汇一模.pdf（第1页，答案第5页）；题号：T2；范围：“的解集是”改为“的解集为”，其余不变．教学功能：分式不等式移项通分，化为整式不等式．
+\begin{exercise}[2024徐汇一模·T2]
+不等式 $\dfrac1x>1$ 的解集为\blank[4em]{$\left(0,1\right)$}．
+\end{exercise}
+\begin{solution}
+$\dfrac1x>1\Leftrightarrow\dfrac{1-x}x>0\Leftrightarrow x\left(x-1\right)<0\Leftrightarrow0<x<1$，解集为 $\left(0,1\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S02-T03；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/10-2023徐汇二模.pdf（第1页，答案第6页）；题号：T5；范围：仅统一符号与排版．教学功能：等比数列下标和的性质，配成完全平方．
+\begin{exercise}[2023徐汇二模·T5]
+在正项等比数列 $\left\{a_n\right\}$ 中，$a_5^2+2a_6a_8+a_9^2=100$，则 $a_5+a_9=$\blank[3em]{$10$}．
+\end{exercise}
+\begin{solution}
+由 $6+8=5+9$，得 $a_6a_8=a_5a_9$，所以 $a_5^2+2a_5a_9+a_9^2=\left(a_5+a_9\right)^2=100$．各项为正，$a_5+a_9=10$．
+\end{solution}
+
+% 题源ID：EVIII-S02-T04；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/160-2024长宁一模.pdf（第1页，答案第5页）；题号：T2；范围：仅统一符号与排版．教学功能：复数的除法、共轭复数与模．
+\begin{exercise}[2024长宁一模·T2]
+复数 $z$ 满足 $z=\dfrac1{1-\mathrm i}$（$\mathrm i$ 为虚数单位），则 $\left\lvert\overline z\right\rvert=$\blank[3em]{$\dfrac{\sqrt2}2$}．
+\end{exercise}
+\begin{solution}
+$z=\dfrac{1+\mathrm i}{\left(1-\mathrm i\right)\left(1+\mathrm i\right)}=\dfrac12+\dfrac12\mathrm i$，$\overline z=\dfrac12-\dfrac12\mathrm i$，$\left\lvert\overline z\right\rvert=\sqrt{\dfrac14+\dfrac14}=\dfrac{\sqrt2}2$．也可由 $\left\lvert\overline z\right\rvert=\left\lvert z\right\rvert=\dfrac1{\left\lvert1-\mathrm i\right\rvert}$ 得到．
+\end{solution}
+
+% 题源ID：EVIII-S02-T05；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/145-2023徐汇一模.pdf（第1页，答案第5页）；题号：T5；范围：仅统一符号与排版．教学功能：由奇函数的对称性求另一半的解析式，合并两段的值域．
+\begin{exercise}[2023徐汇一模·T5]
+已知 $f\left(x\right)$ 是定义域为 $\R$ 的奇函数，且 $x\leq0$ 时，$f\left(x\right)=\mathrm e^x-1$，则 $f\left(x\right)$ 的值域是\blank[4em]{$\left(-1,1\right)$}．
+\end{exercise}
+\begin{approach}
+奇函数的图像关于原点对称，由 $x\leq0$ 一段的值域 $\left(-1,0\right]$ 得 $x>0$ 一段的值域 $\left(0,1\right)$，再取并集（秋季第三课\enspace 奇偶性的判定与应用）．
+\end{approach}
+\begin{solution}
+当 $x\leq0$ 时，$0<\mathrm e^x\leq1$，$f\left(x\right)=\mathrm e^x-1\in\left(-1,0\right]$．当 $x>0$ 时，$-x<0$，$f\left(x\right)=-f\left(-x\right)=1-\mathrm e^{-x}$，由 $0<\mathrm e^{-x}<1$ 得 $f\left(x\right)\in\left(0,1\right)$．所以值域为 $\left(-1,0\right]\cup\left(0,1\right)=\left(-1,1\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S02-T06；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/08-2024徐汇二模.pdf（第1页，答案第5页）；题号：T7（本卷作第6题）；范围：仅统一符号与排版．教学功能：赋值法求各项系数和，再由通项求常数项．
+\begin{exercise}[2024徐汇二模·T7]
+已知 $\left(x^3+\dfrac1{x^2}\right)^n$ 的二项展开式中各项系数和为 $1024$，则展开式中常数项的值为\blank[3em]{$210$}．
+\end{exercise}
+\begin{approach}
+令 $x=1$ 得各项系数和，再用通项定指数（寒假第一课\enspace 二项式系数的性质与赋值法）．
+\end{approach}
+\begin{solution}
+令 $x=1$，各项系数和为 $2^n=1024$，$n=10$．通项 $T_{r+1}=\mathrm C_{10}^r\left(x^3\right)^{10-r}\left(\dfrac1{x^2}\right)^r=\mathrm C_{10}^rx^{30-5r}$，由 $30-5r=0$ 得 $r=6$，常数项为 $\mathrm C_{10}^6=210$．
+\end{solution}
+
+% 题源ID：EVIII-S02-T07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/03-2025奉贤一模.pdf（第1页，答案第5页）；题号：T7；范围：仅统一符号与排版．教学功能：由开口方向确定纵坐标的符号，用到准线的距离列方程（第二课专题：抛物线的定义）．
+\begin{exercise}[2025奉贤一模·T7]
+已知抛物线 $x^2=ay$（$a>0$）上有一点 $P$ 到准线的距离为 $6$，点 $P$ 到 $x$ 轴的距离为 $4$，则抛物线的焦点坐标为\blank[4em]{$\left(0,2\right)$}．
+\end{exercise}
+\begin{approach}
+抛物线上的点到准线的距离等于它的纵坐标与 $\dfrac a4$ 之和（开口向上时），由此将“到准线的距离”化为坐标（秋季第八课\enspace 抛物线的定义与焦点弦）．
+\end{approach}
+\begin{solution}
+$a>0$，抛物线开口向上，焦点为 $\left(0,\dfrac a4\right)$，准线为 $y=-\dfrac a4$．设 $P\left(x_0,y_0\right)$，则 $y_0\geq0$，由 $P$ 到 $x$ 轴的距离为 $4$ 得 $y_0=4$．$P$ 到准线的距离 $y_0+\dfrac a4=6$，$a=8$，焦点坐标为 $\left(0,2\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S02-T08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/08-2024徐汇二模.pdf（第1页，答案第5页）；题号：T9（本卷作第8题）；范围：仅统一符号与排版．教学功能：两点分布的方差．
+\begin{exercise}[2024徐汇二模·T9]
+同时抛掷三枚相同的均匀硬币，设随机变量 $X=1$ 表示结果中有正面朝上，$X=0$ 表示结果中没有正面朝上，则 $D\left[X\right]=$\blank[3em]{$\dfrac7{64}$}．
+\end{exercise}
+\begin{approach}
+$X$ 只取 $0$、$1$ 两个值，服从两点分布，$D\left[X\right]=p\left(1-p\right)$（寒假第二课\enspace 离散型随机变量的分布、期望与方差）．
+\end{approach}
+\begin{solution}
+$P\left(X=0\right)=\left(\dfrac12\right)^3=\dfrac18$，$P\left(X=1\right)=\dfrac78$．$E\left[X\right]=\dfrac78$，$D\left[X\right]=\dfrac78\cdot\left(1-\dfrac78\right)=\dfrac7{64}$．
+\end{solution}
+
+% 题源ID：EVIII-S02-T09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/146-2023长宁一模.pdf（第1页，答案第5页）；题号：T7（本卷作第9题）；范围：仅统一符号与排版．教学功能：不均匀分组的分配问题，按任务依次选人．
+\begin{exercise}[2023长宁一模·T7]
+有甲、乙、丙三项任务，其中甲需 $2$ 人承担，乙、丙各需 $1$ 人承担．现从 $6$ 人中任选 $4$ 人承担这三项任务，则共有\blank[3em]{$180$}种不同的选法．
+\end{exercise}
+\begin{approach}
+任务各不相同，按任务依次选人，分步相乘，避免先分组再分配造成的重复（寒假第一课\enspace 分组与分配）．
+\end{approach}
+\begin{solution}
+先从 $6$ 人中选 $2$ 人承担甲，有 $\mathrm C_6^2=15$ 种；再从余下 $4$ 人中选 $1$ 人承担乙，有 $4$ 种；最后从余下 $3$ 人中选 $1$ 人承担丙，有 $3$ 种．由乘法原理，共 $15\times4\times3=180$ 种．
+\end{solution}
+
+% 题源ID：EVIII-S02-T10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/145-2023徐汇一模.pdf（第1页，答案第5页）；题号：T10；范围：仅统一符号与排版．教学功能：向量差表示直线上的点到定点的向量，最小值为点到直线的距离．
+\begin{exercise}[2023徐汇一模·T10]
+在 $\triangle ABC$ 中，$AC=4$，且 $\overrightarrow{AC}$ 在 $\overrightarrow{AB}$ 方向上的数量投影是 $-2$，则 $\left\lvert\overrightarrow{BC}-\lambda\overrightarrow{BA}\right\rvert$（$\lambda\in\R$）的最小值为\blank[3em]{$2\sqrt3$}．
+\end{exercise}
+\begin{approach}
+$\overrightarrow{BC}-\lambda\overrightarrow{BA}$ 的起点在直线 $AB$ 上移动，终点固定为 $C$，模的最小值是点 $C$ 到直线 $AB$ 的距离；数量投影给出夹角的余弦（秋季第七课\enspace 平面向量的线性表示与数量积）．
+\end{approach}
+\begin{solution}
+取点 $Q$ 使 $\overrightarrow{BQ}=\lambda\overrightarrow{BA}$，则 $Q$ 在直线 $AB$ 上，且 $\overrightarrow{BC}-\lambda\overrightarrow{BA}=\overrightarrow{QC}$．当 $\lambda$ 取遍 $\R$ 时，$Q$ 取遍直线 $AB$，所以所求最小值为点 $C$ 到直线 $AB$ 的距离．由 $4\cos\angle BAC=-2$，得 $\cos\angle BAC=-\dfrac12$，$\sin\angle BAC=\dfrac{\sqrt3}2$，距离为 $AC\sin\angle BAC=2\sqrt3$．
+\end{solution}
+
+% 题源ID：EVIII-S02-T11；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/158-2024徐汇一模.pdf（第1页，答案第5页）；题号：T10（本卷作第11题）；范围：原图按原卷重绘（矩形紧贴内角顶点 M 的位置，取 ∠ABO=37°）；“如图所示”改为“（如图）”；其余不变．教学功能：以角为自变量建立长度的函数，换元 t=sinθ+cosθ 求最小值．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意两过道的宽度与矩形设备紧贴内角时的位置．
+\begin{exercise}[2024徐汇一模·T10][0pt][{%
+\begin{tikzpicture}[x=3.3mm,y=3.3mm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (O) at (0,0); \coordinate (M) at (3,3);
+  \coordinate (A) at (0,4.0085); \coordinate (B) at (5.3195,0);
+  \coordinate (C) at (5.9213,.7986); \coordinate (D) at (.6018,4.8072);
+  \draw[mmsInk,line width=.6pt] (0,8.6)--(O)--(10.6,0) (3,8.6)--(M)--(10.6,3);
+  \draw[mmsInk,line width=.6pt] (A)--(B)--(C)--(D)--cycle;
+  \draw[mmsMuted,line width=.4pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (0,7.7)--(3,7.7);
+  \node[mmsInk,above,inner sep=1.5pt] at (1.5,7.7) {$3$};
+  \draw[mmsMuted,line width=.4pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (9.6,0)--(9.6,3);
+  \node[mmsInk,left,inner sep=1.5pt] at (9.6,1.5) {$3$};
+  \foreach \p/\q in {A/left,B/below,C/right,D/above,M/above right,O/below left}{
+    \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+\end{tikzpicture}}]
+  某建筑物内一个水平直角型过道（如图），两过道的宽度均为 $3$ 米，有一个水平截面为矩形的设备需要水平通过直角型过道．若该设备水平截面矩形的宽 $BC$ 为 $1$ 米，则该设备能水平通过直角型过道的长 $AB$ 不超过\blank[4em]{$6\sqrt2-2$}米．
+\end{exercise}
+\begin{approach}
+以角为自变量表示临界长度，$\sin\theta+\cos\theta$ 与 $\sin\theta\cos\theta$ 同时出现时换元 $t=\sin\theta+\cos\theta$，并写出 $t$ 的范围（秋季第六课\enspace 换元求最值）．
+\end{approach}
+\begin{solution}
+以 $O$ 为原点、两外墙为坐标轴，则内角顶点 $M\left(3,3\right)$．设备转弯时，令 $A$、$B$ 分别在两外墙上，$\angle ABO=\theta$（$0<\theta<\dfrac{\pi}2$），$AB=L$，则直线 $AB$ 的方程为 $x\sin\theta+y\cos\theta=L\sin\theta\cos\theta$．设备在该位置能通过，当且仅当 $M$ 到直线 $AB$ 的距离不小于 $1$，即 $3\sin\theta+3\cos\theta-L\sin\theta\cos\theta\geq1$，也即
+$$
+L\leq f\left(\theta\right)=\dfrac{3\left(\sin\theta+\cos\theta\right)-1}{\sin\theta\cos\theta} .
+$$
+设备能通过，当且仅当上式对一切 $\theta\in\left(0,\dfrac{\pi}2\right)$ 成立，即 $L$ 不超过 $f\left(\theta\right)$ 的最小值．令 $t=\sin\theta+\cos\theta=\sqrt2\sin\left(\theta+\dfrac{\pi}4\right)\in\left(1,\sqrt2\right]$，则 $\sin\theta\cos\theta=\dfrac{t^2-1}2$，$f=g\left(t\right)=\dfrac{2\left(3t-1\right)}{t^2-1}$．$g'\left(t\right)=\dfrac{2\left(-3t^2+2t-3\right)}{\left(t^2-1\right)^2}<0$，$g\left(t\right)$ 在 $\left(1,\sqrt2\right]$ 上严格减，最小值为 $g\left(\sqrt2\right)=6\sqrt2-2$（此时 $\theta=\dfrac{\pi}4$）．所以 $AB$ 不超过 $6\sqrt2-2$ 米．
+\end{solution}
+
+\section{选择题}
+\sectionnote{本大题共有3题，满分13分，第13、14题每题4分，第15题5分．}
+\setexercisenumber{13}
+
+% 题源ID：EVIII-S02-T13；类别：原创；精确路径：—；题号：—；范围：本套原创题之三（2023—2025 届各区未用的第13、14题中没有集合、逻辑或数列概念的判断题；唯一的数列概念判断题 2023金山一模·T14 已编入第五套）．A=[1,2]，B=(1,+∞)：四个选项分别检验存在量词命题、子集关系、全称量词命题与全称量词命题的否定，有限端点 1 属于 A 而不属于 B．教学功能：集合的包含关系与量词命题的真假、否定．
+\begin{exercise}
+设集合 $A=\left\{x\mid x^2-3x+2\leq0\right\}$，$B=\left\{x\mid x>1\right\}$，则下列结论中正确的是\choice{$\mathrm A$}
+\begin{choices}(2)
+  \task $\exists x\in A$，$x\notin B$
+  \task $A\subseteq B$
+  \task $\forall x\in B$，$x\in A$
+  \task “$\forall x\in A$，$x\in B$”的否定是“$\forall x\in A$，$x\notin B$”
+\end{choices}
+\end{exercise}
+\begin{approach}
+判断包含关系时逐一检查有限端点是否属于集合；全称量词命题的否定将“$\forall$”改为“$\exists$”并否定结论，选项 A 正是“$A\subseteq B$”的否定（秋季第一课\enspace 子集关系与空集；量词命题与命题的否定）．
+\end{approach}
+\begin{solution}
+$A=\left[1,2\right]$，$B=\left(1,+\infty\right)$．$1\in A$ 而 $1\notin B$，所以 A 正确，B 错误．$3\in B$ 而 $3\notin A$，C 错误．全称量词命题“$\forall x\in A$，$x\in B$”的否定是存在量词命题“$\exists x\in A$，$x\notin B$”，D 错误．选 $\mathrm A$．
+\end{solution}
+
+% 题源ID：EVIII-S02-T14；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/160-2024长宁一模.pdf（第1页，答案第5页，选择题答案 C）；题号：T14；范围：仅统一符号与排版．教学功能：事件独立的定义；A 与 B 独立和 A 与 B 的对立事件独立等价．
+\begin{exercise}[2024长宁一模·T14]
+“$P\left(A\cap B\right)=P\left(A\right)P\left(B\right)$”是“事件 $A$ 与事件 $\overline B$ 互相独立”的\choice{$\mathrm C$}
+\begin{choices}(2)
+  \task 充分非必要条件
+  \task 必要非充分条件
+  \task 充要条件
+  \task 既非充分又非必要条件
+\end{choices}
+\end{exercise}
+\begin{approach}
+将 $A$ 拆成互斥的 $A\cap B$ 与 $A\cap\overline B$，用概率的加法公式在两个独立性条件之间转化（寒假第二课\enspace 古典概型与事件的关系）．
+\end{approach}
+\begin{solution}
+$A\cap B$ 与 $A\cap\overline B$ 互斥，且和事件为 $A$，所以 $P\left(A\cap\overline B\right)=P\left(A\right)-P\left(A\cap B\right)$．若 $P\left(A\cap B\right)=P\left(A\right)P\left(B\right)$，则 $P\left(A\cap\overline B\right)=P\left(A\right)\left(1-P\left(B\right)\right)=P\left(A\right)P\left(\overline B\right)$，$A$ 与 $\overline B$ 独立；反之，若 $P\left(A\cap\overline B\right)=P\left(A\right)P\left(\overline B\right)$，则 $P\left(A\cap B\right)=P\left(A\right)-P\left(A\right)\left(1-P\left(B\right)\right)=P\left(A\right)P\left(B\right)$．两者等价，选 $\mathrm C$．
+\end{solution}
+
+% 题源ID：EVIII-S02-T15；类别：原创；精确路径：—；题号：—；范围：本套原创题之一（徐汇、长宁及共用区 2023—2025 届试卷中未找到双曲线性质的判断型选择题）．以 x²/4−y²/12=1 为载体，四个选项分别检验焦半径的取值范围、焦点到渐近线的距离、焦点三角形的面积与过焦点的直线和双曲线的公共点个数．教学功能：双曲线性质的逐项判断（第二课专题）．
+\begin{exercise}
+已知双曲线 $\Gamma:\dfrac{x^2}4-\dfrac{y^2}{12}=1$ 的左、右焦点分别为 $F_1$、$F_2$，点 $P$ 在 $\Gamma$ 上．下列关于双曲线 $\Gamma$ 的结论中正确的是\choice{$\mathrm D$}
+\begin{choices}(1)
+  \task 若 $\left\lvert PF_1\right\rvert=3$，则 $\left\lvert PF_2\right\rvert=1$ 或 $\left\lvert PF_2\right\rvert=7$
+  \task 点 $F_2$ 到 $\Gamma$ 的渐近线的距离为 $2$
+  \task 若 $\angle F_1PF_2=90^\circ$，则 $\triangle F_1PF_2$ 的面积为 $24$
+  \task 过点 $F_2$ 且与 $\Gamma$ 有且只有一个公共点的直线恰有 $2$ 条
+\end{choices}
+\end{exercise}
+\begin{approach}
+用定义并检查焦半径的范围，焦点三角形中联立定义与勾股定理（秋季第八课\enspace 双曲线的定义与焦点三角形）；D 按是否与渐近线平行分类（秋季第九课\enspace 公共点的个数）．
+\end{approach}
+\begin{solution}
+$a=2$，$b=2\sqrt3$，$c=4$．A：右支上的点到 $F_1$ 的距离不小于 $a+c=6$，故 $\left\lvert PF_1\right\rvert=3$ 时 $P$ 在左支上，$\left\lvert PF_2\right\rvert=\left\lvert PF_1\right\rvert+2a=7$（$1<c-a$，不可能），A 错误．B：$F_2\left(4,0\right)$ 到渐近线 $\sqrt3x-y=0$ 的距离为 $2\sqrt3$，B 错误．C：设 $\left\lvert PF_1\right\rvert=m$，$\left\lvert PF_2\right\rvert=n$，由 $\left\lvert m-n\right\rvert=4$，$m^2+n^2=64$ 得 $mn=24$，面积为 $12$，C 错误．
+
+D：与渐近线平行的直线 $y=\pm\sqrt3\left(x-4\right)$ 与 $\Gamma$ 各有一个公共点；$x=4$ 与 $\Gamma$ 交于 $\left(4,\pm6\right)$；其余直线 $y=k\left(x-4\right)$（$k^2\neq3$）代入得 $\left(3-k^2\right)x^2+8k^2x-16k^2-12=0$，$\Delta=144\left(k^2+1\right)>0$，有两个公共点．D 正确，选 $\mathrm D$．
+\end{solution}
+
+\section{解答题}
+\sectionnote{本大题共有4题，满分60分，第17—19题每题14分，第20题18分；解答下列各题必须写出必要的步骤．}
+\setexercisenumber{17}
+
+% 题源ID：EVIII-S02-T17；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/11-2023长宁二模.pdf（第2页，答案第5页）；题号：T17；范围：仅统一符号与排版．教学功能：按第一次摸球的结果分类，用条件概率与全概率公式；不放回摸球的超几何分布与期望．
+\begin{exercise}[2023长宁二模·T17]
+\partmarks{6,8}
+盒子中有 $5$ 个乒乓球，其中 $2$ 个次品，$3$ 个正品．现从中不放回地随机摸取 $2$ 次小球，每次一个．
+
+\begin{parts}
+\item 记“第二次摸出的小球是正品”为事件 $B$，求证：$P\left(B\right)=\dfrac35$；\answerspace{12}
+\item 用 $X$ 表示摸出的 $2$ 个小球中次品的个数，求 $X$ 的分布和期望．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问按第一次摸球的结果将样本空间分成 $A$ 与 $\overline A$，用条件概率与全概率公式（寒假第二课\enspace 条件概率与全概率公式）；第（2）问不放回地取 $2$ 个，次品数服从超几何分布（寒假第二课\enspace 二项分布、超几何分布与正态分布）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 记“第一次摸出的小球是正品”为事件 $A$，则 $P\left(A\right)=\dfrac35$，$P\left(\overline A\right)=\dfrac25$．\score{1}
+
+  第一次摸出正品后，盒中余下 $4$ 个球，其中正品 $2$ 个，$P\left(B\mid A\right)=\dfrac24=\dfrac12$；第一次摸出次品后，盒中余下的 $4$ 个球中正品有 $3$ 个，$P\left(B\mid\overline A\right)=\dfrac34$．\score{2}
+
+  由全概率公式，$P\left(B\right)=P\left(A\right)P\left(B\mid A\right)+P\left(\overline A\right)P\left(B\mid\overline A\right)=\dfrac35\cdot\dfrac12+\dfrac25\cdot\dfrac34$\score{2}
+
+  $=\dfrac3{10}+\dfrac3{10}=\dfrac35$．\score{1}
+  \item 摸出的 $2$ 个球（不计顺序）共有 $\mathrm C_5^2=10$ 种等可能的结果，$X$ 的可能值为 $0$，$1$，$2$．\score{1}
+
+  $P\left(X=0\right)=\dfrac{\mathrm C_3^2}{10}=\dfrac3{10}$，\score{2}
+
+  $P\left(X=1\right)=\dfrac{\mathrm C_2^1\mathrm C_3^1}{10}=\dfrac35$，\score{2}
+
+  $P\left(X=2\right)=\dfrac{\mathrm C_2^2}{10}=\dfrac1{10}$，所以 $X$ 的分布为
+$$
+  \begin{pmatrix}0&1&2\\ \dfrac3{10}&\dfrac35&\dfrac1{10}\end{pmatrix} .
+$$
+\score{1}
+
+  $E\left[X\right]=0\times\dfrac3{10}+1\times\dfrac35+2\times\dfrac1{10}=\dfrac45$．\score{2}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S02-T18；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/08-2024徐汇二模.pdf（第3页，答案第5—6页）；题号：T18；范围：原图重绘，投影方向略作旋转，使点 C 与线段 DO、PE 分开（原图中 C 紧贴 DO）；第（2）问“求直线 PB 与平面 PCE 所成角的正弦值”改为“求……所成角的大小”（按上海高考的设问，答案用反三角函数表示）；其余不变．教学功能：由长度计算得线线垂直，再证线面垂直；建系求线面角．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意圆锥、底面内接正三角形与点 P 的位置．
+\begin{exercise}[2024徐汇二模·T18][0pt][{%
+\begin{tikzpicture}[x=1.1cm,y=1.1cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (O) at (0,0); \coordinate (D) at (0,3.3305); \coordinate (P) at (0,1.3597);
+  \coordinate (A) at (-1.8544,-.2060); \coordinate (E) at (1.8544,.2060);
+  \coordinate (B) at (1.5760,-.3386); \coordinate (C) at (.2783,.5446);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm,domain=9.505:170.495,samples=60] plot ({2*cos(\x)},{.55*sin(\x)});
+  \draw[mmsInk,line width=.6pt,domain=170.495:369.505,samples=90] plot ({2*cos(\x)},{.55*sin(\x)});
+  \draw[mmsInk,line width=.6pt] (-1.9725,.0908)--(D)--(1.9725,.0908) (D)--(A);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (D)--(O) (A)--(E) (A)--(B)--(C)--cycle (B)--(E)--(C)
+    (P)--(A) (P)--(B) (P)--(C) (P)--(E);
+  \foreach \p/\q in {A/below left,B/below,D/above,E/right,O/above left,P/left}{
+    \fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+  \fill[mmsInk] (C) circle[radius=.25mm]; \node[above,xshift=.8pt,inner sep=1.5pt] at (C) {$C$};
+\end{tikzpicture}}]
+\partmarks{6,8}
+如图，$D$ 为圆锥的顶点，$O$ 是圆锥底面的圆心，$AE$ 为圆 $O$ 的直径，且 $AE=AD=4$，$\triangle ABC$ 是底面圆 $O$ 的内接正三角形，$P$ 为线段 $DO$ 上一点，且 $DO=\sqrt6PO$．
+
+\begin{parts}
+\item 证明：$PA\perp$ 平面 $PBC$；\answerspace{12}
+\item 求直线 $PB$ 与平面 $PCE$ 所成角的大小．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问由勾股定理的逆定理得线线垂直，再由线面垂直的判定定理得结论（秋季第十课\enspace 线面垂直与三垂线定理）；第（2）问求平面 $PCE$ 的法向量，线面角的正弦等于方向向量与法向量夹角余弦的绝对值（秋季第十一课\enspace 异面直线所成的角与线面角）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 由题意，$OA=OB=OC=2$，正三角形 $ABC$ 的边长 $AB=BC=CA=2\sqrt3$，$DO=\sqrt{AD^2-OA^2}=2\sqrt3$，$PO=\dfrac{DO}{\sqrt6}=\sqrt2$．\score{2}
+
+  $DO\perp$ 底面，所以 $PA=PB=PC=\sqrt{PO^2+OA^2}=\sqrt6$．在 $\triangle PAB$ 中，$PA^2+PB^2=12=AB^2$，所以 $PA\perp PB$；在 $\triangle PAC$ 中，$PA^2+PC^2=12=AC^2$，所以 $PA\perp PC$．\score{2}
+
+  又 $PB\cap PC=P$，$PB$、$PC\subset$ 平面 $PBC$，所以 $PA\perp$ 平面 $PBC$．\score{2}
+  \item 以 $O$ 为原点，过 $O$ 且与 $OE$ 垂直的底面内直线为 $x$ 轴，$OE$、$OD$ 所在直线分别为 $y$ 轴、$z$ 轴建立空间直角坐标系（如下图），则 $B\left(\sqrt3,1,0\right)$，$C\left(-\sqrt3,1,0\right)$，$E\left(0,2,0\right)$，$P\left(0,0,\sqrt2\right)$．\score{2}
+
+  $\overrightarrow{PC}=\left(-\sqrt3,1,-\sqrt2\right)$，$\overrightarrow{PE}=\left(0,2,-\sqrt2\right)$．设平面 $PCE$ 的法向量 $\overrightarrow n=\left(x,y,z\right)$，由 $\overrightarrow n\cdot\overrightarrow{PC}=-\sqrt3x+y-\sqrt2z=0$，$\overrightarrow n\cdot\overrightarrow{PE}=2y-\sqrt2z=0$，取 $\overrightarrow n=\left(-1,\sqrt3,\sqrt6\right)$．\score{3}
+
+  $\overrightarrow{PB}=\left(\sqrt3,1,-\sqrt2\right)$，设直线 $PB$ 与平面 $PCE$ 所成的角为 $\theta$，则 $\sin\theta=\dfrac{\left\lvert\overrightarrow{PB}\cdot\overrightarrow n\right\rvert}{\left\lvert\overrightarrow{PB}\right\rvert\left\lvert\overrightarrow n\right\rvert}=\dfrac{2\sqrt3}{\sqrt6\cdot\sqrt{10}}=\dfrac{\sqrt5}5$．\score{2}
+
+  由 $\theta\in\left[0,\dfrac{\pi}2\right]$，直线 $PB$ 与平面 $PCE$ 所成角的大小为 $\arcsin\dfrac{\sqrt5}5$．\score{1}
+\end{parts}
+\centerfigure{%
+  \begin{tikzpicture}[x=1.1cm,y=1.1cm,font=\footnotesize,line cap=round,line join=round]
+    \coordinate (O) at (0,0); \coordinate (D) at (0,3.3305); \coordinate (P) at (0,1.3597);
+    \coordinate (A) at (-1.8544,-.2060); \coordinate (E) at (1.8544,.2060);
+    \coordinate (B) at (1.5760,-.3386); \coordinate (C) at (.2783,.5446);
+    \draw[mmsMuted,line width=.4pt,dash pattern=on 1mm off .8mm] (O)--(.7492,-.5099);
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.6mm]}] (.7492,-.5099)--(1.0302,-.7012) node[below,inner sep=1pt] {$x$};
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.6mm]}] (E)--(2.4107,.2678) node[right,inner sep=1pt] {$y$};
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.6mm]}] (D)--(0,3.8) node[above,inner sep=1pt] {$z$};
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm,domain=9.505:170.495,samples=60] plot ({2*cos(\x)},{.55*sin(\x)});
+    \draw[mmsInk,line width=.6pt,domain=170.495:369.505,samples=90] plot ({2*cos(\x)},{.55*sin(\x)});
+    \draw[mmsInk,line width=.6pt] (-1.9725,.0908)--(D)--(1.9725,.0908) (D)--(A);
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (D)--(O) (A)--(E) (A)--(B)--(C)--cycle
+      (P)--(A) (P)--(B);
+    \draw[mmsAccent,line width=.6pt] (P)--(C)--(E)--cycle;
+    \foreach \p/\q in {A/below left,B/below,D/above left,E/above right,O/above left,P/left}{
+      \fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+    \fill[mmsInk] (C) circle[radius=.25mm]; \node[above,xshift=.8pt,inner sep=1.5pt] at (C) {$C$};
+  \end{tikzpicture}}{辅助线与空间直角坐标系}
+\end{solution}
+
+% 题源ID：EVIII-S02-T19；类别：原创；精确路径：—；题号：—；范围：本套原创题之二（徐汇、长宁及共用区 2023—2024 届试卷中“单调区间与切线”的导数题已全部用过，2025 届第 19 题留给讲义）．f(x)=x³−3x²，按上海高考第19题的两问结构（6、8分）：（1）单调区间与“过点”的切线（点在曲线上仍可能有不以它为切点的切线）；（2）过 Q(m,0) 作三条切线，切点个数化为三次方程的根的个数，判别式与非零根．教学功能：区分“在点处”与“过点”的切线，切线条数的参数范围．
+\begin{exercise}
+\partmarks{6,8}
+已知函数 $f\left(x\right)=x^3-3x^2$．
+
+\begin{parts}
+\item 求函数 $y=f\left(x\right)$ 的单调区间，并求曲线 $y=f\left(x\right)$ 过点 $P\left(3,0\right)$ 的切线方程；\answerspace{12}
+\item 若过点 $Q\left(m,0\right)$ 可作曲线 $y=f\left(x\right)$ 的三条切线，求实数 $m$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+“过点”的切线先设切点，写出切线方程后代入已知点，切线条数化为关于切点横坐标的方程的根的个数（秋季第十七课\enspace 切线）；第（2）问提出公因式 $t$ 后，由判别式与“零不是根”两个条件确定二次方程有两个不等的非零实根（秋季第二课\enspace 一元二次方程根的分布）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 定义域为 $\R$，$f'\left(x\right)=3x^2-6x=3x\left(x-2\right)$．当 $x<0$ 或 $x>2$ 时 $f'\left(x\right)>0$；当 $0<x<2$ 时 $f'\left(x\right)<0$．\score{2}
+
+  所以 $y=f\left(x\right)$ 的单调增区间为 $\left(-\infty,0\right]$、$\left[2,+\infty\right)$，单调减区间为 $\left[0,2\right]$．\score{1}
+
+  设切点为 $T\left(t,t^3-3t^2\right)$，切线方程为 $y-\left(t^3-3t^2\right)=\left(3t^2-6t\right)\left(x-t\right)$，即 $y=\left(3t^2-6t\right)x-2t^3+3t^2$．\score{1}
+
+  切线过点 $P\left(3,0\right)$，得 $2t^3-12t^2+18t=0$，即 $2t\left(t-3\right)^2=0$，$t=0$ 或 $t=3$．\score{1}
+
+  $t=0$ 时切线为 $y=0$；$t=3$ 时切线为 $y=9x-27$．所以所求切线方程为 $y=0$ 和 $y=9x-27$．\score{1}
+  \item 由第（1）问的切线方程，切线过点 $Q\left(m,0\right)$ 当且仅当 $0=m\left(3t^2-6t\right)-2t^3+3t^2$，即
+$$
+  t\left(2t^2-\left(3m+3\right)t+6m\right)=0 .
+$$
+\score{2}
+
+  若两个不同的切点 $t_1$、$t_2$ 对应同一条切线，由斜率相等得 $t_1+t_2=2$，由纵截距相等得 $-2\left(t_1^3-t_2^3\right)+3\left(t_1^2-t_2^2\right)=0$，结合 $t_1+t_2=2$ 化为 $t_1t_2=1$，于是 $t_1=t_2=1$，矛盾．所以不同的切点对应不同的切线，过 $Q$ 的切线条数等于上述关于 $t$ 的方程的不同实根个数．\score{2}
+
+  $t=0$ 是一个根，所以过 $Q$ 可作三条切线，当且仅当 $2t^2-\left(3m+3\right)t+6m=0$ 有两个不相等的非零实根．\score{1}
+
+  由 $\Delta=\left(3m+3\right)^2-48m=3\left(3m-1\right)\left(m-3\right)>0$，得 $m<\dfrac13$ 或 $m>3$；\score{2}
+
+  非零根要求 $6m\neq0$，即 $m\neq0$．所以 $m$ 的取值范围是 $\left(-\infty,0\right)\cup\left(0,\dfrac13\right)\cup\left(3,+\infty\right)$．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S02-T20；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/166-2024浦东一模.pdf（第4页，答案第5页，只有结果）；题号：T20；范围：原第（2）问（数量积的范围，6分）与第（3）问（存在性，8分）对调，分值随之为6、8分，使数量积与判别式的隐含范围作为第（3）问；存在性一问“是否存在……？”改为“判断是否存在……”，句末问号改为分号；文字其余不变．徐汇、长宁及共用区 2023—2024 届未用的双曲线第20题只有 2024徐汇一模·T20（垂直条件，留给第五套），故用浦东卷．教学功能：渐近线距离之积为定值与基本不等式判断存在性；由直线与双曲线右支交于两点得斜率的隐含范围，再求数量积的范围（第二课专题）．
+\begin{exercise}[2024浦东一模·T20]
+\partmarks{4,6,8}
+已知双曲线 $C:x^2-\dfrac{y^2}3=1$ 的左、右焦点分别为 $F_1$、$F_2$，$P$ 为双曲线右支上一点．
+
+\begin{parts}
+\item 求双曲线 $C$ 的离心率；\answerspace{8}
+\item 过点 $P$ 分别作双曲线 $C$ 两条渐近线的垂线，垂足分别为 $M$、$N$ 两点．判断是否存在点 $P$，使得 $\left\lvert PM\right\rvert+\left\lvert PN\right\rvert=\sqrt2$，若存在，求出点 $P$ 的坐标，若不存在，说明理由；\answerspace{12}
+\item 设过点 $P$ 和 $F_2$ 的直线 $l$ 与双曲线 $C$ 的右支有另一交点为 $Q$，求 $\overrightarrow{OP}\cdot\overrightarrow{OQ}$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（2）问双曲线上的点到两条渐近线的距离之积为定值 $\dfrac{a^2b^2}{c^2}$，和的最小值由基本不等式得到（秋季第八课\enspace 双曲线的渐近线；秋季第二课\enspace 基本不等式求最值）；第（3）问“与右支交于两点”除判别式外还要求两根同正，由此得 $k^2>3$，再设而不求表示数量积（秋季第九课\enspace 公共点的个数；设而不求与向量条件）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 由 $a^2=1$，$b^2=3$，得 $a=1$，$c=\sqrt{a^2+b^2}=2$，\score{2}
+
+  离心率 $e=\dfrac ca=2$．\score{2}
+  \item 设 $P\left(x_0,y_0\right)$，则 $3x_0^2-y_0^2=3$．两条渐近线为 $\sqrt3x-y=0$ 与 $\sqrt3x+y=0$．\score{1}
+
+  $\left\lvert PM\right\rvert=\dfrac{\left\lvert\sqrt3x_0-y_0\right\rvert}2$，$\left\lvert PN\right\rvert=\dfrac{\left\lvert\sqrt3x_0+y_0\right\rvert}2$，\score{1}
+
+  所以 $\left\lvert PM\right\rvert\cdot\left\lvert PN\right\rvert=\dfrac{\left\lvert3x_0^2-y_0^2\right\rvert}4=\dfrac34$．\score{2}
+
+  于是 $\left\lvert PM\right\rvert+\left\lvert PN\right\rvert\geq2\sqrt{\left\lvert PM\right\rvert\cdot\left\lvert PN\right\rvert}=\sqrt3>\sqrt2$，所以不存在点 $P$ 使 $\left\lvert PM\right\rvert+\left\lvert PN\right\rvert=\sqrt2$．\score{2}
+  \item $F_2\left(2,0\right)$．当 $l$ 的斜率不存在时，$l:x=2$，$P$、$Q$ 为 $\left(2,3\right)$、$\left(2,-3\right)$，$\overrightarrow{OP}\cdot\overrightarrow{OQ}=4-9=-5$．\score{1}
+
+  当 $l$ 的斜率存在时，设 $l:y=k\left(x-2\right)$，$P\left(x_1,y_1\right)$，$Q\left(x_2,y_2\right)$．代入 $3x^2-y^2=3$，得 $\left(3-k^2\right)x^2+4k^2x-4k^2-3=0$．\score{1}
+
+  $l$ 与右支有两个交点，当且仅当 $3-k^2\neq0$，$\Delta=16k^4+4\left(3-k^2\right)\left(4k^2+3\right)=36\left(k^2+1\right)>0$，且 $x_1+x_2=\dfrac{4k^2}{k^2-3}>0$，$x_1x_2=\dfrac{4k^2+3}{k^2-3}>0$，即 $k^2>3$．\score{2}
+
+  由韦达定理，
+$$
+\begin{aligned}
+\overrightarrow{OP}\cdot\overrightarrow{OQ}&=x_1x_2+k^2\left(x_1-2\right)\left(x_2-2\right)\\
+&=\left(1+k^2\right)x_1x_2-2k^2\left(x_1+x_2\right)+4k^2\\
+&=\dfrac{\left(1+k^2\right)\left(4k^2+3\right)-8k^4+4k^2\left(k^2-3\right)}{k^2-3}\\
+&=\dfrac{3-5k^2}{k^2-3}=-5-\dfrac{12}{k^2-3} .
+\end{aligned}
+$$
+\score{2}
+
+  由 $k^2>3$，得 $-\dfrac{12}{k^2-3}<0$，此时 $\overrightarrow{OP}\cdot\overrightarrow{OQ}\in\left(-\infty,-5\right)$，且可取遍该区间．结合斜率不存在时的值 $-5$，$\overrightarrow{OP}\cdot\overrightarrow{OQ}$ 的取值范围是 $\left(-\infty,-5\right]$．\score{2}
+\end{parts}
+\end{solution}
+
+\answertable

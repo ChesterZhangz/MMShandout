@@ -1,0 +1,879 @@
+% 第十二课 空间思维与解析几何（MMS1）
+% 一份源码同时生成学生版与教师版；题源清单见 Lessons/Lesson12/SOURCES.md，验算见 checks/verify_mms1.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+
+\maketitle
+
+\section{圆锥曲线的空间来源}
+
+过定点 $S$ 且与过 $S$ 的定直线 $l$ 所成的角为定值 $\alpha$（$0<\alpha<\dfrac\pi2$）的全体直线构成以 $S$ 为顶点、$l$ 为轴的\term{圆锥面}，$\alpha$ 称为\term{半顶角}，圆锥面被顶点分为两叶．到定直线 $l$ 的距离为定值 $r$ 的点构成以 $l$ 为轴、$r$ 为半径的\term{圆柱面}．
+
+\figurepair{\FigLxiiSectionTypes}{截面与轴所成的角 $\beta$ 与半顶角 $\alpha$ 决定截线的类型}{\FigLxiiCylinderSection}{截圆柱面：$b=r$，$a=r/\sin\beta$}
+
+\begin{conclusion}[平面截圆锥面与圆柱面]\label{l12:sec}
+\begin{points}
+\item 平面 $\sigma$ 不过圆锥面的顶点，$\sigma$ 与轴所成的角为 $\beta$．$\beta=\dfrac\pi2$ 时截线是圆；$\alpha<\beta<\dfrac\pi2$ 时是椭圆；$\beta=\alpha$ 时是抛物线；$0\leq\beta<\alpha$ 时是双曲线，两叶各截得一支．截线的离心率
+$$e=\frac{\cos\beta}{\cos\alpha} .$$
+\item 与圆锥面相切于一个圆、且与 $\sigma$ 相切的球称为\term{丹德林球}，它与 $\sigma$ 的切点是截线的焦点，它与圆锥面的切点圆所在平面与 $\sigma$ 的交线是相应的准线．
+\item 平面 $\sigma$ 与半径为 $r$ 的圆柱面的轴所成的角为 $\beta$（$0<\beta<\dfrac\pi2$）时，截线是椭圆，中心为轴与 $\sigma$ 的交点，$b=r$，$a=\dfrac r{\sin\beta}$，$e=\cos\beta$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+以 $\alpha<\beta<\dfrac\pi2$ 的情形说明．
+
+在圆锥面的一叶内作两个球，都与圆锥面相切，且与 $\sigma$ 分别相切于 $F_1$、$F_2$；两球与圆锥面的切点圆分别在平面 $\pi_1$、$\pi_2$ 内，$\pi_1$、$\pi_2$ 都垂直于轴．
+
+焦点．
+
+设 $P$ 为截线上任一点，母线 $SP$ 与两个切点圆分别交于 $K_1$、$K_2$．
+
+$PF_1$、$PK_1$ 是从 $P$ 引同一个球的两条切线段，由切线长定理，$PF_1=PK_1$；同样 $PF_2=PK_2$．
+
+于是
+$$PF_1+PF_2=PK_1+PK_2=K_1K_2 .$$
+$K_1K_2$ 是两个平行平面 $\pi_1$、$\pi_2$ 之间的母线段，长度与 $P$ 无关，由椭圆的定义，截线是以 $F_1$、$F_2$ 为焦点的椭圆．
+
+准线．
+
+设 $\pi_1$ 与 $\sigma$ 的交线为 $l_1$，$P$ 到 $\pi_1$ 的距离为 $h$，母线与轴所成的角为 $\alpha$，故 $PK_1=\dfrac h{\cos\alpha}$．
+
+在 $\sigma$ 内作 $PD\perp l_1$ 于 $D$．
+
+过轴且垂直于 $\sigma$ 的平面 $\tau$ 与 $\pi_1$、$\sigma$ 都垂直，两个相交平面都垂直于第三个平面时交线垂直于第三个平面，故 $l_1\perp\tau$，$PD$ 平行于 $\sigma$ 与 $\tau$ 的交线，与轴所成的角为 $\beta$，$PD=\dfrac h{\cos\beta}$．
+
+所以
+$$\frac{PF_1}{PD}=\frac{PK_1}{PD}=\frac{\cos\beta}{\cos\alpha} ,$$
+由圆锥曲线的统一定义，$l_1$ 是与焦点 $F_1$ 相应的准线，$e=\dfrac{\cos\beta}{\cos\alpha}$．
+
+$\beta=\alpha$ 时只能作一个这样的球，$\beta<\alpha$ 时两个球分别在两叶内，相同的推理给出 $\dfrac{PF_1}{PD}=\dfrac{\cos\beta}{\cos\alpha}$．
+
+圆柱面对应 $\alpha=0$，得 $e=\cos\beta$；在过轴且垂直于 $\sigma$ 的平面内，长轴端点到轴的距离为 $r$，得 $a=\dfrac r{\sin\beta}$；短轴垂直于这个平面，$b=r$．
+
+\figurepair{\FigLxiiDandelinSpace}{两球的切点是焦点：$PF_1+PF_2=K_1K_2$}{\FigLxiiDandelinAxial}{轴截面：$PF_1=PK_1=\dfrac h{\cos\alpha}$，$PD=\dfrac h{\cos\beta}$}
+\end{derivation}
+
+\begin{explanation}
+截线的类型与离心率只由 $\alpha$、$\beta$ 决定，与截面的位置无关；长轴的长与截面的位置有关，须在过轴且垂直于截面的平面内求：截面的交线与两条母线的交点是长轴端点，由正弦定理或坐标求长轴．
+
+短轴：过长轴中点 $Q$ 作垂直于轴的平面，截得的圆与截面的公共弦是短轴，设该圆在上述平面内的直径为 $K_1K_2$，由相交弦定理，$b^2=QK_1\cdot QK_2$；由此求出的 $a$、$b$ 可用来检验离心率公式的结果．
+
+影子问题中，与球相切的光线构成圆锥面（点光源）或圆柱面（平行光），地面是截面，球是丹德林球：点光源到球心的距离为 $d$、球的半径为 $r$ 时，半顶角满足 $\sin\alpha=\dfrac rd$；有一条母线垂直于地面时 $\beta=\dfrac\pi2-\alpha$，$e=\tan\alpha$．
+\end{explanation}
+
+\begin{attention}
+$\beta$ 是截面与轴所成的角，截面与底面所成的角为 $\dfrac\pi2-\beta$．
+
+截线为椭圆时，中心一般不在轴上，焦点也不是截面与轴的交点．
+
+球与地面的切点是影子边界的一个焦点，不是影子的中心；由切点到长轴较近端点的距离得 $a-c$．
+\end{attention}
+
+\importance{3}
+% 题源ID：L12-MMS1-E01；类别：原创；精确路径：—；题号：—；范围：由半顶角与截面所成的角求截线的离心率、长轴与焦距，比较丹德林球公式与轴截面计算．
+\begin{example}[][75mm]
+以 $S$ 为顶点、直线 $SO$ 为轴的圆锥面的半顶角为 $\dfrac\pi6$．平面 $\sigma$ 与直线 $SO$ 所成的角为 $\dfrac\pi4$，与射线 $SO$ 交于点 $M$，$SM=2$，$\sigma$ 截此圆锥面所得的曲线为椭圆 $\Gamma$．
+\begin{parts}
+\item 求 $\Gamma$ 的离心率；
+\item 求 $\Gamma$ 的长轴长与焦距．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（1）特征：已知半顶角 $\alpha=\frac\pi6$ 与截面和轴所成的角 $\beta=\frac\pi4$}{$\beta>\alpha$，截线为椭圆，由离心率公式 $e=\frac{\cos\beta}{\cos\alpha}$ 直接写出．}
+
+\cue{（2）特征：长轴端点是 $\sigma$ 与两条母线的交点}{在过轴且垂直于 $\sigma$ 的平面内解 $\triangle SMV_1$、$\triangle SMV_2$（正弦定理），或建立平面直角坐标系求 $V_1$、$V_2$；短轴由过中点 $Q$ 的圆截面与相交弦定理求出，可检验第（1）问．}
+\end{thinkmap}
+
+\begin{solution}
+取过 $SO$ 且垂直于 $\sigma$ 的平面，它截圆锥面得到两条母线，$\sigma$ 与它的交线交两条母线于 $V_1$、$V_2$，$V_1V_2$ 是 $\Gamma$ 的长轴．
+
+\centerfigure{\FigLxiiConeAxialEx}{过轴且垂直于 $\sigma$ 的截面：长轴 $V_1V_2$，过中点 $Q$ 的圆截面直径 $K_1K_2$}
+\begin{parts}
+\item 由\mbox{结论~\ref{l12:sec}（1）}，$\alpha=\dfrac\pi6$，$\beta=\dfrac\pi4$，
+$$e=\frac{\cos\frac\pi4}{\cos\frac\pi6}=\frac{\sqrt6}3 .$$
+
+\result{所以 $\Gamma$ 的离心率为 $\dfrac{\sqrt6}3$．}
+
+\item \method{解法一（正弦定理）}在 $\triangle SMV_1$ 中，$\angle MSV_1=\dfrac\pi6$，$\angle SMV_1=\dfrac\pi4$，$\angle SV_1M=\dfrac{7\pi}{12}$，由正弦定理，
+$$MV_1=\frac{SM\sin\frac\pi6}{\sin\frac{7\pi}{12}}=\frac1{\sin\frac{5\pi}{12}}=\sqrt6-\sqrt2 .$$
+
+在 $\triangle SMV_2$ 中，$\angle MSV_2=\dfrac\pi6$，$\angle SMV_2=\dfrac{3\pi}4$，$\angle SV_2M=\dfrac\pi{12}$，由正弦定理，$MV_2=\dfrac1{\sin\frac\pi{12}}=\sqrt6+\sqrt2$．
+
+所以长轴长 $2a=MV_1+MV_2=2\sqrt6$．
+
+由（1），$c=ae=\sqrt6\cdot\dfrac{\sqrt6}3=2$．
+
+\result{所以 $\Gamma$ 的长轴长为 $2\sqrt6$，焦距为 $4$．}
+
+\method{解法二（坐标法）}在这个平面内，以 $S$ 为原点、射线 $SO$ 的反方向为 $y$ 轴正方向建立平面直角坐标系．
+
+两条母线为 $y=-\sqrt3\left\lvert x\right\rvert$，$M\left(0,-2\right)$，交线为 $y=x-2$，解得
+$$V_1\left(\sqrt3-1,\sqrt3-3\right),\qquad V_2\left(-\sqrt3-1,-\sqrt3-3\right),$$
+$2a=\left\lvert V_1V_2\right\rvert=2\sqrt6$，长轴中点 $Q\left(-1,-3\right)$．
+
+过 $Q$ 作垂直于轴的平面，截圆锥面得到圆，它在这个平面内的直径为 $K_1K_2$，$K_1\left(\sqrt3,-3\right)$，$K_2\left(-\sqrt3,-3\right)$．
+
+该圆与 $\sigma$ 的公共弦过 $Q$ 且垂直于 $K_1K_2$，是 $\Gamma$ 的短轴，由相交弦定理，
+$$b^2=QK_1\cdot QK_2=\left(\sqrt3+1\right)\left(\sqrt3-1\right)=2 .$$
+
+所以 $c^2=a^2-b^2=4$，$e=\dfrac ca=\dfrac{\sqrt6}3$，与（1）一致．
+
+\result{所以 $\Gamma$ 的长轴长为 $2\sqrt6$，焦距为 $4$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（2）问的解法一用离心率公式与正弦定理，计算量小；解法二在轴截面内求出 $a$、$b$，不依赖离心率公式，可用于检验第（1）问．
+
+中心 $Q\left(-1,-3\right)$ 不在轴上，截面与轴的交点 $M$ 也不是焦点．
+\end{remark}
+
+\importance{2}
+% 题源ID：L12-MMS1-E02；类别：改编（来源不是可核实题号的考试卷，学生版不显示标签）；精确路径：https://www.jyeoo.com/shiti/a18e7110-8154-159b-502d-9a256d7dce35（菁优网试题页，标注出处：2023—2024学年江苏省无锡一中高二（上）质检数学试卷）；题号：页面未标注；范围：保留“半径为 2 的球、PA1 垂直于桌面且与球相切”，PA1 由 5 改为 6，设问由“椭圆的焦距（选择题）”改为“离心率（填空题）”，题面重新表述．
+\begin{example}[][36mm]
+一个半径为 $2$ 的球放在水平桌面上，桌面上方有一个点光源 $P$，球在桌面上的影子（含边界）是椭圆及其内部，$A_1A_2$ 是该椭圆的长轴．若 $PA_1$ 垂直于桌面且与球相切，$PA_1=6$，则该椭圆的离心率为\blank{$\dfrac12$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：光线与球相切，球与桌面相切于 $T$}{与球相切的光线构成圆锥面，球是丹德林球，$T$ 是影子边界的一个焦点，$a-c=A_1T$．}
+
+\cue{特征：母线 $PA_1$ 垂直于桌面}{过 $PA_1$ 与球心的轴截面是直角三角形 $PA_1A_2$，球的大圆是它的内切圆，$A_1A_2$ 是长轴．}
+
+\map{\goal{求 $e$}\from\paths{\ok{切线长定理与勾股定理：$2a=8$，$c=a-A_1T=2$（解法一）}\\\ok{离心率公式：$\beta=\frac\pi2-\alpha$，$e=\tan\alpha$（解法二）}\\\no{建系求影子的方程}{须写出圆锥面的方程，计算量大}}}
+\end{thinkmap}
+
+\begin{solution}
+与球相切的光线构成以 $P$ 为顶点的圆锥面，影子的边界是它与桌面的交线．
+
+球与圆锥面相切于一个圆，又与桌面相切于点 $T$，由\mbox{结论~\ref{l12:sec}（2）}，$T$ 是椭圆的一个焦点．
+
+$PA_1$ 垂直于桌面，由平面与平面垂直的判定定理，过 $PA_1$ 与球心 $O_1$ 的平面垂直于桌面，它含圆锥面的轴 $PO_1$，与圆锥面交于母线 $PA_1$、$PA_2$，$A_1A_2$ 是长轴，$T$ 在 $A_1A_2$ 上．
+
+\method{解法一（切线长定理）}在这个平面内，球的大圆是直角三角形 $PA_1A_2$ 的内切圆，与 $PA_1$、$PA_2$ 分别切于 $G$、$E$．
+
+四边形 $A_1GO_1T$ 是正方形，$A_1G=A_1T=2$，由切线长定理，$PE=PG=4$．
+
+设 $A_2E=A_2T=t$，由勾股定理，
+$$6^2+\left(2+t\right)^2=\left(4+t\right)^2 ,$$
+得 $t=6$，$2a=A_1A_2=8$．
+
+$T$ 是焦点，$a-c=A_1T=2$，$c=2$．
+
+\result{所以该椭圆的离心率为 $\dfrac12$．}
+
+\method{解法二（离心率公式）}设圆锥面的半顶角为 $\alpha$．
+
+$PO_1=\sqrt{PG^2+O_1G^2}=2\sqrt5$，$\sin\alpha=\dfrac{O_1G}{PO_1}=\dfrac{\sqrt5}5$．
+
+母线 $PA_1$ 垂直于桌面，轴与 $PA_1$ 所成的角为 $\alpha$，故轴与桌面所成的角 $\beta=\dfrac\pi2-\alpha$．
+
+由\mbox{结论~\ref{l12:sec}（1）}，
+$$e=\frac{\cos\beta}{\cos\alpha}=\tan\alpha=\frac12 .$$
+
+\result{所以该椭圆的离心率为 $\dfrac12$．}
+
+\figurepair{\FigLxiiLampAxial}{内切圆的切点 $T$ 是焦点}{\FigLxiiLampTop}{影子：$a=4$，$c=2$，$b=2\sqrt3$}
+\end{solution}
+
+\begin{remark}
+一条母线垂直于桌面时，$e=\tan\alpha=\dfrac{r}{PG}$．
+\end{remark}
+
+\section{立体图形中的动点轨迹}
+
+空间中，到定点的距离为定值的点构成球面；到两定点距离相等的点构成连接两点的线段的\term{垂直平分面}；到三个不共线的点距离相等的点构成一条直线，它过三点所在圆的圆心且垂直于三点所在的平面．动点限定在某个平面或某条线段上时，轨迹是相应曲面与它的交集．
+
+\begin{conclusion}[空间条件化为平面条件]\label{l12:plane}
+设动点 $P$ 在平面 $\alpha$ 内．
+\begin{points}
+\item 直线 $l\perp\alpha$ 于点 $O$ 时，$P$ 到 $l$ 的距离为 $\left\lvert PO\right\rvert$；平面 $\beta\perp\alpha$、交线为 $m$ 时，$P$ 到 $\beta$ 的距离等于 $P$ 到 $m$ 的距离；点 $Q$ 到 $\alpha$ 的距离为 $h$、射影为 $Q'$ 时，$\left\lvert PQ\right\rvert^2=\left\lvert PQ'\right\rvert^2+h^2$．
+\item 球心到 $\alpha$ 的距离为 $d$、球的半径为 $R$（$d<R$）时，$\alpha$ 截球面得到以球心的射影为圆心、$\sqrt{R^2-d^2}$ 为半径的圆；球面上的点到 $\alpha$ 的距离的最大值为 $d+R$．
+\item 到两定点 $F_1$、$F_2$ 的距离之和为 $2a$（$2a>\left\lvert F_1F_2\right\rvert$）的点、到定点 $F$ 与到定平面 $\pi$（$F\notin\pi$）的距离相等的点、到 $F_1$、$F_2$ 的距离之比为 $\lambda$（$\lambda>0$，$\lambda\neq1$）的点，分别构成以直线 $F_1F_2$ 为轴的\term{旋转椭球面}、以过 $F$ 且垂直于 $\pi$ 的直线为轴的\term{旋转抛物面}、球心在直线 $F_1F_2$ 上的球面（\term{阿波罗尼斯球面}）；它们与过轴的平面的交线分别是椭圆、抛物线、圆．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\begin{points}
+\item 由直线与平面垂直的定义，$l\perp PO$，$PO$ 是 $P$ 到 $l$ 的垂线段．
+
+在 $\alpha$ 内作 $PH\perp m$，垂足为 $H$，由平面与平面垂直的性质定理，$PH\perp\beta$．
+
+$QQ'\perp\alpha$，由勾股定理得第三式．
+\item 设球心为 $O_1$，射影为 $O_1'$．
+
+$P$ 在球面上且在 $\alpha$ 内时，由（1），$\left\lvert PO_1'\right\rvert^2=R^2-d^2$．
+
+球面上的点 $P$ 到 $\alpha$ 的距离不超过 $\left\lvert PO_1\right\rvert+d=R+d$，等号在 $P$ 为直线 $O_1O_1'$ 与球面的、离 $\alpha$ 较远的交点时成立．
+\item 绕轴旋转不改变到 $F_1$、$F_2$、$F$ 与到 $\pi$ 的距离，故曲面是旋转面，过轴的截线由椭圆、抛物线的定义与阿波罗尼斯圆得到．
+
+取 $F_1\left(-c,0,0\right)$、$F_2\left(c,0,0\right)$，$\left\lvert PF_1\right\rvert^2=\lambda^2\left\lvert PF_2\right\rvert^2$ 化为 $\left(1-\lambda^2\right)\left(x^2+y^2+z^2\right)+2c\left(1+\lambda^2\right)x+\left(1-\lambda^2\right)c^2=0$，是球面．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+求面内动点的轨迹，先由线面垂直、面面垂直将条件化为 $\alpha$ 内的距离，或判断动点所在的曲面（球面、旋转椭球面、旋转抛物面、阿波罗尼斯球面），再与 $\alpha$ 求交；由圆锥曲线的定义判断轨迹类型，或在 $\alpha$ 内建立平面直角坐标系求方程．
+
+所得曲线须按动点所在的面（含边界）截取并求出端点；计数或求长度时按面、棱逐一处理，公共棱与顶点不重复计数．
+
+动点在空间中运动而所求为体积或距离的最值时，先判断动点所在的曲面，最值化为曲面上的点到定平面的距离的最值（2025普陀二模·T11：阿波罗尼斯球面上的点到平面 $A_1B_1D_1$ 的距离的最大值为 $d+R$）．
+\end{explanation}
+
+\begin{attention}
+动点在线段上时，距离之和一类的量可能在线段内部取得最小值，只比较端点处的值会漏解．
+
+表面上的点可能同时属于两个面，计数时检查顶点与棱．
+\end{attention}
+
+\importance{2}
+% 题源ID：L12-MMS1-E03；类别：改编；精确路径：素材/2021一模/114-2021嘉定一模.pdf；题号：T16；范围：原题为选择题，四个选项均与正确答案不符（原参考答案 B，即 [4,2+2√3]，未考虑棱 AD、AA1、A1D1、DD1 内部的最小值 2√(4+2√2)），改为填空题，条件不变．
+\begin{example}[2021嘉定一模·T16][45mm][\FigLxiiCube]
+如图，在棱长为 $2$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，点 $P$ 是该正方体棱上一点．若满足 $\left\lvert PB\right\rvert+\left\lvert PC_1\right\rvert=m$（$m>0$）的点 $P$ 恰有 $4$ 个，则 $m$ 的取值范围是\blank[7em]{$\left[4,2\sqrt{4+2\sqrt2}\,\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $f\left(P\right)=\left\lvert PB\right\rvert+\left\lvert PC_1\right\rvert$ 定义在十二条棱上，所求是 $f\left(P\right)=m$ 恰有 $4$ 个解的 $m$，须知道 $f$ 在每条棱上的取值情况．
+\xtry 求出八个顶点处的值，按 $f$ 在每条棱上单调、由端点值计数，得 $\left[4,2+2\sqrt3\right]$．
+\xstuck 棱 $AD$ 上 $f\left(A\right)=2+2\sqrt3$，$f\left(D\right)=4\sqrt2$，而中点处 $f=\sqrt5+3<2+2\sqrt3$，$f$ 在 $AD$ 上不单调，只比较端点会漏掉内部的最小值．
+\xturn $AD$ 上的两个根式之和是折线的长：将直角三角形 $PAB$、$PDC_1$ 绕 $AD$ 展开到同一平面，最小值为两点间的距离；求导则须解含两个根式的方程．
+\xpath \map{\casesplit{棱与 $B$、$C_1$ 的位置}{\when{过 $B$ 或 $C_1$ 的六条棱}{$f$ 严格增}\\\when{$CD$、$A_1B_1$}{$f=2\sqrt{4+s^2}$ 严格增，取遍 $\left[4,4\sqrt2\right]$}\\\when{$AD$ 等四条棱}{$f_{\min}=\left\lvert B'C_1'\right\rvert=2\sqrt{4+2\sqrt2}$，记为 $m_0$}}}
+\xcheck $4<m_0<2+2\sqrt3$；$4\leq m<m_0$ 时恰有 $4$ 个点，$m=m_0$ 时 $AD$ 等四条棱上出现新的解，至少 $6$ 个．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由\mbox{结论~\ref{l12:plane}（3）}，满足条件的点在以 $B$、$C_1$ 为焦点的旋转椭球面上，问题化为椭球面与十二条棱的交点个数．
+
+记 $f\left(P\right)=\left\lvert PB\right\rvert+\left\lvert PC_1\right\rvert$，顶点处的值：$f\left(B\right)=f\left(C_1\right)=2\sqrt2$，$f\left(C\right)=f\left(B_1\right)=4$，$f\left(A\right)=f\left(D_1\right)=2+2\sqrt3$，$f\left(D\right)=f\left(A_1\right)=4\sqrt2$．
+
+平面 $A_1B_1CD$ 是线段 $BC_1$ 的垂直平分面，也是正方体的对称面，关于它的对称交换 $B$ 与 $C_1$，保持 $f$ 不变．
+
+按棱分三类．
+\begin{labelled}
+\item[（i）]以 $B$ 或 $C_1$ 为端点的六条棱．
+
+设 $P_1$、$P_2$ 在以 $B$ 为端点的棱上，$\left\lvert BP_1\right\rvert<\left\lvert BP_2\right\rvert$，则 $\left\lvert P_2B\right\rvert=\left\lvert P_1B\right\rvert+\left\lvert P_1P_2\right\rvert$，$C_1$ 不在该棱所在直线上，由三角形两边之差小于第三边，$\left\lvert P_2C_1\right\rvert>\left\lvert P_1C_1\right\rvert-\left\lvert P_1P_2\right\rvert$，故 $f\left(P_2\right)>f\left(P_1\right)$．
+
+所以 $P$ 从 $B$ 出发时 $f$ 严格增；由对称性，$P$ 从 $C_1$ 出发时 $f$ 也严格增．
+
+在 $BA$、$C_1D_1$ 上 $f$ 取遍 $\left[2\sqrt2,2+2\sqrt3\right]$，在其余四条棱上取遍 $\left[2\sqrt2,4\right]$，每个值只取一次．
+\item[（ii）]棱 $CD$、$A_1B_1$．
+
+$P\in CD$，$CP=s$，由 $BC\perp CD$，$CC_1\perp CD$ 及勾股定理，$f=2\sqrt{4+s^2}$，在 $\left[0,2\right]$ 上严格增，取遍 $\left[4,4\sqrt2\right]$；由对称性，$A_1B_1$ 上相同．
+\item[（iii）]棱 $AD$、$AA_1$、$A_1D_1$、$DD_1$．
+
+$P\in AD$，$AP=s$．
+
+由 $AB\perp AD$，$AD\perp$ 平面 $CDD_1C_1$ 得 $AD\perp DC_1$，由勾股定理，
+$$f=\sqrt{4+s^2}+\sqrt{\left(2-s\right)^2+8} .$$
+将直角三角形 $PAB$、$PDC_1$ 绕 $AD$ 旋转到同一平面内、位于 $AD$ 两侧，$B$、$C_1$ 的位置记为 $B'$、$C_1'$，则
+$$f=\left\lvert PB'\right\rvert+\left\lvert PC_1'\right\rvert\geq\left\lvert B'C_1'\right\rvert=\sqrt{2^2+\left(2+2\sqrt2\right)^2}=2\sqrt{4+2\sqrt2} ,$$
+等号在 $P$ 为 $B'C_1'$ 与 $AD$ 的交点 $P_0$ 时成立．
+
+关于平面 $ABC_1D_1$ 的对称保持 $B$、$C_1$ 不动，交换 $AD$ 与 $AA_1$，结合关于平面 $A_1B_1CD$ 的对称，其余三条棱上 $f$ 的变化与 $AD$ 上相同．
+\end{labelled}
+
+\centerfigure{\FigLxiiEdgeUnfold}{$AD$ 上 $\left\lvert PB\right\rvert+\left\lvert PC_1\right\rvert$ 的最小值为 $\left\lvert B'C_1'\right\rvert$}
+
+记 $m_0=2\sqrt{4+2\sqrt2}$，$m_0^2=16+8\sqrt2<16+8\sqrt3=\left(2+2\sqrt3\right)^2$，故 $4<m_0<2+2\sqrt3<4\sqrt2$．
+
+按 $m$ 计数：
+\begin{branches}
+\item[$m\leq2\sqrt2$ 时：]至多 $2$ 个点．
+\item[$2\sqrt2<m<4$ 时：]（i）中六条棱上各有一个点，共 $6$ 个．
+\item[$m=4$ 时：]$BA$、$C_1D_1$ 上各一个点，再加 $C$、$B_1$，共 $4$ 个．
+\item[$4<m<m_0$ 时：]$BA$、$C_1D_1$、$CD$、$A_1B_1$ 上各一个内点，（iii）中的棱上没有点，共 $4$ 个．
+\item[$m_0\leq m<4\sqrt2$ 时：]（iii）中每条棱上 $f$ 在 $P_0$ 处不大于 $m$，在 $D$（或 $A_1$）处等于 $4\sqrt2>m$，由零点存在定理，每条棱在二者之间有一个内点，连同 $CD$、$A_1B_1$ 上的内点，至少 $6$ 个．
+\item[$m=4\sqrt2$ 时：]只有 $D$、$A_1$．
+\item[$m>4\sqrt2$ 时：]没有点．
+\end{branches}
+
+\result{所以 $m$ 的取值范围是 $\left[4,2\sqrt{4+2\sqrt2}\,\right)$．}
+\end{solution}
+
+\begin{remark}
+（iii）中 $f$ 在棱的内部取得最小值 $m_0$，小于两个端点处的值；只比较顶点处的值会误得 $\left[4,2+2\sqrt3\right]$．
+
+展开到同一平面后，满足 $f=m$ 的点在以 $B'$、$C_1'$ 为焦点的椭圆上，直线与椭圆至多有两个公共点，这与旋转椭球面的观点一致．
+\end{remark}
+
+\importance{3}
+% 题源ID：L12-MMS1-E04；类别：原题；精确路径：素材/2024一模/156-2024闵行一模.pdf；题号：T12；范围：保留原题与题图，仅统一符号和排版．
+\begin{example}[2024闵行一模·T12][45mm][\FigLxiiCube]
+已知点 $P$ 在正方体 $ABCD$-$A_1B_1C_1D_1$ 的表面上，$P$ 到三个平面 $ABCD$、$ADD_1A_1$、$ABB_1A_1$ 中的两个平面的距离相等，且 $P$ 到剩下一个平面的距离与 $P$ 到此正方体的中心的距离相等，则满足条件的点 $P$ 的个数为\blank{$6$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $P$ 在表面上，“两个距离相等”有三种选法，到其余一个平面的距离等于 $\left\lvert PO\right\rvert$；所求是点的个数．
+\xtry 建立空间直角坐标系，按 $P$ 所在的六个面与三种选法逐一列方程求解．
+\xstuck 共 $18$ 种组合，每种都要解方程、检验范围，且不同组合可能得到同一点，计数难以完整．
+\xturn 绕直线 $AC_1$ 旋转 $\frac{2\pi}3$ 轮换三个平面，只须讨论一种选法；$x=y$ 的点构成对角面 $AA_1C_1C$，面内到底面的距离等于到 $AC$ 的距离，条件化为抛物线的定义．
+\xpath $x=y$\so{}$P$ 在对角面 $AA_1C_1C$ 内\so{}$P$ 在以 $O$ 为焦点、$AC$ 为准线的抛物线上\so{}求抛物线与矩形 $AA_1C_1C$ 的边界的交点．
+\xcheck 抛物线上 $\frac12\leq Y\leq\frac32$，与 $AC$、$A_1C_1$ 不相交，交 $AA_1$、$CC_1$ 各一点；三种选法所得的点位于不同的棱上，共 $6$ 个．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+点的个数与棱长无关，设棱长为 $2$，中心为 $O$．
+
+先讨论 $P$ 到平面 $ADD_1A_1$、$ABB_1A_1$ 的距离相等，且到平面 $ABCD$ 的距离等于 $\left\lvert PO\right\rvert$ 的情形．
+
+\method{解法一（坐标法）}以 $A$ 为原点，$AB$、$AD$、$AA_1$ 所在直线分别为 $x$、$y$、$z$ 轴（三条棱两两垂直）建立空间直角坐标系．
+
+正方体内的点 $P\left(x,y,z\right)$ 到三个平面的距离分别为 $z$、$x$、$y$．
+
+条件为 $x=y=t$，且
+$$z^2=\left(t-1\right)^2+\left(t-1\right)^2+\left(z-1\right)^2 ,$$
+即 $z=\left(t-1\right)^2+\dfrac12$，$0\leq t\leq2$，故 $\dfrac12\leq z\leq\dfrac32$．
+
+$P$ 在表面上，三个坐标中至少有一个为 $0$ 或 $2$．
+
+$z\in\left[\dfrac12,\dfrac32\right]$，故 $t=0$ 或 $t=2$，得 $P\left(0,0,\dfrac32\right)$、$P\left(2,2,\dfrac32\right)$．
+
+绕直线 $AC_1$ 旋转 $\dfrac{2\pi}3$ 将正方体变为自身，保持 $O$ 不动，且依次轮换平面 $ABCD$、$ADD_1A_1$、$ABB_1A_1$，故另两种情形各有两个点，分别在 $AB$、$C_1D_1$ 上与 $AD$、$B_1C_1$ 上，六个点互不相同．
+
+\result{所以满足条件的点 $P$ 有 $6$ 个．}
+
+\method{解法二（抛物线定义）}$x=y$ 的点构成对角面 $AA_1C_1C$．
+
+平面 $AA_1C_1C$ 含 $AA_1$，$AA_1\perp$ 平面 $ABCD$，由平面与平面垂直的判定定理，平面 $AA_1C_1C\perp$ 平面 $ABCD$，交线为 $AC$．
+
+由\mbox{结论~\ref{l12:plane}（1）}，该面内的点到平面 $ABCD$ 的距离等于到直线 $AC$ 的距离．
+
+$O$ 在该面内，由抛物线的定义，$P$ 在以 $O$ 为焦点、$AC$ 为准线的抛物线上．
+
+该面与正方体表面的交集是矩形 $AA_1C_1C$ 的边界．
+
+以 $A$ 为原点、$AC$、$AA_1$ 分别为 $X$、$Y$ 轴建立平面直角坐标系，$O\left(\sqrt2,1\right)$，抛物线为 $Y=\dfrac{\left(X-\sqrt2\right)^2+1}2$，$0\leq X\leq2\sqrt2$ 时 $\dfrac12\leq Y\leq\dfrac32$，它与边 $AC$、$A_1C_1$ 不相交，与 $AA_1$、$CC_1$ 各交于一点 $P_1$、$P_2$，$AP_1=CP_2=\dfrac32$．
+
+\figurepair{\FigLxiiParaboloidCube}{对角面内的抛物线交 $AA_1$、$CC_1$ 于 $P_1$、$P_2$}{\FigLxiiParaboloidRect}{在矩形 $AA_1C_1C$ 内建立坐标系}
+
+与解法一相同，由旋转对称性，另两种情形各有两个点，六个点互不相同．
+
+\result{所以满足条件的点 $P$ 有 $6$ 个．}
+\end{solution}
+
+\begin{remark}
+到定点与到定平面距离相等的点构成旋转抛物面，过焦点且垂直于该平面的截面截得抛物线．
+\end{remark}
+
+\importance{2}
+% 题源ID：L12-MMS1-E05；类别：原题；精确路径：素材/2025二模/06-2025普陀二模.pdf；题号：T11；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025普陀二模·T11][45mm]
+在棱长为 $4$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，$\overrightarrow{AN}=2\overrightarrow{AM}=\dfrac12\overrightarrow{AC_1}$．若一动点 $G$ 满足 $\left\lvert\overrightarrow{GN}\right\rvert=\sqrt2\,\left\lvert\overrightarrow{GM}\right\rvert$，则三棱锥 $G$-$A_1B_1D_1$ 体积的最大值为\blank{$\dfrac{32+8\sqrt6}3$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\left\lvert GN\right\rvert=\sqrt2\,\left\lvert GM\right\rvert$，到两定点的距离之比为定值}{$G$ 在阿波罗尼斯球面上，球心在直线 $AC_1$ 上．}
+
+\cue{特征：底面 $A_1B_1D_1$ 固定，面积为 $8$}{体积的最大值化为 $G$ 到平面 $A_1B_1C_1D_1$ 的距离的最大值．}
+
+\map{\goal{先定球面}\from\paths{\ok{向量法：以 $A$ 为起点，$\left\lvert\vec g\right\rvert^2=2\left\lvert\vec m\right\rvert^2$（解法一）}\\\ok{在直线 $AC_1$ 上求直径的两个端点（解法二）}}}
+
+\map{球心 $A$，半径 $\sqrt6$，$A$ 到该面的距离为 $4$\so{}最大距离 $4+\sqrt6$（$G$ 在直线 $AA_1$ 上）}
+\end{thinkmap}
+
+\begin{solution}
+$M$、$N$ 在 $AC_1$ 上，$AC_1=4\sqrt3$，$AM=\sqrt3$，$AN=2\sqrt3$．
+
+\method{解法一（向量法）}以 $A$ 为起点，记 $\overrightarrow{AG}=\vec g$，$\overrightarrow{AM}=\vec m$，则 $\overrightarrow{AN}=2\vec m$．
+
+由 $\left\lvert\vec g-2\vec m\right\rvert^2=2\left\lvert\vec g-\vec m\right\rvert^2$，
+$$\left\lvert\vec g\right\rvert^2-4\vec g\cdot\vec m+4\left\lvert\vec m\right\rvert^2=2\left\lvert\vec g\right\rvert^2-4\vec g\cdot\vec m+2\left\lvert\vec m\right\rvert^2 ,$$
+得 $\left\lvert\vec g\right\rvert^2=2\left\lvert\vec m\right\rvert^2=6$，$G$ 在以 $A$ 为球心、$\sqrt6$ 为半径的球面上．
+
+$A_1$、$B_1$、$D_1$ 都在平面 $A_1B_1C_1D_1$ 内，$S_{\triangle A_1B_1D_1}=8$，$A$ 到该平面的距离为 $4$．
+
+由\mbox{结论~\ref{l12:plane}（2）}，$G$ 到该平面的距离的最大值为 $4+\sqrt6$，在 $G$ 为直线 $AA_1$ 上、$A$ 下方且 $AG=\sqrt6$ 的点时取到．
+
+于是
+$$V_{G\text{-}A_1B_1D_1}\leq\frac13\cdot8\cdot\left(4+\sqrt6\right)=\frac{32+8\sqrt6}3 .$$
+
+\result{所以三棱锥 $G$-$A_1B_1D_1$ 体积的最大值为 $\dfrac{32+8\sqrt6}3$．}
+
+\method{解法二（阿波罗尼斯球）}由\mbox{结论~\ref{l12:plane}（3）}，$G$ 在球心位于直线 $AC_1$ 上的阿波罗尼斯球面上．
+
+直线 $AC_1$ 上满足条件的点 $E$ 记 $\overrightarrow{AE}=t\cdot\dfrac{\overrightarrow{AC_1}}{4\sqrt3}$，由 $\left\lvert t-2\sqrt3\right\rvert=\sqrt2\,\left\lvert t-\sqrt3\right\rvert$ 得 $t=\sqrt6$ 或 $t=-\sqrt6$，两点为球的一条直径的端点，球心为 $A$，半径为 $\sqrt6$．
+
+以下同解法一．
+
+\result{所以三棱锥 $G$-$A_1B_1D_1$ 体积的最大值为 $\dfrac{32+8\sqrt6}3$．}
+
+\centerfigure{\FigLxiiApolloSection}{对角面 $AA_1C_1C$ 截阿波罗尼斯球面得到以 $A$ 为圆心的圆}
+\end{solution}
+
+\begin{remark}
+三棱锥的底面 $A_1B_1D_1$ 在上底面内，体积的最大值化为球面上的点到定平面的距离的最大值．
+\end{remark}
+
+\section{方程与曲线}
+
+\begin{conclusion}[由方程研究曲线]\label{l12:curve}
+设曲线 $C$ 的方程为 $F\left(x,y\right)=0$．
+\begin{points}
+\item 对称性：以 $-x$ 代 $x$ 方程不变时，$C$ 关于 $y$ 轴对称；以 $-y$ 代 $y$ 时关于 $x$ 轴对称；同时代换时关于原点对称；$x$、$y$ 互换时关于直线 $y=x$ 对称．
+\item 范围：由方程解出一个变量，或用基本不等式、平方非负求 $x$、$y$ 或 $x^2+y^2$ 的范围；令 $x=\rho\cos\theta$，$y=\rho\sin\theta$，可由方程求出 $\rho$ 关于 $\theta$ 的表达式．
+\item 含绝对值的方程：按绝对值内各式的符号划分区域，在每个区域内化为不含绝对值的方程．
+\item 变换：伸缩 $\left(x,y\right)\mapsto\left(kx,y\right)$（$k>0$）与绕原点的旋转都是平面到自身的一一对应，保持两条曲线公共点的个数；$C$ 绕原点逆时针旋转 $\theta$ 所得曲线的方程为 $F\left(x\cos\theta+y\sin\theta,\ -x\sin\theta+y\cos\theta\right)=0$．
+\item 曲线是某个函数的图像，当且仅当与 $y$ 轴平行的每条直线与它至多有一个公共点．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+点 $\left(X,Y\right)$ 在 $C$ 逆时针旋转 $\theta$ 所得的曲线上，当且仅当它绕原点顺时针旋转 $\theta$ 所得的点
+$$
+\left(X\cos\theta+Y\sin\theta,\ -X\sin\theta+Y\cos\theta\right)
+$$
+在 $C$ 上，由此得（4）中的方程；由函数的定义得（5）．
+\end{derivation}
+
+\begin{explanation}
+由方程研究曲线：由对称性缩小研究范围；求范围与特殊点（与坐标轴的交点、整点、离原点最远和最近的点）；含绝对值时分区域写出方程并判断类型；涉及公共点个数时，用伸缩或旋转化为圆、正方形或函数图像．
+
+到两条夹角为 $\theta$ 的相交直线的距离之和为定值 $d$ 的点，在两条直线分成的每个区域内满足一次方程，轨迹是矩形：顶点在两条直线上，两条对角线长都等于 $\dfrac{2d}{\sin\theta}$（2023浦东一模·T16 的曲线 $C_1$）．
+
+判断旋转后的曲线是否为函数的图像，看与 $y$ 轴平行的直线与它的公共点个数；双曲线旋转后成为函数图像，当且仅当一条渐近线旋转到 $y$ 轴的位置，满足条件的旋转角不唯一，得到的函数也不唯一（2023学年格致中学高三10月月考·T16）．
+\end{explanation}
+
+\begin{attention}
+分区域化简时，边界上的点只归入一个区域，避免重复计数；伸缩变换不保持距离和角，只保持交点个数、平行关系与同一直线上线段之比．
+
+旋转后求方程，代入的是“顺时针旋转”的坐标．
+\end{attention}
+
+\importance{3}
+% 题源ID：L12-MMS1-E06；类别：原题；精确路径：素材/2023一模/149-2023浦东一模.pdf；题号：T16；范围：保留原题与选项，仅统一符号和排版（题池题，沿用原第十三课的题干、答案与验证）．
+\begin{example}[2023浦东一模·T16][40mm]
+已知平面直角坐标系中的直线 $l_1\colon y=3x$、$l_2\colon y=-3x$．设到 $l_1$、$l_2$ 的距离之和为 $2p_1$ 的点的轨迹是曲线 $C_1$，到 $l_1$、$l_2$ 的距离的平方和为 $2p_2$ 的点的轨迹是曲线 $C_2$，其中 $p_1$、$p_2>0$．则 $C_1$、$C_2$ 公共点的个数不可能为\choice{$\mathrm D$}
+\begin{choices}(4)
+\task $0$
+\task $4$
+\task $8$
+\task $12$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $C_1$ 的方程含两个绝对值，$C_2$ 是椭圆 $18x^2+2y^2=20p_2$；$p_1$、$p_2$ 相互独立，所求是公共点个数的可能值．
+\xtry 按 $3x-y$、$3x+y$ 的符号去绝对值，将 $C_1$ 的各段与椭圆联立．
+\xstuck 每段上的交点个数随 $p_1$、$p_2$ 变化，交点还须落在相应区域内，四段的判别式与范围检验交织，情形难以列全．
+\xturn $l_1$、$l_2$ 关于坐标轴对称但不垂直；伸缩 $u=3x$ 将两直线化为 $u=\pm v$，$C_1$ 化为正方形 $\max\left\{\left\lvert u\right\rvert,\left\lvert v\right\rvert\right\}=r$，$C_2$ 化为圆 $u^2+v^2=R^2$，公共点个数不变．
+\xpath \map{\casesplit{圆的半径 $R$ 与正方形的内切圆、外接圆半径}{\when{$R<r$ 或 $R>\sqrt2\,r$}{$0$ 个}\\\when{$R=r$ 或 $R=\sqrt2\,r$}{$4$ 个}\\\when{$r<R<\sqrt2\,r$}{$8$ 个}}}
+\xcheck 每条边所在直线与椭圆至多有两个公共点（解法二），总数不超过 $8$，$12$ 不可能．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $P\left(x,y\right)$，由点到直线的距离公式，$P$ 到 $l_1$、$l_2$ 的距离分别为 $\dfrac{\left\lvert3x-y\right\rvert}{\sqrt{10}}$、$\dfrac{\left\lvert3x+y\right\rvert}{\sqrt{10}}$．
+
+\method{解法一（伸缩变换）}记 $u=3x$，$v=y$，由\mbox{结论~\ref{l12:curve}（3）}按绝对值内各式的符号分区域化简：
+\begin{branches}
+\item[$\left\lvert u\right\rvert\geq\left\lvert v\right\rvert$ 时：]$u-v$ 与 $u+v$ 不异号，$\left\lvert u-v\right\rvert+\left\lvert u+v\right\rvert=\left\lvert2u\right\rvert$．
+\item[$\left\lvert u\right\rvert<\left\lvert v\right\rvert$ 时：]$u-v$ 与 $u+v$ 异号，$\left\lvert u-v\right\rvert+\left\lvert u+v\right\rvert=\left\lvert\left(u+v\right)-\left(u-v\right)\right\rvert=\left\lvert2v\right\rvert$．
+\end{branches}
+
+所以 $C_1$ 的方程为 $\max\left\{\left\lvert u\right\rvert,\left\lvert v\right\rvert\right\}=r$，其中 $r=\sqrt{10}\,p_1$．
+
+由 $\left(3x-y\right)^2+\left(3x+y\right)^2=18x^2+2y^2$，$C_2$ 的方程为 $u^2+v^2=R^2$，其中 $R=\sqrt{10p_2}$．
+
+由\mbox{结论~\ref{l12:curve}（4）}，伸缩 $\left(x,y\right)\mapsto\left(3x,y\right)$ 将 $C_1$ 化为以 $\left(\pm r,\pm r\right)$ 为顶点的正方形的边界，将 $C_2$ 化为圆 $u^2+v^2=R^2$，公共点的个数不变．
+
+圆与直线 $u=r$ 的交点满足 $v^2=R^2-r^2$．
+
+按 $R$ 与 $r$ 的大小分类：
+\begin{branches}
+\item[$R<r$ 或 $R>\sqrt2\,r$ 时：]没有公共点．
+\item[$R=r$ 时：]圆与四条边各切于中点，有 $4$ 个．
+\item[$r<R<\sqrt2\,r$ 时：]$0<\sqrt{R^2-r^2}<r$，圆与每条边交于两个不同的非顶点，有 $8$ 个．
+\item[$R=\sqrt2\,r$ 时：]圆过四个顶点，有 $4$ 个．
+\end{branches}
+
+\centerfigure{\FigLxiiSquareCircle}{伸缩后，$R=r$ 或 $R=\sqrt2\,r$ 时有 $4$ 个公共点，$r<R<\sqrt2\,r$ 时有 $8$ 个}
+
+\result{所以公共点的个数只能为 $0$、$4$ 或 $8$，不可能为 $12$，选 $\mathrm D$．}
+
+\method{解法二（联立方程）}在 $3x-y$ 与 $3x+y$ 的符号确定的每个区域内，$C_1$ 的方程化为二元一次方程，故 $C_1$ 包含于四条直线的并集．
+
+$C_2$ 是椭圆 $18x^2+2y^2=20p_2$，直线与椭圆的方程联立，消去一个未知数后得到一元二次方程，一条直线与椭圆至多有 $2$ 个公共点．
+
+\result{所以 $C_1$ 与 $C_2$ 至多有 $8$ 个公共点，选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+解法二只给出公共点个数的上界 $8$，足以排除 $12$；说明 $0$、$4$、$8$ 都能取到须用解法一的分类．
+
+伸缩不保持距离，但保持交点个数，将矩形与椭圆的位置关系化为正方形与圆的位置关系．
+\end{remark}
+
+\importance{2}
+% 题源ID：L12-MMS1-E07；类别：规范化整理；精确路径：素材/函数专题补充/2024届格致中学高三10月月考原卷.pdf；题号：T16；范围：旋转后的曲线可以是两个不同的函数的图像，原问“所有真命题的序号”有歧义，改为“一定为真的命题的序号”；四个命题与选项不变，答案与原卷意图 B 一致．
+\begin{example}[2023学年格致中学高三10月月考·T16][40mm]
+将双曲线 $\dfrac{x^2}3-y^2=1$ 绕坐标原点 $O$ 旋转适当的角度，可以得到函数 $y=f\left(x\right)$ 的图像．关于函数 $f\left(x\right)$，有如下四个命题：
+\begin{statements}
+\item $f\left(x\right)$ 是奇函数；
+\item $f\left(x\right)$ 的图像过点 $\left(\dfrac{\sqrt3}2,\dfrac32\right)$ 或 $\left(\dfrac{\sqrt3}2,-\dfrac32\right)$；
+\item $f\left(x\right)$ 的值域是 $\left(-\infty,-\dfrac32\right]\cup\left[\dfrac32,+\infty\right)$；
+\item 函数 $y=f\left(x\right)-x$ 有两个零点．
+\end{statements}
+则其中一定为真命题的序号为\choice{$\mathrm B$}
+\begin{choices}(4)
+\task ①②③
+\task ①②
+\task ①③
+\task ①②④
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 旋转角未给定，只知道旋转后的曲线是函数 $y=f\left(x\right)$ 的图像；四个命题都要用到 $f$ 的解析式．
+\xtry 写出逆时针旋转 $\theta$ 后的方程，再对 $\theta$ 讨论．
+\xstuck 方程含 $\theta$ 的三角函数与 $xy$ 项，$\theta$ 不确定时无法化为 $y=f\left(x\right)$，也无法判断命题．
+\xturn 由函数图像的特征定 $\theta$：与 $y$ 轴平行的直线与曲线至多有一个公共点，$y^2$ 的系数须为零，即 $y$ 轴是旋转后的一条渐近线，$\tan^2\theta=3$．
+\xpath \map{\paths{\ok{代入旋转公式化简（解法一）}\\\ok{到两条渐近线的距离之积为 $\frac34$（解法二）}}\so$f=\pm f_1$，$f_1\left(x\right)=\frac{\sqrt3}3x+\frac{\sqrt3}{2x}$}
+\xcheck 旋转方向有两种，所得两个函数互为相反数；“一定为真”须对 $f_1$、$-f_1$ 都成立，④只对 $f_1$ 成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+双曲线的渐近线为 $y=\pm\dfrac{\sqrt3}3x$，倾斜角为 $\dfrac\pi6$ 与 $\dfrac{5\pi}6$．
+
+\method{解法一（旋转公式）}由\mbox{结论~\ref{l12:curve}（4）}，逆时针旋转 $\theta$ 后的方程为
+$$\frac{\left(x\cos\theta+y\sin\theta\right)^2}3-\left(-x\sin\theta+y\cos\theta\right)^2=1 ,$$
+$y^2$ 的系数为 $\dfrac{\sin^2\theta}3-\cos^2\theta$．
+
+若它不为零，直线 $x=x_0$ 与曲线的交点的纵坐标是一元二次方程的根，两根之和为 $kx_0$（$k$ 为常数）；由\mbox{结论~\ref{l12:curve}（5）}，每个 $x_0$ 只对应一个交点，则曲线上的点都满足 $y_0=\dfrac k2x_0$，曲线在一条直线上，矛盾．
+
+所以 $\tan^2\theta=3$，旋转后 $y$ 轴是一条渐近线．
+
+$\theta=\dfrac\pi3$ 时，代入化简得 $-\dfrac23x^2+\dfrac{2\sqrt3}3xy=1$，即
+$$f_1\left(x\right)=\frac{\sqrt3}3x+\frac{\sqrt3}{2x} .$$
+双曲线关于原点对称，旋转角相差 $\pi$ 时所得曲线相同，逆时针旋转 $\dfrac{2\pi}3$ 与顺时针旋转 $\dfrac\pi3$ 所得曲线相同；双曲线关于 $y$ 轴对称，顺时针与逆时针旋转 $\dfrac\pi3$ 所得曲线关于 $y$ 轴对称，对应 $f_2\left(x\right)=f_1\left(-x\right)=-f_1\left(x\right)$．
+
+故 $f\left(x\right)=f_1\left(x\right)$ 或 $f\left(x\right)=-f_1\left(x\right)$．
+
+逐条判断，$f=\pm f_1$．
+\begin{statements}
+\item $f_1\left(x\right)$ 是奇函数，$-f_1\left(x\right)$ 也是，真；
+\item $f_1\left(\dfrac{\sqrt3}2\right)=\dfrac12+1=\dfrac32$，$-f_1\left(\dfrac{\sqrt3}2\right)=-\dfrac32$，真；
+\item $x>0$ 时，由基本不等式，$f_1\left(x\right)\geq2\sqrt{\dfrac{\sqrt3}3\cdot\dfrac{\sqrt3}2}=\sqrt2$，当 $x=\dfrac{\sqrt6}2$ 时取等号，值域为 $\left(-\infty,-\sqrt2\right]\cup\left[\sqrt2,+\infty\right)$，假；
+\item $f_1\left(x\right)=x$ 化为 $x^2=\dfrac{3}{2\left(\sqrt3-1\right)}$，有两个零点；$-f_1\left(x\right)=x$ 化为 $\left(1+\dfrac{\sqrt3}3\right)x^2=-\dfrac{\sqrt3}2$，无解．④不一定为真．
+\end{statements}
+
+\result{故选 $\mathrm B$．}
+
+\method{解法二（渐近线性质）}双曲线上的点到两条渐近线的距离之积为 $\dfrac{a^2b^2}{a^2+b^2}=\dfrac34$，旋转不改变这一性质．
+
+逆时针旋转 $\dfrac\pi3$ 后渐近线为 $x=0$ 与 $y=\dfrac{\sqrt3}3x$，原实轴的像在两渐近线所夹的锐角内，该区域中 $x$ 与 $\sqrt3y-x$ 同号，故
+$$\left\lvert x\right\rvert\cdot\frac{\left\lvert\sqrt3y-x\right\rvert}2=\frac34\ \Longrightarrow\ x\left(\sqrt3y-x\right)=\frac32 ,$$
+得 $f_1\left(x\right)=\dfrac{\sqrt3}3x+\dfrac{\sqrt3}{2x}$；另一种旋转同解法一．
+
+逐条判断同解法一．
+
+\result{故选 $\mathrm B$．}
+
+\centerfigure{\FigLxiiRotHyperbola}{逆时针旋转 $\dfrac\pi3$：$y=\dfrac{\sqrt3}3x+\dfrac{\sqrt3}{2x}$，$y$ 轴为渐近线}
+\end{solution}
+
+\begin{remark}
+解法二用“到两条渐近线的距离之积为定值”，避免展开．
+
+旋转后的函数有两个，命题④只对其中一个成立．
+\end{remark}
+
+\importance{2}
+% 题源ID：L12-MMS1-E08；类别：原题；精确路径：素材/2023一模/139-2023崇明一模.pdf；题号：T16；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2023崇明一模·T16][36mm]
+已知曲线 $C\colon\left(x^2+y^2\right)^3=16x^2y^2$，命题 $p$：曲线 $C$ 仅过一个横坐标与纵坐标都是整数的点；命题 $q$：曲线 $C$ 上的点到原点的最大距离是 $2$．则下列说法正确的是\choice{$\mathrm A$}
+\begin{choices}(2)
+\task $p$、$q$ 都是真命题
+\task $p$ 是真命题，$q$ 是假命题
+\task $p$ 是假命题，$q$ 是真命题
+\task $p$、$q$ 都是假命题
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 方程关于 $x$、$y$ 都对称，含 $x^2+y^2$ 与 $x^2y^2$；两个命题分别涉及整点与到原点的最大距离．
+\xtry 代入较小的整点：$\left(0,0\right)$ 满足方程，$\left(\pm1,0\right)$、$\left(\pm1,\pm1\right)$ 不满足．
+\xstuck 整点有无穷多个，逐个代入不能说明其余整点都不在 $C$ 上．
+\xturn 先求 $x^2+y^2$ 的范围：命题 $q$ 要用它，有了上界后候选整点只有有限个．
+\xpath \map{\goal{$x^2+y^2$ 的上界}\from\paths{\ok{基本不等式：$16x^2y^2\leq4\left(x^2+y^2\right)^2$（解法一）}\\\ok{极坐标：$\rho=2\left\lvert\sin2\theta\right\rvert$（解法二）}}}
+\xcheck 等号在 $\left(\sqrt2,\sqrt2\right)$ 处成立，$q$ 为真；$x^2+y^2\leq4$ 内的整点逐个代入，只有原点在 $C$ 上，$p$ 为真．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+先求曲线上的点到原点的距离的范围，再由范围检验整点．
+
+\method{解法一（基本不等式）}由基本不等式，$16x^2y^2\leq4\left(x^2+y^2\right)^2$，故曲线上的点满足 $\left(x^2+y^2\right)^3\leq4\left(x^2+y^2\right)^2$，$x^2+y^2\leq4$．
+
+等号在 $x^2=y^2=2$ 时成立，$\left(\sqrt2,\sqrt2\right)$ 满足方程，所以最大距离为 $2$，$q$ 为真命题．
+
+整点满足 $x^2+y^2\leq4$，逐个检验：$\left(0,0\right)$ 在 $C$ 上；$\left(\pm1,0\right)$、$\left(0,\pm1\right)$、$\left(\pm2,0\right)$、$\left(0,\pm2\right)$ 使左边为正、右边为 $0$；$\left(\pm1,\pm1\right)$ 使左边为 $8$、右边为 $16$．
+
+所以 $C$ 只过整点 $\left(0,0\right)$，$p$ 为真命题．
+
+\result{所以 $p$、$q$ 都是真命题，选 $\mathrm A$．}
+
+\method{解法二（极坐标）}由\mbox{结论~\ref{l12:curve}（2）}，令 $x=\rho\cos\theta$，$y=\rho\sin\theta$，$\rho>0$ 时方程化为 $\rho^2=16\sin^2\theta\cos^2\theta=4\sin^22\theta$，即 $\rho=2\left\lvert\sin2\theta\right\rvert\leq2$，等号在 $\theta=\dfrac\pi4+\dfrac{k\pi}2$ 时成立，$q$ 为真．
+
+整点满足 $\rho^2\in\left\{0,1,2,4\right\}$．
+
+$\rho=1$ 或 $2$ 的整点在坐标轴上，$\sin2\theta=0$；$\rho=\sqrt2$ 的整点处 $\left\lvert\sin2\theta\right\rvert=1$，$\rho$ 应为 $2$．
+
+均不在 $C$ 上，$p$ 为真．
+
+\result{所以 $p$、$q$ 都是真命题，选 $\mathrm A$．}
+
+\centerfigure{\FigLxiiRose}{$\rho=2\left\lvert\sin2\theta\right\rvert$：四叶玫瑰线在圆 $\rho=2$ 内，除原点外不过整点}
+\end{solution}
+
+\begin{remark}
+曲线方程关于 $x$、$y$ 都对称且含 $x^2+y^2$ 时，用基本不等式或极坐标求范围．
+
+求整点先由范围缩小候选点，再逐个代入检验．
+\end{remark}
+
+\section{空间与平面的转化}
+
+\begin{conclusion}[射影与旋转]\label{l12:proj}
+\begin{points}
+\item 平面图形所在平面与平面 $\beta$ 所成的二面角为 $\theta$（$0\leq\theta<\dfrac\pi2$）时，它在 $\beta$ 内的射影的面积 $S'=S\cos\theta$；半径为 $a$ 的圆的射影（$\theta\neq0$）是长半轴为 $a$、短半轴为 $a\cos\theta$ 的椭圆．
+\item 伸缩 $\left(x,y\right)\mapsto\left(x,\dfrac bay\right)$ 将圆 $x^2+y^2=a^2$ 化为椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$，保持线段的中点、三角形的重心与平行关系，图形的面积乘以 $\dfrac ba$．
+\item 与轴 $l$ 所成的角为 $\gamma$ 的直线绕 $l$ 旋转 $\varphi$ 后，与原直线所成的角 $\psi$ 满足 $\cos\psi=\left\lvert\cos^2\gamma+\sin^2\gamma\cos\varphi\right\rvert$．
+\item 点 $A$、$M$ 在平面 $\alpha$ 的同侧，$A'$ 为 $A$ 关于 $\alpha$ 的对称点，则对 $\alpha$ 内的点 $P$，$\left\lvert PA\right\rvert+\left\lvert PM\right\rvert\geq\left\lvert A'M\right\rvert$，等号在 $P$ 为 $A'M$ 与 $\alpha$ 的交点时成立．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigLxiiProjectCircle}{倾斜平面内的圆在水平面内的射影是椭圆}
+
+\begin{derivation}
+射影使图形上的点到棱的距离乘以 $\cos\theta$，平行于棱的长度不变，故面积乘以 $\cos\theta$，得结论~\ref{l12:proj}（1）；伸缩保持坐标的算术平均值的对应，纵坐标之差乘以 $\dfrac ba$，得（2）．
+
+设 $\vec u$、$\vec n$ 为直线与轴的单位方向向量，$\vec u=\left(\vec u\cdot\vec n\right)\vec n+\vec u_\perp$，$\left\lvert\vec u_\perp\right\rvert=\sin\gamma$，旋转保持前一分量，将 $\vec u_\perp$ 转过 $\varphi$，得 $\vec u\cdot\vec u'=\cos^2\gamma+\sin^2\gamma\cos\varphi$，即（3）．
+
+$\left\lvert PA\right\rvert=\left\lvert PA'\right\rvert$，$A'$、$M$ 在 $\alpha$ 两侧，由三角形两边之和大于第三边得（4）．
+\end{derivation}
+
+\begin{explanation}
+椭圆中的面积、重心、中点问题，由伸缩化为圆中的问题，求解后按 $\dfrac ba$ 还原面积（以中心为重心的内接三角形，在圆中为正三角形）．
+
+绕轴旋转后的角，将方向向量分解为沿轴与垂直于轴的分量；取轴上的点作原直线的平行线，使旋转前后的直线共点（2025青浦二模·T12）．
+
+平面上动点到两点的距离和，先判断两点在平面的同侧还是异侧，同侧时作对称点；向量条件 $\vec v\perp\overrightarrow{PG}$ 表示过 $G$ 且以 $\vec v$ 为法向量的平面（2024黄浦一模·T12）．
+\end{explanation}
+
+\begin{attention}
+伸缩只保持中点、重心、平行与面积比，不保持长度、角和垂直；求椭圆内接三角形的边长或角时不能用圆中的结果．
+
+作对称点之前须判断两点是否在平面同侧，异侧时最小值为两点间的距离．
+\end{attention}
+
+\importance{2}
+% 题源ID：L12-MMS1-E09；类别：原创；精确路径：—；题号：—；范围：椭圆视为圆的射影（伸缩），重心与面积的对应；与参数设点的计算比较．
+\begin{example}[][40mm]
+已知 $A$、$B$、$C$ 是椭圆 $\Gamma\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 上的三点，$O$ 为坐标原点．若 $O$ 是 $\triangle ABC$ 的重心，则 $\triangle ABC$ 的面积为\blank{$\dfrac92$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：椭圆内接三角形，条件为重心，所求为面积}{伸缩 $\left(x,y\right)\mapsto\left(x,\frac2{\sqrt3}y\right)$ 将 $\Gamma$ 化为圆，重心保持不变，面积乘以 $\frac{\sqrt3}2$ 还原．}
+
+\map{\goal{求 $S_{\triangle ABC}$}\from\paths{\ok{伸缩为圆（解法一）}\\\ok{参数设点：$\vec e_1+\vec e_2+\vec e_3=\vec0$（解法二）}\\\no{设直线 $AB$ 与 $\Gamma$ 联立}{重心条件涉及三个点，方程组复杂}}}
+
+\map{圆中 $O$ 同时为 $\triangle A'B'C'$ 的重心与外心\so$\triangle A'B'C'$ 为正三角形，$S'=3\sqrt3$\so$S=\frac92$}
+\end{thinkmap}
+
+\begin{solution}
+三角形的重心的坐标是三个顶点坐标的算术平均值．
+
+\method{解法一（伸缩变换）}由\mbox{结论~\ref{l12:proj}（2）}，伸缩 $\left(x,y\right)\mapsto\left(x,\dfrac2{\sqrt3}y\right)$ 将 $\Gamma$ 化为圆 $x^2+y^2=4$，将 $A$、$B$、$C$ 化为圆上的点 $A'$、$B'$、$C'$，$O$ 是 $\triangle A'B'C'$ 的重心．
+
+$O$ 也是 $\triangle A'B'C'$ 的外心，三角形的重心与外心重合时三条中线都垂直于对边，$\triangle A'B'C'$ 是正三角形，边长为 $2\sqrt3$，面积为 $3\sqrt3$．
+
+面积乘以 $\dfrac{\sqrt3}2$ 还原，$S_{\triangle ABC}=3\sqrt3\cdot\dfrac{\sqrt3}2=\dfrac92$．
+
+\result{所以 $\triangle ABC$ 的面积为 $\dfrac92$．}
+
+\method{解法二（参数设点）}设 $A\left(2\cos t_1,\sqrt3\sin t_1\right)$，$B\left(2\cos t_2,\sqrt3\sin t_2\right)$，$C\left(2\cos t_3,\sqrt3\sin t_3\right)$．
+
+由重心坐标公式，$\sum\cos t_i=0$，$\sum\sin t_i=0$，即单位向量 $\vec e_i=\left(\cos t_i,\sin t_i\right)$ 满足 $\vec e_1+\vec e_2+\vec e_3=\vec0$．
+
+由 $\left\lvert\vec e_1+\vec e_2\right\rvert=\left\lvert\vec e_3\right\rvert=1$ 得 $\vec e_1\cdot\vec e_2=-\dfrac12$，同样任意两个向量的夹角都是 $\dfrac{2\pi}3$．
+
+由三角形面积的坐标公式，
+$$S=\frac12\cdot2\sqrt3\,\left\lvert\sin\left(t_2-t_1\right)+\sin\left(t_3-t_2\right)+\sin\left(t_1-t_3\right)\right\rvert=\sqrt3\cdot\frac{3\sqrt3}2=\frac92 .$$
+
+\result{所以 $\triangle ABC$ 的面积为 $\dfrac92$．}
+
+\figurepair{\FigLxiiCentroidCircle}{重心与外心重合：正三角形}{\FigLxiiCentroidEllipse}{伸缩后 $O$ 仍为重心}
+\end{solution}
+
+\begin{remark}
+对一般的椭圆，以中心为重心的内接三角形面积恒为 $\dfrac{3\sqrt3}4ab$，这也是椭圆内接三角形面积的最大值．
+\end{remark}
+
+\importance{2}
+% 题源ID：L12-MMS1-E10；类别：原题；精确路径：素材/2025二模/14-2025ÇàĈÖĥŝÄ£.pdf（卷头：上海市青浦区2025届高三二模）；题号：T12；范围：保留原题与题图，仅统一符号和排版．
+\begin{example}[2025青浦二模·T12][40mm][\FigLxiiCubeAxis]
+如图，正方体 $ABCD$-$A_1B_1C_1D_1$ 绕直线 $DB_1$ 旋转 $\dfrac\pi3$，直线 $AB$ 旋转至直线 $A'B'$，则直线 $AB$ 与直线 $A'B'$ 所成角的大小为\blank{$\arccos\dfrac23$}．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{目标：$AB$ 与 $A'B'$ 所成的角}\from\paths{\ok{过轴上的点 $D$ 作平行线：化为 $DC$ 与 $DC'$ 所成的角}\\\no{求 $A'$、$B'$ 的坐标}{绕斜轴旋转的坐标计算繁}}}
+
+\map{\goal{$DC$ 与 $DC'$ 所成的角}\from\paths{\ok{分量分解：$\cos\psi=\cos^2\gamma+\sin^2\gamma\cos\frac\pi3$（解法一）}\\\ok{余弦定理：$C$ 绕轴作圆周运动，求 $CC'$（解法二）}}\from$\cos\gamma=\frac{\sqrt3}3$}
+\end{thinkmap}
+
+\begin{solution}
+设棱长为 $1$．
+
+$DC\parallel AB$，旋转保持平行关系，$DC$ 旋转后的直线 $DC'$ 与 $A'B'$ 平行（$D$ 在轴上，位置不变），故所求角等于 $DC$ 与 $DC'$ 所成的角．
+
+$DC$ 与 $DB_1$ 所成的角 $\gamma$ 满足 $\cos\gamma=\dfrac{DC}{DB_1}=\dfrac{\sqrt3}3$．
+
+\method{解法一（分量分解）}由\mbox{结论~\ref{l12:proj}（3）}，
+$$\cos\psi=\cos^2\gamma+\sin^2\gamma\cos\frac\pi3=\frac13+\frac23\cdot\frac12=\frac23 .$$
+
+\result{所以直线 $AB$ 与 $A'B'$ 所成角的大小为 $\arccos\dfrac23$．}
+
+\method{解法二（余弦定理）}$C$ 绕 $DB_1$ 旋转，在垂直于 $DB_1$ 的平面内作圆周运动，圆心 $H$ 为 $C$ 在 $DB_1$ 上的射影，半径 $HC=DC\sin\gamma=\dfrac{\sqrt6}3$．
+
+$\angle CHC'=\dfrac\pi3$，$HC=HC'$，$\triangle CHC'$ 是正三角形，$CC'=\dfrac{\sqrt6}3$．
+
+在 $\triangle DCC'$ 中，$DC=DC'=1$，由余弦定理，
+$$\cos\angle CDC'=\frac{1+1-\frac23}{2}=\frac23 .$$
+
+\result{所以直线 $AB$ 与 $A'B'$ 所成角的大小为 $\arccos\dfrac23$．}
+
+\centerfigure{\FigLxiiRotChord}{$C$ 绕 $DB_1$ 转过 $\dfrac\pi3$ 到 $C'$，$CC'=HC$}
+\end{solution}
+
+\begin{remark}
+旋转问题取轴上的点作平行线，使旋转前后的直线共点．
+\end{remark}
+
+\importance{3}
+% 题源ID：L12-MMS1-E11；类别：原题；精确路径：素材/2024一模/155-2024黄浦一模.pdf；题号：T12；范围：保留原题，仅统一符号和排版．
+\begin{example}[2024黄浦一模·T12][45mm]
+若正三棱锥 $A$-$BCD$ 的底面边长为 $6$，高为 $\sqrt{13}$，动点 $P$ 满足 $\left(\overrightarrow{DA}+\overrightarrow{CB}\right)\perp\left(\overrightarrow{PA}+\overrightarrow{PB}+\overrightarrow{PC}+\overrightarrow{PD}\right)$，则 $\left\lvert\overrightarrow{PA}+\overrightarrow{PB}\right\rvert+2\left\lvert\overrightarrow{PA}\right\rvert$ 的最小值为\blank{$8$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件与所求都是向量和；所求含 $\left\lvert\overrightarrow{PA}+\overrightarrow{PB}\right\rvert$ 与 $\left\lvert\overrightarrow{PA}\right\rvert$，动点 $P$ 只受一个垂直条件约束．
+\xtry 建立空间直角坐标系，设 $P\left(x,y,z\right)$，条件化为一次方程，所求化为两个根式之和．
+\xstuck 在一个斜平面内求两个三元根式之和的最小值，消元后仍是两个根式，无法化为一元函数处理．
+\xturn 先用中点公式化简：$\overrightarrow{PA}+\overrightarrow{PB}=2\overrightarrow{PM}$，四个向量之和为 $4\overrightarrow{PG}$；$P$ 在过 $G$ 且垂直于 $MN$ 的平面 $\alpha$ 内，所求为 $2\left(\left\lvert PM\right\rvert+\left\lvert PA\right\rvert\right)$，是平面内动点到两定点的距离和．
+\xpath \map{\goal{$\left(\left\lvert PM\right\rvert+\left\lvert PA\right\rvert\right)_{\min}$}\from\paths{\ok{$A$、$M$ 在 $\alpha$ 同侧：作对称点，$\geq\left\lvert A'M\right\rvert$}\\\no{取 $\left\lvert AM\right\rvert$}{同侧时线段 $AM$ 与 $\alpha$ 没有公共点}}}
+\xcheck $\overrightarrow{GA}\cdot\overrightarrow{NM}=\frac{39}8>0$，$A$、$M$ 确在同侧；$\left\lvert A'M\right\rvert^2=\left\lvert AM\right\rvert^2+4d_Ad_M=16$，等号在 $A'M$ 与 $\alpha$ 的交点处成立，最小值为 $8$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $M$、$N$ 分别为 $AB$、$CD$ 的中点，$G$ 为 $MN$ 的中点．
+
+由中点的向量公式，$\overrightarrow{DA}+\overrightarrow{CB}=2\overrightarrow{NM}$，$\overrightarrow{PA}+\overrightarrow{PB}+\overrightarrow{PC}+\overrightarrow{PD}=2\overrightarrow{PM}+2\overrightarrow{PN}=4\overrightarrow{PG}$．
+
+条件化为 $\overrightarrow{NM}\cdot\overrightarrow{PG}=0$，$P$ 在过 $G$ 且垂直于 $MN$ 的平面 $\alpha$ 内．
+
+又 $\left\lvert\overrightarrow{PA}+\overrightarrow{PB}\right\rvert=2\left\lvert PM\right\rvert$，所求式为 $2\left(\left\lvert PM\right\rvert+\left\lvert PA\right\rvert\right)$．
+
+设 $O$ 为底面中心，$OB=2\sqrt3$，侧棱 $AB=\sqrt{13+12}=5$．
+
+以 $O$ 为原点，$OB$ 为 $x$ 轴，$OA$ 为 $z$ 轴建立空间直角坐标系（$OA\perp$ 底面），$A\left(0,0,\sqrt{13}\right)$，$N\left(-\sqrt3,0,0\right)$，$M\left(\sqrt3,0,\dfrac{\sqrt{13}}2\right)$，$G\left(0,0,\dfrac{\sqrt{13}}4\right)$，
+$$\overrightarrow{NM}=\left(2\sqrt3,0,\frac{\sqrt{13}}2\right),\quad\left\lvert\overrightarrow{NM}\right\rvert=\frac{\sqrt{61}}2,\quad\overrightarrow{GA}\cdot\overrightarrow{NM}=\frac{39}8>0 .$$
+所以 $A$ 与 $M$ 在 $\alpha$ 的同侧，到 $\alpha$ 的距离分别为 $d_A=\dfrac{39/8}{\sqrt{61}/2}=\dfrac{39}{4\sqrt{61}}$，$d_M=\dfrac12\left\lvert MN\right\rvert=\dfrac{\sqrt{61}}4$．
+
+设 $A'$ 为 $A$ 关于 $\alpha$ 的对称点．
+
+$A$、$M$ 在垂直于 $\alpha$ 的方向上的距离为 $d_M-d_A$，$A'$、$M$ 的为 $d_M+d_A$，平行于 $\alpha$ 的方向上的距离相同，由勾股定理，
+$$\left\lvert A'M\right\rvert^2=\left\lvert AM\right\rvert^2+4d_Ad_M=\frac{25}4+\frac{39}4=16 .$$
+由\mbox{结论~\ref{l12:proj}（4）}，$\left\lvert PM\right\rvert+\left\lvert PA\right\rvert\geq\left\lvert A'M\right\rvert=4$，等号在 $P$ 为 $A'M$ 与 $\alpha$ 的交点 $P_0$ 时成立．
+
+\result{所以 $\left\lvert\overrightarrow{PA}+\overrightarrow{PB}\right\rvert+2\left\lvert\overrightarrow{PA}\right\rvert$ 的最小值为 $8$．}
+
+\centerfigure{\FigLxiiReflect}{过 $A$、$M$ 且垂直于 $\alpha$ 的截面：$\left\lvert PA\right\rvert+\left\lvert PM\right\rvert\geq\left\lvert A'M\right\rvert$}
+\end{solution}
+
+\begin{remark}
+条件 $\overrightarrow{v}\perp\overrightarrow{PG}$ 表示过 $G$ 且以 $\overrightarrow v$ 为法向量的平面．
+
+距离和的最小值须先判断两点在平面同侧还是异侧；$4d_Ad_M=2\overrightarrow{GA}\cdot\overrightarrow{NM}$，无须求出对称点的坐标．
+\end{remark}
+
+\section{综合运用}
+
+\importance{3}
+% 题源ID：L12-MMS1-E12；类别：原创；精确路径：—；题号：—；范围：动点与定直线成定角化为圆锥面，由截面与轴所成的角判断轨迹类型，在面内建立坐标系求方程与距离的最小值（第一、二、四板块综合）．
+\begin{example}[][100mm]
+正方体 $ABCD$-$A_1B_1C_1D_1$ 的棱长为 $1$，点 $P$ 在平面 $ABCD$ 内，直线 $A_1P$ 与直线 $A_1C$ 所成的角为 $\theta$（$0<\theta<\dfrac\pi2$）．
+\begin{parts}
+\item 求点 $P$ 的轨迹为抛物线时 $\theta$ 的值；
+\item 当 $\theta=\dfrac\pi4$ 时，在平面 $ABCD$ 内以 $A$ 为原点、$AB$、$AD$ 分别为 $x$ 轴、$y$ 轴建立平面直角坐标系，求 $P$ 的轨迹方程与离心率；
+\item 在（2）的条件下，求 $\left\lvert PA\right\rvert$ 的最小值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（1）特征：$A_1P$ 与定直线 $A_1C$ 成定角 $\theta$}{$P$ 在以 $A_1C$ 为轴、半顶角为 $\theta$ 的圆锥面上，轨迹是平面 $ABCD$ 的截线；抛物线当且仅当 $\theta=\beta$，$\beta=\angle A_1CA$，$\sin\beta=\frac{\sqrt3}3$；先求轨迹方程则含参数 $\theta$，判别计算繁．}
+
+\map{（2）\goal{要写出轨迹方程与 $e$}\from\need{方程\from$\left\lvert\cos\left\langle\overrightarrow{A_1C},\overrightarrow{A_1P}\right\rangle\right\rvert=\cos\frac\pi4$\\[3pt]$e$\from\paths{\ok{离心率公式 $e=\frac{\cos\beta}{\cos\frac\pi4}$（解法一）}\\\ok{旋转坐标轴化为标准方程（解法二）}}}}
+
+\map{（3）\goal{$\left\lvert PA\right\rvert_{\min}$}\from\paths{\ok{旋转坐标后分两支讨论}\\\no{在原坐标下求 $x^2+y^2$ 的最值}{方程含 $xy$ 项，难以消元}}}
+
+\map{\casesplit{双曲线的两支}{\when{靠近 $A$ 的一支}{$\left\lvert PA\right\rvert^2=\frac43w^2-4\sqrt2\,w+5$（$w=\sqrt{9+3t^2}\geq3$），$w=3$ 时最小}\\\when{远离 $A$ 的一支}{$s\leq-2\sqrt2-3$，$\left\lvert PA\right\rvert\geq2\sqrt2+3$}}}
+\end{thinkmap}
+
+\begin{solution}
+过 $A_1$ 且与直线 $A_1C$ 所成的角为 $\theta$ 的直线构成以 $A_1$ 为顶点、$A_1C$ 为轴、半顶角为 $\theta$ 的圆锥面，$P$ 的轨迹是平面 $ABCD$ 截这个圆锥面所得的曲线，$A_1\notin$ 平面 $ABCD$．
+
+$A_1A\perp$ 平面 $ABCD$，$AC$ 是 $A_1C$ 在平面 $ABCD$ 内的射影，$\angle A_1CA$ 是 $A_1C$ 与平面 $ABCD$ 所成的角，记为 $\beta$，$\sin\beta=\dfrac{A_1A}{A_1C}=\dfrac{\sqrt3}3$，$\cos\beta=\dfrac{\sqrt6}3$．
+
+\figurepair{\FigLxiiAngleCube}{平面 $ABCD$ 截以 $A_1C$ 为轴的圆锥面}{\FigLxiiAnglePlane}{$\theta=\dfrac\pi4$：双曲线靠近 $A$ 的一支，顶点 $V$ 离 $A$ 最近}
+
+\begin{parts}
+\item 由\mbox{结论~\ref{l12:sec}（1）}，轨迹是抛物线当且仅当 $\theta=\beta$．
+
+\result{所以 $\theta=\arcsin\dfrac{\sqrt3}3$．}
+\item 以 $A$ 为原点、$AA_1$ 为 $z$ 轴建立空间直角坐标系，$A_1\left(0,0,1\right)$，$C\left(1,1,0\right)$，$P\left(x,y,0\right)$，$\overrightarrow{A_1C}=\left(1,1,-1\right)$，$\overrightarrow{A_1P}=\left(x,y,-1\right)$．
+
+两条直线所成角的余弦等于方向向量夹角余弦的绝对值，
+$$\frac{\left\lvert x+y+1\right\rvert}{\sqrt3\cdot\sqrt{x^2+y^2+1}}=\cos\frac\pi4 ,$$
+两边平方，$2\left(x+y+1\right)^2=3\left(x^2+y^2+1\right)$，化简得轨迹方程
+$$x^2-4xy+y^2-4x-4y+1=0 .$$
+
+\method{解法一（离心率公式）}$\theta=\dfrac\pi4>\beta$，由\mbox{结论~\ref{l12:sec}（1）}，轨迹是双曲线，
+$$e=\frac{\cos\beta}{\cos\frac\pi4}=\frac{\sqrt6/3}{\sqrt2/2}=\frac{2\sqrt3}3 .$$
+
+\result{所以 $P$ 的轨迹方程为 $x^2-4xy+y^2-4x-4y+1=0$，离心率为 $\dfrac{2\sqrt3}3$．}
+
+\method{解法二（坐标旋转）}令 $s=\dfrac{x+y}{\sqrt2}$，$t=\dfrac{x-y}{\sqrt2}$（坐标轴绕原点旋转 $\dfrac\pi4$），则 $x^2+y^2=s^2+t^2$，$xy=\dfrac{s^2-t^2}2$，方程化为
+$$\frac{\left(s+2\sqrt2\right)^2}9-\frac{t^2}3=1 ,$$
+$a=3$，$b=\sqrt3$，$c=2\sqrt3$，$e=\dfrac{2\sqrt3}3$．
+
+\result{所以 $P$ 的轨迹方程为 $x^2-4xy+y^2-4x-4y+1=0$，离心率为 $\dfrac{2\sqrt3}3$．}
+\item $A$ 对应 $s=t=0$．
+
+双曲线靠近 $A$ 的一支为 $s=-2\sqrt2+\sqrt{9+3t^2}$．
+
+记 $w=\sqrt{9+3t^2}\geq3$，则 $t^2=\dfrac{w^2-9}3$，
+$$\left\lvert PA\right\rvert^2=s^2+t^2=\left(w-2\sqrt2\right)^2+\frac{w^2-9}3=\frac43w^2-4\sqrt2\,w+5 .$$
+这个二次函数图像的对称轴为 $w=\dfrac{3\sqrt2}2<3$，在 $\left[3,+\infty\right)$ 上严格增，最小值在 $w=3$ 即顶点 $V\left(\dfrac{3\sqrt2-4}2,\dfrac{3\sqrt2-4}2\right)$ 处取到，$\left\lvert PA\right\rvert^2=17-12\sqrt2$．
+
+另一支 $s\leq-2\sqrt2-3$，其上的点到 $A$ 的距离不小于 $2\sqrt2+3$．
+
+\result{所以 $\left\lvert PA\right\rvert$ 的最小值为 $3-2\sqrt2$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问比较截面与轴所成的角和半顶角，不必求方程；$\theta$ 由小到大经过 $\arcsin\dfrac{\sqrt3}3$ 时，轨迹由椭圆经抛物线变为双曲线．
+
+第（3）问须同时考虑双曲线的两支．
+\end{remark}

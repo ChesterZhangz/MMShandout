@@ -1,0 +1,256 @@
+% !FRR editorial-standard: 2026-07
+\unit{07}
+\label{ex:07}
+
+研究极端原理与计数估计，对应寒假讲义第十课．核心方法有两条：
+\begin{points}
+  \item 取最大、最小的元素，将条件用于它，新元素若越过这个极端，就导出矛盾或确定元素；
+  \item 求个数的最值，先由每项的上界估计个数，再用抽屉原理等分析取等的情形，最后构造例子．
+\end{points}
+
+数集的最小值（定义~\ref{def:foundation:extrema}）若存在则唯一：若 $s_0,s_1$ 都是 $S$ 的最小值，则 $s_1\geq s_0$ 且 $s_0\geq s_1$，故 $s_0=s_1$．将不等号反向，最大值同理．含有限个元素的非空数集有最大值与最小值（逐个比较即可求出）；无限数集未必有，如 $\left(0,1\right)$ 中每个数 $s$ 都大于 $\dfrac s2\in\left(0,1\right)$，故 $\left(0,1\right)$ 没有最小值．对正整数的集合，有下面的公理．
+
+\begin{axiom}[最小数原理]\label{ax:ev07:well-order}%
+  非空的正整数集合必有最小值．
+\end{axiom}
+
+% 题源ID：EVII-07-E01；类别：原创；精确路径：Exercises/Exercise07/content.tex；题号：例1；范围：2026-11-11 第三轮重新设计，替换原例1（√2 是无理数）；对任意两个不同元素之积封闭的有限正数集，把条件用于最大的两个元素与最小的两个元素，得第二大元不超过1、第二小元不小于1，确定元素个数与结构，再验证；2026-11-12 第六轮：元素个数写作 |A|，极端元素引用定义 7.1；教学功能：极端原理中选取极端元素应用任意型条件，所得新元素不能越过极端，并验证充分性，支撑第2、3、5题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigVIIExProduct\end{minipage}}]
+%
+设 $A$ 是由正数组成的有限集，至少含两个元素，且对 $A$ 中任意两个不同的元素 $x,y$，都有 $xy\in A$．求所有这样的集合 $A$．
+\end{example}
+\begin{analysis}
+条件对任意两个不同的元素成立，可以挑选最有用的两个；$A$ 是有限集，元素可以排序．
+
+将条件用于最大的两个元素，它们的积仍属于 $A$，不能超过最大元，由此第二大的元素不超过 $1$；用于最小的两个元素，积不能小于最小元，由此第二小的元素不小于 $1$．这两个结论相互制约，限定了元素的个数．
+
+求出 $A$ 后还须验证它满足条件．从具体的元素出发逐个生成新元素，只能得到例子，不能说明没有其他的集合．
+\end{analysis}
+\begin{solution}
+设 $\left\lvert A\right\rvert=n$（定义~\ref{def:foundation:cardinality}），$n\geq2$，将 $A$ 的元素从小到大记为 $a_1<a_2<\cdots<a_n$，则 $a_1>0$，$a_1$、$a_n$ 分别是 $A$ 的最小值与最大值．
+
+由 $a_{n-1}a_n\in A$ 及 $a_n$ 最大，得 $a_{n-1}a_n\leq a_n$，故 $a_{n-1}\leq1$；由 $a_1a_2\in A$ 及 $a_1$ 最小，得 $a_1a_2\geq a_1$，故 $a_2\geq1$（定理~\ref{thm:ev01:division}）．
+\begin{branches}
+  \item[$n\geq4$ 时：]$2<n-1$，$a_2<a_{n-1}$，与 $a_2\geq1\geq a_{n-1}$ 矛盾．
+  \item[$n=3$ 时：]$a_2=a_{n-1}$，故 $a_2=1$，$a_1<1<a_3$．由 $a_3\neq1$ 得 $a_1a_3\neq a_1$，由 $a_1\neq1$ 得 $a_1a_3\neq a_3$，而 $a_1a_3\in A$，所以 $a_1a_3=1$．记 $t=a_3$，则 $A=\left\{\dfrac1t,1,t\right\}$，$t>1$．
+  \item[$n=2$ 时：]由 $a_1a_2\in\left\{a_1,a_2\right\}$ 得 $a_2=1$ 或 $a_1=1$，$A=\left\{1,t\right\}$，$t>0$，$t\neq1$．
+\end{branches}
+反之，$\left\{1,t\right\}$ 中两个不同元素之积为 $t$；$\left\{\dfrac1t,1,t\right\}$ 中三个积 $\dfrac1t$、$t$、$1$ 都属于这个集合．所以 $A=\left\{1,t\right\}$（$t>0$，$t\neq1$）或 $A=\left\{\dfrac1t,1,t\right\}$（$t>1$）．
+\end{solution}
+
+% 题源ID：EVII-07-E02；类别：原创；精确路径：Exercises/Exercise07/content.tex；题号：例2；范围：2026-11-11 第三轮重新设计，替换原例2（按余数分类的抽屉论证）；由每项至多为 8 估计 m≥4，m=4 时三项都须取到 8，三个互不相同的数不能取自 {1,9}，得 m≥5，再构造 m=5；2026-11-12 第六轮：写明 {1,9} 只有 2 个元素；教学功能：先估计、再分析取等情形并由抽屉原理导出矛盾、最后构造的求最值方法，支撑第1、4题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.8cm}\EVFigVIIExPath\end{minipage}}]
+%
+设整数 $m\geq2$，$x_1,x_2,\ldots,x_m$ 是 $1,2,\ldots,9$ 中互不相同的数，且 $\left\lvert x_1-x_2\right\rvert+\left\lvert x_2-x_3\right\rvert+\cdots+\left\lvert x_{m-1}-x_m\right\rvert=24$．求 $m$ 的最小值．
+\end{example}
+\begin{analysis}
+和为定值而求项数的最小值，分三步：
+\begin{steps}
+  \item 估计每一项的上界：每一项至多为 $9-1=8$，于是 $m-1\geq3$；
+  \item 分析估计取等的情形：每一项都等于 $8$，相邻两数只能是 $1$ 与 $9$；而互不相同的三个数不能都取自 $\left\{1,9\right\}$，这一情形不能出现，估计改进为 $m\geq5$；
+  \item 构造例子，说明 $5$ 能取到．
+\end{steps}
+
+只估计 $m\geq4$ 而不检查等号，或只举出 $m=5$ 的例子，都不能确定最小值．
+\end{analysis}
+\begin{solution}
+每一项满足 $\left\lvert x_i-x_{i+1}\right\rvert\leq9-1=8$，共 $m-1$ 项，故 $24\leq8\left(m-1\right)$，$m\geq4$．
+
+假设 $m=4$，则三项都等于 $8$，每一项中的两个数一个为 $1$、一个为 $9$，所以 $x_1,x_2,x_3$ 都属于 $\left\{1,9\right\}$．但 $\left\{1,9\right\}$ 只有 $2$ 个元素，不能含 $3$ 个互不相同的数，矛盾．所以 $m\geq5$．
+
+取 $x_1,x_2,x_3,x_4,x_5$ 依次为 $1,9,2,8,5$，则和为 $8+7+6+3=24$．所以 $m$ 的最小值为 $5$．
+\end{solution}
+% 题源ID：EVII-07-P01；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2015高考理科.pdf（第2页）；题号：T13；范围：保留原题，仅统一符号和排版；教学功能：先由每项的上界估计个数，再对取到估计的情形作反证，七个不同的点不能取自六个点组成的集合，最后构造取到最小值的例子（讲义第十课）．
+\difficulty{2}
+\begin{exercise}[2015上海高考·T13]
+\label{task:ev07:sine}%
+已知函数 $f\left(x\right)=\sin x$．若存在 $x_1,x_2,\ldots,x_m$ 满足 $0\leq x_1<x_2<\cdots<x_m\leq6\pi$，且 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert+\left\lvert f\left(x_2\right)-f\left(x_3\right)\right\rvert+\cdots+\left\lvert f\left(x_{m-1}\right)-f\left(x_m\right)\right\rvert=12$（$m\geq2$，$m\in\N^*$），则 $m$ 的最小值为\blank[3em]{$8$}．
+\end{exercise}
+\begin{hint}
+仿照例2．每一项 $\left\lvert f\left(x_i\right)-f\left(x_{i+1}\right)\right\rvert$ 至多为多少？由此估计 $m$；若 $m$ 恰好取到这个估计，各个 $f\left(x_i\right)$ 只能取哪些值，$\left[0,6\pi\right]$ 中这样的 $x$ 有几个？最后构造一个例子．
+\end{hint}
+\begin{solution}
+每一项 $\left\lvert f\left(x_i\right)-f\left(x_{i+1}\right)\right\rvert\leq\left\lvert f\left(x_i\right)\right\rvert+\left\lvert f\left(x_{i+1}\right)\right\rvert\leq2$，共 $m-1$ 项，故 $12\leq2\left(m-1\right)$，$m\geq7$．
+
+假设 $m=7$，则六项都等于 $2$，每一项中 $f\left(x_i\right)$ 与 $f\left(x_{i+1}\right)$ 一个为 $1$、一个为 $-1$，所以七个数 $x_i$ 都满足 $\sin x_i=\pm1$，即 $x_i=\dfrac\pi2+k\pi$（$k\in\Z$）．$\left[0,6\pi\right]$ 中这样的数只有 $\dfrac\pi2,\dfrac{3\pi}2,\ldots,\dfrac{11\pi}2$ 六个，七个互不相等的 $x_i$ 不能都取自其中，矛盾．所以 $m\geq8$．
+
+取 $x_1=0$，$x_2,\ldots,x_7$ 依次为 $\dfrac\pi2,\dfrac{3\pi}2,\ldots,\dfrac{11\pi}2$，$x_8=6\pi$，则和为 $1+2\times5+1=12$．所以 $m$ 的最小值为 $8$．
+\end{solution}
+\begin{remark}
+先估计、再构造：由每项至多为 $2$ 得 $m\geq7$；$m=7$ 时估计中的不等号都须取等，由此确定各点只能取最大值点与最小值点，个数不够，导出矛盾．
+\end{remark}
+
+% 题源ID：EVII-07-P03；类别：原创；精确路径：Exercises/Exercise07/content.tex；题号：P03；范围：最小反例证明素因数分解存在，欧几里得构造；删去原第三问（4k+3型素数）；2026-11-12 第五轮改为引导式三问：(a) 非素数分解为两个较小因数，(b) 取最小反例并用 (a) 导出矛盾，(c) 考察 p_1⋯p_k+1 的素因数；2026-11-12 第六轮：题前补正式定义 7.2（整除、因数、倍数、素数、素因数），(a) 补正因数不超过 m 的依据，(c) 补整除其差的论证；教学功能：定理 7.1、7.2（T，thm:ev07:prime-factorization、thm:ev07:infinitely-many-primes），极端原理与反证法．
+\needlines{17}
+\begin{definition}[整除与素数]\label{def:ev07:divisibility}%
+  设 $a,b\in\Z$．若存在 $c\in\Z$，使 $a=bc$，则称 $b$ 整除 $a$，$b$ 称为 $a$ 的因数，$a$ 称为 $b$ 的倍数．大于 $1$ 且除 $1$ 与自身外没有其他正因数的整数称为素数；整除 $a$ 的素数称为 $a$ 的素因数．
+\end{definition}
+\begin{theorem}[素因数分解的存在]\label{thm:ev07:prime-factorization}%
+  每个大于 $1$ 的整数都可以表示为有限个素数的乘积（素数本身视为一个素数的乘积）．
+\end{theorem}
+\begin{theorem}[素数的无穷性]\label{thm:ev07:infinitely-many-primes}%
+  素数有无穷多个．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev07:primes}%
+本题各问中的字母都表示正整数．
+
+\begin{parts}
+  \item
+  设 $m>1$，且 $m$ 不是素数．证明：存在 $a,b$，使 $m=ab$，且 $1<a<m$，$1<b<m$．
+  \answerspace{6}
+
+  \needlines{9}
+  \item
+  假设定理~\ref{thm:ev07:prime-factorization}不成立，由公理~\ref{ax:ev07:well-order}，取大于 $1$ 且不能表示为素数乘积的最小整数 $m$．利用第（1）问导出矛盾，从而证明定理~\ref{thm:ev07:prime-factorization}．
+  \answerspace{8}
+
+  \needlines{10}
+  \item
+  假设素数只有 $p_1,p_2,\ldots,p_k$ 这 $k$ 个，考察 $N=p_1p_2\cdots p_k+1$ 的素因数，证明定理~\ref{thm:ev07:infinitely-many-primes}．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 由素数的定义，$m$ 有一个正因数 $a$，$1<a<m$；记 $m=ab$，比较 $b$ 与 $1$、$m$ 的大小．
+  \item $m$ 不是素数；对 $m$ 的两个较小因数，最小性说明了什么？
+  \item 由定理~\ref{thm:ev07:prime-factorization}，$N$ 有素因数；若它是某个 $p_i$，考虑 $N-p_1p_2\cdots p_k$．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item $m>1$ 且不是素数，由定义~\ref{def:ev07:divisibility}，$m$ 有正因数 $a$，$a\neq1$ 且 $a\neq m$．记 $m=ab$，$b\in\Z$．由 $a>0$、$m>0$ 得 $b>0$，故 $b\geq1$，$a=\dfrac mb\leq m$，从而 $1<a<m$．
+
+  由 $a>1$ 得 $b=\dfrac ma<m$，由 $a<m$ 得 $b>1$．
+  \item 假设结论不成立，则大于 $1$ 且不能表示为素数乘积的整数组成非空集合，由公理~\ref{ax:ev07:well-order}，取其中最小者 $m$．
+
+  素数本身是一个素数的乘积，故 $m$ 不是素数．由第（1）问，$m=ab$，$1<a<m$，$1<b<m$．
+
+  由 $m$ 最小，$a,b$ 都能表示为素数的乘积，于是 $m=ab$ 也能，矛盾．所以定理~\ref{thm:ev07:prime-factorization}成立．
+  \item $2$ 是素数．假设素数只有 $p_1,p_2,\ldots,p_k$（$k\geq1$）．令 $N=p_1p_2\cdots p_k+1>1$，由定理~\ref{thm:ev07:prime-factorization}，$N$ 是若干个素数之积，其中任一个都是 $N$ 的素因数，它是某个 $p_i$．
+
+  设 $N=p_iu$，$p_1p_2\cdots p_k=p_iv$，$u,v\in\Z$，则 $p_i\left(u-v\right)=N-p_1p_2\cdots p_k=1$．由 $p_i>0$ 得 $u-v$ 是正整数，于是 $1=p_i\left(u-v\right)\geq p_i>1$，矛盾．所以素数有无穷多个．
+\end{parts}
+\end{proof}
+\begin{remark}
+两个证明都从结论不成立出发：第（2）问取最小的反例，由第（1）问的两个较小因数得出矛盾；第（3）问由所列的素数构造一个数，它的素因数不在所列之中．所构造的数本身不必是素数，如 $2\times3\times5\times7\times11\times13+1=30031=59\times509$．
+\end{remark}
+
+% 题源ID：EVII-07-P04；类别：原创；精确路径：Exercises/Exercise07/content.tex；题号：P04；范围：用加倍与偶数减半的操作证明奇部相同是互相可达的充要条件，并保留整除推论。一般抽屉原理的证明，按最大奇因数分类证明整除关系，并说明个数不能减少；2026-11-12 第五轮改为引导式三问：(a) 假设每类至多 k 个元素证明抽屉原理，(b) 由最小数原理取 x=2^j t 中最小的 t 并证明它是奇数、同一 t 的两数有整除关系，(c) 按 t 分类用抽屉原理并给出 n 个数的反例；2026-11-12 第六轮：(c) 补奇部 t≤x；教学功能：用不变量排除不可达状态，再用具体操作证明充分性。定理 7.3 抽屉原理（T，thm:ev07:pigeonhole）．
+\needlines{11}
+\begin{theorem}[抽屉原理]\label{thm:ev07:pigeonhole}%
+  设 $k,m\in\N$，$r\in\N^*$．将 $m$ 个元素分为 $r$ 类，每个元素恰属于一类．若 $m>kr$，则至少有一类含有不少于 $k+1$ 个元素．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev07:pigeonhole}%
+设 $n\in\N^*$．
+
+\begin{parts}
+  \item
+  假设每一类至多含 $k$ 个元素，估计元素的总数，证明定理~\ref{thm:ev07:pigeonhole}．
+  \answerspace{4}
+
+  \needlines{14}
+  \item
+  设 $x\in\N^*$．在使 $x=2^jt$（$j\in\N$）成立的正整数 $t$ 中取最小者，证明它是奇数，称它为 $x$ 的奇部．每次操作可将当前数加倍，或在它为偶数时将它减半．证明两个正整数能够互相到达的充要条件是奇部相同，并说明奇部相同的两个数中较小者整除较大者．
+  \answerspace{14}
+
+  \needlines{10}
+  \item
+  从 $1,2,\ldots,2n$ 中任取 $n+1$ 个不同的数．证明其中必有两个数，一个整除另一个；并说明将 $n+1$ 改为 $n$ 时结论不一定成立．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 每一类至多 $k$ 个元素时，$r$ 类合起来至多有多少个元素？与 $m>kr$ 比较．
+  \item 若最小的 $t$ 是偶数，可将它的一个因数 $2$ 移到 $2^j$ 中．再将两个数分别写成奇数与 $2$ 的幂之积，考察一次操作改变了什么．
+  \item $1,2,\ldots,2n$ 的奇部有几种可能？按奇部分类后用定理~\ref{thm:ev07:pigeonhole}；说明 $n$ 个数不够时，从较大的数中选取．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 假设每一类至多有 $k$ 个元素，则 $r$ 类的元素总数至多为 $kr$，而 $kr<m$，矛盾．所以至少有一类含有不少于 $k+1$ 个元素．
+  \item $x=2^0x$，故这样的正整数 $t$ 组成的集合非空，由公理~\ref{ax:ev07:well-order}，其中有最小者 $t$，设 $x=2^jt$．若 $t$ 是偶数，则 $t'=\dfrac t2$ 是正整数，$x=2^{j+1}t'$，且 $t'<t$，与 $t$ 最小矛盾．所以 $t$ 是奇数．
+
+  表示 $x=2^it$（$t$ 为奇数）是唯一的：若 $2^it=2^js$ 且 $s$ 为奇数，$i<j$ 会推出 $t$ 为偶数，互换 $i,j$ 与 $t,s$ 的地位，$i>j$ 同理矛盾．加倍或将偶数减半只改变指数，故能够互相到达的两个数奇部必相同．
+
+  反之，设两数为 $2^it$ 与 $2^jt$．若 $i<j$，连续加倍 $j-i$ 次即可从前者到达后者，沿原路径连续减半可返回，且后者是前者的 $2^{j-i}$ 倍．$i>j$ 时互换两数即可；$i=j$ 时两数相同，无须操作．
+  \item 当 $1\leq x\leq2n$ 时，$x$ 的奇部 $t$ 是奇数，且 $t\leq2^jt=x\leq2n$，$t\in\left\{1,3,\ldots,2n-1\right\}$，共 $n$ 种可能．按奇部将所取的 $n+1$ 个数分为 $n$ 类，由定理~\ref{thm:ev07:pigeonhole}（$k=1$），必有两个不同的数 $x<y$ 的奇部相同，由第（2）问，$x$ 整除 $y$．
+
+  取 $n+1,n+2,\ldots,2n$ 这 $n$ 个数．若其中 $x<y$，则 $1<\dfrac yx\leq\dfrac{2n}{n+1}<2$，$\dfrac yx$ 不是整数，故没有一个数整除另一个．所以 $n+1$ 不能改为 $n$．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（2）问用最小数原理取奇部，与第~\ref{task:ev07:primes}~题第（2）问取最小反例相同：若最小者是偶数，就能造出更小的一个．第（3）问由抽屉原理确定两个数存在，但不指出是哪两个；反例说明 $n+1$ 是使结论必定成立的最少个数．例2中三个互不相同的数不能取自 $\left\{1,9\right\}$，第~\ref{task:ev07:sine}~题中七个互不相等的数不能取自六个数组成的集合，都是定理中 $k=1$ 的情形．
+\end{remark}
+
+% 题源ID：EVII-07-P05；类别：原创；精确路径：Exercises/Exercise07/content.tex；题号：P05；范围：以最小分母与更小分母的构造证明非完全平方数的平方根为无理数（2026-11-11 原例1的 √2 被替换后，提示与解答改为自足，n=2 的情形写入点评），再用于等差数列；难度由原稿最高档降一档；2026-11-12 第五轮改为引导式三问：(a) 由最小数原理取 j^2>n 的最小 j 得 k<√n<k+1，(b) 取最小分母并给出更小分母 q'=p-kq、p'=nq-kp，(c) 等差数列的应用；2026-11-12 第六轮：题前补正式定义 7.3（有理数、无理数、Q、完全平方数），(c) 写明有理数对四则运算封闭，点评删去与小问重复的两句；教学功能：定理 7.4 平方根的无理性（T，thm:ev07:sqrt-irrational）．
+\needlines{16}
+\begin{definition}[完全平方数]\label{def:ev07:square-number}%
+  若正整数 $n$ 等于某个正整数的平方，则称 $n$ 为完全平方数．有理数与无理数见定义~\ref{def:foundation:number-sets}．
+\end{definition}
+\begin{theorem}[平方根的无理性]\label{thm:ev07:sqrt-irrational}%
+  若正整数 $n$ 不是完全平方数，则 $\sqrt n$ 是无理数．
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev07:sqrt}%
+设 $n$ 是正整数，且 $n$ 不是完全平方数．
+
+\begin{parts}
+  \item
+  由公理~\ref{ax:ev07:well-order}，取满足 $j^2>n$ 的最小正整数 $j$，令 $k=j-1$．证明：$k\in\N^*$，且 $k<\sqrt n<k+1$．
+  \answerspace{9}
+
+  \needlines{12}
+  \item
+  假设 $\sqrt n$ 是有理数，由公理~\ref{ax:ev07:well-order}，在使 $\sqrt n=\dfrac pq$（$p,q\in\N^*$）成立的分母 $q$ 中取最小者．令 $q'=p-kq$，$p'=nq-kp$，证明 $q',p'$ 都是正整数，$q'<q$，且 $\sqrt n=\dfrac{p'}{q'}$，从而证明定理~\ref{thm:ev07:sqrt-irrational}．
+  \answerspace{11}
+
+  \needlines{15}
+  \item
+  证明：$\sqrt2,\sqrt3,\sqrt5$ 不能是同一个等差数列中的三项．
+  \answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $n+1$ 满足 $j^2>n$，$1$ 不满足；由 $j$ 的最小性比较 $k^2$ 与 $n$，再利用 $n$ 不是完全平方数与定理~\ref{thm:ev01:square-order}．
+  \item 由 $p=q\sqrt n$ 将 $q'$ 写成 $q\left(\sqrt n-k\right)$，利用第（1）问的 $0<\sqrt n-k<1$；再用同样的方法表示 $p'$．
+  \item 若它们是某个等差数列中的三项，由它们的序号得到一个有理数比值，平方后归结为某个平方根的无理性．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 满足 $j^2>n$ 的正整数 $j$ 组成非空集合（$n+1$ 属于它），由公理~\ref{ax:ev07:well-order}，其中有最小者 $j$．由 $1^2\leq n$ 知 $j\geq2$，故 $k=j-1\in\N^*$．由 $j$ 最小，$k^2\leq n$；又 $n$ 不是完全平方数，故 $k^2<n<\left(k+1\right)^2$．
+
+  由定理~\ref{thm:ev01:square-order}，若 $\sqrt n\leq k$ 则 $n\leq k^2$，若 $\sqrt n\geq k+1$ 则 $n\geq\left(k+1\right)^2$，都矛盾，故 $k<\sqrt n<k+1$．
+  \item 假设 $\sqrt n$ 是有理数，则使 $\sqrt n=\dfrac pq$（$p,q\in\N^*$）的分母 $q$ 组成非空正整数集合，由公理~\ref{ax:ev07:well-order}，取其中最小者 $q$，相应的分子为 $p$．
+
+  $q'=p-kq$、$p'=nq-kp$ 都是整数．由 $p=q\sqrt n$，得 $q'=q\left(\sqrt n-k\right)$，由第（1）问，$0<q'<q$；又 $p'=q\sqrt n\left(\sqrt n-k\right)=\sqrt n\,q'>0$．
+
+  于是 $\sqrt n=\dfrac{p'}{q'}$，$p',q'\in\N^*$，其分母 $q'<q$，与 $q$ 最小矛盾．因此 $\sqrt n$ 是无理数．
+  \item 假设存在公差为 $d$ 的等差数列（定义~\ref{def:foundation:sequence-representations}）$\left\{a_m\right\}$ 及正整数 $p,q,r$，使 $a_p=\sqrt2$、$a_q=\sqrt3$、$a_r=\sqrt5$．由 $a_m=a_1+\left(m-1\right)d$，得 $\sqrt3-\sqrt2=\left(q-p\right)d$，$\sqrt5-\sqrt2=\left(r-p\right)d$．
+
+  前者不为 $0$，故 $q\neq p$．记 $\lambda=\dfrac{r-p}{q-p}\in\Q$，则 $\sqrt5=\lambda\sqrt3+\left(1-\lambda\right)\sqrt2$．两边平方，并由定理~\ref{thm:ev01:sqrt-product}，$\sqrt3\sqrt2=\sqrt6$，得
+  $$
+    5=3\lambda^2+2\left(1-\lambda\right)^2+2\lambda\left(1-\lambda\right)\sqrt6 .
+  $$
+
+  $\lambda=0$ 时 $\sqrt5=\sqrt2$，$\lambda=1$ 时 $\sqrt5=\sqrt3$，都不成立，故 $\lambda\left(1-\lambda\right)\neq0$．有理数经加、减、乘及除以非零有理数所得仍为有理数，所以下式右边是有理数，$\sqrt6\in\Q$：
+  $$
+    \sqrt6=\dfrac{5-3\lambda^2-2\left(1-\lambda\right)^2}{2\lambda\left(1-\lambda\right)} .
+  $$
+
+  但 $2^2<6<3^2$，$6$ 不是完全平方数，由定理~\ref{thm:ev07:sqrt-irrational}，$\sqrt6$ 是无理数，矛盾．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（2）问取最小的分母，再由 $\sqrt n-k\in\left(0,1\right)$ 构造更小的分母 $q\left(\sqrt n-k\right)$；与例1相同，新对象越过了极端，导出矛盾．这一证明不依赖素因数分解的唯一性；$n=2$ 时 $k=1$，即 $\sqrt2$ 是无理数．
+\end{remark}
+
+\answertable

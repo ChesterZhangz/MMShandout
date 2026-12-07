@@ -1,0 +1,900 @@
+% 第十课 选择题与填空题的解题策略（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms2.md，验算见 checks/verify_mms2.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 题干之后的【方法】（approach）只在教师版显示。
+
+\maketitle
+
+\section{特殊值与特殊位置}
+
+在题设允许的范围内选取具体的数、函数、数列或向量检验选项，称为\term{特殊值法}；选取图形的特殊位置求出特殊点或特殊值，称为\term{特殊位置法}．
+
+\begin{conclusion}[特殊值与特殊位置的有效范围]\label{c10:special}
+\begin{points}
+\item 选项断言“恒成立”“一定成立”时，取一个满足题设全部条件而结论不成立的特殊值，即可否定该选项；特殊值使结论成立，不能说明该选项正确．
+\item 所取的特殊值须能区分各选项：先试 $0$、$\pm1$、区间端点与使某一项为零的值；若几个选项给出相同结果，再取靠近边界或使条件“刚好成立”的值．特殊值必须满足题设的全部条件．
+\item 求参数时，代入特殊值只得到必要条件：选择题可用它排除选项，填空题必须再验证充分性（见本学期第七课结论《先特殊后一般》（1））．
+\item 图形在某一变换（对称、旋转）下不变时，可由这一变换求出图形上的特殊点；图形的整体性质须对一般位置论证．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+题设对全部 $x$ 成立时，对 $x_0$ 也成立，故代入 $x_0$ 得到的是必要条件；满足这一条件的参数，未必使题设对其余的 $x$ 成立．
+
+题设本身矛盾（满足题设的对象不存在）时，赋值仍可能解出参数，故填空题须写出满足题设的对象．
+\end{derivation}
+
+\begin{explanation}
+反例的位置：先将选项化为与同一个量比较的形式，求出选项成立与不成立的分界，再在分界的两侧分别取值．
+
+例~1 中 B、D 化为 $\left(x-1\right)\left(y-1\right)$ 与 $1$ 比较，分界为曲线 $\left(x-1\right)\left(y-1\right)=1$：B 的反例须靠近点 $\left(1,1\right)$，D 的反例须远离这一点．
+
+赋值的选法：在函数方程中赋值，须使赋值后的自变量落在解析式已知的区间内．
+
+例~3 中取 $x=\pm1$、$\pm\dfrac12$，是为了得到 $f\left(3\right)$、$f\left(\dfrac52\right)$、$f\left(\dfrac32\right)$，三个自变量都属于 $\left[\dfrac32,3\right]$．
+
+特殊位置：图形在某一变换下不变时，这一变换给出图形上的特殊点（例~2 中坐标轮换给出 $C$、$D_1$、$B_1$）；特殊点不能说明其余的点在哪里，轨迹是否越过坐标平面，须由一般点的坐标范围判断．
+\end{explanation}
+
+\begin{attention}
+学生常取边界值作特殊值：例~1 中 $y=1$ 不满足 $x>y>1$，否定 B 须取 $y=\dfrac65$ 这样靠近边界的值．
+
+例~3 若改为填空题，由赋值解出 $a=-4$、$b=3$ 后，还须写出满足题设的函数（解析末段），说明这样的 $f\left(x\right)$ 存在．
+\end{attention}
+
+\importance{3}
+% 题源ID：L10-MMS2-E01；类别：规范化整理；精确路径：2027Winter/references/2026上海春考（回忆版）.pdf（第2页，所附答案第8页；回忆版，网址 https://gaokao-math.pages.dev/春季高考/2026/2026上海春季.pdf）；题号：T14；范围：回忆版题面，保留条件、四个选项与单选任务，仅统一符号和排版．
+\begin{example}[2026上海春考（回忆版）·T14][30mm]
+已知 $x>y>1$，则下列不等式恒成立的是\choice{$\mathrm C$}
+\begin{choices}(4)
+\task $x>y^2$
+\task $xy>x+y$
+\task $x^2>y$
+\task $x+y>xy$
+\end{choices}
+\end{example}
+
+\begin{approach}
+由 $xy-x-y=\left(x-1\right)\left(y-1\right)-1$，B、D 化为 $\left(x-1\right)\left(y-1\right)$ 与 $1$ 比较，反例分别取在曲线 $\left(x-1\right)\left(y-1\right)=1$ 的两侧；C 须证明．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：四个选项都是“恒成立”的判断，条件只有 $x>y>1$}{错误的选项各举一组反例；B、D 化为 $\left(x-1\right)\left(y-1\right)$ 与 $1$ 比较，反例取在 $\left(x-1\right)\left(y-1\right)=1$ 的两侧；正确的选项 C 须证明．}
+\end{thinkmap}
+
+\begin{solution}
+B、D 两项化为与 $1$ 比较：$xy-\left(x+y\right)=\left(x-1\right)\left(y-1\right)-1$，故 B 等价于 $\left(x-1\right)\left(y-1\right)>1$，D 等价于 $\left(x-1\right)\left(y-1\right)<1$．
+
+逐项判断：
+\begin{labelled}
+\item[A：]取 $x=3$，$y=2$，满足 $x>y>1$，而 $y^2=4>x$，A 不恒成立．
+\item[B：]取 $x=2$，$y=\dfrac65$，满足 $x>y>1$，而 $\left(x-1\right)\left(y-1\right)=\dfrac15<1$，B 不恒成立．
+\item[C：]由 $x>1$ 得 $x^2>x$，又 $x>y$，由不等式的传递性，$x^2>y$，C 恒成立．
+\item[D：]取 $x=3$，$y=2$，$\left(x-1\right)\left(y-1\right)=2>1$，D 不恒成立．
+\end{labelled}
+
+\centerfigure{\FigBSpringRegion}{区域 $1<y<x$ 中，A 在曲线 $y=\sqrt x$ 上方不成立，B、D 分别在曲线 $\Gamma$：$\left(x-1\right)\left(y-1\right)=1$ 的下方、上方不成立}
+
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+只取 $x=3$，$y=2$ 一组值，只能否定 A、D；B 在 $\left(x-1\right)\left(y-1\right)<1$ 的点处才失效．
+\end{remark}
+
+\importance{3}
+% 题源ID：L10-MMS2-E02；类别：规范化整理；精确路径：2027Winter/references/2026上海高考（回忆版）.pdf（第2页，附图；回忆版，网址 https://gaokao-math.pages.dev/普通高考/2026/2026上海.pdf）；题号：T16；范围：回忆版题面，“存在一个正方体……其中 A 为坐标原点”改述为“正方体……的顶点 A 为坐标原点”，补写“所在直线”；原图按斜二测用精确 TikZ 重绘；原卷无答案，答案 A 由解析与数值验算确定．
+\begin{example}[2026上海高考（回忆版）·T16][32mm][\FigBCube]
+如图，在空间直角坐标系中，正方体 $ABCD-A_1B_1C_1D_1$ 的顶点 $A$ 为坐标原点，$AB$、$AD$、$AA_1$ 所在直线分别为 $x$ 轴、$y$ 轴、$z$ 轴．将正方体绕对角线 $AC_1$ 所在直线旋转一周，点 $C$ 经过的卦限的个数为\choice{$\mathrm A$}
+\begin{choices}(4)
+\task $1$
+\task $2$
+\task $3$
+\task $4$
+\end{choices}
+\end{example}
+
+\begin{approach}
+坐标轮换 $\left(x,y,z\right)\mapsto\left(z,x,y\right)$ 给出轨迹上的三个特殊点 $C$、$D_1$、$B_1$，它们都在坐标平面上；一般点由 $\left(y+z\right)^2\leq2\left(y^2+z^2\right)$ 得 $0\leq x\leq\dfrac43$，三个坐标都非负．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 点 $C$ 绕 $AC_1$ 旋转，轨迹是圆；所求是圆经过的卦限个数，坐标平面上的点不属于任何卦限．
+\xtry 画出旋转的大致轨迹，由直观判断经过的卦限．
+\xstuck 轨迹是空间中的斜圆，由直观不能确定它是否越过坐标平面进入其他卦限．
+\xturn 写出轨迹的方程 $x+y+z=2$，$x^2+y^2+z^2=2$；由坐标轮换得三个特殊点 $\left(1,1,0\right)$、$\left(0,1,1\right)$、$\left(1,0,1\right)$，再求一般点的坐标的范围．
+\xpath \map{$y+z=2-x$，$y^2+z^2=2-x^2$\so$\left(2-x\right)^2\leq2\left(2-x^2\right)$\so$0\leq x\leq\frac43$}
+\xcheck 三个坐标都非负，坐标为 $0$ 的点只有三个特殊点，轨迹的其余部分都在第一卦限，只经过 $1$ 个卦限．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+三个坐标平面将空间分为八个卦限，坐标平面上的点不属于任何卦限．
+
+设棱长为 $1$（棱长为 $a$ 时各点的坐标乘以 $a$，所在的卦限不变），则 $C\left(1,1,0\right)$，$C_1\left(1,1,1\right)$，$B_1\left(1,0,1\right)$，$D_1\left(0,1,1\right)$．
+\begin{steps}
+\item 轨迹的方程．
+
+旋转时点 $C$ 到 $A$ 的距离保持为 $\left\lvert AC\right\rvert=\sqrt2$，且点 $C$ 始终在过 $C$ 且垂直于 $AC_1$ 的平面内．
+
+由 $\overrightarrow{AC_1}=\left(1,1,1\right)$，这一平面的方程为 $x+y+z=2$．
+
+故轨迹是以 $M\left(\dfrac23,\dfrac23,\dfrac23\right)$ 为圆心、$\left\lvert MC\right\rvert=\dfrac{\sqrt6}3$ 为半径的圆，轨迹上的点 $\left(x,y,z\right)$ 满足
+$$
+x+y+z=2,\qquad x^2+y^2+z^2=2 .
+$$
+\item 特殊位置．
+
+坐标轮换 $\left(x,y,z\right)\mapsto\left(z,x,y\right)$ 保持这一方程组不变，故 $C\left(1,1,0\right)$ 的像 $D_1\left(0,1,1\right)$ 与 $D_1$ 的像 $B_1\left(1,0,1\right)$ 也在轨迹上（对应旋转 $120^\circ$ 与 $240^\circ$）．
+
+这三点分别在平面 $xOy$、$yOz$、$zOx$ 上．
+\item 一般位置．
+
+对轨迹上任一点，$y+z=2-x$，$y^2+z^2=2-x^2$．
+
+由 $\left(y+z\right)^2\leq2\left(y^2+z^2\right)$，得
+$$
+\left(2-x\right)^2\leq2\left(2-x^2\right) ,
+$$
+即 $3x^2-4x\leq0$，$0\leq x\leq\dfrac43$；$x=0$ 时 $y+z=2$，$y^2+z^2=2$，得 $y=z=1$，该点为 $D_1$．
+
+交换 $x$ 与 $y$（或 $x$ 与 $z$）的位置，方程组不变，同理可得 $0\leq y\leq\dfrac43$，$0\leq z\leq\dfrac43$，且 $y=0$ 仅在 $B_1$ 处成立，$z=0$ 仅在 $C$ 处成立．
+\end{steps}
+
+所以除 $C$、$B_1$、$D_1$ 外，轨迹上的点三个坐标都为正，属于第一卦限；这三点在坐标平面上，不属于任何卦限．\result{点 $C$ 只经过第一卦限，故选 $\mathrm A$．}
+
+\centerfigure{\FigBCubeOrbit}{点 $C$ 的轨迹是 $\triangle CB_1D_1$ 的外接圆，与三个坐标平面分别只有公共点 $C$、$D_1$、$B_1$}
+\end{solution}
+
+\begin{remark}
+若认为轨迹上的点在 $C$、$B_1$、$D_1$ 两侧某个坐标异号，会得出经过多个卦限的错误结论．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS2-E03；类别：规范化整理；精确路径：2027Winter/references/2026全国二卷.pdf（第1页；非官方排版，网址 https://gaokao-math.pages.dev/普通高考/2026/）；题号：T8；范围：保留原题与四个选项，仅统一符号和排版；原卷无答案，答案 D 经独立求解与验算．
+\begin{example}[2026全国二卷·T8][36mm]
+已知 $f\left(x\right)$ 是定义域为 $\R$ 的偶函数，$f\left(x\right)+f\left(x-2\right)=0$，且当 $x\in\left[\dfrac32,3\right]$ 时，$f\left(x\right)=x^2+ax+b$，则\choice{$\mathrm D$}
+\begin{choices}(4)
+\task $a=-2$，$b=-3$
+\task $a=-2$，$b=3$
+\task $a=-4$，$b=-3$
+\task $a=-4$，$b=3$
+\end{choices}
+\end{example}
+
+\begin{approach}
+由 $f\left(x+2\right)=-f\left(x\right)$ 与偶性赋值，使赋值后的自变量落在 $\left[\dfrac32,3\right]$ 内：$f\left(3\right)=-f\left(1\right)=0$，$f\left(\dfrac52\right)=f\left(\dfrac32\right)$，两个方程定出 $a$、$b$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 两个参数 $a$、$b$，解析式只在 $\left[\frac32,3\right]$ 上给出；$f\left(x\right)$ 为偶函数，且 $f\left(x+2\right)=-f\left(x\right)$．
+\xtry 先由两个条件求出 $f\left(x\right)$ 在 $\R$ 上的解析式，再与 $x^2+ax+b$ 比较．
+\xstuck 其他区间上的解析式须由 $\left[\frac32,3\right]$ 上的解析式推出，而它含未知的 $a$、$b$，推理循环．
+\xturn 赋值得必要条件：选取特殊值，使赋值后的自变量落在 $\left[\frac32,3\right]$ 内，得到关于 $a$、$b$ 的两个方程．
+\xpath \map{\need{$f\left(3\right)=-f\left(1\right)=0$\so$9+3a+b=0$\\$f\left(\frac52\right)=f\left(\frac32\right)$\so$a=-4$}\so$b=3$}
+\xcheck 存在性：周期为 $4$、在 $\left[-1,1\right]$ 上为 $1-x^2$ 的函数满足题设，见解析末段的检验．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+以 $x+2$ 代换 $f\left(x\right)+f\left(x-2\right)=0$ 中的 $x$，得 $f\left(x+2\right)=-f\left(x\right)$．
+
+取 $x=-1$，得 $f\left(1\right)=-f\left(-1\right)$；由偶函数的定义，$f\left(-1\right)=f\left(1\right)$，故 $f\left(1\right)=0$．
+
+再取 $x=1$，得 $f\left(3\right)=-f\left(1\right)=0$，即
+$$
+9+3a+b=0 .
+$$
+
+取 $x=\dfrac12$ 与 $x=-\dfrac12$，得 $f\left(\dfrac52\right)=-f\left(\dfrac12\right)$，$f\left(\dfrac32\right)=-f\left(-\dfrac12\right)=-f\left(\dfrac12\right)$，故 $f\left(\dfrac52\right)=f\left(\dfrac32\right)$，即
+$$
+\frac{25}4+\frac52a+b=\frac94+\frac32a+b ,
+$$
+得 $a=-4$，从而 $b=-9-3a=3$．\result{故选 $\mathrm D$．}
+
+检验存在性：周期为 $4$、在 $\left[-1,1\right]$ 上为 $1-x^2$、在 $\left[1,3\right]$ 上为 $\left(x-2\right)^2-1$ 的函数是偶函数，满足 $f\left(x\right)+f\left(x-2\right)=0$，且在 $\left[\dfrac32,3\right]$ 上等于 $x^2-4x+3$．
+\end{solution}
+
+\begin{remark}
+特殊值 $x=\pm1$、$\pm\dfrac12$ 给出的都是必要条件，也可先由 $f\left(3\right)=0$ 排除 B、C，再由 $f\left(\dfrac32\right)=f\left(\dfrac52\right)$ 排除 A．
+\end{remark}
+
+\section{排除法与估算}
+
+由题设推出正确答案必须具有的性质，称为\term{必要特征}；以必要特征否定选项的方法，称为\term{排除法}．用带有误差范围的近似值比较选项的方法，称为\term{估算}．
+
+\begin{conclusion}[排除法]\label{c10:exclude}
+\begin{points}
+\item 常用的必要特征：奇偶性与图像的对称性，单调性，特殊点处函数值的符号，相邻函数值之差的增减；不具有某一必要特征的选项不可能正确．
+\item 由图像判断解析式时，仅能依据图像的定性特征（对称性、特殊点处函数值的符号、某点附近的单调性），不能依据从图中量出的数据下结论：示意图往往不按比例，上海卷也常常不给图，须自己画草图．
+\item 排除法只适用于选择题；填空题的结果必须由推理得到．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[估算的误差范围]\label{c10:estimate}
+\begin{points}
+\item 先求出所求量的精确表达式或解集的端点，再只对其中的常数估算．
+\item 估算须给出所求量所在的区间，不能只算一个近似值：区间内只含一个选项时选它；题目问“大约”时，区间须落在该选项与相邻两个选项的中点之间．
+\item 常用的界：$0.3010<\lg2<0.3011$，$3.14<\pi<3.15$．比较 $a^t$ 与给定的数时，可逐次平方，每步保留上、下界，确定 $t$ 所在的两个相邻整数．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+选项 $c$ 对区间 $\left(m,M\right)$ 中每一点都最近，当且仅当这一区间落在 $c$ 与相邻两个选项的中点之间．
+
+例~6 的选项 $14$、$18$、$20$、$24$ 中，$18$ 对应的范围是 $\left(16,19\right)$，由 $18<t<19$ 选 $18$；估计值 $19.2$ 越过了中点 $19$，故误选 $20$．
+\end{derivation}
+
+\begin{explanation}
+必要特征按选项的形式选取：选项为数据时，看单调性与相邻函数值之差（例~4）；选项为解析式时，先检验奇偶性，再取使某一项为零的点比较函数值的符号（例~5 中 $x=1$ 使 $\sin\pi x=0$）．
+
+一个特征排除不尽时，再由题设推出新的特征，不能在其余选项中凭图形的印象选取．
+
+估算所需的精度由端点到分界的距离决定：例~7 中 $\dfrac{11\pi}6\approx5.76$ 离 $6$ 较远，$3.14<\pi<3.15$ 已够；例~6 中 $t\approx18.01$ 离中点 $16$、$19$ 都较远，逐次平方保留四位小数即可．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L10-MMS2-E04；类别：规范化整理；精确路径：素材/2025一模/07-2025徐汇一模.pdf（第2页，答案第5页）；题号：T15；范围：原卷四个选项为数表，改写为依次给出 $f(1)$、$f(2)$、$f(3)$、$f(4)$ 的四组数据，数值不变；条件、设问与答案不变．
+\begin{example}[2025徐汇一模·T15][40mm]
+已知函数 $y=f\left(x\right)$ 与它的导函数 $y=f'\left(x\right)$ 的定义域均为 $\R$．若函数 $y=f\left(x\right)$ 是偶函数，且 $y=f'\left(x\right)$ 在 $\left(-\infty,0\right)$ 上是严格增函数，则下列各组数据中，可能依次为 $f\left(1\right)$、$f\left(2\right)$、$f\left(3\right)$、$f\left(4\right)$ 的值的是\choice{$\mathrm B$}
+\begin{choices}(2)
+\task $2.8188$，$1.0000$，$0.3644$，$0.2468$
+\task $0.7580$，$1.0000$，$1.3188$，$1.7979$
+\task $2.4132$，$1.0000$，$1.5885$，$4.1116$
+\task $0.8664$，$1.0000$，$1.1188$，$1.2240$
+\end{choices}
+\end{example}
+
+\begin{approach}
+由题设推出两个必要特征：$f\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格增；$g\left(x\right)=f\left(x+1\right)-f\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格增，即相邻函数值之差递增．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：选项是四组数值，题设只给出偶函数与导函数在 $\left(-\infty,0\right)$ 上严格增}{推出两个必要特征来排除选项：$f\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格增；相邻函数值之差 $f\left(x+1\right)-f\left(x\right)$ 随 $x$ 增大而增大．}
+
+\map{\goal{排除选项}\from\paths{\ok{由题设推出必要特征，逐项检验}\\[2pt]\no{对每组数据构造满足题设的函数}{构造只能说明可能，不能排除}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{steps}
+\item 导函数是奇函数．
+
+对 $f\left(-x\right)=f\left(x\right)$ 两边求导，得 $-f'\left(-x\right)=f'\left(x\right)$，故 $f'\left(x\right)$ 是奇函数，$f'\left(0\right)=0$．
+\item $f'\left(x\right)$ 在 $\left(0,+\infty\right)$ 上严格增．
+
+对 $0<x_1<x_2$，$-x_2<-x_1<0$，故 $f'\left(-x_2\right)<f'\left(-x_1\right)$，从而 $f'\left(x_1\right)=-f'\left(-x_1\right)<-f'\left(-x_2\right)=f'\left(x_2\right)$．
+\item $x>0$ 时 $f'\left(x\right)>0$．
+
+先证 $x<0$ 时 $f'\left(x\right)<0$．
+
+若存在 $x_0<0$ 使 $f'\left(x_0\right)\geq0$，记 $c=f'\left(\dfrac{x_0}2\right)$，则 $c>f'\left(x_0\right)\geq0$，且 $x\in\left(\dfrac{x_0}2,0\right)$ 时 $f'\left(x\right)>c$．
+
+函数 $f\left(x\right)-cx$ 在 $\left[\dfrac{x_0}2,0\right]$ 上严格增，故 $h\in\left(\dfrac{x_0}2,0\right)$ 时 $f\left(h\right)-ch<f\left(0\right)$，即 $\dfrac{f\left(h\right)-f\left(0\right)}h>c$．
+
+令 $h$ 从左侧趋于 $0$，由导数的定义，$f'\left(0\right)\geq c>0$，与 $f'\left(0\right)=0$ 矛盾．
+
+于是 $x>0$ 时 $f'\left(x\right)=-f'\left(-x\right)>0$，$f\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格增．
+\item 相邻函数值之差递增．
+
+记 $g\left(x\right)=f\left(x+1\right)-f\left(x\right)$．
+
+$x>0$ 时 $g'\left(x\right)=f'\left(x+1\right)-f'\left(x\right)>0$，故 $g\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格增，$g\left(1\right)<g\left(2\right)<g\left(3\right)$，即
+$$
+f\left(2\right)-f\left(1\right)<f\left(3\right)-f\left(2\right)<f\left(4\right)-f\left(3\right) .
+$$
+\end{steps}
+
+所以 $f\left(1\right)<f\left(2\right)<f\left(3\right)<f\left(4\right)$，且相邻两个函数值之差递增．
+
+逐项检验：
+\begin{labelled}
+\item[A：]$f\left(1\right)>f\left(2\right)$，不满足单调性，排除．
+\item[B：]函数值递增，相邻之差依次为 $0.2420$、$0.3188$、$0.4791$，递增，两个特征都满足．
+\item[C：]$f\left(1\right)>f\left(2\right)$，排除．
+\item[D：]函数值递增，相邻之差依次为 $0.1336$、$0.1188$、$0.1052$，递减，排除．
+\end{labelled}
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+A、C 的相邻之差递增，D 的函数值递增，两个必要特征须同时使用．
+
+其余三个选项都已排除，B 满足两个特征；也可构造满足题设且在 $1,2,3,4$ 处取 B 中各值的六次偶多项式．
+
+由 $f'\left(0\right)=0$ 及 $f'\left(x\right)$ 在 $0$ 的两侧分别严格增，不能推出 $x>0$ 时 $f'\left(x\right)>0$，第三步不能省略．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS2-E05；类别：规范化整理；精确路径：2027Winter/references/2026天津.pdf（第1页；非官方排版，网址 https://gaokao-math.pages.dev/普通高考/2026/2026天津.pdf）；题号：T4；范围：保留原题与四个选项；原图为所选答案的图像，按 $y=-x+\sin\pi x$ 用精确 TikZ 重绘；原卷无答案，答案 C 经独立求解．
+\begin{example}[2026天津卷·T4][38mm][\FigBTianjinGraph]
+函数 $f\left(x\right)$ 的部分图像如图所示，则 $f\left(x\right)$ 的解析式可能为\choice{$\mathrm C$}
+\begin{choices}(2)
+\task $f\left(x\right)=x+\sin\pi x$
+\task $f\left(x\right)=x-\sin\pi x$
+\task $f\left(x\right)=-x+\sin\pi x$
+\task $f\left(x\right)=x\cdot\sin\pi x$
+\end{choices}
+\end{example}
+
+\begin{approach}
+由图读出三个定性特征：关于原点对称，原点附近上升，$f\left(1\right)<0$；$x=1$ 处 $\sin\pi x=0$，四个选项的 $f\left(1\right)$ 只剩 $\pm1$ 或 $0$，最便于区分．
+\end{approach}
+
+\begin{solution}
+由图像读取三个定性特征：图像关于原点对称；图像经过原点，且在原点附近上升；$x=1$ 处的点在 $x$ 轴下方，即 $f\left(1\right)<0$．
+
+逐项检验：
+\begin{labelled}
+\item[D：]$\left(-x\right)\sin\left(-\pi x\right)=x\sin\pi x$，$f\left(x\right)$ 是偶函数，且不恒为零，图像不关于原点对称，排除．
+\item[A：]$f\left(1\right)=1+\sin\pi=1>0$，排除．
+\item[B：]$f'\left(x\right)=1-\pi\cos\pi x$，$f'\left(0\right)=1-\pi<0$，由 $f'\left(x\right)$ 的连续性，$f\left(x\right)$ 在原点附近严格减，排除．
+\item[C：]$f\left(-x\right)=x-\sin\pi x=-f\left(x\right)$，是奇函数；$f'\left(0\right)=\pi-1>0$；$f\left(1\right)=-1<0$，与三个特征都相符．
+\end{labelled}
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+单用 $f\left(1\right)<0$ 即可排除 A、B、D（$f\left(1\right)$ 依次为 $1$、$1$、$-1$、$0$），这要求图中 $x=1$ 处的点明确在 $x$ 轴下方；C 与三个特征都相符只作为检验．
+\end{remark}
+
+\importance{3}
+% 题源ID：L10-MMS2-E06；类别：原题；精确路径：素材/2025一模/10-2025静安一模.pdf（第2页，答案第5页）；题号：T14；范围：保留原题与四个选项，仅统一符号和排版．
+\begin{example}[2025静安一模·T14][45mm]
+污水处理厂通过清除污水中的污染物获得清洁用水并生产肥料．该厂的污水处理装置每小时从处理池清除掉 $12\%$ 的污染残留物．要使处理池中的污染物水平降到最初的 $10\%$，大约需要的时间（单位：小时）为\choice{$\mathrm B$}
+\begin{choices}(4)
+\task $14$
+\task $18$
+\task $20$
+\task $24$
+\end{choices}
+\end{example}
+
+\begin{approach}
+所求 $t$ 满足 $0.88^t=0.1$；$18$ 与相邻选项的中点为 $16$、$19$，只须判定 $16<t<19$．解法一逐次平方求 $0.88^{16}$、$0.88^{18}$、$0.88^{19}$ 的界；解法二化为 $t=\dfrac1{2-3\lg2-\lg11}$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：所求 $t$ 满足 $0.88^t=0.1$，选项是相距较远的整数}{确定 $t$ 所在的相邻整数区间即可：逐次平方估计 $0.88^{16}$、$0.88^{18}$，或取常用对数并控制误差．}
+\end{thinkmap}
+
+\begin{solution}
+设最初的污染物水平为 $1$．
+
+每小时剩余 $88\%$，$t$ 小时后为 $0.88^t$．
+
+所求的 $t$ 满足 $0.88^t=0.1$，由指数函数的单调性，这样的 $t$ 唯一．
+
+\method{解法一（逐次平方）}以下各式的界由上一步的界相乘得到：
+$$
+0.88^2=0.7744,\quad0.5996<0.88^4<0.5997,\quad0.3595<0.88^8<0.3597,\quad0.1292<0.88^{16}<0.1294 .
+$$
+于是
+$$
+0.88^{18}=0.88^{16}\times0.7744>0.1292\times0.7744>0.1,\qquad0.88^{19}<0.1294\times0.7744\times0.88<0.0882 .
+$$
+由 $y=0.88^t$ 严格减，$0.88^{19}<0.1<0.88^{18}$ 推出 $18<t<19$．\result{于是 $t-18<1<20-t$，最接近 $t$ 的选项为 $18$．}
+
+\method{解法二（取常用对数）}$t=\log_{0.88}0.1=\dfrac{-1}{\lg0.88}=\dfrac1{2-3\lg2-\lg11}$．
+
+由 $0.30102<\lg2<0.30103$，$1.04139<\lg11<1.04140$，得 $0.05551<2-3\lg2-\lg11<0.05555$，故 $18.00<t<18.02$．
+
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+解法一只用乘法，每一步写出上、下界；解法二须知道 $\lg2$、$\lg11$ 的近似值，区间更短．
+
+以 $-\ln0.88\approx0.12$ 近似，得 $t\approx\dfrac{\ln10}{0.12}\approx19.2$，误选 $20$；这一近似的相对误差约 $6\%$，未作估计．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS2-E07；类别：原题；精确路径：素材/2025二模/03-2025嘉定二模.pdf（第2页，答案第5页）；题号：T15；范围：保留原题与四个选项，仅统一符号和排版．
+\begin{example}[2025嘉定二模·T15][45mm]
+已知关于 $x$ 的不等式 $\left\lvert\sin2x\right\rvert>\cos x$ 在区间 $\left[0,2\pi\right]$ 内有 $k$ 个整数解，则 $k$ 的值为\choice{$\mathrm C$}
+\begin{choices}(4)
+\task $3$
+\task $4$
+\task $5$
+\task $6$
+\end{choices}
+\end{example}
+
+\begin{approach}
+按 $\cos x$ 的符号分类，解集为 $\left(\dfrac\pi6,\dfrac{11\pi}6\right)$ 去掉 $\dfrac\pi2$、$\dfrac{3\pi}2$；整数解的个数只取决于这四个端点所在的整数区间．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$\left\lvert\sin2x\right\rvert=2\left\lvert\sin x\right\rvert\left\lvert\cos x\right\rvert$，不等式两边都含 $\cos x$}{按 $\cos x$ 的符号分类求解集，再由 $3.14<\pi<3.15$ 估算端点，数出整数解．}
+
+\map{\casesplit{$\cos x$ 的符号}{\when{$\cos x<0$}{左边非负，不等式成立}\\\when{$\cos x=0$}{两边都为 $0$，不成立}\\\when{$\cos x>0$}{化为 $\left\lvert\sin x\right\rvert>\frac12$}}}
+\end{thinkmap}
+
+\begin{solution}
+由二倍角公式，$\left\lvert\sin2x\right\rvert=2\left\lvert\sin x\right\rvert\left\lvert\cos x\right\rvert$．
+
+按 $\cos x$ 的符号分类．
+
+\begin{branches}
+\item[$\cos x<0$ 时：]即 $x\in\left(\dfrac\pi2,\dfrac{3\pi}2\right)$，$\left\lvert\sin2x\right\rvert\geq0>\cos x$，不等式成立．
+\item[$\cos x=0$ 时：]即 $x=\dfrac\pi2$ 或 $x=\dfrac{3\pi}2$，两边都为 $0$，不等式不成立．
+\item[$\cos x>0$ 时：]即 $x\in\left[0,\dfrac\pi2\right)\cup\left(\dfrac{3\pi}2,2\pi\right]$，两边除以 $\cos x$，不等式化为 $\left\lvert\sin x\right\rvert>\dfrac12$，得 $x\in\left(\dfrac\pi6,\dfrac\pi2\right)\cup\left(\dfrac{3\pi}2,\dfrac{11\pi}6\right)$．
+\end{branches}
+
+所以不等式在 $\left[0,2\pi\right]$ 内的解集为 $\left(\dfrac\pi6,\dfrac{11\pi}6\right)$ 去掉 $\dfrac\pi2$、$\dfrac{3\pi}2$ 两点．
+
+估算端点．
+
+由 $3.14<\pi<3.15$，得 $0.52<\dfrac\pi6<0.53$，$5.75<\dfrac{11\pi}6<5.78$；$\dfrac\pi2$、$\dfrac{3\pi}2$ 分别属于 $\left(1,2\right)$、$\left(4,5\right)$，不是整数．
+
+\centerfigure{\FigBJiadingGraph}{$\left\lvert\sin2x\right\rvert>\cos x$ 的解集为 $\left(\tfrac\pi6,\tfrac{11\pi}6\right)$ 去掉 $\tfrac\pi2$、$\tfrac{3\pi}2$，含整数 $1$ 至 $5$}
+
+\result{所以整数解为 $1,2,3,4,5$，$k=5$，故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+逐个代入 $0,1,\cdots,6$ 须估计 $\sin12$、$\cos6$ 等的值；先求出解集，估算的对象只有 $\pi$．
+
+$x=6$ 不是解，由 $\dfrac{11\pi}6<6$，即 $\pi<\dfrac{36}{11}$ 确定．
+\end{remark}
+
+\section{判断题的反例构造}
+
+\begin{conclusion}[命题真假的判断]\label{c10:judge}
+\begin{points}
+\item 要反驳“对每个对象，若 $A$ 则 $B$”，须找到一个满足 $A$ 且不满足 $B$ 的对象．若没有对象满足 $A$，这个全称命题成立．当它又是另一命题的已知条件时，还须另行检验外层命题的结论．
+\item 构造\term{反例}的常用对象：常值函数、定义域不关于原点对称的函数、常数列、公比为负的等比数列；反例须满足命题的全部条件．
+\item 判断“存在”型命题为假，或“不存在”“对任意……都……”型命题为真，须给出证明（常用反证法或\term{逆否命题}）；构造不出满足要求的对象，不能说明它不存在．
+\item 对 $D$ 中任意 $x_1<x_2$ 都有 $f\left(x_1\right)\leq f\left(x_2\right)$ 时，$f\left(x\right)$ 是 $D$ 上的\term{增函数}，常值函数也是增函数；都有 $f\left(x_1\right)<f\left(x_2\right)$ 时，称为\term{严格增函数}．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+“若 $p$，则 $q$”为假，须有满足 $p$ 而不满足 $q$ 的对象；没有对象满足 $p$ 时，这样的对象不存在，命题为真（用集合表示，$P=\varnothing\subseteq Q$）．
+\end{derivation}
+
+\begin{explanation}
+反例按命题的结论选取：结论是奇偶性时，取定义域不对称的函数，或使条件不出现的常值函数（例~9 中的 $f\left(x\right)=x$，$D=\left[-1,2\right]$ 与 $f\left(x\right)=1$）；结论涉及符号交替时，取公比为负的等比数列（例~10② 中 $b_n$ 的公比取 $-q$）．
+
+反例不易找到时，先试证明，证明受阻之处指出反例的方向：例~9 的 $p$ 中，由 $f\left(x_1\right)+f\left(x_2\right)=0$ 推性质时受阻，原因是这样的 $x_1$、$x_2$ 可能不存在，反例即取使它不出现的函数．
+\end{explanation}
+
+\begin{attention}
+人教版教材的“单调递增”要求 $f\left(x_1\right)<f\left(x_2\right)$，与上海教材的“增函数”不同；使用外省资料的学生，常将例~9 的 $q$ 理解为严格增而判为假，误选 D．
+\end{attention}
+
+\importance{2}
+% 题源ID：L10-MMS2-E08；类别：规范化整理；精确路径：素材/2023二模/08-2023黄浦二模.pdf（文件名编码损坏，以序号 08 定位；题面第2页，参考答案第4页）；题号：T16；范围：“关于命题：①……；②……”改述为“现有两个命题：”并以列表排版；条件、两个命题与四个选项不变，答案与原卷答案 C 一致．
+\begin{example}[2023黄浦二模·T16][45mm]
+设数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$．若对任意的 $n\in\N^*$，都有 $S_n<a_{n+1}$，则称数列 $\left\{a_n\right\}$ 为“$K$ 数列”．现有两个命题：
+\begin{statements}
+\item 存在等差数列 $\left\{a_n\right\}$，使得它是“$K$ 数列”；
+\item 若 $\left\{a_n\right\}$ 是首项为正数、公比为 $q$ 的等比数列，则 $q\in\left[2,+\infty\right)$ 是 $\left\{a_n\right\}$ 为“$K$ 数列”的充要条件．
+\end{statements}
+则下列判断正确的是\choice{$\mathrm C$}
+\begin{choices}(2)
+\task ①和②都为真命题
+\task ①为真命题，②为假命题
+\task ①为假命题，②为真命题
+\task ①和②都为假命题
+\end{choices}
+\end{example}
+
+\begin{approach}
+①判断存在命题为假，须对每个等差数列找出使 $S_n\geq a_{n+1}$ 的 $n$，$n$ 按 $d$、$a_1$ 的符号选取；②充分性由 $q-1\geq1$ 放缩，必要性对 $q<2$ 找出使 $q^n\left(2-q\right)\geq1$ 的 $n$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs “$K$ 数列”要求 $S_n<a_{n+1}$ 对一切 $n$ 成立；①是存在命题，②是充要条件．
+\xtry ①找一个满足条件的等差数列，如公差较大的递增数列．
+\xstuck 公差再大，前 $n$ 项的和也会超过 $a_{n+1}$；构造不出，而构造不出不能说明不存在．
+\xturn 否定“对一切 $n$”，找出一个使 $S_n\geq a_{n+1}$ 的 $n$ 即可：$S_n-a_{n+1}=\left(n-1\right)a_1+\frac{n\left(n-3\right)}2d$，按 $d$、$a_1$ 的符号选取 $n$．
+\xpath \map{\casesplit{$d$、$a_1$ 的符号}{\when{$d\leq0$}{取 $n=1$}\\\when{$d>0$，$a_1\geq0$}{取 $n=3$}\\\when{$d>0$，$a_1<0$}{取 $n$ 充分大}}\so{}①为假}
+\xcheck ②：充分性由 $q\geq2$ 放缩；必要性对 $q<2$ 构造使 $S_n\geq a_{n+1}$ 的 $n$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+“$K$ 数列”要求 $S_n<a_{n+1}$ 对一切 $n\in\N^*$ 成立；数列不是“$K$ 数列”，当且仅当存在 $n$ 使 $S_n\geq a_{n+1}$．
+\begin{statements}
+\item 设等差数列 $\left\{a_n\right\}$ 的首项为 $a_1$，公差为 $d$，则
+$$
+S_n-a_{n+1}=na_1+\frac{n\left(n-1\right)}2d-a_1-nd=\left(n-1\right)a_1+\frac{n\left(n-3\right)}2d .
+$$
+\begin{branches}
+\item[$d\leq0$ 时：]取 $n=1$，$S_1-a_2=-d\geq0$．
+\item[$d>0$，$a_1\geq0$ 时：]取 $n=3$，$S_3-a_4=2a_1\geq0$．
+\item[$d>0$，$a_1<0$ 时：]取正整数 $n\geq3+\dfrac{2\left\lvert a_1\right\rvert}d$，则 $\dfrac{n\left(n-3\right)}2d\geq n\left\lvert a_1\right\rvert>\left(n-1\right)\left\lvert a_1\right\rvert$，$S_n-a_{n+1}>0$．
+\end{branches}
+每个等差数列都有 $n$ 使 $S_n\geq a_{n+1}$，没有等差数列是“$K$ 数列”，①为假命题．
+\item 设 $a_1>0$．
+
+充分性：$q\geq2$ 时 $q-1\geq1$，
+$$
+S_n=\frac{a_1\left(q^n-1\right)}{q-1}\leq a_1\left(q^n-1\right)<a_1q^n=a_{n+1} ,
+$$
+$\left\{a_n\right\}$ 是“$K$ 数列”．
+
+必要性：对 $q<2$ 构造使 $S_n\geq a_{n+1}$ 的 $n$．
+\begin{branches}
+\item[$q\leq1$ 时：]取 $n=1$，$S_1=a_1\geq a_1q=a_2$．
+\item[$1<q<2$ 时：]$S_n<a_{n+1}\iff\dfrac{q^n-1}{q-1}<q^n\iff q^n\left(2-q\right)<1$．
+
+由 $q>1$，$q^n$ 随 $n$ 增大而无限增大，取 $n$ 使 $q^n\geq\dfrac1{2-q}$，则 $S_n\geq a_{n+1}$．
+\end{branches}
+所以 $\left\{a_n\right\}$ 为“$K$ 数列”当且仅当 $q\geq2$，②为真命题．
+\end{statements}
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+①是存在量词命题，判断为假须对每个等差数列都找出使 $S_n\geq a_{n+1}$ 的 $n$，所取的 $n$ 随数列而定．
+
+$q=2$ 时 $a_{n+1}-S_n=a_1$ 不随 $n$ 变化；$1<q<2$ 时 $a_{n+1}-S_n=\dfrac{a_1\left(1-q^n\left(2-q\right)\right)}{q-1}$ 最终变为负数，例如 $q=\dfrac32$，$a_1=1$ 时，$S_2=\dfrac52>\dfrac94=a_3$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L10-MMS2-E09；类别：规范化整理；精确路径：素材/2024二模/13-2024崇明二模.pdf（第2页，答案第5页）；题号：T16；范围：原卷“是 D 上 奇函数”缺字，补为“是 D 上的奇函数”；两个命题、四个选项与答案不变．
+\begin{example}[2024崇明二模·T16][40mm]
+已知函数 $y=f\left(x\right)$ 的定义域为 $D$，$x_1,x_2\in D$．
+
+命题 $p$：若当 $f\left(x_1\right)+f\left(x_2\right)=0$ 时，都有 $x_1+x_2=0$，则函数 $y=f\left(x\right)$ 是 $D$ 上的奇函数；
+
+命题 $q$：若当 $f\left(x_1\right)<f\left(x_2\right)$ 时，都有 $x_1<x_2$，则函数 $y=f\left(x\right)$ 是 $D$ 上的增函数．
+
+下列说法正确的是\choice{$\mathrm C$}
+\begin{choices}(2)
+\task $p$、$q$ 都是真命题
+\task $p$ 是真命题，$q$ 是假命题
+\task $p$ 是假命题，$q$ 是真命题
+\task $p$、$q$ 都是假命题
+\end{choices}
+\end{example}
+
+\begin{approach}
+$p$：取使条件不出现的 $f\left(x\right)=1$，或定义域不对称的 $f\left(x\right)=x$，$D=\left[-1,2\right]$；$q$：条件的逆否形式“$x_1\geq x_2$ 时 $f\left(x_1\right)\geq f\left(x_2\right)$”即增函数的定义，推不出严格增．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $p$、$q$ 都形如“若当……时都有……，则函数具有某性质”．
+\xtry 对 $p$ 设法证明：由 $f\left(x_1\right)+f\left(x_2\right)=0$ 推出 $f\left(-x\right)=-f\left(x\right)$．
+\xstuck 条件只在 $f\left(x_1\right)+f\left(x_2\right)=0$ 出现时才起约束作用；若这样的 $x_1$、$x_2$ 不存在，条件自动成立，推不出任何性质．
+\xturn $p$：构造使条件不出现的函数（如 $f\left(x\right)=1$），或定义域不关于原点对称的函数；$q$：取逆否命题，$x_1\geq x_2$ 时 $f\left(x_1\right)\geq f\left(x_2\right)$．
+\xpath \map{$p$：$f\left(x\right)=1$ 使条件不出现\so{}假；\ $q$：逆否命题\so{}增函数的定义\so{}真}
+\xcheck 反例须满足题设的条件：常数函数 $f\left(x\right)=1$ 中没有 $x_1$、$x_2$ 使 $f\left(x_1\right)+f\left(x_2\right)=0$，条件成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{labelled}
+\item[$p$：]取 $f\left(x\right)=1$，$D=\R$．
+
+对任意 $x_1,x_2$，$f\left(x_1\right)+f\left(x_2\right)=2\neq0$，没有 $x_1$、$x_2$ 满足 $f\left(x_1\right)+f\left(x_2\right)=0$，由\mbox{结论~\ref{c10:judge}（1）}，“当 $f\left(x_1\right)+f\left(x_2\right)=0$ 时，都有 $x_1+x_2=0$”成立．
+
+而 $f\left(-1\right)=1\neq-f\left(1\right)$，$f\left(x\right)$ 不是奇函数，$p$ 是假命题．
+
+另一个反例：$f\left(x\right)=x$，$D=\left[-1,2\right]$．
+
+$f\left(x_1\right)+f\left(x_2\right)=0$ 即 $x_1+x_2=0$，条件成立；而 $2\in D$，$-2\notin D$，定义域不关于原点对称，$f\left(x\right)$ 不是奇函数．
+\item[$q$：]条件为：对任意 $x_1,x_2\in D$，若 $f\left(x_1\right)<f\left(x_2\right)$，则 $x_1<x_2$．
+
+取逆否命题，它等价于：对任意 $x_1,x_2\in D$，若 $x_1\geq x_2$，则 $f\left(x_1\right)\geq f\left(x_2\right)$．
+
+对 $D$ 中任意 $u<v$，取 $x_1=v$，$x_2=u$，得 $f\left(v\right)\geq f\left(u\right)$，即 $f\left(u\right)\leq f\left(v\right)$．
+
+由\mbox{结论~\ref{c10:judge}（4）}，$f\left(x\right)$ 是 $D$ 上的增函数，$q$ 是真命题．
+\end{labelled}
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+$p$ 的两个反例分别对应条件不出现与定义域不对称；$f\left(x\right)=x$（$D=\R$）满足条件且为奇函数，只说明结论可能成立．
+
+$q$ 的条件不能推出严格增：$f\left(x\right)=1$ 满足条件，是增函数而不是严格增函数；若将 $q$ 中的“增函数”改为“严格增函数”，$q$ 为假命题．
+\end{remark}
+
+\importance{3}
+% 题源ID：L10-MMS2-E10；类别：原题；精确路径：素材/2025一模/12-2025崇明一模.pdf（第2页，答案第5页）；题号：T16；范围：保留原题、两个命题与四个选项，仅统一符号和排版．
+\begin{example}[2025崇明一模·T16][40mm]
+已知无穷数列 $\left\{a_n\right\}$，若存在数列 $\left\{b_n\right\}$ 满足对任意正整数 $n$ 都有 $\left(a_n-b_n\right)\left(a_{n+1}-b_{n+1}\right)<0$，则称数列 $\left\{b_n\right\}$ 是 $\left\{a_n\right\}$ 的交错数列．有下列两个命题：
+\begin{statements}
+\item 对任意给定的等差数列 $\left\{a_n\right\}$，不存在等差数列 $\left\{b_n\right\}$，使得 $\left\{b_n\right\}$ 是 $\left\{a_n\right\}$ 的交错数列；
+\item 对任意给定的等比数列 $\left\{a_n\right\}$，都存在等比数列 $\left\{b_n\right\}$，使得 $\left\{b_n\right\}$ 是 $\left\{a_n\right\}$ 的交错数列．
+\end{statements}
+下列结论正确的是\choice{$\mathrm C$}
+\begin{choices}(2)
+\task ①是真命题，②是假命题
+\task ①是假命题，②是真命题
+\task ①、②都是真命题
+\task ①、②都是假命题
+\end{choices}
+\end{example}
+
+\begin{approach}
+①是“不存在”型命题，构造不出不能下结论，用反证法：$c_n=a_n-b_n$ 是等差数列，$c_1$、$c_3$ 同号而 $c_2=\dfrac{c_1+c_3}2$ 与它们异号；②$q<0$ 时取 $b_n=-a_n$，$q>0$ 时 $b_n$ 的公比取 $-q$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 交错数列即 $c_n=a_n-b_n$ 的相邻两项异号；①断言“不存在”，②断言“都存在”．
+\xtry ①构造等差数列 $\left\{b_n\right\}$，使 $c_n$ 正负交替．
+\xstuck $c_n$ 是两个等差数列之差，仍为等差数列，构造不出；但构造不出不能说明不存在．
+\xturn ①用反证法：$c_2=\frac{c_1+c_3}2$，而 $c_1$、$c_3$ 同号，$c_2$ 与它们异号，矛盾；②按公比的符号构造．
+\xpath \map{②\casesplit{$q$ 的符号}{\when{$q<0$}{$b_n=-a_n$}\\\when{$q>0$}{$b_n=2a_1\left(-q\right)^{n-1}$}}\so{}①、②都真}
+\xcheck $q>0$ 时 $c_nc_{n+1}=-3a_1^2q^{2n-1}<0$；$q<0$ 时 $c_nc_{n+1}=4a_n^2q<0$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $c_n=a_n-b_n$，$\left\{b_n\right\}$ 是 $\left\{a_n\right\}$ 的交错数列当且仅当对任意正整数 $n$，$c_nc_{n+1}<0$．
+\begin{statements}
+\item 反证法．
+
+若等差数列 $\left\{a_n\right\}$、$\left\{b_n\right\}$ 使 $c_nc_{n+1}<0$ 对任意 $n$ 成立，则 $\left\{c_n\right\}$ 是等差数列，$c_2=\dfrac{c_1+c_3}2$．
+
+由 $c_1c_2<0$，$c_2c_3<0$，$c_1$ 与 $c_3$ 同号，$c_2$ 与它们异号；而 $\dfrac{c_1+c_3}2$ 与 $c_1$ 同号，矛盾．①是真命题．
+\item 设 $a_n=a_1q^{n-1}$，$a_1\neq0$，$q\neq0$，按 $q$ 的符号构造 $\left\{b_n\right\}$．
+
+\begin{branches}
+\item[$q<0$ 时：]取 $b_n=-a_n$，它是首项为 $-a_1$、公比为 $q$ 的等比数列．
+
+$c_n=2a_n$，$c_nc_{n+1}=4a_n^2q<0$．
+\item[$q>0$ 时：]取 $b_n=2a_1\left(-q\right)^{n-1}$，它是首项为 $2a_1$、公比为 $-q$ 的等比数列．
+
+$n$ 为奇数时 $c_n=-a_1q^{n-1}$，$n$ 为偶数时 $c_n=3a_1q^{n-1}$，故 $c_nc_{n+1}=-3a_1^2q^{2n-1}<0$．
+\end{branches}
+
+②是真命题．
+\end{statements}
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+$q>0$ 时 $b_n=-a_n$ 使 $c_n=2a_n$ 不变号，不满足要求，故须按公比的符号分类．
+\end{remark}
+
+\section{答案的检验与订正}
+
+选择题与填空题只给出结果，所得的值或范围须用回代、端点、作图与极端情形检验，排除\term{增解}、补上\term{漏解}．
+
+\begin{conclusion}[答案的检验]\label{c10:check}
+\begin{points}
+\item \term{回代检验}：由平方、去分母或只用部分条件得到的值，须代回原题的全部条件．
+\item 端点检验：结果中区间的每个端点，代回题设判断能否取到．
+\item 作图检验：公共点、交点、零点的个数，作图核对每一类位置都已计入．
+\item 极端情形检验：取参数的边界值与退化情形（共线、空集、二次项系数为零、斜率不存在）检验结果．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+由条件 $p$ 推出 $q$ 的变形只保证 $p$ 的解都是 $q$ 的解；$q$ 的解未必满足 $p$，须代回 $p$ 才能排除增解．
+\end{derivation}
+
+\begin{explanation}
+增解来自只保证必要性的变形：平方、去分母，以 $\sin B=\sin2A$ 代替 $B=2A$（例~11），以 $\vec a\cdot\vec b<0$ 代替“夹角为钝角”（例~12），将 $a_n=S_n-S_{n-1}$ 用于 $n=1$（例~14）．
+
+回代可以排除增解．
+
+漏解来自分类不全：设直线为 $y-1=k\left(x-1\right)$ 漏掉 $x=1$，不讨论二次项系数为零漏掉与渐近线平行的直线（例~13），不讨论 $B=\varnothing$（例~15）．
+
+回代不能发现漏解，须对照分类是否穷尽，或作图核对．
+
+能用到全部条件的解法不产生增解，可省去回代：例~11 由 $C=\pi-3A$ 与正弦定理得 $c=5$；用余弦定理只用了 $\cos A=\dfrac{\sqrt6}3$，得 $c=3$ 或 $5$，须回代．
+\end{explanation}
+
+\begin{attention}
+学生回代时常只代入求解中用过的式子：例~11 中 $c=3$ 满足余弦定理所列的方程，须代入 $B=2A$ 本身（比较 $\cos B$ 与 $\cos2A$）才能发现它是增解．
+\end{attention}
+
+\importance{3}
+% 题源ID：L10-MMS2-E11；类别：原题；精确路径：素材/2022一模/132-2022杨浦一模.pdf（文件名编码损坏，以序号 132 定位；题面第1页，参考答案第5页）；题号：T10；范围：保留原题，仅统一符号和排版；答案与参考答案 5 一致．
+\begin{example}[2022杨浦一模·T10][40mm]
+在 $\triangle ABC$ 中，三边 $a$、$b$、$c$ 所对的三个内角分别为 $A$、$B$、$C$．若 $a=3$，$b=2\sqrt6$，$B=2A$，则边长 $c=$\blank{$5$}．
+\end{example}
+
+\begin{approach}
+由 $B=2A$ 与正弦定理得 $\cos A=\dfrac{\sqrt6}3$．解法一用余弦定理得 $c=3$ 或 $5$，回代检验 $B=2A$；解法二由 $C=\pi-3A$，$c=\dfrac{a\sin3A}{\sin A}$，不产生增解．
+\end{approach}
+
+\begin{thinkmap}
+\map{\goal{目标：$c$}\from\need{$\cos A=\frac{\sqrt6}3$\from{}正弦定理，$\sin B=2\sin A\cos A$\\[2pt]由 $\cos A$ 求 $c$}}
+
+\map{\goal{由 $\cos A$ 求 $c$}\from\paths{\ok{余弦定理}\so$c=3$ 或 $5$，回代 $B=2A$（解法一）\\[2pt]\ok{正弦定理：$c=\frac{a\sin3A}{\sin A}$}（解法二）}}
+\end{thinkmap}
+
+\begin{solution}
+由 $B=2A$ 及二倍角公式，$\sin B=2\sin A\cos A$．
+
+由正弦定理，$\dfrac ba=\dfrac{\sin B}{\sin A}=2\cos A$，得 $\cos A=\dfrac b{2a}=\dfrac{\sqrt6}3$，$\sin^2A=\dfrac13$．
+
+\method{解法一（余弦定理）}由余弦定理，$a^2=b^2+c^2-2bc\cos A$，即
+$$
+9=24+c^2-8c ,\qquad c^2-8c+15=0 ,
+$$
+得 $c=3$ 或 $c=5$．
+
+这两个值只满足由 $\cos A=\dfrac{\sqrt6}3$ 得到的条件，须回代检验 $B=2A$．
+
+由二倍角公式，$\cos2A=2\cos^2A-1=\dfrac13$；由 $\cos A>\dfrac{\sqrt2}2$，$0<A<\dfrac\pi4$，$0<2A<\dfrac\pi2$．
+\begin{branches}
+\item[$c=3$ 时：]由余弦定理，$\cos B=\dfrac{a^2+c^2-b^2}{2ac}=\dfrac{9+9-24}{18}=-\dfrac13\neq\cos2A$，$B\neq2A$，舍去．
+\item[$c=5$ 时：]$\cos B=\dfrac{9+25-24}{30}=\dfrac13=\cos2A$；$B$、$2A$ 都属于 $\left(0,\pi\right)$，余弦函数在 $\left(0,\pi\right)$ 上严格减，故 $B=2A$．
+\end{branches}
+\result{所以 $c=5$．}
+
+\method{解法二（正弦定理）}$C=\pi-A-B=\pi-3A$，$\sin C=\sin3A$．
+
+由两角和的正弦公式与二倍角公式，$\sin3A=\sin2A\cos A+\cos2A\sin A=\sin A\left(3-4\sin^2A\right)$．
+
+由正弦定理，
+$$
+c=\frac{a\sin C}{\sin A}=3\left(3-4\sin^2A\right)=3\times\frac53=5 .
+$$
+\result{所以 $c=5$．}
+\end{solution}
+
+\begin{remark}
+增解 $c=3$ 的来源：$\sin B=2\sin A\cos A$ 即 $\sin B=\sin2A$，它对 $B=\pi-2A$ 也成立；$c=3$ 时 $a=c$，$A=C$，$B=\pi-2A$，满足 $\sin B=\sin2A$ 而不满足 $B=2A$．
+
+秋季第七课中已知两边及一边对角的例题，余弦定理所得方程的两个正根都对应三角形；本题多出的条件 $B=2A$ 只用了一部分，故须回代．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS2-E12；类别：原创；精确路径：—；题号：—；范围：两个含参向量夹角为钝角，由数量积小于零得必要条件，取极端情形（两向量反向共线）排除增解．
+\begin{example}[][36mm]
+已知向量 $\vec a=\left(1,\lambda\right)$，$\vec b=\left(\lambda,4\right)$．若 $\vec a$ 与 $\vec b$ 的夹角为钝角，则实数 $\lambda$ 的取值范围是\blank{$\left(-\infty,-2\right)\cup\left(-2,0\right)$}．
+\end{example}
+
+\begin{approach}
+$\vec a\cdot\vec b<0$ 对应夹角属于 $\left(\dfrac\pi2,\pi\right]$，须去掉两向量反向共线的 $\lambda=-2$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：“夹角为钝角”等价于 $\vec a\cdot\vec b<0$ 且两向量不反向}{由数量积小于零得必要条件 $\lambda<0$，再排除共线的极端情形 $\lambda=-2$．}
+\end{thinkmap}
+
+\begin{solution}
+$\vec a$、$\vec b$ 都是非零向量．
+
+夹角 $\theta$ 为钝角，当且仅当 $\cos\theta<0$ 且 $\theta\neq\pi$，即 $\vec a\cdot\vec b<0$ 且 $\vec a$、$\vec b$ 不反向．
+
+由 $\vec a\cdot\vec b=\lambda+4\lambda=5\lambda<0$，得 $\lambda<0$．
+
+极端情形：$\vec a\parallel\vec b$ 当且仅当 $1\times4-\lambda\cdot\lambda=0$，即 $\lambda=\pm2$．
+
+$\lambda=-2$ 时 $\vec a=\left(1,-2\right)$，$\vec b=\left(-2,4\right)=-2\vec a$，两向量反向，$\theta=\pi$，不是钝角，舍去；$\lambda=2$ 不属于 $\left(-\infty,0\right)$．
+
+\result{所以 $\lambda$ 的取值范围是 $\left(-\infty,-2\right)\cup\left(-2,0\right)$．}
+\end{solution}
+
+\begin{remark}
+$\vec a\cdot\vec b<0$ 对应 $\theta\in\left(\dfrac\pi2,\pi\right]$，含反向的情形；夹角为锐角时，同样须排除同向的情形．
+
+端点 $\lambda=0$ 时 $\vec a\cdot\vec b=0$，夹角为直角，不属于所求范围．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS2-E13；类别：原创；精确路径：—；题号：—；范围：过定点且与双曲线只有一个公共点的直线条数，含斜率不存在（切于顶点）、平行于渐近线（二次项系数为零）与相切三类情形．
+\begin{example}[][40mm]
+过点 $P\left(1,1\right)$ 且与双曲线 $x^2-\dfrac{y^2}4=1$ 有且只有一个公共点的直线共有\blank{$4$}条．
+\end{example}
+
+\begin{approach}
+过 $P$ 的直线分三类计数：斜率不存在的 $x=1$；与渐近线平行的 $k=\pm2$（消元后为一次方程）；$k\neq\pm2$ 时由 $\Delta=0$ 求切线．作图核对四条直线．
+\end{approach}
+
+\begin{thinkmap}
+\map{\casesplit{直线的斜率}{\when{斜率不存在}{$x=1$ 切于顶点，$1$ 条}\\\when{$k=\pm2$（与渐近线平行）}{消元后为一次方程，各 $1$ 条}\\\when{$k\neq\pm2$}{$\Delta=0$\so$k=\frac52$，$1$ 条}}\so{}共 $4$ 条}
+\end{thinkmap}
+
+\begin{solution}
+\begin{branches}
+\item[斜率不存在时：]直线为 $x=1$．
+
+代入得 $1-\dfrac{y^2}4=1$，$y=0$，只有一个公共点 $\left(1,0\right)$，即双曲线的顶点，符合要求．
+\item[斜率存在时：]设直线为 $y=kx+1-k$，代入双曲线方程并整理，得
+$$
+\left(4-k^2\right)x^2-2k\left(1-k\right)x-\left(1-k\right)^2-4=0 .
+$$
+
+$k=2$ 时方程化为 $4x-5=0$，$k=-2$ 时方程化为 $12x-13=0$，各有一个解；直线 $y=2x-1$、$y=-2x+3$ 与双曲线各有一个公共点，这两条直线分别与渐近线 $y=2x$、$y=-2x$ 平行．
+
+$k\neq\pm2$ 时，方程有且只有一个解当且仅当判别式为零：
+$$
+\frac\Delta4=k^2\left(1-k\right)^2+\left(4-k^2\right)\left[\left(1-k\right)^2+4\right]=4\left(5-2k\right)=0 ,
+$$
+得 $k=\dfrac52$，直线 $y=\dfrac52x-\dfrac32$ 与双曲线相切于点 $T\left(\dfrac53,\dfrac83\right)$．
+\end{branches}
+
+\centerfigure{\FigBHyperbolaLines}{过 $P$ 的四条直线：$x=1$ 过顶点，两条与渐近线平行，一条切于 $T$}
+
+\result{所以符合要求的直线共有 $4$ 条．}
+\end{solution}
+
+\begin{remark}
+设直线为 $y-1=k\left(x-1\right)$ 而不讨论 $x=1$，误得 $3$；只由判别式为零求 $k$，又遗漏与渐近线平行的两条直线．
+
+与渐近线平行的直线与双曲线只有一个公共点，但不是切线．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS2-E14；类别：原题；精确路径：素材/2024二模/06-2024静安二模.pdf（第1页，答案第5页）；题号：T7；范围：保留原题，仅统一符号和排版．
+\begin{example}[2024静安二模·T7][30mm]
+已知等比数列的前 $n$ 项和为 $S_n=\left(\dfrac12\right)^n+a$，则 $a$ 的值为\blank{$-1$}．
+\end{example}
+
+\begin{approach}
+$a_n=S_n-S_{n-1}$ 只对 $n\geq2$ 成立（本学期第九课结论《新定义数列的转化》（1）），由它求出公比；$a$ 只出现在 $a_1=S_1$ 中．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：由 $S_n$ 求通项，$a_n=S_n-S_{n-1}$ 只对 $n\geq2$ 成立}{由 $n\geq2$ 的项求出公比，再以 $a_1=S_1$ 回代确定 $a$．}
+\end{thinkmap}
+
+\begin{solution}
+记该数列为 $\left\{a_n\right\}$．
+
+$n\geq2$ 时，
+$$
+a_n=S_n-S_{n-1}=\left(\frac12\right)^n-\left(\frac12\right)^{n-1}=-\left(\frac12\right)^n ,
+$$
+故 $a_2=-\dfrac14$，$a_3=-\dfrac18$，公比 $q=\dfrac{a_3}{a_2}=\dfrac12$．
+
+由 $\left\{a_n\right\}$ 是等比数列，$a_1=\dfrac{a_2}q=-\dfrac12$．\result{又 $a_1=S_1=\dfrac12+a$，得 $a=-1$．}
+
+检验：$a=-1$ 时 $a_n=-\left(\dfrac12\right)^n$ 对 $n=1$ 也成立，$\left\{a_n\right\}$ 是首项为 $-\dfrac12$、公比为 $\dfrac12$ 的等比数列．
+\end{solution}
+
+\begin{remark}
+由 $a_n=-\left(\dfrac12\right)^n$（$n\geq2$）求不出 $a$，$a$ 只出现在 $a_1=S_1$ 中；将这一通项用于 $n=1$，会误认为任意 $a$ 都满足题意．
+
+公比 $q\neq1$ 的等比数列 $S_n=A-Aq^n$（$A=\dfrac{a_1}{1-q}$），常数项与 $q^n$ 的系数互为相反数，也得 $a=-1$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS2-E15；类别：原创；精确路径：—；题号：—；范围：给出遗漏空集情形的错误解答，要求指出错误并订正；正确范围由空集情形、单元素集情形与区间情形的并集构成．
+\begin{example}[][60mm]
+已知集合 $A=\left\{x\mid x^2-3x-4\leq0\right\}$，$B=\left\{x\mid x^2-2ax+a+2\leq0\right\}$，且 $A\cap B=B$，求实数 $a$ 的取值范围．某同学的解答如下：
+
+由 $A\cap B=B$ 得 $B\subseteq A$，$A=\left[-1,4\right]$．记 $f\left(x\right)=x^2-2ax+a+2$，$B\subseteq A$ 当且仅当方程 $f\left(x\right)=0$ 的两根都属于 $\left[-1,4\right]$，即 $\Delta=4a^2-4\left(a+2\right)\geq0$，$-1\leq a\leq4$，$f\left(-1\right)\geq0$，$f\left(4\right)\geq0$，解得 $a=-1$ 或 $2\leq a\leq\dfrac{18}7$．
+
+指出这一解答的错误，并订正．
+\end{example}
+
+\begin{approach}
+这一解答漏掉了 $B=\varnothing$（$\Delta<0$）的情形；两类结果取并集后，端点 $-1$、$2$ 由单元素集 $B=\left\{-1\right\}$、$B=\left\{2\right\}$ 取到．
+\end{approach}
+
+\begin{thinkmap}
+\map{\goal{目标：使 $B\subseteq A$ 的 $a$}\from\paths{\ok{按 $B$ 是否为空集分类}\so{}两类结果取并集\\\no{只用根的分布}{漏掉 $B=\varnothing$ 的情形}}}
+
+\map{\casesplit{$B$ 是否为空集}{\when{$B=\varnothing$}{$\Delta<0$：$-1<a<2$}\\\when{$B\neq\varnothing$}{$\Delta\geq0$，$-1\leq a\leq4$，$f\left(-1\right)\geq0$，$f\left(4\right)\geq0$}}\so{}取并集}
+\end{thinkmap}
+
+\begin{solution}
+错误：$B=\left\{x\mid f\left(x\right)\leq0\right\}$ 可能为空集，这一解答只讨论了 $B\neq\varnothing$ 的情形．
+
+订正：$B=\varnothing$ 当且仅当 $\Delta<0$，即 $a^2-a-2<0$，$-1<a<2$．
+
+此时由空集是任意集合的子集，$B\subseteq A$ 成立．
+
+$B\neq\varnothing$ 时，$B$ 是闭区间（$\Delta=0$ 时为单元素集），$B\subseteq A$ 当且仅当方程 $f\left(x\right)=0$ 的两根（可以相等）都属于 $\left[-1,4\right]$，即
+$$
+\Delta\geq0,\qquad-1\leq a\leq4,\qquad f\left(-1\right)=3a+3\geq0,\qquad f\left(4\right)=18-7a\geq0 ,
+$$
+得 $a=-1$ 或 $2\leq a\leq\dfrac{18}7$．
+
+其中 $a=-1$ 时 $B=\left\{-1\right\}$，$a=2$ 时 $B=\left\{2\right\}$．
+
+\centerfigure{\FigBEmptyUnion}{空集情形 $\left(-1,2\right)$ 与非空情形 $\left\{-1\right\}\cup\left[2,\tfrac{18}7\right]$ 的并集为 $\left[-1,\tfrac{18}7\right]$}
+
+\result{两部分取并集，$a$ 的取值范围是 $\left[-1,\dfrac{18}7\right]$．}
+\end{solution}
+
+\begin{remark}
+空集情形的端点 $-1$、$2$ 不属于 $\left(-1,2\right)$，分别由 $B=\left\{-1\right\}$、$B=\left\{2\right\}$ 两个单元素集的情形补上，并集为闭区间．
+\end{remark}

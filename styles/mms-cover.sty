@@ -1,0 +1,162 @@
+% mms-cover.sty -- the one cover of every MMS book. Loaded by mms-book.sty.
+%
+%   \MMSSetup{book title=一轮复习讲义, english title=FIRST ROUND REVIEW HANDOUTS,
+%     kind=课堂讲义, edge=2026年秋季\enspace 一轮复习, mark=FALL 2026,
+%     numeral=VII, field=dots|grid, year=2026, author=Mareate}
+%   \coverepigraph{display}{original}{author}{source}
+%   \renewcommand{\coveremblem}{tikz code}   in book/cover-emblem.tex
+%   \makecover
+%
+% A4 in millimetres, origin at the lower left corner:
+%   edge band 0-16 (main colour; a teacher edition adds an accent rule);
+%   header and rule at 275/270; series 247, title 223, English 211;
+%   class mark and edition tag at 180; contents from 152 down;
+%   the emblem centred near (152,124); epigraph lower right, standing on
+%   y = 38 and growing upwards; footer at 21.
+% A handout book has a dot field behind the right half, a workbook a grid.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mms-cover}[2026/12/06 MMS cover]
+
+\newcommand{\mms@booktitle}{}
+\newcommand{\mms@bookenglish}{}
+\newcommand{\mms@kind}{课堂讲义}
+\newcommand{\mms@edge}{}
+\newcommand{\mms@mark}{}
+\newcommand{\mms@numeral}{}
+\newcommand{\mms@field}{dots}
+\newcommand{\mms@year}{}
+\newcommand{\mms@author}{Mareate}
+\newcommand{\mms@titlesize}{46}
+\pgfkeys{/mms,
+  book title/.code={\gdef\mms@booktitle{#1}},
+  english title/.code={\gdef\mms@bookenglish{#1}},
+  kind/.code={\gdef\mms@kind{#1}},
+  edge/.code={\gdef\mms@edge{#1}},
+  mark/.code={\gdef\mms@mark{#1}},
+  numeral/.code={\gdef\mms@numeral{#1}},
+  field/.is choice,
+  field/dots/.code={\gdef\mms@field{dots}},
+  field/grid/.code={\gdef\mms@field{grid}},
+  year/.code={\gdef\mms@year{#1}},
+  author/.code={\gdef\mms@author{#1}},
+  title size/.code={\gdef\mms@titlesize{#1}},
+}
+\newcommand{\mms@quotedisplay}{}
+\newcommand{\mms@quoteoriginal}{}
+\newcommand{\mms@quoteauthor}{}
+\newcommand{\mms@quotesource}{}
+\NewDocumentCommand{\coverepigraph}{m m m m}{%
+  \gdef\mms@quotedisplay{#1}\gdef\mms@quoteoriginal{#2}%
+  \gdef\mms@quoteauthor{#3}\gdef\mms@quotesource{#4}}
+\newcommand{\coveremblem}{}
+
+\newcommand{\mms@spaced}[2]{{\addfontfeatures{LetterSpace=#1}#2}}
+\newcommand{\mms@coverfont}[2]{#1\fontsize{#2}{#2}\selectfont}
+
+\NewDocumentCommand{\makecover}{}{%
+  \mms@countchapters
+  \hypersetup{pageanchor=false}%
+  \newgeometry{margin=0pt}%
+  \begin{titlepage}
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay,line cap=round,line join=round]
+    \fill[mmsPaper] (current page.south west) rectangle (current page.north east);
+    \begin{scope}[shift={(current page.south west)},x=1mm,y=1mm]
+      % The field behind the right half, 6 mm pitch.
+      \ifdefstring{\mms@field}{grid}{%
+        \foreach \x in {108,114,...,198}
+          \draw[mmsMain,opacity=.07,line width=.3pt] (\x,36)--(\x,258);
+        \foreach \y in {36,42,...,258}
+          \draw[mmsMain,opacity=.07,line width=.3pt] (108,\y)--(198,\y);
+      }{%
+        \foreach \x in {108,114,...,198}
+          \foreach \y in {36,42,...,258}
+            \fill[mmsMain,opacity=.13] (\x,\y) circle[radius=.17];
+      }
+      % Edge band.
+      \fill[mmsMain] (0,0) rectangle (16,297);
+      \ifteacher\fill[mmsAccent] (16,0) rectangle (17.4,297);\fi
+      \node[rotate=90,anchor=west,text=mmsPaper,font=\mms@coverfont{\mmsSansBold}{7.6}]
+        at (8.4,24) {\mms@spaced{20}{MMS\enspace\textperiodcentered\enspace\mms@mark}};
+      \node[rotate=90,anchor=east,text=mmsPaper,font=\mms@coverfont{\mmsSansBold}{8.6}]
+        at (8.4,273) {\mms@edge};
+      % Header.
+      \node[anchor=base west,inner sep=0pt,text=mmsMuted,font=\mms@coverfont{\mmsSans}{7.4}]
+        at (30,275) {\mms@spaced{16}{MAREATE MATH SERIES}};
+      \node[anchor=base east,inner sep=0pt,text=mmsMain,font=\mms@coverfont{\mmsSansBold}{7.4}]
+        at (192,275) {\mms@spaced{14}{\mms@mark}};
+      \draw[mmsMain,line width=.5pt] (30,270)--(192,270);
+      % Volume numeral.
+      \ifx\mms@numeral\@empty\else
+        \node[anchor=north east,inner sep=0pt,text=mmsMain!30,font=\mms@coverfont{\mmsSansBold}{58}]
+          at (192.6,264) {\mms@numeral};
+      \fi
+      % Title column; the accent square closes the title.
+      \node[anchor=base west,inner sep=0pt,text=mmsInk,font=\mms@coverfont{\mmsSansBold}{13}]
+        at (30,247) {MMS\quad\mms@kind};
+      \node[anchor=base west,inner sep=0pt,text=mmsInk,
+        font=\mmsDisplay\fontsize{\mms@titlesize}{52}\selectfont]
+        (mmstitle) at (29.2,223) {\mms@booktitle};
+      \fill[mmsAccent] ([xshift=2.4mm]mmstitle.base east) rectangle ++(3.4,3.4);
+      \node[anchor=base west,inner sep=0pt,text=mmsMuted,font=\mms@coverfont{\mmsSans}{9.4}]
+        at (30,211) {\mms@spaced{15}{\mms@bookenglish}};
+      % Class mark and edition tag.
+      \node[anchor=base west,inner sep=0pt,text=mmsMain,font=\mms@coverfont{\mmsSansBold}{40}]
+        (mmsclass) at (29.4,180) {\mms@class};
+      \ifteacher
+        \node[anchor=west,fill=mmsAccent,text=white,rounded corners=1.1mm,
+          inner xsep=3mm,inner ysep=1.9mm,font=\mms@coverfont{\mmsSansBold}{10.5}]
+          at ([xshift=6mm,yshift=5.2mm]mmsclass.base east)
+          {教师版\hspace{2.4mm}{\fontsize{6.8}{8}\selectfont\mms@spaced{14}{TEACHER EDITION}}};
+      \else
+        \node[anchor=west,draw=mmsMain,line width=.7pt,text=mmsMain,rounded corners=1.1mm,
+          inner xsep=3mm,inner ysep=1.9mm,font=\mms@coverfont{\mmsSansBold}{10.5}]
+          at ([xshift=6mm,yshift=5.2mm]mmsclass.base east)
+          {学生版\hspace{2.4mm}{\fontsize{6.8}{8}\selectfont\mms@spaced{14}{STUDENT EDITION}}};
+      \fi
+      % Contents: the chapters of book/structure.tex.
+      \ifnum\mms@chaptercount>0
+        \node[anchor=base west,inner sep=0pt,text=mmsMain,font=\mms@coverfont{\mmsSansBold}{7.4}]
+          at (30,152) {\mms@spaced{16}{CONTENTS}};
+        \draw[mmsMain,line width=.45pt] (30,148.5)--(92,148.5);
+        \foreach \m in {1,...,\mms@chaptercount}{%
+          \pgfmathsetmacro\mms@covery{141-10.6*(\m-1)}%
+          \node[anchor=base west,inner sep=0pt,text=mmsAccent,font=\mms@coverfont{\mmsSansBold}{9}]
+            at (30,\mms@covery) {\two@digits{\m}};
+          \node[anchor=base west,inner sep=0pt,text=mmsInk,font=\mms@coverfont{\mmsSansBold}{10.4}]
+            at (39,\mms@covery) {\csuse{mms@chtitle@\m}};
+          \node[anchor=base west,inner sep=0pt,text=mmsMuted,font=\mms@coverfont{\mmsSans}{6}]
+            at (39,\mms@covery-4.1) {\mms@spaced{6}{\csuse{mms@chenglish@\m}}};
+        }
+      \fi
+      \coveremblem
+      % Epigraph: it stands on a line 10 mm above the footer rule and grows
+      % upwards; the rule at its left is as tall as the text.
+      \ifx\mms@quotedisplay\@empty\else
+        \node[anchor=south west,inner sep=0pt,text width=66mm,align=left,text=mmsInk]
+          (mmsquote) at (128,38) {%
+          {\mmsSansBold\fontsize{10.4}{15}\selectfont\mms@quotedisplay\par}%
+          \vspace{2mm}%
+          {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+            \itshape\fontsize{7.6}{10.4}\selectfont\color{mmsMuted}\mms@quoteoriginal\par}%
+          \vspace{1.8mm}%
+          {\mmsSansBold\fontsize{7.6}{9.6}\selectfont\color{mmsMain}\mms@quoteauthor\par}%
+          \vspace{.6mm}%
+          {\mmsSans\fontsize{6.2}{8}\selectfont\color{mmsMuted}\mms@spaced{5}{\mms@quotesource}\par}};
+        \draw[mmsMain,line width=.55pt]
+          ([xshift=-4mm]mmsquote.south west)--([xshift=-4mm,yshift=-.6mm]mmsquote.north west);
+        \fill[mmsAccent] ([xshift=-4mm,yshift=-.6mm]mmsquote.north west) circle[radius=.95];
+      \fi
+      % Footer.
+      \draw[mmsRule,line width=.4pt] (30,28)--(192,28);
+      \node[anchor=base west,inner sep=0pt,text=mmsMuted,font=\mms@coverfont{\mmsSans}{7.4}]
+        at (30,21) {\mms@spaced{8}{\mms@year\enspace\textperiodcentered\enspace\mms@author}};
+      \node[anchor=base east,inner sep=0pt,text=mmsMuted,font=\mms@coverfont{\mmsSans}{7.4}]
+        at (192,21) {\mms@spaced{8}{\mms@class\enspace\textperiodcentered\enspace\mms@mark}};
+    \end{scope}
+  \end{tikzpicture}%
+  \null
+  \end{titlepage}%
+  \restoregeometry
+  \hypersetup{pageanchor=true}}
+\endinput

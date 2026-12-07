@@ -1,0 +1,113 @@
+\unit{0203}
+
+\begin{exercise}[2024届延安中学高三上期中·T8]
+等比数列 $\left\{a_n\right\}$ 的首项为 $1$、公比为 $2$，记其前 $n$ 项和为 $S_n$．则 $S_{2023}-a_{2024}$ 为\blank{$-1$}．
+\end{exercise}
+\begin{solution}
+由等比数列的通项和前项和公式，$a_{2024}=2^{2023}$，$S_{2023}=2^{2023}-1$．
+
+故 $S_{2023}-a_{2024}=-1$．
+\end{solution}
+
+\begin{exercise}[2024届延安中学高三三模·T11]
+设 $x_n=1+\dfrac1n$，$y_n=6-\left(x_n-2\right)^2$，其中 $n\in\mathbb N^*$．则 $\displaystyle\lim_{n\to\infty}n\left(y_n-5\right)$ 为\blank{$2$}．
+\end{exercise}
+\begin{solution}
+代入 $x_n$ 得 $y_n-5=1-\left(1-\dfrac1n\right)^2=\dfrac2n-\dfrac1{n^2}$．
+
+因而 $n\left(y_n-5\right)=2-\dfrac1n$，所求极限为 $2$．
+\end{solution}
+
+\begin{exercise}[2024—2025学年湖南师大附中高二下期中·T4]
+设函数 $f$ 在 $\left[0,1\right]$ 上满足 $f\left(x\right)+f\left(1-x\right)=2$．对每个正整数 $n$，则 $\displaystyle\sum_{k=0}^{n} f\!\left(\dfrac{k}{n}\right)$ 为\blank{$n+1$}．
+\end{exercise}
+\begin{solution}
+设所求和为 $A_n$．将求和顺序倒过来，得 $A_n=\displaystyle\sum_{k=0}^{n}f\!\left(1-\dfrac{k}{n}\right)$．
+
+两式逐项相加，得 $2A_n=\displaystyle\sum_{k=0}^{n}2=2\left(n+1\right)$，所以 $A_n=n+1$．
+\end{solution}
+
+\begin{exercise}[2025届交大附中高三9月月考·T7]
+设 $a_1=1$，且 $3a_{n+1}+a_n=0$（$n\in\mathbb{N}^*$），则 $\displaystyle\lim_{n\to\infty}\displaystyle\sum_{k=1}^n a_k$ 为\blank{$\dfrac34$}．
+\end{exercise}
+\begin{solution}
+由 $a_{n+1}=-\dfrac13 a_n$ 得 $\left\{a_n\right\}$ 是公比为 $-\dfrac13$ 的等比数列．
+
+其前 $n$ 项和为 $\dfrac34\left[1-\left(-\dfrac13\right)^n\right]$．因 $|-\dfrac13|<1$，所求极限为 $\dfrac34$．
+\end{solution}
+
+\begin{exercise}[2024届大同中学高三三模·T7]
+等比数列 $\left\{a_n\right\}$ 各项均为正数，且 $a_1a_3=1$，$a_2+a_3=\dfrac43$，则公比及该数列各项的和为\blank{$\dfrac13$，$\dfrac92$}．
+\end{exercise}
+\begin{solution}
+由等比中项性质得 $a_2^2=a_1a_3=1$，故 $a_2=1$．于是 $a_3=\dfrac13$，公比 $q=\dfrac13$，首项 $a_1=3$．
+
+由于 $|q|<1$，数列各项的和为 $\dfrac{3}{1-\dfrac13}=\dfrac92$．
+\end{solution}
+
+\begin{exercise}[2024届大同中学高三2月月考·T8]
+正整数 $k$ 满足以下条件．一个 $2k+1$ 项的数列 $\left\{c_n\right\}$ 满足 $c_i=c_{2k+2-i}$（$1\leq i\leq 2k+1$），其前 $k+1$ 项成公差为 $-2$ 的等差数列．若最小项为 $-10$，各项和为 $-50$，则 $k$ 的所有可能值为\blank{$4$ 或 $5$}．
+\end{exercise}
+\begin{solution}
+中间项 $c_{k+1}$ 是最小项，故 $c_{k+1}=-10$．距中间项 $j$ 个位置的两项都等于 $-10+2j$．
+
+于是总和为 $-10+2\displaystyle\sum_{j=1}^k\left(-10+2j\right)=2k^2-18k-10$．
+
+令其等于 $-50$ 得 $\left(k-4\right)\left(k-5\right)=0$．两个正整数根都能按上述取项方式构造，故 $k$ 可以是 $4$ 或 $5$．
+\end{solution}
+
+\begin{exercise}[2024届建平中学高三11月质检·T18]
+已知 $\left\{a_n\right\}$ 是公比为正数的等比数列，$a_1=2$，$a_3=a_2+4$．
+\begin{parts}
+\item 求 $a_n$．\answerspace{7}
+\item 设 $\left\{b_n\right\}$ 是首项为 $1$、公差为 $2$ 的等差数列，求数列 $\left\{a_n+b_n\right\}$ 的前 $n$ 项和．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 设公比为 $q$，则 $2q^2=2q+4$，即 $\left(q-2\right)\left(q+1\right)=0$．
+
+由 $q>0$ 得 $q=2$，故 $a_n=2^n$．
+
+\item $b_n=2n-1$，其前 $n$ 项和为 $\dfrac{n\left(1+2n-1\right)}2=n^2$．
+
+$\left\{a_n\right\}$ 的前 $n$ 项和为 $2\left(2^n-1\right)$，所以 $\left\{a_n+b_n\right\}$ 的前 $n$ 项和为 $n^2+2^{n+1}-2$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2025届重庆一中高三12月月考·T11A]
+对于每个正整数 $n$，过点 $P\left(-1,0\right)$ 作圆 $x^2-2nx+y^2=0$ 的正斜率切线，切点为 $P_n\left(x_n,y_n\right)$．求 $x_n$ 及 $\displaystyle\sum_{n=1}^{2025}\ln x_n$．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+圆心为 $C_n\left(n,0\right)$，半径为 $n$．由半径垂直于切线，得 $\left(x_n-n\right)\left(x_n+1\right)+y_n^2=0$．
+
+又因为 $x_n^2+y_n^2=2nx_n$，所以两式相减并整理得 $\left(n+1\right)x_n=n$，即 $x_n=\dfrac{n}{n+1}$．
+
+因此 $\ln x_n=\ln n-\ln\left(n+1\right)$．求和时中间各项相消，故 $\displaystyle\sum_{n=1}^{2025}\ln x_n=-\ln 2026$．
+\end{solution}
+
+\begin{exercise}[2023届重庆一中高三4月月考·T17]
+数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$，已知 $a_1=0$，$a_n>0$（$n\geq2$），且 $a_{n+1}=\sqrt{S_{n+1}}+\sqrt{S_n}$（$n\in\mathbb N^*$）．
+\begin{parts}
+\item 求 $a_n$．\answerspace{7}
+\item 设 $T_n=\displaystyle\sum_{k=1}^n\dfrac{a_k}{2^k}$，求 $T_n$，并求使 $T_n<m$ 对所有正整数 $n$ 成立的最小整数 $m$．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 由 $a_{n+1}=S_{n+1}-S_n$ 得 $a_{n+1}=\left(\sqrt{S_{n+1}}+\sqrt{S_n}\right)\left(\sqrt{S_{n+1}}-\sqrt{S_n}\right)$．
+
+因为 $a_{n+1}>0$，可约去根式之和，得到 $\sqrt{S_{n+1}}-\sqrt{S_n}=1$．而 $\sqrt{S_1}=0$，所以 $S_n=\left(n-1\right)^2$．于是 $a_1=0$，$a_n=2n-3$（$n\geq2$）．
+
+\item 当 $n\geq2$ 时，写出 $T_n=\displaystyle\sum_{k=2}^n\dfrac{2k-3}{2^k}$ 与 $\dfrac12T_n=\displaystyle\sum_{k=3}^{n+1}\dfrac{2k-5}{2^k}$．
+
+两式错位相减得 $\dfrac12T_n=\dfrac14+\displaystyle\sum_{k=3}^{n}\dfrac2{2^k}-\dfrac{2n-3}{2^{n+1}}=\dfrac34-\dfrac{2n+1}{2^{n+1}}$．当 $n=2$ 时中间的和为零．
+
+因此 $T_n=\dfrac32-\dfrac{2n+1}{2^n}$，在 $n=1$ 时也成立．所有 $T_n<\dfrac32<2$，而 $T_5=\dfrac{37}{32}>1$，故最小整数 $m$ 为 $2$．
+
+\end{parts}
+\end{solution}
+
+\answertable

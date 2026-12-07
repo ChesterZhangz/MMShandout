@@ -1,0 +1,722 @@
+% 第七课 化归与转化思想（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms2.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 题干后的 approach（【方法】）只在教师版显示。
+
+\maketitle
+
+\section{几何条件代数化}
+
+将待解决的问题经过变换归结为已经解决或较易解决的问题，称为\term{化归与转化}．几何条件可以用向量、坐标或几何关系写成等式，问题化为方程、函数或不等式的问题．共线、数量积与极化恒等式见秋季第七课结论《三点共线与系数》《数量积》《极化恒等式与向量最值》，焦点三角形见秋季第八课结论《双曲线的定义与焦点三角形》，面积的坐标表示见秋季第十三课结论《面积的表示与范围》．
+
+\begin{conclusion}[几何条件代数化的选择]\label{c7:alg}
+\begin{points}
+\item 重心与外心的代数表示．\term{重心} $G$：$\overrightarrow{AG}=\dfrac13\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$；以 $G$ 为原点时 $A$、$B$、$C$ 的坐标之和为零；$S_{\triangle ABC}=3S_{\triangle ABG}$．外心 $O$：$\overrightarrow{AO}\cdot\overrightarrow{AB}=\dfrac12\left\lvert\overrightarrow{AB}\right\rvert^2$；以 $O$ 为原点时各顶点可设为 $\left(R\cos\alpha,R\sin\alpha\right)$．
+\item 表示的选择：已知长度与夹角的两个不共线向量时，以它们为基底，其余向量用基底表示后可比较系数；图形中有圆、对称轴或两两垂直的直线时，建立坐标系；条件为长度的比例、所求为面积或角时，用几何关系与三角形的面积公式．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+外心：设 $M$ 为 $AB$ 的中点，则 $OM\perp AB$，$\overrightarrow{AO}\cdot\overrightarrow{AB}=\left(\overrightarrow{AM}+\overrightarrow{MO}\right)\cdot\overrightarrow{AB}=\overrightarrow{AM}\cdot\overrightarrow{AB}=\dfrac12\left\lvert\overrightarrow{AB}\right\rvert^2$．
+
+重心：$G$ 为 $\triangle ABC$ 的重心时，$\overrightarrow{AG}=\dfrac23\overrightarrow{AE}=\dfrac13\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$，以 $G$ 为原点时 $A$、$B$、$C$ 的坐标之和为零．
+\end{derivation}
+
+\begin{explanation}
+选择表示的标准是所求量中自由变量的个数：例~1 两条中线的长已知，三角形只剩 $\theta=\angle AGB$ 一个变量，面积为 $4\sin\theta$；例~2 以 $\overrightarrow{AD}$、$\overrightarrow{AE}$ 为基底，只剩 $t=\left\lvert AE\right\rvert$；例~3 以圆心为原点，只剩 $C$ 对应的角 $\alpha$．
+
+求范围时，须说明每个变量值都对应满足题设的图形（例~1 对每个 $\theta\in\left(0,\pi\right)$、例~2 对每个 $t>0$ 作出三角形）；否则只证明了所求量的范围包含于所得的集合．
+
+极化恒等式用于共起点的两个向量的数量积：例~2 中 $BC$ 与 $DE$ 的中点 $M$ 重合，$\overrightarrow{AB}\cdot\overrightarrow{AC}$ 与 $\overrightarrow{AD}\cdot\overrightarrow{AE}$ 含同一个 $\left\lvert AM\right\rvert^2$，相减即消去；例~3 中 $\overrightarrow{AB}$、$\overrightarrow{BC}$ 首尾相接，改用坐标或以圆心为起点分解．
+\end{explanation}
+
+\begin{attention}
+用纵坐标表示面积，须先由题设确定两点在 $x$ 轴的同侧还是两侧（例~4 中由 $y_1y_2<0$ 与“$Q$ 在第三象限”确定 $y_2<0<y_1$）．
+
+过 $x$ 轴上定点的直线设为 $x=my+t$，可不讨论斜率是否存在，但不含与 $x$ 轴平行的直线，须单独说明（例~4 中斜率大于 $0$，无此情形）．
+
+范围的端点可能对应退化的三角形，须检验能否取到（例~1 中面积的下端点 $0$ 对应 $A$、$G$、$B$ 共线）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L07-MMS2-E01；类别：规范化整理；精确路径：素材/2025二模/16-2025长宁二模.pdf（第1页，答案第5页）；题号：T10；范围：保留原题，“三角形 ABC”写作“△ABC”，其余仅统一符号和排版；答案与原卷答案 (0,4] 一致．
+\begin{example}[2025长宁二模·T10][45mm]
+已知点 $D$、$E$ 分别是 $\triangle ABC$ 的边 $AC$、$BC$ 的中点，且 $AE=2$，$BD=3$，则 $\triangle ABC$ 的面积的取值范围是\blank{$\left(0,4\right]$}．
+\end{example}
+
+\begin{approach}
+面积化为 $3S_{\triangle ABG}$（解法一），或以重心为原点写出 $C$ 的坐标（解法二）；求范围还须说明每个 $\theta\in\left(0,\pi\right)$ 都对应满足题设的三角形．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：两条中线 $AE$、$BD$ 的长已知}{交点为重心 $G$，$GA=\frac43$，$GB=2$，面积化为 $3S_{\triangle ABG}=4\sin\angle AGB$；或以 $G$ 为原点，$C=-A-B$．}
+
+\map{\goal{目标：$4\sin\theta$ 的范围}\from\need{$\theta=\angle AGB\in\left(0,\pi\right)$\\每个 $\theta$ 对应满足题设的三角形}}
+\end{thinkmap}
+
+\begin{solution}
+设 $AE$ 与 $BD$ 交于 $G$，则 $G$ 为 $\triangle ABC$ 的重心，$AG=\dfrac23AE=\dfrac43$，$BG=\dfrac23BD=2$．
+
+记 $\theta=\angle AGB$，$A$、$G$、$B$ 不共线，$\theta\in\left(0,\pi\right)$．
+
+\method{解法一（几何法）}重心与三个顶点的连线将三角形分为面积相等的三个三角形，故
+$$S_{\triangle ABC}=3S_{\triangle ABG}=3\times\frac12\times\frac43\times2\sin\theta=4\sin\theta .$$
+
+反之，对任意 $\theta\in\left(0,\pi\right)$，作 $GA=\dfrac43$，$GB=2$，$\angle AGB=\theta$，取 $C$ 使 $G$ 为 $\triangle ABC$ 的重心，则两条中线的长分别为 $\dfrac32GA=2$、$\dfrac32GB=3$，满足题设．
+
+\result{所以 $S_{\triangle ABC}=4\sin\theta$ 的取值范围是 $\left(0,4\right]$，$\theta=\dfrac\pi2$ 时取到 $4$．}
+
+\method{解法二（坐标法）}以 $G$ 为原点、射线 $GA$ 为 $x$ 轴的正半轴建立平面直角坐标系，则 $A\left(\dfrac43,0\right)$，$B\left(2\cos\theta,2\sin\theta\right)$．
+
+由重心的坐标公式，$C=\left(-\dfrac43-2\cos\theta,-2\sin\theta\right)$，于是 $E=\left(-\dfrac23,0\right)$，$D=\left(-\cos\theta,-\sin\theta\right)$，$AE=2$，$BD=3$ 对一切 $\theta\in\left(0,\pi\right)$ 成立．
+
+$A$、$E$ 都在 $x$ 轴上，$B$、$C$ 在 $x$ 轴两侧，
+$$S_{\triangle ABC}=S_{\triangle ABE}+S_{\triangle ACE}=\frac12\times2\times\left(2\sin\theta+2\sin\theta\right)=4\sin\theta .$$
+
+\result{所以 $\triangle ABC$ 的面积的取值范围是 $\left(0,4\right]$．}
+
+\centerfigure{\FigBMedians}{$\theta=\tfrac\pi2$ 时 $S_{\triangle ABC}=3S_{\triangle ABG}=4$}
+\end{solution}
+
+\begin{remark}
+两条中线的长给定时，三角形由 $\angle AGB$ 确定；面积的下端点 $0$ 对应 $A$、$G$、$B$ 共线的退化情形，取不到．
+
+解法二以重心为原点，$C=-A-B$ 一次写出满足条件的全部三角形，同时说明了每个 $\theta$ 都可以取到．
+\end{remark}
+
+\importance{2}
+% 题源ID：L07-MMS2-E02；类别：规范化整理；精确路径：2027Winter/references/2026上海春考（回忆版）.pdf（回忆版，题面第1页，所附答案第6页；网址 https://gaokao-math.pages.dev/春季高考/2026/2026上海春季.pdf）；题号：T10；范围：“在 ∨ABC 中”（排版错误）改为“在 △ABC 中”，“所成的夹角”改为“的夹角”；答案与所附答案 −39/32 一致；题图按题设重画．
+\begin{example}[2026上海春考（回忆版）·T10][55mm][\FigBTriangle]
+在 $\triangle ABC$ 中，$D$、$E$ 在边 $BC$ 上，且 $\overrightarrow{BD}=\overrightarrow{DE}=\overrightarrow{EC}$，$\left\lvert\overrightarrow{AD}\right\rvert=1$，$\overrightarrow{AD}$ 与 $\overrightarrow{AE}$ 的夹角为 $\dfrac\pi3$，则 $\overrightarrow{AB}\cdot\overrightarrow{AC}$ 的最大值为\blank{$-\dfrac{39}{32}$}．
+\end{example}
+
+\begin{approach}
+$\overrightarrow{AD}$、$\overrightarrow{AE}$ 的长度与夹角已知，以它们为基底（解法一）；$BC$ 与 $DE$ 的中点重合，两次使用极化恒等式（解法二，秋季第七课结论《极化恒等式与向量最值》）．两种解法都化为 $t=\left\lvert AE\right\rvert$ 的二次函数．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$\left\lvert AD\right\rvert=1$ 与 $\overrightarrow{AD}$、$\overrightarrow{AE}$ 的夹角已知，$D$、$E$ 三等分 $BC$}{以 $\overrightarrow{AD}$、$\overrightarrow{AE}$ 为基底，数量积化为 $t=\left\lvert AE\right\rvert$ 的函数；或用极化恒等式（$BC$、$DE$ 有公共中点）．}
+
+\map{\goal{目标：$-2t^2+\frac52t-2$ 的最大值}\from\need{$\overrightarrow{AB}=2\overrightarrow{AD}-\overrightarrow{AE}$，$\overrightarrow{AC}=2\overrightarrow{AE}-\overrightarrow{AD}$\\$t\in\left(0,+\infty\right)$（每个 $t$ 对应一个三角形）}}
+\end{thinkmap}
+
+\begin{solution}
+记 $\left\lvert\overrightarrow{AE}\right\rvert=t$，则 $\overrightarrow{AD}\cdot\overrightarrow{AE}=\dfrac t2$．
+
+对每个 $t>0$，以 $AD=1$、$AE=t$ 及夹角 $\dfrac\pi3$ 作出 $\triangle ADE$，在直线 $DE$ 上取 $B$、$C$，使 $\overrightarrow{BD}=\overrightarrow{DE}=\overrightarrow{EC}$，即得满足题设的三角形，故 $t$ 的取值范围为 $\left(0,+\infty\right)$．
+
+\method{解法一（基底法）}$\overrightarrow{AD}$、$\overrightarrow{AE}$ 的长度与夹角已知，以它们为基底．
+
+由 $\overrightarrow{DB}=\overrightarrow{ED}$，$\overrightarrow{EC}=\overrightarrow{DE}$，
+$$
+\overrightarrow{AB}=\overrightarrow{AD}+\overrightarrow{ED}=2\overrightarrow{AD}-\overrightarrow{AE},\qquad\overrightarrow{AC}=\overrightarrow{AE}+\overrightarrow{DE}=2\overrightarrow{AE}-\overrightarrow{AD} .
+$$
+于是
+$$
+\overrightarrow{AB}\cdot\overrightarrow{AC}=5\overrightarrow{AD}\cdot\overrightarrow{AE}-2\left\lvert\overrightarrow{AD}\right\rvert^2-2\left\lvert\overrightarrow{AE}\right\rvert^2=-2t^2+\frac52t-2=-2\left(t-\frac58\right)^2-\frac{39}{32} .
+$$
+\result{当 $t=\dfrac58$ 时，$\overrightarrow{AB}\cdot\overrightarrow{AC}$ 取得最大值 $-\dfrac{39}{32}$．}
+
+\method{解法二（极化恒等式）}$BC$ 的中点 $M$ 也是 $DE$ 的中点，$\left\lvert MB\right\rvert=\dfrac32\left\lvert DE\right\rvert$．
+
+由极化恒等式，
+$$
+\overrightarrow{AB}\cdot\overrightarrow{AC}=\left\lvert AM\right\rvert^2-\frac94\left\lvert DE\right\rvert^2,\qquad\overrightarrow{AD}\cdot\overrightarrow{AE}=\left\lvert AM\right\rvert^2-\frac14\left\lvert DE\right\rvert^2 ,
+$$
+两式相减得 $\overrightarrow{AB}\cdot\overrightarrow{AC}=\overrightarrow{AD}\cdot\overrightarrow{AE}-2\left\lvert DE\right\rvert^2$．
+
+由余弦定理，$\left\lvert DE\right\rvert^2=1+t^2-t$，故 $\overrightarrow{AB}\cdot\overrightarrow{AC}=\dfrac t2-2\left(1+t^2-t\right)=-2t^2+\dfrac52t-2$，以下与解法一相同．
+
+\result{所以 $\overrightarrow{AB}\cdot\overrightarrow{AC}$ 的最大值为 $-\dfrac{39}{32}$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L07-MMS2-E03；类别：原题；精确路径：素材/2025二模/12-2025杨浦二模.pdf（第2页，答案第5页）；题号：T15；范围：保留原题与选项，仅统一符号和排版；答案与原卷答案 D 一致．
+\begin{example}[2025杨浦二模·T15][40mm]
+已知 $A$、$B$、$C$ 是单位圆上的三个点，若 $\left\lvert\overrightarrow{AB}\right\rvert=\sqrt2$，则 $\overrightarrow{AB}\cdot\overrightarrow{BC}$ 的最大值为\choice{$\mathrm D$}
+\begin{choices}(4)
+\task $\sqrt2$
+\task $1+\dfrac{\sqrt2}2$
+\task $\sqrt2+1$
+\task $\sqrt2-1$
+\end{choices}
+\end{example}
+
+\begin{approach}
+由 $\left\lvert AB\right\rvert=\sqrt2$ 得 $OA\perp OB$；以圆心 $O$ 为原点建系（解法一），或以 $O$ 为起点分解 $\overrightarrow{BC}$，分离出定值 $\overrightarrow{AB}\cdot\overrightarrow{OB}=1$（解法二）．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：单位圆上的弦 $\left\lvert AB\right\rvert=\sqrt2$}{$OA\perp OB$，以圆心 $O$ 为原点建立坐标系，或以 $O$ 为起点分解向量．}
+
+\map{\goal{$\overrightarrow{AB}\cdot\overrightarrow{BC}$ 的最大值}\from\paths{\ok{坐标：$C\left(\cos\alpha,\sin\alpha\right)$，化为辅助角}\\[2pt]\ok{分解：$\overrightarrow{BC}=\overrightarrow{OC}-\overrightarrow{OB}$}\\[2pt]\no{极化恒等式}{$\overrightarrow{AB}$、$\overrightarrow{BC}$ 不共起点，相应中点不固定}}}
+\end{thinkmap}
+
+\begin{solution}
+设单位圆的圆心为 $O$．
+
+由 $\left\lvert OA\right\rvert=\left\lvert OB\right\rvert=1$，$\left\lvert AB\right\rvert=\sqrt2$，$OA^2+OB^2=AB^2$，由勾股定理的逆定理，$OA\perp OB$．
+
+\method{解法一（坐标法）}以 $O$ 为原点，射线 $OA$、$OB$ 分别为 $x$ 轴、$y$ 轴的正半轴建立平面直角坐标系，则 $A\left(1,0\right)$，$B\left(0,1\right)$．
+
+设 $C\left(\cos\alpha,\sin\alpha\right)$，$\alpha\in\left[0,2\pi\right)$，则 $\overrightarrow{AB}=\left(-1,1\right)$，$\overrightarrow{BC}=\left(\cos\alpha,\sin\alpha-1\right)$，由辅助角公式，
+$$\overrightarrow{AB}\cdot\overrightarrow{BC}=\sin\alpha-\cos\alpha-1=\sqrt2\sin\left(\alpha-\frac\pi4\right)-1\leq\sqrt2-1 .$$
+$\alpha=\dfrac{3\pi}4$ 时取等号，此时 $C\left(-\dfrac{\sqrt2}2,\dfrac{\sqrt2}2\right)$ 与 $A$、$B$ 都不重合．
+
+\result{所以 $\overrightarrow{AB}\cdot\overrightarrow{BC}$ 的最大值为 $\sqrt2-1$，故选 $\mathrm D$．}
+
+\method{解法二（向量分解）}$\overrightarrow{AB}\cdot\overrightarrow{BC}=\overrightarrow{AB}\cdot\overrightarrow{OC}-\overrightarrow{AB}\cdot\overrightarrow{OB}$．
+
+由 $OA\perp OB$，$\overrightarrow{AB}\cdot\overrightarrow{OB}=\left(\overrightarrow{OB}-\overrightarrow{OA}\right)\cdot\overrightarrow{OB}=1-0=1$．
+
+$\overrightarrow{AB}\cdot\overrightarrow{OC}\leq\left\lvert\overrightarrow{AB}\right\rvert\left\lvert\overrightarrow{OC}\right\rvert=\sqrt2$，当 $\overrightarrow{OC}$ 与 $\overrightarrow{AB}$ 同向时取等号．
+
+\result{所以最大值为 $\sqrt2-1$．}
+\end{solution}
+
+\begin{remark}
+外接圆的条件在坐标法中表示为 $C\left(\cos\alpha,\sin\alpha\right)$，数量积化为一个角的正弦型函数；解法二以圆心为起点分解，分离出定值 $\overrightarrow{AB}\cdot\overrightarrow{OB}=1$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L07-MMS2-E04；类别：规范化整理；精确路径：2027Winter/references/2026全国一卷.pdf（第3页，非官方排版；网址 https://gaokao-math.pages.dev/普通高考/2026/2026全国1(山东,广东,湖南,湖北,河北,江苏,福建,浙江,河南,江西,安徽).pdf）；题号：T18（1）（2）（i）；范围：取原第（1）问与第（2）问的（i），删去（ii）（tan∠PQR 的最小值）；（2）中“动直线”改为“直线”，公共条件与（i）合为一问；答案为独立求解（原卷无答案）．
+\begin{example}[2026全国一卷·T18（1）（2）][75mm]
+已知椭圆 $C:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>b>0$）的左焦点为 $F\left(-1,0\right)$，离心率为 $\dfrac12$．
+\begin{parts}
+\item 求 $C$ 的方程；
+\item 设 $O$ 为坐标原点，过 $F$ 且斜率大于 $0$ 的直线 $l$ 与 $C$ 交于 $P$、$Q$ 两点，其中 $Q$ 在第三象限，直线 $PO$ 与 $C$ 的另一个交点为 $R$．若 $\triangle PQR$ 的面积是 $\triangle PFO$ 的面积的 $3$ 倍，求 $l$ 的方程．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（2）$O$ 为 $PR$ 的中点，两个三角形以 $OF$ 为公共底，面积条件化为 $y_2=-\dfrac12y_1$（秋季第十三课结论《面积的表示与范围》）；再由韦达定理消去 $y_1$（解法一），或由 $\overrightarrow{FQ}=-\dfrac12\overrightarrow{FP}$ 设点，两个椭圆方程作差（解法二）．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{面积条件化为纵坐标}\from\paths{\ok{以 $OF$ 为底：$S_{\triangle PQR}=y_1-y_2$，$S_{\triangle PFO}=\frac12y_1$}\\[2pt]\no{弦长乘点到直线的距离}{两处都含根式，运算繁}}\so$y_2=-\frac12y_1$}
+
+\map{\goal{由 $y_2=-\frac12y_1$ 求 $m$}\from\paths{\ok{韦达定理：$y_1+y_2$、$y_1y_2$ 中消去 $y_1$}\\[2pt]\ok{设点法：$\overrightarrow{FQ}=-\frac12\overrightarrow{FP}$，两点代入椭圆方程作差}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item \result{由 $c=1$，$e=\dfrac ca=\dfrac12$ 得 $a=2$，$b^2=a^2-c^2=3$，$C:\dfrac{x^2}4+\dfrac{y^2}3=1$．}
+\item 设 $l:x=my-1$（$m=\dfrac1k>0$，$k$ 为 $l$ 的斜率），$P\left(x_1,y_1\right)$，$Q\left(x_2,y_2\right)$．
+
+代入 $3x^2+4y^2=12$，得 $\left(3m^2+4\right)y^2-6my-9=0$，由韦达定理，
+$$
+y_1+y_2=\frac{6m}{3m^2+4},\qquad y_1y_2=-\frac9{3m^2+4}<0 .
+$$
+两个交点在 $x$ 轴两侧．
+
+$Q$ 在第三象限，故 $y_2<0$，$y_1>0$（此时 $x_2=my_2-1<-1$，$Q$ 确在第三象限）．
+
+$C$ 关于原点对称，$R$ 是 $P$ 关于 $O$ 的对称点，$O$ 为 $PR$ 的中点．
+
+由秋季第十三课结论《面积的表示与范围》，
+$$
+S_{\triangle PQR}=2S_{\triangle OPQ}=\left\lvert OF\right\rvert\left(y_1-y_2\right)=y_1-y_2,\qquad S_{\triangle PFO}=\frac12\left\lvert OF\right\rvert y_1=\frac12y_1 .
+$$
+由 $y_1-y_2=\dfrac32y_1$ 得 $y_2=-\dfrac12y_1$．
+
+\method{解法一（设而不求）}代入韦达定理：$y_1+y_2=\dfrac12y_1=\dfrac{6m}{3m^2+4}$，得 $y_1=\dfrac{12m}{3m^2+4}$；$y_1y_2=-\dfrac12y_1^2=-\dfrac9{3m^2+4}$，得 $y_1^2=\dfrac{18}{3m^2+4}$．
+
+消去 $y_1$ 得 $144m^2=18\left(3m^2+4\right)$，$m^2=\dfrac45$．
+
+由 $m>0$ 得 $m=\dfrac{2\sqrt5}5$，$k=\dfrac{\sqrt5}2$．
+
+\method{解法二（设点法）}$F$、$P$、$Q$ 共线且 $F$ 在 $x$ 轴上，由 $y_2=-\dfrac12y_1$ 得 $\overrightarrow{FQ}=-\dfrac12\overrightarrow{FP}$，即 $x_2=-\dfrac{x_1+3}2$，$y_2=-\dfrac{y_1}2$．
+
+$P$、$Q$ 都在 $C$ 上：
+$$
+\frac{x_1^2}4+\frac{y_1^2}3=1,\qquad\frac{\left(x_1+3\right)^2}{16}+\frac{y_1^2}{12}=1 .
+$$
+后一式乘 $4$ 后减去前一式，得 $\dfrac{\left(x_1+3\right)^2-x_1^2}4=3$，$x_1=\dfrac12$；又 $y_1>0$，$y_1=\dfrac{3\sqrt5}4$．
+
+所以 $k=\dfrac{y_1}{x_1+1}=\dfrac{\sqrt5}2$．
+
+\result{所以 $l$ 的方程为 $y=\dfrac{\sqrt5}2\left(x+1\right)$．}
+
+\centerfigure{\FigBArea}{$O$ 为 $PR$ 的中点：$S_{\triangle PQR}=2S_{\triangle OPQ}=y_P-y_Q$，$S_{\triangle PFO}=\tfrac12y_P$}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法二不需联立直线方程与椭圆方程，由 $P$、$Q$ 两点的方程作差即求出 $x_1$．
+\end{remark}
+
+\section{一般与特殊}
+
+\begin{conclusion}[先特殊后一般]\label{c7:spec}
+\begin{points}
+\item 代入\term{特殊对象}（特殊值、特殊位置、特殊图形）得到的只是必要条件：特殊对象须满足题设的全部条件；所得的值须对一般对象证明，或构造满足题设的对象验证充分性．
+\item 所求的量与对象的选取无关（定值、定点）时，先取满足全部条件的特殊对象求出该量，再对一般对象证明；含待定参数时，取两个使表达式不同的特殊对象，由所求量相等列出参数的方程．
+\item 由数列的前几项归纳出的通项公式只是猜想，须用\term{数学归纳法}证明，或由递推关系化为等差、等比数列求出．
+\end{points}
+\end{conclusion}
+
+恒成立问题中取特殊值得到参数的必要条件、再验证充分性的方法，见秋季第十六课结论《必要性探路》．
+
+\begin{explanation}
+特殊对象的选法：
+\begin{points}
+\item 向量问题取坐标简单的基底，如 $\vec b=\left(1,0\right)$，$\vec c=\left(0,1\right)$，其余向量由一个条件定出（例~5 由第一个条件取 $\vec a=\left(-2,1\right)$）；
+\item 恒成立问题按参数整理为 $f\left(x\right)=a\,p\left(x\right)+b\,q\left(x\right)+r\left(x\right)$，取 $x_0$ 使 $p\left(x_0\right):q\left(x_0\right)$ 等于目标式中 $a$、$b$ 的系数之比，$f\left(x_0\right)$ 中只出现目标式（例~6 由 $2x^2-1=2\left(x^2+x\right)$ 得 $x_0=-\dfrac12$）；
+\item 三角式取使各项化简的角，如 $0$、$\dfrac\pi2$（例~7）；
+\item 解析几何取斜率不存在、经过对称中心或与坐标轴平行的直线．
+\end{points}
+
+所得的值何时须验证：所求量已由题设断言为定值时（例~5），特殊对象求出的值即为答案；求最值或求全部参数时，特殊对象只给出界或候选值，须验证取等或对一般对象验证（例~6 构造 $a=0$，$b=-4$；例~7 对一切 $\alpha$ 验证 $\beta=\dfrac\pi3$、$\dfrac{2\pi}3$）．
+\end{explanation}
+
+\begin{attention}
+特殊对象违反题设时，所得结果无效：例~5 中若取 $\vec a=-3\vec b$，则 $\vec a+3\vec b=\vec0$ 与任何向量平行，第一个条件不再约束 $\vec a$，且 $\vec a\parallel\vec b$ 违反“两两不平行”．
+
+解答题中，特殊位置求出的定点、定值只作为目标，仍须对一般位置证明．
+\end{attention}
+
+\importance{3}
+% 题源ID：L07-MMS2-E05；类别：规范化整理；精确路径：2027Winter/references/2026上海高考（回忆版）.pdf（回忆版，第1页；网址 https://gaokao-math.pages.dev/普通高考/2026/2026上海.pdf）；题号：T10；范围：向量由粗体字母改写为带箭头的字母，平行符号写作“∥”；答案为独立求解（原卷无答案）．
+\begin{example}[2026上海高考（回忆版）·T10][50mm]
+已知 $k\in\R$，向量 $\vec a$、$\vec b$、$\vec c$ 两两不平行，且 $\left(\vec a+3\vec b\right)\parallel\left(\vec b+\vec c\right)$，$\left(2\vec a+k\vec c\right)\parallel\left(\vec b+\vec c\right)$，则 $k$ 的值为\blank{$-6$}．
+\end{example}
+
+\begin{approach}
+$k$ 与向量的选取无关，取 $\vec b=\left(1,0\right)$、$\vec c=\left(0,1\right)$，再由第一个条件取 $\vec a$（解法一）；或以 $\vec b$、$\vec c$ 为基底比较系数（解法二），其中“两两不平行”保证 $\lambda\neq0$、$\lambda\neq3$，$\vec b$ 的系数 $2\left(\lambda-3\right)\neq0$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：条件对两两不平行的一切 $\vec a$、$\vec b$、$\vec c$ 成立，所求 $k$ 为定值}{先特殊后一般：取 $\vec b=\left(1,0\right)$、$\vec c=\left(0,1\right)$ 与满足第一个条件的 $\vec a$，求出 $k$；或以 $\vec b$、$\vec c$ 为基底比较系数，同时说明 $k$ 与向量的选取无关．}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（先特殊后一般）}题设对满足条件的一切向量成立．
+
+取 $\vec b=\left(1,0\right)$，$\vec c=\left(0,1\right)$，则 $\vec b+\vec c=\left(1,1\right)$．
+
+取 $\vec a+3\vec b=\left(1,1\right)$，即 $\vec a=\left(-2,1\right)$，$\vec a$ 与 $\vec b$、$\vec c$ 都不平行，满足题设．
+
+$2\vec a+k\vec c=\left(-4,2+k\right)$，由 $\left(-4,2+k\right)\parallel\left(1,1\right)$ 得 $-4\times1-\left(2+k\right)\times1=0$，$k=-6$．\result{由\mbox{结论~\ref{c7:spec}（1）}，$k$ 的值只能是 $-6$．}
+
+\method{解法二（比较系数）}$\vec b$、$\vec c$ 不平行，故 $\vec b+\vec c\neq\vec0$，且 $\vec b$、$\vec c$ 可作基底．
+
+由 $\left(\vec a+3\vec b\right)\parallel\left(\vec b+\vec c\right)$，存在实数 $\lambda$，使 $\vec a+3\vec b=\lambda\left(\vec b+\vec c\right)$，即
+$$
+\vec a=\left(\lambda-3\right)\vec b+\lambda\vec c .
+$$
+$\vec a$ 与 $\vec b$ 不平行，故 $\lambda\neq0$；$\vec a$ 与 $\vec c$ 不平行，故 $\lambda\neq3$．
+
+$2\vec a+k\vec c=2\left(\lambda-3\right)\vec b+\left(2\lambda+k\right)\vec c$，其中 $\vec b$ 的系数 $2\left(\lambda-3\right)\neq0$．
+
+由 $\left(2\vec a+k\vec c\right)\parallel\left(\vec b+\vec c\right)$，存在实数 $\mu$，使 $2\left(\lambda-3\right)\vec b+\left(2\lambda+k\right)\vec c=\mu\vec b+\mu\vec c$．\result{由平面向量基本定理，$2\left(\lambda-3\right)=\mu=2\lambda+k$，所以 $k=-6$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L07-MMS2-E06；类别：原题；精确路径：2027Winter/references/2025天津.pdf（第1页，非官方排版；网址 https://gaokao-math.pages.dev/普通高考/2025/2025天津.pdf）；题号：T15；范围：保留原题，仅统一符号和排版；答案为独立求解（原卷无答案）．
+\begin{example}[2025天津卷·T15][75mm]
+已知 $a$、$b\in\R$，且 $\left(2a+b\right)x^2+bx-a-1\leq0$ 对任意 $x\in\left[-2,2\right]$ 成立，则 $2a+b$ 的最小值为\blank{$-4$}．
+\end{example}
+
+\begin{approach}
+取 $x_0=-\dfrac12$ 使 $f\left(x_0\right)$ 只含 $2a+b$，得必要条件 $2a+b\geq-4$（秋季第十六课结论《必要性探路》）；取等时 $x_0$ 是区间内部的最大值点，即抛物线的顶点，由此定出 $a$、$b$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 两个参数 $a$、$b$，条件是二次不等式在 $\left[-2,2\right]$ 上恒成立，所求只是组合 $2a+b$ 的最小值．
+\xtry 按 $2a+b$ 的符号（开口方向）讨论 $f\left(x\right)$ 在 $\left[-2,2\right]$ 上的最大值．
+\xstuck 开口向下时还须讨论对称轴与区间的位置，两个参数交织，类数多，且得不到只含 $2a+b$ 的不等式．
+\xturn 恒成立对每个 $x$ 都成立：取一个特殊的 $x_0$，使 $f\left(x_0\right)$ 只含 $2a+b$；按参数整理 $f\left(x\right)=a\left(2x^2-1\right)+b\left(x^2+x\right)-1$，令两个系数之比为 $2:1$．
+\xpath \map{$2x_0^2-1=2\left(x_0^2+x_0\right)$\so$x_0=-\frac12$\so$-\frac{2a+b}4-1\leq0$\so$2a+b\geq-4$}
+\xcheck 充分性：$2a+b=-4$ 时 $f\left(-\frac12\right)=0$ 是最大值，$x=-\frac12$ 为顶点，得 $b=-4$，$a=0$，此时 $f\left(x\right)=-\left(2x+1\right)^2\leq0$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $f\left(x\right)=\left(2a+b\right)x^2+bx-a-1=a\left(2x^2-1\right)+b\left(x^2+x\right)-1$．
+
+令 $2x^2-1=2\left(x^2+x\right)$，得 $x=-\dfrac12\in\left[-2,2\right]$．
+
+由题设，
+$$
+f\left(-\frac12\right)=-\frac a2-\frac b4-1=-\frac{2a+b}4-1\leq0 ,
+$$
+所以 $2a+b\geq-4$．
+
+下证 $2a+b=-4$ 可以取到．
+
+若 $2a+b=-4$，则 $f\left(-\dfrac12\right)=0$，$f\left(x\right)=-4x^2+bx-a-1$ 的图像是开口向下的抛物线．
+
+$f\left(x\right)\leq0$ 在 $\left[-2,2\right]$ 上恒成立，且 $f\left(-\dfrac12\right)=0$，故 $x=-\dfrac12$ 是 $f\left(x\right)$ 在 $\left[-2,2\right]$ 上的最大值点；它在区间内部，因此是抛物线的顶点，$\dfrac b8=-\dfrac12$，$b=-4$，$a=0$．
+
+此时 $f\left(x\right)=-4x^2-4x-1=-\left(2x+1\right)^2\leq0$ 对任意 $x\in\left[-2,2\right]$ 成立．\result{所以 $2a+b$ 的最小值为 $-4$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L07-MMS2-E07；类别：原创；精确路径：—；题号：—；范围：三角式的值与 α 无关，先取 α=0、α=π/2 得 β 的必要条件与候选定值，再由降幂公式与两角和与差的余弦公式对一切 α 证明．
+\begin{example}[][45mm]
+已知 $\beta\in\left(0,\pi\right)$，若 $\sin^2\alpha+\sin^2\left(\alpha+\beta\right)+\sin^2\left(\alpha-\beta\right)$ 的值与 $\alpha$ 无关，则 $\beta=$\blank[6em]{$\dfrac\pi3$ 或 $\dfrac{2\pi}3$}，这个定值为\blank{$\dfrac32$}．
+\end{example}
+
+\begin{approach}
+取 $\alpha=0$、$\dfrac\pi2$，由两个值相等列出 $\beta$ 的方程，所得的值须对一切 $\alpha$ 验证（解法一）；或降幂后令 $\cos2\alpha$ 的系数为零（解法二）．
+\end{approach}
+
+\begin{thinkmap}
+\map{\goal{必要：取 $\alpha=0$、$\frac\pi2$}\so$g\left(0\right)=g\left(\frac\pi2\right)$\so$\cos^2\beta=\frac14$\so$\beta=\frac\pi3$ 或 $\frac{2\pi}3$}
+
+\map{\goal{充分：对一切 $\alpha$ 验证}\from{}降幂：$g\left(\alpha\right)=\frac32-\frac12\left(1+2\cos2\beta\right)\cos2\alpha$\so{}系数 $1+2\cos2\beta=0$}
+\end{thinkmap}
+
+\begin{solution}
+记 $g\left(\alpha\right)=\sin^2\alpha+\sin^2\left(\alpha+\beta\right)+\sin^2\left(\alpha-\beta\right)$．
+
+由降幂公式与 $\cos\left(x+y\right)+\cos\left(x-y\right)=2\cos x\cos y$，
+$$g\left(\alpha\right)=\frac32-\frac12\left[\cos2\alpha+\cos\left(2\alpha+2\beta\right)+\cos\left(2\alpha-2\beta\right)\right]=\frac32-\frac12\left(1+2\cos2\beta\right)\cos2\alpha .$$
+
+\method{解法一（先特殊后一般）}若 $g\left(\alpha\right)$ 与 $\alpha$ 无关，则 $g\left(0\right)=g\left(\dfrac\pi2\right)$．
+
+$g\left(0\right)=2\sin^2\beta$，$g\left(\dfrac\pi2\right)=1+2\cos^2\beta$，由 $2-2\cos^2\beta=1+2\cos^2\beta$ 得 $\cos^2\beta=\dfrac14$．
+
+由 $\beta\in\left(0,\pi\right)$ 得 $\beta=\dfrac\pi3$ 或 $\dfrac{2\pi}3$，这是必要条件，定值的候选为 $g\left(0\right)=\dfrac32$．
+
+$\beta=\dfrac\pi3$ 或 $\dfrac{2\pi}3$ 时 $\cos2\beta=-\dfrac12$，由上式，$g\left(\alpha\right)=\dfrac32$ 对一切 $\alpha$ 成立．
+
+\result{所以 $\beta=\dfrac\pi3$ 或 $\dfrac{2\pi}3$，定值为 $\dfrac32$．}
+
+\method{解法二（比较系数）}$\cos2\alpha$ 不是常值函数，故 $g\left(\alpha\right)$ 与 $\alpha$ 无关当且仅当 $1+2\cos2\beta=0$．
+
+由 $2\beta\in\left(0,2\pi\right)$ 得 $2\beta=\dfrac{2\pi}3$ 或 $\dfrac{4\pi}3$．
+
+\result{所以 $\beta=\dfrac\pi3$ 或 $\dfrac{2\pi}3$，定值为 $\dfrac32$．}
+\end{solution}
+
+\begin{remark}
+特殊值只给出必要条件；取两个使表达式不同的特殊值才得到 $\beta$ 的方程，所得的值须对一切 $\alpha$ 验证．
+\end{remark}
+
+\importance{2}
+% 题源ID：L07-MMS2-E08；类别：原创；精确路径：—；题号：—；范围：由递推关系计算前几项，归纳通项 a_n=n/(n+1)，用数学归纳法证明；解法二构造 1/(a_n-1) 为等差数列．
+\begin{example}[][80mm]
+已知数列 $\left\{a_n\right\}$ 满足 $a_1=\dfrac12$，$a_{n+1}=\dfrac1{2-a_n}$（$n\in\N^*$）．
+\begin{parts}
+\item 求 $a_2$、$a_3$、$a_4$，并猜想 $\left\{a_n\right\}$ 的通项公式；
+\item 证明（1）中的猜想．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（2）数学归纳法中由 $a_k$ 推出 $a_{k+1}$ 时，须说明 $2-a_k\neq0$（解法一）；不用猜想时，取倒数 $\dfrac1{a_n-1}$ 化为等差数列（解法二），此前须证明 $a_n\neq1$．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{要证 $a_n=\frac n{n+1}$}\from\paths{\ok{数学归纳法}\from\need{$n=1$：$a_1=\frac12$\\$a_k=\frac k{k+1}$\so$a_{k+1}=\frac{k+1}{k+2}$}\\[2pt]\ok{构造：$\frac1{a_{n+1}-1}=\frac1{a_n-1}-1$}\so{}等差数列\\[2pt]\no{验证前几项}{有限项不能代替对一切 $n$ 的证明}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $a_2=\dfrac1{2-\frac12}=\dfrac23$，$a_3=\dfrac1{2-\frac23}=\dfrac34$，$a_4=\dfrac1{2-\frac34}=\dfrac45$．
+
+\result{猜想 $a_n=\dfrac n{n+1}$（$n\in\N^*$）．}
+\item \method{解法一（数学归纳法）}$n=1$ 时，$a_1=\dfrac12=\dfrac1{1+1}$，猜想成立．
+
+假设 $n=k$（$k\in\N^*$）时猜想成立，即 $a_k=\dfrac k{k+1}$，则 $2-a_k=\dfrac{k+2}{k+1}\neq0$，
+$$a_{k+1}=\frac1{2-a_k}=\frac{k+1}{k+2},$$
+即 $n=k+1$ 时猜想也成立．
+
+\result{由数学归纳法，$a_n=\dfrac n{n+1}$ 对一切正整数 $n$ 成立．}
+
+\method{解法二（构造等差数列）}若 $a_{n+1}=1$，则 $\dfrac1{2-a_n}=1$，$a_n=1$；由 $a_1\neq1$ 及数学归纳法，$a_n\neq1$ 对一切 $n$ 成立．
+
+$a_{n+1}-1=\dfrac1{2-a_n}-1=\dfrac{a_n-1}{2-a_n}$，故
+$$\frac1{a_{n+1}-1}=\frac{2-a_n}{a_n-1}=\frac1{a_n-1}-1 .$$
+
+$\left\{\dfrac1{a_n-1}\right\}$ 是首项为 $-2$、公差为 $-1$ 的等差数列，$\dfrac1{a_n-1}=-\left(n+1\right)$．
+
+\result{所以 $a_n=1-\dfrac1{n+1}=\dfrac n{n+1}$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+由前几项得到的通项只是猜想，须对一切 $n$ 证明．
+
+解法二不需猜想，但须找到使递推关系化为等差数列的变换；解法一由猜想出发，推导更短．
+\end{remark}
+
+\section{正难则反}
+
+从正面证明或计算较繁时，可以研究结论的反面：补集或对立事件、逆否命题、反证法．
+
+\begin{conclusion}[补集、逆否命题与反证法]\label{c7:neg}
+\begin{points}
+\item \term{补集}：设全集 $U$ 为有限集，$A\subseteq U$，则 $A$ 中元素的个数、$A$ 上函数值之和，分别等于 $U$ 上的相应量减去 $\complement_UA$ 上的相应量；$P\left(A\right)=1-P\left(\overline A\right)$；方程（不等式）在区间 $D$ 上无解的参数集合，是参数的全体取值中“有解”的参数集合的补集．
+\item \term{逆否命题}：条件或结论含“至少有一个”“为虚数”等不便正面使用的形式时，改判断逆否命题“若非 $q$，则非 $p$”．“至少有一个”的否定为“一个也没有”，“都是”的否定为“不都是”．
+\item \term{反证法}：结论为“不存在”“不是”时，假设结论的否定成立，与条件一起推出矛盾．“$\left\{a_n\right\}$ 是周期数列”的否定为“对任意正整数 $T$，存在正整数 $n$，使 $a_{n+T}\neq a_n$”．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+“无解”“不存在”的正面讨论往往须分多类，反面可以化为值域或计数：例~9 正面讨论“在 $\left[0,1\right]$ 上无解”须按判别式、对称轴、端点值分类，“有解”可分离参数化为值域 $\left[7,+\infty\right)$，再取补集．
+
+全集取关于原点或某条直线对称的集合时，全集上的和往往为零或易求：例~10 的样本空间是对称集合 $U$ 去掉一点 $P$，$U$ 上 $X$ 值之和为 $0$，再减去 $X\left(P\right)=3$．
+
+选择题中“存在……”的选项构造不出满足条件的对象，不能说明不存在，须用反证法：例~13 B 项反设 $BC_1\perp AC$，推出 $AC\perp AC_1$，与翻折的不变量 $EC_1=EC=EA$ 矛盾．
+
+证明数列不是周期数列，常先证明它严格单调，则 $a_{1+T}\neq a_1$ 对一切正整数 $T$ 成立（例~12）．
+\end{explanation}
+
+\begin{attention}
+证明“不是周期数列”，不能只验证某一个 $T$ 使 $a_{1+T}\neq a_1$，须对一切正整数 $T$ 说明．
+
+“虚数”指虚部不为零的复数，不要求实部为零，与“纯虚数”不同（例~11）．
+\end{attention}
+
+\importance{2}
+% 题源ID：L07-MMS2-E09；类别：原创；精确路径：—；题号：—；范围：方程 4^x-a·2^x+a+3=0 在 [0,1] 上无解；以 t=2^x 换元，先求有解时 a 的集合（t=1 不是解，分离参数后化为 u+4/u+2 在 (0,1] 上的值域 [7,+∞)），再取补集．
+\begin{example}[][45mm]
+若关于 $x$ 的方程 $4^x-a\cdot2^x+a+3=0$ 在区间 $\left[0,1\right]$ 上没有实数解，则实数 $a$ 的取值范围是\blank{$\left(-\infty,7\right)$}．
+\end{example}
+
+\begin{approach}
+以 $t=2^x$ 换元后分离参数，求有解时 $a$ 的范围，再取补集；分离参数前须说明 $t=1$ 不是解．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：“在 $\left[0,1\right]$ 上没有实数解”，正面讨论须按判别式、对称轴、端点值分多类}{取补集：先求有解时 $a$ 的集合 $M$，所求为 $\complement_{\R}M$．}
+
+\map{\goal{有解时 $a$ 的集合 $M$}\from\paths{\ok{分离参数：$a=u+\frac4u+2$ 的值域}\from\need{$t=2^x\in\left[1,2\right]$，$t=1$ 不是解\\$u=t-1\in\left(0,1\right]$}\\[2pt]\no{按根的分布分类}{类数多}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $t=2^x$，$x\in\left[0,1\right]$ 当且仅当 $t\in\left[1,2\right]$，原方程化为 $t^2-at+a+3=0$，$t\in\left[1,2\right]$．
+
+先求方程有解时 $a$ 的取值集合 $M$．
+
+$t=1$ 时左边为 $4\neq0$，故 $t=1$ 不是解；$t\in\left(1,2\right]$ 时，方程等价于 $a=\dfrac{t^2+3}{t-1}$．
+
+记 $u=t-1\in\left(0,1\right]$，则
+$$\frac{t^2+3}{t-1}=\frac{\left(u+1\right)^2+3}u=u+\frac4u+2 .$$
+
+记 $h\left(u\right)=u+\dfrac4u+2$．
+
+对 $0<u_1<u_2\leq1$，$h\left(u_1\right)-h\left(u_2\right)=\left(u_1-u_2\right)\left(1-\dfrac4{u_1u_2}\right)>0$，故 $h\left(u\right)$ 在 $\left(0,1\right]$ 上严格减．
+
+$h\left(1\right)=7$，$u\to0^+$ 时 $h\left(u\right)\to+\infty$，由 $h\left(u\right)$ 连续，其值域为 $\left[7,+\infty\right)$，即 $M=\left[7,+\infty\right)$．
+
+\result{由\mbox{结论~\ref{c7:neg}（1）}，所求 $a$ 的取值范围是 $\complement_{\R}M=\left(-\infty,7\right)$．}
+\end{solution}
+
+\begin{remark}
+正面讨论“无解”须按判别式、对称轴与区间端点的位置分类；“有解”可以分离参数，化为函数的值域，再取补集．
+
+分离参数前须说明 $t=1$ 不是方程的解，否则不能两边除以 $t-1$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L07-MMS2-E10；类别：规范化整理；精确路径：2027Winter/references/2026全国一卷.pdf（第1页，非官方排版；网址 https://gaokao-math.pages.dev/普通高考/2026/2026全国1(山东,广东,湖南,湖北,河北,江苏,福建,浙江,河南,江西,安徽).pdf）；题号：T8；范围：“X 的数学期望值”改为“X 的数学期望”，其余条件与选项不变；答案为独立求解（原卷无答案）．
+\begin{example}[2026全国一卷·T8][65mm]
+设 $U=\left\{\left(x_1,x_2,x_3\right)\mid x_i\in\left\{-2,-1,1,2\right\},\ i=1,2,3\right\}$ 为空间中 $64$ 个点构成的集合，点 $P\left(1,1,1\right)$，记样本空间 $\Omega=\complement_U\left\{P\right\}$．从 $\Omega$ 中随机取一个点，定义随机变量 $X$ 如下：对 $\Omega$ 中的每个点 $A\left(x_1,x_2,x_3\right)$，令 $X\left(A\right)=x_1+x_2+x_3$，则 $X$ 的数学期望为\choice{$\mathrm A$}
+\begin{choices}(4)
+\task $-\dfrac1{21}$
+\task $-\dfrac1{63}$
+\task $0$
+\task $\dfrac17$
+\end{choices}
+\end{example}
+
+\begin{approach}
+$U$ 中的点 $A$ 与 $-A$ 配对，$U$ 上 $X$ 值之和为 $0$，再减去 $X\left(P\right)=3$（解法一）；或按坐标分别求和（解法二）．不必写出 $X$ 的分布．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$\Omega$ 是关于原点对称的集合 $U$ 去掉一点 $P$}{间接法：$U$ 中的点 $A$ 与 $-A$ 配对，$X$ 值之和为 $0$，再减去 $X\left(P\right)=3$；或按坐标分别求和．}
+\end{thinkmap}
+
+\begin{solution}
+$\Omega$ 中有 $63$ 个点，每个点被取到的概率都是 $\dfrac1{63}$，由数学期望的定义，$E\left(X\right)$ 等于 $\Omega$ 中全部点的 $X$ 值之和除以 $63$．
+
+对 $U$ 中的点同样记 $X\left(A\right)=x_1+x_2+x_3$．
+
+\method{解法一（间接法）}若 $A\left(x_1,x_2,x_3\right)\in U$，则 $A'\left(-x_1,-x_2,-x_3\right)\in U$，$X\left(A'\right)=-X\left(A\right)$，且坐标都不为零，$A'\neq A$．
+
+$U$ 中的点两两配对，全部点的 $X$ 值之和为 $0$．
+
+\result{由\mbox{结论~\ref{c7:neg}（1）}，$\Omega$ 中全部点的 $X$ 值之和为 $0-X\left(P\right)=-3$，所以 $E\left(X\right)=-\dfrac3{63}=-\dfrac1{21}$，故选 $\mathrm A$．}
+
+\method{解法二（按坐标分别求和）}$\Omega$ 中全部点的 $X$ 值之和，等于这些点的第一、第二、第三个坐标各自的和相加．
+
+$U$ 中第一个坐标取 $-2$、$-1$、$1$、$2$ 的点各有 $16$ 个；去掉 $P$ 后，第一个坐标取 $1$ 的点有 $15$ 个，故 $\Omega$ 中各点第一个坐标之和为 $16\times\left(-2-1+2\right)+15\times1=-1$．
+
+三个坐标的地位相同，第二、第三个坐标之和也都为 $-1$．\result{所以 $X$ 值之和为 $-3$，$E\left(X\right)=-\dfrac1{21}$．}
+\end{solution}
+
+\begin{remark}
+写出 $X$ 的分布须按坐标和分类计数；全集 $U$ 关于原点对称，补集只含点 $P$，间接法简便．
+\end{remark}
+
+\importance{2}
+% 题源ID：L07-MMS2-E11；类别：原题；精确路径：素材/2024一模/158-2024徐汇一模.pdf（第1—2页，答案第5页）；题号：T13；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2024徐汇一模·T13][50mm]
+设 $z_1$、$z_2\in\C$，则“$z_1$、$z_2$ 中至少有一个虚数”是“$z_1-z_2$ 为虚数”的\choice{$\mathrm B$}
+\begin{choices}(2)
+\task 充分非必要条件
+\task 必要非充分条件
+\task 充要条件
+\task 既非充分又非必要条件
+\end{choices}
+\end{example}
+
+\begin{approach}
+必要性改判断逆否命题“若 $z_1$、$z_2$ 都是实数，则 $z_1-z_2$ 是实数”；充分性取 $z_1=z_2=\mathrm i$ 为反例．
+\end{approach}
+
+\begin{solution}
+必要性：命题“若 $z_1-z_2$ 为虚数，则 $z_1$、$z_2$ 中至少有一个虚数”的逆否命题为“若 $z_1$、$z_2$ 都是实数，则 $z_1-z_2$ 是实数”．
+
+两个实数之差为实数，逆否命题为真，故原命题为真．
+
+充分性：取 $z_1=z_2=\mathrm i$，则 $z_1$、$z_2$ 都是虚数，$z_1-z_2=0$ 为实数，命题“若 $z_1$、$z_2$ 中至少有一个虚数，则 $z_1-z_2$ 为虚数”为假．
+
+\result{所以“$z_1$、$z_2$ 中至少有一个虚数”是“$z_1-z_2$ 为虚数”的必要非充分条件，故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+设 $z_k=a_k+b_k\mathrm i$（$k=1,2$）证明原命题，须讨论 $b_1$、$b_2$ 是否为零．
+\end{remark}
+
+\importance{3}
+% 题源ID：L07-MMS2-E12；类别：规范化整理；精确路径：素材/2024二模/11-2024ÇàĈÖĥŝÄ£.pdf（2024青浦二模，第4页，答案第8页）；题号：T21（1）（2）；范围：取原第（1）（2）问，删去第（3）问；第（2）问补写“已知 a1∈R”（原题未限定首项，结论随 a1 分类）；答案与原卷答案一致．
+\begin{example}[2024青浦二模·T21（1）（2）][80mm]
+若无穷数列 $\left\{a_n\right\}$ 满足：存在正整数 $T$，使得 $a_{n+T}=a_n$ 对一切正整数 $n$ 成立，则称 $\left\{a_n\right\}$ 是周期为 $T$ 的周期数列．
+\begin{parts}
+\item 若 $a_n=\sin\left(\dfrac{\pi n}m+\dfrac\pi3\right)$（其中正整数 $m$ 为常数，$n\in\N^*$），判断数列 $\left\{a_n\right\}$ 是否为周期数列，并说明理由；
+\item 已知 $a_1\in\R$，$a_{n+1}=a_n+\sin a_n$（$n\in\N^*$），判断数列 $\left\{a_n\right\}$ 是否为周期数列，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（2）按 $\sin a_1$ 是否为零分类；$a_1\neq k\pi$ 时由 $f\left(x\right)=x+\sin x$ 严格增证明数列严格单调，再用反证法．$f'\left(x\right)=1+\cos x$ 有零点，严格增须说明零点孤立．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）递推 $a_{n+1}=f\left(a_n\right)$，$f\left(x\right)=x+\sin x$；首项任意，结论可能随 $a_1$ 改变．
+\xtry 取几个具体的 $a_1$ 计算前几项，看是否回到 $a_1$．
+\xstuck 计算只能说明前几项不重复；周期 $T$ 有无穷多种可能，逐个验证无法完成．
+\xturn 周期数列必回到初值；若能证明数列严格单调，则永远回不到 $a_1$．单调性来自 $f\left(x\right)$ 严格增与 $a_2-a_1=\sin a_1$ 的符号，于是按 $\sin a_1$ 是否为零分类．
+\xpath \map{\casesplit{$\sin a_1$ 是否为零}{\when{$a_1=k\pi$}{常数列，周期为 $1$}\\\when{$a_1\neq k\pi$}{$f$ 严格增，$a_2\neq a_1$\so{}严格单调\so{}不是周期数列}}}
+\xcheck $f'\left(x\right)=1+\cos x\geq0$ 只在孤立点处为零，$f\left(x\right)$ 仍严格增；结论不能漏掉 $a_1=k\pi$ 的常数列．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 对任意 $n\in\N^*$，
+$$
+a_{n+2m}=\sin\left(\frac{\pi n}m+2\pi+\frac\pi3\right)=\sin\left(\frac{\pi n}m+\frac\pi3\right)=a_n ,
+$$
+\result{所以 $\left\{a_n\right\}$ 是周期为 $2m$ 的周期数列．}
+\item 记 $f\left(x\right)=x+\sin x$，则 $a_{n+1}=f\left(a_n\right)$．
+
+按 $\sin a_1$ 是否为零分类．
+
+\begin{branches}
+\item[$a_1=k\pi$（$k\in\Z$）时：]$a_2=a_1+\sin a_1=a_1$，依次可得 $a_n=k\pi$ 对一切正整数 $n$ 成立，$\left\{a_n\right\}$ 是周期为 $1$ 的周期数列．
+\item[$a_1\neq k\pi$（$k\in\Z$）时：]$a_2-a_1=\sin a_1\neq0$．
+
+$f'\left(x\right)=1+\cos x\geq0$；在每个区间 $\left[\left(2j-1\right)\pi,\left(2j+1\right)\pi\right]$（$j\in\Z$）上，$f'\left(x\right)$ 只在端点处为零，$f\left(x\right)$ 在该区间上严格增．
+
+这些区间首尾相接且覆盖 $\R$，所以 $f\left(x\right)$ 在 $\R$ 上严格增．
+\end{branches}
+\begin{branches}
+\item[$a_1<a_2$ 时：]由 $a_n<a_{n+1}$ 及 $f\left(x\right)$ 严格增，得 $f\left(a_n\right)<f\left(a_{n+1}\right)$，即 $a_{n+1}<a_{n+2}$．
+
+由数学归纳法，$\left\{a_n\right\}$ 是严格增数列．
+
+假设 $\left\{a_n\right\}$ 是周期为 $T$ 的周期数列，则 $a_{1+T}=a_1$；而 $\left\{a_n\right\}$ 严格增，$a_{1+T}>a_1$，矛盾．
+
+所以 $\left\{a_n\right\}$ 不是周期数列．
+\item[$a_1>a_2$ 时：]将不等号 $a_n<a_{n+1}$ 改为 $a_n>a_{n+1}$，同理可得 $\left\{a_n\right\}$ 是严格减数列，$a_{1+T}<a_1$，与 $a_{1+T}=a_1$ 矛盾，$\left\{a_n\right\}$ 不是周期数列．
+\end{branches}
+
+\result{综上，$a_1=k\pi$（$k\in\Z$）时，$\left\{a_n\right\}$ 是周期为 $1$ 的周期数列；$a_1\neq k\pi$（$k\in\Z$）时，$\left\{a_n\right\}$ 不是周期数列．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+只对几个具体的 $a_1$ 计算不能得出结论；漏掉 $a_1=k\pi$ 的常数列，结论不完整．
+\end{remark}
+
+\importance{3}
+% 题源ID：L07-MMS2-E13；类别：规范化整理；精确路径：素材/2025二模/16-2025长宁二模.pdf（第2页，答案第5页）；题号：T15；范围：“将三角形 DCE 沿 DE 逆时针翻折”改为“将 △DCE 沿 DE 翻折”（翻折方向不影响结论），“下列说法当中不正确的是”改为“下列说法中不正确的是”；选项不变，答案与原卷答案 B 一致；题图按题设重画．
+\begin{example}[2025长宁二模·T15][40mm][\FigBFold]
+如图，在等腰直角三角形 $ABC$ 中，$\angle A=90^\circ$，点 $E$ 是边 $AC$ 的中点，点 $D$ 是边 $BC$ 上一点（不与 $C$ 重合）．将 $\triangle DCE$ 沿 $DE$ 翻折，点 $C$ 的对应点是 $C_1$，连接 $CC_1$．设 $\theta$ 为二面角 $C_1-DE-C$ 的大小，$\theta\in\left(0,\pi\right)$．在翻折过程中，下列说法中不正确的是\choice{$\mathrm B$}
+\begin{choices}(1)
+\task 存在点 $D$ 和 $\theta$，使得 $DC_1\perp AC$
+\task 存在点 $D$ 和 $\theta$，使得 $BC_1\perp AC$
+\task 存在点 $D$ 和 $\theta$，使得 $BC_1\perp DE$
+\task 存在点 $D$ 和 $\theta$，使得 $CC_1\perp DE$
+\end{choices}
+\end{example}
+
+\begin{approach}
+A、C、D 项构造满足条件的 $D$ 与 $\theta$；B 项构造不出，用反证法，矛盾来自翻折的不变量 $EC_1=EC=EA$（秋季第十一课结论《平面角的作法》）．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 四个选项都是“存在 $D$ 和 $\theta$”，要找不正确的一项；翻折中 $\triangle DCE$ 内的长度与角不变．
+\xtry 对每一项构造满足要求的 $D$ 与 $\theta$．
+\xstuck A、C、D 三项都能构造（D 项对任意 $D$、$\theta$ 成立），B 项构造不出；但构造不出不能说明不存在．
+\xturn “不存在”用反证法：假设 $BC_1\perp AC$，与 $BA\perp AC$ 结合得 $AC\perp$ 平面 $ABC_1$，再与翻折的不变量 $EC_1=EC=EA$ 比较．
+\xpath \map{$AC\perp$ 平面 $ABC_1$\so$AC\perp AC_1$\so$EC_1>EA$\so{}与 $EC_1=EA$ 矛盾}
+\xcheck $\theta=\pi$ 时 $C_1=A$，垂直成立，条件 $\theta\in\left(0,\pi\right)$ 不可缺少．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+在平面 $ABC$ 内作 $CK\perp DE$，垂足为 $K$．
+
+翻折过程中，$\triangle DCE$ 内的长度与角不变（秋季第十一课结论《平面角的作法》）：$C_1K\perp DE$，$C_1K=CK$，$EC_1=EC$．
+
+$\angle CKC_1$ 是二面角 $C_1-DE-C$ 的平面角，即 $\angle CKC_1=\theta$．
+
+$CK\perp DE$，$C_1K\perp DE$，$CK$、$C_1K$ 是平面 $CKC_1$ 内相交于 $K$ 的两条直线，由直线与平面垂直的判定定理，$DE\perp$ 平面 $CKC_1$．
+
+$C_1$ 在平面 $ABC$ 内当且仅当 $\theta=0$ 或 $\theta=\pi$．
+\begin{labelled}
+\item[D：]$CC_1\subset$ 平面 $CKC_1$，故对任意 $D$ 与 $\theta$，$CC_1\perp DE$，D 项正确．
+\item[C：]由 D 项，$\overrightarrow{CC_1}\cdot\overrightarrow{DE}=0$，于是
+$$
+\overrightarrow{BC_1}\cdot\overrightarrow{DE}=\left(\overrightarrow{BC}+\overrightarrow{CC_1}\right)\cdot\overrightarrow{DE}=\overrightarrow{BC}\cdot\overrightarrow{DE} .
+$$
+取 $D$ 为 $E$ 在 $BC$ 上的射影（$D\neq C$），则 $DE\perp BC$，对任意 $\theta$，$BC_1\perp DE$，C 项正确．
+\item[A：]取 $D$ 为 $BC$ 的中点，由三角形中位线定理，$DE\parallel AB$，又 $AB\perp AC$，故 $DE\perp AC$，$C$ 在 $DE$ 上的射影 $K$ 即为 $E$．
+
+取 $\theta=\dfrac\pi2$，则 $EC_1\perp EC$，即 $EC_1\perp AC$．
+
+$AC\perp DE$，$AC\perp EC_1$，$DE$、$EC_1$ 是平面 $DEC_1$ 内相交于 $E$ 的两条直线，由直线与平面垂直的判定定理，$AC\perp$ 平面 $DEC_1$，故 $DC_1\perp AC$，A 项正确．
+
+\centerfigure{\FigBFoldA}{$D$ 为 $BC$ 的中点、$\theta=\tfrac\pi2$ 时，$AC\perp$ 平面 $DEC_1$}
+\item[B：]用反证法．
+
+假设存在 $D$ 和 $\theta\in\left(0,\pi\right)$，使得 $BC_1\perp AC$．
+
+$C_1$ 不在平面 $ABC$ 内，故 $A$、$B$、$C_1$ 不共线．
+
+$BA\perp AC$，$BC_1\perp AC$，$BA$、$BC_1$ 是平面 $ABC_1$ 内相交于 $B$ 的两条直线，由直线与平面垂直的判定定理，$AC\perp$ 平面 $ABC_1$，故 $AC\perp AC_1$．
+
+$C_1\neq A$，在 $\mathrm{Rt}\triangle EAC_1$ 中，斜边 $EC_1>EA$；而 $EC_1=EC=EA$，矛盾．
+
+所以 B 项不正确．
+\end{labelled}
+
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+B 项的结论为“不存在”，不能由构造说明，反设后与翻折的不变量 $EC_1=EC=EA$ 矛盾．
+
+若 $\theta=\pi$ 且 $D$ 为 $BC$ 的中点，则 $C_1=A$，B 项的垂直成立，条件 $\theta\in\left(0,\pi\right)$ 不可缺少．
+\end{remark}

@@ -1,0 +1,230 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业第18节：新定义——数列与几何；对应寒假讲义第九课（MMS2）板块三、四．题源记录见本目录 SOURCES.md．
+\unit{18}
+\label{m2:ex:18}
+
+对应寒假讲义第九课的后两个板块：新定义数列、新情境下的几何．新定义数列须写出定义对哪些下标成立，用前几项或等差、等比数列检验理解，再化为通项、前 $n$ 项和或数列的单调性；几何中的新定义先用坐标写出所涉及的距离或点集，再化为方程或不等式．判断存在须给出具体对象，判断任意须给出证明，判断不成立须给出满足全部条件的反例．
+
+% 题源ID：EVII-M2-18-P01；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/15-2023宝山二模.pdf（题面第2页）；题号：T15；范围：选择题改为填空题；为避免与数列下标混淆，被分解的正整数记作 N；数据与设问不变，答案 5^1012−1（原卷选项 B）经独立验算．
+\difficulty{1}
+\begin{exercise}
+将正整数 $N$ 分解为两个正整数 $k_1$、$k_2$ 的积，即 $N=k_1k_2$．当 $k_1$、$k_2$ 两数差的绝对值最小时，称其为 $N$ 的最优分解．如 $20=1\times20=2\times10=4\times5$，其中 $4\times5$ 为 $20$ 的最优分解．当 $k_1$、$k_2$ 是 $N$ 的最优分解时，定义 $f\left(N\right)=\left\lvert k_1-k_2\right\rvert$，则数列 $\left\{f\left(5^n\right)\right\}$ 的前 $2023$ 项的和为 \blank[6em]{$5^{1012}-1$}．
+\end{exercise}
+\begin{solution}
+$5^n$ 的分解为 $5^i\times5^{n-i}$（$i=0,1,\ldots,n$），两数之差的绝对值在 $i$ 最接近 $\dfrac n2$ 时最小．
+
+\begin{branches}
+  \item[$n=2j$ 时：] 最优分解为 $5^j\times5^j$，$f\left(5^n\right)=0$；
+  \item[$n=2j-1$ 时：] 最优分解为 $5^{j-1}\times5^j$，$f\left(5^n\right)=5^j-5^{j-1}=4\times5^{j-1}$．
+\end{branches}
+前 $2023$ 项中，奇数项对应 $j=1,2,\ldots,1012$，和为 $\displaystyle\sum_{j=1}^{1012}4\times5^{j-1}=5^{1012}-1$．
+\end{solution}
+
+% 题源ID：EVII-M2-18-P02；类别：原创；精确路径：—；题号：—；范围：折线距离（曼哈顿距离）的点集：按 x 与 −1、1 的大小分段去绝对值，所得图形为以 (±2,0)、(±1,±1) 为顶点的六边形，面积为 6．
+\difficulty{2}
+\begin{exercise}
+在平面直角坐标系 $xOy$ 中，对两点 $P\left(x_1,y_1\right)$、$Q\left(x_2,y_2\right)$，称 $d\left(P,Q\right)=\left\lvert x_1-x_2\right\rvert+\left\lvert y_1-y_2\right\rvert$ 为 $P$、$Q$ 两点间的折线距离．已知 $A\left(-1,0\right)$、$B\left(1,0\right)$，则满足 $d\left(P,A\right)+d\left(P,B\right)\leq4$ 的点 $P$ 组成的图形的面积为 \blank[4em]{$6$}．
+\end{exercise}
+\begin{solution}
+设 $P\left(x,y\right)$，条件为 $\left\lvert x+1\right\rvert+\left\lvert x-1\right\rvert+2\left\lvert y\right\rvert\leq4$．
+
+\begin{branches}
+  \item[$\left\lvert x\right\rvert\leq1$ 时：] $\left\lvert x+1\right\rvert+\left\lvert x-1\right\rvert=2$，条件化为 $\left\lvert y\right\rvert\leq1$；
+  \item[$\left\lvert x\right\rvert>1$ 时：] $\left\lvert x+1\right\rvert+\left\lvert x-1\right\rvert=2\left\lvert x\right\rvert$，条件化为 $\left\lvert x\right\rvert+\left\lvert y\right\rvert\leq2$．
+\end{branches}
+所得图形是以 $\left(\pm2,0\right)$、$\left(\pm1,\pm1\right)$ 为顶点的六边形及其内部，由边长为 $2$ 的正方形与两个底为 $2$、高为 $1$ 的三角形组成，面积为 $4+2\times1=6$．
+\end{solution}
+\begin{remark}
+含多个绝对值的新定义距离，按绝对值内各式的零点分段；每一段内条件化为线性不等式，图形由线段围成．
+\end{remark}
+
+% 题源ID：EVII-M2-18-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/14-2025浦东一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T7；范围：仅统一符号和排版．教学功能：用等差数列中项关系转化局部条件．
+\difficulty{1}
+\begin{exercise}[2025浦东一模·T7]
+若等差数列 $\left\{a_n\right\}$ 满足 $a_7+a_8+a_9=0$，$a_7+a_{10}=1$，则 $a_1=$\blank[4em]{$-7$}．
+\end{exercise}
+\begin{solution}
+设公差为 $d$．由 $a_7+a_8+a_9=3a_8=0$，得 $a_8=0$，故 $a_7=-d$，$a_{10}=2d$．再由 $a_7+a_{10}=1$，得 $d=1$，$a_1=a_8-7d=-7$．
+\end{solution}
+
+% 题源ID：EVII-M2-18-P08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/16-2025长宁二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T8；范围：仅统一符号和排版．教学功能：将新定义的长度之比代入余弦定理．
+\difficulty{1}
+\begin{exercise}[2025长宁二模·T8]
+顶角为 $36^\circ$ 的等腰三角形被称为黄金三角形，其底边和腰之比为黄金比 $\varphi$，用黄金比 $\varphi$ 表示 $\cos36^\circ=$\blank[4em]{$1-\dfrac{\varphi^2}2$}．
+\end{exercise}
+\begin{solution}
+设腰长为 $l>0$，则底边长为 $\varphi l$．由余弦定理，$\cos36^\circ=\dfrac{l^2+l^2-\left(\varphi l\right)^2}{2l^2}=1-\dfrac{\varphi^2}2$．
+\end{solution}
+
+% 题源ID：EVII-M2-18-P09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/09-2025奉贤二模.pdf（题面物理第1页，参考答案物理第6页）；题号：T8；范围：仅统一符号和排版．教学功能：由抛物线准线确定相切圆半径并识别旋转体．
+\difficulty{1}
+\begin{exercise}[2025奉贤二模·T8]
+抛物线 $x^2=4y$ 的准线与圆 $x^2+y^2=r^2$ 相切，将圆绕直径所在直线旋转一周形成一个几何体，则该几何体的表面积为\blank[4em]{$4\pi$}．
+\end{exercise}
+\begin{solution}
+抛物线的准线为 $y=-1$．圆心为原点，到准线的距离为 $1$，故相切圆的半径为 $1$．圆绕直径所在直线旋转得到半径为 $1$ 的球，表面积为 $4\pi\times1^2=4\pi$．
+\end{solution}
+
+% 题源ID：EVII-M2-18-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/09-2025奉贤二模.pdf（题面物理第1页，参考答案物理第6页）；题号：T5；范围：仅统一符号和排版．教学功能：点点距离的最小值转化为平行直线间的距离．
+\difficulty{1}
+\begin{exercise}[2025奉贤二模·T5]
+直线 $3x+4y-5=0$ 上的动点 $P$ 和直线 $3x+4y+10=0$ 上的动点 $Q$，则点 $P$ 与点 $Q$ 之间距离的最小值是\blank[4em]{$3$}．
+\end{exercise}
+\begin{solution}
+两直线平行，其距离为 $d=\dfrac{\left\lvert10-\left(-5\right)\right\rvert}{\sqrt{3^2+4^2}}=3$．任意 $P,Q$ 之间的距离不小于 $d$，当 $PQ$ 垂直于这两条直线时取等，故最小值为 $3$．
+\end{solution}
+
+% 题源ID：EVII-M2-18-P11；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/05-2025虹口一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T3；范围：保留原题，仅统一符号和排版．教学功能：用二倍角关系把未知角的函数值化为已知量．
+\difficulty{1}
+\begin{exercise}[2025虹口一模·T3]
+若 $\tan\alpha=5$，则 $\tan2\alpha=$\blank[3em]{$-\dfrac5{12}$}．
+\end{exercise}
+\begin{solution}
+由 $\tan\alpha=5$，得 $1-\tan^2\alpha=-24\neq0$，故 $\tan2\alpha=\dfrac{2\tan\alpha}{1-\tan^2\alpha}=\dfrac{10}{-24}=-\dfrac5{12}$．
+\end{solution}
+
+% 题源ID：EVII-M2-18-P12；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/13-2025ğĈĈÖĥŝÄ£.pdf（文件名乱码；题面物理第1页，参考答案物理第5页）；题号：T5；范围：保留原题，仅统一符号和排版．教学功能：把复数及其共轭的关系转成实部、虚部的方程．
+\difficulty{1}
+\begin{exercise}[2025黄浦二模·T5]
+$\mathrm i$ 为虚数单位，若复数 $z$ 满足 $z-\overline z=2\mathrm i$ 且 $\overline z=\mathrm iz$，则 $\operatorname{Re}z=$\blank[3em]{$-1$}．
+\end{exercise}
+\begin{solution}
+设 $z=x+y\mathrm i$（$x,y\in\R$）．由 $z-\overline z=2\mathrm i$ 得 $y=1$；由 $\overline z=\mathrm iz$ 得 $x-y\mathrm i=-y+x\mathrm i$，故 $x=-y=-1$．因此 $\operatorname{Re}z=-1$．
+\end{solution}
+
+% 题源ID：EVII-M2-18-P03；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/03-2024长宁二模.pdf（题面第2页，参考答案第5页）；题号：T16；范围：选择题改为解答题：两个命题改为两问“判断是否存在，并说明理由”，删去四个选项；原命题（1）“存在等差数列”保留为存在性设问，原命题（2）“不存在等比数列”改为判断是否存在等比数列；两问均答存在，分别对应原卷（1）真、（2）假，与参考答案 B 一致．
+\difficulty{2}
+\begin{exercise}[2024长宁二模·T16]
+设数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$．若存在非零常数 $c$，使得对任意正整数 $n$，都有 $2\sqrt{S_n}=a_n+c$，则称数列 $\left\{a_n\right\}$ 具有性质 $p$．
+
+\begin{parts}
+  \item
+  判断是否存在等差数列 $\left\{a_n\right\}$ 具有性质 $p$，并说明理由；
+  \answerspace{7}
+
+  \item
+  判断是否存在等比数列 $\left\{a_n\right\}$ 具有性质 $p$，并说明理由．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 存在．取 $a_n=2n-1$，则 $S_n=n^2$，$2\sqrt{S_n}=2n=a_n+1$，常数 $c=1\neq0$，故等差数列 $\left\{2n-1\right\}$ 具有性质 $p$．
+  \item 存在．由 $S_n=\left(\dfrac{a_n+c}2\right)^2$，得 $4a_{n+1}=4\left(S_{n+1}-S_n\right)=\left(a_{n+1}+c\right)^2-\left(a_n+c\right)^2$，整理得 $\left(a_{n+1}+c-2\right)^2=\left(a_n+c\right)^2$，故每一项 $a_{n+1}=a_n+2$ 或 $a_{n+1}=2-2c-a_n$．
+
+  由后一种关系寻找公比为 $-1$ 的等比数列：取 $c=1$，$a_n=\left(-1\right)^{n-1}$．此时
+  \begin{branches}
+    \item[$n$ 为奇数时：] $S_n=1$，$2\sqrt{S_n}=2=a_n+1$；
+    \item[$n$ 为偶数时：] $S_n=0$，$2\sqrt{S_n}=0=a_n+1$．
+  \end{branches}
+
+  因此等比数列 $\left\{\left(-1\right)^{n-1}\right\}$ 具有性质 $p$．
+\end{parts}
+\end{solution}
+\begin{remark}
+判断存在给出具体数列并逐项验证；说明满足定义的对象存在，同样只需给出一个具体对象．相邻两项的关系由 $a_{n+1}=S_{n+1}-S_n$ 得到，它指出了公比为 $-1$ 的构造形式．
+\end{remark}
+
+% 题源ID：EVII-M2-18-P04；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/161-2024青浦一模.pdf（题面第2页，参考答案第5页）；题号：T16；范围：选择题改为解答题：命题 p、q 改为两问“判断真假，并说明理由”，删去四个选项；定义与命题不变，结论与参考答案 A（p、q 均真）一致．
+\difficulty{2}
+\begin{exercise}[2024青浦一模·T16]
+如果曲线段 $C$ 可以一笔画出，那么称曲线段 $C$ 为单轨道曲线，比如圆、椭圆都是单轨道曲线；如果曲线段 $C$ 由两条单轨道曲线构成，那么称曲线段 $C$ 为双轨道曲线．对于曲线 $\Gamma\colon\sqrt{\left(x+1\right)^2+y^2}\cdot\sqrt{\left(x-1\right)^2+y^2}=m$（$m>0$）：
+
+\begin{parts}
+  \item
+  判断是否存在常数 $m$，使得曲线 $\Gamma$ 为单轨道曲线，并说明理由；
+  \answerspace{9}
+
+  \item
+  判断是否存在常数 $m$，使得曲线 $\Gamma$ 为双轨道曲线，并说明理由．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{solution}
+$\Gamma$ 上的点到 $F_1\left(-1,0\right)$、$F_2\left(1,0\right)$ 的距离之积为 $m$．两边平方，$\left[\left(x+1\right)^2+y^2\right]\left[\left(x-1\right)^2+y^2\right]=m^2$，即 $\left(x^2+y^2+1\right)^2-4x^2=m^2$．由 $x^2+y^2+1>0$，得 $y^2=\varphi\left(x\right)$，其中 $\varphi\left(x\right)=\sqrt{4x^2+m^2}-x^2-1$．
+
+$\varphi\left(x\right)\geq0\Longleftrightarrow4x^2+m^2\geq\left(x^2+1\right)^2\Longleftrightarrow\left(x^2-1\right)^2\leq m^2\Longleftrightarrow1-m\leq x^2\leq1+m$，且 $\varphi\left(x\right)=0$ 当且仅当 $x^2=1\pm m$．$\Gamma$ 由 $y=\sqrt{\varphi\left(x\right)}$ 与 $y=-\sqrt{\varphi\left(x\right)}$ 两部分组成，它们在 $\varphi\left(x\right)=0$ 的点处相接．
+\begin{parts}
+  \item 存在．取 $m=2$，$\varphi\left(x\right)\geq0\Longleftrightarrow x^2\leq3$，$x\in\left[-\sqrt3,\sqrt3\right]$，且仅在 $x=\pm\sqrt3$ 处 $\varphi\left(x\right)=0$．上、下两段连续曲线在 $\left(\pm\sqrt3,0\right)$ 处相接，组成一条封闭曲线，可以一笔画出，$\Gamma$ 是单轨道曲线．
+  \item 存在．取 $m=\dfrac12$，$\varphi\left(x\right)\geq0\Longleftrightarrow\dfrac12\leq x^2\leq\dfrac32$，$x\in\left[-\dfrac{\sqrt6}2,-\dfrac{\sqrt2}2\right]\cup\left[\dfrac{\sqrt2}2,\dfrac{\sqrt6}2\right]$．在每个区间上，上、下两段在两端点处相接，组成一条封闭曲线；两条封闭曲线分别在 $y$ 轴两侧，没有公共点．因此 $\Gamma$ 由两条单轨道曲线构成，是双轨道曲线．
+\end{parts}
+\end{solution}
+\begin{remark}
+几何新定义先化为方程，再由 $x$ 的取值范围是一个区间还是两个分离的区间判断曲线由几部分组成．
+\end{remark}
+
+% 题源ID：EVII-M2-18-P05；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/14-2024黄浦二模.pdf（文件名编码损坏，题面第2页，参考答案第5页）；题号：T16；范围：选择题改为解答题：两个命题改为两问“判断真假，并说明理由”，删去四个选项；名称中的引号删去；命题内容不变，结论与参考答案 A（两命题均真）一致．
+\difficulty{2}
+\begin{exercise}[2024黄浦二模·T16]
+设数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$，若对任意的 $n\in\N^*$，$S_n$ 都是数列 $\left\{a_n\right\}$ 中的项，则称数列 $\left\{a_n\right\}$ 为 $T$ 数列．
+
+\begin{parts}
+  \item
+  判断是否存在 $T$ 数列 $\left\{a_n\right\}$，使得数列 $\left\{S_n\right\}$ 为公比不为 $1$ 的等比数列，并说明理由；
+  \answerspace{8}
+
+  \item
+  证明：对于任意的实数 $a_1$，都存在实数 $d$，使得以 $a_1$ 为首项、$d$ 为公差的等差数列 $\left\{a_n\right\}$ 为 $T$ 数列．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 存在．取 $a_1=1$，$a_n=2^{n-2}$（$n\geq2$），即数列 $1,1,2,4,8,\ldots$，则 $S_n=2^{n-1}$．$S_n=a_{n+1}$ 是数列中的项，$\left\{a_n\right\}$ 为 $T$ 数列，且 $\left\{S_n\right\}$ 是公比为 $2$ 的等比数列．
+  \item 对任意 $a_1$，取 $d=-a_1$，则 $a_m=\left(2-m\right)a_1$，$S_n=na_1-\dfrac{n\left(n-1\right)}2a_1=\dfrac{n\left(3-n\right)}2a_1$．
+
+  令 $m=1+\dfrac{\left(n-1\right)\left(n-2\right)}2$．$\left(n-1\right)\left(n-2\right)$ 是两个相邻整数之积，为非负偶数，故 $m\in\N^*$，且 $a_m=\left(1-\dfrac{\left(n-1\right)\left(n-2\right)}2\right)a_1=\dfrac{n\left(3-n\right)}2a_1=S_n$．
+
+  因此 $S_n$ 是数列中的第 $m$ 项，$\left\{a_n\right\}$ 为 $T$ 数列．
+\end{parts}
+\end{solution}
+\begin{remark}
+两个命题都是存在性命题：（1）构造一个数列，（2）对每个 $a_1$ 构造公差 $d$．构造时先由 $S_n$ 的表达式确定它应等于哪一项，再验证下标为正整数．
+\end{remark}
+
+% 题源ID：EVII-M2-18-P06；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/145-2023徐汇一模.pdf（题面第4页）；题号：T21；范围：名称中的引号删去；第（2）问“如果存在……如果不存在，请说明理由”改为“若存在……若不存在，说明理由”；其余不变．原卷参考答案未能读出，答案经独立验算（第（2）问 k 的最小值为 17）．
+\difficulty{3}
+\begin{exercise}[2023徐汇一模·T21]
+对于数列 $\left\{x_n\right\}$、$\left\{y_n\right\}$，其中 $y_n\in\Z$，若对任意正整数 $n$ 都有 $\left\lvert x_n-y_n\right\rvert<\dfrac12$，则称数列 $\left\{y_n\right\}$ 为数列 $\left\{x_n\right\}$ 的接近数列．已知 $\left\{b_n\right\}$ 为 $\left\{a_n\right\}$ 的接近数列，且 $A_n=\displaystyle\sum_{i=1}^na_i$，$B_n=\displaystyle\sum_{i=1}^nb_i$．
+
+\begin{parts}
+  \item
+  若 $a_n=n+\dfrac14$（$n$ 是正整数），求 $b_1$、$b_2$、$b_3$、$b_4$ 的值；
+  \answerspace{3}
+
+  \item
+  若 $a_n=\dfrac32+\left(-\dfrac9{10}\right)^{n+1}$（$n$ 是正整数），判断是否存在正整数 $k$，使得 $A_k<B_k$；若存在，求出 $k$ 的最小值；若不存在，说明理由；
+  \answerspace{10}
+
+  \item
+  若 $\left\{a_n\right\}$ 为无穷等差数列，公差为 $d$，证明：数列 $\left\{b_n\right\}$ 为等差数列的充要条件是 $d\in\Z$．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{solution}
+满足 $\left\lvert x-y\right\rvert<\dfrac12$ 的整数 $y$ 至多一个（两个不同整数相差至少 $1$），故接近数列若存在则唯一．
+\begin{parts}
+  \item $\left\lvert\left(n+\dfrac14\right)-n\right\rvert=\dfrac14<\dfrac12$，故 $b_n=n$，$b_1=1$，$b_2=2$，$b_3=3$，$b_4=4$．
+  \item 按 $n$ 的奇偶求 $b_n$：
+  \begin{branches}
+    \item[$n$ 为奇数时：] $a_n=\dfrac32+0.9^{n+1}\in\left(\dfrac32,\dfrac32+0.81\right]$，$b_n=2$；
+    \item[$n$ 为偶数时：] $a_n=\dfrac32-0.9^{n+1}\in\left[\dfrac32-0.729,\dfrac32\right)$，$b_n=1$．
+  \end{branches}
+  $A_k=\dfrac{3k}2+\displaystyle\sum_{i=1}^k\left(-0.9\right)^{i+1}=\dfrac{3k}2+\dfrac{81}{190}\left(1-\left(-0.9\right)^k\right)$．
+  \begin{branches}
+    \item[$k$ 为偶数时：] $B_k=\dfrac{3k}2$，$A_k-B_k=\dfrac{81}{190}\left(1-0.9^k\right)>0$；
+    \item[$k$ 为奇数时：] $B_k=\dfrac{3k+1}2$，$A_k<B_k\Longleftrightarrow\dfrac{81}{190}\left(1+0.9^k\right)<\dfrac12\Longleftrightarrow0.9^k<\dfrac{14}{81}\approx0.1728$．$0.9^{15}\approx0.2059$，$0.9^{17}\approx0.1668$，$0.9^k$ 随 $k$ 增大而减小．
+  \end{branches}
+  因此存在，$k$ 的最小值为 $17$．
+  \item 设 $a_n=a_1+\left(n-1\right)d$．
+  \begin{labelled}
+    \item[充分性：] $d\in\Z$ 时，令 $y_n=b_1+\left(n-1\right)d\in\Z$，则 $\left\lvert a_n-y_n\right\rvert=\left\lvert a_1-b_1\right\rvert<\dfrac12$，由唯一性 $b_n=y_n$，$\left\{b_n\right\}$ 是公差为 $d$ 的等差数列；
+    \item[必要性：] 设 $\left\{b_n\right\}$ 是公差为 $e$ 的等差数列，则 $e=b_2-b_1\in\Z$，且 $a_n-b_n=\left(a_1-b_1\right)+\left(n-1\right)\left(d-e\right)$．若 $d\neq e$，取正整数 $n>1+\dfrac1{\left\lvert d-e\right\rvert}$，则 $\left\lvert a_n-b_n\right\rvert\geq\left(n-1\right)\left\lvert d-e\right\rvert-\left\lvert a_1-b_1\right\rvert>1-\dfrac12=\dfrac12$，矛盾．故 $d=e\in\Z$．
+  \end{labelled}
+\end{parts}
+\end{solution}
+\begin{remark}
+接近数列即逐项取最近的整数；（2）中按奇偶分别求 $B_k$，比较时须精确比较 $0.9^k$ 与临界值；（3）的必要性由差为一次式且有界推出一次项系数为零．
+\end{remark}
+
+\answertable

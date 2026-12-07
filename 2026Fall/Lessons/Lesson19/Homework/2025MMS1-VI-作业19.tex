@@ -1,0 +1,279 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第19课《数列中的极值问题与贪心思想》（MMS1）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-1, class=MMS1, series=课后作业, number=作业 19, title=数列中的极值问题与贪心思想, short title=数列的极值与贪心}
+\input{figures-hw19}
+\begin{document}
+\maketitle
+
+\section{数列的单调性与最大（小）项}
+
+% 题源ID：HW19-MMS1-P01；类别：规范化整理；
+% 精确路径：素材/2025一模/01-2025黄浦一模.pdf；题号：T12；原PDF页码：1；
+% 范围：原卷“m≥1”中的“≥”字形缺失，据题意补写；其余保留原题；答案与原卷参考答案（第5页）-6 一致；对应讲义板块：数列的单调性与最大（小）项．
+\difficulty{2}
+\begin{exercise}[2024黄浦一模·T12]
+设常数 $b$ 为整数，数列 $\left\{a_n\right\}$ 的通项公式为 $a_n=\left(n+b\right)^2+\dfrac b2$．若 $a_m+a_{m+1}+a_{m+2}$（$m\geq1$，$m\in\Z$）的最小值为 $-7$，则 $b=$\blank[7em]{$-6$}．
+\end{exercise}
+\begin{solution}
+记 $c_m=a_m+a_{m+1}+a_{m+2}$，$t=m+b+1$．
+
+由通项公式，得
+$$
+c_m=\left(t-1\right)^2+t^2+\left(t+1\right)^2+\frac{3b}2=3t^2+2+\frac{3b}2 .
+$$
+
+当 $m$ 取遍正整数时，$t$ 取遍不小于 $b+2$ 的整数．
+
+由 $3t^2$ 在 $t\leq0$ 时随 $t$ 增大而减小，在 $t\geq0$ 时随 $t$ 增大而增大，得 $\left\{c_m\right\}$ 的最小项在 $t=0$ 或 $t=b+2$ 处取得．
+
+当 $b\leq-2$ 时，$t=0$ 可以取到（此时 $m=-b-1\geq1$），最小值为 $2+\dfrac{3b}2$．
+
+由 $2+\dfrac{3b}2=-7$，得 $b=-6$，满足 $b\leq-2$．
+
+当 $b\geq-1$ 时，$t\geq b+2\geq1$，最小值为 $3\left(b+2\right)^2+2+\dfrac{3b}2$．
+
+令其等于 $-7$，整理得
+$$
+6b^2+27b+42=0 .
+$$
+
+其判别式 $\Delta=27^2-4\times6\times42=-279<0$，方程无实数解．
+
+因此，$b=-6$．
+\end{solution}
+
+% 题源ID：HW19-MMS1-P02；类别：规范化整理；
+% 精确路径：素材/2024一模/158-2024徐汇一模.pdf；题号：T16；原PDF页码：2；
+% 范围：原卷①中“l≥4”的“≥”字形缺失，据题意与参考答案补写；其余保留原题与选项；答案与原卷参考答案（第5页）C 一致；对应讲义板块：数列的单调性与最大（小）项、数列不等式中的参数．
+\difficulty{3}
+\begin{exercise}[2023徐汇一模·T16]
+已知数列 $\left\{a_n\right\}$ 为无穷数列．若存在正整数 $l$，使得对任意的正整数 $n$，均有 $a_{n+l}\leq a_n$，则称数列 $\left\{a_n\right\}$ 为“$l$ 阶弱减数列”．有以下两个命题：
+  ① 数列 $\left\{b_n\right\}$ 为无穷数列且 $b_n=\cos n-\dfrac n2$（$n$ 为正整数），则数列 $\left\{b_n\right\}$ 是“$l$ 阶弱减数列”的充要条件是 $l\geq4$；
+  ② 数列 $\left\{c_n\right\}$ 为无穷数列且 $c_n=an+\dfrac{1-q^n}{1-q}$（$n$ 为正整数），若存在 $a\in\R$，使得数列 $\left\{c_n\right\}$ 是“$2$ 阶弱减数列”，则 $-1\leq q<1$．
+  那么\choice{$\mathrm C$}
+\begin{choices}(2)
+\task ①真命题，②假命题
+\task ①假命题，②真命题
+\task ①②都是真命题
+\task ①②都是假命题
+\end{choices}
+\end{exercise}
+\begin{solution}
+对于①，作差得
+$$
+b_{n+l}-b_n=\cos\left(n+l\right)-\cos n-\frac l2 .
+$$
+
+由 $-1\leq\cos n\leq1$，得点 $\left(n,b_n\right)$ 都落在直线 $y=1-\dfrac n2$ 与 $y=-1-\dfrac n2$ 之间，两直线的竖直距离为 $2$．
+
+\centerfigure{\FigHwxixaA}{点 $\left(n,b_n\right)$ 与两条平行直线}
+
+当 $l\geq4$ 时，$\cos\left(n+l\right)-\cos n\leq2\leq\dfrac l2$，故 $b_{n+l}\leq b_n$ 对任意正整数 $n$ 成立，$\left\{b_n\right\}$ 是“$l$ 阶弱减数列”．
+
+当 $l=1,2,3$ 时，分别取 $n=4,3,3$．
+
+由 $\cos3\approx-0.990$，$\cos4\approx-0.654$，$\cos5\approx0.284$，$\cos6\approx0.960$，得
+$$
+\begin{aligned}
+b_5-b_4&=\cos5-\cos4-\frac12\approx0.44>0,\\
+b_5-b_3&=\cos5-\cos3-1\approx0.27>0,\\
+b_6-b_3&=\cos6-\cos3-\frac32\approx0.45>0 .
+\end{aligned}
+$$
+
+所以 $l=1,2,3$ 均不满足定义，①为真命题．
+
+对于②，由 $1-q\neq0$，得 $q\neq1$．
+
+作差得
+$$
+c_{n+2}-c_n=2a+\frac{q^n-q^{n+2}}{1-q}=2a+q^n\left(1+q\right) .
+$$
+
+若 $q>1$，则 $q^n\left(1+q\right)>2q^n$，而 $q^n$ 随 $n$ 增大可以大于任意给定的正数，故对任意 $a$，存在 $n$ 使 $c_{n+2}>c_n$．
+
+若 $q<-1$，则 $n$ 为奇数时 $q^n\left(1+q\right)=\left\lvert q\right\rvert^n\left(\left\lvert q\right\rvert-1\right)>0$，同样可以大于任意给定的正数，故对任意 $a$ 也存在 $n$ 使 $c_{n+2}>c_n$．
+
+所以存在满足条件的 $a$ 时，必有 $-1\leq q<1$，②为真命题．
+
+因此，答案为 $\mathrm C$．
+\end{solution}
+
+\section{前~\texorpdfstring{$n$}{n}~项和的最值与数列不等式中的参数}
+
+% 题源ID：HW19-MMS1-P03；类别：原题；
+% 精确路径：素材/2021一模/114-2021嘉定一模.pdf；题号：T11；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；答案与原卷参考答案（第5页）-8 一致；对应讲义板块：前 n 项和的最值．
+\difficulty{2}
+\begin{exercise}[2020嘉定一模·T11]
+设等差数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$，首项 $a_1>0$，公差 $d<0$．若对任意的 $n\in\N^*$，总存在 $k\in\N^*$，使 $S_{2k-1}=\left(2k-1\right)S_n$，则 $k-3n$ 的最小值为\blank[7em]{$-8$}．
+\end{exercise}
+\begin{solution}
+由等差数列的性质，$S_{2k-1}=\left(2k-1\right)a_k$，故条件化为：对任意 $n\in\N^*$，存在 $k\in\N^*$，使 $a_k=S_n$．
+
+取 $n=2$，存在 $k$ 使 $a_1+\left(k-1\right)d=2a_1+d$，即 $\left(k-2\right)d=a_1>0$．
+
+由 $d<0$，得 $k-2<0$，故 $k=1$，$d=-a_1$．
+
+于是 $a_n=a_1\left(2-n\right)$，$S_n=\dfrac{a_1n\left(3-n\right)}2$．
+
+此时 $a_k=S_n$ 当且仅当 $2-k=\dfrac{n\left(3-n\right)}2$，即
+$$
+k=\frac{n^2-3n+4}2 .
+$$
+
+由 $n^2-3n=n\left(n-3\right)$ 为偶数，且 $n^2-3n+4>0$，得 $k$ 是正整数，所以条件对一切 $n$ 成立．
+
+记 $f\left(n\right)=k-3n=\dfrac{n^2-9n+4}2$．
+
+作差得 $f\left(n+1\right)-f\left(n\right)=n-4$，故
+$$
+f\left(1\right)>f\left(2\right)>f\left(3\right)>f\left(4\right)=f\left(5\right)<f\left(6\right)<\cdots .
+$$
+
+所以 $\left\{f\left(n\right)\right\}$ 的最小项为 $f\left(4\right)=f\left(5\right)=-8$．
+
+因此，$k-3n$ 的最小值为 $-8$．
+\end{solution}
+
+% 题源ID：HW19-MMS1-P04；类别：规范化整理；
+% 精确路径：素材/2021一模/111-2021徐汇一模.pdf；题号：T21；原PDF页码：4；
+% 范围：仅取第（3）问，保留题干中 x_i、y_i、d_i 的定义，删去第（1）（2）问；原卷“m≥3”中的“≥”字形缺失，据题意补写；答案与原卷参考答案（第5页）(1/3,1) 一致；对应讲义板块：数列不等式中的参数、数列的单调性与最大（小）项．
+\difficulty{3}
+\begin{exercise}[2020徐汇一模·T21（3）]
+对于项数为 $m$（$m\geq3$，$m\in\N$）的有限数列 $\left\{a_n\right\}$，记该数列前 $i$ 项 $a_1,a_2,\cdots,a_i$ 中的最大项为 $x_i$（$i=1,2,\cdots,m$），即 $x_i=\max\left\{a_1,a_2,\cdots,a_i\right\}$；记该数列后 $m-i$ 项 $a_{i+1},a_{i+2},\cdots,a_m$ 中的最小项为 $y_i$（$i=1,2,\cdots,m-1$），即 $y_i=\min\left\{a_{i+1},a_{i+2},\cdots,a_m\right\}$；记 $d_i=x_i-y_i$（$i=1,2,\cdots,m-1$）．设实数 $\lambda>0$，数列 $\left\{a_n\right\}$ 满足 $a_1=1$，$a_n=\lambda a_{n-1}+\dfrac23$（$n=2,3,\cdots,m$）．若数列 $\left\{a_n\right\}$ 对应的 $d_i$ 满足 $d_{i+1}>d_i$ 对任意的正整数 $i=1,2,\cdots,m-2$ 恒成立，求实数 $\lambda$ 的取值范围．\answerspace{24}
+\end{exercise}
+\begin{solution}
+当 $3\leq n\leq m$ 时，由 $a_n=\lambda a_{n-1}+\dfrac23$ 与 $a_{n-1}=\lambda a_{n-2}+\dfrac23$ 相减，得 $a_n-a_{n-1}=\lambda\left(a_{n-1}-a_{n-2}\right)$．
+
+又 $a_2-a_1=\lambda-\dfrac13$，所以
+$$
+a_n-a_{n-1}=\lambda^{n-2}\left(\lambda-\frac13\right)\quad\left(n=2,3,\cdots,m\right) .
+$$
+
+由 $\lambda>0$，各项之差的符号与 $\lambda-\dfrac13$ 相同，下面按 $\lambda$ 与 $\dfrac13$ 的大小分类．
+
+当 $0<\lambda<\dfrac13$ 时，$\left\{a_n\right\}$ 严格减，$x_i=a_1$，$y_i=a_m$．
+
+此时 $d_i=a_1-a_m$ 与 $i$ 无关，$d_2>d_1$ 不成立．
+
+当 $\lambda=\dfrac13$ 时，$a_n=1$，$d_i=0$，$d_2>d_1$ 不成立．
+
+当 $\lambda>\dfrac13$ 时，$\left\{a_n\right\}$ 严格增，$x_i=a_i$，$y_i=a_{i+1}$，于是
+$$
+d_i=a_i-a_{i+1}=-\lambda^{i-1}\left(\lambda-\frac13\right) .
+$$
+
+下图取 $\lambda=\dfrac12$，相邻两项之差 $-d_i$ 逐项减半，$d_i$ 逐项增大．
+
+\centerfigure{\FigHwxixaB}{$\lambda=\dfrac12$ 时的数列 $\left\{a_n\right\}$}
+
+一般地，作差得
+$$
+d_{i+1}-d_i=\lambda^{i-1}\left(\lambda-\frac13\right)\left(1-\lambda\right) .
+$$
+
+由 $\lambda^{i-1}\left(\lambda-\dfrac13\right)>0$，得 $d_{i+1}>d_i$ 当且仅当 $\lambda<1$．
+
+由 $m\geq3$，$i=1$ 在条件范围内，所以 $\lambda>\dfrac13$ 时条件成立当且仅当 $\lambda<1$．
+
+因此，$\lambda$ 的取值范围是 $\left(\dfrac13,1\right)$．
+\end{solution}
+
+\section{贪心思想与先估计后构造}
+
+% 题源ID：HW19-MMS1-P05；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学徐汇区一模卷20251210.pdf；题号：T12；原PDF页码：2；
+% 范围：“对任意的正整数 n 均有 a_n-a_{n-1}∈{1,2}”改为“对任意正整数 n≥2”（n=1 时 a_0 无定义）；其余保留原题；原卷无参考答案，答案由 checks/verify_hw.py 穷举验算；对应讲义板块：贪心思想与交换论证、先估计后构造．
+\difficulty{2}
+\begin{exercise}[2025徐汇一模·T12]
+已知数列 $\left\{a_n\right\}$ 满足：$a_1=0$，对任意正整数 $n\geq2$ 均有 $a_n-a_{n-1}\in\left\{1,2\right\}$．若存在正整数 $k$（$1\leq k\leq9$），使得所有数列 $\left\{a_n\right\}$ 均满足 $a_1+a_2+\cdots+a_k\leq a_{k+1}+a_{k+2}+\cdots+a_{10}$，则 $k$ 的最大值为\blank[7em]{$6$}．
+\end{exercise}
+\begin{solution}
+记 $L_k=a_1+a_2+\cdots+a_k$，$R_k=a_{k+1}+a_{k+2}+\cdots+a_{10}$，所求为使 $L_k\leq R_k$ 对一切满足条件的数列成立的最大的 $k$．
+
+估计：证明 $k=6$ 满足要求．
+
+由 $a_n-a_{n-1}\geq1$，得 $a_i\leq a_6-\left(6-i\right)$（$2\leq i\leq6$），$a_{6+j}\geq a_6+j$（$1\leq j\leq4$）．
+
+又 $a_1=0$，所以
+$$
+L_6\leq5a_6-10,\quad R_6\geq4a_6+10 .
+$$
+
+由 $a_n-a_{n-1}\leq2$，得 $a_6\leq10<20$，从而
+$$
+L_6\leq5a_6-10<4a_6+10\leq R_6 .
+$$
+
+所以 $k=6$ 满足要求．
+
+构造：寻找使 $L_7>R_7$ 的数列．
+
+将差 $a_j-a_{j-1}$（$2\leq j\leq7$）由 $1$ 改为 $2$ 时，$a_j,a_{j+1},\cdots,a_{10}$ 都增大 $1$，其中 $8-j$ 项属于前 $7$ 项，$3$ 项属于后 $3$ 项，所以 $L_7-R_7$ 增大 $5-j$．
+
+按贪心思想，$j=2,3,4$ 时差取 $2$，其余差取 $1$，得数列 $0,2,4,6,7,8,9,10,11,12$．
+
+\centerfigure{\FigHwxixaC}{使两侧求和之差最小的数列}
+
+该数列满足条件，且
+$$
+L_7=36>33=R_7,\quad L_8=46>23=R_8,\quad L_9=57>12=R_9 .
+$$
+
+所以 $k=7,8,9$ 均不满足要求．
+
+因此，$k$ 的最大值为 $6$．
+\end{solution}
+
+% 题源ID：HW19-MMS1-P06；类别：规范化整理；
+% 精确路径：素材/2021二模/085-2021杨浦二模.pdf；题号：T21；原PDF页码：4；
+% 范围：仅取第（3）问，保留题干条件①②与 T_n 的定义，删去第（1）（2）问；答案与原卷参考答案（第5页）1/2^{1020100} 一致；对应讲义板块：先估计后构造、贪心思想与交换论证．
+\difficulty{3}
+\begin{exercise}[2021杨浦二模·T21（3）]
+已知无穷数列 $\left\{a_n\right\}$ 与无穷数列 $\left\{b_n\right\}$ 满足下列条件：① $a_n\in\left\{0,1,2\right\}$，$n\in\N^*$；② $\dfrac{b_{n+1}}{b_n}=\left(-1\right)^n\cdot\left\lvert\dfrac12a_n-\dfrac14a_{n+1}\right\rvert$，$n\in\N^*$．记数列 $\left\{b_n\right\}$ 的前 $n$ 项积为 $T_n$．若 $b_1=1$，求 $T_{2021}$ 的最大值．\answerspace{20}
+\end{exercise}
+\begin{solution}
+记 $c_n=\left\lvert\dfrac12a_n-\dfrac14a_{n+1}\right\rvert$．
+
+由条件②，各项 $b_n\neq0$，故 $c_n>0$．
+
+由 $b_1=1$ 及条件②，得 $b_n=\prod_{k=1}^{n-1}\left(-1\right)^kc_k$（$n\geq2$），所以
+$$
+T_{2021}=\prod_{n=1}^{2021}b_n=\prod_{k=1}^{2020}\left[\left(-1\right)^kc_k\right]^{2021-k} .
+$$
+
+由 $k$ 与 $2021-k$ 中恰有一个偶数，得
+$$
+T_{2021}=\prod_{k=1}^{2020}c_k^{2021-k}>0 .
+$$
+
+估计：先证 $c_k\leq1$ 与 $c_kc_{k+1}\leq\dfrac12$．
+
+由 $\dfrac12a_k\in\left[0,1\right]$，$\dfrac14a_{k+1}\in\left[0,\dfrac12\right]$，得 $c_k\leq1$．
+
+当 $a_{k+1}=0$ 时，$c_{k+1}=\dfrac14a_{k+2}\leq\dfrac12$，又 $c_k\leq1$，故 $c_kc_{k+1}\leq\dfrac12$．
+
+当 $a_{k+1}=1$ 时，$c_k=\left\lvert\dfrac12a_k-\dfrac14\right\rvert\leq\dfrac34$，$c_{k+1}=\left\lvert\dfrac12-\dfrac14a_{k+2}\right\rvert\leq\dfrac12$，故 $c_kc_{k+1}\leq\dfrac38<\dfrac12$．
+
+当 $a_{k+1}=2$ 时，$c_k=\dfrac12\left\lvert a_k-1\right\rvert\leq\dfrac12$，又 $c_{k+1}\leq1$，故 $c_kc_{k+1}\leq\dfrac12$．
+
+将 $c_1,c_2,\cdots,c_{2020}$ 分为 $1010$ 组 $\left(c_{2j-1},c_{2j}\right)$，$c_{2j-1}$、$c_{2j}$ 的指数分别为 $2022-2j$、$2021-2j$．
+
+由 $\sum_{j=1}^{1010}\left(2021-2j\right)=1010\times2021-1010\times1011=1010^2$，得
+$$
+T_{2021}=\prod_{j=1}^{1010}\left[\left(c_{2j-1}c_{2j}\right)^{2021-2j}c_{2j-1}\right]\leq\prod_{j=1}^{1010}\left(\frac12\right)^{2021-2j}=2^{-1020100} .
+$$
+
+构造：令 $n$ 为奇数时 $a_n=2$，$n$ 为偶数时 $a_n=0$，则 $c_{2j-1}=1$，$c_{2j}=\dfrac12$．
+
+此时各项 $c_n>0$，数列 $\left\{b_n\right\}$ 存在，且上式中每个不等号都取等号，$T_{2021}=2^{-1020100}$．
+
+因此，$T_{2021}$ 的最大值为 $\dfrac1{2^{1020100}}$．
+\end{solution}
+
+\end{document}

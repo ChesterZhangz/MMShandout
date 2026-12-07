@@ -1,0 +1,256 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 13：介值定理与最值定理（对应 2027Winter 第六课）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{13}
+\label{ex:13}
+
+研究函数的最值，对应寒假讲义第六课的后两个板块，核心方法有两个：
+\begin{points}
+  \item 判断函数有没有最值，先求函数值集合的确界，再判断它能否取到，分段函数逐段求出并比较（例1）；
+  \item 由每一点附近的性质推出整个闭区间上的性质：反证，二分并保留不满足结论的一半，在区间套的公共点处用局部性质导出矛盾（例2）．
+\end{points}
+
+% 题源ID：EVII-13-E01；类别：原创；精确路径：Exercises/Exercise13/content.tex；题号：例1；范围：分段函数逐段求值集的下确界并判断能否取到，最小值存在当且仅当取不到下确界的一段不低于另一段的最小值，含等号的临界情形单独确认；教学功能：最值存在性的判定，支撑第1、2、5题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigXIIIExMin\end{minipage}}]
+%
+设 $a\in\R$，函数 $f\left(x\right)=\begin{cases}x^2-2x,&x\leq a,\\x,&x>a.\end{cases}$ 若 $f$ 有最小值，求 $a$ 的取值范围．
+\end{example}
+\begin{analysis}
+$x>a$ 一段的函数值集合为 $\left(a,+\infty\right)$，下确界 $a$ 取不到；$x\leq a$ 一段取到最小值 $m_1$，故 $f$ 有最小值当且仅当 $m_1\leq a$．
+
+常见的错误是只比较两段的下确界而不问能否取到；$m_1=a$ 时最小值由前一段取到．
+\end{analysis}
+\begin{solution}
+设 $x>a$．取 $u=\dfrac{a+x}2$，则 $a<u<x$，$f\left(u\right)=u<x=f\left(x\right)$，所以最小值不能在 $x>a$ 处取到，且这一段的函数值都大于 $a$．
+
+记 $m_1$ 为 $x\leq a$ 一段的最小值，$x^2-2x=\left(x-1\right)^2-1$．
+\begin{branches}
+  \item[$a\geq1$ 时：]$m_1=-1$（$x=1$ 处取到）；
+  \item[$a<1$ 时：]对 $x<y\leq a$，$\left(x^2-2x\right)-\left(y^2-2y\right)=\left(x-y\right)\left(x+y-2\right)>0$，这一段严格递减，$m_1=a^2-2a$．
+\end{branches}
+
+再比较 $m_1$ 与 $a$：
+\begin{branches}
+  \item[$m_1\leq a$ 时：]$x>a$ 时 $f\left(x\right)>a\geq m_1$，$m_1$ 是 $f$ 的最小值．
+  \item[$m_1>a$ 时：]对任意 $x$，$f\left(x\right)>a$；取 $x_1=a+\dfrac{f\left(x\right)-a}2$，则 $a<x_1<f\left(x\right)$，$f\left(x_1\right)=x_1<f\left(x\right)$，所以 $f$ 没有最小值．
+\end{branches}
+
+$a\geq1$ 时 $-1\leq a$ 成立；$a<1$ 时 $a^2-2a\leq a$ 即 $0\leq a\leq3$，得 $0\leq a<1$．所以 $a$ 的取值范围是 $\left[0,+\infty\right)$．
+\end{solution}
+
+% 题源ID：EVII-13-E02；类别：原创；数学来源：经典问题；精确路径：Exercises/Exercise13/content.tex；题号：例2；范围：第五轮重写（原例2使用第5题才证明的最值定理，改为其第 (c) 问）：每一点附近取常值的函数在闭区间上为常值，反证并二分保留端点函数值不等的一半，在区间套的公共点处用局部条件导出矛盾；教学功能：由局部性质推出闭区间上整体性质的二分区间套方法，支撑第4、5题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigXIIIExBisect\end{minipage}}]
+%
+设函数 $f$ 在 $\left[a,b\right]$ 上有定义，且对每个 $x_0\in\left[a,b\right]$，存在 $\delta>0$，使 $\left[a,b\right]$ 中满足 $\left\lvert x-x_0\right\rvert<\delta$ 的 $x$ 都有 $f\left(x\right)=f\left(x_0\right)$．证明：$f$ 在 $\left[a,b\right]$ 上为常值函数．
+\end{example}
+\begin{analysis}
+题设只描述每一点附近的情况，且 $\delta$ 随点而变．从 $a$ 出发每次前进一个 $\delta$，步长可能越来越小，不能保证走到 $b$．
+
+因此采用反证：若 $f\left(a\right)\neq f\left(b\right)$，记 $m$ 为中点，则 $f\left(a\right)\neq f\left(m\right)$ 与 $f\left(m\right)\neq f\left(b\right)$ 至少有一个成立．保留端点函数值不等的一半，不断二分，得到区间套．
+
+公共点 $c$ 处有一个 $\delta$；区间的长度小于 $\delta$ 后，区间的两个端点都在 $c$ 附近，函数值都等于 $f\left(c\right)$，与端点函数值不等矛盾．第~\ref{task:ev13:bounded}~题的有界性定理与第~\ref{task:ev13:extreme}~题的最值定理都用这一方法证明．
+\end{analysis}
+\begin{proof}
+先证 $f\left(a\right)=f\left(b\right)$．假设 $f\left(a\right)\neq f\left(b\right)$．令 $\left[a_1,b_1\right]=\left[a,b\right]$；若 $f\left(a_n\right)\neq f\left(b_n\right)$，记 $m_n=\dfrac{a_n+b_n}2$ 为 $\left[a_n,b_n\right]$ 的中点，则 $f\left(a_n\right)\neq f\left(m_n\right)$ 与 $f\left(m_n\right)\neq f\left(b_n\right)$ 至少有一个成立：前者成立时令 $\left[a_{n+1},b_{n+1}\right]=\left[a_n,m_n\right]$，否则令 $\left[a_{n+1},b_{n+1}\right]=\left[m_n,b_n\right]$．
+
+由数学归纳法，对一切 $n$，$f\left(a_n\right)\neq f\left(b_n\right)$，$\left[a_{n+1},b_{n+1}\right]\subseteq\left[a_n,b_n\right]$，且 $b_n-a_n=\dfrac{b-a}{2^{n-1}}$．任取 $\varepsilon>0$，由定理~\ref{thm:ev11:archimedes}取正整数 $n>\dfrac{b-a}\varepsilon$，由定理~\ref{thm:ev10:bernoulli}，$2^{n-1}\geq n$，故 $b_n-a_n\leq\dfrac{b-a}n<\varepsilon$．所以这是长度趋于 $0$ 的区间套（定义~\ref{def:ev11:nested}），由定理~\ref{thm:ev11:nested}，它有公共点 $c\in\left[a,b\right]$．
+
+对 $c$ 取题设中的 $\delta$，再取 $n$ 使 $b_n-a_n<\delta$．$a_n,b_n,c$ 都属于 $\left[a_n,b_n\right]$，故 $\left\lvert a_n-c\right\rvert<\delta$，$\left\lvert b_n-c\right\rvert<\delta$，于是 $f\left(a_n\right)=f\left(c\right)=f\left(b_n\right)$，矛盾．所以 $f\left(a\right)=f\left(b\right)$．
+
+任取 $x\in\left(a,b\right]$，$f$ 在 $\left[a,x\right]$ 上同样满足题设，由上面的结论，$f\left(x\right)=f\left(a\right)$．所以 $f$ 在 $\left[a,b\right]$ 上为常值函数．
+\end{proof}
+% 题源ID：EVII-13-P01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/10-2024松江二模.pdf（第1页，答案第5页；已回看题面与答案图像且一致）；题号：T11；范围：保留原题，统一符号与排版；教学功能：下确界取不到时函数没有最小值，按底数分类比较两段的下确界（讲义板块五）．
+\difficulty{2}
+\begin{exercise}[2024松江二模·T11]
+\label{task:ev13:songjiang24}%
+已知 $0<a<2$，函数 $y=\begin{cases}\left(a-2\right)x+4a+1,&x\leq2,\\2a^{x-1},&x>2,\end{cases}$ 若该函数存在最小值，则实数 $a$ 的取值范围是\blank[6em]{$\left(0,\dfrac12\right]\cup\left\{1\right\}$}．
+\end{exercise}
+\begin{hint}
+仿照例1，分别求两段函数值的下确界，并判断它能否取到；按 $0<a<1$、$a=1$、$1<a<2$ 分类．
+\end{hint}
+\begin{solution}
+$x\leq2$ 时，$a-2<0$，函数严格递减，在 $x=2$ 处取到这一段的最小值 $6a-3$．按 $x>2$ 一段的单调性分类：
+\begin{branches}
+  \item[$0<a<1$ 时：]$x>2$ 的一段严格递减，函数值的集合为 $\left(0,2a\right)$，下确界 $0$ 取不到．函数有最小值当且仅当 $6a-3\leq0$，即 $0<a\leq\dfrac12$（此时最小值为 $6a-3$）．
+  \item[$a=1$ 时：]$x>2$ 的一段恒为 $2$，最小值为 $\min\left\{3,2\right\}=2$，存在．
+  \item[$1<a<2$ 时：]$x>2$ 的一段严格递增，函数值的集合为 $\left(2a,+\infty\right)$，下确界 $2a$ 取不到．函数有最小值当且仅当 $6a-3\leq2a$，即 $a\leq\dfrac34$，与 $a>1$ 矛盾．
+\end{branches}
+所以 $a$ 的取值范围是 $\left(0,\dfrac12\right]\cup\left\{1\right\}$．
+\end{solution}
+
+% 题源ID：EVII-13-P03；类别：原创；数学来源：经典结论（区间上连续的单射严格单调）；精确路径：Exercises/Exercise13/content.tex；题号：第3题；范围：由原10节第1题改写：保留介值定理的证明，删去值域无缺口与求x^3-3x值域两问，改为证明区间上连续的单射严格单调；第五轮改为引导式小问：(a) 给出辅助函数 f(x)−y，(b) 给出取中间值 y 的方法，(c) 给出比较的两点 min、max；教学功能：由零点存在定理推出介值定理，再用介值定理对三点作反证，由三点的结论推出整体单调（讲义板块四）．
+\needlines{14}
+\begin{theorem}[介值定理]\label{thm:ev13:ivt}%
+  若函数 $f$ 在闭区间 $\left[a,b\right]$ 上连续，实数 $y$ 满足 $f\left(a\right)<y<f\left(b\right)$ 或 $f\left(b\right)<y<f\left(a\right)$，则存在 $c\in\left(a,b\right)$，使 $f\left(c\right)=y$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev13:ivt}%
+在第（2）（3）问中，设含至少两个数的区间 $I$ 包含于函数 $f$ 的定义域，$f$ 在 $I$ 上连续，且对 $I$ 中任意 $x_1\neq x_2$，$f\left(x_1\right)\neq f\left(x_2\right)$．
+
+\begin{parts}
+  \item
+  设 $f,a,b,y$ 满足定理~\ref{thm:ev13:ivt}的条件，且 $f\left(a\right)<y<f\left(b\right)$．令 $g\left(x\right)=f\left(x\right)-y$，$x\in\left[a,b\right]$，由定理~\ref{thm:ev12:operations}与定理~\ref{thm:ev12:zero}证明存在 $c\in\left(a,b\right)$ 使 $f\left(c\right)=y$；再处理 $f\left(b\right)<y<f\left(a\right)$ 的情形，证明定理~\ref{thm:ev13:ivt}．
+  \answerspace{6}
+
+  \needlines{13}
+  \item
+  设 $a<b<c$ 都属于 $I$．假设 $f\left(b\right)>\max\left\{f\left(a\right),f\left(c\right)\right\}$，取 $y=\dfrac{f\left(b\right)+\max\left\{f\left(a\right),f\left(c\right)\right\}}2$，在 $\left[a,b\right]$ 与 $\left[b,c\right]$ 上分别应用定理~\ref{thm:ev13:ivt}导出矛盾；将不等号反向，同理排除 $f\left(b\right)<\min\left\{f\left(a\right),f\left(c\right)\right\}$，从而证明 $\left(f\left(b\right)-f\left(a\right)\right)\left(f\left(c\right)-f\left(b\right)\right)>0$．
+  \answerspace{13}
+
+  \needlines{12}
+  \item
+  任取 $I$ 中的 $s<t$ 与 $u<v$，令 $m=\min\left\{s,u\right\}$，$M=\max\left\{t,v\right\}$．利用第（2）问证明 $f\left(t\right)-f\left(s\right)$ 与 $f\left(M\right)-f\left(m\right)$ 同号，并由此证明 $f$ 在 $I$ 上为严格增函数或严格减函数．
+  \answerspace{13}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 说明 $g$ 在 $\left[a,b\right]$ 上连续且 $g\left(a\right)<0<g\left(b\right)$；另一情形考虑 $y-f\left(x\right)$．
+  \item 此时 $f\left(a\right)<y<f\left(b\right)$ 且 $f\left(c\right)<y<f\left(b\right)$，两次应用介值定理得到同一个函数值的两个原像．
+  \item 先由第（2）问说明 $a<b<c$ 时 $f\left(c\right)-f\left(a\right)$ 与 $f\left(b\right)-f\left(a\right)$、$f\left(c\right)-f\left(b\right)$ 同号；再分别考察 $m\leq s<t$ 与 $m<t\leq M$ 中的三个点．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 按 $y$ 的位置分两种情形．
+  \begin{branches}
+    \item[$f\left(a\right)<y<f\left(b\right)$ 时：]由定理~\ref{thm:ev12:operations}，$g$ 在 $\left[a,b\right]$ 上连续，且 $g\left(a\right)<0<g\left(b\right)$．由定理~\ref{thm:ev12:zero}，存在 $c\in\left(a,b\right)$ 使 $g\left(c\right)=0$，即 $f\left(c\right)=y$．
+    \item[$f\left(b\right)<y<f\left(a\right)$ 时：]对 $y-f\left(x\right)$ 同样论证．
+  \end{branches}
+  \item 由题设，$f\left(a\right),f\left(b\right),f\left(c\right)$ 两两不等．假设 $f\left(b\right)$ 不介于 $f\left(a\right)$ 与 $f\left(c\right)$ 之间，分两种情形导出矛盾．
+  \begin{branches}
+    \item[$f\left(b\right)>\max\left\{f\left(a\right),f\left(c\right)\right\}$ 时：]所取的 $y$ 满足 $f\left(a\right)<y<f\left(b\right)$，$f\left(c\right)<y<f\left(b\right)$．
+
+    由定理~\ref{thm:ev12:operations}（4），$f$ 在 $\left[a,b\right]$ 与 $\left[b,c\right]$ 上连续．由定理~\ref{thm:ev13:ivt}，存在 $s\in\left(a,b\right)$，$t\in\left(b,c\right)$，使 $f\left(s\right)=f\left(t\right)=y$，而 $s<b<t$，与题设矛盾．
+    \item[$f\left(b\right)<\min\left\{f\left(a\right),f\left(c\right)\right\}$ 时：]取 $y=\dfrac{f\left(b\right)+\min\left\{f\left(a\right),f\left(c\right)\right\}}2$，将不等号反向，同理得到矛盾．
+  \end{branches}
+  所以 $f\left(b\right)$ 介于 $f\left(a\right)$ 与 $f\left(c\right)$ 之间，且与二者都不相等，故 $f\left(b\right)-f\left(a\right)$ 与 $f\left(c\right)-f\left(b\right)$ 同号．
+  \item 由第（2）问，对 $I$ 中任意 $a<b<c$，$f\left(b\right)-f\left(a\right)$、$f\left(c\right)-f\left(b\right)$ 同号，它们的和 $f\left(c\right)-f\left(a\right)$ 也与它们同号．
+
+  $m,M\in I$．若 $m<s$，对 $m<s<t$ 应用第（2）问的结论，$f\left(t\right)-f\left(s\right)$ 与 $f\left(t\right)-f\left(m\right)$ 同号；$m=s$ 时二者相同．
+
+  若 $t<M$，对 $m<t<M$ 应用第（2）问的结论，$f\left(t\right)-f\left(m\right)$ 与 $f\left(M\right)-f\left(m\right)$ 同号；$t=M$ 时二者相同．所以 $f\left(t\right)-f\left(s\right)$ 与 $f\left(M\right)-f\left(m\right)$ 同号．
+
+  $u,v$ 与 $s,t$ 的地位相同，同理 $f\left(v\right)-f\left(u\right)$ 也与 $f\left(M\right)-f\left(m\right)$ 同号．因此对 $I$ 中所有 $s<t$，$f\left(t\right)-f\left(s\right)$ 的符号相同：都为正时 $f$ 为严格增函数，都为负时 $f$ 为严格减函数（定义~\ref{def:foundation:monotonicity}）．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（2）问中两次使用介值定理，得到同一个函数值的两个原像，与不同点处函数值不同的题设矛盾．第（3）问说明：区间上的连续函数若在不同点处取不同的值，则它严格单调．条件连续不能删去：在 $\left[0,2\right]$ 上令 $x\leq1$ 时 $f\left(x\right)=x$，$x>1$ 时 $f\left(x\right)=4-x$，它在不同点处取不同的值，但不单调．
+\end{remark}
+
+% 题源ID：EVII-13-P04；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise13/content.tex；题号：第4题；范围：由原10节第3题精简：保留局部有界性与有界性定理的区间套证明，删去条件必要性的反例一问；第五轮改为引导式小问：(a) 给出 ε=1 证明局部有界，(b) 给出二分时保留无界一半的依据并得到区间套，(c) 对公共点应用 (a)；教学功能：二分时保留函数在其上无界的一半，区间套与反证法结合（讲义板块五）．
+\needlines{16}
+\begin{definition}[有界函数]\label{def:ev13:bounded}%
+  设非空集合 $D$ 包含于函数 $f$ 的定义域．若存在 $K>0$，使对任意 $x\in D$，$\left\lvert f\left(x\right)\right\rvert\leq K$，则称 $f$ 在 $D$ 上有界；否则称 $f$ 在 $D$ 上无界．
+\end{definition}
+\begin{theorem}[有界性定理]\label{thm:ev13:bounded}%
+  若函数 $f$ 在闭区间 $\left[a,b\right]$ 上连续，则 $f$ 在 $\left[a,b\right]$ 上有界（定义~\ref{def:ev13:bounded}）．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev13:bounded}%
+设函数 $f$ 在 $\left[a,b\right]$ 上有定义．
+
+\begin{parts}
+  \item
+  设 $f$ 在 $x_0\in\left[a,b\right]$ 处连续．在定义~\ref{def:ev12:continuity}中取 $\varepsilon=1$，证明：存在 $\delta>0$，使 $f$ 在集合 $\left\{x\in\left[a,b\right]\mid\left\lvert x-x_0\right\rvert<\delta\right\}$ 上有界．
+  \answerspace{8}
+
+  \needlines{12}
+  \item
+  设 $f$ 在 $\left[a,b\right]$ 上无界．证明：若 $f$ 在闭区间 $\left[u,v\right]\subseteq\left[a,b\right]$ 上无界，则 $f$ 在 $\left[u,\dfrac{u+v}2\right]$ 与 $\left[\dfrac{u+v}2,v\right]$ 中至少一个上无界；仿照例2，由此二分得到长度趋于 $0$ 的区间套 $\left[a_n,b_n\right]$（$n\in\N^*$），使 $f$ 在每个 $\left[a_n,b_n\right]$ 上无界．
+  \answerspace{12}
+
+  \needlines{9}
+  \item
+  设 $f$ 在 $\left[a,b\right]$ 上连续．假设 $f$ 在 $\left[a,b\right]$ 上无界，对第（2）问中区间套的公共点应用第（1）问导出矛盾，从而证明定理~\ref{thm:ev13:bounded}．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $\left\lvert f\left(x\right)\right\rvert\leq\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert+\left\lvert f\left(x_0\right)\right\rvert$，利用定理~\ref{thm:ev12:triangle}．
+  \item 若 $f$ 在两半上分别以 $K_1,K_2$ 为界，考虑二者中较大的数；区间长度为 $\dfrac{b-a}{2^{n-1}}$．
+  \item 取 $n$ 使 $b_n-a_n$ 小于第（1）问中的 $\delta$，比较 $\left[a_n,b_n\right]$ 与公共点附近的集合．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 在定义~\ref{def:ev12:continuity}中取 $\varepsilon=1$，得 $\delta>0$，使 $x\in\left[a,b\right]$ 且 $\left\lvert x-x_0\right\rvert<\delta$ 时 $\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert<1$．
+
+  由定理~\ref{thm:ev12:triangle}，此时 $\left\lvert f\left(x\right)\right\rvert\leq\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert+\left\lvert f\left(x_0\right)\right\rvert<1+\left\lvert f\left(x_0\right)\right\rvert$，取 $K=1+\left\lvert f\left(x_0\right)\right\rvert$ 即可．
+  \item 若 $f$ 在两半上分别以 $K_1,K_2$ 为界，则 $\left[u,v\right]$ 中每个 $x$ 属于其中一半，$\left\lvert f\left(x\right)\right\rvert\leq\max\left\{K_1,K_2\right\}$，$f$ 在 $\left[u,v\right]$ 上有界，与假设矛盾．所以 $f$ 至少在其中一半上无界．
+
+  令 $\left[a_1,b_1\right]=\left[a,b\right]$；若 $f$ 在 $\left[a_n,b_n\right]$ 上无界，当 $f$ 在左半上无界时取左半为 $\left[a_{n+1},b_{n+1}\right]$，否则取右半．由数学归纳法，$f$ 在每个 $\left[a_n,b_n\right]$ 上无界，且 $b_n-a_n=\dfrac{b-a}{2^{n-1}}$．
+
+  与例2相同，由 $2^{n-1}\geq n$（定理~\ref{thm:ev10:bernoulli}）与定理~\ref{thm:ev11:archimedes}，这是长度趋于 $0$ 的区间套（定义~\ref{def:ev11:nested}）．
+  \item 由定理~\ref{thm:ev11:nested}，第（2）问的区间套有公共点 $c\in\left[a,b\right]$．$f$ 在 $c$ 处连续，由第（1）问，存在 $\delta>0$，使 $f$ 在 $\left\{x\in\left[a,b\right]\mid\left\lvert x-c\right\rvert<\delta\right\}$ 上有界．
+
+  取 $n$ 使 $b_n-a_n<\delta$．对 $x\in\left[a_n,b_n\right]$，$\left\lvert x-c\right\rvert\leq b_n-a_n<\delta$，故 $f$ 在 $\left[a_n,b_n\right]$ 上有界，与第（2）问矛盾．所以 $f$ 在 $\left[a,b\right]$ 上有界．
+\end{parts}
+\end{proof}
+\begin{remark}
+二分时保留的是使 $f$ 无界的一半，与例2保留端点函数值不等的一半是同一种做法；第~\ref{task:ev13:extreme}~题再用它证明最大值可以取到．第（1）问与局部保号性（定理~\ref{thm:ev12:sign}）同属由连续得到的局部性质：连续函数在一点附近有界．
+\end{remark}
+
+% 题源ID：EVII-13-P05；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise13/content.tex；题号：第5题；范围：由原10节第4题改写：保留上确界的二分与最大值的取到；第五轮改为引导式小问：(a) 给出取上确界的集合与子区间上确界的比较，(b) 给出二分的保留规则与公共点处的 ε，(c) 原例2（|f(y)|≤|f(x)|/2 时有零点）改为最值定理的应用，原第三问（平均值可以取到）移入点评；教学功能：由有界性定理与上确界的存在，二分时保留上确界不变的一半，证明最值定理，再以最小值点为论证起点（讲义板块五）．
+\needlines{19}
+\begin{theorem}[最值定理]\label{thm:ev13:extreme}%
+  若函数 $f$ 在闭区间 $\left[a,b\right]$ 上连续，则 $f$ 在 $\left[a,b\right]$ 上有最大值与最小值（定义~\ref{def:foundation:extrema}）．
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev13:extreme}%
+设 $f$ 在 $\left[a,b\right]$ 上连续．
+
+\begin{parts}
+  \item
+  利用定理~\ref{thm:ev13:bounded}，对集合 $\left\{-f\left(x\right)\mid x\in\left[a,b\right]\right\}$ 应用公理~\ref{ax:ev11:completeness}，证明 $f\left(\left[a,b\right]\right)$ 有上确界，记为 $M$；并证明：若 $a<t<b$，则 $f\left(\left[a,t\right]\right)$ 与 $f\left(\left[t,b\right]\right)$ 中至少有一个的上确界等于 $M$．
+  \answerspace{18}
+
+  \needlines{16}
+  \item
+  假设 $M$ 不是函数值．仿照例2，利用第（1）问二分 $\left[a,b\right]$，总保留函数值集合的上确界仍为 $M$ 的一半，得到区间套；对公共点 $c$ 取 $\varepsilon=\dfrac{M-f\left(c\right)}2$ 应用定义~\ref{def:ev12:continuity}，导出矛盾．由此证明 $f$ 有最大值，再对 $-f$ 应用这一结论，证明定理~\ref{thm:ev13:extreme}．
+  \answerspace{18}
+
+  \needlines{11}
+  \item
+  设 $f$ 还满足：对任意 $x\in\left[a,b\right]$，存在 $y\in\left[a,b\right]$，使 $\left\lvert f\left(y\right)\right\rvert\leq\dfrac12\left\lvert f\left(x\right)\right\rvert$．证明：$f$ 在 $\left[a,b\right]$ 上有零点．
+  \answerspace{11}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $-K$ 是这个集合的下界；比较子区间与 $\left[a,b\right]$ 的上确界，若两个上确界都小于 $M$，考虑其中较大的一个．
+  \item 对 $\left[a_n,b_n\right]$ 应用第（1）问的论证；取 $n$ 使 $b_n-a_n<\delta$，说明 $M-\varepsilon$ 是 $f\left(\left[a_n,b_n\right]\right)$ 的上界．
+  \item 考虑 $\left\lvert f\right\rvert$ 的最小值点；先说明 $\left\lvert f\right\rvert$ 在 $\left[a,b\right]$ 上连续．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由定理~\ref{thm:ev13:bounded}，$f\left(\left[a,b\right]\right)$ 有上界 $K$，集合 $\left\{-f\left(x\right)\mid x\in\left[a,b\right]\right\}$ 非空且有下界 $-K$，由公理~\ref{ax:ev11:completeness}，它有下确界 $m$．
+
+  对任意 $x$，$-f\left(x\right)\geq m$，即 $f\left(x\right)\leq-m$；对任意 $\varepsilon>0$，存在 $x$ 使 $-f\left(x\right)<m+\varepsilon$，即 $f\left(x\right)>-m-\varepsilon$．所以 $M=-m$ 是 $f\left(\left[a,b\right]\right)$ 的上确界（唯一性的证明与定理~\ref{thm:ev09:infimum}（1）的相同）．对两个子区间应用同一论证，$f$ 在两个子区间上的函数值集合有上确界 $M_1,M_2$．
+
+  若 $M_1>M$，取 $\varepsilon=M_1-M$，存在 $x\in\left[a,t\right]$ 使 $f\left(x\right)>M_1-\varepsilon=M$，与 $M$ 是上界矛盾；故 $M_1\leq M$；交换两个子区间的地位，同理 $M_2\leq M$．
+
+  若 $M_1<M$ 且 $M_2<M$，记 $M_0=\max\left\{M_1,M_2\right\}<M$．$\left[a,b\right]$ 中每个 $x$ 属于某个子区间，故 $f\left(x\right)\leq M_0$．取 $\varepsilon=M-M_0$，存在 $x$ 使 $f\left(x\right)>M-\varepsilon=M_0$，矛盾．所以至少有一个等于 $M$．
+  \item 假设 $M$ 不是函数值，则对任意 $x\in\left[a,b\right]$，$f\left(x\right)<M$．
+
+  令 $\left[a_1,b_1\right]=\left[a,b\right]$；若 $f\left(\left[a_n,b_n\right]\right)$ 的上确界为 $M$，对 $\left[a_n,b_n\right]$ 应用第（1）问的论证，左半上的上确界为 $M$ 时取左半，否则取右半，作为 $\left[a_{n+1},b_{n+1}\right]$．与例2的构造相同，得到长度趋于 $0$ 的区间套，设公共点为 $c$．
+
+  $f\left(c\right)<M$，取 $\varepsilon=\dfrac{M-f\left(c\right)}2$，由定义~\ref{def:ev12:continuity}，存在 $\delta>0$，使 $x\in\left[a,b\right]$ 且 $\left\lvert x-c\right\rvert<\delta$ 时 $f\left(x\right)<f\left(c\right)+\varepsilon=M-\varepsilon$．
+
+  取 $n$ 使 $b_n-a_n<\delta$，则 $M-\varepsilon$ 是 $f\left(\left[a_n,b_n\right]\right)$ 的上界，与它的上确界为 $M$ 矛盾．所以 $M$ 是函数值，即 $f$ 有最大值．
+
+  由定理~\ref{thm:ev12:operations}，$-f$ 在 $\left[a,b\right]$ 上连续，由上面的结论，$-f$ 有最大值 $-f\left(q\right)$，故 $f\left(q\right)$ 是 $f$ 的最小值．定理~\ref{thm:ev13:extreme}得证．
+  \item 记 $h\left(x\right)=\left\lvert f\left(x\right)\right\rvert$．由定理~\ref{thm:ev12:triangle}，$\left\lvert f\left(x\right)\right\rvert\leq\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert+\left\lvert f\left(x_0\right)\right\rvert$，交换 $x$ 与 $x_0$ 同理，故 $\left\lvert h\left(x\right)-h\left(x_0\right)\right\rvert\leq\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert$．对 $f$ 在 $x_0$ 处所取的 $\delta$ 对 $h$ 同样适用，$h$ 在 $\left[a,b\right]$ 上连续．
+
+  由定理~\ref{thm:ev13:extreme}，$h$ 有最小值 $m=h\left(p\right)\geq0$，$p\in\left[a,b\right]$．由题设，存在 $y$ 使 $h\left(y\right)\leq\dfrac m2$；又 $h\left(y\right)\geq m$，故 $m\leq\dfrac m2$，$m=0$，即 $f\left(p\right)=0$．
+\end{parts}
+\end{proof}
+\begin{remark}
+定理~\ref{thm:ev13:extreme}证明了教材承认而未证明的结论：闭区间上的连续函数必有最大值与最小值．第（1）问的上确界一定存在，第（2）问证明它是函数值；例1中 $x>a$ 一段的函数值集合说明，在不是闭区间的范围上，确界可以不是函数值．第（3）问以最小值点为论证的起点：$\left\lvert f\right\rvert$ 的最小值若为正，题设给出更小的值．闭区间的条件不能删去：在 $\left(0,1\right)$ 上取 $f\left(x\right)=x$，$y=\dfrac x2$ 满足题设，而 $f$ 在 $\left(0,1\right)$ 内没有零点．再结合介值定理，$f$ 在最小值点与最大值点之间取到其间的每个值，所以闭区间上连续函数的值域是闭区间，有限个函数值的平均值也是函数值．
+\end{remark}
+
+\answertable

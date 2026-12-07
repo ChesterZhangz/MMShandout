@@ -1,0 +1,1019 @@
+% 第十课 空间条件的转化与证明（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{空间平行关系的判定与性质}
+
+空间两条直线的位置关系有相交、平行与异面三种；不同在任何一个平面内的两条直线称为\term{异面直线}．
+
+\begin{conclusion}[基本事实与空间直线]\label{c10:facts}
+\begin{points}
+\item 基本事实 1：过不在一条直线上的三个点，有且只有一个平面；
+\item 基本事实 2：如果一条直线上的两个点在一个平面内，那么这条直线在这个平面内；
+\item 基本事实 3：如果两个不重合的平面有一个公共点，那么它们有且只有一条过该点的公共直线；
+\item 基本事实 4：平行于同一条直线的两条直线平行；
+\item 等角定理：空间中如果两个角的两边分别对应平行，那么这两个角相等或互补；
+\item 异面直线的判定定理：平面内一点与平面外一点的连线，和此平面内不经过该点的直线是异面直线．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[证明直线不在平面内]\label{c10:notin}
+设平面 $\alpha$ 与平面 $\beta$ 相交于直线 $l$，点 $M\in\beta$ 且 $M\notin l$，则 $M\notin\alpha$，经过 $M$ 的直线都不在 $\alpha$ 内．
+\end{conclusion}
+
+\begin{conclusion}[平行关系的判定定理与性质定理]\label{c10:par}
+\begin{points}
+\item 直线与平面平行的判定定理：若 $a\not\subset\alpha$，$b\subset\alpha$，$a\parallel b$，则 $a\parallel\alpha$；
+\item 直线与平面平行的性质定理：若 $a\parallel\alpha$，$a\subset\beta$，$\alpha\cap\beta=b$，则 $a\parallel b$；
+\item 平面与平面平行的判定定理：若 $a\subset\beta$，$b\subset\beta$，$a\cap b=P$，$a\parallel\alpha$，$b\parallel\alpha$，则 $\beta\parallel\alpha$；
+\item 平面与平面平行的性质定理：若 $\alpha\parallel\beta$，$\alpha\cap\gamma=a$，$\beta\cap\gamma=b$，则 $a\parallel b$；
+\item 若 $\alpha\parallel\beta$，$a\subset\alpha$，则 $a\parallel\beta$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigParProperty}{过 $a$ 的平面 $\beta$ 与 $\alpha$ 的交线 $b$ 平行于 $a$}
+
+\begin{conclusion}[线面平行的证明与位置的确定]\label{c10:parsteps}
+\begin{points}
+\item 证明 $a\parallel\alpha$：在 $\alpha$ 内作 $a$ 的平行线（三角形的中位线、平行四边形的对边、过 $a$ 的平面与 $\alpha$ 的交线），或过 $a$ 作与 $\alpha$ 平行的平面；再由结论~\ref{c10:notin} 证明 $a\not\subset\alpha$；
+\item 已知 $a\parallel\alpha$ 而 $a$ 上的点待定：作过 $a$ 的平面 $\beta$，由直线与平面平行的性质定理得 $a$ 平行于交线 $\alpha\cap\beta$，确定位置（必要性）；再由判定定理证明所得位置满足条件（充分性）．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+由基本事实 1，一条直线和直线外一点、两条相交直线、两条平行直线都确定一个平面．
+
+结论~\ref{c10:notin}：由基本事实 3，$\alpha$ 与 $\beta$ 的公共点都在 $l$ 上；$M\in\beta$，$M\notin l$，故 $M\notin\alpha$．
+
+经过 $M$ 的直线有一点不在 $\alpha$ 内，故不在 $\alpha$ 内．
+
+\mbox{结论~\ref{c10:par}（5）}：两个平行平面没有公共点，$a\subset\alpha$ 时 $a$ 与 $\beta$ 没有公共点，故 $a\parallel\beta$．
+
+由等角定理，一条直线与两条平行直线所成的角相等：$l\perp a$，$a\parallel b$ 时 $l\perp b$．
+\end{derivation}
+
+\begin{explanation}
+在 $\alpha$ 内作 $a$ 的平行线，由 $a$ 的端点确定作法：端点是中点时，取另一边的中点作中位线，或构造一组对边平行且相等的四边形（2024北京海淀一模·T17 取 $PC$ 的中点 $N$，得平行四边形 $ADNM$）；端点是等分点或比值待求时，延长 $\alpha$ 外的线段与 $\alpha$ 内的直线相交，由平行线分线段成比例计算（2022新高考Ⅱ卷·T20 延长 $BO$ 交 $AC$ 于 $D$）．
+
+已知 $a\parallel\alpha$ 而点的位置或线段的比待求时，过 $a$ 作一个与 $\alpha$ 的交线容易写出的平面，由性质定理得 $a$ 平行于交线，再在这个平面内求比值；所得位置还须由判定定理证明满足条件．
+
+$a$ 的两个端点分别在两个面内、$\alpha$ 内的平行线不易作出时，过 $a$ 作与 $\alpha$ 平行的平面，由结论~\ref{c10:par}（5）得 $a\parallel\alpha$．
+\end{explanation}
+
+\begin{attention}
+证明 $a\not\subset\alpha$ 用结论~\ref{c10:notin}：在 $a$ 上取一点，说明它在与 $\alpha$ 相交的另一个平面内且不在交线上（2022新高考Ⅱ卷·T20 的充分性中，$O\in$ 平面 $ABC$，$O\notin AC$）．
+
+用性质定理之前，须说明所作平面与 $\alpha$ 不重合，交线才确定；2024北京海淀一模·T17 先由 $A\notin$ 平面 $CDP$ 得平面 $ADNM$ 与平面 $CDP$ 交于 $DN$．
+
+由“一组对边平行且相等”判定平行四边形，须说明两条线段同向；写成 $\overrightarrow{MN}=\overrightarrow{AD}$ 可同时表示平行、相等与同向．
+\end{attention}
+
+\importance{2}
+% 题源ID：L10-MMS1-E01；类别：规范化整理；精确路径：素材/2024一模/165-2024崇明一模.pdf；题号：T15；范围：保留原题与四个选项，补画正方体与内部点 M．
+\begin{example}[2024崇明一模·T15][36mm][\FigCubeM]
+已知点 $M$ 为正方体 $ABCD-A_1B_1C_1D_1$ 内部（不包含表面）的一点．给出下列两个命题：
+\begin{labelled}
+\item[$q_1$：]过点 $M$ 有且只有一个平面与 $AA_1$ 和 $B_1C_1$ 都平行；
+\item[$q_2$：]过点 $M$ 至少可以作两条直线与 $AA_1$ 和 $B_1C_1$ 所在的直线都相交．
+\end{labelled}
+则以下说法正确的是\choice{$\mathrm A$}
+\begin{choices}(2)
+\task 命题 $q_1$ 是真命题，命题 $q_2$ 是假命题
+\task 命题 $q_1$ 是假命题，命题 $q_2$ 是真命题
+\task 命题 $q_1$、$q_2$ 都是真命题
+\task 命题 $q_1$、$q_2$ 都是假命题
+\end{choices}
+\end{example}
+
+\begin{solution}
+因为 $B_1C_1\subset$ 平面 $A_1B_1C_1D_1$，$A_1\in$ 平面 $A_1B_1C_1D_1$，$A\notin$ 平面 $A_1B_1C_1D_1$，$A_1\notin B_1C_1$，由异面直线的判定定理，$AA_1$ 与 $B_1C_1$ 异面．
+\begin{labelled}
+\item[$q_1$：]存在性．
+
+过 $M$ 作 $l\parallel AA_1$，$k\parallel B_1C_1$．
+
+若 $l$ 与 $k$ 重合或平行，由基本事实 4，$AA_1\parallel B_1C_1$，与二者异面矛盾；故 $l$ 与 $k$ 相交于 $M$，确定平面 $\alpha$．
+
+若 $AA_1\subset\alpha$，则 $A\in\alpha$，且 $A\notin k$（否则 $k$ 为过 $A$ 且平行于 $B_1C_1$ 的直线 $AD$，$M\in AD$，与 $M$ 在正方体内部矛盾）．
+
+在 $\alpha$ 内过 $A$ 作 $k$ 的平行线；又 $AD\parallel B_1C_1\parallel k$，由基本事实 4，$AD\parallel k$，而过直线外一点与已知直线平行的直线只有一条，故该平行线为 $AD$，$AD\subset\alpha$．
+
+于是 $\alpha$ 含相交直线 $AA_1$、$AD$，$\alpha$ 为平面 $ADD_1A_1$，与 $M$ 在正方体内部矛盾．
+
+所以 $AA_1\not\subset\alpha$．
+
+因为 $AA_1\parallel l$，$l\subset\alpha$，$AA_1\not\subset\alpha$，由直线与平面平行的判定定理，$AA_1\parallel\alpha$．
+
+交换 $AA_1$ 与 $B_1C_1$、$l$ 与 $k$ 的地位，同理可得 $B_1C_1\parallel\alpha$（$B_1C_1\subset\alpha$ 将使 $\alpha$ 为平面 $BCC_1B_1$）．
+
+唯一性．
+
+设平面 $\beta$ 过 $M$，且 $AA_1\parallel\beta$，$B_1C_1\parallel\beta$．
+
+记 $AA_1$ 与 $M$ 确定的平面为 $\gamma$．
+
+$\gamma$ 与 $\beta$ 有公共点 $M$；$AA_1\subset\gamma$，而 $AA_1$ 与 $\beta$ 没有公共点，二者不重合．
+
+由基本事实 3，$\gamma$ 与 $\beta$ 交于过 $M$ 的直线 $l'$．
+
+因为 $AA_1\parallel\beta$，$AA_1\subset\gamma$，$\gamma\cap\beta=l'$，由直线与平面平行的性质定理，$l'\parallel AA_1$；过 $M$ 与 $AA_1$ 平行的直线只有 $l$，故 $l'=l$，$l\subset\beta$．
+
+以 $B_1C_1$ 与 $M$ 确定的平面代替 $\gamma$，同理可得 $k\subset\beta$．
+
+$\beta$ 与 $\alpha$ 都含相交直线 $l$、$k$，所以 $\beta=\alpha$．
+
+$q_1$ 为真命题．
+\item[$q_2$：]过 $M$ 且与 $AA_1$ 相交的直线有两个点在 $\gamma$ 内，由基本事实 2，它在 $\gamma$ 内．
+
+$AA_1$ 与 $B_1C_1$ 异面，$B_1C_1\not\subset\gamma$，$B_1C_1$ 与 $\gamma$ 至多有一个公共点 $Q$．
+
+满足要求的直线必过 $M$、$Q$，至多一条．
+
+$q_2$ 为假命题．
+\end{labelled}
+
+\result{故选 $\mathrm A$．}
+\end{solution}
+
+\begin{remark}
+过一点作与两条异面直线都平行的平面，即过该点作两直线的平行线，再排除所得平面含其中一条直线的情形．
+
+过一点与异面直线 $a$、$b$ 都相交的直线，同时在该点与 $a$、该点与 $b$ 确定的两个平面内，至多一条．
+\end{remark}
+
+\importance{3}
+% 题源ID：L10-MMS1-E02；类别：改编；精确路径：素材/外省模考/2024-北京市海淀区一模.pdf；题号：T17（Ⅰ）（Ⅱ）（ⅰ）；范围：第（1）问为原第（Ⅰ）问；第（2）问为原第（Ⅱ）（ⅰ）问取条件①；条件②改为第（3）问的条件辨析；删去条件③与第（Ⅱ）（ⅱ）问的二面角设问．
+\begin{example}[2024北京海淀一模·T17（1）（2）][92mm][\FigHaidian]
+如图，在四棱锥 $P-ABCD$ 中，$AD\parallel BC$，$M$ 为 $BP$ 的中点，$AM\parallel$ 平面 $CDP$．
+\begin{parts}
+\item 证明：$BC=2AD$；
+\item 若 $PA\perp AB$，$AB=AP=AD=CD=1$，且 $BP=DP$，证明：$PA\perp$ 平面 $ABCD$；
+\item 在第（2）问中，若以条件 $AB\perp PC$ 代替 $BP=DP$，判断能否推出 $PA\perp$ 平面 $ABCD$，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）\goal{目标 $BC=2AD$}\from\paths{\ok{取 $PC$ 的中点 $N$，$MN=\frac12BC$，证 $AD=MN$（解法一）}\\[2pt]\ok{基底法：$\overrightarrow{AM}=x\overrightarrow{DC}+y\overrightarrow{DP}$，比较系数（解法二）}\\[2pt]\no{建系}{没有经过同一点且两两垂直的三条直线}}}
+
+\map{\goal{$ADNM$ 为平行四边形}\from\need{$AD\parallel MN$\from$AD\parallel BC\parallel MN$\\[3pt]$AM\parallel DN$\from\paths{\ok{性质定理（面 $ADNM\cap$ 面 $CDP=DN$）}\\\no{计算长度}{$P$ 的位置未给定}}}}
+
+\cue{（2）特征：已有 $PA\perp AB$，又给出四条线段的长与 $BP=DP$}{由线面垂直的判定定理，只差 $PA\perp AD$；由 $PB=\sqrt2$ 得 $PD=\sqrt2$，再用勾股定理的逆定理．}
+
+\begin{explore}
+\xobs （3）以 $AB\perp PC$ 代替 $BP=DP$，判断能否推出 $PA\perp$ 平面 $ABCD$，关键是新条件能否限定点 $P$ 的位置．
+\xtry 仿照第（2）问，由 $AB\perp PC$ 推出 $PA\perp AD$ 或 $PA\perp AC$．
+\xstuck $AB\perp PC$ 只限定直线 $PC$ 的方向，得不到 $PD$ 的长，第（2）问所用的勾股定理无从使用．
+\xturn 先算底面：由（1），$BC=2$，等腰梯形中 $\angle ABC=60^\circ$，$AB\perp AC$；与 $PA\perp AB$ 合起来可得 $AB\perp PC$，新条件由其余条件推出．
+\xpath \map{\need{$AB\perp AC$\\$AB\perp PA$}\so$AB\perp$ 面 $PAC$\so$AB\perp PC$ 对每个点 $P$ 成立\so{}构造反例}
+\xcheck 在过 $AC$ 且垂直于底面的平面内取 $P$，$AP=1$，$\angle PAC=60^\circ$：$PA\perp AB$、$AM\parallel$ 平面 $CDP$ 都成立，而 $PA$ 与 $AC$ 不垂直．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item \method{解法一（几何法）}取 $PC$ 的中点 $N$，连接 $MN$、$DN$．
+
+在 $\triangle PBC$ 中，由三角形中位线定理，$MN\parallel BC$，$MN=\dfrac12BC$；又 $AD\parallel BC$，由基本事实 4，$AD\parallel MN$．
+
+直线 $BP$ 与平面 $ABCD$ 只有公共点 $B$，$M\neq B$，故 $M\notin$ 平面 $ABCD$；$AD$、$MN$ 是两条不同的平行直线，确定平面 $ADNM$．
+
+平面 $CDP$ 与平面 $ABCD$ 的交线为 $CD$，$A\notin CD$，由结论~\ref{c10:notin}，$A\notin$ 平面 $CDP$，所以平面 $ADNM$ 与平面 $CDP$ 不重合，交线为 $DN$．
+
+因为 $AM\parallel$ 平面 $CDP$，$AM\subset$ 平面 $ADNM$，平面 $ADNM\cap$ 平面 $CDP=DN$，由直线与平面平行的性质定理，$AM\parallel DN$．
+
+\result{四边形 $ADNM$ 的两组对边分别平行，是平行四边形，所以 $AD=MN=\dfrac12BC$，即 $BC=2AD$．}
+
+\method{解法二（基底法）}四边形 $ABCD$ 中 $AD\parallel BC$，$\overrightarrow{BC}$ 与 $\overrightarrow{AD}$ 同向，设 $\overrightarrow{BC}=t\overrightarrow{AD}$（$t>0$）．
+
+$P\notin$ 平面 $ABCD$，$\overrightarrow{AB}$、$\overrightarrow{AD}$、$\overrightarrow{AP}$ 不共面，以它们为基底，则
+$$
+\overrightarrow{AM}=\frac12\overrightarrow{AB}+\frac12\overrightarrow{AP},\qquad\overrightarrow{DC}=\overrightarrow{AB}+\left(t-1\right)\overrightarrow{AD},\qquad\overrightarrow{DP}=\overrightarrow{AP}-\overrightarrow{AD} .
+$$
+
+$\overrightarrow{DC}$、$\overrightarrow{DP}$ 是平面 $CDP$ 内不共线的向量．
+
+由 $AM\parallel$ 平面 $CDP$ 及共面向量定理，存在实数 $x$、$y$，使 $\overrightarrow{AM}=x\overrightarrow{DC}+y\overrightarrow{DP}$，即
+$$
+\frac12\overrightarrow{AB}+\frac12\overrightarrow{AP}=x\overrightarrow{AB}+\left(x\left(t-1\right)-y\right)\overrightarrow{AD}+y\overrightarrow{AP} .
+$$
+
+\result{由空间向量基本定理，同一向量在基底下的表示唯一，故 $x=\dfrac12$，$y=\dfrac12$，$x\left(t-1\right)-y=0$，得 $t=2$，即 $BC=2AD$．}
+\item 在 $\triangle PAB$ 中，$PA\perp AB$，由勾股定理，$PB^2=PA^2+AB^2=2$．
+
+由 $BP=DP$，$PD^2=2=PA^2+AD^2$，由勾股定理的逆定理，$PA\perp AD$．
+
+\result{因为 $PA\perp AB$，$PA\perp AD$，$AB$、$AD$ 是平面 $ABCD$ 内相交于 $A$ 的两条直线，由直线与平面垂直的判定定理，$PA\perp$ 平面 $ABCD$．}
+\item 由（1），$BC=2$．
+
+$AD\parallel BC$，$AB=CD$，$AD\neq BC$，四边形 $ABCD$ 为等腰梯形，
+$$
+\cos\angle ABC=\frac{\left(BC-AD\right)/2}{AB}=\frac12 ,
+$$
+故 $\angle ABC=60^\circ$．
+
+由余弦定理，$AC^2=1+4-2\times1\times2\cos60^\circ=3$；$AB^2+AC^2=4=BC^2$，由勾股定理的逆定理，$AB\perp AC$．
+
+\centerfigure{\FigHaidianBase}{等腰梯形 $ABCD$ 中 $\angle ABC=60^\circ$，$AB\perp AC$}
+
+因为 $AB\perp PA$，$AB\perp AC$，$PA$、$AC$ 是平面 $PAC$ 内相交于 $A$ 的两条直线，由直线与平面垂直的判定定理，$AB\perp$ 平面 $PAC$；$PC\subset$ 平面 $PAC$，从而 $AB\perp PC$．
+
+即 $AB\perp PC$ 对满足 $PA\perp AB$ 的每个点 $P$ 都成立，不能确定点 $P$ 的位置．
+
+反例：设平面 $\gamma$ 过 $AC$ 且垂直于平面 $ABCD$，在 $\gamma$ 内取点 $P$，使 $AP=1$，$\angle PAC=60^\circ$．
+
+因为平面 $ABCD\perp\gamma$，交线为 $AC$，$AB\subset$ 平面 $ABCD$，$AB\perp AC$，由平面与平面垂直的性质定理，$AB\perp\gamma$；$PA\subset\gamma$，故 $PA\perp AB$．
+
+取 $PC$ 的中点 $N$，由三角形中位线定理，$\overrightarrow{MN}=\dfrac12\overrightarrow{BC}=\overrightarrow{AD}$，$ADNM$ 为平行四边形，$AM\parallel DN$；$A\notin$ 平面 $CDP$，$DN\subset$ 平面 $CDP$，由直线与平面平行的判定定理，$AM\parallel$ 平面 $CDP$．
+
+此点 $P$ 满足除 $BP=DP$ 外的全部条件，但 $\angle PAC=60^\circ$，$PA$ 与 $AC$ 不垂直，所以 $PA$ 不垂直于平面 $ABCD$．
+
+\result{因此以条件 $AB\perp PC$ 代替 $BP=DP$，不能推出 $PA\perp$ 平面 $ABCD$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问解法一由性质定理得交线 $DN\parallel AM$，比例由平行四边形读出；解法二将平行条件化为基底系数的方程，不作辅助线．
+
+$BC=2AD$ 时 $AM\parallel$ 平面 $CDP$ 对任意点 $P$ 成立，确定 $P$ 须另加条件，而 $AB\perp PC$ 可由其余条件推出．
+\end{remark}
+
+\importance{3}
+% 题源ID：L10-MMS1-E03；类别：改编；精确路径：https://m.shsbnu.net/pluginfile.php/54461/mod_folder/content/0/2022年高考真题新高考II卷数学试卷-学生用卷.pdf；题号：T20（1）；范围：原题“E 为 PB 的中点，证明 OE∥平面 PAC”改为 E 在棱 PB 上待定，求比值并证明必要性与充分性，删去二面角设问．
+\begin{example}[2022新高考Ⅱ卷·T20（1）][72mm][\FigPyrO]
+如图，$PO$ 是三棱锥 $P-ABC$ 的高，$PA=PB$，$AB\perp AC$，点 $E$ 在棱 $PB$ 上．判断是否存在点 $E$，使 $OE\parallel$ 平面 $PAC$；若存在，求 $\dfrac{PE}{PB}$ 的值并证明，若不存在，说明理由．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：点 $E$ 在棱 $PB$ 上待定，所求为比值}{先必要后充分：由线面平行的性质定理定出位置，再由判定定理证明（解法一）；或设 $\overrightarrow{PE}=\lambda\overrightarrow{PB}$，由 $\vec n\cdot\overrightarrow{OE}=0$ 列方程（解法二）．}
+
+\map{必要性：$OE\parallel$ 面 $PAC$\so$OE\parallel PD$（面 $PBO\cap$ 面 $PAC=PD$）\so$\frac{PE}{PB}=\frac{DO}{DB}$}
+
+\map{\goal{$O$ 为 $BD$ 的中点}\from\need{$OA=OB$\from$PA=PB$，$PO\perp$ 底面\\$m\parallel AC$\from$m\perp AB$，$AC\perp AB$（$m$ 为 $AB$ 的垂直平分线）}}
+
+\map{充分性：$E$ 为 $PB$ 的中点\so\need{$OE\parallel PD$（中位线）\\$O\notin$ 面 $PAC$（$O\in$ 底面，$O\notin AC$）}\so$OE\parallel$ 平面 $PAC$}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（几何法）}因为 $PO\perp$ 平面 $ABC$，故 $PO\perp OA$，$PO\perp OB$；又 $PA=PB$，由勾股定理，$OA=OB$，$O$ 在线段 $AB$ 的垂直平分线 $m$ 上．
+
+记 $AB$ 的中点为 $H$．
+
+在平面 $ABC$ 内，$m\perp AB$，$AC\perp AB$，由平面内垂直于同一条直线的两条直线平行，$m\parallel AC$，且 $m\neq AC$．
+
+$B\notin m$，直线 $BO$ 与 $m$ 只有公共点 $O$，故 $BO$ 与 $m$ 不平行，从而与 $AC$ 不平行，设 $BO$ 与 $AC$ 交于 $D$．
+
+直线 $BA$、$BD$ 被平行直线 $m$、$AC$ 所截，由平行线分线段成比例定理，$\dfrac{BO}{BD}=\dfrac{BH}{BA}=\dfrac12$，$O$ 为 $BD$ 的中点．
+
+\centerfigure{\FigPyrOBase}{底面内 $m\parallel AC$，$O$ 为 $BD$ 的中点}
+
+必要性：设 $OE\parallel$ 平面 $PAC$．
+
+平面 $PAC$ 与平面 $ABC$ 的交线为 $AC$，$B\notin AC$，由结论~\ref{c10:notin}，$B\notin$ 平面 $PAC$，平面 $PBD$ 与平面 $PAC$ 不重合，交线为 $PD$．
+
+因为 $OE\parallel$ 平面 $PAC$，$OE\subset$ 平面 $PBD$，平面 $PBD\cap$ 平面 $PAC=PD$，由直线与平面平行的性质定理，$OE\parallel PD$．
+
+在 $\triangle PBD$ 中，$O$ 为 $BD$ 的中点，$OE\parallel PD$，由平行线分线段成比例定理，$E$ 为 $PB$ 的中点，$\dfrac{PE}{PB}=\dfrac12$．
+
+充分性：$E$ 为 $PB$ 的中点时，由三角形中位线定理，$OE\parallel PD$，$PD\subset$ 平面 $PAC$．
+
+$O\in$ 平面 $ABC$，$O\in m$，$O\notin AC$，由结论~\ref{c10:notin}，$O\notin$ 平面 $PAC$，$OE\not\subset$ 平面 $PAC$．
+
+由直线与平面平行的判定定理，$OE\parallel$ 平面 $PAC$．
+
+\result{所以存在点 $E$，$\dfrac{PE}{PB}=\dfrac12$．}
+
+\method{解法二（向量法）}过 $A$ 作直线 $Az\parallel PO$．
+
+$PO\perp$ 平面 $ABC$，两条平行直线中的一条垂直于一个平面，另一条也垂直于这个平面，故 $Az\perp$ 平面 $ABC$，$Az\perp AB$，$Az\perp AC$；又 $AB\perp AC$，直线 $AB$、$AC$、$Az$ 经过点 $A$ 且两两垂直．
+
+以 $A$ 为原点，$AB$、$AC$、$Az$ 为 $x$、$y$、$z$ 轴建立空间直角坐标系．
+
+设 $AB=2c$，$AC=b$，$PO=h$（$b$、$c$、$h>0$）．
+
+由 $PO\perp$ 平面 $ABC$，$PA=PB$ 及勾股定理，$OA=OB$，$O$ 在直线 $x=c$ 上，设 $O\left(c,s,0\right)$，则 $P\left(c,s,h\right)$，$B\left(2c,0,0\right)$，$C\left(0,b,0\right)$．
+
+设 $\overrightarrow{PE}=\lambda\overrightarrow{PB}$，$\lambda\in\left[0,1\right]$，则
+$$
+\overrightarrow{OE}=\overrightarrow{OP}+\lambda\overrightarrow{PB}=\left(\lambda c,-\lambda s,\left(1-\lambda\right)h\right) .
+$$
+
+设平面 $PAC$ 的法向量为 $\vec n=\left(x,y,z\right)$，由 $\vec n\cdot\overrightarrow{AC}=by=0$，$\vec n\cdot\overrightarrow{AP}=cx+sy+hz=0$，取 $\vec n=\left(h,0,-c\right)$．
+
+于是
+$$
+\vec n\cdot\overrightarrow{OE}=ch\left(2\lambda-1\right) .
+$$
+
+必要性：$OE\parallel$ 平面 $PAC$ 时 $\vec n\cdot\overrightarrow{OE}=0$，得 $\lambda=\dfrac12$．
+
+充分性：$\lambda=\dfrac12$ 时 $\vec n\cdot\overrightarrow{OE}=0$，$OE\parallel$ 平面 $PAC$ 或 $OE\subset$ 平面 $PAC$；又 $\vec n\cdot\overrightarrow{AO}=ch\neq0$，$O\notin$ 平面 $PAC$，所以 $OE\parallel$ 平面 $PAC$．
+
+\result{所以存在点 $E$，$\dfrac{PE}{PB}=\dfrac12$．}
+\end{solution}
+
+\begin{remark}
+向量法中 $\vec n\cdot\overrightarrow{OE}=0$ 包含 $OE\subset$ 平面 $PAC$ 的情形，充分性须验证 $O$ 不在该平面内．
+\end{remark}
+
+\section{空间垂直关系的判定与性质}
+
+过点 $P$ 作平面 $\alpha$ 的垂线，垂足为 $O$，线段 $PO$ 的长度称为点 $P$ 到平面 $\alpha$ 的\term{距离}．
+
+\begin{conclusion}[垂直关系的判定定理与性质定理]\label{c10:perp}
+\begin{points}
+\item 直线与平面垂直的定义：若 $l\perp\alpha$，$m\subset\alpha$，则 $l\perp m$；
+\item 直线与平面垂直的判定定理：若 $l\perp m$，$l\perp n$，$m\subset\alpha$，$n\subset\alpha$，$m\cap n=P$，则 $l\perp\alpha$；
+\item 直线与平面垂直的性质定理：若 $a\perp\alpha$，$b\perp\alpha$，则 $a\parallel b$；若 $a\parallel b$，$a\perp\alpha$，则 $b\perp\alpha$；过一点垂直于已知平面的直线只有一条；
+\item 平面与平面垂直的判定定理：若 $l\subset\beta$，$l\perp\alpha$，则 $\beta\perp\alpha$；
+\item 平面与平面垂直的性质定理：若 $\alpha\perp\beta$，$\alpha\cap\beta=m$，$l\subset\alpha$，$l\perp m$，则 $l\perp\beta$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigPerpProperty}{$\alpha$ 内垂直于交线 $m$ 的直线 $l$ 垂直于 $\beta$}
+
+\begin{conclusion}[垂直关系的证明]\label{c10:perpsteps}
+\begin{points}
+\item 证明线面垂直：在平面内找两条相交直线，分别证明它们与目标直线垂直；证明线线垂直，常改证一条直线垂直于另一条直线所在的平面；
+\item 证明面面垂直：在一个平面内找另一个平面的垂线；
+\item 已知面面垂直：在一个平面内作交线的垂线，得到另一个平面的垂线；平面 $\beta\perp\alpha$ 时，$\beta$ 内一点到 $\alpha$ 的距离等于该点到交线的距离；
+\item 由面面垂直确定位置：过一点垂直于已知平面的直线唯一，一个平面内作交线的垂线后，垂足必在已知垂线上．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+设 $a\parallel b$，$a\perp\alpha$．
+
+在 $\alpha$ 内取相交直线 $m$、$n$，由直线与平面垂直的定义，$a\perp m$，$a\perp n$；由等角定理，$b\perp m$，$b\perp n$，再由直线与平面垂直的判定定理，$b\perp\alpha$．
+
+\mbox{结论~\ref{c10:perpsteps}（3）}：设 $\beta\perp\alpha$，交线为 $m$，$P\in\beta$，$P\notin m$．
+
+在 $\beta$ 内作 $PO\perp m$，垂足为 $O$，由平面与平面垂直的性质定理，$PO\perp\alpha$，故 $P$ 到 $\alpha$ 的距离为 $PO$，即 $P$ 到直线 $m$ 的距离．
+\end{derivation}
+
+\begin{explanation}
+垂直关系的来源：等腰三角形底边上的中线，正方形与菱形的对角线，已知的线面垂直，面面垂直的性质定理；三边的长已知或可求时用勾股定理的逆定理（2024北京海淀一模·T17（2）由 $PD^2=PA^2+AD^2$ 得 $PA\perp AD$）．
+
+证明异面直线 $a\perp b$ 时，选取过 $b$ 的平面，使其中两条相交直线都已知或容易证明与 $a$ 垂直（2024北京海淀一模·T17（3）选取平面 $PAC$，由 $AB\perp PA$、$AB\perp AC$ 得 $AB\perp PC$）；底面是梯形且边长已知时，先由边长算出底面内的角，常可得到题设未写出的垂直关系（同题由等腰梯形得 $AB\perp AC$）．
+
+已知面面垂直时，先在其中一个平面内作交线的垂线：它垂直于另一个平面，点到平面的距离化为平面图形中点到交线的距离（2023全国甲卷·T18 中 $d$ 为 $\mathrm{Rt}\triangle A_1CC_1$ 斜边上的高），也可作为建系的第三条轴．
+\end{explanation}
+
+\begin{attention}
+用平面与平面垂直的性质定理，所作直线须在其中一个平面内且垂直于交线；在 $\beta$ 内过点作 $\alpha$ 的垂线时，须先确定交线，再作交线的垂线．
+
+由面面垂直定位置（2024北京房山一模·T15）只得到必要条件，所得位置须由判定定理另证．
+\end{attention}
+
+\importance{3}
+% 题源ID：L10-MMS1-E04；类别：改编；精确路径：https://gaokaohub.com/paper/2023-quanguo-jia-li-math.html（2023年全国甲卷理科数学）；题号：T18（1）；范围：AA1 由 2 改为 4，删去“A1 到平面 BCC1B1 的距离为 1”；原第（1）问“证明 A1C=AC”改为第（2）问“A1 到平面 BCC1B1 的距离 d≤2，且 d=2 的充要条件是 A1C=AC”；新增第（1）问的面面垂直；删去原第（2）问的线面角．
+\begin{example}[2023全国甲卷理·T18（1）][88mm][\FigPrismDist]
+如图，在三棱柱 $ABC-A_1B_1C_1$ 中，$A_1C\perp$ 底面 $ABC$，$\angle ACB=90^\circ$，$AA_1=4$．
+\begin{parts}
+\item 证明：平面 $ACC_1A_1\perp$ 平面 $BCC_1B_1$；
+\item 设点 $A_1$ 到平面 $BCC_1B_1$ 的距离为 $d$．证明：$d\leq2$，且 $d=2$ 的充要条件是 $A_1C=AC$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）\goal{要证面 $ACC_1A_1\perp$ 面 $BCC_1B_1$}\from\paths{\ok{在面 $BCC_1B_1$ 内找面 $ACC_1A_1$ 的垂线：$BC$}\\\no{证二面角为直角}{交线 $CC_1$ 上没有现成的平面角}\\\no{法向量垂直}{建系所需的垂直已含结论}}}
+
+\map{\goal{$BC\perp$ 面 $ACC_1A_1$}\from\need{$BC\perp AC$（$\angle ACB=90^\circ$）\\$BC\perp A_1C$\from$A_1C\perp$ 底面 $ABC$}}
+
+\cue{（2）特征：求点到平面的距离，第（1）问已得两平面垂直}{由面面垂直的性质定理，在面 $ACC_1A_1$ 内作交线 $CC_1$ 的垂线 $A_1H$，$d=A_1H$（解法一）；$CA$、$CB$、$CA_1$ 两两垂直，也可用点到平面的距离公式（解法二）．}
+
+\map{\goal{$d\leq2$}\from{}基本不等式：$d=\frac{A_1C\cdot AC}4$，$A_1C^2+AC^2=16$\from\need{$A_1H$ 为斜边上的高\\[3pt]$A_1C\perp A_1C_1$\from$A_1C\perp AC$}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 因为 $A_1C\perp$ 底面 $ABC$，故 $A_1C\perp BC$；又 $\angle ACB=90^\circ$，$BC\perp AC$．
+
+因为 $BC\perp AC$，$BC\perp A_1C$，$AC$、$A_1C$ 是平面 $ACC_1A_1$ 内相交于 $C$ 的两条直线，由直线与平面垂直的判定定理，$BC\perp$ 平面 $ACC_1A_1$．
+
+\result{因为 $BC\subset$ 平面 $BCC_1B_1$，$BC\perp$ 平面 $ACC_1A_1$，由平面与平面垂直的判定定理，平面 $BCC_1B_1\perp$ 平面 $ACC_1A_1$．}
+\item \method{解法一（几何法）}由 $A_1C\perp$ 底面 $ABC$，$A_1C\perp AC$；平行四边形 $ACC_1A_1$ 中，$A_1C_1\parallel AC$，$A_1C_1=AC$，$CC_1=AA_1=4$，由等角定理，$A_1C\perp A_1C_1$，故 $A_1\notin CC_1$．
+
+平面 $ACC_1A_1$ 与平面 $BCC_1B_1$ 的交线为 $CC_1$．
+
+在平面 $ACC_1A_1$ 内作 $A_1H\perp CC_1$，垂足为 $H$．
+
+因为平面 $ACC_1A_1\perp$ 平面 $BCC_1B_1$，交线为 $CC_1$，$A_1H\subset$ 平面 $ACC_1A_1$，$A_1H\perp CC_1$，由平面与平面垂直的性质定理，$A_1H\perp$ 平面 $BCC_1B_1$，故 $d=A_1H$．
+
+\centerfigure{\FigPrismTri}{$d=A_1H$ 为 $\mathrm{Rt}\triangle A_1CC_1$ 斜边上的高}
+
+在 $\mathrm{Rt}\triangle A_1CC_1$ 中，由勾股定理，$A_1C^2+A_1C_1^2=CC_1^2=16$，即 $A_1C^2+AC^2=16$．
+
+由三角形的面积公式，$\dfrac12A_1C\cdot A_1C_1=\dfrac12CC_1\cdot A_1H$，得
+$$
+d=\frac{A_1C\cdot AC}4 .
+$$
+
+由基本不等式，$A_1C\cdot AC\leq\dfrac{A_1C^2+AC^2}2=8$，所以 $d\leq2$．
+
+又 $8-A_1C\cdot AC=\dfrac{A_1C^2+AC^2}2-A_1C\cdot AC=\dfrac12\left(A_1C-AC\right)^2$，所以 $d=2$ 当且仅当 $A_1C=AC$．
+
+\result{因此 $d\leq2$，且 $d=2$ 的充要条件是 $A_1C=AC$．}
+
+\method{解法二（向量法）}由第（1）问的证明，$CA\perp CB$，$A_1C\perp CA$，$A_1C\perp CB$，直线 $CA$、$CB$、$CA_1$ 经过点 $C$ 且两两垂直．
+
+以 $C$ 为原点，$CA$、$CB$、$CA_1$ 为 $x$、$y$、$z$ 轴建立空间直角坐标系．
+
+设 $AC=a$，$A_1C=h$，$BC=b$，由勾股定理，$a^2+h^2=AA_1^2=16$．
+
+则 $A\left(a,0,0\right)$，$B\left(0,b,0\right)$，$A_1\left(0,0,h\right)$；由棱柱的侧棱平行且相等，$\overrightarrow{CC_1}=\overrightarrow{AA_1}=\left(-a,0,h\right)$．
+
+设平面 $BCC_1B_1$ 的法向量为 $\vec n=\left(x,y,z\right)$，由 $\vec n\cdot\overrightarrow{CB}=by=0$，$\vec n\cdot\overrightarrow{CC_1}=-ax+hz=0$，取 $\vec n=\left(h,0,a\right)$．
+
+由点到平面的距离公式与基本不等式，
+$$
+d=\frac{\left\lvert\overrightarrow{CA_1}\cdot\vec n\right\rvert}{\left\lvert\vec n\right\rvert}=\frac{ah}{\sqrt{h^2+a^2}}=\frac{ah}4\leq\frac{a^2+h^2}8=2 ,
+$$
+等号当且仅当 $a=h$，即 $A_1C=AC$ 时成立．
+
+\result{因此 $d\leq2$，且 $d=2$ 的充要条件是 $A_1C=AC$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一依据\mbox{结论~\ref{c10:perpsteps}（3）}将距离化为到交线的距离；解法二不作垂线，但须先证明三条坐标轴两两垂直．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS1-E05；类别：改编；精确路径：素材/外省模考/2024-北京市房山区一模.pdf；题号：T15；范围：保留正方体、棱长与 P 在对角线 AC1 内部的条件，仅取原结论①，填空判断改为存在性解答题并求 P 的位置，删去其余三个结论．
+\begin{example}[2024北京房山一模·T15][70mm][\FigCubeP]
+如图，在棱长为 $1$ 的正方体 $ABCD-A_1B_1C_1D_1$ 中，点 $P$ 在对角线 $AC_1$ 上，且不与 $A$、$C_1$ 重合．判断是否存在点 $P$，使平面 $A_1DP\perp$ 平面 $AA_1C_1$；若存在，求 $\dfrac{AP}{PC_1}$ 并证明，若不存在，说明理由．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$P$ 在 $AC_1$ 上待定，目标为面面垂直}{先由面面垂直的性质定理推出 $P$ 的位置（必要性），再由判定定理证明（充分性）（解法一）；或设 $\overrightarrow{AP}=\lambda\overrightarrow{AC_1}$，$\vec n_1\cdot\vec n_2=0$ 是等价条件，一次完成（解法二）．}
+
+\map{必要性：作 $DH\perp A_1P$\so$DH\perp$ 面 $AA_1C_1C$\so$H=O$（垂线唯一）\so$\frac{AP}{PC_1}=\frac{AO}{C_1A_1}=\frac12$}
+
+\map{充分性：\goal{面 $A_1DP\perp$ 面 $AA_1C_1C$}\from\need{$DO\subset$ 面 $A_1DP$\from$O\in A_1P$（$O=AC\cap BD$）\\$DO\perp$ 面 $AA_1C_1C$\from$BD\perp AC$，$BD\perp AA_1$}}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（几何法）}设 $AC$ 与 $BD$ 交于 $O$．
+
+正方形的对角线互相垂直，$BD\perp AC$；$AA_1\perp$ 平面 $ABCD$，故 $BD\perp AA_1$．
+
+因为 $BD\perp AC$，$BD\perp AA_1$，$AC$、$AA_1$ 是平面 $AA_1C_1C$ 内相交于 $A$ 的两条直线，由直线与平面垂直的判定定理，$BD\perp$ 平面 $AA_1C_1C$，即 $DO\perp$ 平面 $AA_1C_1C$．
+
+$A_1$、$P$ 在平面 $AA_1C_1C$ 内；平面 $AA_1C_1C$ 与平面 $ABCD$ 的交线为 $AC$，$D\notin AC$，由结论~\ref{c10:notin}，$D\notin$ 平面 $AA_1C_1C$，平面 $A_1DP$ 与平面 $AA_1C_1C$ 的交线为 $A_1P$．
+
+必要性：设平面 $A_1DP\perp$ 平面 $AA_1C_1C$，在平面 $A_1DP$ 内作 $DH\perp A_1P$，垂足为 $H$．
+
+因为平面 $A_1DP\perp$ 平面 $AA_1C_1C$，交线为 $A_1P$，$DH\subset$ 平面 $A_1DP$，$DH\perp A_1P$，由平面与平面垂直的性质定理，$DH\perp$ 平面 $AA_1C_1C$．
+
+过点 $D$ 垂直于平面 $AA_1C_1C$ 的直线唯一，故直线 $DH$ 即直线 $DO$，$H=O$，$O$ 在直线 $A_1P$ 上，$P$ 为 $A_1O$ 与 $AC_1$ 的交点．
+
+\centerfigure{\FigCubePSection}{对角面中 $\triangle PAO\backsim\triangle PC_1A_1$，$AP:PC_1=1:2$}
+
+矩形 $AA_1C_1C$ 中，$AO\parallel A_1C_1$，$AO=\dfrac12A_1C_1$，由两角对应相等，$\triangle PAO\backsim\triangle PC_1A_1$，所以 $\dfrac{AP}{PC_1}=\dfrac{AO}{C_1A_1}=\dfrac12$．
+
+充分性：$AC_1$ 上满足 $\dfrac{AP}{PC_1}=\dfrac12$ 的点唯一，即 $A_1O$ 与 $AC_1$ 的交点，此时 $O\in A_1P$，$DO\subset$ 平面 $A_1DP$．
+
+因为 $DO\perp$ 平面 $AA_1C_1C$，$DO\subset$ 平面 $A_1DP$，由平面与平面垂直的判定定理，平面 $A_1DP\perp$ 平面 $AA_1C_1C$．
+
+\result{所以存在点 $P$，$\dfrac{AP}{PC_1}=\dfrac12$．}
+
+\method{解法二（向量法）}正方体中 $DA$、$DC$、$DD_1$ 经过点 $D$ 且两两垂直，以 $D$ 为原点，$DA$、$DC$、$DD_1$ 为 $x$、$y$、$z$ 轴建立空间直角坐标系，则 $A\left(1,0,0\right)$，$C\left(0,1,0\right)$，$A_1\left(1,0,1\right)$，$C_1\left(0,1,1\right)$．
+
+设 $\overrightarrow{AP}=\lambda\overrightarrow{AC_1}$，$0<\lambda<1$，则 $P\left(1-\lambda,\lambda,\lambda\right)$．
+
+$\overrightarrow{DB}=\left(1,1,0\right)$ 与平面 $AA_1C_1C$ 内不共线的向量 $\overrightarrow{AA_1}=\left(0,0,1\right)$、$\overrightarrow{AC}=\left(-1,1,0\right)$ 的数量积都为 $0$，取平面 $AA_1C_1C$ 的法向量 $\vec n_1=\left(1,1,0\right)$．
+
+设平面 $A_1DP$ 的法向量为 $\vec n_2=\left(x,y,z\right)$，由 $\vec n_2\cdot\overrightarrow{DA_1}=x+z=0$，$\vec n_2\cdot\overrightarrow{DP}=\left(1-\lambda\right)x+\lambda y+\lambda z=0$，取 $\vec n_2=\left(\lambda,2\lambda-1,-\lambda\right)$．
+
+两个平面垂直当且仅当 $\vec n_1\cdot\vec n_2=3\lambda-1=0$，即 $\lambda=\dfrac13$，此时 $\dfrac{AP}{PC_1}=\dfrac12$．
+
+\result{所以存在点 $P$，$\dfrac{AP}{PC_1}=\dfrac12$．}
+\end{solution}
+
+\begin{remark}
+解法一由垂线的唯一性定出垂足 $O$，充分性须另证；解法二的条件 $\vec n_1\cdot\vec n_2=0$ 是等价条件，必要性与充分性同时完成．
+\end{remark}
+
+\section{三垂线定理}
+
+设 $PO\perp\alpha$，垂足为 $O$，$A\in\alpha$，$A\neq O$，则直线 $PA$ 称为平面 $\alpha$ 的\term{斜线}，直线 $OA$ 称为斜线 $PA$ 在 $\alpha$ 内的\term{射影}．
+
+\begin{conclusion}[三垂线定理及其逆定理]\label{c10:three}
+\begin{points}
+\item 三垂线定理：若 $a\subset\alpha$，$a\perp OA$，则 $a\perp PA$；
+\item 三垂线定理的逆定理：若 $a\subset\alpha$，$a\perp PA$，则 $a\perp OA$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigThreePerp}{$a\subset\alpha$ 时，$a\perp OA$ 当且仅当 $a\perp PA$}
+
+\begin{derivation}
+$a\subset\alpha$，$PO\perp\alpha$，由直线与平面垂直的定义，$PO\perp a$．
+
+若 $a\perp OA$，$PO$、$OA$ 是平面 $PAO$ 内相交于 $O$ 的两条直线，由直线与平面垂直的判定定理，$a\perp$ 平面 $PAO$，从而 $a\perp PA$．
+
+逆定理以相交于 $P$ 的 $PO$、$PA$ 代替 $PO$、$OA$，推导相同．
+\end{derivation}
+
+\begin{explanation}
+三垂线定理及其逆定理将平面内直线与斜线的垂直化为与射影的垂直，空间问题化为平面问题．
+
+使用时先确定平面的垂线 $PO$（已知或由面面垂直得到），再写出斜线的射影．
+
+正方体中体对角线的垂直关系都由三垂线定理得到：$A_1C$ 在底面内的射影为 $AC$，在侧面 $BCC_1B_1$ 内的射影为 $B_1C$，故 $A_1C\perp BD$，$A_1C\perp C_1B$，$A_1C\perp$ 平面 $C_1BD$（2022杨浦一模·T15）．
+
+动点在平面 $\alpha$ 内时，由三垂线定理将垂直条件化为 $\alpha$ 内的条件，结果与高无关：$PA\perp$ 底面时，$PQ\perp QD$ 当且仅当 $Q$ 在以 $AD$ 为直径的圆上．
+\end{explanation}
+
+\begin{attention}
+两个定理都要求 $a\subset\alpha$；平面外的直线与射影垂直，不能推出与斜线垂直．
+\end{attention}
+
+\importance{3}
+% 题源ID：L10-MMS1-E06；类别：原题；精确路径：素材/2022一模/132-2022ׁמֶײׂ»ִ£.pdf（2022届杨浦区一模）；题号：T15；范围：保留原题与四个选项．
+\begin{example}[2022杨浦一模·T15][36mm][\FigCubeMN]
+如图，在正方体 $ABCD-A_1B_1C_1D_1$ 中，点 $M$、$N$ 分别在棱 $AA_1$、$CC_1$ 上，则“直线 $MN\perp$ 直线 $C_1B$”是“直线 $MN\perp$ 平面 $C_1BD$”的\choice{$\mathrm C$}
+\begin{choices}(2)
+\task 充分非必要条件
+\task 必要非充分条件
+\task 充要条件
+\task 非充分非必要条件
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 必要性由线面垂直的定义得到；问题在充分性：$M$、$N$ 在两条棱上各自变动，$MN\perp C_1B$ 是一个条件，$MN\perp$ 平面 $C_1BD$ 须两个条件．
+\xtry 设 $MN\perp C_1B$，再证 $MN\perp BD$，由判定定理得线面垂直．
+\xstuck 对一般位置的 $M$、$N$，条件 $MN\perp C_1B$ 不涉及 $BD$，$MN$ 与 $BD$ 的关系无从推出．
+\xturn 两个参数满足一个方程，棱上的范围可能只留下一组解：先由 $MN\perp C_1B$ 定出 $M$、$N$．将 $MN$ 投影到面 $BCC_1B_1$ 后用三垂线定理的逆定理（解法一），或设 $AM=m$，$CN=n$ 建系（解法二）．
+\xpath \map{$MN\perp C_1B$\so$m-n=1$\so$m=1$，$n=0$（$0\leq m,n\leq1$）\so$MN$ 即 $A_1C$}
+\xcheck 由三垂线定理，$A_1C\perp BD$，$A_1C\perp C_1B$，故 $A_1C\perp$ 平面 $C_1BD$，充分性成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（几何法）}必要性：$C_1B\subset$ 平面 $C_1BD$，故 $MN\perp$ 平面 $C_1BD$ 时 $MN\perp C_1B$．
+
+充分性：设棱长为 $1$．
+
+在棱 $BB_1$ 上取点 $M'$，使 $\overrightarrow{BM'}=\overrightarrow{AM}$，则 $\overrightarrow{MM'}=\overrightarrow{AB}$，$MM'\parallel AB$．
+
+因为 $AB\perp BC$，$AB\perp BB_1$，$BC$、$BB_1$ 是平面 $BCC_1B_1$ 内相交于 $B$ 的两条直线，由直线与平面垂直的判定定理，$AB\perp$ 平面 $BCC_1B_1$；$MM'\parallel AB$，由直线与平面垂直的性质定理，$MM'\perp$ 平面 $BCC_1B_1$，$M'N$ 是斜线 $MN$ 在平面 $BCC_1B_1$ 内的射影．
+
+设 $MN\perp C_1B$．
+
+因为 $C_1B\subset$ 平面 $BCC_1B_1$，$C_1B\perp MN$，由三垂线定理的逆定理，$C_1B\perp M'N$．
+
+正方形 $BCC_1B_1$ 中 $B_1C\perp C_1B$，平面内垂直于同一条直线的两条直线平行，故 $M'N\parallel B_1C$ 或二者重合．
+
+记 $BM'=m$，$CN=n$（$0\leq m\leq1$，$0\leq n\leq1$），$\vec e$ 为 $\overrightarrow{BB_1}$ 方向的单位向量，则
+$$
+\overrightarrow{M'N}=\overrightarrow{M'B_1}+\overrightarrow{B_1C}+\overrightarrow{CN}=\overrightarrow{B_1C}+\left(1-m+n\right)\vec e .
+$$
+
+$\overrightarrow{B_1C}$ 与 $\vec e$ 不共线，由 $\overrightarrow{M'N}\parallel\overrightarrow{B_1C}$ 及平面向量基本定理，$1-m+n=0$；结合 $0\leq m\leq1$，$0\leq n\leq1$，得 $m=1$，$n=0$，即 $M=A_1$，$N=C$，$MN$ 为 $A_1C$．
+
+\centerfigure{\FigSquareMN}{端点在 $BB_1$、$CC_1$ 上且平行于 $B_1C$ 的线段只有 $B_1C$}
+
+因为 $A_1A\perp$ 平面 $ABCD$，$A_1C$ 在平面 $ABCD$ 内的射影为 $AC$，$BD\subset$ 平面 $ABCD$，$BD\perp AC$，由三垂线定理，$A_1C\perp BD$．
+
+因为 $A_1B_1\perp$ 平面 $BCC_1B_1$，$A_1C$ 在该平面内的射影为 $B_1C$，$C_1B\subset$ 平面 $BCC_1B_1$，$C_1B\perp B_1C$，由三垂线定理，$A_1C\perp C_1B$．
+
+因为 $A_1C\perp BD$，$A_1C\perp C_1B$，$BD$、$C_1B$ 是平面 $C_1BD$ 内相交于 $B$ 的两条直线，由直线与平面垂直的判定定理，$A_1C\perp$ 平面 $C_1BD$，即 $MN\perp$ 平面 $C_1BD$．
+
+\result{所以为充要条件，选 $\mathrm C$．}
+
+\method{解法二（向量法）}正方体中 $DA$、$DC$、$DD_1$ 经过点 $D$ 且两两垂直，以 $D$ 为原点，$DA$、$DC$、$DD_1$ 为 $x$、$y$、$z$ 轴建立空间直角坐标系．
+
+设棱长为 $1$，$AM=m$，$CN=n$（$0\leq m\leq1$，$0\leq n\leq1$），则 $M\left(1,0,m\right)$，$N\left(0,1,n\right)$，$B\left(1,1,0\right)$，$C_1\left(0,1,1\right)$，
+$$
+\overrightarrow{MN}=\left(-1,1,n-m\right),\qquad\overrightarrow{C_1B}=\left(1,0,-1\right),\qquad\overrightarrow{MN}\cdot\overrightarrow{C_1B}=m-n-1 .
+$$
+
+$MN\perp C_1B$ 当且仅当 $m-n=1$，结合范围，当且仅当 $m=1$，$n=0$．
+
+$\vec n=\left(-1,1,-1\right)$ 与平面 $C_1BD$ 内不共线的向量 $\overrightarrow{DB}=\left(1,1,0\right)$、$\overrightarrow{DC_1}=\left(0,1,1\right)$ 的数量积都为 $0$，是平面 $C_1BD$ 的法向量．
+
+$MN\perp$ 平面 $C_1BD$ 当且仅当 $\overrightarrow{MN}\parallel\vec n$，即 $n-m=-1$，也当且仅当 $m=1$，$n=0$．
+
+两个条件都等价于 $M=A_1$，$N=C$．
+
+\result{所以为充要条件，选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+解法二将两个条件化为同一个方程 $m-n=1$，棱上的参数范围使方程只有一组解，范围不能省略．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS1-E07；类别：原创；精确路径：—；题号：—；范围：由线线垂直 PQ⊥QD 反求矩形边长 a 的取值范围并确定点 Q 的个数，以三垂线定理及其逆定理化为底面内的垂直．
+\begin{example}[][72mm][\FigRectPyrQ]
+如图，在四棱锥 $P-ABCD$ 中，$PA\perp$ 平面 $ABCD$，底面 $ABCD$ 是矩形，$AD=2$，$AB=a$．求使棱 $BC$ 上存在点 $Q$ 满足 $PQ\perp QD$ 的 $a$ 的取值范围，并求满足条件的点 $Q$ 的个数．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$PA\perp$ 底面，$Q$、$D$ 都在底面内}{由三垂线定理及其逆定理，$PQ\perp QD\iff AQ\perp QD$，化为矩形内的问题，与 $PA$ 的长无关；设 $BQ=x$，由勾股定理列方程．}
+
+\map{$x^2-2x+a^2=0$（$0\leq x\leq2$）\so\casesplit{判别式的符号}{\when{$a>1$}{无解，$Q$ 不存在}\\\when{$a=1$}{$x=1$，一个点}\\\when{$0<a<1$}{$x=1\pm\sqrt{1-a^2}$，两个点}}}
+\end{thinkmap}
+
+\begin{solution}
+设 $Q$ 为棱 $BC$ 上一点，则 $Q\neq A$，$Q\neq D$．
+
+$PA\perp$ 平面 $ABCD$，$AQ$ 是斜线 $PQ$ 在平面 $ABCD$ 内的射影，$QD\subset$ 平面 $ABCD$，由三垂线定理及其逆定理，$PQ\perp QD$ 当且仅当 $AQ\perp QD$．
+
+设 $BQ=x$，$0\leq x\leq2$，则 $QC=2-x$．
+
+矩形中 $\angle ABQ=\angle DCQ=90^\circ$，由勾股定理，$AQ^2=a^2+x^2$，$QD^2=a^2+\left(2-x\right)^2$．
+
+$Q\notin AD$，由勾股定理及其逆定理，$AQ\perp QD$ 当且仅当 $AQ^2+QD^2=AD^2$，即
+$$
+x^2-2x+a^2=0 .
+$$
+
+\centerfigure{\FigRectCircle}{$AQ\perp QD$ 当且仅当 $Q$ 在以 $AD$ 为直径的圆上}
+
+此方程的判别式 $\Delta=4\left(1-a^2\right)$，按 $a$ 与 $1$ 的大小关系分类：
+\begin{branches}
+\item[$a>1$ 时：]$\Delta<0$，方程无实数解，满足条件的点 $Q$ 不存在．
+\item[$a=1$ 时：]方程只有解 $x=1$，满足条件的点 $Q$ 只有一个，为 $BC$ 的中点．
+\item[$0<a<1$ 时：]$0<\sqrt{1-a^2}<1$，两个解 $x=1\pm\sqrt{1-a^2}$ 都在 $\left(0,2\right)$ 内，满足条件的点 $Q$ 有两个．
+\end{branches}
+
+\result{因此 $a$ 的取值范围是 $\left(0,1\right]$；$0<a<1$ 时满足条件的点 $Q$ 有两个，$a=1$ 时有一个．}
+\end{solution}
+
+\begin{remark}
+结论与 $PA$ 的长无关．
+
+$AQ\perp QD$ 当且仅当 $Q$ 在以 $AD$ 为直径的圆上，圆心到直线 $BC$ 的距离为 $a$，半径为 $1$，公共点的个数由 $a$ 与 $1$ 的大小关系决定．
+\end{remark}
+
+\section{空间向量与基底}
+
+\begin{conclusion}[位置关系的向量表示]\label{c10:vec}
+与直线 $l$ 平行的非零向量称为 $l$ 的\term{方向向量}，与平面 $\alpha$ 垂直的非零向量称为 $\alpha$ 的\term{法向量}．设直线 $l$、$l_1$、$l_2$ 的方向向量为 $\vec u$、$\vec u_1$、$\vec u_2$，平面 $\alpha$、$\beta$ 的法向量为 $\vec n$、$\vec n_1$、$\vec n_2$．
+\begin{points}
+\item $l_1\parallel l_2$ 或重合 $\iff\vec u_1\parallel\vec u_2$；$l_1\perp l_2\iff\vec u_1\cdot\vec u_2=0$；
+\item $l\parallel\alpha$ 或 $l\subset\alpha\iff\vec u\cdot\vec n=0$；$l\perp\alpha\iff\vec u\parallel\vec n$；
+\item $\alpha\parallel\beta$ 或重合 $\iff\vec n_1\parallel\vec n_2$；$\alpha\perp\beta\iff\vec n_1\cdot\vec n_2=0$；
+\item 若 $\vec a$、$\vec b$ 是 $\alpha$ 内两个不共线的向量，非零向量 $\vec n$ 满足 $\vec n\cdot\vec a=\vec n\cdot\vec b=0$，则 $\vec n$ 是 $\alpha$ 的法向量；点 $P$ 到平面 $\alpha$ 的距离 $d=\dfrac{\left\lvert\overrightarrow{AP}\cdot\vec n\right\rvert}{\left\lvert\vec n\right\rvert}$（$A\in\alpha$）．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[建系与基底]\label{c10:axes}
+\begin{points}
+\item 建立空间直角坐标系：找到经过同一点且两两垂直的三条直线，并由题设证明两两垂直；
+\item 不能证明两两垂直时，取不共面的向量 $\vec a$、$\vec b$、$\vec c$ 作\term{基底}，由已知的长度、夹角与垂直关系写出基底向量的数量积，按数量积的运算律计算；
+\item 点 $P$ 在线段 $AB$ 上时设 $\overrightarrow{AP}=\lambda\overrightarrow{AB}$，$\lambda\in\left[0,1\right]$，由目标关系求 $\lambda$（必要性），再检验 $\lambda$ 的范围并证明目标关系成立（充分性）．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c10:vec}（4）}：$\vec n$ 与 $\alpha$ 内两条相交直线的方向向量垂直，由直线与平面垂直的判定定理，$\vec n$ 所在直线垂直于 $\alpha$．
+
+距离公式：作 $PO\perp\alpha$，垂足为 $O$，$\overrightarrow{AP}$ 在 $\vec n$ 方向上的投影的长度即 $PO$．
+
+由空间向量基本定理，任一向量可唯一表示为 $x\vec a+y\vec b+z\vec c$．
+\end{derivation}
+
+\begin{explanation}
+建系时，第三条轴常取底面的垂线（已知，或由平面与平面垂直的性质定理得到，或过一点作已知垂线的平行线），它垂直于底面内过垂足的每条直线；底面内的两条垂直直线来自正方形、矩形的邻边，菱形的对角线，直角三角形的直角边，等腰三角形的底边与底边上的中线．
+
+坐标轴之间的垂直关系须由题设证明，不能依据图形的外观认定（2021全国甲卷·T19 未给出 $AB\perp BC$，须先由 $BF\perp A_1B_1$ 推出）；斜棱柱的侧棱不垂直于底面，不能作坐标轴．
+
+找不到两两垂直的三条直线（一般四面体、斜棱柱）时取基底：选共点的三条棱为基底向量，写出它们的长度与两两的数量积即可计算；结论只涉及垂直与长度关系时，基底法的计算比建系短（四面体对棱垂直的充要条件 $AB^2+CD^2=AC^2+BD^2$）．
+\end{explanation}
+
+\begin{attention}
+$\vec u\cdot\vec n=0$ 还包含 $l\subset\alpha$ 的情形，证明 $l\parallel\alpha$ 须验证 $l$ 上一点不在 $\alpha$ 内．
+
+动点含参数 $\lambda$ 时，计算中 $\lambda$ 消去说明结论对线段上每个点成立；$\lambda$ 取端点值时直线或平面可能不存在（2024金山一模·T15 的选项 B 须补明 $E$、$F$ 异于 $B$）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L10-MMS1-E08；类别：改编；精确路径：https://www.fx361.com/page/2021/1110/9279019.shtml（2021年普通高等学校招生全国统一考试（甲卷）理科数学）；题号：T19（1）；范围：正方形侧面由 AA1B1B 改为 BCC1B1，AB 由 2 改为 1，增设证明 AB⊥BC 的第（1）问，原第（1）问“BF⊥DE”改为对棱 A1B1 上任意点 D 成立的第（2）问，删去原第（2）问的二面角．
+\begin{example}[2021全国甲卷理·T19（1）][90mm][\FigPrismBF]
+如图，在直三棱柱 $ABC-A_1B_1C_1$ 中，侧面 $BCC_1B_1$ 为正方形，$AB=1$，$BC=2$，$E$、$F$ 分别为 $AC$、$CC_1$ 的中点，$D$ 为棱 $A_1B_1$ 上的点，且 $BF\perp A_1B_1$．
+\begin{parts}
+\item 证明：$AB\perp BC$；
+\item 证明：对棱 $A_1B_1$ 上的任意点 $D$，都有 $BF\perp DE$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）\goal{要证 $AB\perp BC$}\from\paths{\ok{证 $AB\perp$ 面 $BCC_1B_1$}\\\no{勾股定理的逆定理}{$AC$ 的长未知}\\\no{建系}{须先有此垂直}}}
+
+\map{\goal{$AB\perp$ 面 $BCC_1B_1$}\from\need{$AB\perp BB_1$（直棱柱）\\$AB\perp BF$\from$BF\perp A_1B_1$，$A_1B_1\parallel AB$}}
+
+\cue{（2）特征：$D$ 在棱 $A_1B_1$ 上任意变动，结论对每个 $D$ 成立}{由（1）建系，设 $D\left(\lambda,0,2\right)$，$\overrightarrow{BF}\cdot\overrightarrow{DE}$ 与 $\lambda$ 无关（解法一）；或找含全部直线 $DE$ 的定平面，证 $BF$ 垂直于它（解法二）．}
+
+\map{\goal{定平面 $A_1B_1GE$}\from\need{$A_1B_1GE$ 共面\from$EG\parallel AB\parallel A_1B_1$（$G$ 为 $BC$ 的中点）\\[3pt]$BF\perp A_1B_1$（已知）\\[3pt]$BF\perp B_1G$\from$\triangle B_1BG\cong\triangle BCF$}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 直三棱柱中 $BB_1\perp$ 平面 $ABC$，故 $BB_1\perp AB$．
+
+$A_1B_1\parallel AB$，$BF\perp A_1B_1$，由等角定理，$BF\perp AB$．
+
+因为 $AB\perp BB_1$，$AB\perp BF$，$BB_1$、$BF$ 是平面 $BCC_1B_1$ 内相交于 $B$ 的两条直线，由直线与平面垂直的判定定理，$AB\perp$ 平面 $BCC_1B_1$．
+
+\result{$BC\subset$ 平面 $BCC_1B_1$，所以 $AB\perp BC$．}
+\item \method{解法一（向量法）}由（1）及 $BB_1\perp$ 平面 $ABC$，直线 $BA$、$BC$、$BB_1$ 经过点 $B$ 且两两垂直．
+
+以 $B$ 为原点，$BA$、$BC$、$BB_1$ 为 $x$、$y$、$z$ 轴建立空间直角坐标系，则 $E\left(\dfrac12,1,0\right)$，$F\left(0,2,1\right)$．
+
+设 $D\left(\lambda,0,2\right)$，$0\leq\lambda\leq1$，则 $\overrightarrow{BF}=\left(0,2,1\right)$，$\overrightarrow{DE}=\left(\dfrac12-\lambda,1,-2\right)$，
+$$
+\overrightarrow{BF}\cdot\overrightarrow{DE}=0+2-2=0 ,
+$$
+\result{所以对棱 $A_1B_1$ 上的任意点 $D$，都有 $BF\perp DE$．}
+
+\method{解法二（几何法）}取 $BC$ 的中点 $G$，连接 $EG$、$B_1G$．
+
+由三角形中位线定理，$EG\parallel AB$；又 $AB\parallel A_1B_1$，由基本事实 4，$EG\parallel A_1B_1$，$A_1$、$B_1$、$G$、$E$ 四点共面．
+
+正方形 $BCC_1B_1$ 中，$BB_1=BC$，$BG=CF=1$，$\angle B_1BG=\angle BCF=90^\circ$，由两边及其夹角对应相等，$\triangle B_1BG\cong\triangle BCF$，$\angle BB_1G=\angle CBF$．
+
+设 $B_1G$ 与 $BF$ 交于 $K$，则 $\angle BB_1K+\angle B_1BK=\angle CBF+\angle B_1BF=90^\circ$，$\angle BKB_1=90^\circ$，即 $B_1G\perp BF$．
+
+\centerfigure{\FigSquareBF}{侧面内 $\triangle B_1BG\cong\triangle BCF$，$B_1G\perp BF$}
+
+因为 $BF\perp A_1B_1$，$BF\perp B_1G$，$A_1B_1$、$B_1G$ 是平面 $A_1B_1GE$ 内相交于 $B_1$ 的两条直线，由直线与平面垂直的判定定理，$BF\perp$ 平面 $A_1B_1GE$．
+
+\result{$DE\subset$ 平面 $A_1B_1GE$，所以 $BF\perp DE$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+题设未给出 $AB\perp BC$，建立空间直角坐标系前须由 $BF\perp A_1B_1$ 推出．
+
+解法一的计算中 $\lambda$ 消失，说明结论对每个 $D$ 成立；解法二表明 $DE$ 随 $D$ 变化而始终在固定平面 $A_1B_1GE$ 内，$BF$ 垂直于该平面．
+\end{remark}
+
+\importance{1}
+% 题源ID：L10-MMS1-E09；类别：原创；精确路径：—；题号：—；范围：四面体中“一组对棱垂直”与“两组对棱的平方和相等”的充要关系（第（1）问），由此证明两组对棱垂直则第三组对棱垂直（第（2）问），以非正交基底证明．
+\begin{example}[][80mm][\FigTetraOrtho]
+如图，已知四面体 $ABCD$．
+\begin{parts}
+\item 证明：$AD\perp BC$ 的充要条件是 $AB^2+CD^2=AC^2+BD^2$；
+\item 若 $AB\perp CD$，$AC\perp BD$，证明：$AD\perp BC$，且 $AB^2+CD^2=AC^2+BD^2=AD^2+BC^2$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（1）特征：没有经过同一点且两两垂直的三条直线，所求关系涉及棱长的平方}{以 $\overrightarrow{AB}$、$\overrightarrow{AC}$、$\overrightarrow{AD}$ 为基底，各棱长的平方与 $\overrightarrow{AD}\cdot\overrightarrow{CB}$ 都写成基底向量的数量积．}
+
+\cue{（2）特征：第（1）问的充要条件对顶点的任意记法成立}{交换记号，将两组对棱的垂直分别化为平方和的等式，再比较．}
+
+\map{（2）\goal{判断 $AD\perp BC$}\from\paths{\ok{第（1）问的充要条件：证 $AB^2+CD^2=AC^2+BD^2$}\\\no{建系}{没有两两垂直的三条棱}\\\no{三垂线定理}{须另证射影为 $\triangle BCD$ 的垂心}}}
+
+\map{\goal{$AB^2+CD^2=AC^2+BD^2$}\from\need{$AD^2+BC^2=AC^2+BD^2$\from$AB\perp CD$（（1），交换 $B$、$D$）\\$AB^2+CD^2=AD^2+BC^2$\from$AC\perp BD$（（1），交换 $C$、$D$）}}
+\end{thinkmap}
+
+\begin{solution}
+四面体的四个顶点不共面，$\vec a=\overrightarrow{AB}$，$\vec b=\overrightarrow{AC}$，$\vec c=\overrightarrow{AD}$ 不共面，以它们为基底，则 $\overrightarrow{CD}=\vec c-\vec b$，$\overrightarrow{BD}=\vec c-\vec a$，$\overrightarrow{CB}=\vec a-\vec b$．
+\begin{parts}
+\item 由数量积的运算律，
+$$
+\left(AB^2+CD^2\right)-\left(AC^2+BD^2\right)=\left\lvert\vec a\right\rvert^2+\left\lvert\vec c-\vec b\right\rvert^2-\left\lvert\vec b\right\rvert^2-\left\lvert\vec c-\vec a\right\rvert^2=2\vec c\cdot\left(\vec a-\vec b\right)=2\overrightarrow{AD}\cdot\overrightarrow{CB} .
+$$
+
+\result{$\overrightarrow{AD}$、$\overrightarrow{CB}$ 都是非零向量，$AD\perp BC$ 当且仅当 $\overrightarrow{AD}\cdot\overrightarrow{CB}=0$，当且仅当 $AB^2+CD^2=AC^2+BD^2$．}
+\item （1）的结论对四面体顶点的任意记法成立．
+
+交换 $B$、$D$ 的记号，由（1），$AB\perp CD$ 的充要条件是 $AD^2+BC^2=AC^2+BD^2$；交换 $C$、$D$ 的记号，由（1），$AC\perp BD$ 的充要条件是 $AB^2+CD^2=AD^2+BC^2$．
+
+\result{由已知，两个等式都成立，故 $AB^2+CD^2=AC^2+BD^2=AD^2+BC^2$，再由（1），$AD\perp BC$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+非正交基底下，$AB\perp CD$、$AC\perp BD$ 分别给出 $\vec a\cdot\vec c=\vec a\cdot\vec b$，$\vec b\cdot\vec c=\vec a\cdot\vec b$，于是 $\overrightarrow{AD}\cdot\overrightarrow{CB}=\vec c\cdot\vec a-\vec c\cdot\vec b=0$．
+
+几何意义：$A$ 在平面 $BCD$ 内的射影为 $\triangle BCD$ 的垂心（射影与顶点重合时另行讨论），由三垂线定理得 $AD\perp BC$．
+\end{remark}
+
+\section{翻折问题}
+
+\begin{conclusion}[翻折中的不变量]\label{c10:fold}
+\begin{points}
+\item 将平面图形沿直线 $l$ 翻折，$l$ 同侧的部分翻折前后全等：其中线段的长度、角的大小、与 $l$ 的垂直关系以及点在 $l$ 上的垂足都不变；
+\item 分处 $l$ 两侧的两点间的距离随翻折位置变化；
+\item $\triangle ABD$ 沿 $BD$ 翻折得到的点 $P$ 满足 $PB=AB$，$PD=AD$；反之，满足这两个等式且不在原平面内的点都是翻折所能到达的位置．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+判断翻折中某个位置关系能否成立：假设成立，由判定定理推出新的垂直关系、长度或垂足位置，再与不变量比较；出现矛盾则不能成立．
+
+判定可以成立时，由必要性求出的长度构造满足全部距离条件的点，再由\mbox{结论~\ref{c10:fold}（3）}说明它是翻折所能到达的位置．
+
+翻折中 $P$ 的位置由射影确定：设 $AE\perp BD$ 于 $E$，则 $BD\perp$ 平面 $PAE$，$P$ 在平面 $BCD$ 内的射影落在直线 $AE$ 上；“$PD\perp BC$”一类条件由三垂线定理化为射影与 $BC$ 的位置关系，再看射影能否落在所需位置（2012浙江卷·T10 中 $AB>BC$ 时 $PD\perp BC$ 可以成立，$PB\perp CD$ 不能成立）．
+\end{explanation}
+
+\begin{attention}
+存在性不能由“未推出矛盾”得到，须构造位置并验证 $PB=AB$、$PD=AD$ 与 $P$ 不在原平面内．
+\end{attention}
+
+\importance{3}
+% 题源ID：L10-MMS1-E10；类别：改编；精确路径：https://gaokaohub.com/paper/2012-zhejiang-li-math.html（2012年浙江卷理科数学）；题号：T10；范围：矩形边长由 AB=1、BC=√2 改为 AB=2、BC=1，翻折后的点记为 P；选择题的三项判断改为两问证明：PC 与 BD 不垂直；PD⊥BC 可以成立（求 PC 并构造翻折位置）；PB⊥CD 不能成立．
+\begin{example}[2012浙江卷理·T10][96mm][\FigFoldRect]
+如图，矩形 $ABCD$ 中，$AB=2$，$BC=1$．将 $\triangle ABD$ 沿对角线 $BD$ 折起到 $\triangle PBD$ 的位置，使 $P\notin$ 平面 $BCD$．
+\begin{parts}
+\item 证明：直线 $PC$ 与 $BD$ 不垂直；
+\item 判断是否存在点 $P$ 使 $PD\perp BC$，是否存在点 $P$ 使 $PB\perp CD$；对存在的情形求 $PC$ 的长，并证明该位置满足要求．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （1）$P$ 随翻折变化，要证对每个位置 $PC$ 与 $BD$ 都不垂直；否定形式的结论宜用反证法．
+\xtry 设 $PC\perp BD$，在 $\triangle PBC$、$\triangle PCD$ 中由长度找矛盾．
+\xstuck $PC$ 的长随翻折变化，两个三角形的边长不能确定，得不到矛盾．
+\xturn 寻找翻折中的不变量：$P$、$C$ 在 $BD$ 上的垂足 $E$、$F$ 位置固定；$PC\perp BD$ 与 $PE\perp BD$ 合起来得 $BD\perp$ 平面 $PEC$．
+\xpath \map{$PC\perp BD$\so$BD\perp$ 面 $PEC$\so$BD\perp EC$\so$E=F$，与 $BE=\frac4{\sqrt5}\neq BF=\frac1{\sqrt5}$ 矛盾}
+\xcheck 向量法同样得 $\overrightarrow{PC}\cdot\overrightarrow{BD}=\overrightarrow{EF}\cdot\overrightarrow{BD}=-3\neq0$（解法二）．
+\end{explore}
+
+\map{（2）\goal{判断存在性}\from\paths{\ok{设成立，推出必要条件；可行时构造位置并验证 $PB=AB$、$PD=AD$}\\\no{由未推出矛盾断定存在}{不能保证翻折能到达该位置}}}
+
+\map{必要：$PD\perp BC$\so$PD\perp$ 面 $PBC$（$PD\perp PB$）\so$PD\perp PC$\so$PC=\sqrt3$；充分：构造 $P_0$ 并验证}
+
+\map{$PB\perp CD$\so$PB\perp$ 面 $PCD$（$PB\perp PD$）\so$PB\perp PC$\so{}斜边 $BC<PB$，矛盾}
+\end{thinkmap}
+
+\begin{solution}
+翻折前后 $\triangle PBD\cong\triangle ABD$，故 $PB=AB=2$，$PD=AD=1$，$\angle BPD=\angle BAD=90^\circ$；由勾股定理，$BD=\sqrt5$．
+\begin{parts}
+\item \method{解法一（反证法）}在 $\triangle PBD$ 内作 $PE\perp BD$，垂足为 $E$，则 $BE=PB\cos\angle PBD=AB\cos\angle ABD=\dfrac{AB^2}{BD}=\dfrac4{\sqrt5}$．
+
+在平面 $BCD$ 内作 $CF\perp BD$，垂足为 $F$，则 $BF=BC\cos\angle CBD=\dfrac{BC^2}{BD}=\dfrac1{\sqrt5}$，$E$、$F$ 是线段 $BD$ 上的不同点．
+
+假设 $PC\perp BD$．
+
+$P\notin$ 平面 $BCD$，$P$、$E$、$C$ 不共线，$PE$、$PC$ 是平面 $PEC$ 内相交于 $P$ 的两条直线；又 $BD\perp PE$，由直线与平面垂直的判定定理，$BD\perp$ 平面 $PEC$，从而 $BD\perp EC$．
+
+\centerfigure{\FigFoldFeet}{翻折前 $A$、$C$ 在 $BD$ 上的垂足 $E$、$F$ 不重合}
+
+在平面 $BCD$ 内，过点 $C$ 与 $BD$ 垂直的直线只有 $CF$，故 $E=F$，矛盾．\result{所以直线 $PC$ 与 $BD$ 不垂直．}
+
+\method{解法二（向量法）}由 $PE\perp BD$，$CF\perp BD$，
+$$
+\overrightarrow{PC}\cdot\overrightarrow{BD}=\left(\overrightarrow{PE}+\overrightarrow{EF}+\overrightarrow{FC}\right)\cdot\overrightarrow{BD}=\overrightarrow{EF}\cdot\overrightarrow{BD} .
+$$
+$\overrightarrow{EF}$ 与 $\overrightarrow{BD}$ 共线反向，$\left\lvert\overrightarrow{EF}\right\rvert=\dfrac4{\sqrt5}-\dfrac1{\sqrt5}=\dfrac3{\sqrt5}$，故 $\overrightarrow{PC}\cdot\overrightarrow{BD}=-\dfrac3{\sqrt5}\cdot\sqrt5=-3\neq0$．
+
+\result{所以直线 $PC$ 与 $BD$ 不垂直．}
+\item 存在点 $P$ 使 $PD\perp BC$．
+
+若 $PD\perp BC$，又 $PD\perp PB$，$PB$、$BC$ 是平面 $PBC$ 内相交于 $B$ 的两条直线，由直线与平面垂直的判定定理，$PD\perp$ 平面 $PBC$，从而 $PD\perp PC$，由勾股定理，$PC=\sqrt{CD^2-PD^2}=\sqrt3$．
+
+构造此位置：过点 $C$ 作平面 $BCD$ 的垂线 $l$，$l$ 与 $CD$ 确定平面 $\gamma$，由平面与平面垂直的判定定理，$\gamma\perp$ 平面 $BCD$，交线为 $CD$．
+
+$BC\subset$ 平面 $BCD$，$BC\perp CD$，由平面与平面垂直的性质定理，$BC\perp\gamma$．
+
+$1+\sqrt3>2$，以 $1$、$\sqrt3$、$2$ 为边长的三角形存在，在 $\gamma$ 内取点 $P_0\notin CD$，使 $P_0D=1$，$P_0C=\sqrt3$，则 $P_0\notin$ 平面 $BCD$．
+
+由 $BC\perp\gamma$，$BC\perp P_0C$，$BC\perp P_0D$；由勾股定理，$P_0B=\sqrt{BC^2+P_0C^2}=2$．
+
+于是 $P_0B=AB$，$P_0D=AD$，由\mbox{结论~\ref{c10:fold}（3）}，$P_0$ 是翻折所能到达的位置，且 $P_0D\perp BC$，此时 $PC=\sqrt3$．
+
+不存在点 $P$ 使 $PB\perp CD$．
+
+若 $PB\perp CD$，又 $PB\perp PD$，$PD$、$CD$ 是平面 $PCD$ 内相交于 $D$ 的两条直线，由直线与平面垂直的判定定理，$PB\perp$ 平面 $PCD$，从而 $PB\perp PC$．
+
+在 $\mathrm{Rt}\triangle PBC$ 中，斜边 $BC=1$ 小于直角边 $PB=2$，矛盾．
+
+\result{所以存在点 $P$ 使 $PD\perp BC$，此时 $PC=\sqrt3$；不存在点 $P$ 使 $PB\perp CD$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+存在性须构造位置并验证 $P_0B=AB$、$P_0D=AD$，必要性求出的 $PC=\sqrt3$ 给出构造的数据．
+
+一般地，$PD\perp BC$ 可以成立当且仅当 $AB>BC$，$PB\perp CD$ 可以成立当且仅当 $AB<BC$．
+\end{remark}
+
+\section{综合运用}
+
+\importance{2}
+% 题源ID：L10-MMS1-E11；类别：规范化整理；精确路径：素材/2024一模/163-2024金山一模.pdf；题号：T15；范围：保留原题与四个选项，选项 B 补明“E、F 均异于 B”以保证平面 BEF 存在．
+\begin{example}[2024金山一模·T15][36mm][\FigCube]
+如图，在正方体 $ABCD-A_1B_1C_1D_1$ 中，$E$、$F$ 为正方体内（含边界）不重合的两个动点，下列结论错误的是\choice{$\mathrm D$}
+\begin{choices}(1)
+\task 若 $E\in BD_1$，$F\in BD$，则 $EF\perp AC$
+\task 若 $E\in BD_1$，$F\in BD$，且 $E$、$F$ 均异于 $B$，则平面 $BEF\perp$ 平面 $A_1BC_1$
+\task 若 $E\in AC$，$F\in CD_1$，则 $EF\parallel$ 平面 $A_1BC_1$
+\task 若 $E\in AC$，$F\in CD_1$，则 $EF\parallel AD_1$
+\end{choices}
+\end{example}
+
+\begin{solution}
+\begin{labelled}
+\item[A：]正方形的对角线互相垂直，$BD\perp AC$；$BB_1\perp$ 平面 $ABCD$，故 $BB_1\perp AC$．
+
+因为 $AC\perp BD$，$AC\perp BB_1$，$BD$、$BB_1$ 是平面 $BB_1D_1D$ 内相交于 $B$ 的两条直线，由直线与平面垂直的判定定理，$AC\perp$ 平面 $BB_1D_1D$．
+
+$E$、$F$ 在 $BD_1$、$BD$ 上，由基本事实 2，$EF\subset$ 平面 $BB_1D_1D$，故 $EF\perp AC$．
+
+A 正确．
+\item[B：]$E$、$F$ 异于 $B$ 时 $B$、$E$、$F$ 不共线，由基本事实 1，平面 $BEF$ 即平面 $BB_1D_1D$．
+
+$A_1C_1\parallel AC$，$AC\perp$ 平面 $BB_1D_1D$，由直线与平面垂直的性质定理，$A_1C_1\perp$ 平面 $BB_1D_1D$；$A_1C_1\subset$ 平面 $A_1BC_1$，由平面与平面垂直的判定定理，平面 $A_1BC_1\perp$ 平面 $BEF$．
+
+B 正确．
+\item[C：]$AC\parallel A_1C_1$，$AD_1\parallel BC_1$（矩形 $ACC_1A_1$、$ABC_1D_1$ 的对边）．
+
+平面 $A_1BC_1$ 与平面 $ABB_1A_1$ 的交线为 $A_1B$，$A\notin A_1B$，由结论~\ref{c10:notin}，$AC$、$AD_1\not\subset$ 平面 $A_1BC_1$；由直线与平面平行的判定定理，$AC\parallel$ 平面 $A_1BC_1$，$AD_1\parallel$ 平面 $A_1BC_1$．
+
+$AC$、$AD_1$ 是平面 $ACD_1$ 内相交于 $A$ 的两条直线，由平面与平面平行的判定定理，平面 $ACD_1\parallel$ 平面 $A_1BC_1$．
+
+$EF\subset$ 平面 $ACD_1$，由\mbox{结论~\ref{c10:par}（5）}，$EF\parallel$ 平面 $A_1BC_1$．
+
+C 正确．
+\item[D：]取 $E=A$，$F=C$，$EF$ 即 $AC$，与 $AD_1$ 相交于 $A$，不平行．
+
+D 错误．
+\end{labelled}
+
+\figurepair{\FigCubeACperp}{$AC\perp$ 平面 $BB_1D_1D$，$EF$ 在该平面内}{\FigCubeParPlanes}{平面 $ACD_1\parallel$ 平面 $A_1BC_1$，$EF$ 在平面 $ACD_1$ 内}
+
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+动点问题先确定动直线所在的固定平面：$E$、$F$ 分别在两条相交直线上运动时，$EF$ 在这两条直线确定的平面内；该平面与目标平面平行或垂直，结论对全部位置成立，与某条定直线平行则须单独判断．
+\end{remark}
+
+\importance{3}
+% 题源ID：L10-MMS1-E12；类别：改编；精确路径：http://91apu.com/e/DoPrint/?classid=920&id=33727（2023年全国乙卷理科数学）；题号：T19（1）（2）；范围：AB、BC、PB、PC 由 2、2√2、√6、√6 改为 √2、2、√3、√3（保持 AD=√5DO 成立且 P 存在），第（1）问增加证明 F 为 AC 中点，删去第（3）问二面角．
+\begin{example}[2023全国乙卷理·T19（1）（2）][92mm][\FigYi]
+如图，在三棱锥 $P-ABC$ 中，$AB\perp BC$，$AB=\sqrt2$，$BC=2$，$PB=PC=\sqrt3$；$BP$、$AP$、$BC$ 的中点分别为 $D$、$E$、$O$，$AD=\sqrt5DO$；点 $F$ 在 $AC$ 上，$BF\perp AO$．
+\begin{parts}
+\item 证明：$F$ 为 $AC$ 的中点，且 $EF\parallel$ 平面 $ADO$；
+\item 证明：平面 $ADO\perp$ 平面 $BEF$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（1）特征：底面内 $AB\perp BC$，$BF\perp AO$，$F$ 在 $AC$ 上待定}{设 $\overrightarrow{AF}=\lambda\overrightarrow{AC}$，以 $\overrightarrow{BA}$、$\overrightarrow{BC}$ 表示，由数量积为 $0$ 解 $\lambda$（解法一）；或由 $\tan\angle BAO=\tan\angle BCA$ 得等角，再由等角对等边（解法二）．}
+
+\map{\goal{再证 $EF\parallel$ 平面 $ADO$}\from\paths{\ok{在面 $ADO$ 内找 $EF$ 的平行线：$DO$}\\\no{过 $EF$ 作与面 $ADO$ 平行的平面}{图中没有现成的这样的平面}}}
+
+\map{\goal{判定定理的两个条件}\from\need{$EF\parallel DO$\from$EF\parallel PC$，$DO\parallel PC$（中位线）\\$E\notin$ 平面 $ADO$\from$E\in AP$，$E\notin AD$}}
+
+\map{（2）\goal{要证面 $ADO\perp$ 面 $BEF$}\from\paths{\ok{证 $AO\perp$ 面 $BEF$（$AO\perp BF$ 已知）}\\\no{证 $BF\perp$ 面 $ADO$}{$BF\perp DO$ 没有依据}}}
+
+\map{\goal{$AO\perp EF$}\from\need{$EF\parallel DO$（第（1）问）\\$AO\perp DO$\from$AD^2=AO^2+DO^2$（勾股定理的逆定理）}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item \method{解法一（向量法）}设 $\overrightarrow{AF}=\lambda\overrightarrow{AC}$，则 $\overrightarrow{BF}=\left(1-\lambda\right)\overrightarrow{BA}+\lambda\overrightarrow{BC}$，$\overrightarrow{AO}=\dfrac12\overrightarrow{BC}-\overrightarrow{BA}$．
+
+由 $BA\perp BC$，
+$$
+\overrightarrow{BF}\cdot\overrightarrow{AO}=-\left(1-\lambda\right)\left\lvert\overrightarrow{BA}\right\rvert^2+\frac\lambda2\left\lvert\overrightarrow{BC}\right\rvert^2=-2\left(1-\lambda\right)+2\lambda=0 ,
+$$
+得 $\lambda=\dfrac12$，$F$ 为 $AC$ 的中点．
+
+\method{解法二（几何法）}在 $\mathrm{Rt}\triangle ABO$ 中，$\tan\angle BAO=\dfrac{BO}{AB}=\dfrac1{\sqrt2}$；在 $\mathrm{Rt}\triangle ABC$ 中，$\tan\angle BCA=\dfrac{AB}{BC}=\dfrac1{\sqrt2}$，故 $\angle BAO=\angle BCA$．
+
+设 $BF$ 与 $AO$ 交于 $G$．
+
+由 $BF\perp AO$，$\angle ABF=90^\circ-\angle BAO=90^\circ-\angle BCA=\angle BAC$，在 $\triangle ABF$ 中，由等角对等边，$FA=FB$．
+
+$\angle FBC=90^\circ-\angle ABF=90^\circ-\angle BAC=\angle BCA$，在 $\triangle FBC$ 中，由等角对等边，$FB=FC$．
+
+所以 $FA=FC$，$F$ 为 $AC$ 的中点．
+
+\centerfigure{\FigYiBase}{底面内 $\angle BAO=\angle BCA$，$FA=FB=FC$}
+
+以下两种解法相同．
+
+下证 $EF\parallel$ 平面 $ADO$．
+
+由三角形中位线定理，$EF\parallel PC$，$DO\parallel PC$，由基本事实 4，$EF\parallel DO$．
+
+$O\notin AB$，由结论~\ref{c10:notin}，$O\notin$ 平面 $PAB$，平面 $ADO$ 与平面 $PAB$ 的交线为 $AD$；$E$ 在 $AP$ 上且异于 $A$，$E\notin AD$，由结论~\ref{c10:notin}，$E\notin$ 平面 $ADO$，$EF\not\subset$ 平面 $ADO$．
+
+\result{因为 $EF\parallel DO$，$DO\subset$ 平面 $ADO$，$EF\not\subset$ 平面 $ADO$，由直线与平面平行的判定定理，$EF\parallel$ 平面 $ADO$．}
+\item 由勾股定理，$AO^2=AB^2+BO^2=3$；由三角形中位线定理，$DO=\dfrac12PC=\dfrac{\sqrt3}2$，于是
+$$
+AD^2=5DO^2=\frac{15}4=AO^2+DO^2 ,
+$$
+由勾股定理的逆定理，$AO\perp DO$．
+
+又 $EF\parallel DO$，由等角定理，$AO\perp EF$．
+
+已知 $AO\perp BF$，$BF$、$EF$ 是平面 $BEF$ 内相交于 $F$ 的两条直线，由直线与平面垂直的判定定理，$AO\perp$ 平面 $BEF$．
+
+\result{因为 $AO\subset$ 平面 $ADO$，$AO\perp$ 平面 $BEF$，由平面与平面垂直的判定定理，平面 $ADO\perp$ 平面 $BEF$．}
+\end{parts}
+\end{solution}
+

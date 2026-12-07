@@ -1,0 +1,283 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第十五课《图形的构成逻辑与几何特征》（MMS1）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-3, class=MMS1, series=课后作业, number=作业 15, title=图形的构成逻辑与几何特征, short title=构成逻辑与几何特征}
+\input{figures-hw15}
+\begin{document}
+\maketitle
+
+\section{对称、垂直平分与角平分}
+
+% 题源ID：HW15-MMS1-P01；类别：原题；
+% 精确路径：高中数学试卷/高三下学期/一二三模/上海市七宝中学2023届高三5月第二次模拟数学试题（含解析）/上海市七宝中学2023届高三5月第二次模拟数学试题（原卷版）.docx；题号：T11；原PDF页码：—；
+% 范围：保留原题，仅统一符号与排版；答案与原卷解析版答案一致；对应讲义板块：对称与垂直平分．
+\difficulty{2}
+\begin{exercise}[2023七宝中学高三二模·T11]
+不与 $x$ 轴重合的直线 $l$ 经过点 $N\left(x_N,0\right)$（$x_N\neq0$），双曲线 $C\colon x^2-\dfrac{y^2}{b^2}=1$（$b>0$）上存在两点 $A$、$B$ 关于 $l$ 对称，$AB$ 中点 $M$ 的横坐标为 $x_M$．若 $x_N=4x_M$，则 $b$ 的值为\blank[7em]{$\sqrt3$}．
+\end{exercise}
+\begin{solution}
+$A$、$B$ 关于 $l$ 对称，所以 $l$ 是线段 $AB$ 的垂直平分线，$M$ 在 $l$ 上．
+
+若 $AB$ 垂直于 $x$ 轴，则 $l$ 平行于 $x$ 轴且过 $N$，$l$ 与 $x$ 轴重合，矛盾．
+
+若 $AB$ 的斜率为 $0$，则 $l$ 为直线 $x=x_N$，$x_M=x_N$，由 $x_N=4x_M$ 得 $x_N=0$，矛盾．
+
+故 $AB$ 的斜率 $k$ 存在且 $k\neq0$．
+
+设 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$、$M\left(x_M,y_M\right)$．
+
+\centerfigure{\FigHwxvaA}{双曲线上关于直线 $l$ 对称的点 $A$、$B$}
+
+两点的坐标代入双曲线方程后相减，得
+$$
+\left(x_1-x_2\right)\left(x_1+x_2\right)=\frac{\left(y_1-y_2\right)\left(y_1+y_2\right)}{b^2} ,
+$$
+即 $ky_M=b^2x_M$．
+
+在垂直平分线 $l\colon y-y_M=-\dfrac1k\left(x-x_M\right)$ 中令 $y=0$，得
+$$
+x_N=x_M+ky_M=\left(1+b^2\right)x_M .
+$$
+
+由 $x_N=4x_M$ 且 $x_M\neq0$，得 $1+b^2=4$，$b=\sqrt3$．
+
+检验：$b=\sqrt3$ 时，取 $M\left(2,1\right)$，由 $ky_M=b^2x_M$，得 $k=\dfrac{3x_M}{y_M}=6$．
+
+将直线 $y=6x-11$ 代入 $3x^2-y^2=3$，得
+$$
+33x^2-132x+124=0 ,
+$$
+判别式为 $1056>0$，两交点 $A$、$B$ 的中点为 $M$．
+
+$AB$ 的垂直平分线过点 $N\left(8,0\right)$，满足 $x_N=4x_M$．
+
+因此，$b$ 的值为 $\sqrt3$．
+\end{solution}
+
+% 题源ID：HW15-MMS1-P02；类别：原题；
+% 精确路径：素材/2022二模/1430-徐汇区高三二模（2022.06）.pdf；题号：T12；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；原卷未附答案，答案独立求解；对应讲义板块：角相等与角平分．
+\difficulty{2}
+\begin{exercise}[2022徐汇二模·T12]
+已知一簇双曲线 $E_n\colon x^2-y^2=\left(\dfrac n{2022}\right)^2$（$n\in\N^*$，$n\leq2022$），设双曲线 $E_n$ 的左、右焦点分别为 $F_{n1}$、$F_{n2}$，$P_n$ 是双曲线 $E_n$ 右支上一动点，$\triangle P_nF_{n1}F_{n2}$ 的内切圆 $G_n$ 与 $x$ 轴切于点 $A_n\left(a_n,0\right)$，则 $a_1+a_2+\cdots+a_{2022}=$\blank[7em]{$\dfrac{2023}2$}．
+\end{exercise}
+\begin{solution}
+$E_n$ 的实半轴长为 $\dfrac n{2022}$，记半焦距为 $c_n$．
+
+$P_n$ 与 $F_{n1}$、$F_{n2}$ 构成三角形，所以 $P_n$ 不在 $x$ 轴上．
+
+设内切圆 $G_n$ 与边 $P_nF_{n1}$、$P_nF_{n2}$ 分别切于点 $D$、$E$，切点 $A_n$ 在边 $F_{n1}F_{n2}$ 上．
+
+\centerfigure{\FigHwxvaB}{双曲线与 $\triangle P_nF_{n1}F_{n2}$ 的内切圆}
+
+由切线长定理，$\left\lvert P_nD\right\rvert=\left\lvert P_nE\right\rvert$，$\left\lvert F_{n1}D\right\rvert=\left\lvert F_{n1}A_n\right\rvert$，$\left\lvert F_{n2}E\right\rvert=\left\lvert F_{n2}A_n\right\rvert$．
+
+由此及双曲线的定义，得
+$$
+\left\lvert F_{n1}A_n\right\rvert-\left\lvert F_{n2}A_n\right\rvert=\left\lvert P_nF_{n1}\right\rvert-\left\lvert P_nF_{n2}\right\rvert=\frac{2n}{2022} .
+$$
+
+又 $\left\lvert F_{n1}A_n\right\rvert=a_n+c_n$，$\left\lvert F_{n2}A_n\right\rvert=c_n-a_n$，所以 $2a_n=\dfrac{2n}{2022}$，$a_n=\dfrac n{2022}$，即 $A_n$ 为 $E_n$ 的右顶点．
+
+因此，$a_1+a_2+\cdots+a_{2022}=\dfrac{1+2+\cdots+2022}{2022}=\dfrac{2023}2$．
+\end{solution}
+
+\section{圆的性质；平行、相似与比例}
+
+% 题源ID：HW15-MMS1-P03；类别：原题；
+% 精确路径：素材/2021二模/082-2021长宁二模.pdf；题号：T11；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；答案与原卷参考答案一致；对应讲义板块：平行、相似与比例．
+\difficulty{2}
+\begin{exercise}[2021长宁二模·T11]
+设 $F_1$、$F_2$ 分别为椭圆 $\Gamma\colon\dfrac{x^2}3+y^2=1$ 的左、右焦点，点 $A$、$B$ 在椭圆 $\Gamma$ 上，且不是椭圆 $\Gamma$ 的顶点．若 $\overrightarrow{F_1A}+\lambda\overrightarrow{F_2B}=\vec0$，且 $\lambda>0$，则实数 $\lambda$ 的值为\blank[7em]{$1$}．
+\end{exercise}
+\begin{solution}
+设 $A$ 关于原点 $O$ 的对称点为 $A'$．
+
+椭圆关于原点中心对称，所以 $A'$ 在 $\Gamma$ 上．
+
+$O$ 是 $AA'$ 与 $F_1F_2$ 的公共中点，所以四边形 $AF_1A'F_2$ 是平行四边形，$\overrightarrow{F_2A'}=\overrightarrow{AF_1}=-\overrightarrow{F_1A}$．
+
+\centerfigure{\FigHwxvaC}{椭圆 $\Gamma$ 与点 $A$、$B$ 及对称点 $A'$}
+
+由题设，$\overrightarrow{F_1A}=-\lambda\overrightarrow{F_2B}$，故 $\overrightarrow{F_2A'}=\lambda\overrightarrow{F_2B}$．
+
+由 $\lambda>0$，$A'$、$B$ 在以 $F_2$ 为端点的同一条射线上．
+
+$F_2$ 在椭圆内部，这条射线与椭圆只有一个公共点，所以 $B=A'$，$\overrightarrow{F_2B}=\overrightarrow{F_2A'}$．
+
+因此，$\lambda=1$．
+\end{solution}
+
+% 题源ID：HW15-MMS1-P04；类别：原题；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学崇明区一模卷20251212.pdf；题号：T15；原PDF页码：2；
+% 范围：保留原题与四个选项，仅统一符号与排版；原卷未附答案，答案独立求解；对应讲义板块：圆的性质．
+\difficulty{2}
+\begin{exercise}[2025崇明一模·T15]
+已知 $A$、$B$ 为平面内两定点，过该平面内动点 $M$ 作直线 $AB$ 的垂线，垂足为 $N$．若 $\overrightarrow{MN}^2=\lambda\overrightarrow{AN}\cdot\overrightarrow{NB}$，其中 $\lambda$ 为常数，则动点 $M$ 的轨迹不可能是\choice{$\mathrm C$}
+\begin{choices}(4)
+\task 圆
+\task 椭圆
+\task 抛物线
+\task 双曲线
+\end{choices}
+\end{exercise}
+\begin{solution}
+以线段 $AB$ 的中点为原点、直线 $AB$ 为 $x$ 轴建立平面直角坐标系，设 $A\left(-a,0\right)$、$B\left(a,0\right)$（$a>0$），$M\left(x,y\right)$，则 $N\left(x,0\right)$．
+
+由数量积的坐标公式，$\overrightarrow{AN}\cdot\overrightarrow{NB}=\left(x+a\right)\left(a-x\right)=a^2-x^2$，又 $\overrightarrow{MN}^2=y^2$．
+
+所以 $M$ 的轨迹方程为
+$$
+\lambda x^2+y^2=\lambda a^2 .
+$$
+
+当 $\lambda=1$ 时，轨迹为圆 $x^2+y^2=a^2$，即以 $AB$ 为直径的圆，此时 $M$ 异于 $A$、$B$ 时 $\angle AMB$ 为直角．
+
+当 $\lambda>0$ 且 $\lambda\neq1$ 时，轨迹为椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{\lambda a^2}=1$．
+
+当 $\lambda<0$ 时，轨迹为双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{-\lambda a^2}=1$．
+
+当 $\lambda=0$ 时，轨迹为直线 $y=0$．
+
+方程 $\lambda x^2+y^2=\lambda a^2$ 中 $y$ 只以平方项出现且系数为 $1$，$x$ 不含一次项，不能表示抛物线．
+
+因此，答案为 $\mathrm C$．
+\end{solution}
+
+\section{综合运用}
+
+% 题源ID：HW15-MMS1-P05；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学崇明区一模卷20251212.pdf；题号：T20；原PDF页码：5；
+% 范围：仅取第（3）问，删去第（1）（2）问；补写斜率记号 k_AB、k_CD，“求证”改为“证明”并增加“求出该定值”；原卷未附答案，答案独立求解；对应讲义板块：图形的构成：主动元素、从动元素与参数．
+\difficulty{3}
+\begin{exercise}[2025崇明一模·T20（3）]
+已知椭圆 $\Gamma\colon\dfrac{x^2}2+y^2=1$，$F_1$、$F_2$ 分别是 $\Gamma$ 的左、右焦点．点 $A$、$B$、$C$、$D$ 均在 $\Gamma$ 上，且点 $A$ 在第一象限．直线 $AB$ 经过点 $F_1$，直线 $AC$、$BD$ 均经过点 $F_2$．记直线 $AB$、$CD$ 的斜率分别为 $k_{AB}$、$k_{CD}$，证明：$\dfrac{k_{CD}}{k_{AB}}$ 为定值，并求出该定值．\answerspace{29}
+\end{exercise}
+\begin{solution}
+由 $\Gamma$ 的方程，$F_1\left(-1,0\right)$，$F_2\left(1,0\right)$．
+
+主动元素为点 $A$：$B$ 由直线 $AF_1$ 确定，$C$、$D$ 分别由直线 $AF_2$、$BF_2$ 确定．
+
+设 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$、$C\left(x_3,y_3\right)$、$D\left(x_4,y_4\right)$．
+
+$A$ 在第一象限，直线 $AF_1$ 的斜率为正，$B$ 在 $x$ 轴下方，所以 $y_1>0$，$y_2<0$，且 $x_1\neq x_2$．
+
+\centerfigure{\FigHwxvaD}{椭圆 $\Gamma$ 与过焦点的弦 $AB$、$AC$、$BD$}
+
+先用 $A$ 的坐标表示 $C$．
+
+设直线 $AF_2\colon x=sy+1$，其中 $s=\dfrac{x_1-1}{y_1}$．
+
+代入 $x^2+2y^2=2$，得
+$$
+\left(s^2+2\right)y^2+2sy-1=0 .
+$$
+
+由韦达定理，$y_1y_3=-\dfrac1{s^2+2}$．
+
+由 $x_1^2+2y_1^2=2$，得
+$$
+s^2+2=\frac{\left(x_1-1\right)^2+2y_1^2}{y_1^2}=\frac{3-2x_1}{y_1^2} ,
+$$
+其中 $x_1\leq\sqrt2<\dfrac32$．
+
+所以
+$$
+y_3=\frac{y_1}{2x_1-3},\qquad x_3=sy_3+1=\frac{3x_1-4}{2x_1-3} .
+$$
+
+以 $B$ 代替 $A$（$B$ 不在 $x$ 轴上），同理可得
+$$
+y_4=\frac{y_2}{2x_2-3},\qquad x_4=\frac{3x_2-4}{2x_2-3} .
+$$
+
+计算坐标之差，得
+$$
+\begin{aligned}
+x_4-x_3&=\frac{\left(3x_2-4\right)\left(2x_1-3\right)-\left(3x_1-4\right)\left(2x_2-3\right)}{\left(2x_1-3\right)\left(2x_2-3\right)}=\frac{x_1-x_2}{\left(2x_1-3\right)\left(2x_2-3\right)}\neq0 ,\\
+y_4-y_3&=\frac{y_2\left(2x_1-3\right)-y_1\left(2x_2-3\right)}{\left(2x_1-3\right)\left(2x_2-3\right)}=\frac{2\left(x_1y_2-x_2y_1\right)+3\left(y_1-y_2\right)}{\left(2x_1-3\right)\left(2x_2-3\right)} .
+\end{aligned}
+$$
+
+$A$、$B$、$F_1$ 三点共线，由 $\dfrac{y_1}{x_1+1}=\dfrac{y_2}{x_2+1}$，得 $x_1y_2-x_2y_1=y_1-y_2$．
+
+代入上式，得
+$$
+y_4-y_3=\frac{5\left(y_1-y_2\right)}{\left(2x_1-3\right)\left(2x_2-3\right)} .
+$$
+
+所以
+$$
+k_{CD}=\frac{y_4-y_3}{x_4-x_3}=\frac{5\left(y_1-y_2\right)}{x_1-x_2}=5k_{AB} ,
+$$
+且 $k_{AB}=\dfrac{y_1}{x_1+1}>0$．
+
+因此，$\dfrac{k_{CD}}{k_{AB}}$ 为定值 $5$．
+\end{solution}
+
+% 题源ID：HW15-MMS1-P06；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学闵行区一模卷20251216.pdf；题号：T20；原PDF页码：5；
+% 范围：仅取第（3）问，保留题干全部公共条件，删去第（1）（2）问；原卷未附答案，答案独立求解；对应讲义板块：平行、相似与比例．
+\difficulty{3}
+\begin{exercise}[2025闵行一模·T20（3）]
+已知双曲线 $\Gamma\colon x^2-y^2=1$，直线 $l$ 过点 $M\left(m,0\right)$，$m\in\R$，且与 $\Gamma$ 的右支交于 $P$、$Q$ 两点，与 $\Gamma$ 的两条渐近线分别交于 $A$、$B$ 两点，其中 $A$、$P$ 在第一象限，$B$、$Q$ 在第四象限．若 $\left\lvert AP\right\rvert=\left\lvert PQ\right\rvert=\left\lvert QB\right\rvert$，求 $m$ 的取值范围．\answerspace{29}
+\end{exercise}
+\begin{solution}
+$l$ 与 $x$ 轴交于 $M$ 且不与 $x$ 轴重合，设 $l\colon x=ty+m$．
+
+将 $l$ 的方程分别代入 $x^2-y^2=1$ 与渐近线方程 $x^2-y^2=0$，得
+$$
+\left(t^2-1\right)y^2+2tmy+m^2-1=0,\qquad\left(t^2-1\right)y^2+2tmy+m^2=0 ,
+$$
+前者的两根为 $y_P$、$y_Q$，后者的两根为 $y_A$、$y_B$，所以 $t^2\neq1$．
+
+\centerfigure{\FigHwxvaE}{直线 $l$ 与双曲线及其渐近线的交点}
+
+先确定 $t$、$m$ 满足的条件．
+
+$P$、$Q$ 位于 $x$ 轴两侧，线段 $PQ$ 与 $x$ 轴的交点为 $M$，所以 $m$ 介于 $x_P$、$x_Q$ 之间．
+
+右支上的点的横坐标都不小于 $1$，故 $m\geq1$．
+
+当 $m=1$ 时，$x_P$、$x_Q$ 中较小的一个等于 $1$，对应的点为右顶点 $\left(1,0\right)$，不在第一、第四象限内，矛盾，所以 $m>1$．
+
+由韦达定理，$y_Py_Q=\dfrac{m^2-1}{t^2-1}<0$，得 $t^2<1$．
+
+反之，当 $t^2<1$、$m>1$ 时，前一个方程有两个异号的根，对应的交点满足 $x^2=1+y^2>t^2y^2$．
+
+若 $x=ty+m<0$，则 $\left\lvert x\right\rvert=-ty-m<\left\lvert t\right\rvert\left\lvert y\right\rvert$，矛盾，故两个交点都在右支上且位于 $x$ 轴两侧．
+
+此时 $y_A=\dfrac m{1-t}>0$，$y_B=-\dfrac m{1+t}<0$，$A$、$B$ 分别在第一、第四象限．
+
+两个方程的两根之和都等于 $-\dfrac{2tm}{t^2-1}$，所以线段 $AB$ 与 $PQ$ 的中点重合，从而 $\left\lvert AP\right\rvert=\left\lvert QB\right\rvert$．
+
+$l$ 不与 $x$ 轴平行，由共线线段之比化为纵坐标之比，$\left\lvert AP\right\rvert=\left\lvert PQ\right\rvert=\left\lvert QB\right\rvert$ 当且仅当
+$$
+\left\lvert y_P-y_Q\right\rvert=\frac13\left\lvert y_A-y_B\right\rvert .
+$$
+
+由韦达定理，
+$$
+\begin{aligned}
+\left(y_P-y_Q\right)^2&=\frac{4t^2m^2-4\left(t^2-1\right)\left(m^2-1\right)}{\left(1-t^2\right)^2}=\frac{4\left(m^2+t^2-1\right)}{\left(1-t^2\right)^2} ,\\
+\left(y_A-y_B\right)^2&=\frac{4m^2}{\left(1-t^2\right)^2} .
+\end{aligned}
+$$
+
+所以条件等价于 $9\left(m^2+t^2-1\right)=m^2$，即
+$$
+t^2=1-\frac{8m^2}9 .
+$$
+
+由 $0\leq t^2<1$ 及 $m>1$，得 $1<m\leq\dfrac{3\sqrt2}4$．
+
+反之，对这样的 $m$，取 $t=\sqrt{1-\dfrac{8m^2}9}$，直线 $l\colon x=ty+m$ 满足全部条件：$A$、$P$ 在第一象限，$B$、$Q$ 在第四象限，$PQ$ 与 $AB$ 的中点重合且 $\left\lvert PQ\right\rvert=\dfrac13\left\lvert AB\right\rvert$，四点依次为 $A$、$P$、$Q$、$B$．
+
+因此，$m$ 的取值范围为 $\left(1,\dfrac{3\sqrt2}4\right]$．
+\end{solution}
+
+\end{document}

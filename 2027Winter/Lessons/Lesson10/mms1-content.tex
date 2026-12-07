@@ -1,0 +1,933 @@
+% 第十课 不变量与极端原理：离散过程与结构的分析（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms1.md，验算见 checks/verify_mms1.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 题干之后的【方法】（approach）与【思路】（thinkmap）只在教师版显示。
+% 2026-11-10 替换原“函数方程”（原稿存于 Archive/replaced-20261110/Lesson10/）。
+
+\maketitle
+
+\begin{preface}{\PrefaceFigTen}{$6\times6$ 方格表去掉两个同色的角后，两色方格数不等，不能用 $1\times2$ 骨牌恰好覆盖}
+研究离散过程，常须回答三个问题：目标状态能否到达，过程是否必然终止，满足条件的对象具有怎样的结构．对应的方法依次为：寻找在操作下保持不变的量，说明目标不可达；寻找每次操作后严格单调变化且有界的量，说明过程终止；考察最大、最小或最先出现的对象，得到论证的出发点．
+
+1736 年，欧拉以各陆地所连桥数的奇偶性证明哥尼斯堡七桥问题所要求的路线不存在，这是利用不变量证明不可能性的早期范例．本课依次讨论不变量与不可达、单调变量与有限性、极端原理、离散介值与抽屉原理、结构刻画．
+\end{preface}
+
+\section{不变量与不可达}
+
+一个离散过程由初始\term{状态}出发，每次按规定的\term{操作}得到新的状态．若一个量在每次允许的操作前后取值都相同，就称它为这一过程的\term{不变量}．
+
+\begin{conclusion}[不变量与不可达]\label{c10:inv}
+过程中出现的每个状态都满足不变量所给出的规律；目标状态不满足这一规律时，目标不可达．常用的不变量如下．
+\begin{points}
+\item 和与差：若每次操作使若干组数的和各增加同一个量，则任意两组和的差不变．
+\item 奇偶与余数：设 $m$ 为正整数．若每次操作使整数 $I$ 增加 $m$ 的倍数，则 $I$ 除以 $m$ 的余数不变．若每步增加奇数，记 $t$ 步后的值为 $I_t$，则 $I_t$ 的奇偶性逐次交替，$I_t-t$ 的奇偶性保持不变．
+\item 染色：将对象按某一性质分为两类（如格点 $\left(x,y\right)$ 按 $x+y$ 的奇偶分类）．若序列的相邻两项总属于不同的类，则下标同奇偶的项属于同一类．
+\item 权和：对第 $k$ 个位置赋权 $w_k$，以 $\sum w_ka_k$ 表示状态，再求它在一次操作下的变化．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[可达性的判定]\label{c10:reach}
+若从初态到目标的每步都保持某个量，则两端该量相等是可达的必要条件．要证明条件 $C$ 也充分，可以从任意满足 $C$ 的目标出发设计构造，给出一列从初态到达该目标的允许操作．
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c10:inv}（2）}：设第 $t$ 次操作后 $I$ 的值为 $I_t$，$I_{t}-I_{t-1}=mq_t$（$q_t\in\Z$），则 $I_t-I_0=m\left(q_1+q_2+\cdots+q_t\right)$，故 $I_t$ 与 $I_0$ 除以 $m$ 的余数相同．
+
+若每个 $I_t-I_{t-1}$ 都是奇数，则 $\left(I_t-t\right)-\left(I_{t-1}-\left(t-1\right)\right)=I_t-I_{t-1}-1$ 是偶数，故 $I_t-t$ 与 $I_0$ 同奇偶．
+
+\mbox{结论~\ref{c10:inv}（3）}：对下标用数学归纳法，第 $i$ 项与第 $1$ 项同类当且仅当 $i-1$ 为偶数．
+\end{derivation}
+
+\begin{explanation}
+不变量由一次操作引起的变化选取：各组同时加同一个数时取两组之差（例~2）；相邻两项之差或相邻两步坐标的变化量为奇数时，取奇偶或按坐标和的奇偶染色（例~1、例~6（1））．
+
+各位置受操作影响的次数不同时，以相邻差为变量写出所求量，再考察各项的权：例~1 中 $S\left(A_n\right)=\sum\left(n-k\right)c_k$，$c_k=\pm1$ 的符号不影响奇偶，$S\left(A_n\right)$ 的奇偶只由权之和 $\dfrac{n\left(n-1\right)}2$ 决定．
+
+判断“能否得到”时，先比较不变量，不设各种操作的次数解方程：例~2（1）若设 $8$ 种变换的次数为未知数，须讨论含 $8$ 个未知数的方程组；比较四个两项和的增量 $8$、$6$、$10$、$8$，即得不可达．
+
+染色在两类对象个数相等且交替出现时给不出矛盾：例~6（2）中两色各 $32$ 个点，交替排列与染色相容，须改用结论~\ref{c10:ext}（4）．
+\end{explanation}
+
+\begin{attention}
+一个不变量往往不足以刻画可达性：例~2（2）除两项和之差外，还用到四个组内差的共同奇偶、$d_1+d_2+d_3+d_4$ 除以 $4$ 的余数两个不变的性质；后者使题设“$a_1+a_3+a_5+a_7$ 为偶数”不能删去（反例见例~2 的点评）．
+
+例~2 中 $\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_4$ 恰有一个或三个为 $1$ 的变换不属于 $M$（此时 $i+j+k+w$ 为奇数），不能单独改变一个组内差；构造 $U_{pq}$、$D_{pq}$ 各用两次变换，原因在此．
+\end{attention}
+
+\importance{2}
+% 题源ID：L10-MMS1-E01；类别：规范化整理；精确路径：`2027Winter/references/2011北京卷（理）.pdf`（网址 https://gaokao-math.pages.dev/普通高考/2011/2011北京理.pdf，非官方排版，第2页）；题号：T20（3）；范围：只取原第（3）问，将 E 数列与 S(A_n) 的定义写入题干；原卷定义式误排为“|a_{n+1}-a_k|=1”，按题意改为“|a_{k+1}-a_k|=1”；设问“是否存在……？如果存在……；如果不存在，说明理由”改为“判断是否存在……”．
+\begin{example}[2011北京卷（理）·T20（3）][60mm]
+若数列 $A_n$：$a_1,a_2,\cdots,a_n$（$n\geq2$）满足 $\left\lvert a_{k+1}-a_k\right\rvert=1$（$k=1,2,\cdots,n-1$），则称 $A_n$ 为 $E$ 数列．记 $S\left(A_n\right)=a_1+a_2+\cdots+a_n$．对任意给定的整数 $n$（$n\geq2$），判断是否存在首项为 $0$ 的 $E$ 数列 $A_n$，使得 $S\left(A_n\right)=0$；如果存在，写出一个满足条件的 $E$ 数列 $A_n$；如果不存在，说明理由．
+\end{example}
+
+\begin{approach}
+以相邻差 $c_k=a_{k+1}-a_k$ 写出权和 $S\left(A_n\right)=\sum\left(n-k\right)c_k$，再考察模 $2$ 的余数；充分性以 $0,1,0,-1$ 为一段拼接．
+\end{approach}
+
+\begin{thinkmap}
+\map{必要性：$S\left(A_n\right)=0$\so$S=\sum\limits_{k=1}^{n-1}\left(n-k\right)c_k$，$c_k=a_{k+1}-a_k=\pm1$\so$S\equiv\frac{n\left(n-1\right)}2\pmod2$\so$4\mid n$ 或 $4\mid n-1$}
+
+\map{充分性：$n=4t$ 或 $4t+1$\so{}以 $0,1,0,-1$ 为一段依次排列\so$S=0$}
+\end{thinkmap}
+
+\begin{solution}
+记 $c_k=a_{k+1}-a_k$（$k=1,2,\cdots,n-1$），则 $c_k\in\left\{1,-1\right\}$．
+
+由 $a_1=0$，$a_j=c_1+c_2+\cdots+c_{j-1}$（$j\geq2$），$c_k$ 在 $a_{k+1},a_{k+2},\cdots,a_n$ 中各出现一次，故
+$$
+S\left(A_n\right)=\sum_{k=1}^{n-1}\left(n-k\right)c_k .
+$$
+
+$c_k$ 为奇数，$\left(n-k\right)c_k$ 与 $n-k$ 同奇偶，所以 $S\left(A_n\right)$ 与 $\sum\limits_{k=1}^{n-1}\left(n-k\right)=\dfrac{n\left(n-1\right)}2$ 同奇偶．
+
+必要性．
+
+若 $S\left(A_n\right)=0$，则 $\dfrac{n\left(n-1\right)}2$ 为偶数，$4\mid n\left(n-1\right)$．
+
+$n$ 与 $n-1$ 中恰有一个是奇数，所以 $4\mid n$ 或 $4\mid n-1$．
+
+充分性．
+
+$n=4t$（$t\in\N^*$）时，取 $A_n$：$0,1,0,-1,0,1,0,-1,\cdots,0,1,0,-1$（$0,1,0,-1$ 重复 $t$ 次）．
+
+相邻两项之差都为 $\pm1$（段与段之间由 $-1$ 到 $0$），每段之和为 $0$，故 $S\left(A_n\right)=0$．
+
+$n=4t+1$ 时，在上述数列末尾添加一项 $0$，仍为 $E$ 数列，且 $S\left(A_n\right)=0$．
+
+\result{所以当且仅当 $n=4t$ 或 $n=4t+1$（$t\in\N^*$）时存在，例如由 $0,1,0,-1$ 重复 $t$ 次得到的数列（$n=4t+1$ 时末尾再添一项 $0$）；$n=4t+2$ 或 $n=4t+3$ 时不存在．}
+\end{solution}
+
+\begin{remark}
+将某个 $c_k$ 由 $1$ 改为 $-1$，$S\left(A_n\right)$ 减少 $2\left(n-k\right)$，奇偶性不变；因此 $S\left(A_n\right)$ 的奇偶性只与 $n$ 有关，与 $E$ 数列的选取无关．
+\end{remark}
+
+\importance{3}
+% 题源ID：L10-MMS1-E02；类别：规范化整理；精确路径：`2027Winter/references/2024北京.pdf`（网址 https://gaokao-math.pages.dev/普通高考/2024/2024北京.pdf，非官方排版，第2页）；题号：T21（2）（3）；范围：删去原第（1）问（给定数列与序列，写出 Ω(A)），原第（2）（3）问依次记为第（1）（2）问；第（1）问设问改为“判断是否存在……；若存在……；若不存在，说明理由”；原卷“T_x⋯T_2T_1(A)”中的下标笔误改为 T_s；“求证”改为“证明”．
+\begin{example}[2024北京卷·T21（2）（3）][110mm]
+已知集合
+$$
+M=\left\{\left(i,j,k,w\right)\mathrel{}\middle|\mathrel{}i\in\left\{1,2\right\},\,j\in\left\{3,4\right\},\,k\in\left\{5,6\right\},\,w\in\left\{7,8\right\}\text{，且 }i+j+k+w\text{ 为偶数}\right\}.
+$$
+给定数列 $A$：$a_1,a_2,\cdots,a_8$ 和序列 $\Omega$：$T_1,T_2,\cdots,T_s$，其中 $T_t=\left(i_t,j_t,k_t,w_t\right)\in M$（$t=1,2,\cdots,s$）．对数列 $A$ 进行如下变换：将 $A$ 的第 $i_1,j_1,k_1,w_1$ 项均加 $1$，其余项不变，得到的数列记作 $T_1\left(A\right)$；将 $T_1\left(A\right)$ 的第 $i_2,j_2,k_2,w_2$ 项均加 $1$，其余项不变，得到的数列记作 $T_2T_1\left(A\right)$；以此类推，得到数列 $T_s\cdots T_2T_1\left(A\right)$，简记为 $\Omega\left(A\right)$．
+\begin{parts}
+\item 判断是否存在序列 $\Omega$，使得 $\Omega\left(A\right)$ 为 $a_1+2$，$a_2+6$，$a_3+4$，$a_4+2$，$a_5+8$，$a_6+2$，$a_7+4$，$a_8+4$；若存在，写出一个 $\Omega$；若不存在，说明理由；
+\item 若数列 $A$ 的各项均为正整数，且 $a_1+a_3+a_5+a_7$ 为偶数，证明：“存在序列 $\Omega$，使得 $\Omega\left(A\right)$ 的各项都相等”的充要条件为“$a_1+a_2=a_3+a_4=a_5+a_6=a_7+a_8$”．
+\end{parts}
+\end{example}
+
+\begin{approach}
+必要性：四个两项和每次各加 $1$，差不变．充分性：以组内差 $d_p$ 为状态，一次变换使每个 $d_p$ 加 $1$ 或减 $1$；先由两次变换组合出只改变两个 $d_p$ 的操作，再逐个调为 $0$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 每次变换在 $\left\{1,2\right\}$、$\left\{3,4\right\}$、$\left\{5,6\right\}$、$\left\{7,8\right\}$ 中各取一个位置加 $1$；第（2）问为充要条件，充分性要求给出一列变换．
+\xtry 必要性比较各组的两项和：每次各加 $1$，差不变．充分性仿照第（1）问，设法写出每个位置应加的次数．
+\xstuck $M$ 中有 $8$ 个元素，每种变换的次数都是未知数，各项的增量是这 $8$ 个次数的组合，再加上“$i+j+k+w$ 为偶数”的限制，方程组难以求解．
+\xturn 两项和已相等，只须使每组的两项相等：以组内差 $d_p=a_{2p-1}-a_{2p}$ 为状态，一次变换使每个 $d_p$ 加 $1$ 或减 $1$，且加 $1$ 的个数为偶数；题设“$a_1+a_3+a_5+a_7$ 为偶数”化为 $4\mid d_1+d_2+d_3+d_4$．
+\xpath \map{各项相等\from$d_1=d_2=d_3=d_4=0$\from\need{两次变换组合：$d_p$、$d_q$ 同时加 $2$ 或减 $2$\\先使 $d_1=d_2=d_3=0$，再由 $4\mid d_4$ 调整 $d_4$}}
+\xcheck 组合中的每次变换都属于 $M$；各项只增不减，正整数的条件不受影响；$A$ 本身各项相等时取 $\Omega$：$\left(1,3,5,7\right)$，$\left(2,4,6,8\right)$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $S_p=a_{2p-1}+a_{2p}$，$d_p=a_{2p-1}-a_{2p}$（$p=1,2,3,4$）．
+
+每次变换在每一组 $\left\{2p-1,2p\right\}$ 中恰取一个位置加 $1$，故每个 $S_p$ 各增加 $1$．
+\begin{parts}
+\item 设 $\Omega$ 含 $s$ 次变换，则 $\Omega\left(A\right)$ 的四个两项和比 $A$ 的各增加 $s$．
+
+而所给数列的四个两项和依次增加 $8$、$6$、$10$、$8$，不全相等．
+
+\result{所以不存在这样的序列 $\Omega$．}
+\item 必要性．
+
+由结论~\ref{c10:inv}（1），$S_1-S_2$、$S_2-S_3$、$S_3-S_4$ 在变换下不变．
+
+若 $\Omega\left(A\right)$ 的各项都相等，则它的四个两项和相等，故 $A$ 的四个两项和也相等，即 $a_1+a_2=a_3+a_4=a_5+a_6=a_7+a_8$．
+
+充分性．
+
+设 $S_1=S_2=S_3=S_4=S$．
+\begin{steps}
+\item 变换的符号表示．
+
+对 $T=\left(i,j,k,w\right)\in M$，第 $p$ 组取奇数位置 $2p-1$ 时记 $\varepsilon_p=1$，取偶数位置 $2p$ 时记 $\varepsilon_p=-1$．
+
+$i+j+k+w$ 为偶数，当且仅当 $i,j,k,w$ 中奇数的个数为偶数，即 $\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_4$ 中 $1$ 的个数为 $0$、$2$ 或 $4$．
+
+所以 $M$ 的元素与这样的 $\left(\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_4\right)$ 一一对应，变换 $T$ 使每个 $d_p$ 变为 $d_p+\varepsilon_p$，使每个 $S_p$ 加 $1$．
+
+四个两项和始终相等，故 $\Omega\left(A\right)$ 的各项都相等当且仅当最后 $d_1=d_2=d_3=d_4=0$．
+\item 两个不变的性质．
+
+$d_p\equiv S\pmod2$，四个 $d_p$ 同奇偶，且每次变换后同时改变奇偶性．
+
+$D=d_1+d_2+d_3+d_4=2\left(a_1+a_3+a_5+a_7\right)-4S$，由题设 $4\mid D$．
+
+一次变换使 $D$ 改变 $\varepsilon_1+\varepsilon_2+\varepsilon_3+\varepsilon_4\in\left\{-4,0,4\right\}$，故 $4\mid D$ 始终成立．
+\item 两种组合变换．
+
+对 $p\neq q$，记 $U_{pq}$ 为先作 $\varepsilon_p=\varepsilon_q=1$、其余为 $-1$ 的变换，再作 $\varepsilon=\left(1,1,1,1\right)$ 的变换，它使 $d_p$、$d_q$ 各加 $2$，其余 $d_r$ 不变．
+
+记 $D_{pq}$ 为先作 $\varepsilon_p=\varepsilon_q=-1$、其余为 $1$ 的变换，再作 $\varepsilon=\left(-1,-1,-1,-1\right)$ 的变换，它使 $d_p$、$d_q$ 各减 $2$，其余 $d_r$ 不变．
+\item 构造．
+
+若四个 $d_p$ 都是奇数，先作一次 $\varepsilon=\left(1,1,1,1\right)$ 的变换，即 $T=\left(1,3,5,7\right)$，此后四个 $d_p$ 都是偶数．
+
+对 $p=1,2,3$ 依次进行：$d_p>0$ 时重复 $D_{p4}$，$d_p<0$ 时重复 $U_{p4}$，各 $\dfrac{\left\lvert d_p\right\rvert}2$ 次，使 $d_p=0$．
+
+此时 $d_4=D$ 是 $4$ 的倍数．
+
+依次作 $D_{14}$、$D_{24}$、$U_{12}$，$d_1$、$d_2$ 不变，$d_4$ 减少 $4$；依次作 $U_{14}$、$U_{24}$、$D_{12}$，$d_4$ 增加 $4$．
+
+重复 $\dfrac{\left\lvert d_4\right\rvert}4$ 次，使 $d_4=0$．
+
+若以上未作任何变换（$A$ 的各项已相等），取 $\Omega$：$\left(1,3,5,7\right)$，$\left(2,4,6,8\right)$．
+\end{steps}
+
+所得序列 $\Omega$ 的每一项都属于 $M$，且最后 $d_1=d_2=d_3=d_4=0$，$\Omega\left(A\right)$ 的各项都相等．
+
+\result{所以“存在 $\Omega$ 使 $\Omega\left(A\right)$ 的各项都相等”的充要条件为“$a_1+a_2=a_3+a_4=a_5+a_6=a_7+a_8$”．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+本题用到三个不变的性质：两项和之差、四个组内差的共同奇偶性、组内差之和模 $4$ 的余数．
+
+前一个给出必要条件，后两个说明构造中每一步的可行性．
+
+“$a_1+a_3+a_5+a_7$ 为偶数”不能删去：例如 $A$：$1,2,2,1,1,2,1,2$ 的四个两项和都为 $3$，而 $D=-2$ 不是 $4$ 的倍数，由第二步，各项不能化为相等．
+\end{remark}
+
+\section{单调变量与有限性}
+
+在一个过程中，若某个量每次操作后都严格增加（或都严格减少），则称它为\term{单调变量}．
+
+\begin{conclusion}[单调变量与过程的终止]\label{c10:mono}
+\begin{points}
+\item 若整数值的量 $V$ 每次操作后至少增加 $1$，且 $V$ 恒不超过 $N$，则从初值 $V_0$ 出发至多进行 $N-V_0$ 次操作．
+\item 若过程中可能出现的状态只有有限种，且实数值的量 $V$ 每次操作后严格增加，则出现的状态两两不同，过程在有限次操作后终止，操作次数小于状态的种数．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c10:mono}（1）}：设共进行了 $t$ 次操作，则 $N\geq V_t\geq V_0+t$，故 $t\leq N-V_0$．
+
+\mbox{结论~\ref{c10:mono}（2）}：若第 $s$ 次与第 $t$ 次（$s<t$）操作后的状态相同，则二者的 $V$ 值相同，与 $V$ 严格增加矛盾．
+
+有限种状态两两不同，故操作次数小于状态的种数．
+\end{derivation}
+
+\begin{explanation}
+单调变量须对每一种允许的选择都朝同一方向变化：例~3 中无论选哪一行（列），被变号的和由 $s<0$ 变为 $-s$，全部数之和 $\Sigma$ 增加 $-2s>0$；某一行（列）的和不具有这一性质，其他行（列）变号时它可能减小．
+
+结论~\ref{c10:mono}（1）（2）的取舍：只问是否终止时用（2），所得次数的上界往往远大于实际（例~3（1）为 $2^{mn}-1$）；求次数的上界时用（1），须量取整数值且每步的增量有正的下界（例~3（2）中 $\Sigma$ 每步至少增加 $2$，得 $t\leq mn$）．
+
+增量有正的下界时，量不必取整数：第八课例~5（2023上海高考·T21）中 $a_m\leq a_{m-1}-2$，若作图不停止，则 $a_m\leq a_1-2\left(m-1\right)$，$m\geq\dfrac{a_1}2+1$ 时 $a_m\leq0$，矛盾．
+\end{explanation}
+
+\begin{attention}
+实数值的量严格增加且有界，过程仍可能无限进行（每步的增量依次为 $\dfrac12,\dfrac14,\dfrac18,\cdots$ 时，量有界而过程不终止），须补充“状态有限”或“增量有正的下界”．
+
+判断状态是否有限，须考察操作后每个位置可能取的值，不能依据初始数据的范围：例~3（1）中各数是任意实数，但每个位置只能是原数或它的相反数，状态至多 $2^{mn}$ 种．
+\end{attention}
+
+\importance{3}
+% 题源ID：L10-MMS1-E03；类别：原创；精确路径：—；题号：—；范围：自编；行列变号操作以全部数之和为单调变量：实数表由状态有限得到终止，±1 表由整数增量至少为 2 得到次数不超过 mn；穷举 2×2、2×3、3×3、2×4 的全部选择顺序，最多次数为 2、4、7、4．
+\begin{example}[][80mm]
+设 $m,n\geq2$，$m\times n$ 数表中的每个数都是实数．一次操作是：选取各数之和为负数的一行或一列，将其中的每个数都变为它的相反数．若各行、各列的和都非负，则操作停止．
+\begin{parts}
+\item 证明：无论每次怎样选取，操作必在有限次后停止；
+\item 若数表中的每个数都是 $1$ 或 $-1$，证明：操作的次数不超过 $mn$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+以表中全部数之和 $\Sigma$ 为单调变量：被变号的一行（列）之和由 $s<0$ 变为 $-s$，$\Sigma$ 增加 $-2s$；（1）用状态有限，（2）用整数增量至少为 $2$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：每步的选择任意，只问是否停止及次数的上界}{寻找每次操作都严格增加的量：被变号的一行（列）之和由负变正，表中全部数之和 $\Sigma$ 严格增加．}
+
+\map{（1）\goal{有限次停止}\from\need{$\Sigma$ 严格增加\\状态至多 $2^{mn}$ 种\from{}每个位置上只能是原数或其相反数}}
+
+\map{（2）\goal{次数不超过 $mn$}\from\need{$\Sigma$ 为整数，每次至少增加 $2$\\$-mn\leq\Sigma\leq mn$}}
+\end{thinkmap}
+
+\begin{solution}
+记 $\Sigma$ 为表中全部数之和．
+
+若所选一行（列）各数之和为 $s<0$，变号后该行（列）之和为 $-s$，其余各数不变，故 $\Sigma$ 增加 $-2s>0$．
+\begin{parts}
+\item 每个位置上的数始终是原来的数或它的相反数，数表至多有 $2^{mn}$ 种状态．
+
+$\Sigma$ 每次严格增加，由\mbox{结论~\ref{c10:mono}（2）}，操作中出现的状态两两不同．
+
+\result{所以操作至多进行 $2^{mn}-1$ 次，必在有限次后停止．}
+\item 各数为 $\pm1$ 时，各行、各列之和都是整数，所选一行（列）之和 $s\leq-1$，$\Sigma$ 每次至少增加 $2$．
+
+又 $mn$ 个数都属于 $\left\{1,-1\right\}$，始终有 $-mn\leq\Sigma\leq mn$．
+
+设共操作 $t$ 次，初始与最后的和分别为 $\Sigma_0$、$\Sigma_t$，则
+$$
+mn\geq\Sigma_t\geq\Sigma_0+2t\geq-mn+2t .
+$$
+
+\result{所以 $t\leq mn$，操作的次数不超过 $mn$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问中每步的增量 $-2s$ 可以任意小，单靠 $\Sigma$ 有界不能保证终止，须由“状态有限”得到结论；第（2）问的数为整数，增量有正的下界 $2$，于是得到次数的估计．
+\end{remark}
+
+\section{极端原理}
+
+在有限集或正整数集的子集中取最大的、最小的或第一个满足（不满足）某一条件的对象，由它的极端性导出结论，这一方法称为\term{极端原理}．
+
+\begin{conclusion}[极端原理]\label{c10:ext}
+\begin{points}
+\item \term{最小数原理}：正整数集的非空子集有最小元；有限个实数中有最大者与最小者（本课承认）．
+\item 最小反例：证明“对一切正整数 $n$，$P\left(n\right)$ 成立”时，设结论不成立，取使 $P\left(n\right)$ 不成立的最小的 $n$，则 $P\left(1\right),\cdots,P\left(n-1\right)$ 都成立，由此导出 $P\left(n\right)$ 成立，得到矛盾．
+\item 研究排列、数集或序列的结构时，先确定最大元、最小元、第一个满足条件的项，或与给定元距离最近的元．
+\item 在由项逐个排成的序列中，先考察可能的相邻项最少的项：若某项只有两个可能的相邻项，且它不是序列的首项或末项，则这两个都是它的相邻项．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c10:ext}（2）}：不使 $P\left(n\right)$ 成立的正整数组成的集合若非空，由最小数原理有最小元 $n_0$，小于 $n_0$ 的正整数都使 $P$ 成立．
+
+这与数学归纳法等价：归纳步骤“由 $P\left(1\right),\cdots,P\left(n-1\right)$ 推出 $P\left(n\right)$”正是排除最小反例的论证．
+
+\mbox{结论~\ref{c10:ext}（4）}：序列中不是首项或末项的项恰有两个相邻项，它们都属于该项的可能相邻项；可能的相邻项只有两个时，二者都须用到．
+\end{derivation}
+
+\begin{explanation}
+极端对象按所证结论选取：证明对一切下标成立时，取第一个不成立的下标（例~5 第三步）；数列可能变号时，取第一个正项（例~5 第一步）；条件按到某一元的距离排序时，取距离最近的元（例~4：到 $a_1$ 距离为 $1$ 的数一定存在，故 $a_2=a_1\pm1$）；证明“不存在”而计数与染色都给不出矛盾时，取可能相邻项最少的项（例~6（2）中角上的点）．
+
+题设在某一代换下不变时，可减少一半的讨论：例~4 以 $m+1-a_n$ 代换 $a_n$，各项之间的距离不变，$a_2=a_1-1$ 的情形归结为 $a_2=a_1+1$；使用前须说明代换后仍为 $1,2,\cdots,m$ 的排列，且两个数列仍满足性质 $P$．
+\end{explanation}
+
+\begin{attention}
+最大（小）值可能出现多次时，须取第一次出现的位置：例~7（1）解法二若取最大项的其他位置，它前面已有与它相等的项，不是 $G$ 时刻．
+
+例~5 不能默认各项为正：$a_n=-\dfrac1{2^n}$ 递增，满足性质①②，是公比为 $\dfrac12$ 的等比数列；只讨论 $q>1$ 会漏掉 $a_1<0$、$0<q<1$ 的情形．
+\end{attention}
+
+\importance{3}
+% 题源ID：L10-MMS1-E04；类别：规范化整理；精确路径：`课程LaTeX/上海高考数学合集/原卷/2020年上海高考数学试卷.pdf`（第4页）；题号：T21（3）；范围：只取原第（3）问，将性质 P 的定义写入题干；“试求所有满足条件的 {a_n}”改为“求所有满足条件的 {a_n}”；其余仅统一符号和排版．
+\begin{example}[2020上海高考·T21（3）][80mm]
+对于有限数列 $\left\{a_n\right\}$，若 $\left\lvert a_1-a_2\right\rvert\leq\left\lvert a_1-a_3\right\rvert\leq\cdots\leq\left\lvert a_1-a_m\right\rvert$，其中 $m$ 是项数，则称 $\left\{a_n\right\}$ 满足性质 $P$．若数列 $\left\{a_n\right\}$ 是 $1,2,3,\cdots,m$ 的一个排列（$m\geq4$），数列 $\left\{b_n\right\}$ 满足 $b_k=a_{k+1}$（$k=1,2,\cdots,m-1$），且 $\left\{a_n\right\}$、$\left\{b_n\right\}$ 都满足性质 $P$，求所有满足条件的 $\left\{a_n\right\}$．
+\end{example}
+
+\begin{approach}
+到 $a_1$ 距离为 $1$ 的数存在，故 $a_2=a_1\pm1$；$a_2=a_1+1$ 时比较 $a_1-1$ 与 $a_1+2$ 在两个数列中的先后；$a_2=a_1-1$ 的情形以 $m+1-a_n$ 代换 $a_n$，归结为 $a_2=a_1+1$ 的情形．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 性质 $P$ 表示其余各项按到首项的距离由近及远排列；$\left\{a_n\right\}$ 以 $a_1$ 为参照，$\left\{b_n\right\}$ 以 $a_2$ 为参照，两种排列方式须给出同一列 $a_3,\cdots,a_m$．
+\xtry 列举 $m=4$ 的 $24$ 个排列，归纳答案的形式．
+\xstuck 列举得到 $1,2,3,4$；$2,1,3,4$；$4,3,2,1$；$3,4,2,1$，但小情形不能说明一般的 $m$ 没有其他排列．
+\xturn 从最近的元入手：到 $a_1$ 距离为 $1$ 的数存在，故 $a_2=a_1\pm1$；$a_1$ 另一侧最近的数与 $a_2$ 外侧最近的数，到 $a_1$ 与到 $a_2$ 的距离大小相反．
+\xpath \map{$a_2=a_1+1$\so\casesplit{$a_1-1$、$a_1+2$ 是否都属于 $\left\{1,\cdots,m\right\}$}{\when{都属于}{两种次序矛盾}\\\when{$a_1=1$}{$1,2,\cdots,m$}\\\when{$a_1=m-1$}{$m-1,m,m-2,\cdots,1$}}}
+\xcheck $a_2=a_1-1$ 时以 $m+1-a_n$ 代换 $a_n$，归结为上一种情形；四个排列代回都满足条件．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+满足性质 $P$ 的数列中，到首项的距离随下标不减．
+
+$m\geq4$，$a_1-1$ 与 $a_1+1$ 中至少有一个属于 $\left\{1,2,\cdots,m\right\}$，它是到 $a_1$ 距离最小的项，所以 $\left\lvert a_1-a_2\right\rvert=1$．
+
+\begin{branches}
+\item[$a_2=a_1+1$ 时：]若 $2\leq a_1\leq m-2$，则 $x=a_1-1$ 与 $y=a_1+2$ 都属于 $\left\{1,2,\cdots,m\right\}$，且都在 $a_3,\cdots,a_m$ 中．
+
+在 $\left\{a_n\right\}$ 中，$\left\lvert a_1-x\right\rvert=1<2=\left\lvert a_1-y\right\rvert$，故 $x$ 排在 $y$ 之前；在 $\left\{b_n\right\}$ 中，$\left\lvert a_2-y\right\rvert=1<2=\left\lvert a_2-x\right\rvert$，故 $y$ 排在 $x$ 之前，矛盾．
+
+若 $a_1=1$，则 $a_2=2$，其余的数 $3,4,\cdots,m$ 到 $1$ 的距离两两不同，须按从小到大排列，$\left\{a_n\right\}$ 为 $1,2,\cdots,m$．
+
+若 $a_1=m-1$，则 $a_2=m$，其余的数 $1,2,\cdots,m-2$ 到 $m-1$ 的距离两两不同，须按从大到小排列，$\left\{a_n\right\}$ 为 $m-1,m,m-2,\cdots,1$．
+\item[$a_2=a_1-1$ 时：]令 $a_n'=m+1-a_n$，则 $\left\{a_n'\right\}$ 也是 $1,2,\cdots,m$ 的排列，$\left\lvert a_i'-a_k'\right\rvert=\left\lvert a_i-a_k\right\rvert$，故 $\left\{a_n'\right\}$ 与 $\left\{a_{n+1}'\right\}$ 也都满足性质 $P$，且 $a_2'=a_1'+1$．
+
+由上一种情形，$\left\{a_n'\right\}$ 为 $1,2,\cdots,m$ 或 $m-1,m,m-2,\cdots,1$，于是 $\left\{a_n\right\}$ 为 $m,m-1,\cdots,1$ 或 $2,1,3,4,\cdots,m$．
+\end{branches}
+
+检验：$1,2,\cdots,m$ 与 $m,m-1,\cdots,1$ 去掉首项后仍为单调数列，到首项的距离递增；$2,1,3,\cdots,m$ 到 $2$ 的距离依次为 $1,1,2,\cdots,m-2$，去掉首项后 $1,3,\cdots,m$ 到 $1$ 的距离递增；$m-1,m,m-2,\cdots,1$ 同理．
+
+\result{所以满足条件的 $\left\{a_n\right\}$ 为 $1,2,\cdots,m$；$2,1,3,\cdots,m$；$m,m-1,\cdots,1$；$m-1,m,m-2,\cdots,1$．}
+\end{solution}
+
+\begin{remark}
+距离最近的元联系两个参照点：$a_2$ 是 $a_1$ 的最近元，$a_1$ 两侧与 $a_2$ 外侧的最近元给出两个相反的不等式．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS1-E05；类别：规范化整理；精确路径：`2027Winter/references/2020北京.pdf`（网址 https://gaokao-math.pages.dev/普通高考/2020/2020北京.pdf，非官方排版，第2页）；题号：T21（3）；范围：只取原第（3）问，将性质①②写入题干；其余仅统一符号和排版．
+\begin{example}[2020北京卷·T21（3）][100mm]
+已知 $\left\{a_n\right\}$ 是无穷数列．给出两个性质：
+\begin{statements}
+\item 对于 $\left\{a_n\right\}$ 中任意两项 $a_i,a_j$（$i>j$），在 $\left\{a_n\right\}$ 中都存在一项 $a_m$，使 $\dfrac{a_i^2}{a_j}=a_m$；
+\item 对于 $\left\{a_n\right\}$ 中任意项 $a_n$（$n\geq3$），在 $\left\{a_n\right\}$ 中都存在两项 $a_k,a_l$（$k>l$），使得 $a_n=\dfrac{a_k^2}{a_l}$．
+\end{statements}
+若 $\left\{a_n\right\}$ 是递增数列，且同时满足性质①和性质②，证明：$\left\{a_n\right\}$ 为等比数列．
+\end{example}
+
+\begin{approach}
+取第一个正项证明各项同号；由同号证明性质②中的 $k$、$l$ 都小于 $n$；再取第一个不等于 $a_1q^{n-1}$ 的项 $a_n$，由②得 $a_n>a_1q^{n-1}$，由①得 $a_1q^{n-1}$ 是介于 $a_{n-1}$ 与 $a_n$ 之间的项，矛盾．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 两个性质都是“由两项生成一项”；所证为对一切 $n$，$a_n=a_1q^{n-1}$，其中 $q=\dfrac{a_2}{a_1}$．
+\xtry 由①取 $i=2$，$j=1$，$\dfrac{a_2^2}{a_1}=a_1q^2$ 是某一项，希望它是 $a_3$，再依次向后推．
+\xstuck ①只说明 $a_1q^2$ 在数列中，不能确定它的下标；②给出 $a_3$ 的表示，但其中的 $k$、$l$ 可能大于 $3$，无法由前两项定出 $a_3$．
+\xturn 先证②中的 $k<n$（各项同号时 $\frac{a_k^2}{a_l}>a_k$），于是 $a_n$ 由前面的项生成；再取第一个不等于 $a_1q^{n-1}$ 的项 $a_n$，前 $n-1$ 项成等比数列，$a_n$ 只能是 $a_1q^{2k-l-1}$．
+\xpath \map{$a_n=a_1q^{n-1}$\from\need{②：$a_n=a_1q^{2k-l-1}>a_{n-1}$\so{}$a_n\geq a_1q^{n-1}$\\①：$a_1q^{n-1}=\frac{a_{n-1}^2}{a_{n-2}}$ 是某一项且大于 $a_{n-1}$\so$a_n\leq a_1q^{n-1}$}}
+\xcheck 各项同号须先证：取第一个正项 $a_N$，$a_{N+1}$ 无法由②表示；$a_1<0$ 时 $0<q<1$，$a_1q^{t-1}$ 仍关于 $t$ 严格增．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+各项都出现在①的分母中，故 $a_n\neq0$．
+\begin{steps}
+\item 各项同号．
+
+假设不然，由 $\left\{a_n\right\}$ 递增，存在 $N\geq2$，使 $a_{N-1}<0<a_N$，$a_N$ 是第一个正项．
+
+对 $a_{N+1}$ 用性质②：存在 $k>l$，使 $a_{N+1}=\dfrac{a_k^2}{a_l}$．
+
+$a_{N+1}>0$，故 $a_l>0$，$l\geq N$，$k\geq N+1$，从而 $a_k\geq a_{N+1}$．
+
+又 $a_k>a_l>0$，$\dfrac{a_k}{a_l}>1$，于是 $a_{N+1}=a_k\cdot\dfrac{a_k}{a_l}>a_k\geq a_{N+1}$，矛盾．
+\item 性质②中 $l<k<n$．
+
+若各项为正，由 $a_k>a_l>0$ 得 $\dfrac{a_k}{a_l}>1$；若各项为负，由 $a_l<a_k<0$ 得 $0<\dfrac{a_k}{a_l}<1$．
+
+两种情形都有 $a_n=a_k\cdot\dfrac{a_k}{a_l}>a_k$，由递增得 $n>k>l$．
+\item 最小反例．
+
+记 $q=\dfrac{a_2}{a_1}$，$u_t=a_1q^{t-1}$（$t\in\N^*$）．
+
+由第一步 $q>0$：$a_1>0$ 时 $q>1$，$a_1<0$ 时 $0<q<1$，两种情形 $u_t$ 都关于 $t$ 严格增．
+
+假设 $\left\{a_n\right\}$ 不是等比数列，取使 $a_n\neq u_n$ 的最小的 $n$，则 $n\geq3$，且 $a_t=u_t$（$t<n$）．
+
+由第二步，$a_n=\dfrac{a_k^2}{a_l}$，$l<k<n$，故
+$$
+a_n=\frac{u_k^2}{u_l}=a_1q^{2k-l-1}=u_{2k-l} .
+$$
+
+$a_n>a_{n-1}=u_{n-1}$，由 $u_t$ 严格增得 $2k-l>n-1$，即 $2k-l\geq n$，所以 $a_n\geq u_n$；又 $a_n\neq u_n$，故 $a_n>u_n$．
+
+另一方面，由性质①（$i=n-1$，$j=n-2$），$\dfrac{a_{n-1}^2}{a_{n-2}}=\dfrac{u_{n-1}^2}{u_{n-2}}=u_n$ 是某一项 $a_m$．
+
+$a_m=u_n>u_{n-1}=a_{n-1}$，故 $m\geq n$；$a_m=u_n<a_n$，故 $m<n$，矛盾．
+\end{steps}
+
+\result{所以对一切 $n\in\N^*$，$a_n=a_1q^{n-1}$，$\left\{a_n\right\}$ 为等比数列．}
+\end{solution}
+
+\begin{remark}
+本题两次使用极端原理：第一个正项排除变号的情形，第一个不符合的项完成归纳．
+
+最小反例的关键是第二步：只有证明了 $k$、$l$ 都小于 $n$，“前 $n-1$ 项成等比数列”才能用于 $a_n$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L10-MMS1-E06；类别：规范化整理；精确路径：`2027Winter/references/2025北京.pdf`（网址 https://gaokao-math.pages.dev/普通高考/2025/2025北京.pdf，非官方排版，第2页）；题号：T21（2）（3）；范围：删去原第（1）问（第 1 项为 (3,3) 时写出第 2 项），原第（2）（3）问依次记为第（1）（2）问；其余仅统一符号和排版．原第（1）（2）问另用于 MMS2 第九课（不同班级）．
+\begin{example}[2025北京卷·T21（2）（3）][100mm]
+已知集合 $A=\left\{1,2,\cdots,8\right\}$，$M=\left\{\left(x,y\right)\mathrel{}\middle|\mathrel{}x\in A,\,y\in A\right\}$．从 $M$ 中选取 $n$ 个不同的元素组成一个序列：$\left(x_1,y_1\right),\left(x_2,y_2\right),\cdots,\left(x_n,y_n\right)$，其中 $\left(x_i,y_i\right)$ 称为该序列的第 $i$ 项（$i=1,2,\cdots,n$）．若该序列的相邻项 $\left(x_i,y_i\right)$、$\left(x_{i+1},y_{i+1}\right)$ 满足
+$$
+\begin{cases}\left\lvert x_{i+1}-x_i\right\rvert=3,\\\left\lvert y_{i+1}-y_i\right\rvert=4\end{cases}\text{或}\quad\begin{cases}\left\lvert x_{i+1}-x_i\right\rvert=4,\\\left\lvert y_{i+1}-y_i\right\rvert=3\end{cases}\left(i=1,2,\cdots,n-1\right),
+$$
+则称该序列为 $K$ 列．
+\begin{parts}
+\item 设 $\Gamma$ 为 $K$ 列，且 $\Gamma$ 中的项 $\left(x_i,y_i\right)$（$i=1,2,\cdots,n$）满足：当 $i$ 为奇数时，$x_i\in\left\{1,2,7,8\right\}$；当 $i$ 为偶数时，$x_i\in\left\{3,4,5,6\right\}$．判断 $\left(3,2\right)$、$\left(4,4\right)$ 能否同时为 $\Gamma$ 中的项，并说明理由；
+\item 证明：由 $M$ 的全部元素组成的序列都不是 $K$ 列．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）相邻两项的坐标差的绝对值之和为 $7$，按 $x+y$ 的奇偶染色；（2）两色各 $32$ 个点，染色给不出矛盾，改为考察角上的点：它们只有两个邻点．
+\end{approach}
+
+\begin{thinkmap}
+\cue{（1）特征：相邻两项 $\left\lvert x_{i+1}-x_i\right\rvert+\left\lvert y_{i+1}-y_i\right\rvert=7$ 为奇数}{按 $x+y$ 的奇偶染色，相邻两项颜色不同，下标同奇偶的项颜色相同．}
+
+\begin{explore}
+\xobs （2）所证为“不存在”，须对一切排法导出矛盾；$64$ 个点全部用到，除首项、末项外每个点都有两个相邻项．
+\xtry 仿照第（1）问按 $x+y$ 的奇偶染色．
+\xstuck 两种颜色各有 $32$ 个点，交替排列不产生矛盾；按 $x$ 是否属于 $\left\{1,2,7,8\right\}$ 分类，也只得到“两类点交替”，计数上没有矛盾．
+\xturn 考察可能的相邻项最少的点：角上的点只有两个可能的相邻项，若它不是首项或末项，它的两个相邻项完全确定．
+\xpath \map{\need{$\left(1,1\right)$、$\left(8,8\right)$ 的可能相邻项都是 $\left(4,5\right)$、$\left(5,4\right)$\so{}二者之一为首项或末项\\$\left(1,8\right)$、$\left(8,1\right)$ 的可能相邻项都是 $\left(4,4\right)$、$\left(5,5\right)$\so{}二者之一为首项或末项}\so$\left(5,5\right)$ 有三个相邻项}
+\xcheck 首项、末项已用完，$\left(1,2\right)$、$\left(2,1\right)$ 以及 $\left(1,8\right)$、$\left(8,1\right)$ 中的另一个都须与 $\left(5,5\right)$ 相邻．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 相邻两项满足 $\left\lvert x_{i+1}-x_i\right\rvert+\left\lvert y_{i+1}-y_i\right\rvert=7$，故 $x_{i+1}+y_{i+1}$ 与 $x_i+y_i$ 的奇偶性相反．
+
+由数学归纳法，$x_i+y_i$ 与 $x_1+y_1+i-1$ 同奇偶，下标同奇偶的项的坐标和同奇偶．
+
+若 $\left(3,2\right)$、$\left(4,4\right)$ 都是 $\Gamma$ 中的项，它们的横坐标都属于 $\left\{3,4,5,6\right\}$，下标都是偶数，坐标和应同奇偶；而 $3+2=5$ 为奇数，$4+4=8$ 为偶数，矛盾．
+
+\result{所以 $\left(3,2\right)$、$\left(4,4\right)$ 不能同时为 $\Gamma$ 中的项．}
+\item 对 $P\in M$，称 $M$ 中能与 $P$ 相邻的点为 $P$ 的邻点．
+
+由 $1\pm3$、$1\pm4$、$8\pm3$、$8\pm4$ 中只有 $4$、$5$、$5$、$4$ 属于 $A$，逐一计算得：
+
+$\left(1,1\right)$ 与 $\left(8,8\right)$ 的邻点都是 $\left(4,5\right)$、$\left(5,4\right)$；$\left(1,8\right)$ 与 $\left(8,1\right)$ 的邻点都是 $\left(4,4\right)$、$\left(5,5\right)$；$\left(1,2\right)$ 的邻点是 $\left(4,6\right)$、$\left(5,5\right)$；$\left(2,1\right)$ 的邻点是 $\left(5,5\right)$、$\left(6,4\right)$．
+
+假设由 $M$ 的全部元素组成的序列 $\Gamma$ 是 $K$ 列．
+
+$\Gamma$ 中除首项、末项外，每一项恰有两个相邻项，且都是它的邻点．
+
+若 $\left(1,1\right)$、$\left(8,8\right)$ 都不是首项或末项，则二者的相邻项都是 $\left(4,5\right)$、$\left(5,4\right)$，$\Gamma$ 中依次相邻地出现 $\left(5,4\right)$，$\left(1,1\right)$，$\left(4,5\right)$，$\left(8,8\right)$，$\left(5,4\right)$，$\left(5,4\right)$ 出现两次，矛盾．
+
+所以 $\left(1,1\right)$、$\left(8,8\right)$ 中至少有一个是首项或末项；同理，$\left(1,8\right)$、$\left(8,1\right)$ 中至少有一个是首项或末项．
+
+首项与末项只有两个，所以 $\left(1,2\right)$、$\left(2,1\right)$ 都不是首项或末项，且 $\left(1,8\right)$、$\left(8,1\right)$ 中恰有一个不是首项或末项．
+
+这三个点都只有两个邻点，其中都含 $\left(5,5\right)$，故它们都与 $\left(5,5\right)$ 相邻，$\left(5,5\right)$ 在 $\Gamma$ 中有三个相邻项，矛盾．
+
+\figurepair{\FigAKCorner}{$\left(1,1\right)$、$\left(8,8\right)$ 只有两个公共邻点，二者不能都在序列中间}{\FigAKCenter}{$\left(1,2\right)$、$\left(2,1\right)$ 与 $\left(1,8\right)$、$\left(8,1\right)$ 都以 $\left(5,5\right)$ 为邻点}
+
+\result{所以由 $M$ 的全部元素组成的序列都不是 $K$ 列．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问的染色是不变量；第（2）问中两种颜色的点数相等，染色给不出矛盾，改用“可能的相邻项最少的点”，由角上 $6$ 个点的邻点导出矛盾．
+\end{remark}
+
+\section{离散介值与抽屉原理}
+
+第六课的介值定理要求函数在闭区间上连续；对于整数列，相邻项的差不超过 $1$ 时也有相应的结论，称为\term{离散介值}．
+
+\begin{conclusion}[离散介值]\label{c10:div}
+\begin{points}
+\item 若整数列 $x_0,x_1,\cdots,x_N$ 满足 $x_{i+1}-x_i\leq1$（$i=0,1,\cdots,N-1$），则对满足 $x_0\leq c\leq x_N$ 的每个整数 $c$，存在 $i$ 使 $x_i=c$．
+\item 若 $B_0<B_1<\cdots<B_m$，且 $B_i-B_{i-1}\leq h$（$i=1,2,\cdots,m$），则对 $B_0\leq A<B_m$，记 $r=\max\left\{i\mathrel{}\middle|\mathrel{}B_i\leq A\right\}$，有 $0\leq A-B_r<h$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[抽屉原理]\label{c10:pigeon}
+$n+1$ 个量都取 $n$ 个值之一时，其中必有两个相等（本学期第四课结论《新定义的量词结构》（4））．证明“存在两个下标使某一等式成立”时，先将等式化为某个量在两个下标处的值相等，再由离散介值与整数性说明这个量可能的值少于下标的个数．
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c10:div}（1）}：$c=x_0$ 时取 $i=0$．
+
+设 $c>x_0$，令 $i_0=\max\left\{i\mathrel{}\middle|\mathrel{}x_i<c\right\}$（集合含 $0$，非空；$x_N\geq c$，故 $i_0<N$）．
+
+由 $i_0$ 的最大性，$x_{i_0+1}\geq c$；又 $x_{i_0}\leq c-1$，$x_{i_0+1}\leq x_{i_0}+1\leq c$，所以 $x_{i_0+1}=c$．
+
+\mbox{结论~\ref{c10:div}（2）}：$B_0\leq A$，集合非空；$A<B_m$，故 $r<m$，由 $r$ 的最大性，$B_{r+1}>A$，于是 $0\leq A-B_r<B_{r+1}-B_r\leq h$．
+\end{derivation}
+
+\begin{explanation}
+题设给出相邻项之差的上界时（例~7（2）中 $a_n-a_{n-1}\leq1$，例~9 中 $B_i-B_{i-1}=b_i\leq m$），取最后一个小于（不超过）目标值的项，它与目标值的差由步长控制．
+
+离散介值以“步长不超过 $1$”代替介值定理中的连续性，“最后一个小于 $c$ 的下标”对应连续情形中的确界．
+
+数列不单调时，改为考察前 $n$ 项的最大值：它单调不减，只在刷新最大值时增加，每次至多增加步长的上界（例~7（2）中的 $M_n$，例~8 中系数的最大值 $K_n$）．
+
+与抽屉原理配合时，抽屉的个数由整数性确定：例~9 中 $0\leq A_k-B_{r_k}<m$，由整数性化为 $A_k-B_{r_k}\leq m-1$，可能的值为 $m$ 个，而 $k$ 有 $m+1$ 个取值．
+\end{explanation}
+
+\begin{attention}
+步长条件只限制增加的幅度，减小可以任意；相邻项之差为 $2$ 时可以跳过中间值（$0,2,4$ 取不到 $1$、$3$）．
+
+抽屉原理给出的两个相等量没有指定下标的先后：例~9 得到 $p>q$ 后，还须由 $A_p>A_q$ 推出 $r_p>r_q$，才满足 $s>t$．
+\end{attention}
+
+\importance{2}
+% 题源ID：L10-MMS1-E07；类别：规范化整理；精确路径：`2027Winter/references/2016北京卷（理）.pdf`（网址 https://gaokao-math.pages.dev/普通高考/2016/2016北京理.pdf，非官方排版，第2页）；题号：T20（2）（3）；范围：删去原第（1）问（对数列 -2,2,-1,1,3 写出 G(A)），原第（2）（3）问依次记为第（1）（2）问；其余仅统一符号和排版．
+\begin{example}[2016北京卷（理）·T20（2）（3）][80mm]
+设数列 $A$：$a_1,a_2,\cdots,a_N$（$N\geq2$）．如果对小于 $n$（$2\leq n\leq N$）的每个正整数 $k$ 都有 $a_k<a_n$，则称 $n$ 是数列 $A$ 的一个“$G$ 时刻”．记 $G\left(A\right)$ 是数列 $A$ 的所有“$G$ 时刻”组成的集合．
+\begin{parts}
+\item 证明：若数列 $A$ 中存在 $a_n$ 使得 $a_n>a_1$，则 $G\left(A\right)\neq\varnothing$；
+\item 证明：若数列 $A$ 满足 $a_n-a_{n-1}\leq1$（$n=2,3,\cdots,N$），则 $G\left(A\right)$ 的元素个数不小于 $a_N-a_1$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）解法一取第一个大于 $a_1$ 的项，解法二取最大项第一次出现的位置；（2）前 $n$ 项的最大值 $M_n$ 只在 $G$ 时刻增加，每次至多增加 $1$．
+\end{approach}
+
+\begin{thinkmap}
+\map{（1）\goal{要找一个 $G$ 时刻}\from\paths{\ok{第一个大于 $a_1$ 的项（解法一）}\\[2pt]\ok{最大项第一次出现的位置（解法二）}\\[2pt]\no{最大项的任一位置}{最大值可能多次出现，后面的位置之前已有相等的项}}}
+
+\begin{explore}
+\xobs （2）$a_n$ 每步至多增加 $1$，可以任意减小；所求是 $G$ 时刻个数的下界，而 $G$ 时刻是“前面所有项都被超过”的时刻．
+\xtry 比较相邻两项，或对 $a_N-a_1$ 用数学归纳法．
+\xstuck $a_n$ 不单调，相邻两项的大小与 $n$ 是否为 $G$ 时刻无关，$G$ 时刻之间相隔的项数也不确定．
+\xturn 考察前 $n$ 项的最大值 $M_n$：它单调不减，只在 $G$ 时刻增加，且增加的量至多为 $1$．
+\xpath \map{$\left\lvert G\left(A\right)\right\rvert\geq M_N-M_1\geq a_N-a_1$\from\need{$n\notin G\left(A\right)$ 时 $M_n=M_{n-1}$\\$n\in G\left(A\right)$ 时 $M_n=a_n\leq a_{n-1}+1\leq M_{n-1}+1$}}
+\xcheck $a_n=n$ 时 $G\left(A\right)=\left\{2,3,\cdots,N\right\}$，个数为 $N-1=a_N-a_1$，下界可以取到．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item \method{解法一（第一个大于首项的项）}由题设，集合 $\left\{n\mathrel{}\middle|\mathrel{}a_n>a_1\right\}$ 非空，记其最小元为 $n_0$，则 $n_0\geq2$．
+
+对 $1\leq k<n_0$：$k=1$ 时 $a_1<a_{n_0}$；$2\leq k<n_0$ 时，由 $n_0$ 的最小性，$a_k\leq a_1<a_{n_0}$．\result{所以 $n_0\in G\left(A\right)$，$G\left(A\right)\neq\varnothing$．}
+
+\method{解法二（最大项第一次出现）}记 $a_1,\cdots,a_N$ 的最大值为 $M$，则 $M>a_1$；取 $a_n=M$ 的最小下标 $n_0$，则 $n_0\geq2$．
+
+对 $k<n_0$，$a_k\leq M$ 且 $a_k\neq M$，故 $a_k<a_{n_0}$．\result{所以 $n_0\in G\left(A\right)$，$G\left(A\right)\neq\varnothing$．}
+\item 若 $a_N\leq a_1$，结论成立．
+
+以下设 $a_N>a_1$．
+
+记 $M_n=\max\left\{a_1,a_2,\cdots,a_n\right\}$（$1\leq n\leq N$），则 $M_1=a_1$，$M_N\geq a_N$，$M_n\geq M_{n-1}$．
+
+若 $n\notin G\left(A\right)$（$n\geq2$），则存在 $k<n$ 使 $a_k\geq a_n$，$a_n\leq M_{n-1}$，故 $M_n=M_{n-1}$．
+
+若 $n\in G\left(A\right)$，则 $M_n=a_n\leq a_{n-1}+1\leq M_{n-1}+1$．
+
+将 $n=2,3,\cdots,N$ 的各式相加，得
+$$
+a_N-a_1\leq M_N-M_1=\sum_{n=2}^N\left(M_n-M_{n-1}\right)\leq\left\lvert G\left(A\right)\right\rvert .
+$$
+
+\result{所以 $G\left(A\right)$ 的元素个数不小于 $a_N-a_1$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问的两种解法都取极端的下标：解法一只将各项与 $a_1$ 比较，解法二对全部项取最大，这一取法在第（2）问中推广为前 $n$ 项的最大值 $M_n$．
+
+第（2）问的 $M_n$ 单调不减、每次至多增加 $1$，各项不必是整数．
+\end{remark}
+
+\importance{3}
+% 题源ID：L10-MMS1-E08；类别：规范化整理；精确路径：`课程LaTeX/上海高考数学合集/原卷/2019年上海高考数学试卷 .pdf`（第4页）；题号：T21（2）（3）；范围：删去原第（1）问（a1=1，d=2 时求 a4），原第（2）（3）问依次记为第（1）（2）问；原题“对任意 n∈[2,100]，存在 a_n=a_i+d，i∈[1,n-1]”改述为“对任意整数 n∈[2,100]，存在整数 i∈[1,n-1]，使得 a_n=a_i+d”，并写明 d 为常数；“若 a_k 与前 n 项中某一项相等”改述为“若 a_k（2≤k≤100）与它前面的某一项相等”；“求证”改为“证明”，“请用”改为“用”．
+\begin{example}[2019上海高考·T21（2）（3）][90mm]
+已知数列 $\left\{a_n\right\}$ 共有 $100$ 项，$a_1=a$，$d$ 为常数，且对任意整数 $n\in\left[2,100\right]$，存在整数 $i\in\left[1,n-1\right]$，使得 $a_n=a_i+d$．若 $a_k$（$2\leq k\leq100$）与它前面的某一项相等，则称 $a_k$ 具有性质 $P$．
+\begin{parts}
+\item 若 $\left\{a_n\right\}$ 不是等差数列，证明：$\left\{a_n\right\}$ 中存在具有性质 $P$ 的项；
+\item 若 $\left\{a_n\right\}$ 中恰有三项具有性质 $P$，这三项的和为 $c$，用 $a$、$d$、$c$ 表示 $a_1+a_2+\cdots+a_{100}$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+各项写成 $a+k_nd$，新的系数至多比已有的最大系数大 $1$，系数集合由连续整数组成；不具有性质 $P$ 的项恰为每个系数第一次出现的项；须先说明 $d\neq0$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 每一项都比前面某一项大 $d$，各项都形如 $a+kd$（$k$ 为非负整数）；所求的和只与各项的系数 $k$ 有关．
+\xtry 由第（1）问推出数列的形状，例如 $a,a+d,a+d,a+2d,\cdots$，再分情形求和．
+\xstuck 具有性质 $P$ 的三项可以出现在任何位置，取值也各不相同，按位置与取值逐一讨论无法完成．
+\xturn 整体考察系数组成的集合：新的系数至多比已有的最大系数大 $1$，系数集合由连续整数组成；不具有性质 $P$ 的项恰为每个系数第一次出现的项．
+\xpath \map{和$=c+\left(97\text{ 个两两不同的项之和}\right)$\from{}系数集合为 $\left\{0,1,\cdots,96\right\}$\from\need{系数集合由连续整数组成\\不同的项恰有 $97$ 个}}
+\xcheck $d=0$ 时第 $2$ 至第 $100$ 项都具有性质 $P$，与“恰有三项”矛盾，故 $d\neq0$，不同的系数对应不同的项．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+令 $k_1=0$．
+
+由题设与数学归纳法，$a_n=a+k_nd$，其中 $k_n=k_i+1$（$i<n$，$i$ 为题设中的下标），$k_n$ 为非负整数．
+
+记 $K_n=\max\left\{k_1,k_2,\cdots,k_n\right\}$．
+
+对 $n$ 用数学归纳法证明：$\left\{k_1,k_2,\cdots,k_n\right\}=\left\{0,1,\cdots,K_n\right\}$．
+
+$n=1$ 时成立；若对 $n$ 成立，则 $k_{n+1}=k_i+1\in\left[1,K_n+1\right]$，它或者属于 $\left\{0,1,\cdots,K_n\right\}$，或者等于 $K_n+1$，结论对 $n+1$ 也成立．
+\begin{parts}
+\item $d=0$ 时各项都等于 $a$，$\left\{a_n\right\}$ 是等差数列；所以 $d\neq0$，$a_s=a_t$ 当且仅当 $k_s=k_t$．
+
+假设没有具有性质 $P$ 的项，则 $k_1,k_2,\cdots,k_{100}$ 两两不同，每个 $k_{n+1}$ 都不属于 $\left\{0,1,\cdots,K_n\right\}$，故 $k_{n+1}=K_n+1$．
+
+由数学归纳法，$k_n=n-1$，$a_n=a+\left(n-1\right)d$，$\left\{a_n\right\}$ 是等差数列，矛盾．
+
+\result{所以 $\left\{a_n\right\}$ 中存在具有性质 $P$ 的项．}
+\item $d=0$ 时第 $2$ 至第 $100$ 项都具有性质 $P$，不合题意，故 $d\neq0$．
+
+$a_n$（$n\geq2$）具有性质 $P$，当且仅当 $k_n\in\left\{k_1,\cdots,k_{n-1}\right\}$．
+
+不具有性质 $P$ 的 $97$ 项（含 $a_1$）的系数两两不同，且每个系数都在第一次出现时属于这些项；所以 $\left\{k_1,\cdots,k_{100}\right\}$ 恰有 $97$ 个元素，由上述结论，它等于 $\left\{0,1,\cdots,96\right\}$．
+
+这 $97$ 项之和为
+$$
+\sum_{j=0}^{96}\left(a+jd\right)=97a+\frac{96\times97}2d=97a+4656d .
+$$
+
+\result{所以 $a_1+a_2+\cdots+a_{100}=97a+4656d+c$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+系数 $k_n$ 的最大值每次至多增加 $1$，这是离散介值的结构：系数集合不会跳过中间的整数．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS1-E09；类别：规范化整理；精确路径：`2027Winter/references/2023北京.pdf`（网址 https://gaokao-math.pages.dev/普通高考/2023/2023北京.pdf，非官方排版，第2页）；题号：T21（3）；范围：只取原第（3）问，将 A_n、B_n、r_k 的定义写入题干；其余仅统一符号和排版．
+\begin{example}[2023北京卷·T21（3）][80mm]
+已知数列 $\left\{a_n\right\}$、$\left\{b_n\right\}$ 的项数均为 $m$（$m>2$），且 $a_n,b_n\in\left\{1,2,\cdots,m\right\}$，$\left\{a_n\right\}$、$\left\{b_n\right\}$ 的前 $n$ 项和分别为 $A_n$、$B_n$，并规定 $A_0=B_0=0$．对于 $k\in\left\{0,1,2,\cdots,m\right\}$，定义 $r_k=\max\left\{i\mathrel{}\middle|\mathrel{}B_i\leq A_k,\,i\in\left\{0,1,2,\cdots,m\right\}\right\}$，其中 $\max M$ 表示数集 $M$ 中最大的数．证明：存在 $p,q,s,t\in\left\{0,1,2,\cdots,m\right\}$，满足 $p>q$，$s>t$，使得 $A_p+B_t=A_q+B_s$．
+\end{example}
+
+\begin{approach}
+由对称性设 $A_m\leq B_m$；$B_i$ 每步至多增加 $m$，差 $A_k-B_{r_k}$ 只能取 $0,1,\cdots,m-1$，对 $m+1$ 个 $k$ 用抽屉原理．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 所证等式即 $A_p-A_q=B_s-B_t$：两个数列各取连续若干项，和相等；题设给出的 $r_k$ 是“不超过 $A_k$ 的最后一个 $B_i$”的下标．
+\xtry 对 $m=3$ 的具体数列写出满足条件的 $p,q,s,t$，寻找一般的取法．
+\xstuck 满足条件的下标随数列的取值而变，没有统一的显式公式；存在性须用不依赖具体数值的论证．
+\xturn 以差 $A_k-B_{r_k}$ 为对象：$B_i$ 每步至多增加 $m$，差落在 $\left\{0,1,\cdots,m-1\right\}$ 中；$k$ 有 $m+1$ 个取值，由抽屉原理有两个差相等．
+\xpath \map{$A_p-A_q=B_{r_p}-B_{r_q}$\from{}$A_p-B_{r_p}=A_q-B_{r_q}$（$p>q$）\from\need{$0\leq A_k-B_{r_k}\leq m-1$\\$m+1$ 个 $k$，$m$ 个可能的值}}
+\xcheck 须先设 $A_m\leq B_m$，保证 $r_k=m$ 时差为 $0$；由 $A_p>A_q$ 得 $r_p>r_q$，取 $s=r_p$，$t=r_q$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+所证等式等价于 $A_p-A_q=B_s-B_t$．
+
+交换 $\left\{a_n\right\}$ 与 $\left\{b_n\right\}$ 的地位，它化为 $B_p-B_q=A_s-A_t$，形式相同，所以只须对 $A_m\leq B_m$ 的情形证明．
+\begin{steps}
+\item $r_k$ 有定义，且 $0\leq A_k-B_{r_k}\leq m-1$．
+
+$B_0=0\leq A_k$，故 $\left\{i\mathrel{}\middle|\mathrel{}B_i\leq A_k\right\}$ 非空，$r_k$ 有定义，$B_{r_k}\leq A_k$．
+
+若 $r_k<m$，由 $r_k$ 的最大性，$B_{r_k+1}>A_k$，于是 $A_k-B_{r_k}<B_{r_k+1}-B_{r_k}=b_{r_k+1}\leq m$，由整数性，$A_k-B_{r_k}\leq m-1$．
+
+若 $r_k=m$，则 $B_m\leq A_k\leq A_m\leq B_m$，$A_k-B_{r_k}=0$．
+\item 抽屉原理．
+
+$k=0,1,\cdots,m$ 共 $m+1$ 个值，而 $A_k-B_{r_k}$ 只能取 $0,1,\cdots,m-1$ 这 $m$ 个值．
+
+由抽屉原理，存在 $p>q$，使 $A_p-B_{r_p}=A_q-B_{r_q}$，即 $A_p-A_q=B_{r_p}-B_{r_q}$．
+\item 确定 $s$、$t$．
+
+$A_p-A_q=a_{q+1}+\cdots+a_p>0$，故 $B_{r_p}>B_{r_q}$；$\left\{B_i\right\}$ 严格增，故 $r_p>r_q$．
+
+取 $s=r_p$，$t=r_q$，则 $s>t$，$A_p+B_t=A_q+B_s$．
+\end{steps}
+
+\result{所以存在满足条件的 $p,q,s,t$．}
+\end{solution}
+
+\begin{remark}
+第一步是\mbox{结论~\ref{c10:div}（2）}（$h=m$）：$B_i$ 每步至多增加 $m$，每个 $A_k$ 与它下方最近的 $B_i$ 相差不足 $m$；第二步由抽屉原理得到两个相等的差．
+
+设 $A_m\leq B_m$ 不能省略：若 $A_k>B_m$，则 $r_k=m$，而 $A_k-B_m$ 可能大于 $m-1$，抽屉的个数不再是 $m$．
+\end{remark}
+
+\section{结构刻画：从特殊到一般}
+
+求“全部”满足条件的对象，或证明一般情形的结构时，先对小规模情形求出全部对象，归纳出结构，再对一般情形构造并证明．
+
+\begin{conclusion}[结构刻画]\label{c10:struct}
+\begin{points}
+\item 小规模试验：对最小的参数（$m=1$、$2$ 或较小的数表）列出全部满足条件的对象，从中提出一般情形的猜想．
+\item 构造的推广：将小规模情形的构造平移、拼接，或将其中的公差、步长改为参数．
+\item 下标代换：公差 $d\neq0$ 的等差数列 $\left\{a_n\right\}$ 中，$a_i,a_j,a_k,a_l$ 适当排列后成等差数列，当且仅当 $i,j,k,l$ 适当排列后成等差数列．
+\item 乘积刻画：对 $a_{ij}\in\left\{1,-1\right\}$，四个数之和为 $0$ 时，其中恰有两个 $-1$，积为 $1$；若对任意两行 $k$、$l$，$c_{kl}\left(p\right)=a_{kp}a_{lp}$ 与 $p$ 无关，则 $a_{ij}=a_{11}a_{i1}a_{1j}$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c10:struct}（3）}：$a_n=a_1+\left(n-1\right)d$ 是 $n$ 的一次函数，$d\neq0$．
+
+$a_i,a_j,a_k$ 依次成等差数列，当且仅当 $2a_j=a_i+a_k$，即 $2\left(j-1\right)d=\left(i+k-2\right)d$，即 $2j=i+k$；四项的情形同理．
+
+\mbox{结论~\ref{c10:struct}（4）}：由 $a_{kp}^2=1$，$c_{kl}\left(p\right)c_{lr}\left(p\right)=a_{kp}a_{rp}=c_{kr}\left(p\right)$．
+
+若 $c_{1i}\left(j\right)=c_{1i}\left(1\right)$，即 $a_{1j}a_{ij}=a_{11}a_{i1}$，两边乘 $a_{1j}$，得 $a_{ij}=a_{11}a_{i1}a_{1j}$．
+\end{derivation}
+
+\begin{explanation}
+求“全部”对象时，小规模试验只给出猜想，须证明没有其他对象（例~4 列举 $m=4$ 的 $24$ 个排列得到四个答案，不能说明一般的 $m$ 没有其他排列）；求下界时，只须构造足够多的对象，使计数超过所需的界（例~10（3）的两族共 $m^2+m+1$ 对，已使 $P_m>\dfrac18$）．
+
+结论~\ref{c10:struct}（3）要求公差不为 $0$：公差为 $0$ 时任意四项都成等差数列，下标的关系不再起作用．
+
+$\left\{1,-1\right\}$ 数表中，“四数之和为 $0$”推出“四数之积为 $1$”，反之不成立（四个数都为 $1$ 时积为 $1$，和为 $4$）．
+
+求 $1$ 的个数的最值须用和的条件（例~11（1））；证明乘积结构只须用积的条件，它可以相乘组合（例~11（2））．
+\end{explanation}
+
+\begin{attention}
+例~10（3）第二族须 $t=q-p\geq2$：$t=1$ 时中间一段删去两数后余下的四个数相当于 $1,3,4,6$，不成等差数列，与第（1）问中 $\left(2,5\right)$ 不可分一致；两族中 $i$ 除以 $4$ 的余数分别为 $1$、$2$，计数时不重复．
+
+例~11（1）的构造须对行距与列距为 $\left(1,3\right)$、$\left(2,4\right)$、$\left(3,1\right)$ 的全部四元组验证；只验证用于上界的四个四元组，不能说明数表具有性质 $P$．
+\end{attention}
+
+\importance{3}
+% 题源ID：L10-MMS1-E10；类别：规范化整理；精确路径：`2027Winter/references/2024新高考Ⅰ卷.pdf`（网址 https://gaokao-math.pages.dev/普通高考/2024/2024新高考1(山东,广东,湖南,湖北,河北,江苏,福建,浙江,河南,江西,安徽).pdf，非官方排版，第2页）；题号：T19；范围：保留三问，仅统一符号和排版．
+\begin{example}[2024新高考Ⅰ卷·T19][110mm]
+设 $m$ 为正整数，数列 $a_1,a_2,\cdots,a_{4m+2}$ 是公差不为 $0$ 的等差数列．若从中删去两项 $a_i$ 和 $a_j$（$i<j$）后剩余的 $4m$ 项可被平均分为 $m$ 组，且每组的 $4$ 个数都能构成等差数列，则称数列 $a_1,a_2,\cdots,a_{4m+2}$ 是 $\left(i,j\right)$-可分数列．
+\begin{parts}
+\item 写出所有的 $\left(i,j\right)$，$1\leq i<j\leq6$，使得数列 $a_1,a_2,\cdots,a_6$ 是 $\left(i,j\right)$-可分数列；
+\item 当 $m\geq3$ 时，证明：数列 $a_1,a_2,\cdots,a_{4m+2}$ 是 $\left(2,13\right)$-可分数列；
+\item 从 $1,2,\cdots,4m+2$ 中一次任取两个数 $i$ 和 $j$（$i<j$），记数列 $a_1,a_2,\cdots,a_{4m+2}$ 是 $\left(i,j\right)$-可分数列的概率为 $P_m$，证明：$P_m>\dfrac18$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+以下标代替各项；第（3）问的第一族由第（1）问的答案推广而来（删去 $4p+1$、$4q+2$），第二族由第（2）问推广而来（删去 $4p+2$、$4q+1$，以 $q-p$ 为公差分组），两族合计 $m^2+m+1$ 对．
+\end{approach}
+
+\begin{thinkmap}
+\cue{（1）（2）特征：等差数列中四项能否成等差数列只与下标有关}{以下标 $1,2,\cdots,4m+2$ 代替各项；$m=1$ 的试验给出“删去 $4p+1$ 与 $4q+2$，其余连续四个一组”，第（2）问给出公差为 $3$ 的分组．}
+
+\begin{explore}
+\xobs （3）所证为概率的下界，只须找出足够多的可分的 $\left(i,j\right)$，不必求出全部．
+\xtry 对每一对 $\left(i,j\right)$ 判断能否分组，求出可分的对数．
+\xstuck $m=2$ 时已有 $45$ 对，可分的条件没有统一的刻画，精确计数无法完成．
+\xturn 由第（1）问推广：删去 $4p+1$ 与 $4q+2$（$p\leq q$）后其余各数连续四个一组；由第（2）问推广：删去 $4p+2$ 与 $4q+1$（$q-p\geq2$）后，中间一段以 $q-p$ 为公差分组．
+\xpath \map{$P_m\geq\frac{m^2+m+1}{\left(2m+1\right)\left(4m+1\right)}$\from\need{第一族：$\frac{\left(m+1\right)\left(m+2\right)}2$ 对\\第二族：$\frac{m\left(m-1\right)}2$ 对}}
+\xcheck $8\left(m^2+m+1\right)-\left(2m+1\right)\left(4m+1\right)=2m+7>0$；两族中 $i$ 除以 $4$ 的余数不同，没有重复．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由\mbox{结论~\ref{c10:struct}（3）}，数列是 $\left(i,j\right)$-可分数列，当且仅当 $\left\{1,2,\cdots,4m+2\right\}\setminus\left\{i,j\right\}$ 能分为 $m$ 组，每组的 $4$ 个下标能构成等差数列．
+
+以下只讨论下标．
+\begin{parts}
+\item $m=1$ 时，其余 $4$ 个下标须构成等差数列．
+
+$1,2,\cdots,6$ 中公差为 $1$ 的四项等差数列为 $\left\{1,2,3,4\right\}$、$\left\{2,3,4,5\right\}$、$\left\{3,4,5,6\right\}$；公差不小于 $2$ 时最大项不小于 $1+3\times2=7$，不存在．
+
+\result{所以 $\left(i,j\right)$ 为 $\left(1,2\right)$、$\left(1,6\right)$、$\left(5,6\right)$．}
+\item 删去 $2$、$13$ 后，取
+$$
+\left\{1,4,7,10\right\},\quad\left\{3,6,9,12\right\},\quad\left\{5,8,11,14\right\},
+$$
+每组公差为 $3$；$m\geq4$ 时，其余的 $15,16,\cdots,4m+2$ 共 $4\left(m-3\right)$ 个数按 $\left\{15,16,17,18\right\}$，$\cdots$，$\left\{4m-1,4m,4m+1,4m+2\right\}$ 连续四个一组．
+
+共 $3+\left(m-3\right)=m$ 组，每组都是等差数列．
+
+\centerfigure{\FigAGroups}{$m=3$：删去 $2$、$13$ 后，其余各数分为公差为 $3$ 的三组}
+
+\result{所以 $m\geq3$ 时，数列是 $\left(2,13\right)$-可分数列．}
+\item 第一族：$\left(i,j\right)=\left(4p+1,4q+2\right)$，$0\leq p\leq q\leq m$．
+
+删去后，$1,\cdots,4p$；$4p+2,\cdots,4q+1$；$4q+3,\cdots,4m+2$ 三段的长度都是 $4$ 的倍数，各段连续四个一组即可，故这些 $\left(i,j\right)$ 都可分．
+
+满足 $0\leq p\leq q\leq m$ 的 $\left(p,q\right)$ 共 $\dfrac{\left(m+1\right)\left(m+2\right)}2$ 对．
+
+第二族：$\left(i,j\right)=\left(4p+2,4q+1\right)$，$0\leq p$，$q\leq m$，$q-p\geq2$．
+
+$1,\cdots,4p$ 与 $4q+3,\cdots,4m+2$ 连续四个一组．
+
+中间一段 $4p+1,\cdots,4q+2$ 删去 $4p+2$、$4q+1$，每个数减去 $4p$ 后，化为将 $\left\{1,2,\cdots,4t+2\right\}\setminus\left\{2,4t+1\right\}$ 分组，其中 $t=q-p\geq2$．
+
+$1,2,\cdots,4t$ 中每个数可唯一地写成 $r+st$（$1\leq r\leq t$，$0\leq s\leq3$），故公差为 $t$ 的 $t$ 组 $\left\{r,r+t,r+2t,r+3t\right\}$ 恰好分完 $1,2,\cdots,4t$．
+
+将其中 $r=2$ 的一组 $\left\{2,t+2,2t+2,3t+2\right\}$ 改为 $\left\{t+2,2t+2,3t+2,4t+2\right\}$，仍是公差为 $t$ 的等差数列，所得 $t$ 组恰好分完 $\left\{1,2,\cdots,4t+2\right\}\setminus\left\{2,4t+1\right\}$．
+
+满足条件的 $\left(p,q\right)$ 共 $\sum\limits_{p=0}^{m-2}\left(m-1-p\right)=\dfrac{m\left(m-1\right)}2$ 对．
+
+两族中 $i$ 除以 $4$ 的余数分别为 $1$、$2$，没有公共元素，可分的 $\left(i,j\right)$ 的个数至少为
+$$
+\frac{\left(m+1\right)\left(m+2\right)}2+\frac{m\left(m-1\right)}2=m^2+m+1 .
+$$
+
+所有的取法共 $C_{4m+2}^2=\left(2m+1\right)\left(4m+1\right)$ 种，故
+$$
+P_m\geq\frac{m^2+m+1}{\left(2m+1\right)\left(4m+1\right)}=\frac{m^2+m+1}{8m^2+6m+1}>\frac{m^2+m+1}{8m^2+8m+8}=\frac18 .
+$$
+
+\result{所以 $P_m>\dfrac18$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+精确计数得 $P_1=\dfrac15$，$P_2=\dfrac7{45}$，$P_3=\dfrac17$．
+
+第（1）问的三个答案都满足 $i\equiv1$、$j\equiv2\pmod4$，推广为第一族；第（2）问的 $\left(2,13\right)$ 推广为第二族，公差 $3$ 推广为 $t$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L10-MMS1-E11；类别：规范化整理；精确路径：`2027Winter/references/2026北京.pdf`（网址 https://gaokao-math.pages.dev/普通高考/2026/2026北京.pdf，非官方排版，第4页）；题号：T21（Ⅱ）（Ⅲ）；范围：删去原第（Ⅰ）问（判断两个给定数表是否具有性质 P）及数表的图示，原第（Ⅱ）（Ⅲ）问依次记为第（1）（2）问；其余仅统一符号和排版．
+\begin{example}[2026北京卷·T21（Ⅱ）（Ⅲ）][100mm]
+设 $A$ 是 $m$ 行 $n$ 列的数表，其中位于第 $i$ 行第 $j$ 列的数记为 $a_{ij}$，且 $a_{ij}\in\left\{-1,1\right\}$（$i=1,2,\cdots,m$；$j=1,2,\cdots,n$）．若对任意的 $k,l\in\left\{1,2,\cdots,m\right\}$ 和 $p,q\in\left\{1,2,\cdots,n\right\}$，当 $l>k$，$q>p$ 且 $\left(l-k\right)-\left(q-p\right)\in\left\{-2,2\right\}$ 时，均有 $a_{kp}+a_{kq}+a_{lp}+a_{lq}=0$，则称数表 $A$ 具有性质 $P$．
+\begin{parts}
+\item 当 $m=4$，$n=5$ 时，若数表 $A$ 具有性质 $P$，求 $A$ 中 $1$ 的个数的最大值；
+\item 当 $m=n=6$ 时，若数表 $A$ 具有性质 $P$，且 $a_{11}=1$，证明：$a_{ij}=a_{i1}a_{1j}$（$i=1,2,\cdots,6$；$j=1,2,\cdots,6$）．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）选取 $4$ 个两两不交的四元组，各含两个 $1$，得上界 $12$，再构造取等的数表；（2）四数之和为 $0$ 化为积为 $1$，两行之积 $c_{kl}\left(p\right)$ 沿列有周期（行距 $3$、$4$、$1$ 对应周期 $1$、$2$、$3$），再由 $c_{kl}c_{lr}=c_{kr}$ 组合．
+\end{approach}
+
+\begin{thinkmap}
+\map{（1）\goal{要求 $1$ 的个数的最大值}\from\need{上界：$4$ 个两两不交的四元组各含两个 $1$，其余 $4$ 格至多 $4$ 个 $1$\\构造：第 $3$ 列全为 $1$，其余各列满足全部条件}}
+
+\begin{explore}
+\xobs （2）结论 $a_{ij}=a_{i1}a_{1j}$ 等价于：对任意两行，两行同一列的数之积与列无关；题设只约束行距与列距之差为 $2$ 的四个数．
+\xtry 由 $a_{kp}+a_{kq}+a_{lp}+a_{lq}=0$ 从 $a_{11}$ 起逐格确定表中的数．
+\xstuck 每个条件只说明四个数中有两个为 $1$，取值组合多，逐格讨论的分支过多．
+\xturn 和为 $0$ 推出积为 $1$，即 $c_{kl}\left(p\right)=c_{kl}\left(q\right)$：条件化为“两行之积沿列的周期”；行距 $3$ 对应列距 $1$，行距 $4$ 对应列距 $2$，行距 $1$ 对应列距 $3$，再由 $c_{kl}c_{lr}=c_{kr}$ 组合．
+\xpath \map{各个 $c_{kl}$ 为常数\from\need{行距 $3$：$c$ 为常数\\行距 $4$：周期 $2$；行距 $1$：周期 $3$\so$c_{45}$、$c_{56}$ 为常数}}
+\xcheck 只用到积的条件；$a_{11}=1$ 只用于最后一步 $a_{ij}=a_{11}a_{i1}a_{1j}$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+称满足 $l>k$，$q>p$，$\left(l-k\right)-\left(q-p\right)\in\left\{-2,2\right\}$ 的 $\left(k,l;p,q\right)$ 为四元组．
+\begin{parts}
+\item $m=4$，$n=5$ 时，$1\leq l-k\leq3$，$1\leq q-p\leq4$，四元组的行距与列距为 $\left(1,3\right)$、$\left(2,4\right)$ 或 $\left(3,1\right)$．
+
+取第 $1$、$2$ 行与第 $1$、$4$ 列，第 $1$、$2$ 行与第 $2$、$5$ 列，第 $3$、$4$ 行与第 $1$、$4$ 列，第 $3$、$4$ 行与第 $2$、$5$ 列，得到四个两两不交的四元组，恰好占满第 $1$、$2$、$4$、$5$ 列．
+
+四个数之和为 $0$ 时恰有两个 $1$，故这 $16$ 格中恰有 $8$ 个 $1$；第 $3$ 列至多有 $4$ 个 $1$．
+
+所以 $1$ 的个数不超过 $12$．
+
+\centerfigure{\FigATable}{同一字母的四格组成一个四元组，各含两个 $1$；第 $3$ 列至多 $4$ 个 $1$}
+
+取数表的第 $1$、$4$ 行为 $1,-1,1,-1,1$，第 $2$、$3$ 行为 $-1,1,1,1,-1$．
+
+第 $1$、$4$ 行相同，且每行相邻两数互为相反数，行距 $3$（列距 $1$）的四数之和为 $0$；行距 $2$（列距 $4$）只有第 $1$、$5$ 列，四数之和为 $1+1-1-1=0$；行距 $1$（列距 $3$）为第 $1$、$4$ 列或第 $2$、$5$ 列，每行在这两列上的数互为相反数，四数之和为 $0$．
+
+所以该数表具有性质 $P$，且含 $12$ 个 $1$．
+
+\result{所以 $A$ 中 $1$ 的个数的最大值为 $12$．}
+\item 对四元组 $\left(k,l;p,q\right)$，四个数之和为 $0$，其中恰有两个 $-1$，故 $a_{kp}a_{kq}a_{lp}a_{lq}=1$．
+
+记 $c_{kl}\left(p\right)=a_{kp}a_{lp}$，则 $c_{kl}\left(p\right)c_{kl}\left(q\right)=1$，即 $c_{kl}\left(p\right)=c_{kl}\left(q\right)$；又 $c_{kl}\left(p\right)c_{lr}\left(p\right)=c_{kr}\left(p\right)$．
+
+$m=n=6$ 时：
+\begin{labelled}
+\item[（i）]行距为 $3$ 时，取列距 $1$，$c_{kl}\left(p\right)=c_{kl}\left(p+1\right)$，故 $c_{14}$、$c_{25}$、$c_{36}$ 与列无关；
+\item[（ii）]行距为 $4$ 时，取列距 $2$，$c_{15}$、$c_{26}$ 满足 $c\left(p\right)=c\left(p+2\right)$；
+\item[（iii）]行距为 $1$ 时，取列距 $3$，$c_{k,k+1}\left(p\right)=c_{k,k+1}\left(p+3\right)$．
+\end{labelled}
+
+$c_{45}=c_{14}c_{15}$，由（i）（ii），$c_{45}\left(p\right)=c_{45}\left(p+2\right)$；由（iii），$c_{45}\left(p\right)=c_{45}\left(p+3\right)$．
+
+于是 $c_{45}\left(1\right)=c_{45}\left(3\right)=c_{45}\left(5\right)$，$c_{45}\left(2\right)=c_{45}\left(4\right)=c_{45}\left(6\right)$，且 $c_{45}\left(1\right)=c_{45}\left(4\right)$，$c_{45}$ 与列无关．
+
+同理，$c_{56}=c_{25}c_{26}$ 以 $2$ 和 $3$ 为周期，与列无关．
+
+由此 $c_{15}=c_{14}c_{45}$、$c_{26}=c_{25}c_{56}$ 与列无关，进而
+$$
+c_{12}=c_{15}c_{25},\quad c_{23}=c_{26}c_{36},\quad c_{34}=c_{12}c_{23}c_{14}
+$$
+都与列无关（$c_{34}=c_{31}c_{14}$，$c_{13}=c_{12}c_{23}$）．
+
+所以 $c_{1i}=c_{12}c_{23}\cdots c_{i-1,i}$（$i=2,\cdots,6$）与列无关，即 $a_{1j}a_{ij}=a_{11}a_{i1}$．
+
+两边乘 $a_{1j}$，由 $a_{1j}^2=1$ 及 $a_{11}=1$，得 $a_{ij}=a_{i1}a_{1j}$；$i=1$ 时等式也成立．
+
+\result{所以 $a_{ij}=a_{i1}a_{1j}$（$i,j=1,2,\cdots,6$）．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问用到“恰有两个 $1$”（和为 $0$），第（2）问只用到“积为 $1$”，将加法关系化为乘法关系，不同行对的条件可以相乘组合．
+
+第（1）问的数表不满足 $a_{ij}=a_{11}a_{i1}a_{1j}$：$4\times5$ 时没有行距 $4$ 的条件，各行之积不必与列无关．
+\end{remark}

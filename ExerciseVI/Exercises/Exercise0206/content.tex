@@ -1,0 +1,201 @@
+\unit{0206}
+
+\begin{exercise}[2024届交大附中高三下阶段测试一·T4]
+若无穷等比数列 $\left\{a_n\right\}$ 的各项和为 $2$，则首项 $a_1$ 的取值范围为\blank[8em]{$\left(0,2\right)\cup\left(2,4\right)$}．
+\end{exercise}
+\begin{solution}
+设公比为 $q$，由无穷等比数列各项和存在且等比数列的公比非零，得 $q\in\left(-1,0\right)\cup\left(0,1\right)$．
+
+由 $2=\dfrac{a_1}{1-q}$ 得 $a_1=2\left(1-q\right)$，所以 $a_1\in\left(0,2\right)\cup\left(2,4\right)$．
+
+反过来，对任意 $a_1\in\left(0,2\right)\cup\left(2,4\right)$，取 $q=1-\dfrac{a_1}{2}$，则 $0<|q|<1$．构造 $a_n=a_1q^{n-1}$，其各项和确为 $\dfrac{a_1}{1-q}=2$．
+
+故 $a_1\in\left(0,2\right)\cup\left(2,4\right)$．
+\end{solution}
+
+\begin{exercise}[2024届建平中学高三11月质检·T15]
+设无穷数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$．若 $\left\{S_n\right\}$ 为严格增数列，选出所有正确的结论．
+\begin{choices}(1)
+\task $\left\{a_n\right\}$ 的所有项均为正数
+\task $\left\{a_n\right\}$ 至多有一项不大于 $0$
+\task $\left\{a_n\right\}$ 可以有两个不大于 $0$ 的项
+\task $\left\{a_n\right\}$ 可以有无穷多个不大于 $0$ 的项
+\end{choices}
+\end{exercise}
+\begin{solution}
+由 $S_n>S_{n-1}$ 只能直接推出 $a_n>0$（$n\geq2$），$a_1$ 的正负需单独考虑．
+
+A 错误．取 $a_1=-1$，$n\geq2$ 时 $a_n=1$，则 $S_n=n-2$ 严格递增，但 $a_1<0$．
+
+B 正确．从第二项起均为正数，所以至多第一项不大于 $0$．
+
+C 错误．任意两项中，至少有一项的下标大于 $1$，该项为正．
+
+D 错误．不大于 $0$ 的项最多只有一项，所以不会有无穷多个．
+
+故选 B．
+\end{solution}
+
+\begin{exercise}[2023届七宝中学高三5月二模·T14]
+已知 $\left\{a_n\right\}$ 是首项 $a_1>0$、公比 $q\in\left(-1,0\right)$ 的等比数列，选出所有正确的结论．
+\begin{choices}(2)
+\task 数列 $\left\{a_n\right\}$ 的最大项为 $a_1$
+\task 数列 $\left\{a_n\right\}$ 的最小项为 $a_2$
+\task 数列 $\left\{a_na_{n+1}\right\}$ 严格递增
+\task 数列 $\left\{a_{2n-1}+a_{2n}\right\}$ 严格递增
+\end{choices}
+\end{exercise}
+\begin{solution}
+A 正确．奇数项为正且逐项减小，偶数项为负，因此最大项是 $a_1$．
+
+B 正确．偶数项为负且逐项增大，因此最小项是 $a_2$．
+
+C 正确．$a_na_{n+1}=a_1^2q\left(q^2\right)^{n-1}<0$，下一项为该项的 $q^2$ 倍，且 $0<q^2<1$．
+
+D 错误．$a_{2n-1}+a_{2n}=a_1\left(1+q\right)\left(q^2\right)^{n-1}>0$，且下一项为该项的 $q^2$ 倍，所以逐项减小．
+
+故选 A、B、C．
+\end{solution}
+
+\begin{exercise}[2024届复旦附中高三上期中·T14]
+对于定义在 $\left(-\infty,0\right)\cup\left(0,+\infty\right)$ 上的函数 $f$，若对任意非常数等比数列 $\left\{a_n\right\}$，数列 $\left\{f\left(a_n\right)\right\}$ 仍为等比数列，则称 $f$ 为保等比数列函数．选出所有保等比数列函数．
+\begin{choices}(4)
+\task $f\left(x\right)=2x+1$
+\task $f\left(x\right)=\dfrac1{|x|}$
+\task $f\left(x\right)=x^2$
+\task $f\left(x\right)=\log_3|x|$
+\end{choices}
+\end{exercise}
+\begin{solution}
+A 错误．取 $a_n=2^{n-1}$，对应的前 $3$ 项为 $3$、$5$、$9$，$5^2\ne3\cdot9$．
+
+B 正确．若 $\left\{a_n\right\}$ 的公比为 $q\ne0$，则 $f\left(a_n\right)\ne0$，且 $\dfrac{f\left(a_{n+1}\right)}{f\left(a_n\right)}=\dfrac1{|q|}$ 为非零常数．
+
+C 正确．各项均为正数，且相邻两项之比恒为 $q^2$．当 $q=-1$ 时所得数列为非零常数列，公比为 $1$．
+
+D 错误．取 $a_n=3^{n-1}$，则首项 $f\left(1\right)=0$，而等比数列各项均非零．
+
+故选 B、C．
+\end{solution}
+
+\begin{exercise}[2024届南洋模范高三10月月考·T16]
+已知 $a_{n+1}=\dfrac14\left(a_n-6\right)^3+6$（$n\in\mathbb{N}^*$），选出所有正确的结论．
+\begin{choices}(1)
+\task 若 $a_1=3$，则 $\left\{a_n\right\}$ 严格递减且有下界
+\task 若 $a_1=5$，则 $\left\{a_n\right\}$ 严格递增且每项小于 $6$
+\task 若 $a_1=7$，则 $\left\{a_n\right\}$ 严格递减且存在大于 $6$ 的下界
+\task 若 $a_1=9$，则 $\left\{a_n\right\}$ 严格递增且有上界
+\end{choices}
+\end{exercise}
+\begin{solution}
+令 $c_n=a_n-6$，则 $c_{n+1}=\dfrac14 c_n^3$，所有 $c_n$ 与 $c_1$ 同号，且 $\dfrac{|c_{n+1}|}{|c_n|}=\dfrac{c_n^2}4$（$c_1\ne0$）．
+
+A 错误．$c_1=-3$，归纳得 $|c_n|\geq3$，每步至少扩大为原来的 $\dfrac94$ 倍，因此 $a_n$ 递减且无下界．
+
+B 正确．$c_1=-1$，归纳得 $0<|c_n|\leq1$，每步至多为原来的 $\dfrac14$ 倍，因此 $a_n$ 严格递增且小于 $6$．
+
+C 错误．$c_1=1$，同样有 $0<c_n\leq\left(\tfrac14\right)^{n-1}$，因此 $a_n$ 递减并趋于 $6$，不存在大于 $6$ 的下界．
+
+D 错误．$c_1=3$，此时 $c_n\geq3\left(\tfrac94\right)^{n-1}$，故 $a_n$ 递增且无上界．
+
+故选 B．
+\end{solution}
+
+\begin{exercise}[2023届建平中学高三三模·T16]
+给定 $a_1\ne a_2$ 与实数 $\alpha$、$\beta$，其中 $\alpha+\beta\ne0$．数列 $\left\{a_n\right\}$ 满足 $a_{n+2}=\dfrac{\alpha a_{n+1}+\beta a_n}{\alpha+\beta}$（$n\in\mathbb{N}^*$）．选出所有正确的结论．
+\begin{choices}(1)
+\task 存在一组 $\alpha$、$\beta$，使得对任意初值，$\left\{a_n\right\}$ 都是等比数列
+\task 存在一组 $\alpha$、$\beta$，使得对任意初值，$\left\{a_n\right\}$ 都是等差数列
+\task 存在一组初值，使得对任意 $\alpha$、$\beta$，$\left\{a_n\right\}$ 都是等差数列
+\task 存在一组初值，使得对任意 $\alpha$、$\beta$，$\left\{a_n\right\}$ 都是等比数列
+\end{choices}
+\end{exercise}
+\begin{solution}
+由递推式得 $a_{n+2}-a_{n+1}=-\dfrac{\beta}{\alpha+\beta}\left(a_{n+1}-a_n\right)$．
+
+A 错误．取初值 $a_1=0$、$a_2=1$，无论怎样选择参数，有零项的数列都不可能为等比数列．
+
+B 正确．取 $\alpha=2$、$\beta=-1$，则相邻差相等，数列为等差数列．
+
+C 错误．取 $\alpha=1$、$\beta=0$，则 $a_3=a_2$，而 $a_2\ne a_1$，相邻差不同．
+
+D 错误．仍取 $\alpha=1$、$\beta=0$．若 $a_2=0$，数列有零项；若 $a_2\ne0$，则 $a_2=a_3$ 迫使公比为 $1$，与 $a_1\ne a_2$ 矛盾．
+
+故选 B．
+\end{solution}
+
+\begin{exercise}[2024届建平中学高三2月月考·T16]
+数列 $\left\{a_n\right\}$ 满足 $a_1=1$，$a_{n+1}=a_n-\dfrac12 a_n^2$（$n\in\mathbb N^*$），记其前 $n$ 项和为 $S_n$．选出所有正确的结论．
+\begin{choices}(2)
+\task 对每个正整数 $n$，有 $0<a_n\leq1$
+\task 对每个正整数 $n$，有 $S_n<2$
+\task 对每个正整数 $n$，有 $a_n\leq\dfrac{2}{n+1}$
+\task 对每个正整数 $n$，有 $a_n\geq\left(\dfrac12\right)^{n-1}$
+\end{choices}
+\end{exercise}
+\begin{solution}
+$a_1=1$．若 $0<a_n\leq1$，则 $\dfrac12\leq1-\dfrac{a_n}{2}<1$，所以 $0<a_{n+1}\leq a_n\leq1$．归纳得 A 正确．
+
+直接递推得 $a_2=\dfrac12$、$a_3=\dfrac38$、$a_4=\dfrac{39}{128}$，所以 $S_4=\dfrac{279}{128}>2$，B 错误．
+
+对 C，$n=1$ 时成立．函数 $f\left(x\right)=x-\dfrac12x^2$ 在 $\left[0,1\right]$ 上递增．若 $a_n\leq\dfrac{2}{n+1}$，则 $a_{n+1}\leq f\left(\dfrac{2}{n+1}\right)=\dfrac{2n}{\left(n+1\right)^2}<\dfrac{2}{n+2}$．归纳得 C 正确．
+
+由 $a_{n+1}\geq\dfrac12a_n$ 逐次相乘或归纳，得 $a_n\geq\left(\dfrac12\right)^{n-1}$，D 正确．
+\end{solution}
+
+\begin{exercise}[2024年上海数学模拟（馆藏归建平三模）·T16]
+给定两个无穷数列 $\left\{a_n\right\}$ 与 $\left\{b_n\right\}$．若对任意正整数 $k$ 及任意严格递增的正整数下标 $n_1,\ldots,n_k$，$a_{n_1},\ldots,a_{n_k}$ 都可以依次出现在 $\left\{b_n\right\}$ 的某 $k$ 个连续位置上，则称 $\left\{b_n\right\}$ 为 $\left\{a_n\right\}$ 的衍生数列．选出所有正确的说法．
+\begin{choices}(1)
+\task $1,2,3,\ldots$ 不是任何无穷数列的衍生数列
+\task $0,1,0,1,\ldots$ 是自身的衍生数列
+\task 存在仅由 $0$、$1$ 组成的无穷数列，它是自身的衍生数列且从任一项起都不恒定
+\task 只要 $\left\{b_n\right\}$ 含有 $\left\{a_n\right\}$ 的每个取值，它便是 $\left\{a_n\right\}$ 的衍生数列
+\end{choices}
+\end{exercise}
+\begin{solution}
+若 $1,2,3,\ldots$ 是某无穷数列 $\left\{a_n\right\}$ 的衍生数列，由相邻两项必须成连续的递增整数可知 $a_2=a_1+1$ 且 $a_3=a_1+2$．选 $a_1$、$a_3$ 时，两者相差 $2$，无法出现在连续位置，故 A 正确．
+
+交替数列的第一项和第三项都等于 $0$，但没有相邻的两个 $0$，故 B 错误．
+
+将所有长度为 $1$ 的 $0$、$1$ 数列依次拼接，再拼接所有长度为 $2$ 的数列，如此对每个正整数长度进行拼接．所得数列含有每个有限二元数列作为连续一段，故是自身的衍生数列．由于每个长度都出现全 $0$ 和全 $1$ 的段，从任一项起都不恒定，故 C 正确．
+
+对 D，令 $\left\{a_n\right\}$ 和 $\left\{b_n\right\}$ 均为 B 中的交替数列，取值条件成立而衍生条件不成立，故 D 错误．
+\end{solution}
+
+\begin{exercise}[2024届交大附中高三下阶段测试一·T15]
+设 $S_n$ 为等比数列 $\left\{a_n\right\}$ 的前 $n$ 项和．判断 $a_1<a_2<a_3$ 是 $\left\{S_n\right\}$ 严格递增的什么条件，并说明理由．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+取 $a_n=-\left(\dfrac12\right)^{n-1}$，则 $a_1<a_2<a_3$，但 $S_2-S_1=a_2<0$，因此该条件不充分．
+
+取 $a_n=1$，则 $S_n=n$ 严格递增，但 $a_1=a_2=a_3$，因此该条件不必要．
+
+综上，它既不充分也不必要．
+\end{solution}
+
+\begin{exercise}[2024届交大附中高三上期中·T15]
+设等比数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$，且 $a_1=3$、$\dfrac{S_6}{S_3}=\dfrac78$．
+\begin{parts}
+\item 求数列 $\left\{S_n\right\}$ 的最大项和最小项．\answerspace{7}
+\item 求实数 $u$、$v$ 的范围，使 $S_{2n}<u$ 和 $S_n>v$ 对所有正整数 $n$ 都成立．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 设公比为 $q$．因为 $S_6=S_3+q^3S_3$，所以 $1+q^3=\dfrac78$，得 $q=-\dfrac12$．
+
+由等比数列求和公式，$S_n=2\left[1-\left(-\dfrac{1}{2}\right)^n\right]$．奇数下标时 $S_{2n-1}=2\left(1+2^{1-2n}\right)$ 严格递减，始终大于 $2$．偶数下标时 $S_{2n}=2\left(1-2^{-2n}\right)$ 严格递增，始终小于 $2$．
+
+所以 $\left\{S_n\right\}$ 的最大项为 $S_1=3$，最小项为 $S_2=\dfrac32$．
+
+\item 偶数下标的前项和从下方趋近于 $2$，且始终小于 $2$，所以 $S_{2n}<u$ 恒成立当且仅当 $u\geq 2$．
+
+最小项 $S_2=\dfrac32$ 可以取到，所以 $S_n>v$ 恒成立当且仅当 $v<\dfrac32$．
+
+因此 $u\in\left[2,+\infty\right)$，$v\in\left(-\infty,\dfrac32\right)$．
+
+\end{parts}
+\end{solution}
+
+\answertable

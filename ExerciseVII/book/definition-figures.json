@@ -1,0 +1,582 @@
+{
+  "policy": "Precise basic definition diagrams; native TikZ panels (figurerow / \\rowfigure / \\centerfigure) per row according to actual width (including three or more where readable), original readable labels, explicit parenthetical figure references in the corresponding definitions, same-page placement. Function curves are generic schematics without a concrete formula. Unit figure rows (unit_groups) are called once in a unit body outside examples, theories and tasks; every panel is cited by a parenthetical 如图 reference in the named theory statements. 各节的图（unit_groups）：首页一行放本节示范（及首页定义、公理）所用的图，位于例1之前；其余每幅图单独一个宏，由 习题的第三个可选参数或 \\sidefigure 放在本题用到它的小问的留白右侧（学生版）或作为题中的图块（教师版），并在本题中以（如图~\\ref{…}）引用（用户2026-11-01要求图放在合适的位置、不跨越太多）。 （2026-12-06：随统一 mms 版式迁移，标记名已更新，登记内容由 scripts/gen_figure_registry_mms1.py 按现有正文重新生成。）",
+  "groups": [
+    {
+      "macro": "EVIntervalFigures",
+      "source": "Chapters/Chapter00/sections/algebra.tex",
+      "owner_definition": "def:foundation:intervals",
+      "same_page_definitions": [
+        "def:foundation:intervals"
+      ],
+      "asset": "Chapters/Chapter00/figures/planar.tex",
+      "columns": 4
+    },
+    {
+      "macro": "EVFunctionSymmetryFigures",
+      "source": "Chapters/Chapter00/sections/functions.tex",
+      "owner_definition": "def:foundation:parity",
+      "same_page_definitions": [
+        "def:foundation:parity"
+      ],
+      "asset": "Chapters/Chapter00/figures/planar.tex",
+      "columns": 2
+    },
+    {
+      "macro": "EVVectorOperationFigures",
+      "source": "Chapters/Chapter00/sections/vectors.tex",
+      "owner_definition": "def:vector:addition",
+      "same_page_definitions": [
+        "def:vector:addition"
+      ],
+      "asset": "Chapters/Chapter00/figures/planar.tex",
+      "columns": 3
+    },
+    {
+      "macro": "EVConicDefinitionFigures",
+      "source": "Chapters/Chapter00/sections/analytic-geometry.tex",
+      "owner_definition": "def:analytic:parabola",
+      "same_page_definitions": [
+        "def:analytic:circle",
+        "def:analytic:ellipse",
+        "def:analytic:hyperbola",
+        "def:analytic:parabola"
+      ],
+      "asset": "Chapters/Chapter00/figures/conics.tex",
+      "columns": 4
+    },
+    {
+      "macro": "EVSpatialIncidenceFigures",
+      "source": "Chapters/Chapter00/sections/solid-geometry.tex",
+      "owner_definition": "def:foundation:coplanarity",
+      "same_page_definitions": [
+        "def:foundation:coplanarity"
+      ],
+      "asset": "Chapters/Chapter00/figures/spatial.tex",
+      "columns": 3
+    },
+    {
+      "macro": "EVSpatialParallelFigures",
+      "source": "Chapters/Chapter00/sections/solid-geometry.tex",
+      "owner_definition": "def:foundation:parallel",
+      "same_page_definitions": [
+        "def:foundation:parallel"
+      ],
+      "asset": "Chapters/Chapter00/figures/spatial.tex",
+      "columns": 3
+    },
+    {
+      "macro": "EVSpatialDihedralFigures",
+      "source": "Chapters/Chapter00/sections/solid-geometry.tex",
+      "owner_definition": "def:solid:dihedral-angle",
+      "same_page_definitions": [
+        "def:solid:dihedral-angle"
+      ],
+      "asset": "Chapters/Chapter00/figures/spatial.tex",
+      "columns": 1
+    },
+    {
+      "macro": "EVSpatialProjectionFigures",
+      "source": "Chapters/Chapter00/sections/solid-geometry.tex",
+      "owner_definition": "def:solid:line-plane-angle",
+      "same_page_definitions": [
+        "def:solid:line-plane-perpendicular",
+        "def:solid:orthogonal-projection",
+        "def:solid:point-distance",
+        "def:solid:line-plane-angle"
+      ],
+      "asset": "Chapters/Chapter00/figures/spatial.tex",
+      "columns": 2
+    },
+    {
+      "macro": "EVSpatialSectionFigures",
+      "source": "Chapters/Chapter00/sections/solid-geometry.tex",
+      "owner_definition": "def:solid:pyramid",
+      "same_page_definitions": [
+        "def:solid:pyramid"
+      ],
+      "asset": "Chapters/Chapter00/figures/spatial.tex",
+      "columns": 1
+    }
+  ],
+  "assets": [
+    {
+      "source": "Chapters/Chapter00/figures/planar.tex",
+      "geometry_certificate": "Chapters/Chapter00/figures/planar-geometry.json"
+    },
+    {
+      "source": "Chapters/Chapter00/figures/spatial.tex",
+      "geometry_certificate": "Chapters/Chapter00/figures/spatial-geometry.json"
+    },
+    {
+      "source": "Chapters/Chapter00/figures/conics.tex",
+      "geometry_certificate": "Chapters/Chapter00/figures/conics-geometry.json"
+    },
+    {
+      "geometry_certificate": "Exercises/Exercise06/figures-geometry-from02.json",
+      "source": "Exercises/Exercise06/figures-from02.tex"
+    },
+    {
+      "geometry_certificate": "Exercises/Exercise08/figures-geometry.json",
+      "source": "Exercises/Exercise08/figures.tex"
+    },
+    {
+      "geometry_certificate": "Exercises/Exercise16/figures-geometry.json",
+      "source": "Exercises/Exercise16/figures.tex"
+    },
+    {
+      "geometry_certificate": "Exercises/Exercise17/figures-geometry.json",
+      "source": "Exercises/Exercise17/figures.tex"
+    },
+    {
+      "geometry_certificate": "Exercises/Exercise18/figures-geometry.json",
+      "source": "Exercises/Exercise18/figures.tex"
+    },
+    {
+      "geometry_certificate": "Exercises/Exercise19/figures-geometry.json",
+      "source": "Exercises/Exercise19/figures.tex"
+    },
+    {
+      "geometry_certificate": "Exercises/Exercise20/figures-geometry.json",
+      "source": "Exercises/Exercise20/figures.tex"
+    },
+    {
+      "geometry_certificate": "Exercises/Exercise20/figures-geometry-from25.json",
+      "source": "Exercises/Exercise20/figures-from25.tex"
+    }
+  ],
+  "unit_groups": [
+    {
+      "asset": "Exercises/Exercise01/example-figures.tex",
+      "macro": "EVFigIExStrings",
+      "source": "Exercises/Exercise01/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise01/example-figures.tex",
+      "macro": "EVFigIExResidues",
+      "source": "Exercises/Exercise01/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise02/example-figures.tex",
+      "macro": "EVFigIIExTree",
+      "source": "Exercises/Exercise02/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise02/example-figures.tex",
+      "macro": "EVFigIIExSchemes",
+      "source": "Exercises/Exercise02/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise03/example-figures.tex",
+      "macro": "EVFigIIIExCount",
+      "source": "Exercises/Exercise03/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise03/example-figures.tex",
+      "macro": "EVFigIIIExShoes",
+      "source": "Exercises/Exercise03/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise03/example-figures.tex",
+      "macro": "EVFigIIIExParity",
+      "source": "Exercises/Exercise03/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise04/example-figures.tex",
+      "macro": "EVFigIVExCenter",
+      "source": "Exercises/Exercise04/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise04/example-figures.tex",
+      "macro": "EVFigIVExOrigin",
+      "source": "Exercises/Exercise04/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise05/example-figures.tex",
+      "macro": "EVFigVExEnds",
+      "source": "Exercises/Exercise05/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise05/example-figures.tex",
+      "macro": "EVFigVExOnly",
+      "source": "Exercises/Exercise05/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise06/example-figures.tex",
+      "macro": "EVFigVIExRange",
+      "source": "Exercises/Exercise06/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise06/example-figures.tex",
+      "macro": "EVFigVIExTangent",
+      "source": "Exercises/Exercise06/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise06/figures-from02.tex",
+      "macro": "EVFigIIChord",
+      "source": "Exercises/Exercise06/content.tex",
+      "placement": "task",
+      "columns": 1,
+      "task": 4,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise07/example-figures.tex",
+      "macro": "EVFigVIIExProduct",
+      "source": "Exercises/Exercise07/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise07/example-figures.tex",
+      "macro": "EVFigVIIExPath",
+      "source": "Exercises/Exercise07/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise08/example-figures.tex",
+      "macro": "EVFigVIIIExSplit",
+      "source": "Exercises/Exercise08/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise08/example-figures.tex",
+      "macro": "EVFigVIIIExRange",
+      "source": "Exercises/Exercise08/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise08/figures.tex",
+      "macro": "EVFigVBox",
+      "source": "Exercises/Exercise08/content.tex",
+      "placement": "task",
+      "columns": 1,
+      "task": 4,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise09/example-figures.tex",
+      "macro": "EVFigIXExMax",
+      "source": "Exercises/Exercise09/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise09/example-figures.tex",
+      "macro": "EVFigIXExSup",
+      "source": "Exercises/Exercise09/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise10/example-figures.tex",
+      "macro": "EVFigXExCobweb",
+      "source": "Exercises/Exercise10/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise10/example-figures.tex",
+      "macro": "EVFigXExSqueeze",
+      "source": "Exercises/Exercise10/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise11/example-figures.tex",
+      "macro": "EVFigXIExUp",
+      "source": "Exercises/Exercise11/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise11/example-figures.tex",
+      "macro": "EVFigXIExSpiral",
+      "source": "Exercises/Exercise11/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise12/example-figures.tex",
+      "macro": "EVFigXIIExRoots",
+      "source": "Exercises/Exercise12/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise12/example-figures.tex",
+      "macro": "EVFigXIIExTwo",
+      "source": "Exercises/Exercise12/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise13/example-figures.tex",
+      "macro": "EVFigXIIIExMin",
+      "source": "Exercises/Exercise13/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise13/example-figures.tex",
+      "macro": "EVFigXIIIExBisect",
+      "source": "Exercises/Exercise13/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise14/example-figures.tex",
+      "macro": "EVFigXIVExError",
+      "source": "Exercises/Exercise14/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise14/example-figures.tex",
+      "macro": "EVFigXIVExSum",
+      "source": "Exercises/Exercise14/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise15/example-figures.tex",
+      "macro": "EVFigXVExTangents",
+      "source": "Exercises/Exercise15/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise15/example-figures.tex",
+      "macro": "EVFigXVExNewton",
+      "source": "Exercises/Exercise15/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise16/figures.tex",
+      "macro": "EVFigXIVExCircumcenter",
+      "source": "Exercises/Exercise16/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise16/figures.tex",
+      "macro": "EVFigXIVExLevel",
+      "source": "Exercises/Exercise16/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise16/figures.tex",
+      "macro": "EVFigXIVLevel",
+      "source": "Exercises/Exercise16/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": [
+        "thm:ev16:level"
+      ]
+    },
+    {
+      "asset": "Exercises/Exercise17/figures.tex",
+      "macro": "EVFigXVExRatio",
+      "source": "Exercises/Exercise17/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise17/figures.tex",
+      "macro": "EVFigXVExSymmetric",
+      "source": "Exercises/Exercise17/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise17/figures.tex",
+      "macro": "EVFigXVFocalChord",
+      "source": "Exercises/Exercise17/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": [
+        "thm:ev17:focal-chord"
+      ]
+    },
+    {
+      "asset": "Exercises/Exercise18/figures.tex",
+      "macro": "EVFigXVIStretch",
+      "source": "Exercises/Exercise18/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise18/figures.tex",
+      "macro": "EVFigXVIExArea",
+      "source": "Exercises/Exercise18/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise18/figures.tex",
+      "macro": "EVFigXVIExMidpoint",
+      "source": "Exercises/Exercise18/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise19/figures.tex",
+      "macro": "EVFigXIXInfinity",
+      "source": "Exercises/Exercise19/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise19/figures.tex",
+      "macro": "EVFigXIXHarmonic",
+      "source": "Exercises/Exercise19/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise19/figures.tex",
+      "macro": "EVFigXIXExCoordinate",
+      "source": "Exercises/Exercise19/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise19/figures.tex",
+      "macro": "EVFigXIXPolarHarmonic",
+      "source": "Exercises/Exercise19/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise19/figures.tex",
+      "macro": "EVFigXIXPencil",
+      "source": "Exercises/Exercise19/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise19/figures.tex",
+      "macro": "EVFigXIXQuadrilateral",
+      "source": "Exercises/Exercise19/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise19/figures.tex",
+      "macro": "EVFigXIXHarmonicQuad",
+      "source": "Exercises/Exercise19/content.tex",
+      "placement": "task",
+      "columns": 1,
+      "task": 4,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise20/figures.tex",
+      "macro": "EVFigXXExCompare",
+      "source": "Exercises/Exercise20/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise20/figures.tex",
+      "macro": "EVFigXXExUnfold",
+      "source": "Exercises/Exercise20/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise20/figures.tex",
+      "macro": "EVFigXXCosine",
+      "source": "Exercises/Exercise20/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": []
+    },
+    {
+      "asset": "Exercises/Exercise20/figures-from25.tex",
+      "macro": "EVFigXXVUnfold",
+      "source": "Exercises/Exercise20/content.tex",
+      "placement": "examples",
+      "columns": 1,
+      "citing_theories": [
+        "thm:ev20:unfold"
+      ]
+    }
+  ]
+}

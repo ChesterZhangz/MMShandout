@@ -1,0 +1,19 @@
+# Build products (every project builds into build/ and copies PDFs to output/)
+build/
+output/
+*.aux
+*.log
+*.xdv
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+
+# Kept on this machine only
+_backup/
+Claude outputs/
+2027Winter/references/
+.DS_Store
+__pycache__/
+*.py[cod]

@@ -1,0 +1,135 @@
+% 样张：一份讲义的全部元素。
+\maketitle
+
+\begin{preface}{\begin{tikzpicture}[x=9mm,y=9mm]
+  \draw[mms/axis] (-.4,0)--(3.4,0) node[right]{$x$};
+  \draw[mms/axis] (0,-.4)--(0,2.4) node[above]{$y$};
+  \draw[mms/curve,domain=.42:3.2,samples=60] plot (\x,{1/\x+.2*\x});
+  \draw[mms/guide] (2.236,0)--(2.236,.894);
+  \node[mms/point] at (2.236,.894) {};
+\end{tikzpicture}}{对勾函数的最小值点}
+求最值的基本思路是先确定变量的取值范围，再研究目标函数在这一范围上的变化．本课讨论基本不等式的使用条件、取等条件的检验，以及含参问题中对参数的分类．
+
+第二段说明本课的主线：先将目标写成可比较的形式，再选择合适的工具．
+\end{preface}
+
+\section{基本不等式}
+
+\begin{conclusion}[基本不等式]\label{c:am-gm}
+设 $a,b>0$，则 $\dfrac{a+b}{2}\geq\sqrt{ab}$，当且仅当 $a=b$ 时等号成立．
+\begin{points}
+\item 积为定值时，和有最小值；
+\item 和为定值时，积有最大值．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+使用基本不等式求最值，须检验“一正、二定、三相等”三个条件．
+
+取等条件不成立时，改用函数的单调性．
+\end{explanation}
+
+\begin{attention}
+两次使用基本不等式时，两次的取等条件须能同时成立．
+\end{attention}
+
+\importance{3}
+\begin{example}[2024上海春考·T8][36mm]
+\label{e:first}已知 $x>0$，则 $x+\dfrac{4}{x}$ 的最小值为\blank{$4$}．
+\end{example}
+
+\begin{analysis}
+积 $x\cdot\dfrac4x=4$ 为定值，用基本不等式．
+\end{analysis}
+
+\begin{solution}
+由基本不等式，$x+\dfrac4x\geq2\sqrt{x\cdot\dfrac4x}=4$，当且仅当 $x=2$ 时等号成立．
+\result{所以所求最小值为 $4$．}
+\end{solution}
+
+\begin{remark}
+取等条件 $x=2$ 在定义域内，须写出．
+\end{remark}
+
+\importance{2}
+\begin{example}[2023闵行二模·T15][40mm][\begin{tikzpicture}[x=8mm,y=8mm]
+  \draw[mms/axis] (-.3,0)--(3.2,0) node[right]{$x$};
+  \draw[mms/axis] (0,-.3)--(0,2.6) node[above]{$y$};
+  \draw[mms/curve,domain=0:2.8] plot (\x,{2-\x+.25*\x*\x});
+  \node[mms/open point] at (2.8,1.16) {};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}]
+\label{e:second}如图，函数 $y=f\left(x\right)$ 的图像在 $\left[0,a\right)$ 上连续．下列四个命题中，正确的是（\quad）
+\begin{choices}(2)
+\task $f\left(x\right)$ 在 $\left[0,a\right)$ 上有最小值
+\task $f\left(x\right)$ 在 $\left[0,a\right)$ 上有最大值
+\task $f\left(x\right)$ 在 $\left[0,a\right)$ 上单调递减
+\task $f\left(x\right)$ 的图像关于直线 $x=2$ 对称
+\end{choices}
+\end{example}
+
+\begin{solution}
+由图像，$f\left(x\right)$ 在 $x=2$ 处取得最小值，选 A．
+\end{solution}
+
+\section{含参问题}
+
+\subsection{按参数分类}
+
+\begin{example}[][60mm]
+\label{e:third}已知函数 $f\left(x\right)=x^2-2ax+3$．
+\begin{parts}
+\item 若 $a=1$，求 $f\left(x\right)$ 在 $\left[0,3\right]$ 上的最小值；
+\item 求 $f\left(x\right)$ 在 $\left[0,3\right]$ 上的最小值 $g\left(a\right)$．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{$g\left(a\right)$}\from 对称轴 $x=a$ 与区间 $\left[0,3\right]$ 的位置\from\need{$a<0$\\$0\leq a\leq3$\\$a>3$}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $a=1$ 时，$f\left(x\right)=\left(x-1\right)^2+2$，最小值为 $f\left(1\right)=2$．
+\item 对称轴为 $x=a$．
+\begin{branches}
+\item[$a<0$ 时：]$f\left(x\right)$ 在 $\left[0,3\right]$ 上单调递增，$g\left(a\right)=f\left(0\right)=3$．
+\item[$0\leq a\leq3$ 时：]$g\left(a\right)=f\left(a\right)=3-a^2$．
+\item[$a>3$ 时：]$g\left(a\right)=f\left(3\right)=12-6a$．
+\end{branches}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+分类的界点由对称轴与区间端点的位置决定．
+\end{remark}
+
+\subsection{判断与步骤}
+
+\begin{example}
+\label{e:fourth}判断下列命题的真假：
+\begin{statements}
+\item 若 $a>b$，则 $a^2>b^2$；
+\item 若 $a>b>0$，则 $\dfrac1a<\dfrac1b$．
+\end{statements}
+\end{example}
+
+\begin{solution}
+\begin{labelled}
+\item[①：]假．取 $a=1$，$b=-2$．
+\item[②：]真．$\dfrac1a-\dfrac1b=\dfrac{b-a}{ab}<0$．
+\end{labelled}
+\end{solution}
+
+\begin{derivation}
+\begin{steps}
+\item 作差：$\dfrac1a-\dfrac1b=\dfrac{b-a}{ab}$．
+\item 定号：$b-a<0$，$ab>0$．
+\end{steps}
+\end{derivation}
+
+\centerfigure{\begin{tikzpicture}[x=10mm,y=10mm]
+  \draw[mms/axis] (-.3,0)--(3,0) node[right]{$x$};
+  \draw[mms/axis] (0,-.3)--(0,1.8) node[above]{$y$};
+  \draw[mms/curve,domain=.4:2.8] plot (\x,{1/\x});
+\end{tikzpicture}}{反比例函数 $y=\dfrac1x$ 在 $\left(0,+\infty\right)$ 上单调递减}

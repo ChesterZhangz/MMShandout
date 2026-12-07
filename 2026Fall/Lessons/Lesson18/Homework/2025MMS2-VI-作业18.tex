@@ -1,0 +1,229 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第十八课《导数的本质与凹凸性》（MMS2）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-1, class=MMS2, series=课后作业, number=作业 18, title=导数的本质与凹凸性, short title=导数的本质与凹凸性}
+\input{figures-hw18}
+\begin{document}
+\maketitle
+
+\section{平均变化率与瞬时变化率}
+
+% 题源ID：HW18-MMS2-P01；类别：原题；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学浦东新区一模卷20251215.pdf；题号：T9；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；原卷 PDF 无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：平均变化率与瞬时变化率．
+\difficulty{1}
+\begin{exercise}[2025浦东一模·T9]
+已知奇函数 $y=f\left(x\right)$ 的定义域为 $\R$，当 $x<0$ 时，$f\left(x\right)=x^3+\mathrm e^x-1$，则函数 $y=f\left(x\right)$ 在 $x=1$ 处的导数 $f'\left(1\right)=$\blank[7em]{$3+\mathrm e^{-1}$}．
+\end{exercise}
+\begin{solution}
+由 $f\left(x\right)$ 为奇函数，$f\left(-x\right)=-f\left(x\right)$ 对一切 $x\in\R$ 成立．
+
+两边求导，由复合函数的求导法则，得 $-f'\left(-x\right)=-f'\left(x\right)$，即 $f'\left(x\right)$ 为偶函数．
+
+当 $x<0$ 时，$f'\left(x\right)=3x^2+\mathrm e^x$，故 $f'\left(1\right)=f'\left(-1\right)=3+\mathrm e^{-1}$．
+
+由 $f\left(x\right)$ 为奇函数，其图像关于原点对称；由 $f'\left(-1\right)=f'\left(1\right)$，曲线在 $x=-1$ 与 $x=1$ 处的两条切线平行．
+
+\centerfigure{\FigHwxviiibA}{奇函数的图像与两条平行的切线}
+
+检验：当 $x>0$ 时，$f\left(x\right)=-f\left(-x\right)=x^3-\mathrm e^{-x}+1$．
+
+求导，得 $f'\left(x\right)=3x^2+\mathrm e^{-x}$，$f'\left(1\right)=3+\mathrm e^{-1}$，结果一致．
+
+因此，$f'\left(1\right)=3+\mathrm e^{-1}$．
+\end{solution}
+
+% 题源ID：HW18-MMS2-P02；类别：原题；
+% 精确路径：素材/2023一模/142-2023嘉定一模.pdf；题号：T12；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；原卷参考答案（第5页）为 √3v/20，与独立求解一致；对应讲义板块：平均变化率与瞬时变化率．
+\difficulty{2}
+\begin{exercise}[2022嘉定一模·T12]
+已知抛物线 $x^2=3y$，动点 $A$ 自原点出发，沿着 $y$ 轴正方向向上匀速运动，速度大小为 $v$．过 $A$ 作 $y$ 轴的垂线交抛物线于 $B$ 点，再过 $B$ 作 $x$ 轴的垂线交 $x$ 轴于 $C$ 点．当 $A$ 运动至 $\left(0,100\right)$ 时，点 $C$ 的瞬时速度的大小为\blank[7em]{$\dfrac{\sqrt3}{20}v$}．
+\end{exercise}
+\begin{solution}
+设运动时间为 $t$（$t>0$），则 $A\left(0,vt\right)$．
+
+点 $B$ 的纵坐标为 $vt$，由 $x^2=3y$，点 $B$ 的横坐标的绝对值为 $\sqrt{3vt}$．
+
+点 $C$ 在 $x$ 轴上且与 $B$ 的横坐标相同，故点 $C$ 到原点的距离为 $s\left(t\right)=\sqrt{3vt}$，点 $C$ 沿 $x$ 轴做直线运动．
+
+\centerfigure{\FigHwxviiibB}{点 $A$、$B$、$C$ 与抛物线 $x^2=3y$}
+
+由复合函数的求导法则，点 $C$ 的瞬时速度的大小为
+$$
+s'\left(t\right)=\frac{3v}{2\sqrt{3vt}} .
+$$
+
+当 $A$ 运动至 $\left(0,100\right)$ 时，$vt=100$，$\sqrt{3vt}=10\sqrt3$，故
+$$
+s'\left(t\right)=\frac{3v}{20\sqrt3}=\frac{\sqrt3}{20}v .
+$$
+
+因此，点 $C$ 的瞬时速度的大小为 $\dfrac{\sqrt3}{20}v$．
+\end{solution}
+
+\section{凹凸性与三次函数的对称中心}
+
+% 题源ID：HW18-MMS2-P03；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学静安区一模卷20251203.pdf；题号：T21（1）（3）；原PDF页码：6；
+% 范围：保留题设与第（1）（3）问，删去第（2）问；第（3）问“是否是……？若是，……；若不是，请说明理由”改为“判断……是否是……．若是，……；若不是，说明理由”；原卷 PDF 无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：凹凸性与三次函数的对称中心．
+\difficulty{2}
+\begin{exercise}[2025静安一模·T21（1）（3）]
+已知函数 $y=f\left(x\right)$（$x\in\R$）的图像关于点 $\left(m,n\right)$ 成中心对称的充要条件是 $g\left(x\right)=f\left(x+m\right)-n$（$x\in\R$）是奇函数．如果一个函数 $y=f\left(x\right)$ 的图像关于点 $\left(m,n\right)$ 成中心对称，则称这个函数是点 $\left(m,n\right)$ 奇函数，其中点 $\left(m,n\right)$ 为对称中心．设函数 $f\left(x\right)=x\left(x-1\right)\left(x-a\right)$，$x\in\R$．
+  \begin{parts}
+\item 若函数 $y=f\left(x\right)$ 是点 $\left(1,0\right)$ 奇函数，求实数 $a$ 的值；\answerspace{5}
+\item 若 $x=a$ 是 $y=f\left(x\right)$ 的极大值点，判断函数 $y=f\left(x\right)$ 是否是点 $\left(m,n\right)$ 奇函数．若是，求出对称中心 $\left(m,n\right)$；若不是，说明理由．\answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 记 $g\left(x\right)=f\left(x+1\right)=\left(x+1\right)x\left(x+1-a\right)=x^3+\left(2-a\right)x^2+\left(1-a\right)x$．
+
+由奇函数的定义，$g\left(x\right)$ 是奇函数，当且仅当 $g\left(-x\right)+g\left(x\right)=2\left(2-a\right)x^2=0$ 对一切 $x\in\R$ 成立，即 $a=2$．
+
+检验：$a=2$ 时 $g\left(x\right)=x^3-x$ 是奇函数．
+
+也可由三次函数的拐点验证：$f''\left(x\right)=6x-2\left(a+1\right)$ 的零点 $\dfrac{a+1}3=1$，且 $f\left(1\right)=0$．
+
+因此，$a=2$．
+
+\item 展开，得 $f\left(x\right)=x^3-\left(a+1\right)x^2+ax$，求导，得 $f'\left(x\right)=3x^2-2\left(a+1\right)x+a$．
+
+$x=a$ 是极大值点，$f\left(x\right)$ 在 $x=a$ 附近可导，由极值的必要条件（可导函数在极值点处的导数为零），得 $f'\left(a\right)=a^2-a=0$，故 $a=0$ 或 $a=1$．
+
+当 $a=1$ 时，$f'\left(x\right)=\left(x-1\right)\left(3x-1\right)$，在 $\left(\dfrac13,1\right)$ 上为负，在 $\left(1,+\infty\right)$ 上为正，$x=1$ 是极小值点，不满足条件．
+
+当 $a=0$ 时，$f'\left(x\right)=x\left(3x-2\right)$，在 $\left(-\infty,0\right)$ 上为正，在 $\left(0,\dfrac23\right)$ 上为负，$x=0$ 是极大值点，满足条件，此时 $f\left(x\right)=x^3-x^2$．
+
+设 $f\left(x\right)$ 是点 $\left(m,n\right)$ 奇函数，则 $g\left(x\right)=f\left(x+m\right)-n$ 是奇函数，展开，得
+$$
+g\left(x\right)=x^3+\left(3m-1\right)x^2+\left(3m^2-2m\right)x+f\left(m\right)-n .
+$$
+
+由奇函数的定义，对一切 $x\in\R$，
+$$
+g\left(-x\right)+g\left(x\right)=2\left(3m-1\right)x^2+2\left[f\left(m\right)-n\right]=0 .
+$$
+
+该式恒成立，当且仅当 $m=\dfrac13$，$n=f\left(\dfrac13\right)=-\dfrac2{27}$．
+
+检验：$f\left(x+\dfrac13\right)+\dfrac2{27}=x^3-\dfrac13x$ 是奇函数．
+
+$m=\dfrac13$ 即三次函数拐点的横坐标 $-\dfrac b{3a}$；极大值点 $\left(0,0\right)$ 与极小值点 $\left(\dfrac23,-\dfrac4{27}\right)$ 关于对称中心对称．
+
+\centerfigure{\FigHwxviiibC}{三次函数的图像与对称中心}
+
+因此，$y=f\left(x\right)$ 是点 $\left(m,n\right)$ 奇函数，对称中心为 $\left(\dfrac13,-\dfrac2{27}\right)$．
+\end{parts}
+\end{solution}
+
+\section{构造函数比较大小与割线斜率}
+
+% 题源ID：HW18-MMS2-P04；类别：原题；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学松江区一模卷20251204.pdf；题号：T7；原PDF页码：1；
+% 范围：保留原题，补写填空提示（填“>”“<”或“=”），仅统一排版；原卷 PDF 无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：构造函数解抽象不等式与比较大小．
+\difficulty{1}
+\begin{exercise}[2025松江一模·T7]
+比较两数的大小：$2025^{2026}$\blank[7em]{$>$}$2026^{2025}$（填“$>$”“$<$”或“$=$”）．
+\end{exercise}
+\begin{solution}
+两数均为正数，由对数函数的单调性，$2025^{2026}>2026^{2025}$ 当且仅当 $2026\ln2025>2025\ln2026$，即
+$$
+\frac{\ln2025}{2025}>\frac{\ln2026}{2026} .
+$$
+
+记 $h\left(x\right)=\dfrac{\ln x}x$，$x>0$，求导，得 $h'\left(x\right)=\dfrac{1-\ln x}{x^2}$．
+
+当 $x>\mathrm e$ 时 $h'\left(x\right)<0$，故 $h\left(x\right)$ 在 $\left[\mathrm e,+\infty\right)$ 上严格减．
+
+由 $\mathrm e<2025<2026$，得 $h\left(2025\right)>h\left(2026\right)$．
+
+因此，$2025^{2026}>2026^{2025}$，所填符号为“$>$”．
+\end{solution}
+
+% 题源ID：HW18-MMS2-P05；类别：原题；
+% 精确路径：素材/2025一模/02-2025松江一模.pdf；题号：T16；原PDF页码：2；
+% 范围：保留原题与四个选项，仅统一符号与排版；原卷参考答案为 A，与独立求解一致；对应讲义板块：割线斜率与导数．
+\difficulty{2}
+\begin{exercise}[2024松江一模·T16]
+设函数 $y=f\left(x\right)$ 与 $y=g\left(x\right)$ 均是定义在 $\R$ 上的函数，有以下两个命题：①若 $y=f\left(x\right)$ 是周期函数，且是 $\R$ 上的减函数，则函数 $y=f\left(x\right)$ 必为常值函数；②若对任意的 $a$、$b\in\R$，有 $\left\lvert f\left(a\right)-f\left(b\right)\right\rvert\leq\left\lvert g\left(a\right)-g\left(b\right)\right\rvert$ 成立，且 $y=g\left(x\right)$ 是 $\R$ 上的增函数，则 $y=f\left(x\right)-g\left(x\right)$ 是 $\R$ 上的增函数．则以下选项正确的是\choice{$\mathrm A$}
+\begin{choices}(2)
+\task ①是真命题，②是假命题
+\task 两个都是真命题
+\task ①是假命题，②是真命题
+\task 两个都是假命题
+\end{choices}
+\end{exercise}
+\begin{solution}
+题中“减函数”指对任意 $x_1<x_2$，$f\left(x_1\right)\geq f\left(x_2\right)$；“增函数”指对任意 $x_1<x_2$，$f\left(x_1\right)\leq f\left(x_2\right)$．
+
+对于①，设 $T$ 是 $f\left(x\right)$ 的一个周期，则 $\left\lvert T\right\rvert$ 也是周期，不妨设 $T>0$．
+
+任取 $x<y$，取正整数 $n$ 使 $x+nT>y$，由减函数的定义与周期性，$f\left(x\right)\geq f\left(y\right)\geq f\left(x+nT\right)=f\left(x\right)$，故 $f\left(x\right)=f\left(y\right)$．
+
+所以 $f\left(x\right)$ 为常值函数，①是真命题．
+
+对于②，任取 $x_1<x_2$，由 $g\left(x\right)$ 为增函数及题设，得
+$$
+g\left(x_2\right)-g\left(x_1\right)=\left\lvert g\left(x_2\right)-g\left(x_1\right)\right\rvert\geq\left\lvert f\left(x_2\right)-f\left(x_1\right)\right\rvert\geq f\left(x_2\right)-f\left(x_1\right) .
+$$
+
+移项，得 $f\left(x_2\right)-g\left(x_2\right)\leq f\left(x_1\right)-g\left(x_1\right)$，故 $f\left(x\right)-g\left(x\right)$ 是减函数．
+
+取 $f\left(x\right)=0$，$g\left(x\right)=x$，则题设条件成立，但 $f\left(x\right)-g\left(x\right)=-x$ 在 $x=0$ 与 $x=1$ 处的函数值依次为 $0$、$-1$，不是增函数．
+
+所以②是假命题．
+
+因此，答案为 $\mathrm A$．
+\end{solution}
+
+% 题源ID：HW18-MMS2-P06；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学杨浦区一模卷20251210.pdf；题号：T21（1）（2）；原PDF页码：6；
+% 范围：保留“压缩函数”的定义与第（1）（2）问，删去第（3）问；“I⊆R”中的 R 统一为 \R；第（1）问“是否为压缩函数？并说明理由”改为“判断……是否为压缩函数，并说明理由”；原卷 PDF 无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：割线斜率与导数．
+\difficulty{2}
+\begin{exercise}[2025杨浦一模·T21（1）（2）]
+已知区间 $I\subseteq\R$，函数 $y=f\left(x\right)$ 的定义域为 $I$．若函数 $y=f\left(x\right)$ 满足：对任意 $x_1$、$x_2\in I$，均有 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert\leq\left\lvert x_1-x_2\right\rvert$，则称函数 $y=f\left(x\right)$ 为压缩函数．
+  \begin{parts}
+\item 判断函数 $f\left(x\right)=x^2$，$x\in\left[-\dfrac12,\dfrac12\right]$ 是否为压缩函数，并说明理由；\answerspace{5}
+\item 若函数 $f\left(x\right)=\mathrm e^x+kx$，$x\in\left[0,1\right]$ 为压缩函数，求实数 $k$ 的取值范围．\answerspace{14}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 任取 $x_1$、$x_2\in\left[-\dfrac12,\dfrac12\right]$，则 $\left\lvert x_1+x_2\right\rvert\leq\left\lvert x_1\right\rvert+\left\lvert x_2\right\rvert\leq1$，故
+$$
+\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert=\left\lvert x_1+x_2\right\rvert\cdot\left\lvert x_1-x_2\right\rvert\leq\left\lvert x_1-x_2\right\rvert .
+$$
+
+因此，$f\left(x\right)=x^2$，$x\in\left[-\dfrac12,\dfrac12\right]$ 是压缩函数．
+
+\item 求导，得 $f'\left(x\right)=\mathrm e^x+k$．
+
+必要性：任取 $x_0\in\left[0,1\right]$，对 $x\in\left[0,1\right]$，$x\neq x_0$，有 $\left\lvert\dfrac{f\left(x\right)-f\left(x_0\right)}{x-x_0}\right\rvert\leq1$．
+
+令 $x\to x_0$，由导数的定义，得 $\left\lvert f'\left(x_0\right)\right\rvert\leq1$．
+
+取 $x_0=1$，得 $\mathrm e+k\leq1$；取 $x_0=0$，得 $1+k\geq-1$，故 $-2\leq k\leq1-\mathrm e$．
+
+下图中，$k=-2$ 与 $k=1-\mathrm e$ 时，$f'\left(x\right)$ 在 $\left[0,1\right]$ 上的图像都位于直线 $y=-1$ 与 $y=1$ 之间，且分别在 $x=0$、$x=1$ 处取到边界值．
+
+\centerfigure{\FigHwxviiibD}{$f'\left(x\right)$ 在 $\left[0,1\right]$ 上的图像与直线 $y=\pm1$}
+
+充分性：当 $-2\leq k\leq1-\mathrm e$ 时，对 $x\in\left[0,1\right]$，$-1\leq1+k\leq\mathrm e^x+k\leq\mathrm e+k\leq1$．
+
+于是 $\left[f\left(x\right)-x\right]'=\mathrm e^x+k-1\leq0$，$\left[f\left(x\right)+x\right]'=\mathrm e^x+k+1\geq0$，故 $f\left(x\right)-x$ 在 $\left[0,1\right]$ 上单调不增，$f\left(x\right)+x$ 在 $\left[0,1\right]$ 上单调不减．
+
+对 $0\leq x_1<x_2\leq1$，由上述单调性，$f\left(x_2\right)-x_2\leq f\left(x_1\right)-x_1$，$f\left(x_2\right)+x_2\geq f\left(x_1\right)+x_1$．
+
+整理，得 $-\left(x_2-x_1\right)\leq f\left(x_2\right)-f\left(x_1\right)\leq x_2-x_1$，故 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert\leq\left\lvert x_1-x_2\right\rvert$；$x_1=x_2$ 时两边均为 $0$．
+
+所以 $f\left(x\right)$ 为压缩函数，充分性成立．
+
+因此，$k$ 的取值范围是 $\left[-2,1-\mathrm e\right]$．
+\end{parts}
+\end{solution}
+
+\end{document}

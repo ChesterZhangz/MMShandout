@@ -1,0 +1,18 @@
+== cross-semester same source / near-identical
+0 issue(s)
+== per-semester
+0 duplicate(s)
+0 duplicate(s)
+== similarity >=0.40
+SIMILAR MMS2 0.42 2026Fall/Lesson02/E07 [2022松江一模·T10] ~ 2026Fall/Lesson02/E08 [2025静安二模·T10]
+SIMILAR MMS2 0.42 2026Fall/Lesson04/E11 [原创] ~ 2026Fall/Lesson04/E13 [原创]
+SIMILAR MMS2 0.43 2026Fall/Lesson08/E01 [原创] ~ 2026Fall/Lesson15/E07 [2022普陀二模·T8]
+3 issue(s)
+== verify
+verify scripts: 58, failures: 0
+== phrases
+== maps without any path choice
+== totals
+755
+1001
+641

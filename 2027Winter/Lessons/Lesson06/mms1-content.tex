@@ -1,0 +1,1004 @@
+% 第六课 函数的连续：ε-δ 语言与存在性定理（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms1.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 题干后的 approach（【方法】）只在教师版显示。
+
+\maketitle
+
+\begin{preface}{\PrefaceFigSix}{$\left\lvert x-x_0\right\rvert<\delta$ 时，$\left\lvert f\!\left(x\right)-f\!\left(x_0\right)\right\rvert<\varepsilon$}
+函数 $f\!\left(x\right)$ 在 $x_0$ 处连续，是指当 $x$ 充分接近 $x_0$ 时，$f\!\left(x\right)$ 与 $f\!\left(x_0\right)$ 之差的绝对值可以小于任意给定的正数．用 $\varepsilon$-$\delta$ 语言叙述为：对任意 $\varepsilon>0$，存在 $\delta>0$，使 $\left\lvert x-x_0\right\rvert<\delta$ 时，$\left\lvert f\!\left(x\right)-f\!\left(x_0\right)\right\rvert<\varepsilon$．其中量词的次序与数列极限的定义相同．
+
+1817 年，捷克数学家波尔查诺首先发表了介值定理的分析证明；连续的定义经柯西提出，由魏尔斯特拉斯在 19 世纪中叶以 $\varepsilon$-$\delta$ 语言确立．介值定理与最值定理的证明都依赖第五课的确界原理．本课依次讨论连续的定义与数列刻画、介值定理的应用、一致连续与利普希茨条件、最值定理与条件的必要性．
+\end{preface}
+
+\section{连续的 \texorpdfstring{$\varepsilon$-$\delta$}{ε-δ} 定义与数列刻画}
+
+函数 $f\left(x\right)$ 在 $x_0$ 处\term{连续}，指 $x$ 趋近 $x_0$ 时 $f\left(x\right)$ 趋近 $f\left(x_0\right)$．用量词表述：对任意给定的正数 $\varepsilon$，存在正数 $\delta$，使 $x$ 与 $x_0$ 的距离小于 $\delta$ 时，$f\left(x\right)$ 与 $f\left(x_0\right)$ 的距离小于 $\varepsilon$．
+
+\begin{conclusion}[连续的定义]\label{c6:def}
+设函数 $f\left(x\right)$ 的定义域为 $D$，$x_0\in D$，且 $D$ 包含某个含 $x_0$ 的区间．
+\begin{points}
+\item 若对任意 $\varepsilon>0$，存在 $\delta>0$，使得对任意 $x\in D$，当 $\left\lvert x-x_0\right\rvert<\delta$ 时，都有 $\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert<\varepsilon$，则称 $f\left(x\right)$ 在 $x_0$ 处连续．$\delta$ 可以依赖 $\varepsilon$ 与 $x_0$，不依赖 $x$．
+\item $f\left(x\right)$ 在 $x_0$ 处不连续，当且仅当：存在 $\varepsilon_0>0$，对任意 $\delta>0$，存在 $x\in D$，$\left\lvert x-x_0\right\rvert<\delta$ 且 $\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert\geq\varepsilon_0$．
+\item 将（1）中的 $x$ 限制为 $x\geq x_0$（或 $x\leq x_0$），称 $f\left(x\right)$ 在 $x_0$ 处\term{右连续}（\term{左连续}）．若 $f\left(x\right)$ 在区间 $I$ 的每一点处连续（属于 $I$ 的端点处为单侧连续），则称 $f\left(x\right)$ 在 $I$ 上连续，其图像是一条连续曲线．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigAEpsDelta}{$\left\lvert x-x_0\right\rvert<\delta$ 时，图像位于 $f\left(x_0\right)\pm\varepsilon$ 的带形内；$\delta$ 由函数值变化较快的一侧决定}
+
+设 $f\left(x\right)=3x-1$，$x_0=2$．要使 $\left\lvert f\left(x\right)-f\left(2\right)\right\rvert<0.06$，只须 $\left\lvert x-2\right\rvert<$\blank[4em]{$0.02$}．一般地，对任意正数 $\varepsilon$，写出一个可用的 $\delta$，并说明理由．
+
+\begin{derivation}
+由 $f\left(x\right)-f\left(2\right)=3\left(x-2\right)$，横坐标的误差会放大为原来的 $3$ 倍．给定 $\varepsilon>0$，取 $\delta=\dfrac{\varepsilon}{3}$，则每个满足 $\left\lvert x-2\right\rvert<\delta$ 的 $x$ 都满足 $\left\lvert f\left(x\right)-f\left(2\right)\right\rvert<3\delta=\varepsilon$．这就用定义证明了 $f$ 在 $2$ 处连续．
+\end{derivation}
+
+\begin{conclusion}[连续的数列刻画]\label{c6:seq}
+\begin{points}
+\item $f\left(x\right)$ 在 $x_0$ 处连续，当且仅当：对 $D$ 中任意满足 $\lim\limits_{n\to\infty}x_n=x_0$ 的数列 $\left\{x_n\right\}$，都有 $\lim\limits_{n\to\infty}f\left(x_n\right)=f\left(x_0\right)$．
+\item 证明 $f\left(x\right)$ 在 $x_0$ 处不连续，可取 $D$ 中收敛于 $x_0$ 的数列 $\left\{x_n\right\}$，使 $\left\{f\left(x_n\right)\right\}$ 不收敛于 $f\left(x_0\right)$．
+\item 任意区间 $\left(a,b\right)$（$a<b$）中既有有理数，也有无理数（由第五课的阿基米德性质推出）．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+（1）的必要性：任取 $\varepsilon>0$，由连续的定义，存在 $\delta>0$，使 $\left\lvert x-x_0\right\rvert<\delta$ 时 $\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert<\varepsilon$．
+
+由 $\lim\limits_{n\to\infty}x_n=x_0$，存在正整数 $N$，$n>N$ 时 $\left\lvert x_n-x_0\right\rvert<\delta$，从而 $\left\lvert f\left(x_n\right)-f\left(x_0\right)\right\rvert<\varepsilon$．
+
+（1）的充分性用反证法：若 $f\left(x\right)$ 在 $x_0$ 处不连续，取\mbox{结论~\ref{c6:def}（2）}中的 $\varepsilon_0$，对每个正整数 $n$，取 $\delta=\dfrac1n$，得 $x_n\in D$，$\left\lvert x_n-x_0\right\rvert<\dfrac1n$，$\left\lvert f\left(x_n\right)-f\left(x_0\right)\right\rvert\geq\varepsilon_0$．
+
+数列 $\left\{x_n\right\}$ 收敛于 $x_0$，而 $\left\{f\left(x_n\right)\right\}$ 不收敛于 $f\left(x_0\right)$，矛盾．
+
+（3）：由阿基米德性质，取正整数 $n>\dfrac1{b-a}$，再取正整数 $k>\left\lvert a\right\rvert n$，则 $-k<na<k$；在整数 $-k,-k+1,\cdots,k$ 中取满足 $m>na$ 的最小者 $m$，则 $m-1\leq na<m$，于是 $a<\dfrac mn\leq a+\dfrac1n<b$，$\dfrac mn$ 是 $\left(a,b\right)$ 中的有理数．对区间 $\left(a-\sqrt2,b-\sqrt2\right)$ 取其中的有理数 $q$，则 $q+\sqrt2\in\left(a,b\right)$ 是无理数．
+\end{derivation}
+
+\begin{explanation}
+证明连续：任取 $\varepsilon>0$，由 $\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert$ 的估计构造只含 $\varepsilon$ 与 $x_0$ 的 $\delta$，再对满足 $\left\lvert x-x_0\right\rvert<\delta$ 的 $x\in D$ 验证 $\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert<\varepsilon$；分段函数在分界点处，须对两侧分别估计．
+
+证明不连续：取定 $\varepsilon_0$，对任意 $\delta>0$，在 $D$ 中找出满足 $\left\lvert x-x_0\right\rvert<\delta$ 且 $\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert\geq\varepsilon_0$ 的 $x$．
+
+函数在 $x_0$ 处跳跃时，$\varepsilon_0$ 取跳跃量的一半即可：$x\geq0$ 时 $f\left(x\right)=1$，$x<0$ 时 $f\left(x\right)=0$，在 $0$ 处取 $\varepsilon_0=\frac12$，$x=-\frac\delta2$．
+
+按有理数与无理数分别定义的函数，用\mbox{结论~\ref{c6:seq}（2）}取一列有理数与一列无理数，比按定义的否定书写简便．
+\end{explanation}
+
+\begin{attention}
+先取定 $x$ 再选 $\delta$，得到的推理不构成连续的证明．
+
+否定式中 $\varepsilon_0$ 先取定，$x$ 随 $\delta$ 选取．
+
+\mbox{结论~\ref{c6:seq}（1）}要求对任意收敛于 $x_0$ 的数列成立；只对某一个数列验证 $\lim\limits_{n\to\infty}f\left(x_n\right)=f\left(x_0\right)$，不能推出连续．
+\end{attention}
+
+按定义证明具体函数的连续性，须由 $\varepsilon$ 与 $x_0$ 构造 $\delta$；由已知的连续函数经四则运算与复合得到的函数，由运算法则判断连续性．
+
+\begin{conclusion}[按定义证明连续与连续函数的运算]\label{c6:verify}
+\begin{points}
+\item 步骤：将 $\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert$ 写成 $\left\lvert x-x_0\right\rvert\cdot\left\lvert h\left(x\right)\right\rvert$ 的形式（因式分解、分子有理化、通分、和差化积）；限制 $\left\lvert x-x_0\right\rvert<\delta_1$，求出 $\left\lvert h\left(x\right)\right\rvert$ 的一个上界 $K$；取 $\delta=\min\left\{\delta_1,\dfrac\varepsilon K\right\}$．
+\item 常用不等式：对任意实数 $a$、$b$，$\left\lvert\left\lvert a\right\rvert-\left\lvert b\right\rvert\right\rvert\leq\left\lvert a\pm b\right\rvert\leq\left\lvert a\right\rvert+\left\lvert b\right\rvert$；对任意实数 $t$，$\left\lvert\sin t\right\rvert\leq\left\lvert t\right\rvert$，等号当且仅当 $t=0$ 时成立．
+\item （本课承认）多项式函数、指数函数、对数函数、正弦函数与余弦函数在其定义域内连续；在 $x_0$ 处连续的两个函数的和、差、积、商（分母在 $x_0$ 处不为零）在 $x_0$ 处连续；若 $u=g\left(x\right)$ 在 $x_0$ 处连续，$y=f\left(u\right)$ 在 $g\left(x_0\right)$ 处连续，则 $y=f\left(g\left(x\right)\right)$ 在 $x_0$ 处连续．
+\item 设 $M$ 为平面上的定点，则对任意点 $P$、$P'$，$\left\lvert\left\lvert PM\right\rvert-\left\lvert P'M\right\rvert\right\rvert\leq\left\lvert PP'\right\rvert$．若点 $P$ 的坐标 $\left(x\left(t\right),y\left(t\right)\right)$ 中 $x\left(t\right)$、$y\left(t\right)$ 都是 $t$ 的连续函数，则 $\left\lvert PM\right\rvert$ 是 $t$ 的连续函数．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+（1）：$\left\lvert x-x_0\right\rvert<\delta$ 时 $\left\lvert x-x_0\right\rvert<\delta_1$，故 $\left\lvert h\left(x\right)\right\rvert\leq K$，$\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert\leq K\left\lvert x-x_0\right\rvert<K\delta\leq\varepsilon$．
+
+（2）的第二式：$0<t<\dfrac\pi2$ 时，在单位圆中取 $A\left(1,0\right)$，$P\left(\cos t,\sin t\right)$，三角形 $OAP$ 的面积 $\dfrac12\sin t$ 小于扇形 $OAP$ 的面积 $\dfrac12t$，故 $\sin t<t$．
+
+$t\geq\dfrac\pi2$ 时 $\left\lvert\sin t\right\rvert\leq1<t$．
+
+$t<0$ 时由 $y=\sin t$ 为奇函数得结论．
+
+（3）中正弦函数的连续性：由和差化积与（2），$\left\lvert\sin x-\sin x_0\right\rvert=2\left\lvert\cos\dfrac{x+x_0}2\right\rvert\cdot\left\lvert\sin\dfrac{x-x_0}2\right\rvert\leq\left\lvert x-x_0\right\rvert$，取 $\delta=\varepsilon$．
+
+（4）的不等式：由三角形不等式（含三点共线的情形），$\left\lvert PM\right\rvert\leq\left\lvert PP'\right\rvert+\left\lvert P'M\right\rvert$，$\left\lvert P'M\right\rvert\leq\left\lvert P'P\right\rvert+\left\lvert PM\right\rvert$．
+
+（4）的连续性：记 $P_0=P\left(t_0\right)$．
+
+由 $\left\lvert PP_0\right\rvert=\sqrt{\left(x\left(t\right)-x\left(t_0\right)\right)^2+\left(y\left(t\right)-y\left(t_0\right)\right)^2}\leq\left\lvert x\left(t\right)-x\left(t_0\right)\right\rvert+\left\lvert y\left(t\right)-y\left(t_0\right)\right\rvert$，对 $\varepsilon>0$ 取 $\delta>0$，使 $\left\lvert t-t_0\right\rvert<\delta$ 时两个绝对值都小于 $\dfrac\varepsilon2$，则 $\left\lvert\left\lvert PM\right\rvert-\left\lvert P_0M\right\rvert\right\rvert\leq\left\lvert PP_0\right\rvert<\varepsilon$．
+\end{derivation}
+
+\begin{explanation}
+按\mbox{结论~\ref{c6:verify}（1）}限制 $\delta_1$ 时，$\delta_1$ 须保证 $\left(x_0-\delta_1,x_0+\delta_1\right)$ 中的 $x$ 属于定义域，且其余因式的分母不接近零（如 $\dfrac1x$ 须限制 $\left\lvert x-x_0\right\rvert<\dfrac{\left\lvert x_0\right\rvert}2$，使 $x$ 与 $x_0$ 同号）；$x_0$ 为定义域的端点时证明单侧连续．
+
+其余因式在整个定义域上有界时，无须限制 $\delta_1$：$f\left(x\right)=\dfrac1{x^2+1}$ 满足
+$$
+\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert=\frac{\left\lvert x+x_0\right\rvert}{\left(x^2+1\right)\left(x_0^2+1\right)}\left\lvert x-x_0\right\rvert\leq\left\lvert x-x_0\right\rvert
+$$
+（由 $\dfrac{\left\lvert x\right\rvert}{x^2+1}\leq\dfrac12$），可取 $\delta=\varepsilon$．
+\end{explanation}
+
+\begin{attention}
+$K$ 是在 $\left\lvert x-x_0\right\rvert<\delta_1$ 的范围内求出的上界，$\delta$ 的表达式中须保留 $\delta_1$．
+
+$K$ 可以依赖 $x_0$；$\delta$ 的表达式中出现 $x$ 是错误的．
+\end{attention}
+
+\importance{2}
+% 题源ID：L06-MMS1-E01；类别：原创；精确路径：—；题号：—；范围：（本课保留的唯一一道按定义论证的例题）狄利克雷函数处处不连续，xD(x) 只在 0 处连续；不连续的证明分别用 ε-δ 定义的否定与数列刻画．
+\begin{example}[][75mm]
+记 $D\left(x\right)=\begin{cases}1,&x\in\Q,\\0,&x\notin\Q,\end{cases}$ $g\left(x\right)=xD\left(x\right)$，$x\in\R$．
+\begin{parts}
+\item 证明：$D\left(x\right)$ 在 $\R$ 上每一点处都不连续；
+\item 证明：$g\left(x\right)$ 在 $x=0$ 处连续，在其余每一点处都不连续．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）\mbox{结论~\ref{c6:seq}（2）（3）}（连续的数列刻画）；（2）\mbox{结论~\ref{c6:def}（1）（2）}（$\varepsilon$-$\delta$ 定义及其否定）．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$D\left(x\right)$ 在有理数与无理数处取不同的值，而任一区间中两类数都有}{证明不连续，在 $x_0$ 附近取另一类数组成的数列（数列刻画），或对每个 $\delta$ 取另一类数（定义的否定）；证明 $g\left(x\right)$ 在 $0$ 处连续，由 $\left\lvert g\left(x\right)\right\rvert\leq\left\lvert x\right\rvert$ 取 $\delta=\varepsilon$．}
+
+\map{（1）\casesplit{$x_0$ 是否为有理数}{\when{$x_0\in\Q$}{取无理数列 $x_0+\frac{\sqrt2}n$，函数值恒为 $0$}\\[2pt]\when{$x_0\notin\Q$}{取有理数列 $r_n\to x_0$，函数值恒为 $1$}}}
+
+\map{（2）$x_0\neq0$：\goal{先定 $\varepsilon_0$}\from{}两条直线 $y=x$、$y=0$ 在 $x_0$ 处相距 $\left\lvert x_0\right\rvert$\so$\varepsilon_0=\frac{\left\lvert x_0\right\rvert}2$，$\delta'\leq\frac{\left\lvert x_0\right\rvert}2$}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 任取 $x_0\in\R$，由\mbox{结论~\ref{c6:seq}（2）}，构造收敛于 $x_0$ 而函数值不收敛于 $D\left(x_0\right)$ 的数列．
+\begin{branches}
+\item[$x_0\in\Q$ 时：]令 $s_n=x_0+\dfrac{\sqrt2}n$．
+
+若 $s_n\in\Q$，则 $\sqrt2=n\left(s_n-x_0\right)\in\Q$，矛盾，故 $s_n\notin\Q$，$D\left(s_n\right)=0$．
+
+$\lim\limits_{n\to\infty}s_n=x_0$，而 $\lim\limits_{n\to\infty}D\left(s_n\right)=0\neq D\left(x_0\right)$．
+\item[$x_0\notin\Q$ 时：]由\mbox{结论~\ref{c6:seq}（3）}，对每个正整数 $n$ 取有理数 $r_n\in\left(x_0-\dfrac1n,x_0+\dfrac1n\right)$，则 $\lim\limits_{n\to\infty}r_n=x_0$，而 $\lim\limits_{n\to\infty}D\left(r_n\right)=1\neq D\left(x_0\right)$．
+\end{branches}
+
+\result{所以 $D\left(x\right)$ 在 $\R$ 上每一点处都不连续．}
+\item 先证 $g\left(x\right)$ 在 $x=0$ 处连续．
+
+$g\left(0\right)=0$，且对任意 $x\in\R$，$0\leq D\left(x\right)\leq1$，故
+$$
+\left\lvert g\left(x\right)-g\left(0\right)\right\rvert=\left\lvert x\right\rvert D\left(x\right)\leq\left\lvert x\right\rvert .
+$$
+任取 $\varepsilon>0$，令 $\delta=\varepsilon$，则 $\left\lvert x\right\rvert<\delta$ 时 $\left\lvert g\left(x\right)-g\left(0\right)\right\rvert<\varepsilon$．
+
+\result{所以 $g\left(x\right)$ 在 $x=0$ 处连续．}
+
+再证 $g\left(x\right)$ 在 $x_0\neq0$ 处不连续．
+
+取 $\varepsilon_0=\dfrac{\left\lvert x_0\right\rvert}2$．
+
+对任意 $\delta>0$，令 $\delta'=\min\left\{\delta,\dfrac{\left\lvert x_0\right\rvert}2\right\}$．
+\begin{branches}
+\item[$x_0\in\Q$ 时：]取无理数 $x\in\left(x_0-\delta',x_0+\delta'\right)$，则 $\left\lvert g\left(x\right)-g\left(x_0\right)\right\rvert=\left\lvert x_0\right\rvert\geq\varepsilon_0$．
+\item[$x_0\notin\Q$ 时：]取有理数 $x\in\left(x_0-\delta',x_0+\delta'\right)$，则 $g\left(x_0\right)=0$，
+$$
+\left\lvert g\left(x\right)-g\left(x_0\right)\right\rvert=\left\lvert x\right\rvert\geq\left\lvert x_0\right\rvert-\left\lvert x-x_0\right\rvert>\left\lvert x_0\right\rvert-\delta'\geq\frac{\left\lvert x_0\right\rvert}2=\varepsilon_0 .
+$$
+\end{branches}
+
+两种情形中都有 $\left\lvert x-x_0\right\rvert<\delta'\leq\delta$．\result{由\mbox{结论~\ref{c6:def}（2）}，$g\left(x\right)$ 在 $x_0$ 处不连续．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+（2）中对每个 $\delta$ 找出一个点，取 $\delta'\leq\dfrac{\left\lvert x_0\right\rvert}2$，保证 $\left\lvert x\right\rvert>\dfrac{\left\lvert x_0\right\rvert}2$．
+
+（1）的数列刻画写出两个数列即可，适用于函数在两个处处稠密的点集上取不同表达式的情形；（2）中 $x_0\neq0$ 的情形也可用（1）的两个数列证明．
+
+$g\left(x\right)$ 的图像位于直线 $y=x$ 与 $y=0$ 上，两直线只在原点相交，原点是唯一的连续点．
+
+一般地，若 $\varphi\left(x\right)$、$\psi\left(x\right)$ 在 $\R$ 上连续，则 $x\in\Q$ 时取 $\varphi\left(x\right)$、$x\notin\Q$ 时取 $\psi\left(x\right)$ 的函数，恰在满足 $\varphi\left(x\right)=\psi\left(x\right)$ 的点处连续．
+\end{remark}
+
+\section{介值定理的应用}
+
+区间具有\term{连续性}．连续函数将区间映为区间，这是\term{介值定理}的另一种表述．
+
+\begin{conclusion}[区间的连续性]\label{c6:interval}
+设数集 $I$ 至少含两个数．$I$ 是区间，当且仅当：对任意 $x_1,x_2\in I$，$x_1<x_2$，都有 $\left[x_1,x_2\right]\subseteq I$．
+\begin{points}
+\item 单个区间（如 $\left[-1,2\right)$、$\left(-\infty,0\right]$、$\R$）具有这一性质．
+\item 离散点集（如 $\left\{1,2,3\right\}$、$\Z$）不具有这一性质：$1,2\in\Z$，而 $\dfrac32\notin\Z$．
+\item 分离区间的并集（如 $\left(-\infty,\dfrac13\right]\cup\left(1,+\infty\right)$）不具有这一性质：$0$ 与 $2$ 属于该集合，$1$ 不属于该集合．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigAIntervals}{区间包含其中任意两数之间的全部实数；离散点集与分离区间的并集不具有这一性质}
+
+\begin{conclusion}[介值定理]\label{c6:ivt}
+\begin{points}
+\item （本课承认）若函数 $f\left(x\right)$ 在闭区间 $\left[a,b\right]$ 上连续，$f\left(a\right)\neq f\left(b\right)$，实数 $\eta$ 介于 $f\left(a\right)$ 与 $f\left(b\right)$ 之间，则存在 $\xi\in\left(a,b\right)$，使 $f\left(\xi\right)=\eta$．$\eta=0$ 时即零点存在定理．
+\item 若 $f\left(x\right)$ 在区间 $I$ 上连续且不是常值函数，则 $f\left(x\right)$ 在 $I$ 上的值域 $f\left(I\right)$ 是区间．
+\item 若 $f\left(x\right)$ 在区间 $I$ 上连续且严格单调，则 $f\left(I\right)$ 中的每个数在 $I$ 上恰被取到一次．
+\item 若 $f\left(x\right)$ 在区间 $I$ 上严格单调，且 $f\left(I\right)$ 是区间，则 $f\left(x\right)$ 在 $I$ 上连续．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+结论~\ref{c6:interval}：若 $I$ 具有这一性质，记 $\alpha$、$\beta$ 分别为 $I$ 的下确界与上确界（$I$ 无下界时 $\alpha=-\infty$，无上界时 $\beta=+\infty$，第五课确界原理）．
+
+对 $\alpha<x<\beta$，由确界的定义，存在 $x_1,x_2\in I$，$x_1<x<x_2$，故 $x\in I$．
+
+于是 $\left(\alpha,\beta\right)\subseteq I\subseteq\left[\alpha,\beta\right]$，$I$ 是以 $\alpha$、$\beta$ 为端点的区间．
+
+\mbox{结论~\ref{c6:ivt}（2）}：设 $y_1=f\left(x_1\right)<y<y_2=f\left(x_2\right)$，$x_1,x_2\in I$．
+
+在以 $x_1$、$x_2$ 为端点的闭区间上应用（1），得 $\xi$ 使 $f\left(\xi\right)=y$，故 $y\in f\left(I\right)$．
+
+由结论~\ref{c6:interval}，$f\left(I\right)$ 是区间．
+
+\mbox{结论~\ref{c6:ivt}（3）}：$f\left(I\right)$ 中的每个数都是函数值，而严格单调的函数在不同的点处取不同的值，故 $f\left(I\right)$ 中的每个数恰被取到一次．
+
+\mbox{结论~\ref{c6:ivt}（4）}：设 $f\left(x\right)$ 严格增，$x_0\in I$，$\varepsilon>0$，$I$ 中有 $x_1<x_0$．
+
+取 $y$ 满足 $\max\left\{f\left(x_1\right),f\left(x_0\right)-\varepsilon\right\}<y<f\left(x_0\right)$，由 $f\left(I\right)$ 是区间，$y=f\left(x_2\right)$，$x_2\in I$，由严格增，$x_1<x_2<x_0$，且 $x_2<x\leq x_0$ 时 $0\leq f\left(x_0\right)-f\left(x\right)<\varepsilon$．
+
+交换大小关系，同理得 $x_0$ 右侧的 $x_3$．
+
+取 $\delta=\min\left\{x_0-x_2,x_3-x_0\right\}$（$x_0$ 为 $I$ 的端点时只取一侧）即得．
+\end{derivation}
+
+\begin{explanation}
+介值定理的三类用法：
+\begin{points}
+\item 证明存在：构造连续函数，找出函数值夹住目标值（或异号）的两点，由\mbox{结论~\ref{c6:ivt}（1）}得解；
+\item 证明数集是区间：按结论~\ref{c6:interval}，任取集合中的 $x_1<x_2$ 及 $x_1<y<x_2$，证明 $y$ 属于该集合；
+\item 计数：将定义域分为若干个严格单调的区间，在每个区间上由\mbox{结论~\ref{c6:ivt}（3）}计数，再相加；相邻单调区间的公共端点只计一次．
+\end{points}
+
+由极限得到函数值的符号后，须取出一个具体的点才能用零点存在定理：如 $x\to+\infty$ 时 $f\left(x\right)\to+\infty$，须写出一个使 $f\left(x\right)>0$ 的具体的 $x$（常取 $x=\left\lvert a\right\rvert+1$ 等含参数的值）．
+
+开区间端点处的值取不到时，由端点附近的函数值确定值域端点的开闭．
+\end{explanation}
+
+\begin{attention}
+介值定理只给出存在性，唯一性须由严格单调性另证．
+
+值域是区间，当且仅当值域没有缺口；严格单调函数的值域有缺口时，函数在某点处不连续（\mbox{结论~\ref{c6:ivt}（4）}）．
+
+函数在定义域上连续而定义域不是区间时，值域与“$f\left(x\right)\leq a$”的解集都可能不是区间（例~2（1））．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS1-E02；类别：规范化整理；精确路径：FirstRoundReview/素材/2025二模/16-2025长宁二模.pdf（题面第4页，参考答案第5页）；题号：T21（1）（3）；范围：取原第（1）（3）问，删去第（2）问；条件与设问不变；原卷第（3）问答案为“略”，证明自拟，答案经独立验算．
+\begin{example}[2025长宁二模·T21（1）（3）][70mm]
+已知函数 $y=f\left(x\right)$ 的定义域为 $D\subseteq\R$，对任意实数 $a$，定义集合 $Q_f\left(a\right)=\left\{x\mid f\left(x\right)\leq a,\ x\in D\right\}$．
+\begin{parts}
+\item 已知 $f\left(x\right)=\dfrac{1+x}{1-x}$，求 $Q_f\left(2\right)$；
+\item 已知 $f\left(x\right)=-\dfrac a4x^2+\dfrac{a+2}2x-\ln x+\dfrac12$，其中 $a\in\R$ 且 $a>0$．求证：集合 $Q_f\left(a\right)$ 是一个区间．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）解分式不等式；（2）结论~\ref{c6:interval}（区间的连续性）；导数判断单调性，按 $a$ 与 $2$ 的大小分类讨论．
+\end{approach}
+
+\begin{thinkmap}
+（2）
+\begin{explore}
+\xobs $Q$ 是不等式 $f\left(x\right)\leq a$ 的解集，$f\left(x\right)$ 含 $\ln x$ 与参数 $a$；所证的是“$Q$ 是区间”这一结构性质．
+\xtry 解出不等式 $f\left(x\right)\leq a$，写出解集的端点．
+\xstuck $f\left(x\right)=a$ 是含 $\ln x$ 的方程，解不出；介值定理刻画的是值域，$Q$ 是解集，介值定理也不适用．
+\xturn 由区间的连续性（结论~\ref{c6:interval}），不必求出端点：证明 $Q$ 非空，且 $x_1\in Q$、$y>x_1$ 时 $y\in Q$．这只依赖 $f\left(x\right)$ 的单调区间与极值 $f\left(1\right)$ 和 $a$ 的大小．
+\xpath \map{\casesplit{极值点 $\frac2a$ 与 $1$ 的位置}{\when{$0<a<2$}{$f\left(1\right)>a$，$Q\subseteq\left(\frac2a,+\infty\right)$，其上 $f$ 严格减}\\[2pt]\when{$a=2$}{$f$ 在 $\left(0,+\infty\right)$ 上严格减}\\[2pt]\when{$a>2$}{$f\left(1\right)<a$，$\left[\frac2a,+\infty\right)\subseteq Q$}}}
+\xcheck 非空：$x_*=2+\frac4a$ 使二次部分为 $0$，$f\left(x_*\right)<0<a$；（1）中定义域被 $x=1$ 隔开，“向右封闭”不成立，$Q_f\left(2\right)$ 不是区间．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 定义域 $D=\left\{x\mid x\neq1\right\}$．
+
+$$
+f\left(x\right)\leq2\iff\frac{1+x}{1-x}-2=\frac{3x-1}{1-x}\leq0\iff\left(3x-1\right)\left(x-1\right)\geq0\text{ 且\ }x\neq1\iff x\leq\frac13\text{ 或\ }x>1 .
+$$
+\result{所以 $Q_f\left(2\right)=\left(-\infty,\dfrac13\right]\cup\left(1,+\infty\right)$．}它是分离区间的并集，不是区间：$0,2\in Q_f\left(2\right)$，$1\notin Q_f\left(2\right)$．
+\item 定义域 $D=\left(0,+\infty\right)$，记 $Q=Q_f\left(a\right)$．
+
+$$
+f'\left(x\right)=-\frac a2x+\frac{a+2}2-\frac1x=-\frac{ax^2-\left(a+2\right)x+2}{2x}=-\frac{\left(ax-2\right)\left(x-1\right)}{2x} .
+$$
+又 $f\left(1\right)=\dfrac a4+\dfrac32$，$f\left(1\right)-a=\dfrac34\left(2-a\right)$．
+
+$Q$ 非空：取 $x_*=2+\dfrac4a$，则 $-\dfrac a4x_*^2+\dfrac{a+2}2x_*=x_*\left(-\dfrac a4x_*+\dfrac{a+2}2\right)=0$，由 $\mathrm e<4$ 得 $\ln2>\dfrac12$，
+$$
+f\left(x_*\right)=\frac12-\ln\left(2+\frac4a\right)<\frac12-\ln2<0<a ,
+$$
+故 $x_*\in Q$．
+
+下面按 $a$ 与 $2$ 的大小分类，证明：若 $x_1\in Q$，$y>x_1$，则 $y\in Q$．
+
+（$*$）
+\begin{branches}
+\item[$0<a<2$ 时：]$\dfrac2a>1$．
+
+由导数的符号，$f\left(x\right)$ 在 $\left(0,1\right]$ 上严格减，在 $\left[1,\dfrac2a\right]$ 上严格增，在 $\left[\dfrac2a,+\infty\right)$ 上严格减．
+
+$x\in\left(0,\dfrac2a\right]$ 时 $f\left(x\right)\geq f\left(1\right)>a$，故 $Q\subseteq\left(\dfrac2a,+\infty\right)$．
+
+若 $x_1\in Q$，$y>x_1$，则 $x_1$、$y$ 都属于 $\left(\dfrac2a,+\infty\right)$，$f\left(y\right)<f\left(x_1\right)\leq a$，$y\in Q$．
+\item[$a=2$ 时：]$f'\left(x\right)=-\dfrac{\left(x-1\right)^2}x\leq0$，等号仅在 $x=1$ 时成立，$f\left(x\right)$ 在 $\left(0,+\infty\right)$ 上严格减．
+
+若 $x_1\in Q$，$y>x_1$，则 $f\left(y\right)<f\left(x_1\right)\leq a$，$y\in Q$．
+\item[$a>2$ 时：]$0<\dfrac2a<1$．
+
+$f\left(x\right)$ 在 $\left(0,\dfrac2a\right]$ 上严格减，在 $\left[\dfrac2a,1\right]$ 上严格增，在 $\left[1,+\infty\right)$ 上严格减．
+
+$x\geq\dfrac2a$ 时 $f\left(x\right)\leq f\left(1\right)<a$，故 $\left[\dfrac2a,+\infty\right)\subseteq Q$．
+
+若 $x_1\in Q$，$y>x_1$：$y\geq\dfrac2a$ 时 $y\in Q$；$y<\dfrac2a$ 时 $x_1<y<\dfrac2a$，$f\left(y\right)<f\left(x_1\right)\leq a$，$y\in Q$．
+\end{branches}
+
+由（$*$）及 $x_*\in Q$，$\left[x_*,+\infty\right)\subseteq Q$，$Q$ 至少含两个数．
+
+任取 $x_1,x_2\in Q$，$x_1<x_2$，由（$*$），$\left[x_1,x_2\right]\subseteq Q$．\result{由结论~\ref{c6:interval}，$Q_f\left(a\right)$ 是一个区间．}
+
+\figurepair{\FigAQRational}{（1）：$Q_f\left(2\right)$ 是两个分离区间的并集}{\FigAQLog}{（2）$a=1$：$Q_f\left(1\right)=\left[x_a,+\infty\right)$}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+“$f\left(x\right)\leq a$”的解集是否为区间，取决于满足 $f\left(x\right)\leq a$ 的点是否被满足 $f\left(x\right)>a$ 的点（或定义域外的点）隔开：（1）中定义域被 $x=1$ 分开；（2）中由极值 $f\left(1\right)$ 与 $a$ 的比较排除了隔开的情形．
+
+再由介值定理，$Q_f\left(a\right)=\left[x_a,+\infty\right)$，其中 $x_a$ 是方程 $f\left(x\right)=a$ 的唯一解（$a=2$ 时 $x_a=1$）．
+\end{remark}
+
+\importance{3}
+% 题源ID：L06-MMS1-E03；类别：规范化整理；精确路径：2027Winter/references/2026上海春考（回忆版）.pdf（回忆版；https://gaokao-math.pages.dev/春季高考/2026/2026上海春季.pdf；题面第3页，所附答案第13—15页）；题号：T21（3）；范围：取原第（3）问，保留“性质 P”的定义，删去第（1）（2）问；“证明：f(x) 是偶函数的充要条件是：f(x) 具有‘性质 P’”删去多余的冒号；答案经独立验算．
+\begin{example}[2026上海春考（回忆版）·T21（3）][80mm]
+设 $f\left(x\right)$ 是定义在 $\R$ 上的函数．若对任意 $x_1,x_2\in\R$，当 $\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$ 时，都有 $f\left(x_1\right)<f\left(x_2\right)$，则称函数 $f\left(x\right)$ 具有“性质 $P$”．已知 $f\left(x\right)$ 的值域为 $\left[0,1\right)$，且在 $\left[0,+\infty\right)$ 上是严格增函数．证明：$f\left(x\right)$ 是偶函数的充要条件是 $f\left(x\right)$ 具有“性质 $P$”．
+\end{example}
+
+\begin{approach}
+结论~\ref{c6:interval}（区间的连续性）；充分性用反证法．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 必要性由偶函数与 $\left[0,+\infty\right)$ 上严格增得到；充分性要由“$\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$ 时 $f\left(x_1\right)<f\left(x_2\right)$”推出 $f\left(-x\right)=f\left(x\right)$．
+\xtry 由性质 $P$ 推出 $f\left(-x_0\right)=f\left(x_0\right)$．
+\xstuck 性质 $P$ 只比较绝对值不等的两点，对 $\left\lvert x_1\right\rvert=\left\lvert x_2\right\rvert$ 不提供信息；严格增的条件只涉及 $\left[0,+\infty\right)$．
+\xturn 尚未使用的条件是值域为区间 $\left[0,1\right)$．反设 $f\left(x_0\right)\neq f\left(-x_0\right)$，由性质 $P$，其余函数值都在两数之外，值域出现缺口．
+\xpath \map{$f\left(x_0\right)\neq f\left(-x_0\right)$\so\need{$\left\lvert x\right\rvert<\left\lvert x_0\right\rvert$：$f\left(x\right)<m$\\$\left\lvert x\right\rvert>\left\lvert x_0\right\rvert$：$f\left(x\right)>M$}\so$\left(m,M\right)$ 中没有函数值\so{}与值域是区间矛盾}
+\xcheck 点评中的函数说明值域的条件不能去掉．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+必要性．
+
+设 $f\left(x\right)$ 是偶函数．
+
+任取 $x_1,x_2\in\R$，$\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$．
+
+由偶函数的定义，$f\left(x_1\right)=f\left(\left\lvert x_1\right\rvert\right)$，$f\left(x_2\right)=f\left(\left\lvert x_2\right\rvert\right)$；由 $f\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格增，$f\left(\left\lvert x_1\right\rvert\right)<f\left(\left\lvert x_2\right\rvert\right)$．
+
+所以 $f\left(x_1\right)<f\left(x_2\right)$，$f\left(x\right)$ 具有性质 $P$．
+
+充分性．
+
+设 $f\left(x\right)$ 具有性质 $P$，用反证法．
+
+假设 $f\left(x\right)$ 不是偶函数，则存在 $x_0$ 使 $f\left(-x_0\right)\neq f\left(x_0\right)$，且 $x_0\neq0$．
+
+记
+$$
+m=\min\left\{f\left(x_0\right),f\left(-x_0\right)\right\},\qquad M=\max\left\{f\left(x_0\right),f\left(-x_0\right)\right\},
+$$
+则 $m<M$．
+
+对任意 $x\in\R$：
+\begin{branches}
+\item[$\left\lvert x\right\rvert<\left\lvert x_0\right\rvert$ 时：]由性质 $P$，$f\left(x\right)<f\left(x_0\right)$ 且 $f\left(x\right)<f\left(-x_0\right)$，故 $f\left(x\right)<m$；
+\item[$\left\lvert x\right\rvert>\left\lvert x_0\right\rvert$ 时：]由性质 $P$，$f\left(x\right)>M$；
+\item[$\left\lvert x\right\rvert=\left\lvert x_0\right\rvert$ 时：]$f\left(x\right)=m$ 或 $f\left(x\right)=M$．
+\end{branches}
+所以开区间 $\left(m,M\right)$ 中的数都不是 $f\left(x\right)$ 的函数值．
+
+$m$、$M$ 都是函数值，属于 $\left[0,1\right)$．
+
+由结论~\ref{c6:interval}，$\left[m,M\right]\subseteq\left[0,1\right)$，故 $\dfrac{m+M}2$ 属于值域 $\left[0,1\right)$；又 $m<\dfrac{m+M}2<M$，矛盾．
+
+所以 $f\left(-x\right)=f\left(x\right)$ 对一切 $x\in\R$ 成立，$f\left(x\right)$ 是偶函数．
+
+\result{所以 $f\left(x\right)$ 是偶函数的充要条件是 $f\left(x\right)$ 具有“性质 $P$”．}
+\end{solution}
+
+\begin{remark}
+严格增的条件只用于必要性，值域的条件只用于充分性．
+
+值域的条件不能去掉：函数 $\left\lvert x\right\rvert<1$ 时为 $\dfrac{\left\lvert x\right\rvert}3$，$f\left(1\right)=\dfrac25$，$f\left(-1\right)=\dfrac{11}{20}$，$\left\lvert x\right\rvert>1$ 时为 $1-\dfrac1{3\left\lvert x\right\rvert}$，它具有性质 $P$ 且在 $\left[0,+\infty\right)$ 上严格增，但不是偶函数，值域 $\left[0,\dfrac13\right)\cup\left\{\dfrac25,\dfrac{11}{20}\right\}\cup\left(\dfrac23,1\right)$ 不是区间．
+
+又由\mbox{结论~\ref{c6:ivt}（4）}，满足题设的偶函数在 $\left[0,+\infty\right)$ 上连续，从而在 $\R$ 上连续．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS1-E04；类别：原题；精确路径：2027Winter/references/2026北京.pdf（https://gaokao-math.pages.dev/普通高考/2026/2026北京.pdf，非官方排版，无答案；第2页）；题号：T10；范围：保留原题、题图与选项，仅统一符号和排版；答案 B 自行求解并经独立验算．
+\begin{example}[2026北京卷·T10][40mm][\FigALinkage]
+曲柄摇杆机构可以实现旋转运动与摆动运动的相互转化，被广泛应用于多个领域．已知从某曲柄摇杆机构中可抽象出如图所示的平面图形 $ABCD$，其中 $A$、$B$ 为定点，$C$、$D$ 为动点，$AB=4$，$BC=\dfrac52$，$CD=3$，$AD=1$，则 $\cos\angle ABC$ 的取值范围是\choice{$\mathrm B$}
+\begin{choices}(2)
+\task $\left[\dfrac5{16},\dfrac{53}{80}\right]$
+\task $\left[\dfrac5{16},\dfrac{73}{80}\right]$
+\task $\left[\dfrac5{12},\dfrac{53}{80}\right]$
+\task $\left[\dfrac5{12},\dfrac{73}{80}\right]$
+\end{choices}
+\end{example}
+
+\begin{approach}
+余弦定理；三角形的三边关系；\mbox{结论~\ref{c6:ivt}（3）}（连续且严格单调的函数的值域）．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$C$、$D$ 随机构连续运动，$AB$、$BC$ 为定长}{由余弦定理，$\cos\angle ABC$ 由对角线 $AC$ 唯一确定且随 $AC$ 增大而减小，转化为求 $AC$ 的取值集合；点 $D$ 存在当且仅当 $AD$、$CD$、$AC$ 满足三边关系（允许共线）．}
+
+\map{\goal{求 $AC$ 的取值集合}\from\need{$D$ 存在：$CD-AD\leq AC\leq CD+AD$\\$C$ 存在：$AB-BC<AC<AB+BC$}\so$AC\in\left[2,4\right]$，每个值都取到}
+
+\no{以 $\angle DAB$ 为变量}{须先在四边形中解出 $AC$，再解三角形 $ABC$，运算繁}
+\end{thinkmap}
+
+\begin{solution}
+记 $AC=d$．
+
+由 $AD=1$、$CD=3$ 及三角形的三边关系（$A$、$C$、$D$ 共线时取等号），$2\leq d\leq4$．
+
+反之，$2\leq d\leq4$ 时，以 $A$ 为圆心、$1$ 为半径的圆与以 $C$ 为圆心、$3$ 为半径的圆有公共点，点 $D$ 存在．
+
+又 $AB-BC=\dfrac32<2$，$AB+BC=\dfrac{13}2>4$，所以对每个 $d\in\left[2,4\right]$，都有不共线的 $A$、$B$、$C$ 满足 $AC=d$．
+
+所以 $AC$ 的取值集合为 $\left[2,4\right]$．
+
+在 $\triangle ABC$ 中，由余弦定理，
+$$
+\cos\angle ABC=\frac{AB^2+BC^2-d^2}{2AB\cdot BC}=\frac{89-4d^2}{80} .
+$$
+它是 $d$ 在 $\left[2,4\right]$ 上连续的严格减函数，由\mbox{结论~\ref{c6:ivt}（3）}，取值集合为
+$$
+\left[\frac{89-4\times4^2}{80},\frac{89-4\times2^2}{80}\right]=\left[\frac5{16},\frac{73}{80}\right] .
+$$
+\result{故选 $\mathrm B$．}
+
+\centerfigure{\FigALinkEnds}{两个极限位置：$D$ 在线段 $AC$ 上时 $AC=4$，$A$ 在线段 $CD$ 上时 $AC=2$}
+\end{solution}
+
+\begin{remark}
+曲柄 $AD$ 转动一周时，$AC$ 在 $\left[2,4\right]$ 上连续变化，$\angle ABC$ 在两个极限位置之间往复摆动，这是摇杆的摆动．
+
+取值范围的端点由 $A$、$C$、$D$ 共线的退化位置给出；端点之间的每个值都取到，由连续性（或三边关系的逆命题）保证．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS1-E05；类别：原题；精确路径：FirstRoundReview/素材/2025二模/07-2025徐汇二模.pdf（题面第2页，参考答案第5页）；题号：T16；范围：保留原题、导数符号表与选项，仅统一符号和排版；答案与原卷答案 B 一致．
+\begin{example}[2025徐汇二模·T16][45mm]
+已知函数 $y=f\left(x\right)$ 的定义域和值域都为 $\R$，且图像是一条连续不断的曲线，其导函数 $y=f'\left(x\right)$ 的值如下表：
+\begin{datatable}{cccccc}
+$x$ & $\left(-\infty,x_1\right)$ & $x_1$ & $\left(x_1,x_2\right)$ & $x_2$ & $\left(x_2,+\infty\right)$\\
+\midrule
+$f'\left(x\right)$ & $+$ & $0$ & $-$ & $0$ & $+$\\
+\end{datatable}
+设 $D\subseteq\R$，若集合 $\left\{y\mid y=f\left(x\right),\ x\in D\right\}=\left\{a,b,c\right\}$，其中 $a$、$b$、$c$ 为常数，则符合要求的集合 $D$ 的个数不可能是\choice{$\mathrm B$}
+\begin{choices}(4)
+\task $3$
+\task $27$
+\task $63$
+\task $343$
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c6:ivt}（1）（3）}；按单调区间计数原像，乘法原理．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 值域为 $\R$ 的连续函数有极大值 $M$ 与极小值 $m$，所求是像集恰为 $\left\{a,b,c\right\}$ 的 $D$ 的个数；四个选项都是 $3$ 与 $7$ 的乘积．
+\xtry 画出图像，对 $a$、$b$、$c$ 的若干位置逐一数出 $D$ 的个数．
+\xstuck 位置的组合较多，举例只能说明某些个数可以取到，不能说明 $27$ 取不到．
+\xturn $D$ 由 $a$、$b$、$c$ 的原像集合各取一个非空子集合并而成，个数为 $\left(2^{k\left(a\right)}-1\right)\left(2^{k\left(b\right)}-1\right)\left(2^{k\left(c\right)}-1\right)$，问题转化为原像个数 $k\left(y\right)$ 的取值．
+\xpath \map{$k\left(y\right)\in\left\{1,2,3\right\}$\from\need{三段严格单调：每段至多一个原像\\介值定理：两侧单调段分别取遍 $\left(-\infty,M\right)$、$\left(m,+\infty\right)$}}
+\xcheck $27=3^3$ 要求三个数的原像个数都为 $2$，而原像个数为 $2$ 的数只有 $m$、$M$；$3$、$63$、$343$ 各有一组取法．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $M=f\left(x_1\right)$，$m=f\left(x_2\right)$．
+
+由导数的符号，$f\left(x\right)$ 在 $\left(-\infty,x_1\right]$ 上严格增，在 $\left[x_1,x_2\right]$ 上严格减，在 $\left[x_2,+\infty\right)$ 上严格增，$m<M$．
+\begin{steps}
+\item 求三段上的值域．
+
+由\mbox{结论~\ref{c6:ivt}（2）}，$f\left(\left[x_1,x_2\right]\right)=\left[m,M\right]$．
+
+$x\geq x_1$ 时 $f\left(x\right)\geq m$，值域为 $\R$，故每个 $y<m$ 在 $\left(-\infty,x_1\right)$ 上取到；设 $f\left(x'\right)=y$，$x'<x_1$，由介值定理，$\left(y,M\right)$ 中的数都在 $\left(x',x_1\right)$ 上取到．
+
+又 $x<x_1$ 时 $f\left(x\right)<M$，所以 $f\left(\left(-\infty,x_1\right)\right)=\left(-\infty,M\right)$．
+
+交换大小关系，同理 $f\left(\left(x_2,+\infty\right)\right)=\left(m,+\infty\right)$．
+\item 求每个数的原像个数 $k\left(y\right)$．
+
+三段 $\left(-\infty,x_1\right)$、$\left[x_1,x_2\right]$、$\left(x_2,+\infty\right)$ 互不相交，由\mbox{结论~\ref{c6:ivt}（3）}，每个数在每段上至多取到一次，于是
+$$
+k\left(y\right)=\begin{cases}1,&y<m\text{ 或\ }y>M,\\2,&y=m\text{ 或\ }y=M,\\3,&m<y<M.\end{cases}
+$$
+\item 计数．
+
+由集合元素的互异性，$a$、$b$、$c$ 互不相等．
+
+$D$ 符合要求，当且仅当 $D$ 由 $a$、$b$、$c$ 的原像集合各取一个非空子集合并而成．
+
+由乘法原理，$D$ 的个数为
+$$
+\left(2^{k\left(a\right)}-1\right)\left(2^{k\left(b\right)}-1\right)\left(2^{k\left(c\right)}-1\right),
+$$
+每个因数属于 $\left\{1,3,7\right\}$．
+\end{steps}
+
+$27=3\times3\times3$ 要求三个数的原像个数都为 $2$，而原像个数为 $2$ 的数只有 $m$、$M$ 两个，不可能．
+
+$3=3\times1\times1$（$a=m$，$b$、$c$ 大于 $M$）；$63=3\times3\times7$（$a=m$，$b=M$，$m<c<M$）；$343=7\times7\times7$（$a$、$b$、$c$ 都属于 $\left(m,M\right)$）．
+
+\result{故选 $\mathrm B$．}
+
+\centerfigure{\FigACubic}{以 $f\left(x\right)=x^3-3x$ 为例：$m<y<M$ 时有三个原像，$y=m$ 或 $y=M$ 时有两个，其余一个}
+\end{solution}
+
+\begin{remark}
+介值定理给出原像的存在，严格单调给出每段上原像的唯一；值域为 $\R$ 的条件保证两侧的单调段分别取遍 $\left(-\infty,M\right)$ 与 $\left(m,+\infty\right)$．
+
+$D$ 的个数为 $3^i7^j$，其中 $i$、$j$ 为非负整数，$i\leq2$，$i+j\leq3$，可能的值为 $1,3,7,9,21,49,63,147,343$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L06-MMS1-E06；类别：规范化整理；精确路径：上海高考数学合集/原卷/2023年秋季高考数学试题(1).pdf（第2页）；题号：T16；范围：“平面上曲线 Γ 若满足以下性质：若存在 M 点……则称曲线 Γ 称为‘自洽’”改述为“对于平面上的曲线 Γ，若存在点 M……则称曲线 Γ 是‘自洽’的”，删去重复的“称”；两个命题与选项不变，答案 B 经独立验算．
+\begin{example}[2023上海高考·T16][45mm]
+对于平面上的曲线 $\Gamma$，若存在点 $M$，使得对任意 $P\in\Gamma$，都存在 $Q\in\Gamma$，使得 $\left\lvert PM\right\rvert\cdot\left\lvert QM\right\rvert=1$，则称曲线 $\Gamma$ 是“自洽”的．现有如下两个命题：①任何椭圆都是“自洽”的；②存在双曲线是“自洽”的．则下列说法正确的是\choice{$\mathrm B$}
+\begin{choices}(2)
+\task ①成立，②成立
+\task ①成立，②不成立
+\task ①不成立，②成立
+\task ①不成立，②不成立
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c6:verify}（4）}（距离函数的连续性）、\mbox{结论~\ref{c6:ivt}（1）}（介值定理）；②反证法，数列极限的运算．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 量词结构为“存在 $M$，对任意 $P$，存在 $Q$”：$\left\lvert QM\right\rvert$ 须取到 $\frac1{\left\lvert PM\right\rvert}$．①对一切椭圆成立，②对某一条双曲线成立．
+\xtry ①取椭圆的中心为 $M$．
+\xstuck 此时 $\left\lvert PM\right\rvert\in\left[b,a\right]$，须 $\frac1b\leq a$ 且 $\frac1a\geq b$，即 $ab=1$，不能对任何椭圆成立．
+\xturn 若 $\left\lvert PM\right\rvert$ 的取值集合为区间 $\left[r_1,r_2\right]$ 且 $r_1r_2=1$，则倒数仍落在其中．$M$ 沿长轴延长线移动时 $r_1r_2=t^2-a^2$，可取 $1$；“取值集合是区间”由距离函数的连续性与介值定理保证．②双曲线无界，$\left\lvert PM\right\rvert$ 可任意大，$\left\lvert QM\right\rvert$ 须任意小．
+\xpath \map{①$M\left(\sqrt{a^2+1},0\right)$\so\need{$\left\lvert PM\right\rvert\in\left[t-a,t+a\right]$，两端点之积为 $1$\\$d\left(\theta\right)$ 连续，取遍 $\left[t-a,t+a\right]$}}
+\map{②反设\so\casesplit{$M$ 是否在 $\Gamma$ 上}{\when{$M\in\Gamma$}{取 $P=M$，乘积为 $0$}\\[2pt]\when{$M\notin\Gamma$}{$\left\lvert Q_kM\right\rvert\leq\frac1k$\so$Q_k\to M$\so$M\in\Gamma$}}}
+\xcheck ②中取极限时，双曲线方程的左边是坐标的连续函数，等式在极限下保持．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+①成立．
+
+平移与旋转不改变距离，取坐标系使椭圆 $\Gamma$ 的方程为 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a\geq b>0$）．
+
+取 $t=\sqrt{a^2+1}$，$M\left(t,0\right)$．
+
+$\Gamma$ 上的点 $P\left(x,y\right)$ 满足 $y^2=b^2\left(1-\dfrac{x^2}{a^2}\right)\leq a^2-x^2$，故 $\left\lvert OP\right\rvert\leq a$．
+
+由三角形不等式，
+$$
+t-a\leq\left\lvert OM\right\rvert-\left\lvert OP\right\rvert\leq\left\lvert PM\right\rvert\leq\left\lvert OM\right\rvert+\left\lvert OP\right\rvert\leq t+a ,
+$$
+且 $\left(t-a\right)\left(t+a\right)=t^2-a^2=1$．
+
+任取 $P\in\Gamma$，记 $r=\left\lvert PM\right\rvert$，则 $r\in\left[t-a,t+a\right]$，从而 $\dfrac1r\in\left[\dfrac1{t+a},\dfrac1{t-a}\right]=\left[t-a,t+a\right]$．
+
+令 $P\left(\theta\right)=\left(a\cos\theta,b\sin\theta\right)$，$d\left(\theta\right)=\left\lvert P\left(\theta\right)M\right\rvert$，$\theta\in\left[0,\pi\right]$．
+
+由\mbox{结论~\ref{c6:verify}（4）}，$d\left(\theta\right)$ 在 $\left[0,\pi\right]$ 上连续，$d\left(0\right)=t-a$，$d\left(\pi\right)=t+a$．
+
+$\dfrac1r$ 为端点值时取 $\theta_0=0$ 或 $\pi$；否则由介值定理，存在 $\theta_0\in\left(0,\pi\right)$，$d\left(\theta_0\right)=\dfrac1r$．
+
+取 $Q=P\left(\theta_0\right)$，则 $\left\lvert PM\right\rvert\cdot\left\lvert QM\right\rvert=1$．
+
+所以任何椭圆都是“自洽”的．
+
+\centerfigure{\FigAEllipse}{$a=1$，$b=0.7$，$M\left(\sqrt2,0\right)$：$\left\lvert PM\right\rvert$ 取遍 $\left[\sqrt2-1,\sqrt2+1\right]$，两端点之积为 $1$}
+
+②不成立．
+
+设双曲线 $\Gamma$ 的方程为 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a,b>0$），假设存在点 $M\left(m,n\right)$ 满足条件．
+
+\begin{branches}
+\item[$M\in\Gamma$ 时：]取 $P=M$，则对任意 $Q\in\Gamma$，$\left\lvert PM\right\rvert\cdot\left\lvert QM\right\rvert=0\neq1$，矛盾．
+\item[$M\notin\Gamma$ 时：]$\dfrac{m^2}{a^2}-\dfrac{n^2}{b^2}\neq1$．
+
+对正整数 $k$，令 $x_k=\left\lvert m\right\rvert+a+k$，取 $P_k\left(x_k,b\sqrt{\dfrac{x_k^2}{a^2}-1}\right)\in\Gamma$，则 $\left\lvert P_kM\right\rvert\geq x_k-m\geq k$．
+
+由条件，存在 $Q_k\left(u_k,v_k\right)\in\Gamma$，使 $\left\lvert Q_kM\right\rvert=\dfrac1{\left\lvert P_kM\right\rvert}\leq\dfrac1k$．
+
+于是 $\left\lvert u_k-m\right\rvert\leq\dfrac1k$，$\left\lvert v_k-n\right\rvert\leq\dfrac1k$，$\lim\limits_{k\to\infty}u_k=m$，$\lim\limits_{k\to\infty}v_k=n$．
+
+由数列极限的运算法则，
+$$
+1=\lim_{k\to\infty}\left(\frac{u_k^2}{a^2}-\frac{v_k^2}{b^2}\right)=\frac{m^2}{a^2}-\frac{n^2}{b^2} ,
+$$
+矛盾．
+\end{branches}
+所以任何双曲线都不是“自洽”的．
+
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+$t$ 也可由介值定理得到：$M\left(t,0\right)$ 由右顶点沿 $x$ 轴向右移动时，距离的最小值与最大值之积 $t^2-a^2$ 由 $0$ 连续增大到 $+\infty$，必取到 $1$．②中“对任意 $P$”使 $\left\lvert QM\right\rvert$ 任意小，而双曲线由等式定义，取极限后等式仍成立，故 $M\in\Gamma$．
+\end{remark}
+
+\section{一致连续与利普希茨条件}
+
+函数在区间上连续时，$\delta$ 可以随 $x_0$ 改变．若同一个 $\delta$ 对区间中所有点都适用，则称函数在该区间上\term{一致连续}．
+
+\begin{conclusion}[一致连续与利普希茨条件]\label{c6:unif}
+设函数 $f\left(x\right)$ 在区间 $I$ 上有定义．
+\begin{points}
+\item 若对任意 $\varepsilon>0$，存在 $\delta>0$，使得对任意 $x_1,x_2\in I$，当 $\left\lvert x_1-x_2\right\rvert<\delta$ 时，都有 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert<\varepsilon$，则称 $f\left(x\right)$ 在 $I$ 上一致连续．一致连续的函数在 $I$ 上连续．
+\item $f\left(x\right)$ 在 $I$ 上不一致连续，当且仅当：存在 $\varepsilon_0>0$，对任意 $\delta>0$，存在 $x_1,x_2\in I$，$\left\lvert x_1-x_2\right\rvert<\delta$ 且 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert\geq\varepsilon_0$．
+\item 若存在常数 $L>0$，使得对任意 $x_1,x_2\in I$，都有 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert\leq L\left\lvert x_1-x_2\right\rvert$，则称 $f\left(x\right)$ 在 $I$ 上满足\term{利普希茨条件}．此时 $f\left(x\right)$ 在 $I$ 上一致连续，可取 $\delta=\dfrac\varepsilon L$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+（1）：在定义中取 $x_2=x_0\in I$，得\mbox{结论~\ref{c6:def}（1）}．
+
+“$f\left(x\right)$ 在 $I$ 上连续”的量词次序为“对任意 $x_0\in I$，对任意 $\varepsilon>0$，存在 $\delta>0$”，$\delta$ 可依赖 $x_0$；一致连续的量词次序为“对任意 $\varepsilon>0$，存在 $\delta>0$，对任意 $x_1,x_2\in I$”，$\delta$ 只依赖 $\varepsilon$．
+
+（3）：$\left\lvert x_1-x_2\right\rvert<\dfrac\varepsilon L$ 时，$\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert\leq L\left\lvert x_1-x_2\right\rvert<\varepsilon$．
+\end{derivation}
+
+\begin{explanation}
+新定义中出现“两点相距不超过 $m$ 时，函数值之差属于某个集合”，即问是否存在只依赖 $\varepsilon$ 的 $\delta$．
+
+证明一致连续：估计 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert\leq L\left\lvert x_1-x_2\right\rvert$，或估计为 $\left\lvert x_1-x_2\right\rvert$ 的某个趋于零的表达式（如 $\sqrt{\left\lvert x_1-x_2\right\rvert}$），再由 $\varepsilon$ 求 $\delta$．
+
+证明不一致连续：按（2）取定 $\varepsilon_0$，构造两列点，二者的距离小于任意给定的 $\delta$，函数值之差不小于 $\varepsilon_0$．
+
+$y=\sin x$ 与 $y=\dfrac1{x^2+1}$ 在 $\R$ 上满足 $L=1$ 的利普希茨条件（\mbox{结论~\ref{c6:verify}}的推导与【说明】）．
+
+$y=\sqrt x$ 在 $\left[0,+\infty\right)$ 上一致连续：由 $\left(\sqrt{x_1}-\sqrt{x_2}\right)^2\leq\left\lvert x_1-x_2\right\rvert$，可取 $\delta=\varepsilon^2$；但它在 $\left[0,1\right]$ 上不满足利普希茨条件，$\dfrac{\left\lvert\sqrt{x_1}-\sqrt0\right\rvert}{\left\lvert x_1-0\right\rvert}=\dfrac1{\sqrt{x_1}}$ 在 $\left(0,1\right]$ 上无上界．
+
+$y=\dfrac1x$ 在 $\left(0,1\right)$ 上不一致连续：取 $\varepsilon_0=1$，对任意 $\delta>0$，令 $s=\min\left\{\delta,\dfrac12\right\}$，$x_1=s$，$x_2=\dfrac s2$，则 $\left\lvert x_1-x_2\right\rvert<\delta$，$\left\lvert\dfrac1{x_2}-\dfrac1{x_1}\right\rvert=\dfrac1s\geq2$．
+
+它在 $\left[1,+\infty\right)$ 上满足 $L=1$ 的利普希茨条件：$\left\lvert\dfrac1{x_1}-\dfrac1{x_2}\right\rvert=\dfrac{\left\lvert x_1-x_2\right\rvert}{x_1x_2}\leq\left\lvert x_1-x_2\right\rvert$．
+\end{explanation}
+
+\begin{attention}
+满足利普希茨条件推出一致连续，一致连续推出连续，两个逆命题都不成立．
+
+一致连续是函数在给定区间上的性质，区间改变，结论可能改变（【说明】中 $\dfrac1x$ 在 $\left(0,1\right)$ 与 $\left[1,+\infty\right)$ 上）．
+\end{attention}
+
+\importance{1}
+% 题源ID：L06-MMS1-E07；类别：规范化整理；精确路径：FirstRoundReview/素材/2022二模/1442-松江区高三二模（2022.06）.pdf（题面第4页，参考答案第8—9页）；题号：T21；范围：“R”统一写作 ℝ，“对任意的”改为“对任意”，其余条件与设问不变；第（3）问的证明自拟（线性插值后用零点存在定理，与原卷答案的三点比较法不同），答案经独立验算．
+\begin{example}[2022松江二模·T21][100mm]
+对于定义在 $\R$ 上的函数 $f\left(x\right)$，若存在正数 $m$ 与集合 $A$，使得对任意 $x_1,x_2\in\R$，当 $x_1<x_2$ 且 $x_2-x_1\leq m$ 时，都有 $\left\lvert f\left(x_2\right)-f\left(x_1\right)\right\rvert\in A$，则称函数 $f\left(x\right)$ 具有性质 $\left(m,A\right)$．
+\begin{parts}
+\item 若 $f\left(x\right)=\left\lvert2x-1\right\rvert$，判断 $f\left(x\right)$ 是否具有性质 $\left(1,\left[0,2\right]\right)$，并说明理由；
+\item 若 $f\left(x\right)=\sin x$，且 $f\left(x\right)$ 具有性质 $\left(m,\left[0,1\right]\right)$，求 $m$ 的最大值；
+\item 若函数 $f\left(x\right)$ 的图像是连续曲线，且当集合 $A=\left(0,a\right)$（$a$ 为正常数）时，$f\left(x\right)$ 具有性质 $\left(1,A\right)$，证明：$f\left(x\right)$ 是 $\R$ 上的单调函数．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）\mbox{结论~\ref{c6:verify}（2）}（绝对值三角不等式），\mbox{结论~\ref{c6:unif}（3）}；（2）和差化积，\mbox{结论~\ref{c6:unif}（1）}；（3）反证法，线性插值，零点存在定理（\mbox{结论~\ref{c6:ivt}（1）}）．
+\end{approach}
+
+\begin{thinkmap}
+（1）\cue{特征：$\left\lvert2x-1\right\rvert$ 的函数值之差}{绝对值三角不等式给出 $L=2$ 的利普希茨条件，相距不超过 $1$ 的两点函数值之差不超过 $2$．}
+
+\map{（2）\goal{目标：最大的 $m$}\from{}对一切 $t\in\left(0,m\right]$，$\max\limits_x\left\lvert\sin\left(x+t\right)-\sin x\right\rvert=2\left\lvert\sin\frac t2\right\rvert\leq1$\from$m\leq\frac\pi3$}
+
+（3）
+\begin{explore}
+\xobs 性质 $\left(1,\left(0,a\right)\right)$ 指：$0<x_2-x_1\leq1$ 时 $0<\left\lvert f\left(x_2\right)-f\left(x_1\right)\right\rvert<a$．证明单调用到的是“相距不超过 $1$ 的两点函数值不相等”，上界 $a$ 用不到．
+\xtry 求导判断 $f'\left(x\right)$ 的符号，或比较任意两点的函数值．
+\xstuck $f\left(x\right)$ 只连续，未必可导；每一对点上 $f\left(x_2\right)-f\left(x_1\right)$ 的符号题设未给出，相距大于 $1$ 的两点之间也没有条件．
+\xturn 先证所有“近点对”（$0<x_2-x_1\leq1$）的增减方向一致：若一对上升、另一对下降，令两对点同时沿线段连续移动，函数值之差由正变负，由零点存在定理中途为零，与函数值不相等矛盾．
+\xpath \map{\goal{近点对的方向一致}\from$g\left(t\right)=f\left(b\left(t\right)\right)-f\left(a\left(t\right)\right)$ 无零点\from\need{$g\left(t\right)$ 连续，$g\left(0\right)>0>g\left(1\right)$\\$0<b\left(t\right)-a\left(t\right)\leq1$（凸组合）}}
+\xcheck 相距大于 $1$ 的两点：将区间等分为长度不超过 $1$ 的小段，沿各段传递不等号．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 任取 $x_1<x_2$，$x_2-x_1\leq1$．
+
+由\mbox{结论~\ref{c6:verify}（2）}，
+$$
+\left\lvert f\left(x_2\right)-f\left(x_1\right)\right\rvert=\left\lvert\left\lvert2x_2-1\right\rvert-\left\lvert2x_1-1\right\rvert\right\rvert\leq\left\lvert2x_2-2x_1\right\rvert=2\left(x_2-x_1\right)\leq2 ,
+$$
+故 $\left\lvert f\left(x_2\right)-f\left(x_1\right)\right\rvert\in\left[0,2\right]$．
+
+\result{所以 $f\left(x\right)$ 具有性质 $\left(1,\left[0,2\right]\right)$．}
+\item 设 $x_1=x$，$x_2=x+t$，$t\in\left(0,m\right]$．
+
+由和差化积公式，
+$$
+\sin\left(x+t\right)-\sin x=2\cos\left(x+\frac t2\right)\sin\frac t2 ,
+$$
+故 $\left\lvert\sin\left(x+t\right)-\sin x\right\rvert\leq2\left\lvert\sin\dfrac t2\right\rvert$，$x=-\dfrac t2$ 时取等号．
+
+所以 $f\left(x\right)$ 具有性质 $\left(m,\left[0,1\right]\right)$，当且仅当对一切 $t\in\left(0,m\right]$，$2\left\lvert\sin\dfrac t2\right\rvert\leq1$．
+\begin{branches}
+\item[$m>\dfrac\pi3$ 时：]取 $t=\min\left\{m,\pi\right\}\in\left(\dfrac\pi3,\pi\right]$，则 $\dfrac t2\in\left(\dfrac\pi6,\dfrac\pi2\right]$，$2\sin\dfrac t2>1$．
+
+取 $x_1=-\dfrac t2$，$x_2=\dfrac t2$，则 $\left\lvert f\left(x_2\right)-f\left(x_1\right)\right\rvert=2\sin\dfrac t2\notin\left[0,1\right]$，$f\left(x\right)$ 不具有性质 $\left(m,\left[0,1\right]\right)$．
+\item[$m=\dfrac\pi3$ 时：]$t\in\left(0,\dfrac\pi3\right]$，$\dfrac t2\in\left(0,\dfrac\pi6\right]$，$2\sin\dfrac t2\leq1$，$f\left(x\right)$ 具有性质 $\left(\dfrac\pi3,\left[0,1\right]\right)$．
+\end{branches}
+
+\result{所以 $m$ 的最大值为 $\dfrac\pi3$．}
+\item 由题设，对任意 $u<v$，$v-u\leq1$，都有 $0<\left\lvert f\left(v\right)-f\left(u\right)\right\rvert<a$，特别地 $f\left(v\right)\neq f\left(u\right)$．
+
+称满足 $0<v-u\leq1$ 的有序数对 $\left(u,v\right)$ 为近点对．
+\begin{steps}
+\item 证明：所有近点对上，$f\left(v\right)-f\left(u\right)$ 的符号相同．
+
+用反证法．
+
+假设存在近点对 $\left(x_1,x_2\right)$、$\left(y_1,y_2\right)$，使 $f\left(x_2\right)>f\left(x_1\right)$，$f\left(y_2\right)<f\left(y_1\right)$．
+
+对 $t\in\left[0,1\right]$，令 $a\left(t\right)=\left(1-t\right)x_1+ty_1$，$b\left(t\right)=\left(1-t\right)x_2+ty_2$，则
+$$
+b\left(t\right)-a\left(t\right)=\left(1-t\right)\left(x_2-x_1\right)+t\left(y_2-y_1\right)\in\left(0,1\right] ,
+$$
+即 $\left(a\left(t\right),b\left(t\right)\right)$ 是近点对．
+
+令 $g\left(t\right)=f\left(b\left(t\right)\right)-f\left(a\left(t\right)\right)$，由\mbox{结论~\ref{c6:verify}（3）}，$g\left(t\right)$ 在 $\left[0,1\right]$ 上连续，且 $g\left(0\right)=f\left(x_2\right)-f\left(x_1\right)>0$，$g\left(1\right)=f\left(y_2\right)-f\left(y_1\right)<0$．
+
+由零点存在定理，存在 $t_0\in\left(0,1\right)$，$g\left(t_0\right)=0$，即近点对 $\left(a\left(t_0\right),b\left(t_0\right)\right)$ 上函数值相等，矛盾．
+\item 证明 $f\left(x\right)$ 在 $\R$ 上单调．
+
+设所有近点对上 $f\left(v\right)>f\left(u\right)$．
+
+任取 $x_1<x_2$，取正整数 $n\geq x_2-x_1$，令 $u_i=x_1+\dfrac in\left(x_2-x_1\right)$（$i=0,1,\cdots,n$），则每个 $\left(u_{i-1},u_i\right)$ 都是近点对，
+$$
+f\left(x_1\right)=f\left(u_0\right)<f\left(u_1\right)<\cdots<f\left(u_n\right)=f\left(x_2\right) ,
+$$
+$f\left(x\right)$ 在 $\R$ 上是严格增函数．
+
+所有近点对上 $f\left(v\right)<f\left(u\right)$ 时，不等号反向，$f\left(x\right)$ 在 $\R$ 上是严格减函数．
+\end{steps}
+
+\result{所以 $f\left(x\right)$ 是 $\R$ 上的单调函数．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+性质 $\left(m,\left[0,\varepsilon\right]\right)$ 即一致连续定义中的“$\delta$ 对 $\varepsilon$ 适用”：$f\left(x\right)$ 在 $\R$ 上一致连续，当且仅当对任意 $\varepsilon>0$，存在 $m>0$，使 $f\left(x\right)$ 具有性质 $\left(m,\left[0,\varepsilon\right]\right)$．（2）求出 $\sin x$ 在 $\varepsilon=1$ 时 $\delta$ 的最大值 $\dfrac\pi3$；一般地，$0<\varepsilon<2$ 时最大值为 $2\arcsin\dfrac\varepsilon2$．（1）中 $L=2$ 的利普希茨条件给出性质 $\left(m,\left[0,2m\right]\right)$．
+
+（3）的证法同样证明：区间上连续且每个函数值只取一次的函数严格单调．
+
+连续的条件不能去掉：$x\leq0$ 时 $f\left(x\right)=x$，$x>0$ 时 $f\left(x\right)=x-3$，它具有性质 $\left(1,\left(0,4\right)\right)$（跨过 $0$ 的近点对上函数值之差的绝对值属于 $\left[2,3\right)$），但 $f\left(-1\right)<f\left(0\right)$，$f\left(0\right)>f\left(1\right)$，不单调．
+\end{remark}
+
+\section{最值定理与条件的必要性}
+
+\begin{conclusion}[最值定理]\label{c6:evt}
+\begin{points}
+\item （本课承认）若函数 $f\left(x\right)$ 在闭区间 $\left[a,b\right]$ 上连续，则 $f\left(x\right)$ 在 $\left[a,b\right]$ 上有最大值 $M$ 与最小值 $m$；由介值定理，$f\left(x\right)$ 在 $\left[a,b\right]$ 上的值域为 $\left[m,M\right]$．
+\item 闭区间与连续两个条件都不能去掉．$f\left(x\right)=x$ 在 $\left(0,1\right)$ 上连续，没有最大值与最小值．记 $\left[x\right]$ 为不超过 $x$ 的最大整数，$f\left(x\right)=x-\left[x\right]$ 在 $\left[0,1\right]$ 上的值域为 $\left[0,1\right)$，在 $x=1$ 处不连续，没有最大值．
+\item 这两个条件合在一起是最值存在的充分条件，不是必要条件：$f\left(x\right)=\sin x$ 在 $\left(0,2\pi\right)$ 上有最大值 $1$ 与最小值 $-1$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+（1）中的值域：$m=M$ 时 $f\left(x\right)$ 为常值函数；$m<M$ 时由\mbox{结论~\ref{c6:ivt}（2）}．
+
+（2）中 $f\left(x\right)=x$：对任意 $x_0\in\left(0,1\right)$，$\dfrac{x_0+1}2\in\left(0,1\right)$ 且 $f\left(\dfrac{x_0+1}2\right)>f\left(x_0\right)$，$\dfrac{x_0}2\in\left(0,1\right)$ 且 $f\left(\dfrac{x_0}2\right)<f\left(x_0\right)$．
+
+（2）中 $f\left(x\right)=x-\left[x\right]$：$0\leq x<1$ 时 $f\left(x\right)=x$，$f\left(1\right)=0$．
+
+对 $x_0\in\left[0,1\right)$，$f\left(\dfrac{x_0+1}2\right)>f\left(x_0\right)$；又 $f\left(1\right)=0<f\left(\dfrac12\right)$，所以没有最大值．
+\end{derivation}
+
+\begin{explanation}
+判断函数在给定区间上是否有最大值、最小值：区间为闭区间且函数连续时，由最值定理得最值存在；区间不闭或函数不连续时，求出值域的上确界（下确界），判断它是否属于值域，不属于时，对区间内任一点，找出函数值更大（更小）的点．
+
+开区间端点附近的函数值、分段函数分界点处的函数值须单独比较．
+
+判断满足最值或极值条件的函数是否存在时，可先用分段函数构造，再逐条验证定义中的条件；题设要求连续时，再调整各段使分界点处两侧的值相等（2024上海高考·T16 的【点评】）．
+\end{explanation}
+
+\begin{attention}
+开区间上判断最大值是否存在，须比较区间内的函数值与端点附近的函数值；若函数值在端点附近趋于值域的上确界，且上确界取不到，则没有最大值（例~8②）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS1-E08；类别：改编；精确路径：2027Winter/references/2026北京.pdf（https://gaokao-math.pages.dev/普通高考/2026/2026北京.pdf，非官方排版；第2页）；题号：T15；范围：结论②中的闭区间 [1,2] 改为开区间 (1,2)，使②为假（按原题面四个结论均正确，②与①同为最值定理的直接应用）；其余条件与结论不变；答案经独立验算．
+\begin{example}[2026北京卷·T15改编][40mm]
+已知 $c$ 是非负常数，函数 $f\left(x\right)=\left\lvert x^2-\cos x-c^2\right\rvert$．给出下列四个结论：
+\begin{statements}
+\item $f\left(x\right)$ 在区间 $\left[-1,1\right]$ 上有最小值和最大值；
+\item 当 $c=1$ 时，$f\left(x\right)$ 在区间 $\left(1,2\right)$ 上有最大值；
+\item 当 $c=0$ 时，方程 $f\left(x\right)=1$ 的解集有 $3$ 个元素；
+\item 当 $c>0$ 时，方程 $f\left(x\right)=c$ 的解集有 $4$ 个元素．
+\end{statements}
+其中正确结论的序号是\blank{①③④}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c6:evt}（1）}（最值定理）、\mbox{结论~\ref{c6:ivt}（1）（3）}（介值定理与原像计数）；函数的奇偶性与单调性，数形结合．
+\end{approach}
+
+\begin{solution}
+记 $g\left(x\right)=x^2-\cos x-c^2$，则 $f\left(x\right)=\left\lvert g\left(x\right)\right\rvert$，$g\left(x\right)$ 是偶函数．
+
+$x>0$ 时，由\mbox{结论~\ref{c6:verify}（2）}，$g'\left(x\right)=2x+\sin x\geq2x-x=x>0$，故 $g\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格增，在 $\left(-\infty,0\right]$ 上严格减，最小值为 $g\left(0\right)=-1-c^2$．
+\begin{statements}
+\item $f\left(x\right)$ 在 $\left[-1,1\right]$ 上连续，由最值定理，$f\left(x\right)$ 在 $\left[-1,1\right]$ 上有最小值和最大值．①正确．
+\item $c=1$ 时 $g\left(x\right)=x^2-\cos x-1$，$g\left(1\right)=-\cos1<0$，$g\left(2\right)=3-\cos2>0$．
+
+由零点存在定理与单调性，存在唯一的 $x^*\in\left(1,2\right)$，$g\left(x^*\right)=0$．
+
+$x\in\left(1,x^*\right]$ 时 $f\left(x\right)=-g\left(x\right)\leq-g\left(1\right)=\cos1<1$；而 $g\left(\dfrac{19}{10}\right)\geq\left(\dfrac{19}{10}\right)^2-2>1$，故最大值点只能在 $\left(x^*,2\right)$ 内．
+
+$x\in\left(x^*,2\right)$ 时 $f\left(x\right)=g\left(x\right)$，$g\left(x\right)$ 在 $\left(x^*,2\right)$ 上严格增，对任意 $x'\in\left(x^*,2\right)$，$x''=\dfrac{x'+2}2\in\left(x',2\right)$ 满足 $f\left(x''\right)>f\left(x'\right)$．
+
+所以 $f\left(x\right)$ 在 $\left(1,2\right)$ 上没有最大值，②错误．
+\item $c=0$ 时 $g\left(x\right)=x^2-\cos x\geq g\left(0\right)=-1$，等号仅在 $x=0$ 时成立．
+
+$f\left(x\right)=1$ 当且仅当 $g\left(x\right)=1$ 或 $g\left(x\right)=-1$．
+
+$g\left(x\right)=-1$ 的解为 $x=0$．
+
+由 $g\left(0\right)=-1<1<g\left(2\right)=4-\cos2$、零点存在定理与严格增，$g\left(x\right)=1$ 在 $\left(0,+\infty\right)$ 上恰有一个解 $x_1$；由偶函数，在 $\left(-\infty,0\right)$ 上恰有一个解 $-x_1$．
+
+解集为 $\left\{-x_1,0,x_1\right\}$，③正确．
+\item $c>0$ 时，$f\left(x\right)=c$ 当且仅当 $g\left(x\right)=c$ 或 $g\left(x\right)=-c$．
+
+由 $-c-\left(-1-c^2\right)=c^2-c+1>0$，$g\left(0\right)<-c<c$；又 $g\left(1+c\right)\geq\left(1+c\right)^2-1-c^2=2c>c$．
+
+由零点存在定理与严格增，$g\left(x\right)=c$ 与 $g\left(x\right)=-c$ 在 $\left(0,1+c\right)$ 上各恰有一个解，分别记为 $x_2$、$x_3$，且 $x_3<x_2$．
+
+由偶函数，解集为 $\left\{\pm x_2,\pm x_3\right\}$，四个数互不相同，④正确．
+\end{statements}
+\result{所以正确结论的序号为 ①③④．}
+
+\figurepair{\FigABeijingOne}{$c=1$：$\left(1,2\right)$ 上的上确界 $3-\cos2$ 取不到}{\FigABeijingZero}{$c=0$：$f\left(x\right)=1$ 有 $3$ 个解}
+\end{solution}
+
+\begin{remark}
+①与②的差别在区间的开闭：开区间 $\left(1,2\right)$ 上，$f\left(x\right)$ 的上确界 $3-\cos2$ 只在区间外的 $x=2$ 处取到，所以没有最大值．
+
+$f\left(x\right)$ 在 $\left(1,2\right)$ 上有最小值 $0$（在 $x=x^*$ 处取到），说明开区间上最值仍可能存在．
+
+原题②为闭区间 $\left[1,2\right]$，由最值定理②正确，四个结论均正确．
+\end{remark}
+
+\importance{3}
+% 题源ID：L06-MMS1-E09；类别：原题；精确路径：上海高考数学合集/原卷/2023年秋季高考数学试题(1).pdf（第2页）；题号：T15；范围：保留原题与选项，仅统一符号和排版；答案 D 经独立验算．
+\begin{example}[2023上海高考·T15][40mm]
+已知实数 $a>0$，函数 $f\left(x\right)=\sin x$ 在区间 $\left[a,2a\right]$ 上的最小值为 $s_a$，在区间 $\left[2a,3a\right]$ 上的最小值为 $t_a$．当 $a$ 变化时，下列情况中不可能的是\choice{$\mathrm D$}
+\begin{choices}(2)
+\task $s_a>0$ 且 $t_a>0$
+\task $s_a<0$ 且 $t_a<0$
+\task $s_a>0$ 且 $t_a<0$
+\task $s_a<0$ 且 $t_a>0$
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c6:evt}（1）}（最值定理）；最小值的符号与量词命题的转化；正弦函数的零点与符号．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$s_a$、$t_a$ 是连续函数在闭区间上的最小值，由最值定理存在且取得到}{$s_a<0$ 是存在性命题：区间中有一点 $\sin x<0$；$t_a>0$ 是全称命题：$\sin x$ 在整个 $\left[2a,3a\right]$ 上为正，限制了区间的位置．“可能”各举一例，“不可能”须证明．}
+
+\map{D：反设 $s_a<0<t_a$\so$\left[2a,3a\right]\subseteq\left(2j\pi,\left(2j+1\right)\pi\right)$\so$j\pi<a<\frac{\left(2j+1\right)\pi}3$\so$j=0$，$a<\frac\pi3$\so$s_a>0$，矛盾}
+\end{thinkmap}
+
+\begin{solution}
+$\sin x$ 在闭区间上连续，由最值定理，$s_a$、$t_a$ 存在且在区间中取到．
+
+所以 $s_a<0$ 当且仅当存在 $x\in\left[a,2a\right]$，$\sin x<0$；$t_a>0$ 当且仅当对一切 $x\in\left[2a,3a\right]$，$\sin x>0$．
+\begin{labelled}
+\item[A：]取 $a=\dfrac\pi6$，则 $\left[a,3a\right]=\left[\dfrac\pi6,\dfrac\pi2\right]\subseteq\left(0,\pi\right)$，$s_a>0$ 且 $t_a>0$．
+
+可能．
+\item[B：]取 $a=\dfrac{4\pi}3$，则 $\dfrac{3\pi}2\in\left[\dfrac{4\pi}3,\dfrac{8\pi}3\right]$，$s_a=-1$；$\dfrac{7\pi}2\in\left[\dfrac{8\pi}3,4\pi\right]$，$t_a=-1$．
+
+可能．
+\item[C：]取 $a=\dfrac{2\pi}5$，则 $\left[\dfrac{2\pi}5,\dfrac{4\pi}5\right]\subseteq\left(0,\pi\right)$，$s_a>0$；$\sin\dfrac{6\pi}5<0$，$t_a<0$．
+
+可能．
+\item[D：]用反证法．
+
+假设 $s_a<0$ 且 $t_a>0$．
+
+由 $t_a>0$，$\left[2a,3a\right]$ 中没有 $\sin x$ 的零点 $k\pi$（$k\in\Z$）．
+
+记 $k$ 为满足 $k\pi<2a$ 的最大整数，则 $k\geq0$，$\left(k+1\right)\pi\geq2a$；又 $\left(k+1\right)\pi\notin\left[2a,3a\right]$，故 $\left(k+1\right)\pi>3a$，$\left[2a,3a\right]\subseteq\left(k\pi,\left(k+1\right)\pi\right)$．
+
+$\sin x$ 在 $\left(k\pi,\left(k+1\right)\pi\right)$ 上的符号与 $\left(-1\right)^k$ 相同，由 $t_a>0$，$k$ 为偶数，记 $k=2j$（$j\geq0$）．
+
+由 $2j\pi<2a$ 与 $3a<\left(2j+1\right)\pi$，
+$$
+j\pi<a<\frac{\left(2j+1\right)\pi}3 ,
+$$
+故 $3j<2j+1$，$j=0$，$0<a<\dfrac\pi3$．
+
+于是 $\left[a,2a\right]\subseteq\left(0,\dfrac{2\pi}3\right)$，$\sin x>0$ 在 $\left[a,2a\right]$ 上成立，$s_a>0$，矛盾．
+
+不可能．
+\end{labelled}
+
+\result{故选 $\mathrm D$．}
+
+\centerfigure{\FigASinMin}{C 的例子 $a=\frac{2\pi}5$：$\left[a,2a\right]$ 上 $\sin x>0$，$\left[2a,3a\right]$ 越过 $\pi$，$t_a<0$}
+\end{solution}
+
+\begin{remark}
+最值定理将“最小值的符号”转化为量词命题：最小值小于零是存在性命题，举出一点即可；最小值大于零是全称命题，须对整个区间成立．
+
+D 的推理说明：长度为 $a$ 的区间 $\left[2a,3a\right]$ 上 $\sin x$ 恒正，则该区间位于一段正拱 $\left(2j\pi,\left(2j+1\right)\pi\right)$ 内，由此 $a<\dfrac\pi3$，前一区间 $\left[a,2a\right]$ 也在第一段正拱内．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS1-E10；类别：原题；精确路径：上海高考数学合集/原卷/2024上海高考数学.pdf（扫描版，第2页）；题号：T16；范围：保留原题与选项，仅统一符号和排版；答案 B 经独立验算．
+\begin{example}[2024上海高考·T16][40mm]
+已知定义在 $\R$ 上的函数 $y=f\left(x\right)$，$M=\left\{x_0\mid\text{对于任意\ }x\in\left(-\infty,x_0\right),\ f\left(x\right)<f\left(x_0\right)\right\}$．对于所有 $M=\left[-1,1\right]$ 的函数 $y=f\left(x\right)$，以下说法正确的是\choice{$\mathrm B$}
+\begin{choices}(2)
+\task 存在 $y=f\left(x\right)$ 是偶函数
+\task 存在 $y=f\left(x\right)$ 在 $x=2$ 处取到最大值
+\task 存在 $y=f\left(x\right)$ 是严格增函数
+\task 存在 $y=f\left(x\right)$ 在 $x=1$ 处取到极小值
+\end{choices}
+\end{example}
+
+\begin{approach}
+最大值、极小值与严格增的定义；构造函数举例，由 $1\in M$、$-1\in M$ 推出矛盾．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $x_0\in M$ 表示 $f\left(x_0\right)$ 严格大于 $\left(-\infty,x_0\right)$ 上的每个函数值；$M=\left[-1,1\right]$ 给出：$\left[-1,1\right]$ 中的点都满足这一条件，其余的点都不满足．四个选项都是“存在”．
+\xtry 逐项构造函数．
+\xstuck A、C、D 的构造都不成功；B 要求在 $x=2$ 处取最大值，而 $2\notin M$ 意味着左侧有函数值不小于 $f\left(2\right)$，似乎与最大值矛盾．
+\xturn 最大值只要求“不小于其余函数值”，$2\notin M$ 只要求左侧有一点函数值“不小于” $f\left(2\right)$，二者在 $f\left(2\right)=f\left(1\right)$ 时相容；A、C、D 改为由 $1\in M$、$-1\in M$ 导出矛盾．
+\xpath \map{\paths{\no{A 偶函数}{$-1\in M$ 与 $1\in M$ 给出 $f\left(-1\right)<f\left(1\right)$}\\\no{C 严格增}{此时 $M=\R$}\\\no{D $x=1$ 处极小}{$1$ 左侧函数值都小于 $f\left(1\right)$}\\\ok{B：$x>1$ 时 $f\left(x\right)=f\left(1\right)$，$x<-1$ 时取更小的常数}}}
+\xcheck 逐段验证所构造的函数满足 $M=\left[-1,1\right]$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{labelled}
+\item[A：]若 $f\left(x\right)$ 是偶函数，由 $1\in M$ 与 $-1<1$，$f\left(-1\right)<f\left(1\right)$，与 $f\left(-1\right)=f\left(1\right)$ 矛盾．
+
+不存在．
+\item[B：]令 $f\left(x\right)=-2$（$x<-1$），$f\left(x\right)=x$（$-1\leq x\leq1$），$f\left(x\right)=1$（$x>1$）．
+
+{\begin{branches}
+\item[{$x_0\in\left[-1,1\right]$ 时：}]对 $x<x_0$：若 $x\geq-1$，$f\left(x\right)=x<x_0=f\left(x_0\right)$；若 $x<-1$，$f\left(x\right)=-2<-1\leq f\left(x_0\right)$．故 $x_0\in M$．
+\item[$x_0>1$ 时：]取 $x=1<x_0$，$f\left(1\right)=1=f\left(x_0\right)$，故 $x_0\notin M$．
+\item[$x_0<-1$ 时：]取 $x=x_0-1<x_0$，$f\left(x\right)=-2=f\left(x_0\right)$，故 $x_0\notin M$．
+\end{branches}}
+
+所以 $M=\left[-1,1\right]$．
+
+又 $f\left(x\right)\leq1=f\left(2\right)$ 对一切 $x\in\R$ 成立，$f\left(x\right)$ 在 $x=2$ 处取到最大值．
+
+存在．
+\item[C：]若 $f\left(x\right)$ 是严格增函数，则每个 $x_0\in\R$ 都属于 $M$，$M=\R\neq\left[-1,1\right]$．
+
+不存在．
+\item[D：]由 $1\in M$，对任意 $x<1$，$f\left(x\right)<f\left(1\right)$．
+
+对任意 $\delta>0$，$x=1-\dfrac\delta2$ 满足 $\left\lvert x-1\right\rvert<\delta$ 且 $f\left(x\right)<f\left(1\right)$，故 $f\left(1\right)$ 不是极小值．
+
+不存在．
+\end{labelled}
+
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+$x_0\in M$ 表示 $f\left(x_0\right)$ 是 $f\left(x\right)$ 在 $\left(-\infty,x_0\right]$ 上的最大值，且只在 $x_0$ 处取到．
+
+B 中构造的函数在 $x=-1$ 处不连续；$x<-1$ 时改取 $f\left(x\right)=-1+\dfrac{x+1}{x^2}$，得到的连续函数同样满足 $M=\left[-1,1\right]$ 且在 $x=2$ 处取到最大值：对 $x_0\leq-2$ 取 $x=2x_0$，对 $-2<x_0<-1$ 取 $x=\dfrac{x_0}{-1-x_0}$，都有 $x<x_0$ 且 $f\left(x\right)\geq f\left(x_0\right)$．
+\end{remark}

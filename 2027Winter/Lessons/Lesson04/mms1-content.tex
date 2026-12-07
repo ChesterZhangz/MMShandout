@@ -1,0 +1,1007 @@
+% 第四课 量词、命题与“存在唯一”（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms1.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 题干后的 approach（【方法】）只在教师版显示。
+
+\maketitle
+
+\begin{preface}{\PrefaceFigFour}{左图中 $y$ 随 $x$ 变化；右图中同一个 $y$ 对所有 $x$ 成立}
+含有量词的命题，其含义由量词的种类与次序共同确定．“对任意 $x\in D$，存在 $y\in E$”允许 $y$ 随 $x$ 变化；“存在 $y\in E$，对任意 $x\in D$”要求同一个 $y$ 对所有 $x$ 成立，后者强于前者．否定含多个量词的命题，须由外向内依次改变每一个量词，并将最内层的性质完整否定．
+
+用符号精确表达量词的做法始于德国数学家弗雷格 1879 年的《概念文字》．本课依次讨论命题的结构与充要条件、多重量词命题的否定、量词的次序、存在与唯一、新定义中的量词结构；这些内容是第五至七课中极限、连续与导数的定义的语言基础．
+\end{preface}
+
+\section{命题的结构、逆否与充要条件}
+
+\begin{conclusion}[四种命题与反证法]\label{c4:contra}
+\begin{points}
+\item 命题“若 $p$，则 $q$”的逆命题为“若 $q$，则 $p$”，否命题为“若非 $p$，则非 $q$”，\term{逆否命题}为“若非 $q$，则非 $p$”．原命题与逆否命题同真同假，逆命题与否命题同真同假．
+\item 命题“若 $p$，则 $q$”的否定为“存在使 $p$ 成立而 $q$ 不成立的对象”，它与否命题不同．
+\item \term{反证法}：假设结论的否定成立，与条件一起推出矛盾，从而结论成立．“至少有一个”的否定为“一个也没有”，“都是”的否定为“不都是”，“$p$ 且 $q$”的否定为“非 $p$ 或非 $q$”．
+\item 设 $P$、$Q$ 分别是全集 $U$ 中满足 $p$、$q$ 的对象构成的集合，则 $p\Rightarrow q\iff P\subseteq Q\iff\complement_UQ\subseteq\complement_UP$．“$r$ 是 $q$ 的\term{充分条件}”即命题“若 $r$，则 $q$”为真；判断它为假，须举出满足 $r$ 而不满足 $q$ 的对象．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+由\mbox{结论~\ref{c4:contra}（4）}，$P\subseteq Q\iff\complement_UQ\subseteq\complement_UP$，即原命题与逆否命题同真同假；逆命题与否命题互为逆否命题，也同真同假．
+
+否命题与原命题的真假没有确定的关系：“若 $x>1$，则 $x>0$”为真，其否命题“若 $x\leq1$，则 $x\leq0$”为假；“若 $x>0$，则 $x>1$”为假，其否命题“若 $x\leq0$，则 $x\leq1$”为真．
+\end{derivation}
+
+\begin{explanation}
+结论为“至少有一个”“都不”“为无理数”“不存在”等否定形式，而结论的否定（“都是”“有一个”“为有理数”“存在”）可以写成等式或具体对象时，改证逆否命题或用反证法．
+
+条件含“且”时宜用反证法：反证法保留全部条件，逆否命题的条件是原条件的否定，含“或”，须分情形处理．
+\end{explanation}
+
+\begin{attention}
+否命题须同时否定条件与结论；逆否命题还须交换二者的位置．
+
+题设中的大前提不参与否定：2022上海高考·T21（2）中“数列满足递推条件”是大前提，命题 $P$ 的逆否命题为“若 $a_9\geq30$，则 $a_1,a_2,\cdots,a_8$ 不成等差数列”，数列仍须满足递推条件．
+
+命题“若 $p$，则 $q$”的否定保留条件、否定结论．
+
+例如“若 $a+b$ 为无理数，则 $a$、$b$ 中至少有一个为无理数”的否定为“存在实数 $a$、$b$，$a+b$ 为无理数且 $a$、$b$ 都为有理数”．
+\end{attention}
+
+\importance{3}
+% 题源ID：L04-MMS1-E01；类别：原题；精确路径：上海高考数学合集/原卷/2019年上海高考数学试卷 .pdf（第2页）；题号：T16；范围：保留原题与选项，两个结论用编号列出，仅统一符号和排版．
+\begin{example}[2019上海高考·T16][40mm]
+已知 $\tan\alpha\cdot\tan\beta=\tan\left(\alpha+\beta\right)$，有下列两个结论：
+\begin{statements}
+\item 存在 $\alpha$ 在第一象限，$\beta$ 在第三象限；
+\item 存在 $\alpha$ 在第二象限，$\beta$ 在第四象限．
+\end{statements}
+则\choice{$\mathrm D$}
+\begin{choices}(4)
+\task ①②均正确
+\task ①②均错误
+\task ①对②错
+\task ①错②对
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c4:contra}（3）}（反证法）；两角和的正切公式，韦达定理与判别式．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 两个结论都是存在性命题：判断为真须举出一组角，判断为假须说明任何一组角都不满足等式；象限只限定 $\tan\alpha$、$\tan\beta$ 的符号．
+\xtry 取特殊角试算，如 $\alpha=\frac\pi4$、$\beta=\frac{5\pi}4$，此时 $\alpha+\beta=\frac{3\pi}2$，右边无意义；换几组角也凑不出等式．
+\xstuck 举例失败不能说明①错误：①的否定是“对一切第一象限的 $\alpha$ 与第三象限的 $\beta$，等式都不成立”，须对任意一组角论证．
+\xturn 令 $x=\tan\alpha$，$y=\tan\beta$，由两角和的正切公式将等式化为 $x$、$y$ 的代数方程；$x$、$y$ 是一元二次方程的两个实根，由判别式得到不等式，对①用反证法．
+\xpath 记 $s=x+y$，$p=xy$，等式化为 $s=p-p^2$（$p\neq1$），且 $s^2\geq4p$．\map{\casesplit{$x$、$y$ 的符号}{\when{①：$x>0$，$y>0$}{$0<p<1$，$p\left(1-p\right)^2\geq4$ 不能成立}\\\when{②：$x<0$，$y<0$}{$p>1$，取 $p=3$ 可满足}}}
+\xcheck ②须给出具体的角：$p=3$，$s=-6$ 时 $x$、$y$ 为 $t^2+6t+3=0$ 的两个负根，再取第二象限的 $\alpha$、第四象限的 $\beta$ 使其正切分别为这两个根．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $x=\tan\alpha$，$y=\tan\beta$．
+
+由两角和的正切公式，等式成立当且仅当 $xy\neq1$ 且
+$$
+xy=\frac{x+y}{1-xy} .
+$$
+记 $s=x+y$，$p=xy$，上式即 $s=p-p^2$．
+
+$x$、$y$ 是方程 $t^2-st+p=0$ 的两个实根，由判别式，$s^2\geq4p$．
+\begin{statements}
+\item 用反证法．
+
+假设存在第一象限的 $\alpha$ 与第三象限的 $\beta$ 满足等式，则 $x>0$，$y>0$，故 $p>0$，$s>0$．
+
+由 $s=p\left(1-p\right)>0$ 得 $0<p<1$．
+
+由 $s^2\geq4p$ 得 $p^2\left(1-p\right)^2\geq4p$，即 $p\left(1-p\right)^2\geq4$．
+
+而 $0<p<1$ 时 $0<p\left(1-p\right)^2<1$，矛盾．
+
+所以①错误．
+\item 取 $p=3$，则 $s=p-p^2=-6$，$s^2=36>12=4p$．
+
+方程 $t^2+6t+3=0$ 的两根为 $-3+\sqrt6$、$-3-\sqrt6$，都为负数．
+
+令 $\alpha=\pi+\arctan\left(-3+\sqrt6\right)$，$\beta=\arctan\left(-3-\sqrt6\right)$，则 $\alpha$ 在第二象限，$\beta$ 在第四象限，$\tan\alpha\tan\beta=3\neq1$，且
+$$
+\tan\left(\alpha+\beta\right)=\frac{-6}{1-3}=3=\tan\alpha\cdot\tan\beta .
+$$
+所以②正确．
+\end{statements}
+
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+①的结论是存在性命题，判断为假须证明其否定“对一切第一象限的 $\alpha$ 与第三象限的 $\beta$，等式都不成立”；反证法由假设推出 $p\left(1-p\right)^2\geq4$，与 $0<p<1$ 矛盾．②为真，构造一组角即可．
+
+$x$、$y$ 同号时 $p>0$，由 $s=p-p^2$ 与 $s^2\geq4p$ 得 $p\left(p-1\right)^2\geq4$，这只在 $p>1$ 时可能成立，此时 $s<0$，$x$、$y$ 同为负数，即 $\alpha$、$\beta$ 分别在第二、第四象限（或第四、第二象限）．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS1-E02；类别：原题；精确路径：上海高考数学合集/原卷/2024上海高考数学.pdf（扫描版，第2页）；题号：T15；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2024上海高考·T15][36mm]
+已知空间直角坐标系 $Oxyz$ 中的点集 $\Omega$，对任意 $P_1$、$P_2$、$P_3\in\Omega$，均存在不全为零的实数 $\lambda_1$、$\lambda_2$、$\lambda_3$ 满足 $\lambda_1\overrightarrow{OP_1}+\lambda_2\overrightarrow{OP_2}+\lambda_3\overrightarrow{OP_3}=\vec0$．已知 $\left(1,0,0\right)\in\Omega$，则 $\left(0,0,1\right)\notin\Omega$ 的一个充分条件是\choice{$\mathrm C$}
+\begin{choices}(4)
+\task $\left(0,0,0\right)\in\Omega$
+\task $\left(-1,0,0\right)\in\Omega$
+\task $\left(0,-1,0\right)\in\Omega$
+\task $\left(0,0,-1\right)\in\Omega$
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c4:contra}（4）}（充分条件的判断与反例）；平面向量基本定理．
+\end{approach}
+
+\begin{analysis}
+题设是“对任意三点，存在不全为零的系数”的命题；它不成立，即存在三点，使等式成立的系数只有 $\lambda_1=\lambda_2=\lambda_3=0$．
+
+逐项判断“若该选项成立，则 $\left(0,0,1\right)\notin\Omega$”是否为真．
+\end{analysis}
+
+\begin{solution}
+\begin{labelled}
+\item[C：]若 $\left(0,-1,0\right)\in\Omega$ 且 $\left(0,0,1\right)\in\Omega$，取 $P_1\left(1,0,0\right)$、$P_2\left(0,-1,0\right)$、$P_3\left(0,0,1\right)$，则
+$$
+\lambda_1\overrightarrow{OP_1}+\lambda_2\overrightarrow{OP_2}+\lambda_3\overrightarrow{OP_3}=\left(\lambda_1,-\lambda_2,\lambda_3\right) ,
+$$
+它为零向量时 $\lambda_1=\lambda_2=\lambda_3=0$，与题设矛盾．
+
+故 $\left(0,-1,0\right)\in\Omega$ 时 $\left(0,0,1\right)\notin\Omega$，C 是充分条件．
+\item[A、B、D：]先证明平面 $xOz$ 内的任何点集都满足题设．
+
+任取其中三点，三个位置向量都在平面 $xOz$ 内．
+\end{labelled}
+\begin{branches}
+\item[$\overrightarrow{OP_1}$、$\overrightarrow{OP_2}$ 共线时：]$\overrightarrow{OP_1}=\vec0$ 时取 $\lambda_1=1$，$\lambda_2=\lambda_3=0$；否则 $\overrightarrow{OP_2}=k\overrightarrow{OP_1}$，取 $\left(\lambda_1,\lambda_2,\lambda_3\right)=\left(k,-1,0\right)$．
+\item[$\overrightarrow{OP_1}$、$\overrightarrow{OP_2}$ 不共线时：]由平面向量基本定理，$\overrightarrow{OP_3}=x\overrightarrow{OP_1}+y\overrightarrow{OP_2}$，取 $\left(\lambda_1,\lambda_2,\lambda_3\right)=\left(x,y,-1\right)$．
+\end{branches}
+
+取
+$$
+\begin{aligned}
+\Omega_A&=\left\{\left(1,0,0\right),\left(0,0,0\right),\left(0,0,1\right)\right\},\\
+\Omega_B&=\left\{\left(1,0,0\right),\left(-1,0,0\right),\left(0,0,1\right)\right\},\\
+\Omega_D&=\left\{\left(1,0,0\right),\left(0,0,-1\right),\left(0,0,1\right)\right\}.
+\end{aligned}
+$$
+
+三个点集都在平面 $xOz$ 内，满足题设，分别满足 A、B、D 的条件，且都含 $\left(0,0,1\right)$．
+
+所以 A、B、D 都不是 $\left(0,0,1\right)\notin\Omega$ 的充分条件．
+
+\centerfigure{\FigAPlaneXOZ}{$\left(1,0,0\right)$、$\left(-1,0,0\right)$、$\left(0,0,\pm1\right)$ 都在平面 $xOz$ 内，$\left(0,-1,0\right)$ 不在该平面内}
+
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+题设等价于 $\Omega$ 中任意三点的位置向量共面，进而等价于 $\Omega$ 包含于某个过 $O$ 的平面（取 $\Omega$ 中两个不共线的位置向量，其余位置向量都与它们共面）．
+
+判断选项不是充分条件，须构造同时满足题设、该选项且含 $\left(0,0,1\right)$ 的点集．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS1-E03；类别：规范化整理；精确路径：上海高考数学合集/原卷/2022年普通高等学校招生全国统一考试 上海数学试卷.pdf（第4页）；题号：T21（1）（2）；范围：取原第（1）（2）问，删去第（3）问；“对于数列……若……已知……”改述为“已知数列满足……且……”；删去“请”字．
+\begin{example}[2022上海高考·T21（1）（2）][72mm]
+已知数列 $\left\{a_n\right\}$ 满足：对任意的 $n\in\N^*$（$n\geq2$），均存在正整数 $i$（$1\leq i\leq n-1$），使得 $a_{n+1}=2a_n-a_i$ 成立，且 $a_1=1$，$a_2=3$．
+\begin{parts}
+\item 求 $a_4$ 的所有可能值；
+\item 已知命题 $P$：若 $a_1,a_2,\cdots,a_8$ 成等差数列，则 $a_9<30$．证明命题 $P$ 成立；写出命题 $P$ 的逆否命题，判断其真假，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{approach}
+“任意—存在”型递推条件的逐项分析；\mbox{结论~\ref{c4:contra}（1）}（逆否命题）．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{要判断逆否命题的真假}\from\paths{\ok{与命题 $P$ 同真同假}（结论~\ref{c4:contra}（1））\from{}证明命题 $P$\\[2pt]\no{讨论 $a_9\geq30$ 的数列}{须对一切满足题设的数列判断前八项}}}
+
+\map{\goal{证明命题 $P$}\from\need{$a_k=2k-1$（$k\leq8$）\from$d=a_2-a_1=2$\\[2pt]$a_9=2a_8-a_i=30-a_i$，$a_i\geq a_1=1$}}
+\end{thinkmap}
+
+\begin{solution}
+题设对每个 $n\geq2$ 断言存在下标 $i$，不同的 $n$ 可以取不同的 $i$，$a_{n+1}$ 由所取的 $i$ 确定．
+\begin{parts}
+\item $n=2$ 时 $i=1$，$a_3=2a_2-a_1=5$．
+
+$n=3$ 时 $i\in\left\{1,2\right\}$，$a_4=2a_3-a_1=9$ 或 $a_4=2a_3-a_2=7$．
+
+此后对每个 $n\geq4$ 取 $i=n-1$，两种情形都延续为满足题设的数列．
+
+\result{所以 $a_4$ 的所有可能值为 $7$、$9$．}
+\item 证明命题 $P$．
+
+若 $a_1,a_2,\cdots,a_8$ 成等差数列，则公差 $d=a_2-a_1=2$，$a_k=2k-1$（$k=1,2,\cdots,8$），$a_8=15$．
+
+由题设，存在 $i\in\left\{1,2,\cdots,7\right\}$，使
+$$
+a_9=2a_8-a_i=30-\left(2i-1\right)\leq30-1=29<30 .
+$$
+所以命题 $P$ 成立．
+
+命题 $P$ 的逆否命题：若 $a_9\geq30$，则 $a_1,a_2,\cdots,a_8$ 不成等差数列．
+
+\result{由\mbox{结论~\ref{c4:contra}（1）}，逆否命题与命题 $P$ 同真同假，所以逆否命题为真命题．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+命题 $P$ 的逆命题“若 $a_9<30$，则 $a_1,a_2,\cdots,a_8$ 成等差数列”为假：对 $n=2,3,\cdots,8$ 依次取 $i=1,1,3,4,\allowbreak5,6,7$，得 $1,3,5,9,13,\allowbreak17,21,25,29$，它满足题设且 $a_9=29<30$，但前八项不成等差数列．
+
+因此“$a_9<30$”是“前八项成等差数列”的必要不充分条件．
+
+由 $a_{n+1}-a_n=a_n-a_i$ 及数学归纳法，满足题设的数列严格递增．
+\end{remark}
+
+\section{多重量词命题的否定}
+
+若存在 $M\in\left(0,+\infty\right)$，使得对任意 $x\in D$，都有 $\left\lvert f\left(x\right)\right\rvert\leq M$，则称函数 $y=f\left(x\right)$ 在 $D$ 上\term{有界}．若存在 $x_0\in D$，使得对任意 $x\in D$，都有 $f\left(x\right)\geq f\left(x_0\right)$，则称 $f\left(x_0\right)$ 为 $y=f\left(x\right)$ 在 $D$ 上的\term{最小值}．
+
+\begin{conclusion}[多重量词命题的否定]\label{c4:neg}
+\begin{points}
+\item 由外向内逐个改变量词，“$\forall$”改为“$\exists$”，“$\exists$”改为“$\forall$”，各变量的范围与量词的次序不变，最后将性质完整否定．“$\forall x\in D,\ \exists y\in E,\ P\left(x,y\right)$”的否定为“$\exists x\in D,\ \forall y\in E,\ P\left(x,y\right)$ 不成立”．
+\item 性质的否定：“若 $A$，则 $B$”否定为“$A$ 且非 $B$”，“$>$”否定为“$\leq$”．
+\item $y=f\left(x\right)$ 在 $D$ 上\term{无界} $\iff\forall M\in\left(0,+\infty\right),\ \exists x\in D,\ \left\lvert f\left(x\right)\right\rvert>M$；$y=f\left(x\right)$ 在 $D$ 上没有最小值 $\iff\forall x_0\in D,\ \exists x\in D,\ f\left(x\right)<f\left(x_0\right)$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+记 $R\left(x\right)\colon\exists y\in E,\ P\left(x,y\right)$，则“$\forall x\in D,\ \exists y\in E,\ P\left(x,y\right)$”即“$\forall x\in D,\ R\left(x\right)$”，其否定为“存在 $x\in D$，$R\left(x\right)$ 不成立”．
+
+$R\left(x\right)$ 是存在量词命题，它不成立等价于“$\forall y\in E$，$P\left(x,y\right)$ 不成立”，由此得\mbox{结论~\ref{c4:neg}（1）}．
+
+含三个以上量词时，逐层重复这一推理．
+\end{derivation}
+
+\begin{explanation}
+判断多重量词命题为假，等价于证明它的否定为真．
+
+否定式外层的“$\exists$”须给出一个具体对象，如取定 $M=1$．
+
+否定式外层的“$\forall$”须对任意给定的对象，构造内层“$\exists$”所要求的对象；构造可以依赖已经给定的变量，如 2026上海春考（回忆版）·T16 的 C 中，对给定的 $\left(x_0,y_0\right)$ 取 $x=\left\lvert y_0\right\rvert+1$．
+\end{explanation}
+
+\begin{attention}
+量词后的范围不随否定改变：“$\forall x\in\left(X,+\infty\right)$”否定为“$\exists x\in\left(X,+\infty\right)$”，不改为 $x\leq X$；“$\forall M\in\left(0,+\infty\right)$”否定为“$\exists M\in\left(0,+\infty\right)$”，不改为 $M\leq0$．
+
+“无界”与“存在 $X$，使 $x>X$ 时 $\left\lvert f\left(x\right)\right\rvert$ 都大于 $M$”相差一层量词，二者不能混用．
+\end{attention}
+
+\importance{3}
+% 题源ID：L04-MMS1-E04；类别：原题；精确路径：上海高考数学合集/原卷/2022年普通高等学校招生全国统一考试 上海数学试卷.pdf（第2页）；题号：T16；范围：保留原题与选项，两个结论用编号列出，仅统一符号和排版．
+\begin{example}[2022上海高考·T16][40mm]
+已知在平面直角坐标系中，点集
+$$
+Q=\left\{\left(x,y\right)\mathrel{}\middle|\mathrel{}\left(x-k\right)^2+\left(y-k^2\right)^2=4\left\lvert k\right\rvert,\ k\in\Z\right\} ,
+$$
+有下列两个结论：
+\begin{statements}
+\item 存在直线 $l$，使得集合 $Q$ 中不存在点在 $l$ 上，而存在点在 $l$ 两侧；
+\item 存在直线 $l$，使得集合 $Q$ 中存在无数点在 $l$ 上．
+\end{statements}
+则\choice{$\mathrm B$}
+\begin{choices}(2)
+\task ①成立，②成立
+\task ①成立，②不成立
+\task ①不成立，②成立
+\task ①不成立，②不成立
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c4:neg}（1）（2）}（多重量词命题的否定）；点到直线的距离，比较圆心到直线的距离与半径的增长．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $Q$ 由原点（$k=0$）与圆心 $C_k\left(k,k^2\right)$、半径 $r_k=2\sqrt{\left\lvert k\right\rvert}$ 的圆（$k\neq0$）组成；两个结论都以“存在直线”开头，成立须构造直线，不成立须对一切直线论证．
+\xtry ①：在原点附近作直线，使原点在一侧，其余的圆在另一侧．
+\xstuck 原点到 $C_{\pm1}\left(\pm1,1\right)$ 的距离为 $\sqrt2<2=r_{\pm1}$，原点在这两个圆内，靠近原点的直线都与它们相交．
+\xturn 比较相邻两圆：圆心的纵坐标相差 $2\left\lvert k\right\rvert+1$，半径只按 $\sqrt{\left\lvert k\right\rvert}$ 增长，$\left\lvert k\right\rvert$ 较大时相邻两圆之间有空隙，可在空隙中作水平直线；同一比较说明一条直线只能与有限个圆相交，②应不成立．
+\xpath \map{①：$y=c$ 与圆 $k$ 无公共点\from$\left\lvert c-k^2\right\rvert>2\sqrt{\left\lvert k\right\rvert}$\so{}取 $c\in\left(20,25-2\sqrt5\right)$}
+\map{②的否定：任意直线上只有 $Q$ 的有限个点\from$\left\lvert k\right\rvert$ 较大时 $d\left(C_k,l\right)>r_k$}
+\xcheck $20$、$25-2\sqrt5$ 分别是圆 $k=\pm4$ 的最高点与圆 $k=\pm5$ 的最低点的纵坐标；直线 $y=\frac{81}4$ 的下方有原点，上方有圆 $k=5$ 上的点；②中每个圆与直线至多有两个公共点．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$k=0$ 时方程化为 $x^2+y^2=0$，对应原点 $O$；$k\neq0$ 时对应圆心为 $C_k\left(k,k^2\right)$、半径为 $r_k=2\sqrt{\left\lvert k\right\rvert}$ 的圆，记为圆 $k$．
+
+$Q$ 由原点与这些圆组成．
+\begin{statements}
+\item 圆 $k$（$k\neq0$）上的点的纵坐标取遍 $\left[k^2-2\sqrt{\left\lvert k\right\rvert},k^2+2\sqrt{\left\lvert k\right\rvert}\right]$．
+
+函数 $t^2+2\sqrt t$ 与 $t^2-2\sqrt t$ 在 $\left[1,+\infty\right)$ 上都严格增（$t^2-2\sqrt t$ 的导数 $2t-\dfrac1{\sqrt t}>0$）．
+
+所以 $1\leq\left\lvert k\right\rvert\leq4$ 时 $k^2+2\sqrt{\left\lvert k\right\rvert}\leq16+4=20$；$\left\lvert k\right\rvert\geq5$ 时 $k^2-2\sqrt{\left\lvert k\right\rvert}\geq25-2\sqrt5$．
+
+由 $2\sqrt5<5$ 得 $25-2\sqrt5>20$．
+
+取直线 $l\colon y=\dfrac{81}4$，则 $20<\dfrac{81}4<25-2\sqrt5$，$l$ 与每个圆都没有公共点，也不过原点．
+
+原点在 $l$ 的下方，圆 $5$ 的最高点 $\left(5,25+2\sqrt5\right)$ 在 $l$ 的上方．
+
+所以①成立．
+\item 由\mbox{结论~\ref{c4:neg}（1）}，②不成立等价于：对任意直线 $l$，$Q$ 中只有有限个点在 $l$ 上．
+
+每个圆与 $l$ 至多有两个公共点，故只须证明 $l$ 只与有限个圆有公共点．
+
+圆 $k$ 与 $l$ 有公共点，当且仅当 $C_k$ 到 $l$ 的距离 $d_k\leq r_k$．
+\begin{branches}
+\item[$l$ 的斜率不存在时：]设 $l\colon x=a$，则 $d_k=\left\lvert k-a\right\rvert\geq\left\lvert k\right\rvert-\left\lvert a\right\rvert$．
+
+若 $\left\lvert k\right\rvert>\left(\left\lvert a\right\rvert+2\right)^2$，则 $\sqrt{\left\lvert k\right\rvert}>\left\lvert a\right\rvert+2$，
+$$
+d_k-r_k\geq\sqrt{\left\lvert k\right\rvert}\left(\sqrt{\left\lvert k\right\rvert}-2\right)-\left\lvert a\right\rvert>\sqrt{\left\lvert k\right\rvert}\left\lvert a\right\rvert-\left\lvert a\right\rvert\geq0 .
+$$
+\item[$l$ 的斜率存在时：]设 $l\colon y=mx+b$，记 $w=\sqrt{1+m^2}$，$N=\left\lvert m\right\rvert+2w+\left\lvert b\right\rvert$，则
+$$
+d_k=\frac{\left\lvert k^2-mk-b\right\rvert}w\geq\frac{k^2-\left\lvert m\right\rvert\left\lvert k\right\rvert-\left\lvert b\right\rvert}w .
+$$
+若 $\left\lvert k\right\rvert>N$，则 $\left\lvert k\right\rvert>2$，$k^2>N\left\lvert k\right\rvert\geq\left(\left\lvert m\right\rvert+2w\right)\left\lvert k\right\rvert+\left\lvert b\right\rvert$，又 $\sqrt{\left\lvert k\right\rvert}<\left\lvert k\right\rvert$，故
+$$
+d_k>\frac{2w\left\lvert k\right\rvert}w=2\left\lvert k\right\rvert>2\sqrt{\left\lvert k\right\rvert}=r_k .
+$$
+\end{branches}
+两种情形中，只有有限个 $k$ 可能使 $d_k\leq r_k$，$l$ 上只有 $Q$ 的有限个点．
+
+所以②不成立．
+\end{statements}
+
+\centerfigure{\FigACircleGaps}{圆 $k=\pm4$ 的最高点低于圆 $k=\pm5$ 的最低点，直线 $y=\frac{81}4$ 从两组圆之间穿过}
+
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+①、②都是存在量词命题：①成立，给出一条直线即可；②不成立，须证明其否定“对任意直线，$Q$ 中只有有限个点在其上”，证明中先给定直线，再确定与之有关的界 $N$，$\left\lvert k\right\rvert>N$ 时圆 $k$ 与直线相离．
+
+两个判断都比较圆心到直线的距离与半径：圆心到直线的距离至少按 $\left\lvert k\right\rvert$ 增长（水平直线按 $k^2$ 增长），半径只按 $\sqrt{\left\lvert k\right\rvert}$ 增长．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS1-E05；类别：规范化整理；精确路径：https://gaokao-math.pages.dev/春季高考/2026/2026上海春季.pdf（回忆版；统筹者临时目录副本 dl2026s/sp2026.pdf 第2页，所附答案第9页）；题号：T16；范围：分别写出两个函数的定义域 $D_1$、$D_2$；“若存在 $(x_0,y_0)\in M$，使得任取 $(x,y)\in M$，总有 $y\geq y_0$，则称 $(x_0,y_0)$ 为最低点”改述为“若 $(x_0,y_0)\in M$，且对任意 $(x,y)\in M$，都有 $y\geq y_0$，则称 $(x_0,y_0)$ 为 $M$ 的一个最低点”；选项不变，答案与所附答案 D 一致．
+\begin{example}[2026上海春考（回忆版）·T16][56mm]
+设函数 $y=f\left(x\right)$ 的定义域为 $D_1$，$y=g\left(x\right)$ 的定义域为 $D_2$，记 $A_f=\left\{\left(x,y\right)\mid x\in D_1,\ y\geq f\left(x\right)\right\}$，$A_g=\left\{\left(x,y\right)\mid x\in D_2,\ y\geq g\left(x\right)\right\}$．对于点集 $M$，若 $\left(x_0,y_0\right)\in M$，且对任意 $\left(x,y\right)\in M$，都有 $y\geq y_0$，则称 $\left(x_0,y_0\right)$ 为 $M$ 的一个“最低点”．以下说法中正确的是\choice{$\mathrm D$}
+\begin{choices}(1)
+\task 若 $y=f\left(x\right)$ 和 $y=g\left(x\right)$ 都有最小值，则 $A_f\cap A_g$ 有最低点
+\task 若 $A_f\cap A_g$ 有最低点，则 $y=f\left(x\right)$ 和 $y=g\left(x\right)$ 都有最小值
+\task 若 $y=f\left(x\right)$ 或 $y=g\left(x\right)$ 有最小值，则 $A_f\cup A_g$ 有最低点
+\task 若 $A_f\cup A_g$ 有最低点，则 $y=f\left(x\right)$ 或 $y=g\left(x\right)$ 有最小值
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c4:neg}（1）（3）}（“有最低点”“有最小值”的否定）；举反例判断假命题．
+\end{approach}
+
+\begin{analysis}
+“$M$ 有最低点”即“$\exists\left(x_0,y_0\right)\in M,\ \forall\left(x,y\right)\in M,\ y\geq y_0$”，其否定为“$\forall\left(x_0,y_0\right)\in M,\ \exists\left(x,y\right)\in M,\ y<y_0$”．
+
+A、B、C 为假须各举一个反例，D 须证明．
+\end{analysis}
+
+\begin{solution}
+\begin{labelled}
+\item[A：]取 $f\left(x\right)=x$，$D_1=\left[0,1\right]$；$g\left(x\right)=x$，$D_2=\left[2,3\right]$．
+
+两个函数的最小值分别为 $0$、$2$．
+
+$A_f$ 中点的横坐标属于 $\left[0,1\right]$，$A_g$ 中点的横坐标属于 $\left[2,3\right]$，故 $A_f\cap A_g=\varnothing$，没有最低点．
+
+A 错误．
+\item[B：]取 $f\left(x\right)=x$，$D_1=\left(0,3\right]$；$g\left(x\right)=x$，$D_2=\left[2,3\right]$．
+
+对任意 $x_0\in\left(0,3\right]$，$\dfrac{x_0}2\in\left(0,3\right]$ 且 $f\left(\dfrac{x_0}2\right)<f\left(x_0\right)$，由\mbox{结论~\ref{c4:neg}（3）}，$f\left(x\right)$ 没有最小值．
+
+$A_f\cap A_g=\left\{\left(x,y\right)\mid 2\leq x\leq3,\ y\geq x\right\}$，其中的点满足 $y\geq x\geq2$，且 $\left(2,2\right)$ 属于该集合，故 $\left(2,2\right)$ 是最低点．
+
+B 错误．
+\item[C：]取 $f\left(x\right)=-x^2$，$g\left(x\right)=x^2$，$D_1=D_2=\R$，$g\left(x\right)$ 有最小值 $0$．
+
+任取 $\left(x_0,y_0\right)\in A_f\cup A_g$，令 $x=\left\lvert y_0\right\rvert+1$，则 $\left(x,-x^2\right)\in A_f$，且由 $x\geq1$ 得 $-x^2\leq-x<-\left\lvert y_0\right\rvert\leq y_0$．
+
+由最低点定义的否定，$A_f\cup A_g$ 没有最低点．
+
+C 错误．
+\item[D：]设 $\left(x_0,y_0\right)$ 是 $A_f\cup A_g$ 的最低点，则 $\left(x_0,y_0\right)\in A_f$ 或 $\left(x_0,y_0\right)\in A_g$．
+\end{labelled}
+\begin{branches}
+\item[$\left(x_0,y_0\right)\in A_f$ 时：]$x_0\in D_1$，$y_0\geq f\left(x_0\right)$．
+
+又 $\left(x_0,f\left(x_0\right)\right)\in A_f\subseteq A_f\cup A_g$，由最低点的定义，$f\left(x_0\right)\geq y_0$，故 $f\left(x_0\right)=y_0$．
+
+对任意 $x\in D_1$，$\left(x,f\left(x\right)\right)\in A_f\cup A_g$，故 $f\left(x\right)\geq y_0=f\left(x_0\right)$，$f\left(x_0\right)$ 是 $f\left(x\right)$ 的最小值．
+\item[$\left(x_0,y_0\right)\in A_g$ 时：]交换 $f$、$g$ 的位置，同理可得 $g\left(x_0\right)$ 是 $g\left(x\right)$ 的最小值．
+\end{branches}
+D 正确．
+
+\figurepair{\FigALowestUnion}{C：$A_f\cup A_g=A_f$ 没有最低点}{\FigALowestCap}{B：$A_f\cap A_g$ 的最低点为 $\left(2,2\right)$}
+
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+两个函数的定义域相同时，$A_f\cap A_g=\left\{\left(x,y\right)\mid x\in D,\ y\geq\max\left\{f\left(x\right),g\left(x\right)\right\}\right\}$，A 仍有反例：$D=\left[0,1\right]$，$f\left(x\right)=x$，$g\left(0\right)=1$，$g\left(x\right)=0$（$0<x\leq1$），两个函数的最小值都为 $0$，而 $\max\left\{f\left(x\right),g\left(x\right)\right\}$ 在 $x=0$ 处为 $1$，在 $\left(0,1\right]$ 上为 $x$，没有最小值．
+
+D 的证明中，由 $\left(x_0,f\left(x_0\right)\right)$ 也属于并集得 $y_0=f\left(x_0\right)$，即最低点必在某个函数的图像上．
+\end{remark}
+
+\section{量词的次序}
+
+\begin{conclusion}[量词的次序]\label{c4:order}
+\begin{points}
+\item “$\forall x\in D,\ \exists y\in E,\ P\left(x,y\right)$”为真，当且仅当可对每个 $x\in D$ 指定 $y=\varphi\left(x\right)\in E$，使 $P\left(x,\varphi\left(x\right)\right)$ 对一切 $x\in D$ 成立，$\varphi\left(x\right)$ 可随 $x$ 变化；“$\exists y\in E,\ \forall x\in D,\ P\left(x,y\right)$”为真，当且仅当可取 $\varphi\left(x\right)$ 为常数．
+\item 若“$\exists y\in E,\ \forall x\in D,\ P\left(x,y\right)$”为真，则“$\forall x\in D,\ \exists y\in E,\ P\left(x,y\right)$”为真；反之不成立．
+\item 设 $f\left(x\right)$（$x\in D$）、$g\left(x\right)$（$x\in E$）的值域分别为 $A$、$B$，则“$\forall x_1\in D,\ \exists x_2\in E,\ f\left(x_1\right)=g\left(x_2\right)$”当且仅当 $A\subseteq B$；“$\exists x_1\in D,\ \exists x_2\in E,\ f\left(x_1\right)=g\left(x_2\right)$”当且仅当 $A\cap B\neq\varnothing$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c4:order}（2）}：设 $y_0\in E$ 使 $P\left(x,y_0\right)$ 对一切 $x\in D$ 成立，则对任意 $x\in D$，取 $y=y_0$ 即满足要求．
+
+反向不成立：取 $D=E=\R$，$P\left(x,y\right)\colon y>x$．
+
+对任意 $x$ 取 $y=x+1$，“$\forall x\,\exists y$”为真；对任意 $y$ 取 $x=y$，$y>x$ 不成立，“$\exists y\,\forall x$”为假．
+
+\mbox{结论~\ref{c4:order}（3）}的第一式：对每个 $x_1$，$x_2$ 存在当且仅当 $f\left(x_1\right)\in B$；$x_1$ 取遍 $D$，即 $A\subseteq B$．
+\end{derivation}
+
+\begin{explanation}
+与\mbox{结论~\ref{c4:order}（3）}对应的不等式情形：两个函数的最值都能取到时，“$\forall x_1\in D,\ \exists x_2\in E,\ f\left(x_1\right)\geq g\left(x_2\right)$”当且仅当 $f\left(x\right)$ 的最小值不小于 $g\left(x\right)$ 的最小值；“$\forall x_1\in D,\ \forall x_2\in E,\ f\left(x_1\right)\geq g\left(x_2\right)$”当且仅当 $f\left(x\right)$ 的最小值不小于 $g\left(x\right)$ 的最大值．
+
+条件不能化为值域的关系时（如 2019上海高考·T12），先取最难满足的外层对象（区间端点、趋于无穷远的点），得到参数的必要条件；再将内层对象写成外层变量的表达式，验证充分性．
+
+以外层变量表示的内层对象须属于规定的范围，并满足“异于某点”等全部要求．
+\end{explanation}
+
+\begin{attention}
+证明“$\forall x\,\exists y$”时，$y$ 只能用已给定的 $x$ 及题中的常数表示．
+
+证明“$\exists y\,\forall x$”为假，须对每个 $y$ 找出使 $P\left(x,y\right)$ 不成立的 $x$；只对一个 $y$ 举出反例，不能说明命题为假．
+
+化为值域的包含时，外层变量给出的集合包含于内层变量给出的值域，方向不能颠倒：2021上海高考·T15 中，$x_1$ 给出 $\left[-1,-\frac12\right]$，须 $\left[-1,-\frac12\right]\subseteq V$．
+
+最值取不到时，改用上确界、下确界比较，等号能否成立须单独判断．
+\end{attention}
+
+\importance{3}
+% 题源ID：L04-MMS1-E06；类别：规范化整理；精确路径：上海高考数学合集/原卷/2021年普通高等学校招生全国统一考试 上海数学试卷.pdf（第2页）；题号：T15；范围：本地 PDF 题面中的等式印作“f(x_1)+f(x_2+θ)=3”，此时 x_1=π/2 须 sin(x_2+θ)=-4/3，四个选项都不满足，与原卷答案 D 不符；按通行题面恢复系数 2，作“f(x_1)+2f(x_2+θ)=3”（答案 D 经独立验算）；其余不变．
+\begin{example}[2021上海高考·T15][40mm]
+已知函数 $f\left(x\right)=3\sin x+2$，常数 $\theta\in\R$．若对任意的 $x_1\in\left[0,\dfrac\pi2\right]$，都存在 $x_2\in\left[0,\dfrac\pi2\right]$，使得 $f\left(x_1\right)+2f\left(x_2+\theta\right)=3$ 成立，则 $\theta$ 的值可以是\choice{$\mathrm D$}
+\begin{choices}(4)
+\task $\dfrac{3\pi}5$
+\task $\dfrac{4\pi}5$
+\task $\dfrac{6\pi}5$
+\task $\dfrac{7\pi}5$
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c4:order}（1）（2）}（量词的次序：内层的 $x_2$ 随外层的 $x_1$ 选取），化为值域的包含；正弦函数的单调性．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：“对任意 $x_1$，都存在 $x_2$”，$x_2$ 可以随 $x_1$ 选取}{固定 $x_1$，只须所需的 $\sin\left(x_2+\theta\right)$ 属于其值域；$x_1$ 取遍 $\left[0,\frac\pi2\right]$，条件化为两个值域的包含．}
+
+\map{\goal{要求 $\sin u$ 在 $\left[\theta,\theta+\frac\pi2\right]$ 上取遍 $\left[-1,-\frac12\right]$}\from\paths{\ok{逐项求值域}（按 $u=\frac{3\pi}2$ 分段单调）\\[2pt]\no{对每个 $x_1$ 求 $x_2$}{$x_1$ 有无穷多个}}}
+\end{thinkmap}
+
+\begin{solution}
+等式化为
+$$
+\sin\left(x_2+\theta\right)=-\frac{1+\sin x_1}2 .
+$$
+$x_1$ 取遍 $\left[0,\dfrac\pi2\right]$ 时，$\sin x_1$ 取遍 $\left[0,1\right]$，右边取遍 $\left[-1,-\dfrac12\right]$．
+
+记 $u=x_2+\theta$，$x_2$ 取遍 $\left[0,\dfrac\pi2\right]$ 时 $u$ 取遍 $I=\left[\theta,\theta+\dfrac\pi2\right]$，记 $\sin u$（$u\in I$）的值域为 $V$．
+
+由\mbox{结论~\ref{c4:order}（1）}，对不同的 $x_1$ 可以取不同的 $x_2$，故题设成立当且仅当 $\left[-1,-\dfrac12\right]\subseteq V$．
+\begin{labelled}
+\item[A：]$I=\left[\dfrac{3\pi}5,\dfrac{11\pi}{10}\right]\subseteq\left[\dfrac\pi2,\dfrac{3\pi}2\right]$，$\sin u$ 在 $I$ 上严格减，最小值 $\sin\dfrac{11\pi}{10}=-\sin\dfrac\pi{10}>-1$，$-1\notin V$．
+\item[B：]$I=\left[\dfrac{4\pi}5,\dfrac{13\pi}{10}\right]\subseteq\left[\dfrac\pi2,\dfrac{3\pi}2\right]$，最小值 $\sin\dfrac{13\pi}{10}=-\sin\dfrac{3\pi}{10}>-1$，$-1\notin V$．
+\item[C：]$I=\left[\dfrac{6\pi}5,\dfrac{17\pi}{10}\right]$，$\sin u$ 在 $\left[\dfrac{6\pi}5,\dfrac{3\pi}2\right]$ 上严格减，在 $\left[\dfrac{3\pi}2,\dfrac{17\pi}{10}\right]$ 上严格增，最大值为端点值中的较大者 $\sin\dfrac{6\pi}5=-\sin\dfrac\pi5<-\sin\dfrac\pi6=-\dfrac12$，$-\dfrac12\notin V$．
+\item[D：]$I=\left[\dfrac{7\pi}5,\dfrac{19\pi}{10}\right]$，$\sin u$ 在 $\left[\dfrac{7\pi}5,\dfrac{3\pi}2\right]$ 上严格减，在 $\left[\dfrac{3\pi}2,\dfrac{19\pi}{10}\right]$ 上严格增，$V=\left[-1,\sin\dfrac{19\pi}{10}\right]=\left[-1,-\sin\dfrac\pi{10}\right]$．
+
+由 $\sin\dfrac\pi{10}<\sin\dfrac\pi6=\dfrac12$ 得 $-\sin\dfrac\pi{10}>-\dfrac12$，故 $\left[-1,-\dfrac12\right]\subseteq V$．
+\end{labelled}
+
+\centerfigure{\FigASinArc}{D 的弧经过 $\frac{3\pi}2$ 并越过直线 $y=-\frac12$；C 的弧（内圈）全在该直线下方}
+
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+“对任意 $x_1$，都存在 $x_2$”中 $x_2$ 随 $x_1$ 选取：$x_1=0$ 时须 $\sin u=-\dfrac12$，$x_1=\dfrac\pi2$ 时须 $\sin u=-1$，条件化为值域的包含．
+
+交换量词的次序，“存在 $x_2$，对任意 $x_1$，等式成立”要求 $-\dfrac{1+\sin x_1}2$ 对一切 $x_1\in\left[0,\dfrac\pi2\right]$ 取同一个值，不可能成立；由\mbox{结论~\ref{c4:order}（2）}，交换次序后的命题强于原题设．
+
+一般地，在 $\left[0,2\pi\right)$ 中，$\theta$ 满足题设当且仅当 $\left[\theta,\theta+\dfrac\pi2\right]$ 含 $\dfrac{3\pi}2$，且有一个端点的正弦值不小于 $-\dfrac12$，即 $\theta\in\left[\pi,\dfrac{7\pi}6\right]\cup\left[\dfrac{4\pi}3,\dfrac{3\pi}2\right]$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L04-MMS1-E07；类别：规范化整理；精确路径：上海高考数学合集/原卷/2019年上海高考数学试卷 .pdf（第2页）；题号：T12；范围：“f(x) 与 x 轴交点为 A”改述为“y=f(x) 的图像与 x 轴的交点为 A”；“（P、Q 异于 A）”并入“异于 A 的任意一点 P”“异于 A 的另一点 Q”；答案 $\sqrt2$ 不变．
+\begin{example}[2019上海高考·T12][45mm]
+已知 $f\left(x\right)=\left\lvert\dfrac2{x-1}-a\right\rvert$（$x>1$，$a>0$），$y=f\left(x\right)$ 的图像与 $x$ 轴的交点为 $A$．若对于 $y=f\left(x\right)$ 的图像上异于 $A$ 的任意一点 $P$，在该图像上总存在异于 $A$ 的另一点 $Q$，满足 $AP\perp AQ$，且 $\left\lvert AP\right\rvert=\left\lvert AQ\right\rvert$，则 $a=$\blank{$\sqrt2$}．
+\end{example}
+
+\begin{approach}
+先必要后充分（秋季第十六课结论（必要性探路））；以旋转表示 $Q$，取趋于无穷远的 $P$ 得必要条件．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件为“对任意 $P$，存在 $Q$”，所求为参数 $a$；$Q$ 由 $P$ 绕 $A$ 旋转 $90^\circ$ 得到，只有逆时针、顺时针两种可能．
+\xtry 设 $P\left(x_0,f\left(x_0\right)\right)$，写出旋转后 $Q$ 的坐标，代入 $y=f\left(x\right)$ 求 $a$．
+\xstuck 代入后得到含 $x_0$ 与 $a$ 的分式方程，且须按 $P$、$Q$ 所在的支分类；要求对一切 $x_0$ 有解，由此解不出 $a$．
+\xturn 先必要后充分：取最难找到 $Q$ 的 $P$，即趋于两条渐近线的点，得到 $a$ 的必要条件，再验证．
+\xpath 记 $\overrightarrow{AP}=\left(u,v\right)$．\map{\need{右支上的 $P$：$\overrightarrow{AQ}=\left(-v,u\right)$，须 $v<\frac2a$ 对 $v\in\left(0,a\right)$ 成立\so$a\leq\sqrt2$\\[2pt]左支上的 $P$：$\overrightarrow{AQ}=\left(v,-u\right)$，须 $-u<a$ 对 $u\in\left(-\frac2a,0\right)$ 成立\so$a\geq\sqrt2$}\so$a=\sqrt2$}
+\xcheck 充分性：$a=\sqrt2$ 时旋转 $90^\circ$ 将右支变为左支、左支变为右支，每个 $P$ 都有对应的 $Q$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由 $\dfrac2{x-1}-a=0$ 得 $x=1+\dfrac2a$．
+
+记 $c=1+\dfrac2a$，则 $A\left(c,0\right)$．
+
+$1<x\leq c$ 时 $f\left(x\right)=\dfrac2{x-1}-a$，在 $\left(1,c\right]$ 上严格减，值域为 $\left[0,+\infty\right)$；$x>c$ 时 $f\left(x\right)=a-\dfrac2{x-1}$，在 $\left(c,+\infty\right)$ 上严格增，值域为 $\left(0,a\right)$．
+
+分别称这两部分为左支、右支．
+
+图像上异于 $A$ 的点的纵坐标都大于 $0$．
+
+设 $\overrightarrow{AP}=\left(u,v\right)$，$v>0$．
+
+$AP\perp AQ$ 且 $\left\lvert AP\right\rvert=\left\lvert AQ\right\rvert$，当且仅当 $\overrightarrow{AQ}=\left(-v,u\right)$ 或 $\overrightarrow{AQ}=\left(v,-u\right)$．
+\begin{steps}
+\item $P$ 在右支上．
+
+此时 $u>0$．
+
+若 $\overrightarrow{AQ}=\left(v,-u\right)$，则 $Q$ 的纵坐标 $-u<0$，$Q$ 不在图像上；故 $\overrightarrow{AQ}=\left(-v,u\right)$，$Q\left(c-v,u\right)$．
+
+$Q$ 在图像上，须 $c-v>1$，即 $v<\dfrac2a$．
+
+$P$ 取遍右支时，$v=f\left(x\right)$ 取遍 $\left(0,a\right)$．
+
+若 $a>\dfrac2a$，取右支上纵坐标 $v\in\left[\dfrac2a,a\right)$ 的点 $P$，则符合要求的 $Q$ 不存在．
+
+故 $a\leq\dfrac2a$，即 $a\leq\sqrt2$．
+\item $P$ 在左支上．
+
+此时 $-\dfrac2a<u<0$．
+
+若 $\overrightarrow{AQ}=\left(-v,u\right)$，则 $Q$ 的纵坐标 $u<0$，不符合；故 $\overrightarrow{AQ}=\left(v,-u\right)$，$Q\left(c+v,-u\right)$ 的横坐标大于 $c$，须在右支上，即 $-u<a$．
+
+$P$ 取遍左支上异于 $A$ 的点时，$u=x-c$ 取遍 $\left(-\dfrac2a,0\right)$．
+
+若 $a<\dfrac2a$，取 $u\in\left(-\dfrac2a,-a\right]$ 的点 $P$，则 $-u\geq a$，符合要求的 $Q$ 不存在．
+
+故 $a\geq\dfrac2a$，即 $a\geq\sqrt2$．
+\item 验证 $a=\sqrt2$ 满足条件．
+
+此时 $c=1+\sqrt2$，左支为 $\left(x-1\right)\left(y+\sqrt2\right)=2$（$1<x<c$），右支为 $\left(x-1\right)\left(\sqrt2-y\right)=2$（$x>c$）．
+
+以 $\overrightarrow{AP}=\left(u,v\right)$ 表示，
+$$
+\text{左支：}\left(u+\sqrt2\right)\left(v+\sqrt2\right)=2,\ -\sqrt2<u<0;\qquad\text{右支：}\left(u+\sqrt2\right)\left(\sqrt2-v\right)=2,\ u>0 .
+$$
+\begin{branches}
+\item[$P$ 在右支上时：]令 $\overrightarrow{AQ}=\left(-v,u\right)$．
+
+由 $0<v<\sqrt2$ 得 $-\sqrt2<-v<0$，且 $\left(-v+\sqrt2\right)\left(u+\sqrt2\right)=2$，$Q$ 在左支上．
+\item[$P$ 在左支上时：]令 $\overrightarrow{AQ}=\left(v,-u\right)$．
+
+由 $v>0$ 及 $\left(v+\sqrt2\right)\left(\sqrt2-\left(-u\right)\right)=\left(v+\sqrt2\right)\left(u+\sqrt2\right)=2$，$Q$ 在右支上．
+\end{branches}
+\end{steps}
+
+\centerfigure{\FigARotateGraph}{$a=\sqrt2$：右支绕 $A$ 逆时针旋转 $90^\circ$ 得到左支，渐近线 $y=\sqrt2$ 旋转为 $x=1$}
+
+\result{所以 $a=\sqrt2$．}
+\end{solution}
+
+\begin{remark}
+两个必要条件来自趋于无穷远的点：右支上的点趋于渐近线 $y=a$，旋转后的点趋于直线 $x=c-a$，须 $c-a\geq1$；左支上的点趋于渐近线 $x=1$，旋转后的点趋于直线 $y=c-1$，须 $c-1\leq a$．
+
+$a=\sqrt2$ 时两条渐近线在旋转下互换，图像的两支也互换．
+
+否定“对任意 $P$，存在 $Q$”，举出一个找不到 $Q$ 的点 $P$ 即可．
+\end{remark}
+
+\section{存在与唯一：值域的包含与单调性}
+
+“存在唯一的 $x\in D$，使 $P\left(x\right)$ 成立”包含两个命题：\term{存在性}，即 $\exists x\in D,\ P\left(x\right)$；\term{唯一性}，即对任意 $x_1,x_2\in D$，若 $P\left(x_1\right)$ 与 $P\left(x_2\right)$ 都成立，则 $x_1=x_2$．
+
+\begin{conclusion}[存在唯一]\label{c4:unique}
+\begin{points}
+\item “存在唯一的 $x\in D$，使 $P\left(x\right)$ 成立”的否定为：不存在 $x\in D$ 使 $P\left(x\right)$ 成立，或存在 $x_1,x_2\in D$，$x_1\neq x_2$，使 $P\left(x_1\right)$ 与 $P\left(x_2\right)$ 都成立．
+\item 设函数 $u\left(s\right)$ 在区间 $I$ 上严格单调，值域为 $u\left(I\right)$．对实数 $c$，方程 $u\left(s\right)=c$ 在 $I$ 上有唯一解当且仅当 $c\in u\left(I\right)$；$c\notin u\left(I\right)$ 时无解．
+\item 设 $u\left(s\right)$ 如（2），函数 $v\left(t\right)$（$t\in J$）的值域为 $v\left(J\right)$，则“对任意 $t\in J$，存在唯一的 $s\in I$，使 $u\left(s\right)=v\left(t\right)$”当且仅当 $v\left(J\right)\subseteq u\left(I\right)$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c4:unique}（2）}：$c\in u\left(I\right)$ 即存在 $s\in I$ 使 $u\left(s\right)=c$；若 $s_1<s_2$，由严格单调性，$u\left(s_1\right)\neq u\left(s_2\right)$，故解唯一．
+
+\mbox{结论~\ref{c4:unique}（3）}：固定 $t$，以 $c=v\left(t\right)$ 应用（2）；条件对每个 $t\in J$ 成立，当且仅当每个 $v\left(t\right)$ 属于 $u\left(I\right)$．
+\end{derivation}
+
+\begin{explanation}
+证明唯一性的方法：
+\begin{points}
+\item 设 $x_1$、$x_2$ 都满足条件，推出 $x_1=x_2$；
+\item 函数严格单调时，由\mbox{结论~\ref{c4:unique}（2）}得唯一性；
+\item 证明满足条件的对象必须具有某一确定的特征（如直线必过某个定点），由此确定对象，再验证它满足条件．
+\end{points}
+
+证明存在性：给出具体对象，或说明所需的值属于值域．
+
+几何对象（如过定点的直线）由参数表示时，先确认参数与对象一一对应，再由\mbox{结论~\ref{c4:unique}（2）（3）}计数．
+\end{explanation}
+
+\begin{attention}
+说明“不唯一”须举出两个不同的对象．
+
+参数范围的端点由值域的端点决定，须判断值域的端点能否取到：2026上海高考（回忆版）·T20（3）中 $\left\lvert PQ\right\rvert$ 的最小值 $2$ 与 $\left\lvert MN\right\rvert$ 的最小值 $\frac{18}7$ 都能取到，$\lambda=\frac97$ 符合要求；若 $\left\lvert MN\right\rvert$ 的取值范围为 $\left(\frac{18}7,+\infty\right)$，则须 $\lambda>\frac97$．
+
+参数与对象不一一对应时，如用斜率表示过定点的直线而遗漏斜率不存在的直线，所得的个数会出错．
+\end{attention}
+
+\importance{2}
+% 题源ID：L04-MMS1-E08；类别：规范化整理；精确路径：上海高考数学合集/原卷/2017年上海高考数学试卷.pdf（第2页）；题号：T12；范围：原卷文字中标记点的符号在 PDF 中显示为“#”，题图中为实心三角形，统一写作“$\blacktriangle$”；题图按原图的格点位置重绘；“设集合”前的逗号改为句号；其余不变．
+\begin{example}[2017上海高考·T12][40mm][\FigAGridCentroid]
+如图，用 $35$ 个单位正方形拼成一个矩形，点 $P_1$、$P_2$、$P_3$、$P_4$ 以及四个标记为“$\blacktriangle$”的点在正方形的顶点处．设集合 $\Omega=\left\{P_1,P_2,P_3,P_4\right\}$，点 $P\in\Omega$，过 $P$ 作直线 $l_P$，使得不在 $l_P$ 上的“$\blacktriangle$”的点分布在 $l_P$ 的两侧．用 $D_1\left(l_P\right)$ 和 $D_2\left(l_P\right)$ 分别表示 $l_P$ 一侧和另一侧的“$\blacktriangle$”的点到 $l_P$ 的距离之和．若过 $P$ 的直线 $l_P$ 中有且仅有一条满足 $D_1\left(l_P\right)=D_2\left(l_P\right)$，则 $\Omega$ 中所有这样的 $P$ 为\blank{$P_1$、$P_3$、$P_4$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c4:unique}（1）}（存在唯一及其否定）；带符号的距离，四点的重心．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 对每个 $P$，判断满足 $D_1=D_2$ 的直线 $l_P$ 是否存在且唯一；过 $P$ 的直线由方向确定，有无穷多条．
+\xtry 对 $P_1$ 试画几条过 $P_1$ 的直线，分别计算四个点到直线的距离．
+\xstuck 距离随直线的方向变化，哪些点在哪一侧也随之改变；试算几条直线，既不能说明存在，更不能说明只有一条．
+\xturn 一侧的距离取正号，另一侧取负号：$D_1=D_2$ 即四个带符号距离之和为 $0$；带符号距离是点的坐标的一次式，四个之和等于重心 $G$ 的带符号距离的 $4$ 倍．
+\xpath \map{$D_1\left(l_P\right)=D_2\left(l_P\right)$\so$G\in l_P$\so\casesplit{$P$ 与 $G$ 是否重合}{\when{$P\neq G$}{满足条件的直线只有 $PG$}\\\when{$P=G$}{过 $G$ 的每条直线都满足}}}
+\xcheck $G\left(3,2\right)$ 与 $P_2$ 重合；四个“$\blacktriangle$”的点不共线，过 $G$ 的直线的带符号距离之和为 $0$ 且不全为 $0$，两侧都有点，符合 $l_P$ 的要求．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+以矩形的左下顶点为原点、单位正方形的边长为单位长度建立平面直角坐标系，则 $P_1\left(0,4\right)$，$P_2\left(3,2\right)$，$P_3\left(4,2\right)$，$P_4\left(6,5\right)$，四个“$\blacktriangle$”的点为 $A_1\left(0,3\right)$，$A_2\left(4,4\right)$，$A_3\left(1,0\right)$，$A_4\left(7,1\right)$．
+
+四点的重心为
+$$
+G\left(\frac{0+4+1+7}4,\frac{3+4+0+1}4\right)=G\left(3,2\right) ,
+$$
+与 $P_2$ 重合．
+\begin{steps}
+\item 将条件化为直线过 $G$．
+
+设过 $P$ 的直线 $l$ 的一个单位法向量为 $\vec n$，记 $s_i=\vec n\cdot\overrightarrow{PA_i}$（$i=1,2,3,4$），则 $\left\lvert s_i\right\rvert$ 为 $A_i$ 到 $l$ 的距离，$s_i$ 的正负表示 $A_i$ 在 $l$ 的哪一侧，$s_i=0$ 表示 $A_i$ 在 $l$ 上．
+
+四点不共线，$s_1$、$s_2$、$s_3$、$s_4$ 不全为 $0$．
+
+若 $s_1+s_2+s_3+s_4=0$，则 $s_i$ 中有正有负，$l$ 符合 $l_P$ 的要求，且 $D_1\left(l\right)=D_2\left(l\right)$；反之，若 $l$ 是满足 $D_1\left(l\right)=D_2\left(l\right)$ 的 $l_P$，则 $s_1+s_2+s_3+s_4=\pm\left(D_1\left(l\right)-D_2\left(l\right)\right)=0$．
+
+而
+$$
+s_1+s_2+s_3+s_4=\vec n\cdot\left(\overrightarrow{PA_1}+\overrightarrow{PA_2}+\overrightarrow{PA_3}+\overrightarrow{PA_4}\right)=4\vec n\cdot\overrightarrow{PG} ,
+$$
+所以过 $P$ 的直线 $l$ 满足要求，当且仅当 $\vec n\perp\overrightarrow{PG}$ 或 $\overrightarrow{PG}=\vec0$．
+\item 按 $P$ 与 $G$ 是否重合计数．
+\begin{branches}
+\item[$P\neq G$ 时：]$\vec n\perp\overrightarrow{PG}$ 即 $l$ 过 $G$，满足要求的直线只有直线 $PG$ 一条．
+\item[$P=G$ 时：]$\overrightarrow{PG}=\vec0$，过 $G$ 的每条直线都满足要求，满足要求的直线有无穷多条．
+\end{branches}
+\end{steps}
+$P_1$、$P_3$、$P_4$ 与 $G$ 不重合，$P_2=G$．
+
+\result{所以 $\Omega$ 中所有这样的 $P$ 为 $P_1$、$P_3$、$P_4$．}
+\end{solution}
+
+\begin{remark}
+“有且仅有一条”包含存在与唯一：$P\neq G$ 时直线 $PG$ 给出存在性，“满足要求的直线必过 $G$”给出唯一性；$P=G$ 时由\mbox{结论~\ref{c4:unique}（1）}，举出两条满足要求的直线即可说明不唯一．
+
+带符号的距离之和为 $0$ 的直线必过重心，这一结论对任意有限个不全共线的点成立．
+\end{remark}
+
+\importance{3}
+% 题源ID：L04-MMS1-E09；类别：规范化整理；精确路径：https://gaokao-math.pages.dev/普通高考/2026/2026上海.pdf（回忆版；统筹者临时目录副本 dl2026/sh2026.pdf 第3页）；题号：T20（3）；范围：取原第（3）问，保留其所需条件（双曲线 Γ 与右焦点 F_2），删去第（1）（2）问；曲线 Ω 的分段条件改用文字叙述；“是否存在……？若存在……；若不存在，请说明理由”改述为“判断是否存在……；若存在……；若不存在，说明理由”（题干不用问号）；答案经独立验算．
+\begin{example}[2026上海高考（回忆版）·T20（3）][90mm][\FigAOmega]
+已知双曲线 $\Gamma\colon x^2-y^2=1$ 的右焦点为 $F_2$，曲线 $\Omega$ 由 $\Gamma$ 上满足“$x<0$ 且 $y\leq-1$”或“$x>0$ 且 $y\geq-1$”的点组成．过点 $F_2$ 的直线 $l$ 交 $\Omega$ 于 $P$、$Q$ 两点（分别位于第一、第四象限），过点 $F_2$ 的直线 $m$ 交 $\Omega$ 于 $M$、$N$ 两点（分别位于第三、第四象限）．判断是否存在正数 $\lambda$，使得对于任意的 $l$，都存在唯一的 $m$，满足 $\left\lvert MN\right\rvert=\lambda\left\lvert PQ\right\rvert$；若存在，求出所有的 $\lambda$；若不存在，说明理由．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c4:unique}（2）（3）}（严格单调与值域的包含）；设直线方程 $x=\sqrt2+ty$，韦达定理、弦长公式与根的分布．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件为“对任意 $l$，存在唯一的 $m$”，含两条直线与参数 $\lambda$；四个交点的象限与 $\Omega$ 的分段条件限制两条直线的位置．
+\xtry 对给定的 $l$ 求出 $\left\lvert PQ\right\rvert$，再由 $\left\lvert MN\right\rvert=\lambda\left\lvert PQ\right\rvert$ 解出直线 $m$．
+\xstuck 两条直线各含一个参数，$\left\lvert MN\right\rvert$ 是 $m$ 的参数的分式，还须逐一检验交点的象限与 $\Omega$ 的限制，逐条求解不可行．
+\xturn 由\mbox{结论~\ref{c4:unique}（2）（3）}：若 $\left\lvert MN\right\rvert$ 关于 $m$ 的参数严格单调，“存在唯一的 $m$”即 $\lambda\left\lvert PQ\right\rvert$ 属于 $\left\lvert MN\right\rvert$ 的值域；只须分别求两条弦长的取值范围．
+\xpath \map{设 $x=\sqrt2+ty$\so\need{$l$：$t\in\left[0,1\right)$，$\left\lvert PQ\right\rvert$ 取遍 $\left[2,+\infty\right)$\\[2pt]$m$：$t\in\left(1,2\sqrt2\right]$，$\left\lvert MN\right\rvert$ 严格减，取遍 $\left[\frac{18}7,+\infty\right)$}\so$2\lambda\geq\frac{18}7$}
+\xcheck 设 $x=\sqrt2+ty$ 包含斜率不存在的直线（$t=0$），它不能表示的 $x$ 轴不符合象限要求；$\left\lvert PQ\right\rvert=2$ 与 $\left\lvert MN\right\rvert=\frac{18}7$ 都取得到，$\lambda=\frac97$ 符合要求．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$F_2\left(\sqrt2,0\right)$．
+
+过 $F_2$ 且与 $x$ 轴重合的直线交 $\Gamma$ 于 $\left(\pm1,0\right)$，不符合象限要求，故 $l$、$m$ 都可设为 $x=\sqrt2+ty$（$t\in\R$），不同的 $t$ 对应不同的直线．
+
+代入 $x^2-y^2=1$，交点的纵坐标是方程 $h\left(y\right)=0$ 的根，其中
+$$
+h\left(y\right)=\left(t^2-1\right)y^2+2\sqrt2ty+1 .
+$$
+
+$t^2=1$ 时方程 $h\left(y\right)=0$ 至多有一个根，不符合．
+
+$t^2\neq1$ 时判别式 $\Delta=8t^2-4\left(t^2-1\right)=4\left(t^2+1\right)>0$，由韦达定理，两根 $y_1$、$y_2$ 满足 $y_1+y_2=-\dfrac{2\sqrt2t}{t^2-1}$，$y_1y_2=\dfrac1{t^2-1}$．
+
+由弦长公式，两交点间的距离为
+$$
+\sqrt{1+t^2}\,\left\lvert y_1-y_2\right\rvert=\sqrt{1+t^2}\cdot\frac{2\sqrt{t^2+1}}{\left\lvert t^2-1\right\rvert}=\frac{2\left(1+t^2\right)}{\left\lvert t^2-1\right\rvert} .
+$$
+两交点的横坐标满足
+$$
+x_1x_2=2+\sqrt2t\left(y_1+y_2\right)+t^2y_1y_2=\frac{t^2+2}{1-t^2},\qquad x_1+x_2=2\sqrt2+t\left(y_1+y_2\right)=\frac{2\sqrt2}{1-t^2} .
+$$
+\begin{steps}
+\item 直线 $l$．
+
+$P$、$Q$ 分别在第一、第四象限，$y_1y_2<0$，故 $t^2<1$．
+
+此时 $x_1x_2>0$，$x_1+x_2>0$，两交点都在右支上，纵坐标为正者为 $P$，为负者为 $Q$．
+
+$P$ 满足 $y\geq-1$．
+
+$h\left(y\right)$ 的图像开口向下，$h\left(0\right)=1>0$，$y_Q<0<y_P$，故 $y_Q\geq-1$ 当且仅当 $h\left(-1\right)\leq0$，即 $t^2-2\sqrt2t\leq0$，$0\leq t\leq2\sqrt2$．
+
+结合 $t^2<1$，得 $t\in\left[0,1\right)$．
+
+所以 $\left\lvert PQ\right\rvert=\dfrac{2\left(1+t^2\right)}{1-t^2}=\dfrac4{1-t^2}-2$，在 $\left[0,1\right)$ 上连续且严格增，$t=0$ 时为 $2$，$t\to1^-$ 时趋于 $+\infty$，故 $\left\lvert PQ\right\rvert$ 的取值范围为 $\left[2,+\infty\right)$．
+\item 直线 $m$．
+
+$M$、$N$ 都在 $x$ 轴下方，$y_1y_2>0$ 且 $y_1+y_2<0$，故 $t^2>1$ 且 $t>0$，即 $t>1$．
+
+此时 $x_1x_2<0$，两交点分别在左、右两支上；$x=\sqrt2+ty$ 随 $y$ 的增大而增大，纵坐标较小的交点在左支上，为 $M$，另一个为 $N$．
+
+$M$、$N$ 属于 $\Omega$ 当且仅当 $y_M\leq-1\leq y_N$．
+
+$h\left(y\right)$ 的图像开口向上，这一条件当且仅当 $h\left(-1\right)\leq0$，即 $0\leq t\leq2\sqrt2$．
+
+结合 $t>1$，得 $t\in\left(1,2\sqrt2\right]$．
+
+所以 $\left\lvert MN\right\rvert=\dfrac{2\left(1+t^2\right)}{t^2-1}=2+\dfrac4{t^2-1}$，在 $\left(1,2\sqrt2\right]$ 上连续且严格减，$t=2\sqrt2$ 时为 $\dfrac{18}7$，$t\to1^+$ 时趋于 $+\infty$，故 $\left\lvert MN\right\rvert$ 的取值范围为 $\left[\dfrac{18}7,+\infty\right)$，且每个值只对应一个 $t$，即只对应一条直线 $m$．
+\item 化为值域的包含．
+
+对给定的 $l$，记 $d=\left\lvert PQ\right\rvert$．
+
+由第二步及\mbox{结论~\ref{c4:unique}（2）}，满足 $\left\lvert MN\right\rvert=\lambda d$ 的直线 $m$ 存在且唯一，当且仅当 $\lambda d\geq\dfrac{18}7$；不满足时 $m$ 不存在．
+
+由\mbox{结论~\ref{c4:unique}（3）}，条件对任意 $l$ 成立，当且仅当 $\lambda d\geq\dfrac{18}7$ 对一切 $d\in\left[2,+\infty\right)$ 成立，即 $2\lambda\geq\dfrac{18}7$，$\lambda\geq\dfrac97$．
+\end{steps}
+
+\result{所以存在满足条件的正数 $\lambda$，$\lambda$ 的取值范围是 $\left[\dfrac97,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+边界情形：$t=0$ 时 $l$ 为直线 $x=\sqrt2$，$\left\lvert PQ\right\rvert$ 取最小值 $2$（通径）；$t=2\sqrt2$ 时 $m$ 过 $M\left(-\sqrt2,-1\right)$ 与 $N\left(\dfrac{5\sqrt2}7,-\dfrac17\right)$，$\left\lvert MN\right\rvert$ 取最小值 $\dfrac{18}7$．
+
+唯一性由 $\left\lvert MN\right\rvert$ 关于 $t$ 严格单调及 $t$ 与 $m$ 一一对应得到，限制 $\lambda$ 的是存在性，在 $\left\lvert PQ\right\rvert=2$ 处取等．
+
+弦长也可由焦半径公式求出：$\left\lvert PQ\right\rvert=\sqrt2\left(x_P+x_Q\right)-2$，$\left\lvert MN\right\rvert=2-\sqrt2\left(x_M+x_N\right)$．
+\end{remark}
+
+\section{新定义中的量词结构}
+
+新定义题先将定义写成量词命题，写明被定义的对象、各变量的范围、量词的次序与判定关系．
+
+\begin{conclusion}[新定义的量词结构]\label{c4:def}
+\begin{points}
+\item 判断对象满足“$\forall\cdots\exists\cdots$”型定义：对任意给定的外层对象，构造内层对象并验证；判断不满足：举出一个外层对象，证明符合要求的内层对象不存在．
+\item 由定义推出性质：取特殊的外层对象（如下标最小的几项、特定的区间），由内层对象的范围得到具体的等式或不等式．
+\item “对任意不同的 $a$、$b$，$A\left(a,b\right)$ 或 $B\left(a,b\right)$”的否定为“存在不同的 $a$、$b$，$A\left(a,b\right)$ 与 $B\left(a,b\right)$ 都不成立”．
+\item \term{抽屉原理}：将多于 $N$ 个元素放入 $N$ 个集合，至少有一个集合含有两个或两个以上的元素．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c4:def}（3）}由\mbox{结论~\ref{c4:neg}（1）（2）}得到：“$\forall$”改为“$\exists$”，“或”的否定为“且”．
+
+抽屉原理（\mbox{结论~\ref{c4:def}（4）}）：若每个集合至多含一个元素，则元素总数不超过 $N$，矛盾．
+\end{derivation}
+
+\begin{explanation}
+定义中的“或”对两个变量对称（交换 $a$、$b$ 后两个不等式互换）时，可以只讨论 $a>b$ 的情形；若此时其中一个式子总大于另一个，“或”化为较大的式子成立．
+
+有界函数的无穷多个函数值不能两两相距大于定长 $\delta$：设函数值都属于 $\left[-M,M\right]$，将 $\left[-M,M\right]$ 等分为 $N$ 个长度不超过 $\delta$ 的区间，取 $N+1$ 个函数值，由抽屉原理，其中两个属于同一个小区间．
+
+数列的新定义中，“存在”的项的下标范围（如 $k>l$）与数列的单调性结合，可将候选项限制为有限个．
+\end{explanation}
+
+\begin{attention}
+定义中变量的范围（$a\neq b$、$i>j$、$n\geq3$、$k>l$ 等）是定义的一部分，须逐一检验．
+
+否定“存在区间 $\left(m,n\right)$，使对其中一切 $x$……”时，$m$、$n$ 的范围（$m<n$）不变，得到的是“对每个区间 $\left(m,n\right)$，存在 $x$……”．
+\end{attention}
+
+\importance{3}
+% 题源ID：L04-MMS1-E10；类别：规范化整理；精确路径：FirstRoundReview/素材/2024二模/15-2024杨浦二模.pdf（第4页，答案第8—9页）；题号：T21；范围：原卷 PDF 中第（3）问结论“$f(x)+g(x)\geq-\frac1{2024}$”的不等号字形缺失，据原卷答案（反设为“$f(x)+g(x)<-\frac1{2024}$”）补写；“求证”改为“证明”；其余不变，答案与原卷答案 $[-1,+\infty)$ 一致．
+\begin{example}[2024杨浦二模·T21][120mm]
+函数 $y=f\left(x\right)$、$y=g\left(x\right)$ 的定义域均为 $\R$．若对任意两个不同的实数 $a$、$b$，均有 $f\left(a\right)+g\left(b\right)>0$ 或 $f\left(b\right)+g\left(a\right)>0$ 成立，则称 $y=f\left(x\right)$ 与 $y=g\left(x\right)$ 为相关函数对．
+\begin{parts}
+\item 判断函数 $f\left(x\right)=x+1$ 与 $g\left(x\right)=-x+1$ 是否为相关函数对，并说明理由；
+\item 已知 $f\left(x\right)=\mathrm e^x$ 与 $g\left(x\right)=-x+k$ 为相关函数对，求实数 $k$ 的取值范围；
+\item 已知函数 $y=f\left(x\right)$ 与 $y=g\left(x\right)$ 为相关函数对，且存在正实数 $M$，对任意实数 $x$ 均有 $\left\lvert f\left(x\right)\right\rvert\leq M$．证明：存在实数 $m$、$n$（$m<n$），使得对任意 $x\in\left(m,n\right)$，均有 $f\left(x\right)+g\left(x\right)\geq-\dfrac1{2024}$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c4:def}（3）}（含“或”的定义的否定）；（2）解法一：利用对称性只讨论 $a>b$，化为最值问题；解法二：写出定义的否定，利用 $\mathrm e^x\geq x+1$；（3）反证法与抽屉原理（\mbox{结论~\ref{c4:def}（4）}）．
+\end{approach}
+
+\begin{thinkmap}
+\map{（2）\goal{要化去定义中的“或”}\from\paths{\ok{对称性：设 $a>b$，只须 $\mathrm e^a-b+k>0$（解法一）}\\[2pt]\ok{写出定义的否定：$b\geq\mathrm e^a+k$ 且 $a\geq\mathrm e^b+k$（解法二）}}}
+
+\map{\casesplit{$k$ 与 $-1$ 的大小（$\mathrm e^x\geq x+1$ 的取等）}{\when{$k\geq-1$}{$\mathrm e^x+k\geq x$，条件成立}\\\when{$k<-1$}{以 $0$、$\ln\left(-k\right)$ 为反例}}}
+
+\begin{explore}
+\xobs （3）结论为“存在区间 $\left(m,n\right)$，对其中一切 $x$……”；$f$、$g$ 没有表达式，可用的只有定义中的“或”与 $\left\lvert f\left(x\right)\right\rvert\leq M$．
+\xtry 设法构造区间，例如在 $f+g$ 取值较大的地方取小区间．
+\xstuck $f$、$g$ 是满足条件的任意函数，无法知道 $f+g$ 在哪里取值较大，构造无从下手．
+\xturn 改用反证法：结论的否定为“每个区间内都有使 $f+g<-\frac1{2024}$ 的点”；在每个区间 $\left(i,i+1\right)$ 中各取一点，得到无穷多个点，再对其中任意两点用定义．
+\xpath \map{定义中取 $a=x_i$，$b=x_j$\so$\left\lvert f\left(x_i\right)-f\left(x_j\right)\right\rvert>\frac1{2024}$（$i\neq j$）\so{}无穷多个函数值两两相距大于 $\frac1{2024}$}
+\xcheck 与 $f\left(x_i\right)\in\left[-M,M\right]$ 矛盾：将 $\left[-M,M\right]$ 等分为 $N$ 段（$N\geq4048M$），由抽屉原理，$N+1$ 个函数值中有两个落在同一段．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 对任意不同的实数 $a$、$b$，
+$$
+\left(f\left(a\right)+g\left(b\right)\right)+\left(f\left(b\right)+g\left(a\right)\right)=\left(a-b+2\right)+\left(b-a+2\right)=4>0 ,
+$$
+故 $f\left(a\right)+g\left(b\right)$ 与 $f\left(b\right)+g\left(a\right)$ 中至少有一个大于 $0$．
+
+\result{所以 $y=f\left(x\right)$ 与 $y=g\left(x\right)$ 是相关函数对．}
+\item 记 $h\left(x\right)=\mathrm e^x-x$，则 $h'\left(x\right)=\mathrm e^x-1$，$h\left(x\right)$ 在 $\left(-\infty,0\right]$ 上严格减，在 $\left[0,+\infty\right)$ 上严格增，最小值为 $h\left(0\right)=1$，即 $\mathrm e^x\geq x+1$，等号仅在 $x=0$ 时成立．
+
+\method{解法一（利用对称性）}化“或”为一个不等式．
+
+交换 $a$、$b$，条件“$f\left(a\right)+g\left(b\right)>0$ 或 $f\left(b\right)+g\left(a\right)>0$”不变，故讨论 $a>b$ 的情形即可．
+
+此时由指数函数的单调性，
+$$
+\left(\mathrm e^a-b+k\right)-\left(\mathrm e^b-a+k\right)=\left(\mathrm e^a-\mathrm e^b\right)+\left(a-b\right)>0 ,
+$$
+条件化为：对任意 $a>b$，$\mathrm e^a-b+k>0$．
+\begin{branches}
+\item[$k\geq-1$ 时：]对任意 $a>b$，$\mathrm e^a-b+k>\mathrm e^a-a+k=h\left(a\right)+k\geq1+k\geq0$，条件成立．
+\item[$k<-1$ 时：]取 $a=\ln\left(-k\right)>0$，$b=0$，则 $\mathrm e^a-b+k=-k+k=0$，条件不成立．
+\end{branches}
+
+\result{所以 $k$ 的取值范围是 $\left[-1,+\infty\right)$．}
+
+\method{解法二（写出定义的否定）}由\mbox{结论~\ref{c4:def}（3）}，$y=f\left(x\right)$ 与 $y=g\left(x\right)$ 不是相关函数对，当且仅当存在不同的实数 $a$、$b$，使 $\mathrm e^a-b+k\leq0$ 且 $\mathrm e^b-a+k\leq0$，即
+$$
+b\geq\mathrm e^a+k\quad\text{且}\quad a\geq\mathrm e^b+k .
+$$
+\begin{branches}
+\item[$k\geq-1$ 时：]由 $\mathrm e^x\geq x+1$ 得 $\mathrm e^x+k\geq x$，于是 $b\geq\mathrm e^a+k\geq a$ 且 $a\geq\mathrm e^b+k\geq b$，故 $a=b$，与 $a\neq b$ 矛盾，否定不成立，二者为相关函数对．
+\item[$k<-1$ 时：]取 $a=0$，$b=\ln\left(-k\right)>0$，则 $\mathrm e^a+k=1+k<0<b$，$\mathrm e^b+k=0=a$，否定成立，二者不是相关函数对．
+\end{branches}
+
+\figurepair{\FigAExpTangent}{$k=-1$：$y=\mathrm e^x-1$ 不低于 $y=x$}{\FigAExpCross}{$k=-2$：在 $\left(x_1,x_2\right)$ 上 $y=\mathrm e^x-2$ 低于 $y=x$}
+
+\result{所以 $k$ 的取值范围是 $\left[-1,+\infty\right)$．}
+\item 用反证法．
+
+假设结论不成立，由\mbox{结论~\ref{c4:neg}（1）}，对任意实数 $m$、$n$（$m<n$），存在 $x\in\left(m,n\right)$，使 $f\left(x\right)+g\left(x\right)<-\dfrac1{2024}$．
+\begin{steps}
+\item 对每个正整数 $i$，取 $m=i$，$n=i+1$，得 $x_i\in\left(i,i+1\right)$，使 $f\left(x_i\right)+g\left(x_i\right)<-\dfrac1{2024}$．
+
+不同的 $i$ 对应的 $x_i$ 互不相同．
+\item 设正整数 $i\neq j$．
+
+由相关函数对的定义，$f\left(x_i\right)+g\left(x_j\right)>0$ 或 $f\left(x_j\right)+g\left(x_i\right)>0$．
+\begin{branches}
+\item[$f\left(x_i\right)+g\left(x_j\right)>0$ 时：]$f\left(x_i\right)-f\left(x_j\right)>-g\left(x_j\right)-f\left(x_j\right)>\dfrac1{2024}$．
+\item[$f\left(x_j\right)+g\left(x_i\right)>0$ 时：]$f\left(x_i\right)-f\left(x_j\right)<f\left(x_i\right)+g\left(x_i\right)<-\dfrac1{2024}$．
+\end{branches}
+所以 $\left\lvert f\left(x_i\right)-f\left(x_j\right)\right\rvert>\dfrac1{2024}$．
+\item 由 $\left\lvert f\left(x\right)\right\rvert\leq M$，$f\left(x_i\right)\in\left[-M,M\right]$．
+
+取正整数 $N\geq4048M$，将 $\left[-M,M\right]$ 等分为 $N$ 个闭区间，每个区间的长度 $\dfrac{2M}N\leq\dfrac1{2024}$．
+
+由抽屉原理，$f\left(x_1\right),f\left(x_2\right),\cdots,f\left(x_{N+1}\right)$ 中有两个属于同一个小区间，它们之差的绝对值不超过 $\dfrac1{2024}$，与第二步矛盾．
+\end{steps}
+
+\result{所以假设不成立，原结论成立．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+（2）的解法一依赖条件关于 $a$、$b$ 的对称性；解法二只用定义的否定，条件不对称时仍适用．
+
+（3）中的常数 $\dfrac1{2024}$ 可以改为任意正数．
+\end{remark}
+
+\importance{3}
+% 题源ID：L04-MMS1-E11；类别：规范化整理；精确路径：FirstRoundReview/素材/2021一模/110-2021长宁一模.pdf（第4页，答案第7—8页）；题号：T21；范围：原卷 PDF 中“$n\geq3$”的不等号字形缺失，据定义（$a_n$ 须由两个前项表示）及答案补写；“求证”改为“证明”；其余不变．
+\begin{example}[2021长宁一模·T21][120mm]
+若对于数列 $\left\{a_n\right\}$ 中的任意两项 $a_i$、$a_j$（$i>j$），在 $\left\{a_n\right\}$ 中都存在一项 $a_m$，使得 $a_m=\dfrac{a_i^2}{a_j}$，则称数列 $\left\{a_n\right\}$ 为“X 数列”；若对于数列 $\left\{a_n\right\}$ 中的任意一项 $a_n$（$n\geq3$），在 $\left\{a_n\right\}$ 中都存在两项 $a_k$、$a_l$（$k>l$），使得 $a_n=\dfrac{a_k^2}{a_l}$，则称数列 $\left\{a_n\right\}$ 为“Y 数列”．
+\begin{parts}
+\item 若数列 $\left\{a_n\right\}$ 是首项为 $1$、公差也为 $1$ 的等差数列，判断数列 $\left\{a_n\right\}$ 是否为“X 数列”，并说明理由；
+\item 若数列 $\left\{a_n\right\}$ 的前 $n$ 项和 $S_n=2^n-1$（$n\in\N^*$），证明：数列 $\left\{a_n\right\}$ 为“Y 数列”；
+\item 若数列 $\left\{a_n\right\}$ 为各项均为正数的递增数列，且既为“X 数列”，又为“Y 数列”，证明：$a_1$，$a_2$，$a_3$，$a_4$ 成等比数列．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c4:def}（1）（2）}（新定义的量词结构及其否定）；数列的单调性限定下标．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （3）只须证明前四项成等比数列；“X 数列”由任意两项生成一项，“Y 数列”要求每一项由前面的两项生成；数列递增，各项为正．
+\xtry 由“Y 数列”逐项确定：$a_3$ 只能由 $a_2$、$a_1$ 生成，得 $a_3=a_1q^2$（$q=\frac{a_2}{a_1}$）．
+\xstuck 对 $a_4$，“Y 数列”只限定它由 $\left(a_2,a_1\right)$、$\left(a_3,a_1\right)$、$\left(a_3,a_2\right)$ 之一生成，排除 $a_1q^2$ 后仍有 $a_1q^3$、$a_1q^4$ 两个可能值．
+\xturn 用“X 数列”给出上界：$\frac{a_3^2}{a_2}=a_1q^3$ 是数列中大于 $a_3$ 的项，由数列递增，$a_4\leq a_1q^3$．
+\xpath \map{$\frac{a_k^2}{a_l}>a_k$（$k>l$）\so{}生成项的下标大于 $k$\so\need{Y：$a_3=a_1q^2$，$a_4\in\left\{a_1q^3,a_1q^4\right\}$\\[2pt]X：$a_4\leq a_1q^3$}\so$a_4=a_1q^3$}
+\xcheck 等比数列 $a_n=a_1q^{n-1}$（$a_1>0$，$q>1$）同时满足两个定义，（3）的条件可以同时成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $a_n=n$．
+
+取 $i=3$，$j=2$，$\dfrac{a_3^2}{a_2}=\dfrac92$ 不是正整数，不是数列中的项．
+
+\result{由“X 数列”定义的否定，数列 $\left\{a_n\right\}$ 不是“X 数列”．}
+\item $a_1=S_1=1$；$n\geq2$ 时 $a_n=S_n-S_{n-1}=2^{n-1}$，$n=1$ 时也成立，故 $a_n=2^{n-1}$．
+
+对任意 $n\geq3$，取 $k=n-1$，$l=n-2$，则 $k>l\geq1$，且
+$$
+\frac{a_k^2}{a_l}=\frac{2^{2\left(n-2\right)}}{2^{n-3}}=2^{n-1}=a_n .
+$$
+
+\result{所以数列 $\left\{a_n\right\}$ 为“Y 数列”．}
+\item 记 $q=\dfrac{a_2}{a_1}$，由数列各项为正且递增，$q>1$．
+\begin{steps}
+\item 对 $k>l$，$a_k>a_l>0$，故 $\dfrac{a_k^2}{a_l}=a_k\cdot\dfrac{a_k}{a_l}>a_k$．
+
+若 $a_n=\dfrac{a_k^2}{a_l}$，则 $a_n>a_k$，由数列递增，$n>k$．
+\item 由“Y 数列”的定义，存在 $k>l$ 使 $a_3=\dfrac{a_k^2}{a_l}$．
+
+由第一步，$3>k>l\geq1$，只能 $k=2$，$l=1$，故 $a_3=\dfrac{a_2^2}{a_1}=a_1q^2$．
+\item 由“Y 数列”的定义与第一步，存在 $4>k>l\geq1$ 使 $a_4=\dfrac{a_k^2}{a_l}$，$\left(k,l\right)$ 只能为 $\left(2,1\right)$、$\left(3,1\right)$、$\left(3,2\right)$，相应的值为 $a_1q^2$、$a_1q^4$、$a_1q^3$．
+
+由 $a_4>a_3=a_1q^2$，得 $a_4=a_1q^3$ 或 $a_4=a_1q^4$．
+\item 由“X 数列”的定义，取 $i=3$，$j=2$，存在 $m$ 使 $a_m=\dfrac{a_3^2}{a_2}=a_1q^3$．
+
+由 $a_1q^3>a_1q^2=a_3$ 及数列递增，$m\geq4$，故 $a_4\leq a_m=a_1q^3$．
+
+所以 $a_4\neq a_1q^4$，$a_4=a_1q^3$．
+\end{steps}
+
+\result{所以 $a_1$，$a_2$，$a_3$，$a_4$ 依次为 $a_1$，$a_1q$，$a_1q^2$，$a_1q^3$，成等比数列．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+“Y 数列”从任意一项出发，限定它由前面的哪两项生成，给出 $a_4$ 的可能值；“X 数列”从任意两项出发，要求生成的数是数列中的项，给出 $a_4$ 的上界．（1）判断不满足定义，举出一对 $i$、$j$ 即可．
+
+等比数列 $a_n=a_1q^{n-1}$（$a_1>0$，$q>1$）既是“X 数列”（$\dfrac{a_i^2}{a_j}=a_1q^{2i-j-1}$，取 $m=2i-j$）又是“Y 数列”，（3）的条件可以同时满足．
+\end{remark}

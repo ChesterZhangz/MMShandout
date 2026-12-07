@@ -1,0 +1,274 @@
+% !FRR editorial-standard: 2026-07
+\unit{14}
+\label{m2:ex:14}
+
+对应寒假讲义第七课的后两个板块：一般与特殊，正难则反．所求的量与对象的选取无关时，先取特殊对象求出它，再对一般对象证明；对任意对象成立的条件，先由特殊值得到必要条件，再验证充分性；正面考虑较繁或无从入手时，改求对立事件的概率、证明逆否命题，或假设结论不成立而推出矛盾．
+
+% 题源ID：EVII-M2-14-P01；类别：规范化整理；精确路径：素材/2024二模/13-2024崇明二模.pdf（第1页，答案第5页）；题号：T10；范围：“（默认每月天数相同，结果精确到 0.001）”改述为“假设每名学生在各月份出生的可能性相同，结果精确到 0.001”；答案与原卷 0.996 一致．
+\difficulty{1}
+\begin{exercise}[2024崇明二模·T10]
+某学习小组共有 $10$ 名学生，假设每名学生在各月份出生的可能性相同，且各人的出生月份相互独立，则其中至少有 $2$ 名学生在同一月份出生的概率是\blank[4em]{$0.996$}（结果精确到 $0.001$）．
+\end{exercise}
+\begin{solution}
+至少有 $2$ 名学生在同一月份出生的对立事件是 $10$ 名学生的出生月份互不相同．$10$ 名学生的出生月份共有 $12^{10}$ 种等可能的情形，互不相同的有 $\mathrm A_{12}^{10}$ 种，故所求概率为 $1-\dfrac{\mathrm A_{12}^{10}}{12^{10}}=1-\dfrac{239500800}{61917364224}\approx0.996$．
+\end{solution}
+\begin{remark}
+至少有 $2$ 人同月须按同月的人数与月份分为多类，其对立事件只有一种情形，改求对立事件的概率．
+\end{remark}
+
+% 题源ID：EVII-M2-14-P02；类别：规范化整理；精确路径：素材/2025二模/14-2025青浦二模.pdf（文件名乱码，第2页，答案第5页）；题号：T16；范围：设问“则 ∏(x_i+y_j)=”改述为“对每个 j=1,2,…,200，记 T_j=∏(x_i+y_j)，则 T_j=”，消除 j 的范围不明；“数学上用符号”改为“用符号”；选项不变；答案与原卷 A 一致．
+\difficulty{2}
+\begin{exercise}[2025青浦二模·T16]
+用符号 $\displaystyle\prod_{i=1}^na_i$ 表示 $n$ 个实数 $a_1,a_2,\cdots,a_n$ 的积．设 $x_1,x_2,\cdots,x_{200},y_1,y_2,\cdots,y_{200}$ 为互不相同的实数，已知 $\displaystyle\prod_{j=1}^{200}\left(x_i+y_j\right)=2025$（$i=1,2,\cdots,200$），对每个 $j=1,2,\cdots,200$，记
+$$
+  T_j=\displaystyle\prod_{i=1}^{200}\left(x_i+y_j\right) .
+$$
+则 $T_j=$\choice{$\mathrm A$}
+\begin{choices}(4)
+  \task $-2025$
+  \task $2025$
+  \task $-2026$
+  \task $2026$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm A$．
+\begin{labelled}
+  \item[特殊情形：] 考察 $2$ 个数的情形．若 $\left(x_1+y_1\right)\left(x_1+y_2\right)=\left(x_2+y_1\right)\left(x_2+y_2\right)=c$，则 $x_1$、$x_2$ 是方程 $\left(t+y_1\right)\left(t+y_2\right)-c=0$ 的两个不等实根，$x_1+x_2=-\left(y_1+y_2\right)$，于是 $x_1+y_1=-\left(x_2+y_2\right)$，$\left(x_1+y_1\right)\left(x_2+y_1\right)=-\left(x_2+y_2\right)\left(x_2+y_1\right)=-c$；
+  \item[一般情形：] 令 $P\left(t\right)=\displaystyle\prod_{j=1}^{200}\left(t+y_j\right)-2025$，它是首项系数为 $1$ 的 $200$ 次多项式，$x_1,x_2,\cdots,x_{200}$ 是它的 $200$ 个不同的根，故 $P\left(t\right)=\displaystyle\prod_{i=1}^{200}\left(t-x_i\right)$．取 $t=-y_j$，得
+  $$
+    -2025=\displaystyle\prod_{i=1}^{200}\left(-y_j-x_i\right)=\left(-1\right)^{200}\displaystyle\prod_{i=1}^{200}\left(x_i+y_j\right) ,
+  $$
+  故 $\displaystyle\prod_{i=1}^{200}\left(x_i+y_j\right)=-2025$．
+\end{labelled}
+$\mathrm B$、$\mathrm C$、$\mathrm D$ 均错误．
+\end{solution}
+\begin{remark}
+$n=2$ 的特殊情形显示出符号来自因子个数的奇偶，并提示将 $x_i$ 看作一个多项式的根；$n$ 为奇数时结果为 $2025$，取 $n=1$ 检验会得到错误的符号，特殊情形须与原题的奇偶一致．
+\end{remark}
+
+% 题源ID：EVII-M2-14-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/04-2025虹口二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T5；范围：保留原题，仅统一符号和排版．教学功能：由圆的标准方程确定圆心，再求过定点且斜率确定的直线．
+\difficulty{1}
+\begin{exercise}[2025虹口二模·T5]
+若直线 $l$ 与直线 $y=x$ 平行，且经过圆 $x^2-2x+y^2=0$ 的圆心，则 $l$ 的方程为\blank[5em]{$x-y-1=0$}．
+\end{exercise}
+\begin{solution}
+圆的方程化为 $\left(x-1\right)^2+y^2=1$，圆心为 $\left(1,0\right)$．直线 $l$ 的斜率为 $1$，故其方程为 $y=x-1$，即 $x-y-1=0$．
+\end{solution}
+
+% 题源ID：EVII-M2-14-P08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/06-2025嘉定一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T2；范围：仅统一符号和排版．教学功能：以斜率确定倾斜角所在范围与反三角函数值．
+\difficulty{1}
+\begin{exercise}[2025嘉定一模·T2]
+直线 $3x-y+1=0$ 的倾斜角为\blank[4em]{$\arctan3$}（用反三角函数表示）．
+\end{exercise}
+\begin{solution}
+直线的斜率为 $3$，倾斜角 $\theta\in\left[0,\pi\right)$ 满足 $\tan\theta=3>0$，故 $0<\theta<\dfrac\pi2$，$\theta=\arctan3$．
+\end{solution}
+
+% 题源ID：EVII-M2-14-P09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/11-2025松江二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T9；范围：仅统一符号和排版．教学功能：以切线垂直半径将角的最值转化为点线距离．
+\difficulty{2}
+\begin{exercise}[2025松江二模·T9]
+已知点 $P$ 为直线 $l\colon x+y+1=0$ 上的点，过点 $P$ 作圆 $N\colon\left(x-1\right)^2+\left(y-1\right)^2=1$ 的切线 $PA$，切点为 $A$，则 $\cos\angle PNA$ 的最大值为\blank[4em]{$\dfrac{\sqrt2}3$}．
+\end{exercise}
+\begin{solution}
+圆心 $N=\left(1,1\right)$，半径为 $1$．圆心到直线 $l$ 的距离为 $d=\dfrac{\left\lvert1+1+1\right\rvert}{\sqrt{1^2+1^2}}=\dfrac3{\sqrt2}>1$，故直线上每个点都在圆外，切线存在．\par $NA\perp PA$，故 $\cos\angle PNA=\dfrac{NA}{NP}=\dfrac1{NP}\leq\dfrac1d=\dfrac{\sqrt2}3$．当 $P$ 为 $N$ 在 $l$ 上的射影 $\left(-\dfrac12,-\dfrac12\right)$ 时取等，故所求最大值为 $\dfrac{\sqrt2}3$．
+\end{solution}
+
+% 题源ID：EVII-M2-14-P10；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/05-2025虹口一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T13；范围：条件与选项不变，将原卷中文引号改写为条件表述．教学功能：以反例区分充分性与必要性．
+\difficulty{1}
+\begin{exercise}[2025虹口一模·T13]
+已知 $\alpha\in\left(0,\pi\right)$，则条件 $\sin\left(\pi-\alpha\right)=\dfrac12$ 是条件 $\cos\alpha=\dfrac{\sqrt3}2$ 的\choice{$\mathrm C$}
+\begin{choices}(2)
+  \task 充要条件
+  \task 充分不必要条件
+  \task 必要不充分条件
+  \task 既不充分也不必要条件
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm C$．在 $\left(0,\pi\right)$ 内，$\cos\alpha=\dfrac{\sqrt3}2$ 当且仅当 $\alpha=\dfrac\pi6$，此时 $\sin\left(\pi-\alpha\right)=\dfrac12$，故前一条件是必要条件．\par 取 $\alpha=\dfrac{5\pi}6$，前一条件成立，后一条件不成立，故不充分．因此 $\mathrm C$ 正确；$\mathrm A$、$\mathrm B$ 的充分性不成立，$\mathrm D$ 的不必要性不成立．
+\end{solution}
+
+% 题源ID：EVII-M2-14-P11；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/10-2025金山二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T6；范围：保留原题，仅统一符号和排版．教学功能：函数在指定点的导数就是该点切线的斜率．
+\difficulty{1}
+\begin{exercise}[2025金山二模·T6]
+若直线 $l$ 是曲线 $y=\dfrac2{x-1}$ 在 $x=3$ 处的切线，则 $l$ 的斜率为\blank[3em]{$-\dfrac12$}．
+\end{exercise}
+\begin{solution}
+$y'=-\dfrac2{\left(x-1\right)^2}$，故切线斜率为 $-\dfrac2{\left(3-1\right)^2}=-\dfrac12$．
+\end{solution}
+
+% 题源ID：EVII-M2-14-P03；类别：规范化整理；精确路径：素材/2024一模/161-2024青浦一模.pdf（第3页，答案第7页）；题号：T20；范围：删去原题附图；第（3）问的“椭圆 Γ 四个动点”改为“椭圆 Γ 上的四个动点”；答案与原卷一致．
+\difficulty{2}
+\begin{exercise}[2024青浦一模·T20]
+已知椭圆 $\Gamma$ 的离心率是 $\dfrac12$，长轴长为 $4$，椭圆的中心是坐标原点，焦点在 $x$ 轴上．
+
+\begin{parts}
+  \item
+  求椭圆 $\Gamma$ 的标准方程；
+  \answerspace{6}
+
+  \item
+  已知 $A$、$B$、$C$ 是椭圆 $\Gamma$ 上三个不同的点，$F$ 是椭圆 $\Gamma$ 的右焦点，若原点 $O$ 是 $\triangle ABC$ 的重心，求 $\left\lvert FA\right\rvert+\left\lvert FB\right\rvert+\left\lvert FC\right\rvert$ 的值；
+  \answerspace{8}
+
+  \item
+  已知 $T\left(1,1\right)$，椭圆 $\Gamma$ 上的四个动点 $M$、$N$、$P$、$Q$ 满足 $\overrightarrow{MT}=3\overrightarrow{TQ}$，$\overrightarrow{NT}=3\overrightarrow{TP}$，求直线 $MN$ 的方程．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $a=2$，$e=\dfrac ca=\dfrac12$，$c=1$，$b^2=3$，$\Gamma\colon\dfrac{x^2}4+\dfrac{y^2}3=1$．
+  \item \begin{labelled}
+    \item[特殊情形：] 取 $A\left(2,0\right)$，由重心为 $O$，$B$、$C$ 关于 $x$ 轴对称且横坐标为 $-1$，即 $\left(-1,\pm\dfrac32\right)$，此时 $\left\lvert FA\right\rvert+\left\lvert FB\right\rvert+\left\lvert FC\right\rvert=1+\dfrac52+\dfrac52=6$；
+    \item[一般情形：] $F\left(1,0\right)$，对 $\Gamma$ 上的点 $\left(x,y\right)$，$y^2=3-\dfrac34x^2$，到 $F$ 的距离为 $\sqrt{\left(x-1\right)^2+3-\dfrac34x^2}=\sqrt{\left(2-\dfrac x2\right)^2}=2-\dfrac x2$（$-2\leq x\leq2$）．设 $A$、$B$、$C$ 的横坐标为 $x_1$、$x_2$、$x_3$，由重心为 $O$ 得 $x_1+x_2+x_3=0$，
+    $$
+      \left\lvert FA\right\rvert+\left\lvert FB\right\rvert+\left\lvert FC\right\rvert=6-\dfrac12\left(x_1+x_2+x_3\right)=6 .
+    $$
+  \end{labelled}
+  \item 设 $Q\left(x_0,y_0\right)$，由 $\overrightarrow{MT}=3\overrightarrow{TQ}$ 得 $M\left(4-3x_0,4-3y_0\right)$．$M$、$Q$ 都在 $\Gamma$ 上：$3x_0^2+4y_0^2=12$，$3\left(4-3x_0\right)^2+4\left(4-3y_0\right)^2=12$．
+
+  后式展开为 $9\left(3x_0^2+4y_0^2\right)-72x_0-96y_0+112=12$，代入前式得 $9x_0+12y_0=26$．$N,P$ 与 $M,Q$ 的地位相同，同理，由 $\overrightarrow{NT}=3\overrightarrow{TP}$，点 $P$ 也满足 $9x+12y=26$．
+
+  将 $x_0=\dfrac{4-x_M}3$，$y_0=\dfrac{4-y_M}3$ 代入 $9x_0+12y_0=26$，得 $3x_M+4y_M=2$；$N$ 与 $M$ 的地位相同，同理 $3x_N+4y_N=2$．$M$、$N$ 都在直线 $3x+4y-2=0$ 上，故直线 $MN$ 的方程为 $3x+4y-2=0$．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（2）问的结果与三角形的选取无关，特殊三角形给出数值 $6$，一般情形用焦半径 $2-\dfrac x2$ 化为横坐标之和．第（3）问不解出四个点，由两点同时满足的方程作差得到它们共同满足的直线方程．
+\end{remark}
+
+% 题源ID：EVII-M2-14-P04；类别：规范化整理；精确路径：素材/2024一模/158-2024徐汇一模.pdf（第4页，答案第7页）；题号：T20；范围：“双曲线 EE”（原卷排版重复）改为“双曲线 E”，其余不变；答案与原卷一致．
+\difficulty{2}
+\begin{exercise}[2024徐汇一模·T20]
+已知双曲线 $E\colon\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的离心率为 $e$．
+
+\begin{parts}
+  \item
+  若 $e=\sqrt2$，且双曲线 $E$ 经过点 $\left(\sqrt2,1\right)$，求双曲线 $E$ 的方程；
+  \answerspace{6}
+
+  \item
+  若 $a=2$，双曲线 $E$ 的左、右焦点分别为 $F_1$、$F_2$，焦点到双曲线 $E$ 的渐近线的距离为 $\sqrt3$，点 $M$ 在第一象限且在双曲线 $E$ 上，若 $\left\lvert MF_1\right\rvert=8$，求 $\cos\angle F_1MF_2$ 的值；
+  \answerspace{7}
+
+  \item
+  设圆 $O\colon x^2+y^2=4$，$k$、$m\in\R$．若动直线 $l\colon y=kx+m$ 与圆 $O$ 相切，且 $l$ 与双曲线 $E$ 交于 $A$、$B$ 两点时，总有 $\angle AOB=\dfrac\pi2$，求双曲线 $E$ 离心率 $e$ 的取值范围．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $e=\sqrt2$ 时 $a=b$，设 $E\colon x^2-y^2=a^2$，代入 $\left(\sqrt2,1\right)$ 得 $a^2=1$，$E\colon x^2-y^2=1$．
+  \item 焦点 $\left(c,0\right)$ 到渐近线 $bx-ay=0$ 的距离为 $\dfrac{bc}{\sqrt{a^2+b^2}}=b=\sqrt3$，$c=\sqrt7$．$M$ 在右支上，$\left\lvert MF_1\right\rvert-\left\lvert MF_2\right\rvert=4$，$\left\lvert MF_2\right\rvert=4$，$\left\lvert F_1F_2\right\rvert=2\sqrt7$．
+
+  $\cos\angle F_1MF_2=\dfrac{8^2+4^2-\left(2\sqrt7\right)^2}{2\times8\times4}=\dfrac{13}{16}$．
+  \item \begin{labelled}
+    \item[必要性（特殊直线）：] 直线 $y=2$ 与圆 $O$ 相切，与 $E$ 交于 $\left(\pm x_0,2\right)$，$x_0^2=a^2\left(1+\dfrac4{b^2}\right)$．由 $\angle AOB=\dfrac\pi2$ 得 $x_0^2-4=0$，即 $a^2\left(1+\dfrac4{b^2}\right)=4$，化为 $\dfrac1{a^2}-\dfrac1{b^2}=\dfrac14$；
+    \item[充分性：] 设 $\dfrac1{a^2}-\dfrac1{b^2}=\dfrac14$，即 $4\left(b^2-a^2\right)=a^2b^2$．$l$ 与圆相切，$m^2=4\left(1+k^2\right)$．联立得 $\left(b^2-a^2k^2\right)x^2-2a^2kmx-a^2m^2-a^2b^2=0$，$l$ 与 $E$ 交于两点时 $b^2-a^2k^2\neq0$，且 $x_1+x_2=\dfrac{2a^2km}{b^2-a^2k^2}$，$x_1x_2=-\dfrac{a^2\left(m^2+b^2\right)}{b^2-a^2k^2}$．
+
+    于是
+    $$
+      \begin{aligned}
+      \overrightarrow{OA}\cdot\overrightarrow{OB}&=\left(1+k^2\right)x_1x_2+km\left(x_1+x_2\right)+m^2=\dfrac{m^2\left(b^2-a^2\right)-a^2b^2\left(1+k^2\right)}{b^2-a^2k^2}\\
+      &=\dfrac{\left(1+k^2\right)\left[4\left(b^2-a^2\right)-a^2b^2\right]}{b^2-a^2k^2}=0 ,
+      \end{aligned}
+    $$
+    故 $\angle AOB=\dfrac\pi2$．
+  \end{labelled}
+
+  由 $\dfrac1{a^2}=\dfrac14+\dfrac1{b^2}>\dfrac14$ 得 $0<a<2$，$b^2=\dfrac{4a^2}{4-a^2}$，$e^2=1+\dfrac{b^2}{a^2}=1+\dfrac4{4-a^2}$．$a$ 取遍 $\left(0,2\right)$ 时 $e^2$ 取遍 $\left(2,+\infty\right)$．
+
+  因此，$e$ 的取值范围是 $\left(\sqrt2,+\infty\right)$．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（3）问的条件对一切切线成立，先取特殊切线 $y=2$ 得到 $a$、$b$ 满足的必要条件，再对一般的切线验证充分性；题设 $l\colon y=kx+m$ 不含竖直的切线，特殊直线只能在 $y=kx+m$ 中选取．
+\end{remark}
+
+% 题源ID：EVII-M2-14-P05；类别：规范化整理；精确路径：素材/2024一模/162-2024杨浦一模.pdf（文件名乱码，第4页，答案第8—9页）；题号：T21；范围：“若可能，求出所有公比的值；若不可能，请说明理由”改为“判断……．若可能，求出所有公比的值；若不可能，说明理由”；答案与原卷一致（公比只能为 -1）．
+\difficulty{2}
+\begin{exercise}[2024杨浦一模·T21]
+设函数 $f\left(x\right)=x+A\sin\dfrac{\pi x}2$，$x\in\R$（其中常数 $A\in\R$，$A>0$），无穷数列 $\left\{a_n\right\}$ 满足：首项 $a_1>0$，$a_{n+1}=f\left(a_n\right)$．
+
+\begin{parts}
+  \item
+  判断函数 $y=f\left(x\right)$ 的奇偶性，并说明理由；
+  \answerspace{6}
+
+  \item
+  若数列 $\left\{a_n\right\}$ 是严格增数列，求证：当 $A<4$ 时，数列 $\left\{a_n\right\}$ 不是等差数列；
+  \answerspace{8}
+
+  \item
+  当 $A=8$ 时，判断数列 $\left\{a_n\right\}$ 是否可能为公比小于 $0$ 的等比数列．若可能，求出所有公比的值；若不可能，说明理由．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 定义域 $\R$ 关于原点对称，$f\left(-x\right)=-x-A\sin\dfrac{\pi x}2=-f\left(x\right)$，$f\left(x\right)$ 是奇函数；$f\left(1\right)=1+A\neq0$，$f\left(-1\right)\neq f\left(1\right)$，$f\left(x\right)$ 不是偶函数．
+  \item 假设 $\left\{a_n\right\}$ 是等差数列，公差为 $d$，由严格增得 $d>0$．$a_{n+1}-a_n=A\sin\dfrac{\pi a_n}2=d$，故 $0<d\leq A<4$，且 $\sin\dfrac{\pi a_n}2=\dfrac dA$ 对一切 $n$ 成立．
+
+  记 $\theta=\dfrac{\pi a_1}2$，$\varphi=\dfrac{\pi d}2\in\left(0,2\pi\right)$，则 $\sin\theta=\sin\left(\theta+\varphi\right)=\sin\left(\theta+2\varphi\right)$．由 $\sin\theta=\sin\left(\theta+\varphi\right)$ 及 $\varphi\in\left(0,2\pi\right)$ 得 $2\theta+\varphi=\pi+2k\pi$（$k\in\Z$）；同样由 $\sin\left(\theta+\varphi\right)=\sin\left(\theta+2\varphi\right)$ 得 $2\theta+3\varphi=\pi+2l\pi$（$l\in\Z$）．两式相减，$2\varphi$ 是 $2\pi$ 的整数倍，故 $\varphi=\pi$，$d=2$．
+
+  此时 $\sin\dfrac{\pi a_2}2=\sin\left(\dfrac{\pi a_1}2+\pi\right)=-\sin\dfrac{\pi a_1}2$，而两者都等于 $\dfrac2A\neq0$，矛盾．因此 $\left\{a_n\right\}$ 不是等差数列．
+  \item 可能，公比只能为 $-1$．
+
+  设 $a_n=a_1q^{n-1}$，$q<0$．由 $a_{n+1}-a_n=8\sin\dfrac{\pi a_n}2$ 得 $\left(1-q\right)\left\lvert a_n\right\rvert\leq8$，即 $\left\lvert a_n\right\rvert\leq\dfrac8{1-q}$ 对一切 $n$ 成立．
+  \begin{branches}
+    \item[$q<-1$ 时：] $\left\lvert a_n\right\rvert=a_1\left\lvert q\right\rvert^{n-1}$ 无上界，矛盾；
+    \item[$-1<q<0$ 时：] 由 $a_{n+1}=qa_n$ 得 $8\sin\dfrac{\pi a_n}2+\left(1-q\right)a_n=0$．当 $0<\left\lvert x\right\rvert\leq1$ 时，$\sin\dfrac{\pi x}2$ 与 $\left(1-q\right)x$ 同号，$8\sin\dfrac{\pi x}2+\left(1-q\right)x\neq0$，故 $\left\lvert a_n\right\rvert>1$ 对一切 $n$ 成立；但 $\left\lvert a_n\right\rvert=a_1\left\lvert q\right\rvert^{n-1}$，当 $n>1+\log_{\left\lvert q\right\rvert}\dfrac1{a_1}$ 时小于 $1$，矛盾；
+    \item[$q=-1$ 时：] 令 $g\left(x\right)=\sin\dfrac{\pi x}2+\dfrac x4$，$g\left(2\right)=\dfrac12>0$，$g\left(3\right)=-\dfrac14<0$，存在 $x_0\in\left(2,3\right)$ 使 $g\left(x_0\right)=0$．取 $a_1=x_0$，则 $a_2=x_0+8\sin\dfrac{\pi x_0}2=x_0-2x_0=-x_0$，由 $f\left(x\right)$ 是奇函数，$a_3=f\left(-x_0\right)=x_0$，依次得 $a_n=\left(-1\right)^{n-1}x_0$，是公比为 $-1$ 的等比数列．
+  \end{branches}
+\end{parts}
+\end{solution}
+\begin{remark}
+第（2）问与第（3）问都用反证法：假设数列具有所给形式，由递推式推出矛盾．第（3）问按 $\left\lvert q\right\rvert$ 与 $1$ 的大小分三类，前两类分别由项的无界与趋于零得到矛盾，$q=-1$ 一类构造出满足条件的数列．
+\end{remark}
+
+% 题源ID：EVII-M2-14-P06；类别：原题；精确路径：素材/2025二模/04-2025虹口二模.pdf（第4页，答案第8—9页）；题号：T21；范围：保留原题，题面中文本提取缺失的关系符按原卷答案确定为 x≥a；仅统一符号和排版；答案与原卷一致．
+\difficulty{3}
+\begin{exercise}[2025虹口二模·T21]
+对于定义在 $\R$ 上的函数 $y=f\left(x\right)$ 和 $y=g\left(x\right)$，$a\in\R$，设 $M_a=\left\{t\mid t=f\left(x\right)-g\left(a\right),\ x\geq a\right\}$．
+
+\begin{parts}
+  \item
+  若 $f\left(x\right)=2^x-1$，$g\left(x\right)=\cos x$，求 $M_0$；
+  \answerspace{6}
+
+  \item
+  若 $f\left(x\right)=x^3-3x^2$，$g\left(x\right)=-x$，$M_a\subseteq\left[0,+\infty\right)$，求实数 $a$ 的取值范围；
+  \answerspace{7}
+
+  \item
+  已知对任意 $a\in\R$，均有 $M_a=\left[0,+\infty\right)$，记 $h\left(x\right)=g\left(x\right)-a$，求证：函数 $y=f\left(x\right)$ 在 $\R$ 上严格增，当且仅当对任意 $a\in\R$，函数 $y=h\left(x\right)$ 的零点个数均有限．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $M_0=\left\{2^x-1-\cos0\mid x\geq0\right\}=\left\{2^x-2\mid x\geq0\right\}=\left[-1,+\infty\right)$．
+  \item 条件为：对任意 $x\geq a$，$x^3-3x^2+a\geq0$．$f'\left(x\right)=3x\left(x-2\right)$，$f\left(x\right)$ 在 $\left[0,2\right]$ 上严格减，在 $\left[2,+\infty\right)$ 上严格增，$f\left(2\right)=-4$．
+  \begin{branches}
+    \item[$a\leq2$ 时：] $2\in\left[a,+\infty\right)$，须 $-4+a\geq0$，即 $a\geq4$，与 $a\leq2$ 矛盾；
+    \item[$a>2$ 时：] $f\left(x\right)$ 在 $\left[a,+\infty\right)$ 上严格增，条件化为 $f\left(a\right)+a=a\left(a^2-3a+1\right)\geq0$，由 $a>2$ 得 $a\geq\dfrac{3+\sqrt5}2$．
+  \end{branches}
+  因此，$a$ 的取值范围是 $\left[\dfrac{3+\sqrt5}2,+\infty\right)$．
+  \item 由 $M_a=\left[0,+\infty\right)$：对任意 $x\geq a$，$f\left(x\right)\geq g\left(a\right)$，且存在 $x\geq a$ 使 $f\left(x\right)=g\left(a\right)$．即 $f\left(x\right)$ 在 $\left[a,+\infty\right)$ 上的最小值为 $g\left(a\right)$．
+  \begin{labelled}
+    \item[充分性：] 若 $f\left(x\right)$ 严格增，则它在 $\left[a,+\infty\right)$ 上的最小值为 $f\left(a\right)$，故 $g\left(a\right)=f\left(a\right)$ 对任意 $a$ 成立，$g\left(x\right)$ 严格增，$h\left(x\right)=g\left(x\right)-a$ 至多有一个零点；
+    \item[必要性：] 设对任意 $a$，$h\left(x\right)$ 的零点个数有限．先证 $g\left(x\right)$ 严格增：$a_1<a_2$ 时 $\left[a_2,+\infty\right)\subseteq\left[a_1,+\infty\right)$，故 $g\left(a_1\right)\leq g\left(a_2\right)$．假设存在 $a_1<a_2$ 使 $g\left(a_1\right)=g\left(a_2\right)$，则对任意 $x\in\left[a_1,a_2\right]$，$g\left(a_1\right)\leq g\left(x\right)\leq g\left(a_2\right)$，方程 $g\left(x\right)=g\left(a_2\right)$ 有无穷多个解，与 $a=g\left(a_2\right)$ 时 $h\left(x\right)$ 的零点个数有限矛盾．
+
+    再证 $f\left(a\right)=g\left(a\right)$：由最小值得 $f\left(a\right)\geq g\left(a\right)$．假设 $f\left(a\right)>g\left(a\right)$，则存在 $x_0>a$ 使 $f\left(x_0\right)=g\left(a\right)$．取 $c\in\left(a,x_0\right)$，$f\left(x\right)$ 在 $\left[c,+\infty\right)$ 上的最小值 $g\left(c\right)\leq f\left(x_0\right)=g\left(a\right)$，与 $g\left(x\right)$ 严格增矛盾．
+
+    故 $f\left(x\right)=g\left(x\right)$ 在 $\R$ 上是严格增函数．
+  \end{labelled}
+  充要性得证．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（2）问按区间 $\left[a,+\infty\right)$ 是否含极小值点 $2$ 分类．第（3）问的必要性两次使用反证法：$g\left(x\right)$ 不严格增时某个水平线与图像有无穷多个交点；$f\left(a\right)>g\left(a\right)$ 时最小值点在 $a$ 的右侧，将区间左端点移到两者之间即得矛盾．
+\end{remark}
+
+\answertable

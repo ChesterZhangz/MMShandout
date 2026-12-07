@@ -1,0 +1,41 @@
+\unit{01}
+
+\begin{definition}[子集]\label{d:sub}
+若集合 $A$ 的任意元素都是集合 $B$ 的元素，则称 $A$ 是 $B$ 的\term{子集}，记作 $A\subseteq B$．
+\end{definition}
+
+\begin{theorem}[子集的传递性]\label{t:sub}
+若 $A\subseteq B$，$B\subseteq C$，则 $A\subseteq C$．
+\end{theorem}
+
+\section{填空}
+
+\difficulty{1}
+\begin{exercise}
+设 $A=\left\{x\mid x^2=1\right\}$，则 $A=$\blank[6em]{$\left\{-1,1\right\}$}．
+\end{exercise}
+\begin{solution}
+由 $x^2=1$ 得 $x=\pm1$．
+\end{solution}
+
+\section{证明}
+
+\difficulty{2}
+\begin{exercise}[][0pt]
+设 $A=\left\{x\mid x>2\right\}$，$B=\left\{x\mid x>1\right\}$．
+\begin{parts}
+\item 证明：$A\subseteq B$；\answerspace{6}
+\item 判断 $B\subseteq A$ 是否成立，并说明理由．\answerspace{6}
+\end{parts}
+\end{exercise}
+\begin{hint}
+（2）找一个属于 $B$ 而不属于 $A$ 的元素．
+\end{hint}
+\begin{proof}
+\begin{parts}
+\item 任取 $x\in A$，则 $x>2>1$，所以 $x\in B$．由定义~\ref{d:sub}，$A\subseteq B$．
+\item 不成立．$\dfrac32\in B$，但 $\dfrac32\notin A$．
+\end{parts}
+\end{proof}
+
+\answertable

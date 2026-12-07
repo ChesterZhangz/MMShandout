@@ -1,0 +1,87 @@
+% !FRR editorial-standard: 2026-07
+% 示范题配图（2026-12-06，用户：例题都需要精确作图）．坐标由 Python 精确计算（四位小数），函数图象为逐点折线．每幅图一个宏，由 \EVSideFigure 放在示范题干与分析的右侧．
+
+\NewDocumentCommand{\EVFigIIIExCount}{}{%
+\centerfigure[fig:ev03:ex-count]{%
+  \begin{tikzpicture}[scale=.78]
+    \path[use as bounding box] (-1.85,-1.75) rectangle (1.85,1.65);
+    \draw[mms/universe,fill=none] (-1.8,-1.7) rectangle (1.8,1.6);
+    \draw[draw=mmsMain,line width=.75pt] (-0.45,0.3) circle[radius=0.82];
+    \draw[draw=mmsMain,line width=.75pt] (0.45,0.3) circle[radius=0.82];
+    \draw[draw=mmsMain,line width=.75pt] (0,-0.45) circle[radius=0.82];
+    \node[font=\scriptsize] at (-0.75,0.55) {$1$};
+    \node[font=\scriptsize] at (0.75,0.55) {$1$};
+    \node[font=\scriptsize] at (0,-0.85) {$1$};
+    \node[font=\scriptsize] at (0,0.6) {$2$};
+    \node[font=\scriptsize] at (-0.5,-0.3) {$2$};
+    \node[font=\scriptsize] at (0.5,-0.3) {$2$};
+    \node[font=\scriptsize] at (0,0.05) {$3$};
+    \node[font=\scriptsize] at (1.45,-1.35) {$0$};
+    \node[font=\scriptsize] at (-1.25,1.25) {$A_1$};
+    \node[font=\scriptsize] at (1.25,1.25) {$A_2$};
+    \node[font=\scriptsize] at (-1.2,-1.35) {$A_3$};
+  \end{tikzpicture}%
+}{各区域中 $N\left(\omega\right)$ 的值}%
+}
+
+\NewDocumentCommand{\EVFigIIIExShoes}{}{%
+\centerfigure[fig:ev03:ex-shoes]{%
+  \begin{tikzpicture}[scale=.78]
+    \path[use as bounding box] (-0.3,-0.75) rectangle (4.9,1.45);
+    \draw[draw=mmsAccent,line width=.7pt,rounded corners=2pt] (-0.38,-0.05) rectangle (0.38,1.15);
+    \draw[draw=mmsMain,line width=.6pt,fill=mmsMain] (-0.15,0.55) ellipse[x radius=0.1,y radius=0.36];
+    \draw[draw=mmsMain,line width=.6pt,fill=mmsMain] (0.15,0.55) ellipse[x radius=0.1,y radius=0.36];
+    \node[font=\scriptsize] at (0,-0.4) {$1$};
+    \draw[draw=mmsMain,line width=.6pt,fill=white] (0.85,0.55) ellipse[x radius=0.1,y radius=0.36];
+    \draw[draw=mmsMain,line width=.6pt,fill=white] (1.15,0.55) ellipse[x radius=0.1,y radius=0.36];
+    \node[font=\scriptsize] at (1,-0.4) {$2$};
+    \draw[draw=mmsMain,line width=.6pt,fill=mmsMain] (1.85,0.55) ellipse[x radius=0.1,y radius=0.36];
+    \draw[draw=mmsMain,line width=.6pt,fill=white] (2.15,0.55) ellipse[x radius=0.1,y radius=0.36];
+    \node[font=\scriptsize] at (2,-0.4) {$3$};
+    \draw[draw=mmsMain,line width=.6pt,fill=white] (2.85,0.55) ellipse[x radius=0.1,y radius=0.36];
+    \draw[draw=mmsMain,line width=.6pt,fill=mmsMain] (3.15,0.55) ellipse[x radius=0.1,y radius=0.36];
+    \node[font=\scriptsize] at (3,-0.4) {$4$};
+    \draw[draw=mmsMain,line width=.6pt,fill=white] (3.85,0.55) ellipse[x radius=0.1,y radius=0.36];
+    \draw[draw=mmsMain,line width=.6pt,fill=white] (4.15,0.55) ellipse[x radius=0.1,y radius=0.36];
+    \node[font=\scriptsize] at (4,-0.4) {$5$};
+  \end{tikzpicture}%
+}{$n=5$，取出 $4$ 只，$Y=1$}%
+}
+
+\NewDocumentCommand{\EVFigIIIExParity}{}{%
+\centerfigure[fig:ev03:ex-parity]{%
+  \begin{tikzpicture}
+    \path[use as bounding box] (-0.45,-0.35) rectangle (3.948,3.44);
+    \draw[mms/axis] (0,0)--(3.864,0) node[below left,inner sep=1pt] {$n$};
+    \draw[mms/axis] (0,0)--(0,3.36) node[right,inner sep=1.5pt] {$q_n$};
+    \draw[mms/guide] (0,2)--(3.612,2) node[right,font=\scriptsize] {$\tfrac12$};
+    \draw[mms/tick] (0.42,0)--(0.42,-0.07) node[below,font=\scriptsize] {$1$};
+    \draw[mms/tick] (0.84,0)--(0.84,-0.07) node[below,font=\scriptsize] {$2$};
+    \draw[mms/tick] (1.68,0)--(1.68,-0.07) node[below,font=\scriptsize] {$4$};
+    \draw[mms/tick] (2.52,0)--(2.52,-0.07) node[below,font=\scriptsize] {$6$};
+    \draw[mms/tick] (3.36,0)--(3.36,-0.07) node[below,font=\scriptsize] {$8$};
+    \draw[draw=mmsMain,line width=.45pt] (0.42,2.8)--(0.84,2.32)--(1.26,2.128)--(1.68,2.0512)--(2.1,2.0205)--(2.52,2.0082)--(2.94,2.0033)--(3.36,2.0013);
+    \fill[fill=mmsMain] (0.42,2.8) circle[radius=1.3pt];
+    \fill[fill=mmsMain] (0.84,2.32) circle[radius=1.3pt];
+    \fill[fill=mmsMain] (1.26,2.128) circle[radius=1.3pt];
+    \fill[fill=mmsMain] (1.68,2.0512) circle[radius=1.3pt];
+    \fill[fill=mmsMain] (2.1,2.0205) circle[radius=1.3pt];
+    \fill[fill=mmsMain] (2.52,2.0082) circle[radius=1.3pt];
+    \fill[fill=mmsMain] (2.94,2.0033) circle[radius=1.3pt];
+    \fill[fill=mmsMain] (3.36,2.0013) circle[radius=1.3pt];
+    \draw[draw=mmsAccent,line width=.45pt] (0.42,1.2)--(0.84,2.32)--(1.26,1.872)--(1.68,2.0512)--(2.1,1.9795)--(2.52,2.0082)--(2.94,1.9967)--(3.36,2.0013);
+    \fill[fill=mmsAccent] (0.42,1.2) circle[radius=1.3pt];
+    \fill[fill=mmsAccent] (0.84,2.32) circle[radius=1.3pt];
+    \fill[fill=mmsAccent] (1.26,1.872) circle[radius=1.3pt];
+    \fill[fill=mmsAccent] (1.68,2.0512) circle[radius=1.3pt];
+    \fill[fill=mmsAccent] (2.1,1.9795) circle[radius=1.3pt];
+    \fill[fill=mmsAccent] (2.52,2.0082) circle[radius=1.3pt];
+    \fill[fill=mmsAccent] (2.94,1.9967) circle[radius=1.3pt];
+    \fill[fill=mmsAccent] (3.36,2.0013) circle[radius=1.3pt];
+    \node[anchor=west,font=\scriptsize,text=mmsMain] at (0.483,3.04) {$p=0.3$};
+    \node[anchor=west,font=\scriptsize,text=mmsAccent] at (0.483,1.08) {$p=0.7$};
+    \draw[mms/tick] (0,1.2)--(-0.07,1.2) node[left,font=\scriptsize] {$0.3$};
+    \draw[mms/tick] (0,2.8)--(-0.07,2.8) node[left,font=\scriptsize] {$0.7$};
+  \end{tikzpicture}%
+}{$q_n=\frac12+\frac12\left(1-2p\right)^n$}%
+}

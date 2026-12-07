@@ -1,0 +1,13 @@
+build/
+output/
+output/qa/**/pages/
+*.synctex.gz
+.DS_Store
+*-frranswers.tex
+__pycache__/
+*.py[cod]
+
+# 编写资料只留在本地，仓库只收构建源码与README
+*.md
+!/README.md
+/planning/

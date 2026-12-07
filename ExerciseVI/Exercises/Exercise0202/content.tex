@@ -1,0 +1,176 @@
+\unit{0202}
+
+\begin{exercise}[2024届延安中学高三上期中·T14]
+已知数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n=n^3$，则 $\dfrac52\left(a_1+a_5\right)$ 的值为\blank{$155$}．
+\end{exercise}
+\begin{solution}
+$a_1=S_1=1$，$a_5=S_5-S_4=125-64=61$．
+
+所以 $\dfrac52\left(a_1+a_5\right)=155$．
+\end{solution}
+
+\begin{exercise}[2024届七宝中学高三三模·T7]
+数列 $\left\{a_n\right\}$ 满足 $a_{n+2}-a_n=2$，$a_1=1$，$a_4=4$，则数列 $\left\{a_n\right\}$ 的前 $20$ 项和为\blank{$210$}．
+\end{exercise}
+\begin{solution}
+由 $a_4-a_2=2$ 得 $a_2=2$．奇数项和偶数项分别成公差为 $2$ 的等差数列．
+
+因此 $a_{2k-1}=2k-1$，$a_{2k}=2k$，即 $a_n=n$，所求和为 $\dfrac{20\left(1+20\right)}2=210$．
+\end{solution}
+
+\begin{exercise}[2024届七宝等三校高三11月联考·T6]
+设 $S_n$ 为数列 $\left\{a_n\right\}$ 的前 $n$ 项和．已知 $a_1=4$，且 $S_n+S_{n+1}=\dfrac53a_{n+1}$（$n\in\mathbb{N}^*$），则 $a_n$ 为\blank[11em]{$a_1=4$，$a_n=3\cdot 4^{n-1}$（$n\geq2$）}．
+\end{exercise}
+\begin{solution}
+代入 $S_{n+1}=S_n+a_{n+1}$，整理得 $a_{n+1}=3S_n$，从而 $S_{n+1}=4S_n$．
+
+因为 $S_1=4$，所以 $S_n=4^n$．于是 $a_1=4$，且当 $n\geq2$ 时，$a_n=3\cdot 4^{n-1}$．
+\end{solution}
+
+\begin{exercise}[2024届巴蜀中学高考适应性月考六·T7]
+数列 $\left\{a_n\right\}$ 各项均非零，$a_1=1$、$a_2=2$，且对任意正整数 $n$，有 $\dfrac{a_{n+2}}{a_{n+1}}=2\dfrac{a_{n+1}}{a_n}$，则 $a_n$ 为\blank[7em]{$2^{\dfrac{n\left(n-1\right)}2}$}．
+\end{exercise}
+\begin{solution}
+数列 $\left\{\dfrac{a_{n+1}}{a_n}\right\}$ 的首项为 $2$，公比为 $2$，故 $\dfrac{a_{n+1}}{a_n}=2^n$．
+
+当 $n\geq2$ 时，连乘得 $\dfrac{a_n}{a_1}=\displaystyle\prod_{j=1}^{n-1}\dfrac{a_{j+1}}{a_j}=2^{1+2+\cdots+\left(n-1\right)}=2^{\dfrac{n\left(n-1\right)}2}$．
+
+该式在 $n=1$ 时也成立，所以 $a_n=2^{\dfrac{n\left(n-1\right)}2}$．
+\end{solution}
+
+\begin{exercise}[2024届七宝中学高三3月月考·T12]
+实数数列 $\left\{a_n\right\}$ 满足 $a_1=a$，$a_{n+1}=2a_n+\dfrac2{a_n}-3$（$n\in\mathbb N^*$）．若该数列每项均有定义且严格递增，则实数 $a$ 的取值范围为\blank[8em]{$\left(0,\dfrac12\right)\cup\left(2,+\infty\right)$}．
+\end{exercise}
+\begin{solution}
+令 $f\left(x\right)=2x+\dfrac2x-3$（$x\ne0$）．由于 $f\left(x\right)-x=\dfrac{\left(x-1\right)\left(x-2\right)}x$，递增要求每项位于 $\left(0,1\right)$ 或 $\left(2,+\infty\right)$．
+
+若 $a>2$，由 $f\left(x\right)>x>2$ 可知后续各项都大于 $2$ 且严格递增．
+
+若 $0<a<1$，则 $f\left(a\right)-1=\dfrac{2\left(a-1\right)^2}{a}>0$，所以第二项必须大于 $2$．
+
+由 $f\left(a\right)-2=\dfrac{\left(2a-1\right)\left(a-2\right)}a$ 可得 $0<a<\dfrac12$，此时从第二项起各项均大于 $2$ 且严格递增．
+
+故 $a\in\left(0,\dfrac12\right)\cup\left(2,+\infty\right)$．
+\end{solution}
+
+\begin{exercise}[2024届南洋模范高三10月月考·T19（1）]
+数列 $\left\{a_n\right\}$ 满足 $a_1=2$，$a_{n+1}=\dfrac12a_n+2$（$n\in\mathbb N^*$）．求实数 $c$，使得 $\left\{a_n-c\right\}$ 为等比数列，并求 $a_n$．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+由递推式可得 $a_2=3$、$a_3=\dfrac72$．若 $\left\{a_n-c\right\}$ 为等比数列，则 $\left(3-c\right)^2=\left(2-c\right)\left(\dfrac72-c\right)$，解得 $c=4$．
+
+此时 $a_{n+1}-4=\dfrac12\left(a_n-4\right)$，且 $a_1-4=-2\ne0$，所以 $\left\{a_n-4\right\}$ 确为等比数列．
+
+由 $a_n-4=-2\left(\tfrac12\right)^{n-1}$ 得 $a_n=4-2^{2-n}$．
+\end{solution}
+
+\begin{exercise}[2024届巴蜀中学高考适应性月考三·T19（2）]
+设 $a_1=3$，且 $a_{n+1}=a_n^2$（$n\in\mathbb{N}^*$）．写出 $a_n$ 的通项公式，并用数学归纳法证明．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+由前几项 $3,3^2,3^4$，猜想 $a_n=3^{2^{n-1}}$．
+
+当 $n=1$ 时，$3^{2^0}=3=a_1$，猜想成立．
+
+假设 $n=k$（$k\geq1$）时成立，则 $a_{k+1}=a_k^2=\left(3^{2^{k-1}}\right)^2=3^{2^k}$，故 $n=k+1$ 时也成立．
+
+由数学归纳法，$a_n=3^{2^{n-1}}$ 对所有正整数 $n$ 成立．
+\end{solution}
+
+\begin{exercise}[2024届南洋模范高三10月月考·T7]
+设等差数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n=\left(t-2\right)n^2+n+t$．
+\begin{parts}
+\item 求 $t$ 和 $a_n$．\answerspace{7}
+\item 令 $b_n=\dfrac1{a_n}$．写出只含 $b_n$、$b_{n+1}$ 的递推式和首项，再由该递推式求 $b_n$．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 等差数列的前 $n$ 项和为 $na_1+\dfrac{n\left(n-1\right)}2d$，其中 $d$ 为公差．
+
+这个多项式与 $\left(t-2\right)n^2+n+t$ 在所有正整数处取值相同，比较常数项得 $t=0$．再比较二次项得 $d=-4$．
+
+由 $a_1=S_1=-1$ 得 $a_n=3-4n$．
+
+\item 由 $a_n<0$ 可知 $b_n<0$．等式 $a_{n+1}=a_n-4$ 给出 $\dfrac1{b_{n+1}}=\dfrac1{b_n}-4$，所以 $b_1=-1$，$b_{n+1}=\dfrac{b_n}{1-4b_n}$．
+
+从 $b_1=-1$ 出发，若 $b_n<0$，则 $1-4b_n>0$，且 $b_{n+1}<0$．因此递推中的各项均可取倒数．
+
+对分式递推两边取倒数，得 $\dfrac1{b_{n+1}}-\dfrac1{b_n}=-4$．因此 $\left\{\dfrac1{b_n}\right\}$ 是首项为 $-1$、公差为 $-4$ 的等差数列，故 $b_n=\dfrac1{3-4n}$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024届延安中学高三上期中·T20（1）（2）]
+无穷数列 $\left\{a_n\right\}$ 满足 $a_{uv}=a_u+a_v-1$，其中 $u$、$v$ 为任意正整数．
+\begin{parts}
+\item 若 $a_2+a_3+a_4+a_6=0$，求 $a_{12}$ 和 $a_{144}$．\answerspace{7}
+\item 设 $b_n=a_{3^n}$，且 $a_{27}=-5$．证明 $\left\{b_n\right\}$ 是等差数列，并求其前 $n$ 项和．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 由已知等式可得 $a_4=2a_2-1$、$a_6=a_2+a_3-1$．
+
+因此 $4a_2+2a_3-2=0$，即 $2a_2+a_3=1$．
+
+所以 $a_{12}=a_4+a_3-1=-1$，$a_{144}=2a_{12}-1=-3$．
+
+\item 由于 $b_{n+1}=a_{3^n\cdot3}=b_n+a_3-1$，数列 $\left\{b_n\right\}$ 的公差为 $a_3-1$．
+
+又 $b_1=a_3$，$b_3=a_{27}=-5$，所以 $3a_3-2=-5$，得 $a_3=-1$．
+
+于是 $b_n=-1-2\left(n-1\right)=1-2n$，其前 $n$ 项和为 $-n^2$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024—2025学年湖南师大附中高二下期中·T15]
+在正整数数列 $\left\{a_n\right\}$ 中，若 $a_n$ 为偶数，则 $a_{n+1}=\dfrac{a_n}{2}$，若 $a_n$ 为奇数，则 $a_{n+1}=a_n+3$．设 $S_n$ 为该数列的前 $n$ 项和．
+\begin{parts}
+\item 当 $a_1=10$ 时，求 $S_3$、$S_6$ 和 $S_{10}$．\answerspace{7}
+\item 若 $S_3=17$，求 $a_1$．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 前六项依次为 $10$、$5$、$8$、$4$、$2$、$1$．从第 $4$ 项起，$4$、$2$、$1$ 循环出现．
+
+因此 $S_3=23$，$S_6=30$，$S_{10}=30+4+2+1+4=41$．
+
+\item 当 $a_1$ 为奇数时，$a_2=a_1+3$，$a_3=\dfrac{a_1+3}{2}$，故 $\dfrac{5a_1+9}{2}=17$，解得 $a_1=5$．
+
+当 $a_1=4k$（$k\in\mathbb{N}^*$）时，$a_2=2k$，$a_3=k$，$S_3=7k$，不能等于 $17$．
+
+当 $a_1=2k$ 且 $k$ 为正奇数时，$a_2=k$，$a_3=k+3$，$S_3=4k+3$，也不能等于 $17$．
+
+$a_1=5$ 时前三项为 $5$、$8$、$4$，满足 $S_3=17$．故 $a_1=5$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024届延安中学高三3月月考·T19]
+记 $\left\lfloor x\right\rfloor$ 为不超过 $x$ 的最大整数．数列 $\left\{a_n\right\}$ 满足 $a_1=2$，$a_2=6$，$a_{n+2}+5a_n=6a_{n+1}$．设 $b_n=\left\lfloor\log_5 a_{n+1}\right\rfloor$，$S_n$ 为数列 $\left\{\dfrac{1000}{b_n b_{n+1}}\right\}$ 的前 $n$ 项和．
+\begin{parts}
+\item 证明数列 $\left\{a_{n+1}-a_n\right\}$ 是等比数列，并求 $a_n$．\answerspace{7}
+\item 求 $\left\lfloor S_{2023}\right\rfloor$．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 令 $c_n=a_{n+1}-a_n$，则 $c_{n+1}=5c_n$ 且 $c_1=4\ne0$，所以 $\left\{c_n\right\}$ 是等比数列，$c_n=4\cdot 5^{n-1}$．
+
+当 $n\geq2$ 时，$a_n=2+\displaystyle\sum_{k=1}^{n-1}c_k=2+\left(5^{n-1}-1\right)=5^{n-1}+1$．$n=1$ 时也符合该式．
+
+\item 由 $5^n<5^n+1<5^{n+1}$ 得 $b_n=\left\lfloor\log_5\left(5^n+1\right)\right\rfloor=n$．
+
+由 $\dfrac1{n\left(n+1\right)}=\dfrac1n-\dfrac1{n+1}$ 裂项相消，得 $S_n=1000\left(1-\dfrac1{n+1}\right)$．
+
+由于 $999<S_{2023}=1000-\dfrac{1000}{2024}<1000$，故 $\left\lfloor S_{2023}\right\rfloor=999$．
+
+\end{parts}
+\end{solution}
+
+\answertable

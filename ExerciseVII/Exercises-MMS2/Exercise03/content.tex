@@ -1,0 +1,276 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业 03：古典概型与条件概率（对应 2027Winter 第二课前两个板块）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{03}
+\label{m2:ex:03}
+
+对应寒假讲义第二课的前两个板块：古典概型与事件的关系、条件概率与全概率公式．选填部分训练样本点的计数与互斥事件、相互独立事件的概率运算；解答题训练全概率公式与贝叶斯公式、按距离分类计数求分布、以概率比较为依据的决策，以及由全概率公式建立递推关系．
+
+% 题源ID：EVII-M2-03-P01；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/03-2025嘉定二模.pdf（第1页）；题号：T9；范围：补写“任取一个”，使随机试验明确；其余不变．教学功能：古典概型中样本点的计数与整除的判定（讲义板块一）．
+\difficulty{1}
+\begin{exercise}[2025嘉定二模·T9]
+在由 $1$、$2$、$3$、$4$、$5$ 这五个数组成的无重复数字的四位数中任取一个，其能被 $3$ 整除的概率为\blank[3em]{$\dfrac15$}．
+\end{exercise}
+\begin{solution}
+样本点为无重复数字的四位数，共 $\mathrm P_5^4=120$ 个，等可能．
+
+五个数之和为 $15$，四位数的各位数字之和等于 $15$ 减去未用到的数，它能被 $3$ 整除当且仅当未用到的数是 $3$，这样的四位数由 $1$、$2$、$4$、$5$ 组成，有 $\mathrm P_4^4=24$ 个．所以所求概率为 $\dfrac{24}{120}=\dfrac15$．
+\end{solution}
+
+% 题源ID：EVII-M2-03-P02；类别：原题；精确路径：https://gaokao-math.pages.dev/春季高考/2025/2025春季上海.pdf（第2页，非官方排版，附参考答案）；题号：T15；范围：保留原题与选项，仅统一符号和排版．教学功能：相互独立事件同时发生的概率与概率的加法公式（讲义板块一）．
+\difficulty{2}
+\begin{exercise}[2025上海春考·T15]
+有一四边形 $ABCD$，对于其四边 $AB$、$BC$、$CD$、$DA$，按顺序分别抛掷一枚质量均匀的硬币：如硬币正面朝上，则将其擦去；如硬币反面朝上，则不擦去．最后，以 $A$ 为起点沿着尚未擦去的边出发，可以到达 $C$ 点的概率为\choice{$\mathrm B$}
+\begin{choices}(4)
+  \task $\dfrac12$
+  \task $\dfrac7{16}$
+  \task $\dfrac14$
+  \task $\dfrac3{16}$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm B$．记 $E$ 为边 $AB$、$BC$ 都未擦去，$F$ 为边 $AD$、$DC$ 都未擦去．从 $A$ 出发可以到达 $C$，当且仅当 $E$、$F$ 至少有一个发生．
+
+四次抛掷相互独立，每条边未擦去的概率为 $\dfrac12$，所以 $P\left(E\right)=P\left(F\right)=\dfrac14$，$P\left(E\cap F\right)=\dfrac1{16}$．
+
+所求概率为 $P\left(E\cup F\right)=\dfrac14+\dfrac14-\dfrac1{16}=\dfrac7{16}$．其余选项错误的原因如下：
+\begin{labelled}
+  \item[A：] 误将 $E$、$F$ 当作互斥事件相加；
+  \item[C：] 只考虑一条路径；
+  \item[D：] 为 $\dfrac14-\dfrac1{16}$，只计入经过 $B$ 而不经过 $D$ 的情形．
+\end{labelled}
+\end{solution}
+\begin{remark}
+也可用间接法检验：到达不了 $C$ 当且仅当两条路径都被切断，概率为 $\left(1-\dfrac14\right)^2=\dfrac9{16}$．
+\end{remark}
+
+% 题源ID：EVII-M2-03-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/16-2025长宁二模.pdf（第1页，答案第5页；已回看题面和答案图像且一致）；题号：T4；范围：保留原题，仅统一符号和排版．教学功能：按互斥来源分类的全概率．
+\difficulty{1}
+\begin{exercise}[2025长宁二模·T4]
+某水果店的苹果，$60\%$ 来自 $A$ 基地，$40\%$ 来自 $B$ 基地．$A$ 基地苹果的新鲜率为 $90\%$，$B$ 基地苹果的新鲜率为 $85\%$．从该水果店随机选取一个苹果，则选到新鲜苹果的概率是\blank[3em]{$0.88$}．
+\end{exercise}
+\begin{solution}
+按苹果来源分类，两种来源互不重叠且覆盖全部苹果．由全概率公式，选到新鲜苹果的概率为 $0.6\times0.9+0.4\times0.85=0.54+0.34=0.88$．
+\end{solution}
+
+% 题源ID：EVII-M2-03-P08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/01-2025黄浦一模.pdf（第1页，答案第5页；已回看答案图像且一致）；题号：T13；范围：保留题意、数据与选项；统一符号、标点和排版．教学功能：用交集判断互斥．
+\difficulty{1}
+\begin{exercise}[2025黄浦一模·T13]
+掷一颗质地均匀的骰子，记录朝上面的点数．设事件 $E$ 为点数是奇数，事件 $F$ 为点数是偶数，事件 $G$ 为点数是 $3$ 的倍数，事件 $H$ 为点数是 $4$．下列每对事件中，不是互斥事件的为\choice{$\mathrm B$}
+\begin{choices}(4)
+  \task $E$ 与 $F$
+  \task $F$ 与 $G$
+  \task $E$ 与 $H$
+  \task $G$ 与 $H$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm B$．$E=\left\{1,3,5\right\}$，$F=\left\{2,4,6\right\}$，$G=\left\{3,6\right\}$，$H=\left\{4\right\}$．$E\cap F$、$E\cap H$、$G\cap H$ 均为空集，$\mathrm A$、$\mathrm C$、$\mathrm D$ 均为互斥事件；而 $F\cap G=\left\{6\right\}\neq\varnothing$，$F$ 与 $G$ 不是互斥事件．
+\end{solution}
+
+% 题源ID：EVII-M2-03-P09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/06-2025嘉定一模.pdf（第2页，答案第5页；已回看答案图像且一致）；题号：T15；范围：保留题意、数据与选项；统一符号、标点和排版．教学功能：用概率乘法等式判断独立性．
+\difficulty{2}
+\begin{exercise}[2025嘉定一模·T15]
+假定生男生女是等可能的，设事件 $A$ 为一个家庭中既有男孩又有女孩，事件 $B$ 为一个家庭中最多有一个女孩．针对以下两种情形：
+\begin{statements}
+  \item 家庭中有 $2$ 个小孩；
+  \item 家庭中有 $3$ 个小孩．
+\end{statements}
+下面说法正确的是\choice{$\mathrm B$}
+\begin{choices}(1)
+  \task ①中事件 $A$ 与事件 $B$ 相互独立，②中事件 $A$ 与事件 $B$ 相互独立
+  \task ①中事件 $A$ 与事件 $B$ 不相互独立，②中事件 $A$ 与事件 $B$ 相互独立
+  \task ①中事件 $A$ 与事件 $B$ 相互独立，②中事件 $A$ 与事件 $B$ 不相互独立
+  \task ①中事件 $A$ 与事件 $B$ 不相互独立，②中事件 $A$ 与事件 $B$ 不相互独立
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm B$．按出生次序记录性别，逐个情形判断：
+\begin{statements}
+  \item 有 $4$ 种等可能结果，$P\left(A\right)=\dfrac24$，$P\left(B\right)=\dfrac34$，$P\left(A\cap B\right)=\dfrac24\neq\dfrac24\times\dfrac34$，故不相互独立，排除 $\mathrm A$、$\mathrm C$；
+  \item 有 $8$ 种等可能结果，$P\left(A\right)=\dfrac68$，$P\left(B\right)=\dfrac48$，$A\cap B$ 是恰有一个女孩，有 $3$ 种结果，$P\left(A\cap B\right)=\dfrac38=\dfrac68\times\dfrac48$，故相互独立，排除 $\mathrm D$．
+\end{statements}
+\end{solution}
+
+% 题源ID：EVII-M2-03-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/06-2025普陀二模.pdf（第1页，答案第5页；已回看答案图像且一致）；题号：T7；范围：保留题意、数据与选项；统一符号、标点和排版．教学功能：缩小样本空间求条件概率．
+\difficulty{2}
+\begin{exercise}[2025普陀二模·T7]
+在一个不透明的盒中装着标有数字 $1$、$2$、$3$、$4$ 的大小与质地都相同的小球各 $2$ 个，现从该盒中一次取出 $2$ 个球．设事件 $A$ 为取出 $2$ 个球的数字之和大于 $5$，事件 $B$ 为取出的 $2$ 个球中最小数字是 $2$，则 $P\left(B\mid A\right)=$\blank[3em]{$\dfrac25$}．
+\end{exercise}
+\begin{solution}
+将 $8$ 个小球分别编号，取出两个的各组合等可能．满足 $A$ 的数字组合为 $\left(2,4\right)$、$\left(3,3\right)$、$\left(3,4\right)$、$\left(4,4\right)$，分别有 $4$、$1$、$4$、$1$ 种取法，共 $10$ 种．
+
+其中满足 $B$ 的只有 $\left(2,4\right)$，有 $4$ 种取法，故 $P\left(B\mid A\right)=\dfrac4{10}=\dfrac25$．
+\end{solution}
+
+% 题源ID：EVII-M2-03-P03；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/05-2024虹口二模.pdf（第3页）；题号：T19；范围：保留原题三个小题（原（1）、（2）①、（2）②依次记为（a）（b）（c）），仅统一符号和排版．教学功能：全概率公式与贝叶斯公式，正态分布的区间概率（讲义板块二）．
+\difficulty{2}
+\begin{exercise}[2024虹口二模·T19]
+某企业监控汽车零件的生产过程，现从汽车零件中随机抽取 $100$ 件作为样本，测得质量差（零件质量与标准质量之差的绝对值）的样本数据如下表：
+\begin{datatable}{cccccc}
+质量差（单位：mg） & $54$ & $57$ & $60$ & $63$ & $66$\\
+\midrule
+件数（单位：件） & $5$ & $21$ & $46$ & $25$ & $3$\\
+\end{datatable}
+已知该企业共有两条生产汽车零件的生产线，其中全部零件的 $\dfrac34$ 来自第 $1$ 条生产线．若两条生产线的废品率分别为 $0.016$ 和 $0.012$，且这两条生产线是否产出废品是相互独立的．参考数据：若随机变量 $X\sim N\left(\mu,\sigma^2\right)$，则 $P\left(\mu-\sigma<X\leq\mu+\sigma\right)\approx0.6827$，$P\left(\mu-2\sigma<X\leq\mu+2\sigma\right)\approx0.9545$，$P\left(\mu-3\sigma<X\leq\mu+3\sigma\right)\approx0.9973$．
+
+\begin{parts}
+  \item
+  求样本质量差的平均数 $\bar x$；假设零件的质量差 $X\sim N\left(\mu,\sigma^2\right)$，其中 $\sigma^2=16$，用 $\bar x$ 作为 $\mu$ 的近似值，求 $P\left(56<X<68\right)$ 的值．
+  \answerspace{6}
+
+  \item
+  现从该企业生产的汽车零件中随机抽取一件，求抽取的零件为废品的概率．
+  \answerspace{5}
+
+  \item
+  若抽取出的零件为废品，求该废品来自第 $1$ 条生产线的概率．
+  \answerspace{5}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $\bar x=\dfrac{54\times5+57\times21+60\times46+63\times25+66\times3}{100}=\dfrac{6000}{100}=60$．
+
+  $\mu\approx60$，$\sigma=4$，$56=\mu-\sigma$，$68=\mu+2\sigma$．由正态密度曲线关于 $x=\mu$ 对称，
+  $$
+    P\left(56<X<68\right)=\dfrac12P\left(\mu-\sigma<X\leq\mu+\sigma\right)+\dfrac12P\left(\mu-2\sigma<X\leq\mu+2\sigma\right) .
+  $$
+
+  所以 $P\left(56<X<68\right)\approx\dfrac{0.6827+0.9545}2=0.8186$．
+  \item 记 $B_i$ 为抽取的零件来自第 $i$ 条生产线（$i=1,2$），$A$ 为抽取的零件为废品，则 $P\left(B_1\right)=\dfrac34$，$P\left(B_2\right)=\dfrac14$，$P\left(A\mid B_1\right)=0.016$，$P\left(A\mid B_2\right)=0.012$．
+
+  由全概率公式，$P\left(A\right)=\dfrac34\times0.016+\dfrac14\times0.012=0.015$．
+  \item 由贝叶斯公式，$P\left(B_1\mid A\right)=\dfrac{P\left(B_1\right)P\left(A\mid B_1\right)}{P\left(A\right)}=\dfrac{0.012}{0.015}=0.8$．
+\end{parts}
+\end{solution}
+\begin{remark}
+$X$ 是连续型随机变量，$P\left(X=68\right)=0$，区间端点开闭不影响概率．第（3）问的条件概率是第（2）问中第一条路径在全部通向废品的路径中所占的比例．
+\end{remark}
+
+% 题源ID：EVII-M2-03-P04；类别：原题；精确路径：https://gaokao-math.pages.dev/普通高考/2019/2019江苏.pdf（附加题，非官方排版）；题号：T23；范围：保留原题两问，仅统一符号和排版．教学功能：古典概型中按距离分类计数样本点，正难则反（讲义板块一）．
+\difficulty{2}
+\begin{exercise}[2019江苏·T23]
+在平面直角坐标系 $xOy$ 中，设点集 $A_n=\left\{\left(0,0\right),\left(1,0\right),\left(2,0\right),\cdots,\left(n,0\right)\right\}$，$B_n=\left\{\left(0,1\right),\left(n,1\right)\right\}$，$C_n=\left\{\left(0,2\right),\left(1,2\right),\left(2,2\right),\cdots,\left(n,2\right)\right\}$，$n\in\N^*$．令 $M_n=A_n\cup B_n\cup C_n$．从集合 $M_n$ 中任取两个不同的点，用随机变量 $X$ 表示它们之间的距离．
+
+\begin{parts}
+  \item
+  当 $n=1$ 时，求 $X$ 的概率分布．
+  \answerspace{9}
+
+  \item
+  对给定的正整数 $n$（$n\geq3$），求概率 $P\left(X\leq n\right)$（用 $n$ 表示）．
+  \answerspace{11}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $n=1$ 时，$M_1$ 由 $\left(0,0\right)$、$\left(1,0\right)$、$\left(0,1\right)$、$\left(1,1\right)$、$\left(0,2\right)$、$\left(1,2\right)$ 共 $6$ 个点组成，任取两点有 $\mathrm C_6^2=15$ 种取法，等可能．
+
+  按两点间的距离分类：
+  \begin{branches}
+    \item[距离为 $1$：] 横向 $3$ 对，纵向相邻 $4$ 对，共 $7$ 对；
+    \item[距离为 $\sqrt2$：] 两个单位正方形的对角线，共 $4$ 对；
+    \item[距离为 $2$：] $\left(0,0\right)$ 与 $\left(0,2\right)$、$\left(1,0\right)$ 与 $\left(1,2\right)$，共 $2$ 对；
+    \item[距离为 $\sqrt5$：] $\left(0,0\right)$ 与 $\left(1,2\right)$、$\left(1,0\right)$ 与 $\left(0,2\right)$，共 $2$ 对．
+  \end{branches}
+  所以 $X$ 的分布为 $\begin{pmatrix}1&\sqrt2&2&\sqrt5\\\dfrac7{15}&\dfrac4{15}&\dfrac2{15}&\dfrac2{15}\end{pmatrix}$．
+  \item $M_n$ 共有 $2n+4$ 个点，任取两点有 $\mathrm C_{2n+4}^2=\left(n+2\right)\left(2n+3\right)$ 种取法，等可能．先求 $P\left(X>n\right)$．
+
+  同一直线上的两点距离不超过 $n$；$\left(0,1\right)$ 与 $\left(n,1\right)$ 的距离为 $n$．
+
+  $A_n$ 中的点 $\left(i,0\right)$ 与 $C_n$ 中的点 $\left(j,2\right)$ 的距离为 $\sqrt{\left(i-j\right)^2+4}$：
+  \begin{branches}
+    \item[$\left\lvert i-j\right\rvert\leq n-1$ 时：] 由 $n\geq3$，$\left(n-1\right)^2+4\leq n^2$，距离不超过 $n$；
+    \item[$\left\lvert i-j\right\rvert=n$ 时：] 距离为 $\sqrt{n^2+4}>n$，这样的点对有 $2$ 对．
+  \end{branches}
+
+  $B_n$ 中的点与 $A_n\cup C_n$ 中的点的距离不超过 $\sqrt{n^2+1}$，大于 $n$ 当且仅当横坐标之差为 $n$，即 $\left(0,1\right)$ 与 $\left(n,0\right)$、$\left(n,2\right)$，$\left(n,1\right)$ 与 $\left(0,0\right)$、$\left(0,2\right)$，共 $4$ 对．
+
+  所以 $P\left(X>n\right)=\dfrac6{\left(n+2\right)\left(2n+3\right)}$，$P\left(X\leq n\right)=1-\dfrac6{\left(n+2\right)\left(2n+3\right)}$．
+\end{parts}
+\end{solution}
+\begin{remark}
+距离大于 $n$ 的点对只有横坐标相差 $n$ 的少数几对，用对立事件计算；$n\geq3$ 的条件用于保证 $\left(n-1\right)^2+4\leq n^2$．
+\end{remark}
+
+% 题源ID：EVII-M2-03-P05；类别：原题；精确路径：https://gaokao-math.pages.dev/普通高考/2024/2024新高考2.pdf（第4页，非官方排版）；题号：T18；范围：保留原题，第（2）问的①②依次记为（b）（c），仅统一符号和排版．教学功能：相互独立事件的概率，以概率与期望的比较为依据作出决策（讲义板块一）．
+\difficulty{2}
+\begin{exercise}[2024新高考二卷·T18]
+某投篮比赛分为两个阶段，每个参赛队由两名队员组成．比赛具体规则如下：第一阶段由参赛队中一名队员投篮 $3$ 次，若 $3$ 次都未投中，则该队被淘汰，比赛成绩为 $0$ 分；若至少投中 $1$ 次，则该队进入第二阶段．第二阶段由该队的另一名队员投篮 $3$ 次，每次投篮投中得 $5$ 分，未投中得 $0$ 分．该队的比赛成绩为第二阶段的得分总和．某参赛队由甲、乙两名队员组成，设甲每次投中的概率为 $p$，乙每次投中的概率为 $q$，各次投中与否相互独立．
+
+\begin{parts}
+  \item
+  若 $p=0.4$，$q=0.5$，甲参加第一阶段比赛，求甲、乙所在队的比赛成绩不少于 $5$ 分的概率．
+  \answerspace{5}
+
+  \item
+  假设 $0<p<q$．为使得甲、乙所在队的比赛成绩为 $15$ 分的概率最大，应该由谁参加第一阶段比赛．
+  \answerspace{7}
+
+  \item
+  假设 $0<p<q$．为使得甲、乙所在队的比赛成绩的数学期望最大，应该由谁参加第一阶段比赛．
+  \answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 成绩不少于 $5$ 分，当且仅当甲 $3$ 次中至少投中 $1$ 次，且乙 $3$ 次中至少投中 $1$ 次．所求概率为 $\left(1-0.6^3\right)\left(1-0.5^3\right)=0.784\times0.875=0.686$．
+  \item 甲参加第一阶段时，成绩为 $15$ 分的概率为 $P_1=\left[1-\left(1-p\right)^3\right]q^3$；乙参加第一阶段时，为 $P_2=\left[1-\left(1-q\right)^3\right]p^3$．
+
+  记 $g\left(t\right)=\dfrac{1-\left(1-t\right)^3}{t^3}=\dfrac3{t^2}-\dfrac3t+1$（$0<t<1$），则 $\dfrac{P_1}{P_2}=\dfrac{g\left(p\right)}{g\left(q\right)}$．
+
+  $g'\left(t\right)=-\dfrac6{t^3}+\dfrac3{t^2}=\dfrac{3\left(t-2\right)}{t^3}<0$，$g$ 在 $\left(0,1\right)$ 上严格递减．由 $p<q$，$g\left(p\right)>g\left(q\right)>0$，所以 $P_1>P_2$，应由甲参加第一阶段比赛．
+  \item 甲参加第一阶段时，进入第二阶段的概率为 $1-\left(1-p\right)^3$，第二阶段乙投中次数 $Y\sim B\left(3,q\right)$，成绩的期望为 $E_1=\left[1-\left(1-p\right)^3\right]\cdot15q$；乙参加第一阶段时，$E_2=\left[1-\left(1-q\right)^3\right]\cdot15p$．
+
+  记 $h\left(t\right)=\dfrac{1-\left(1-t\right)^3}t=t^2-3t+3$，它在 $\left(0,1\right)$ 上严格递减，且 $h\left(t\right)>0$．
+
+  $\dfrac{E_1}{E_2}=\dfrac{h\left(p\right)}{h\left(q\right)}>1$，所以应由甲参加第一阶段比赛．
+\end{parts}
+\end{solution}
+\begin{remark}
+比较两个含参数的概率时，将它们写成同一个函数在 $p$、$q$ 处的值之比，再由函数的单调性判断．结论为两种标准下都由投篮命中率较低的队员参加第一阶段．
+\end{remark}
+
+% 题源ID：EVII-M2-03-P06；类别：原题；精确路径：https://gaokao-math.pages.dev/普通高考/2020/2020江苏.pdf（附加题，非官方排版）；题号：T23；范围：保留原题两问，仅统一符号和排版．教学功能：由全概率公式建立概率的递推关系，求期望的通项（讲义板块二的迁移）．
+\difficulty{3}
+\begin{exercise}[2020江苏·T23]
+甲口袋中装有 $2$ 个黑球和 $1$ 个白球，乙口袋中装有 $3$ 个白球．现从甲、乙两口袋中各任取一个球交换放入另一口袋，重复 $n$ 次这样的操作，记甲口袋中黑球个数为 $X_n$，恰有 $2$ 个黑球的概率为 $p_n$，恰有 $1$ 个黑球的概率为 $q_n$．
+
+\begin{parts}
+  \item
+  求 $p_1$、$q_1$ 和 $p_2$、$q_2$．
+  \answerspace{10}
+
+  \item
+  求 $2p_n+q_n$ 与 $2p_{n-1}+q_{n-1}$ 的递推关系式和 $X_n$ 的数学期望 $E\left(X_n\right)$（用 $n$ 表示）．
+  \answerspace{13}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 每次操作中，两口袋各取一球相互独立，袋中每个球被取到的可能性相等．
+
+  第 $1$ 次操作：甲取出白球（概率 $\dfrac13$）时甲仍有 $2$ 个黑球，取出黑球（概率 $\dfrac23$）时甲有 $1$ 个黑球，所以 $p_1=\dfrac13$，$q_1=\dfrac23$．
+
+  按操作前甲口袋中黑球的个数，一次操作的转移概率为：
+  \begin{branches}
+    \item[甲有 $2$ 个黑球时：] 乙全白，下一次保持 $2$ 个黑球的概率为 $\dfrac13$，变为 $1$ 个的概率为 $\dfrac23$；
+    \item[甲有 $1$ 个黑球时：] 甲、乙都是 $1$ 黑 $2$ 白，甲取白、乙取黑使甲变为 $2$ 个黑球，概率为 $\dfrac23\times\dfrac13=\dfrac29$；甲取黑、乙取白使甲变为 $0$ 个，概率为 $\dfrac13\times\dfrac23=\dfrac29$；保持 $1$ 个的概率为 $\dfrac59$；
+    \item[甲有 $0$ 个黑球时：] 乙有 $2$ 黑 $1$ 白，甲必取白球，乙取黑球（概率 $\dfrac23$）使甲变为 $1$ 个黑球．
+  \end{branches}
+  由全概率公式，$p_2=\dfrac13p_1+\dfrac29q_1=\dfrac19+\dfrac4{27}=\dfrac7{27}$，$q_2=\dfrac23p_1+\dfrac59q_1=\dfrac29+\dfrac{10}{27}=\dfrac{16}{27}$．
+  \item 由第（1）问的转移概率及全概率公式，$n\geq2$ 时
+  $$
+    p_n=\dfrac13p_{n-1}+\dfrac29q_{n-1},\qquad q_n=\dfrac23p_{n-1}+\dfrac59q_{n-1}+\dfrac23\left(1-p_{n-1}-q_{n-1}\right)=-\dfrac19q_{n-1}+\dfrac23 .
+  $$
+
+  所以 $2p_n+q_n=\dfrac23p_{n-1}+\dfrac49q_{n-1}-\dfrac19q_{n-1}+\dfrac23=\dfrac13\left(2p_{n-1}+q_{n-1}\right)+\dfrac23$．
+
+  $X_n$ 的可能取值为 $0$、$1$、$2$，$E\left(X_n\right)=2p_n+q_n$．由递推式，$E\left(X_n\right)-1=\dfrac13\left[E\left(X_{n-1}\right)-1\right]$，又 $E\left(X_1\right)=\dfrac23+\dfrac23=\dfrac43$，所以 $\left\{E\left(X_n\right)-1\right\}$ 是首项为 $\dfrac13$、公比为 $\dfrac13$ 的等比数列，$E\left(X_n\right)=1+\left(\dfrac13\right)^n$．
+\end{parts}
+\end{solution}
+\begin{remark}
+按上一次操作后甲口袋中黑球的个数分类，用全概率公式写出递推；所求的 $2p_n+q_n$ 恰为期望，递推式与 $q_{n-1}$ 无关，故可求出通项．$n\to+\infty$ 时期望趋于 $1$，与两口袋中黑球平均分布一致．
+\end{remark}
+
+\answertable

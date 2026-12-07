@@ -1,0 +1,375 @@
+% mms-book.sty -- the frame of a bound book (ctexbook): a semester book of
+% handouts or a workbook. Loaded by mms.sty; never load it directly.
+%
+% Structure (book/structure.tex of each project)
+%   \MMSSetup{chapter name=章|模块, unit tab=Exercise~#1, unit break=page|none}
+%   \declarechapter{n}{title}{ENGLISH TITLE}{introduction}
+%   \declareunit[tab]{number}{chapter}{title}
+% Body
+%   \makecover  \maketableofcontents  \frontchapter{title}
+%   \beginchapter{n}                  the page of chapter n (once)
+%   \begin{chapterpage}{n}{figure}{caption} paragraphs \end{chapterpage}
+%                                     the rest of that page (book/module-pages.tex)
+%   \includeunit{number}{file}        opens its chapter if needed, inputs file
+%   \unit{number}                     the title block of a unit (in its file)
+%   \lesson{label}{title}{teacher pdf}{student pdf}   a compiled lesson
+% Workbook material
+%   definition, axiom, theorem, corollary [title]     numbered unit.n
+%   \theoryrole{label}{K|T}{unit}{task}   K: proved at the end of the book;
+%                                         T: proved in that exercise
+%   \registerproofs{file}                 files of theoremproof{label}
+%   \declareexam{unit}[segments]{minutes}{marks}{due}   a timed paper: \unit
+%                                         prints its facts (\examinfo)
+%   \answertable                          the short answers of the unit
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mms-book}[2026/12/06 MMS book]
+\RequirePackage{pdfpages}
+
+\MMSSetup{examples=worked}
+\setcounter{tocdepth}{0}
+\setcounter{secnumdepth}{1}
+\let\cleardoublepage\clearpage
+
+% ---------------------------------------------------------------- settings
+\newcommand{\mms@unittab}[1]{#1}
+\newif\ifmms@unitbreak \mms@unitbreaktrue
+\pgfkeys{/mms,
+  chapter name/.is choice,
+  chapter name/章/.code={\gdef\mms@chapterlabel##1{第\mms@chapternum{##1}章}},
+  chapter name/模块/.code={\gdef\mms@chapterlabel##1{模块\mms@chapternum{##1}}},
+  unit tab/.code={\gdef\mms@unittab##1{#1}},
+  unit break/.is choice,
+  unit break/page/.code={\global\mms@unitbreaktrue},
+  unit break/none/.code={\global\mms@unitbreakfalse},
+}
+% \mms@chapterlabel{counter}: 第一章 or 模块一, expandable (it is written to
+% the contents). Chapter 0 (the foundations of a workbook) keeps its numeral.
+\newcommand{\mms@chapternum}[1]{\ifnum\value{#1}=0 0\else\chinese{#1}\fi}
+\newcommand{\mms@chapterlabel}[1]{第\mms@chapternum{#1}章}
+
+% ---------------------------------------------------------------- page
+\newcommand{\mms@unitheadtext}{}
+\renewcommand{\mms@headleft}{MMS\enspace\mms@series\quad\mms@unitheadtext}
+\fancyfoot[C]{\small\mmsSans\color{mmsMuted}\thepage}
+\hypersetup{pdfdisplaydoctitle=true,bookmarksopenlevel=1}
+\AtBeginDocument{\hypersetup{pdftitle={MMS\ \mms@class\ \mms@booktitle\ \mms@edition},pdfauthor={Mareate}}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrule}{}%
+  \fancyfoot[C]{\small\mmsSans\color{mmsMuted}\thepage}}
+
+% ---------------------------------------------------------------- registry
+\NewDocumentCommand{\declarechapter}{m m m +m}{%
+  \csgdef{mms@chtitle@#1}{#2}\csgdef{mms@chenglish@#1}{#3}\csgdef{mms@chintro@#1}{#4}}
+\NewDocumentCommand{\declareunit}{o m m m}{%
+  \csgdef{mms@unitchapter@#2}{#3}\csgdef{mms@unittitle@#2}{#4}%
+  \IfValueTF{#1}{\csgdef{mms@unittabtext@#2}{#1}}{\csgdef{mms@unittabtext@#2}{\mms@unittab{#2}}}}
+\newcommand{\mms@chaptercount}{0}
+\newcommand{\mms@countchapters}{%
+  \@tempcnta=0
+  \loop\ifcsname mms@chtitle@\the\numexpr\@tempcnta+1\relax\endcsname
+    \advance\@tempcnta 1 \repeat
+  \edef\mms@chaptercount{\the\@tempcnta}}
+
+% ---------------------------------------------------------------- headings
+% A book-level heading (contents, a front chapter, an appendix): a large sans
+% title and the main rule with its accent end.
+\newcommand{\mms@bigtitle}[1]{%
+  \noindent{\mmsSansBold\fontsize{24}{30}\selectfont\color{mmsInk}#1}\par
+  \nointerlineskip\vspace{7pt}%
+  \noindent{\color{mmsMain}\rule{\dimexpr\linewidth-12mm\relax}{.9pt}}%
+  {\color{mmsAccent}\rule{12mm}{.9pt}}\par\vspace{9mm}}
+\NewDocumentCommand{\frontchapter}{m}{%
+  \clearpage\thispagestyle{plain}\phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \gdef\mms@unitheadtext{#1}\markboth{}{}%
+  \mms@bigtitle{#1}}
+\NewDocumentCommand{\maketableofcontents}{}{%
+  \clearpage\thispagestyle{plain}%
+  \gdef\mms@unitheadtext{目录}%
+  \mms@bigtitle{目录}%
+  \begingroup\setlength{\parskip}{0pt}\@starttoc{toc}\endgroup}
+% A chapter: its own page; the label (第一章 / 模块一), the title, the English
+% title, the rule, the introduction.
+\newcounter{mmschapter}
+\newcommand{\mms@currentchapter}{0}
+\NewDocumentCommand{\beginchapter}{m}{%
+  \clearpage\thispagestyle{plain}%
+  \setcounter{mmschapter}{#1}\gdef\mms@currentchapter{#1}%
+  \ifcsdef{mms@chtitle@#1}{}{\PackageError{mms}{Chapter #1 is not declared}{Add \string\declarechapter{#1} to book/structure.tex.}}%
+  \phantomsection\hypertarget{mms.chapter.#1}{}%
+  \addcontentsline{toc}{part}{\texorpdfstring{\mms@chapterlabel{mmschapter}\quad\csuse{mms@chtitle@#1}}{\mms@chapterlabel{mmschapter}\space\csuse{mms@chtitle@#1}}}%
+  \gdef\mms@unitheadtext{\mms@chapterlabel{mmschapter}\enspace\csuse{mms@chtitle@#1}}%
+  \noindent{\mmsSansBold\fontsize{11}{14}\selectfont\color{mmsMain}\mms@chapterlabel{mmschapter}}%
+  {\mmsSans\fontsize{7.6}{14}\selectfont\color{mmsMuted}\quad\addfontfeatures{LetterSpace=10}\csuse{mms@chenglish@#1}}\par
+  \vspace{3mm}%
+  \mms@bigtitle{\csuse{mms@chtitle@#1}}%
+  \vspace{-4mm}%
+  \csuse{mms@chintro@#1}\par\addvspace{8mm}%
+  \mms@chapterpage{#1}}
+% The rest of a chapter page, declared in the preamble (book/module-pages.tex):
+% a figure centred in a band of fixed height, its caption, then a few
+% paragraphs indented like the preface of a lesson. The page must not run
+% over; a warning says so if it does.
+\newlength{\mms@chfigheight}\setlength{\mms@chfigheight}{64mm}
+\ExplSyntaxOn
+\box_new:N \l__mms_chfig_box
+\NewDocumentEnvironment{chapterpage}{m +m +m +b}
+  {
+    \tl_gclear_new:c { g__mms_chfig_#1_tl }
+    \tl_gclear_new:c { g__mms_chcap_#1_tl }
+    \tl_gclear_new:c { g__mms_chtext_#1_tl }
+    \tl_gset:cn { g__mms_chfig_#1_tl } { #2 }
+    \tl_gset:cn { g__mms_chcap_#1_tl } { #3 }
+    \tl_gset:cn { g__mms_chtext_#1_tl } { #4 }
+  }
+  { }
+\cs_new_protected:Npn \mms@chapterpage #1
+  {
+    \tl_if_exist:cT { g__mms_chfig_#1_tl }
+      {
+        \int_set:Nn \l_tmpa_int { \value { page } }
+        \hbox_set:Nn \l__mms_chfig_box { \tl_use:c { g__mms_chfig_#1_tl } }
+        \bool_lazy_or:nnT
+          { \dim_compare_p:nNn { \box_ht_plus_dp:N \l__mms_chfig_box } > { \mms@chfigheight } }
+          { \dim_compare_p:nNn { \box_wd:N \l__mms_chfig_box } > { \linewidth } }
+          { \PackageWarning { mms } { The~figure~of~chapter~#1~is~larger~than~its~band } }
+        \par \addvspace { 1mm }
+        \noindent \parbox [c] [ \mms@chfigheight ] [c] { \linewidth }
+          { \centering \box_use_drop:N \l__mms_chfig_box \par }
+        \par \nointerlineskip \vspace { 3mm }
+        { \centering \small \color { mmsMuted } \tl_use:c { g__mms_chcap_#1_tl } \par }
+        \vspace { 7mm }
+        \group_begin:
+          \setlength { \parskip } { 3pt~plus~1pt }
+          \tl_use:c { g__mms_chtext_#1_tl } \par
+        \group_end:
+        \int_compare:nNnT { \value { page } } > { \l_tmpa_int }
+          { \PackageWarning { mms } { The~page~of~chapter~#1~runs~over~one~page } }
+      }
+  }
+\ExplSyntaxOff
+% A unit: the title block of the lessons, numbered by its tab.
+\newcommand{\mms@unitnum}{}
+\newcommand{\mms@unitprefix}{0}
+\newcommand{\mms@unittitle}{}
+\NewDocumentCommand{\includeunit}{m m}{%
+  \ifcsdef{mms@unitchapter@#1}{}{\PackageError{mms}{Unit #1 is not declared}{Add \string\declareunit{#1} to book/structure.tex.}}%
+  \IfFileExists{#2}{}{\PackageError{mms}{Unit #1: file #2 not found}{}}%
+  \ifnum\csuse{mms@unitchapter@#1}=\mms@currentchapter\relax
+    \ifmms@unitbreak\clearpage\fi
+  \else
+    \beginchapter{\csuse{mms@unitchapter@#1}}%
+  \fi
+  \input{#2}}
+\ExplSyntaxOn
+\cs_new_protected:Npn \mms@setunitprefix #1
+  {
+    \regex_match:nnTF { \A \d+ \Z } { #1 }
+      { \tl_gset:Nx \mms@unitprefix { \int_eval:n { #1 } } }
+      { \tl_gset:Nn \mms@unitprefix { #1 } }
+  }
+\ExplSyntaxOff
+\NewDocumentCommand{\unit}{m}{%
+  \ifcsdef{mms@unittitle@#1}{}{\PackageError{mms}{Unit #1 is not declared}{Add \string\declareunit{#1} to book/structure.tex.}}%
+  \gdef\mms@unitnum{#1}\mms@setunitprefix{#1}%
+  \xdef\mms@unittitle{\csuse{mms@unittitle@#1}}%
+  \setcounter{example}{0}\setcounter{exercise}{0}\setcounter{section}{0}%
+  \setcounter{conclusion}{0}\setcounter{mmsfigure}{0}\mms@resettheory
+  \gdef\mms@blanks{}
+  \global\mms@workedcurrentfalse
+  \gdef\mms@hintgroup{#1}%
+  \par\mms@wrapclear\addvspace{6mm}\Needspace*{12\baselineskip}%
+  \phantomsection\hypertarget{mms.unit.#1}{}%
+  \def\@currentlabel{#1}%
+  \addcontentsline{toc}{chapter}{\texorpdfstring{\protect\mms@tocunit{\csuse{mms@unittabtext@#1}}{\csuse{mms@unittitle@#1}}}{\csuse{mms@unittabtext@#1}\space\csuse{mms@unittitle@#1}}}%
+  \xdef\mms@unitheadtext{\csuse{mms@unittabtext@#1}\enspace\csuse{mms@unittitle@#1}}%
+  \mms@titleblock{\csuse{mms@unittabtext@#1}}{\csuse{mms@unittitle@#1}}%
+    {\mms@class\mms@dot\mms@edition\ifnum\mms@currentchapter>0
+      \mms@dot\mms@chapterlabel{mmschapter}\enspace\csuse{mms@chtitle@\mms@currentchapter}\fi}%
+  \ifcsdef{mms@exam@#1}{\csuse{mms@exam@#1}}{}%
+  \mms@takechain}
+\def\theHexercise{\mms@unitnum.\arabic{exercise}}
+\def\theHexample{\mms@unitnum.\arabic{example}}
+\def\theHconclusion{\mms@unitnum.\arabic{conclusion}}
+\def\theHmmsfigure{\mms@unitnum.\arabic{mmsfigure}}
+\def\theHsection{\mms@unitnum.\arabic{section}}
+\renewcommand{\mms@exerciseanchor}{\hypertarget{mms.ex.\mms@unitnum.\arabic{exercise}}{}}
+
+% ---------------------------------------------------------------- contents
+% Chapters (and modules) in the sans face; units and lessons below them with
+% leaders and page numbers; front chapters as units.
+\RequirePackage{titletoc}
+\contentsmargin{8mm}
+\titlecontents{part}[0mm]
+  {\addvspace{9pt}\mmsSansBold\color{mmsMain}}{}{}
+  {\hfill{\mmsSans\color{mmsMuted}\contentspage}}
+\titlecontents{chapter}[8mm]
+  {\addvspace{2pt}\color{mmsInk}}{}{}
+  {\titlerule*[.72pc]{\color{mmsRule}.}{\mmsSans\color{mmsMuted}\contentspage}}
+% A unit or lesson entry: its tab text in a column as wide as the widest tab
+% text and one em (measured while the contents are set, used from the next
+% run on), then its title.
+\newlength{\mms@tocunitwd}\setlength{\mms@tocunitwd}{22mm}
+\newlength{\mms@tocunitmax}
+\newcommand{\mms@settocunit}[1]{\global\mms@tocunitwd=\dimexpr#1+1em\relax}
+\newcommand{\mms@tocunit}[2]{%
+  \settowidth{\dimen@}{\mmsSans#1}%
+  \ifdim\dimen@>\mms@tocunitmax\global\mms@tocunitmax=\dimen@\fi
+  \makebox[\mms@tocunitwd][l]{\mmsSans\color{mmsMain}#1}#2}
+\AtEndDocument{\ifdim\mms@tocunitmax>0pt
+  \immediate\write\@auxout{\string\mms@settocunit{\the\mms@tocunitmax}}\fi}
+
+% ---------------------------------------------------------------- lessons
+% A semester book inserts each lesson as compiled (bound mode: no footer)
+% and prints its own page number in the same place.
+\newcommand{\mms@lessondir}{build/lessons}
+\newcommand{\mms@stamp}{%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=base,inner sep=0pt] at ([yshift=11mm]current page.south)
+      {\small\mmsSans\color{mmsMuted}\thepage};
+  \end{tikzpicture}}
+\newcounter{mmslesson}
+\NewDocumentCommand{\lesson}{m m m m}{%
+  \stepcounter{mmslesson}%
+  \ifteacher\def\mms@entry{#3}\else\def\mms@entry{#4}\fi
+  \ifx\mms@entry\@empty
+    \par\addvspace{3mm}\noindent{\mmsSansBold\color{mmsInk}#1\quad #2}\par\nopagebreak
+    {\small\color{mmsMuted}本课只有教师版．}\par
+    \addcontentsline{toc}{chapter}{\texorpdfstring{\protect\mms@tocunit{#1}{#2}（只有教师版）}{#1\space#2（只有教师版）}}%
+  \else
+    \IfFileExists{\mms@lessondir/\mms@entry.pdf}{%
+      \edef\mms@pages{\the\XeTeXpdfpagecount "\mms@lessondir/\mms@entry.pdf"\space}%
+      \includepdf[pages=1,pagecommand={\mms@stamp\phantomsection
+        \hypertarget{mms.lesson.\arabic{mmslesson}}{}%
+        \addcontentsline{toc}{chapter}{\texorpdfstring{\protect\mms@tocunit{#1}{#2}}{#1\space#2}}}]
+        {\mms@lessondir/\mms@entry.pdf}%
+      \ifnum\mms@pages>1\relax
+        \includepdf[pages=2-,pagecommand={\mms@stamp}]{\mms@lessondir/\mms@entry.pdf}%
+      \fi
+    }{\PackageError{mms}{Missing \mms@lessondir/\mms@entry.pdf}{Compile the lessons first: bash build.sh lessons}}%
+  \fi}
+
+% ---------------------------------------------------------------- theory
+% Definitions, axioms, theorems and corollaries are knowledge boxes numbered
+% unit.n (0.n before the first unit). The word 定理 links to the proof: at the
+% end of the book for a K theorem, in its exercise for a T theorem (teacher).
+\newcounter{definition}\newcounter{axiom}\newcounter{theorem}\newcounter{corollary}
+\newcommand{\mms@resettheory}{%
+  \setcounter{definition}{0}\setcounter{axiom}{0}\setcounter{theorem}{0}\setcounter{corollary}{0}}
+\renewcommand{\thedefinition}{\mms@unitprefix.\arabic{definition}}
+\renewcommand{\theaxiom}{\mms@unitprefix.\arabic{axiom}}
+\renewcommand{\thetheorem}{\mms@unitprefix.\arabic{theorem}}
+\renewcommand{\thecorollary}{\mms@unitprefix.\arabic{corollary}}
+\def\theHdefinition{\mms@unitprefix.\arabic{definition}}
+\def\theHaxiom{\mms@unitprefix.\arabic{axiom}}
+\def\theHtheorem{\mms@unitprefix.\arabic{theorem}}
+\def\theHcorollary{\mms@unitprefix.\arabic{corollary}}
+\def\definitionautorefname{定义}
+\def\axiomautorefname{公理}
+\def\theoremautorefname{定理}
+\def\corollaryautorefname{推论}
+\NewDocumentCommand{\theoryrole}{m m m m}{%
+  \csgdef{mms@role@#1}{#2}\csgdef{mms@roleunit@#1}{#3}\csgdef{mms@roletask@#1}{\number#4}}
+\long\def\mms@readlabel#1\label#2#3\mms@stop{\def\mms@thlabel{#2}}
+% \mms@theory{counter}{word}{title}{body}
+\newcommand{\mms@theory}[4]{%
+  \refstepcounter{#1}%
+  \begingroup
+  \mms@readlabel#4\label{}\mms@stop
+  \def\mms@word{#2}%
+  \ifx\mms@thlabel\@empty\else
+    \ifcsdef{mms@role@\mms@thlabel}{%
+      \ifcsstring{mms@role@\mms@thlabel}{K}{%
+        \edef\mms@word{\noexpand\hyperlink{mms.proof.\mms@thlabel}{#2}}}{%
+        \ifteacher\edef\mms@word{\noexpand\hyperlink{mms.ex.\csuse{mms@roleunit@\mms@thlabel}.\csuse{mms@roletask@\mms@thlabel}}{#2}}\fi}}{}%
+  \fi
+  \mms@knowledge{\mms@word\,\csname the#1\endcsname}{#3}{#4}%
+  \endgroup}
+\NewDocumentEnvironment{definition}{O{} +b}{\mms@theory{definition}{定义}{#1}{#2}}{}
+\NewDocumentEnvironment{axiom}{O{} +b}{\mms@theory{axiom}{公理}{#1}{#2}}{}
+\NewDocumentEnvironment{theorem}{O{} +b}{\mms@theory{theorem}{定理}{#1}{#2}}{}
+\NewDocumentEnvironment{corollary}{O{} +b}{\mms@theory{corollary}{推论}{#1}{#2}}{}
+% Proofs of K theorems, collected at the end of the book.
+\def\mms@prooffiles{}
+\NewDocumentCommand{\registerproofs}{m}{\gappto\mms@prooffiles{\input{#1}}}
+\NewDocumentEnvironment{theoremproof}{m +b}{%
+  \par\mms@wrapclear\addvspace{7pt}\Needspace*{6\baselineskip}%
+  \phantomsection\hypertarget{mms.proof.#1}{}%
+  \noindent{\mmsSansBold\color{mmsMain}\hyperref[#1]{\autoref*{#1}}\hspace{.25em}的证明}\par\nopagebreak\addvspace{2pt}%
+  #2\par\addvspace{4pt}}{}
+\newcommand{\mms@printproofs}{%
+  \ifx\mms@prooffiles\@empty\else
+    \frontchapter{定理证明}\mms@prooffiles\fi}
+
+% ---------------------------------------------------------------- hints
+% hints=end: the student edition ends with the hints, grouped by unit.
+\def\mms@lasthintgroup{}
+\renewcommand{\mms@hintwhere}{\arabic{exercise}}
+\renewcommand{\mms@hintentry}[3]{%
+  \ifdefstring{\mms@lasthintgroup}{#1}{}{%
+    \gdef\mms@lasthintgroup{#1}%
+    \par\addvspace{6mm}\Needspace*{5\baselineskip}%
+    \noindent{\mmsSansBold\color{mmsMain}\csuse{mms@unittabtext@#1}\quad\color{mmsInk}\csuse{mms@unittitle@#1}}%
+    \par\nopagebreak\vspace{1mm}{\color{mmsRule}\hrule height .4pt}\par\nopagebreak\addvspace{2mm}}%
+  \mms@numbercolumn{#2}\mms@hanging{\mbox{\mmsSansBold\color{mmsMain}#2}}{\mmsKai}{#3}}
+\newcommand{\mms@printhints}{%
+  \ifx\mms@hintlist\@empty\else
+    \frontchapter{问题提示}\gdef\mms@unitheadtext{问题提示}\printhints\fi}
+\AtEndDocument{\mms@printproofs\mms@printhints}
+
+% ---------------------------------------------------------------- papers
+\NewDocumentCommand{\declareexam}{m o m m m}{%
+  \IfValueTF{#2}{\csgdef{mms@exam@#1}{\examinfo[#2]{#3}{#4}{#5}}}%
+    {\csgdef{mms@exam@#1}{\examinfo{#3}{#4}{#5}}}}
+% \examinfo[segments]{minutes}{marks}{due}: the facts of a timed paper. The
+% segments (minutes/label,…) are drawn as a time line; the student edition
+% adds fields for the times and the score.
+\NewDocumentCommand{\examinfo}{o m m m}{%
+  \par\addvspace{1mm}\noindent
+  {\mmsSansBold\color{mmsMain}限时\enspace #2\enspace 分钟}\hspace{6mm}%
+  {\mmsSans 满分\enspace #3\enspace 分}\hfill
+  {\small\mmsSans\color{mmsMuted}截止\enspace #4}\par
+  \IfValueT{#1}{\vspace{2mm}\noindent\mms@timeline{#2}{#1}\par}%
+  \ifteacher\else
+    \vspace{3mm}\noindent{\small\mmsSans\color{mmsMuted}%
+      开始\enspace\underline{\hspace{14mm}}\hspace{7mm}%
+      结束\enspace\underline{\hspace{14mm}}\hspace{7mm}%
+      用时\enspace\underline{\hspace{12mm}}\,分\hspace{7mm}%
+      得分\enspace\underline{\hspace{12mm}}\,/\,#3}\par
+  \fi
+  \vspace{2mm}{\color{mmsRule}\hrule height .4pt}\par\addvspace{4mm}}
+\newcommand{\mms@timeline}[2]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \useasboundingbox (0,-3.6) rectangle (\linewidth,4.4);
+    \pgfmathsetmacro\mms@unitlen{\linewidth/1mm/#1}%
+    \def\mms@elapsed{0}%
+    \foreach \d/\lab in {#2}{%
+      \pgfmathsetmacro\mms@a{\mms@elapsed*\mms@unitlen}%
+      \pgfmathsetmacro\mms@b{(\mms@elapsed+\d)*\mms@unitlen}%
+      \pgfmathtruncatemacro\mms@end{\mms@elapsed+\d}%
+      \draw[mmsMain,line width=.5pt] (\mms@b,0)--(\mms@b,1.2);
+      \node[inner sep=0pt,anchor=south,font=\mmsSans\fontsize{7}{8}\selectfont,text=mmsInk]
+        at ({(\mms@a+\mms@b)/2},1.4) {\lab};
+      \node[inner sep=0pt,anchor=north,font=\mmsSans\fontsize{6.6}{8}\selectfont,text=mmsMuted]
+        at (\mms@b,-.8) {\mms@end};
+      \xdef\mms@elapsed{\mms@end}%
+    }
+    \draw[mmsMain,line width=.5pt] (0,0)--(0,1.2);
+    \node[inner sep=0pt,anchor=north,font=\mmsSans\fontsize{6.6}{8}\selectfont,text=mmsMuted] at (0,-.8) {0};
+    \draw[mmsMain,line width=.6pt] (0,0)--(\linewidth,0);
+  \end{tikzpicture}}
+% Short answers of a unit, collected from \blank (mms.sty).
+\mms@collectblankstrue
+\newcommand{\mms@blankentry}[2]{%
+  \mbox{{\mmsSansBold\color{mmsMain}#1}\enspace #2}\hspace{1.4em plus .6em}\allowbreak}
+\NewDocumentCommand{\answertable}{}{%
+  \ifteacher\ifx\mms@blanks\@empty\else
+    \par\addvspace{6mm}\Needspace*{5\baselineskip}%
+    \noindent{\mmsSansBold\color{mmsMain}答案速查}\par\nopagebreak
+    \vspace{1mm}{\color{mmsRule}\hrule height .4pt}\par\nopagebreak\addvspace{2mm}%
+    {\raggedright\noindent\mms@blanks\par}%
+  \fi\fi
+  \gdef\mms@blanks{}}
+
+\RequirePackage{mms-cover}
+\endinput

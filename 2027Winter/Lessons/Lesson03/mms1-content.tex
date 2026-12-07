@@ -1,0 +1,841 @@
+% 第三课 统计与成对数据（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\begin{preface}{\PrefaceFigThree}{回归直线经过样本中心 $\left(\bar x,\bar y\right)$，竖直线段表示残差}
+方差、回归直线与相关系数都由平方和定义：方差是各数据与平均数之差的平方的平均数，回归直线使残差平方和最小，相关系数的平方等于回归直线所解释的平方和在总平方和中所占的比例．因此，拆分离差与配方是本课各项推导的共同出发点．
+
+“回归”一词由英国学者高尔顿于 1886 年研究父代与子代的身高时提出，样本相关系数的公式由皮尔逊于 1896 年给出．本课依次讨论百分位数与频率分布直方图、平均数与方差、成对数据的相关性、一元线性回归模型、列联表与独立性检验．
+\end{preface}
+
+\section{百分位数与频率分布直方图}
+
+\begin{conclusion}[百分位数]\label{c1:pct}
+\begin{points}
+\item 将 $n$ 个数据按从小到大的顺序排列为 $x_{\left(1\right)}\leq x_{\left(2\right)}\leq\cdots\leq x_{\left(n\right)}$，计算 $i=n\times p\%$（$0<p<100$）．若 $i$ 不是整数，记大于 $i$ 的最小整数为 $j$，则第 $p$ \term{百分位数}为 $x_{\left(j\right)}$；若 $i$ 是整数，则第 $p$ 百分位数为 $\dfrac{x_{\left(i\right)}+x_{\left(i+1\right)}}2$．第 $50$ 百分位数即\term{中位数}．
+\item 第 $p$ 百分位数 $m$ 满足：不大于 $m$ 的数据至少占 $p\%$，不小于 $m$ 的数据至少占 $\left(100-p\right)\%$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[频率分布直方图]\label{c1:hist}
+\begin{points}
+\item 各小矩形的面积等于相应组的频率（面积 $=$ 组距 $\times\dfrac{\text{频率}}{\text{组距}}$），各小矩形的面积之和为 $1$．
+\item 若第 $p$ 百分位数所在的组为 $\left[a,b\right)$，该组以前各组的频率之和为 $F$，该组的频率为 $f$，则第 $p$ 百分位数的估计值为 $a+\dfrac{p\%-F}f\,\left(b-a\right)$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigHistPercentile}{第 $60$ 百分位数左侧各小矩形的面积之和为 $0.6$}
+
+\begin{derivation}
+\mbox{结论~\ref{c1:pct}（2）}：若 $i$ 不是整数，$j>i$，不大于 $x_{\left(j\right)}$ 的数据至少有 $j$ 个，$j>np\%$；不小于 $x_{\left(j\right)}$ 的数据至少有 $n-j+1$ 个，由 $j<i+1$ 得 $n-j+1>n-np\%$．
+
+$i$ 为整数时同样计数．
+
+\mbox{结论~\ref{c1:hist}（2）}：假定组内数据均匀分布，$\left[a,x\right)$ 上的频率为 $f\cdot\dfrac{x-a}{b-a}$，由 $F+f\cdot\dfrac{x-a}{b-a}=p\%$ 解出 $x$．
+\end{derivation}
+
+\begin{attention}
+\begin{points}
+\item 求百分位数须先排序；$i=np\%$ 为整数时取第 $i$ 项与第 $i+1$ 项的平均数，不能只取第 $i$ 项．
+\item 直方图的纵坐标是“频率/组距”，频率是小矩形的面积．
+\item 数据中含未知数时，未知数在排序中的位置须分类讨论．
+\item 给出原始数据时，百分位数须按定义求出；由直方图求出的是以组内均匀分布为前提的估计值，二者一般不相等．
+\end{points}
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS1-E01；类别：规范化整理；精确路径：素材/2025二模/02-2025浦东二模.pdf；题号：T9；范围：删去“不小心”“恰好”等口语，条件与答案不变．
+\begin{example}[2025浦东二模·T9][40mm]
+李老师在整理建模小组 $10$ 名学生的成绩时遗失了其中一位学生的成绩，其余 $9$ 名学生的成绩为 $5,6,6,7,7,7,8,9,9$．李老师记得遗失的成绩是这 $10$ 名学生成绩的第 $25$ 百分位数，则这 $10$ 名学生成绩的方差为\blank{$1.6$}．
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:pct}（百分位数）；解法一：对遗失成绩在排序中的位置分类讨论；解法二：由百分位数的性质先必要后充分．
+\end{approach}
+
+\begin{thinkmap}
+方差取决于遗失的成绩 $x$；平均数未知，不能由平均数列方程，须由百分位数的定义确定 $x$．
+
+解法一：$10\times25\%=2.5$ 不是整数，$x$ 排在第 $3$ 位．
+
+\map{\casesplit{$x$ 与 $6$ 的大小}{\when{$x<6$}{小于 $6$ 的只有 $x$ 与 $5$，第 $3$ 个为 $6$，矛盾}\\\when{$x>6$}{$5,6,6$ 都小于 $x$，第 $3$ 个为 $6$，矛盾}\\\when{$x=6$}{第 $3$ 个数据为 $6$，符合}}}
+
+\map{解法二（必要）：\need{不大于 $x$ 的数据至少 $3$ 个\so$x\geq6$\\[2pt]不小于 $x$ 的数据至少 $8$ 个\so$x\leq6$}\so$x=6$}
+
+充分性：$x=6$ 时排序后第 $3$ 个数据为 $6$，符合百分位数的定义．
+\end{thinkmap}
+
+\begin{solution}
+记遗失的成绩为 $x$．
+
+\method{解法一（分类讨论）}$10\times25\%=2.5$ 不是整数，大于 $2.5$ 的最小整数为 $3$，由百分位数的定义（\mbox{结论~\ref{c1:pct}（1）}），第 $25$ 百分位数是 $10$ 个数据从小到大排列后的第 $3$ 个数据，故 $x$ 是排在第 $3$ 位的数据．
+
+按 $x$ 与已知数据的大小关系分类：
+\begin{branches}
+\item[$x<6$ 时：]小于 $6$ 的数据只有 $x$ 与 $5$，第 $3$ 个数据为 $6$，与 $x<6$ 矛盾；
+\item[$x>6$ 时：]$5,6,6$ 都小于 $x$，第 $3$ 个数据为 $6$，与 $x>6$ 矛盾；
+\item[$x=6$ 时：]$10$ 个数据排列为 $5,6,6,6,7,7,7,8,9,9$，第 $3$ 个数据为 $6=x$，符合题意．
+\end{branches}
+
+所以 $x=6$．
+
+$10$ 个数据的平均数为 $\dfrac{70}{10}=7$，由方差的定义，
+$$
+s^2=\frac1{10}\left[\left(5-7\right)^2+3\times\left(6-7\right)^2+3\times0^2+\left(8-7\right)^2+2\times\left(9-7\right)^2\right]=\frac{16}{10}=1.6 .
+$$
+
+\result{所以这 $10$ 名学生成绩的方差为 $1.6$．}
+
+\method{解法二（先必要后充分）}由\mbox{结论~\ref{c1:pct}（2）}，不大于 $x$ 的数据至少有 $3$ 个，不小于 $x$ 的数据至少有 $8$ 个．
+
+前者要求已知数据中至少有 $2$ 个不大于 $x$，得 $x\geq6$；后者要求已知数据中至少有 $7$ 个不小于 $x$，而 $x>6$ 时不小于 $x$ 的已知数据至多有 $6$ 个（$7,7,7,8,9,9$），得 $x\leq6$．
+
+故 $x=6$．
+
+这两个条件只是必要条件；$x=6$ 时排序后第 $3$ 个数据为 $6$，符合百分位数的定义．\result{方差的计算同解法一，为 $1.6$．}
+\end{solution}
+
+
+\importance{2}
+% 题源ID：L03-MMS1-E02；类别：改编；精确路径：素材/2023二模/02-2023崇明二模.pdf；题号：T19（3）；范围：原题甲、乙步数折线图改为数据表，删去第（1）（2）问（概率），增加第（1）问（由直方图估计第 75 百分位数），第（2）问由“不用说明理由”改为“说明理由”．
+\begin{example}[2023崇明二模·T19（3）改编][75mm][\FigStepsHist]
+某校工会开展健步走活动，下表为职工甲、乙 3 月 1 日至 3 月 7 日的微信运动步数．右图是工会根据其中某一天全校 $200$ 名教职工的步数制作的频率分布直方图．
+\begin{datatable}{ccc}
+日期 & 甲 & 乙\\
+\midrule
+1 日 & 8566 & 11845\\
+2 日 & 19891 & 10577\\
+3 日 & 16820 & 9780\\
+4 日 & 5207 & 4872\\
+5 日 & 13022 & 17022\\
+6 日 & 11860 & 9655\\
+7 日 & 15524 & 12396\\
+\end{datatable}
+\begin{parts}
+\item 估计这一天全校教职工步数的第 $75$ 百分位数；
+\item 已知这一天甲、乙的步数在 $200$ 名教职工中由大到小的排名分别为第 $68$ 名和第 $142$ 名，判断该直方图是根据哪一天的数据制作的，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:hist}（频率分布直方图）；第（1）问：频率分布直方图估计百分位数；第（2）问：由排名对应的累计频数确定所在的组，再逐日检验．
+\end{approach}
+
+\begin{solution}
+由\mbox{结论~\ref{c1:hist}（1）}，各组的频率依次为 $0.02\times5=0.1$，$0.2$，$0.3$，$0.25$，$0.15$，人数依次为 $20,40,60,50,30$．
+\begin{parts}
+\item 前三组频率之和为 $0.6<0.75$，前四组频率之和为 $0.85>0.75$，第 $75$ 百分位数在 $\left[15,20\right)$ 内．
+
+由\mbox{结论~\ref{c1:hist}（2）}，其估计值为
+$$
+15+\frac{0.75-0.6}{0.25}\times5=18 ,
+$$
+即约 $18000$ 步．
+
+\result{所以第 $75$ 百分位数的估计值约为 $18000$ 步．}
+\item 由大到小排名，$\left[20,25\right]$ 组为第 $1\sim30$ 名，$\left[15,20\right)$ 组为第 $31\sim80$ 名，$\left[10,15\right)$ 组为第 $81\sim140$ 名，$\left[5,10\right)$ 组为第 $141\sim180$ 名．
+
+所以甲的步数属于 $\left[15000,20000\right)$，乙的步数属于 $\left[5000,10000\right)$．
+
+逐日检验：1 日、4 日、5 日、6 日甲的步数不属于 $\left[15000,20000\right)$；2 日、7 日乙的步数不属于 $\left[5000,10000\right)$；只有 3 日甲的步数 $16820\in\left[15000,20000\right)$，乙的步数 $9780\in\left[5000,10000\right)$．
+
+\result{所以该直方图是根据 3 月 3 日的数据制作的．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+由大到小的第 $k$ 名，即由小到大的第 $201-k$ 名；排名对应累计频率，由此确定所在的组．
+
+第（1）问的估计值以组内均匀分布为前提．
+\end{remark}
+
+\section{平均数、方差与分层抽样}
+
+中位数、百分位数与众数只由数据的排序与频数决定，不受极端值的影响；平均数、方差受每个数据的影响．
+
+\begin{conclusion}[方差的计算]\label{c1:var}
+$s^2=\dfrac1n\sum\limits_{i=1}^nx_i^2-\bar x^2$；对任意实数 $c$，$\dfrac1n\sum\limits_{i=1}^n\left(x_i-c\right)^2=s^2+\left(\bar x-c\right)^2$．
+\end{conclusion}
+
+\begin{conclusion}[分层抽样的平均数与方差]\label{c1:strat}
+样本分为两层，样本量分别为 $m$、$n$，平均数分别为 $\bar x$、$\bar y$，方差分别为 $s_1^2$、$s_2^2$．总样本的平均数与方差分别为
+$$
+\bar w=\frac{m\bar x+n\bar y}{m+n} ,
+$$
+$$
+s^2=\frac m{m+n}\left[s_1^2+\left(\bar x-\bar w\right)^2\right]+\frac n{m+n}\left[s_2^2+\left(\bar y-\bar w\right)^2\right] .
+$$
+\end{conclusion}
+
+\begin{derivation}
+由 $\sum\left(x_i-c\right)^2=\sum\left[\left(x_i-\bar x\right)+\left(\bar x-c\right)\right]^2$ 及 $\sum\left(x_i-\bar x\right)=0$，交叉项为零，得结论~\ref{c1:var}的第二式；取 $c=0$ 得第一式．
+
+对第一层取 $c=\bar w$，得 $\sum\left(x_i-\bar w\right)^2=m\left[s_1^2+\left(\bar x-\bar w\right)^2\right]$，第二层同样处理，两层相加后除以 $m+n$，得结论~\ref{c1:strat}．
+\end{derivation}
+
+\begin{explanation}
+数据被更正、删除或增加时，保持样本量 $n$、总和 $\sum x_i$ 与平方和 $\sum x_i^2$ 三个量同步更新．
+
+也可取原平均数为 $c$，由结论~\ref{c1:var}计算离差平方和，避免大数运算．
+
+增加一个等于平均数的数据，平均数不变，方差变为原来的 $\dfrac n{n+1}$；增加的数据离平均数越远，方差越大．
+\end{explanation}
+
+\begin{attention}
+更正数据后平均数改变，不能只以原平均数计算离差平方和；须加上平均数改变带来的 $\left(\bar x-c\right)^2$ 项．
+
+分层合并的方差不等于两层方差的加权平均，须加上各层平均数与总平均数之差的平方项．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS1-E03；类别：规范化整理；精确路径：素材/2025一模/01-2025黄浦一模.pdf；题号：T19（3）；范围：保留第（3）问，题首保留抽样背景（66 名学生中女生 32 名），其余不变．
+\begin{example}[2025黄浦一模·T19（3）][60mm]
+某校采用分层随机抽样的方法抽取高一年级 $66$ 名学生测量身高，其中女生 $32$ 名．在 $32$ 名女生身高的数据中，有一个数据记录有误：将 $165$ cm 记录为 $156$ cm．由错误数据求得这 $32$ 个数据的平均数为 $161$ cm，方差为 $23.6875$．求原始数据的平均数及方差（平均数结果保留精确值，方差结果精确到 $0.01$）．
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:var}（方差的计算）；解法一：同步更新样本量、总和与平方和；解法二：方差的性质，以 $c=161$ 计算离差平方和．
+\end{approach}
+
+\begin{solution}
+记错误数据为 $x_1,x_2,\cdots,x_{32}$，其中 $x_{32}=156$．
+
+\method{解法一（同步更新）}由平均数的定义，$\sum x_i=32\times161=5152$；由结论~\ref{c1:var}，
+$$
+\sum x_i^2=32\times\left(23.6875+161^2\right)=32\times25944.6875=830230 .
+$$
+
+更正后，总和为 $5152-156+165=5161$，平方和为 $830230-156^2+165^2=833119$．
+
+所以原始数据的平均数为 $\dfrac{5161}{32}=161\dfrac9{32}$ cm，由结论~\ref{c1:var}，方差为
+$$
+\frac{833119}{32}-\left(\frac{5161}{32}\right)^2=\frac{833119\times32-5161^2}{1024}=\frac{23887}{1024}\approx23.33 .
+$$
+
+\result{所以原始数据的平均数为 $161\dfrac9{32}$ cm，方差约为 $23.33$．}
+
+\method{解法二（方差的性质）}以 $c=161$ 计算离差平方和．
+
+错误数据的平均数为 $161$，由方差的定义，$\sum\left(x_i-161\right)^2=32\times23.6875=758$．
+
+更正一个数据，离差平方和中的 $\left(156-161\right)^2=25$ 改为 $\left(165-161\right)^2=16$，得原始数据的 $\sum\left(x_i-161\right)^2=758-25+16=749$；原始数据的平均数为 $161+\dfrac9{32}$．
+
+由结论~\ref{c1:var}，原始数据的方差为
+$$
+\frac{749}{32}-\left(\frac9{32}\right)^2=23.40625-0.0791\ldots\approx23.33 .
+$$
+
+\result{所以原始数据的平均数为 $161\dfrac9{32}$ cm，方差约为 $23.33$．}
+\end{solution}
+
+\begin{remark}
+解法二以错误数据的平均数为中心，计算量小；但更正后平均数不再是 $161$，须减去 $\left(\dfrac9{32}\right)^2$．
+
+若以 $\dfrac{749}{32}\approx23.41$ 作为方差，即遗漏了这一项．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS1-E04；类别：原题；精确路径：素材/2024一模/164-2024普陀一模.pdf；题号：T15；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2024普陀一模·T15][40mm]
+已知一组数据 $3,1,5,3,2$，现加入 $p$、$q$ 两个数对该组数据进行处理．若经过处理后的这组数据的极差为 $p-q$，则经过处理后的这组数据与之前的那组数据相比，一定会变大的数字特征是\choice{$\mathrm B$}
+\begin{choices}(4)
+\task 平均数
+\task 方差
+\task 众数
+\task 中位数
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:var}（方差的计算）；举反例排除 A、C，由中位数的定义排除 D；B 项由方差的性质与不等式 $2\left(u^2+v^2\right)\geq\left(u-v\right)^2$ 估计新方差的下界．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 极差为 $p-q$ 说明 $p$ 是最大值、$q$ 是最小值，故 $p\geq5$，$q\leq1$；除此之外 $p$、$q$ 不受限制．
+\xtry 取几组具体的 $p$、$q$，比较四个数字特征．
+\xstuck 举例可排除平均数与众数，中位数恒为 $3$；方差变大须对一切 $p$、$q$ 成立，举例不能证明，而新平均数 $\bar w$ 随 $p$、$q$ 变化，展开新方差难以估计．
+\xturn 以新平均数 $\bar w$ 为中心，将离差平方和分为原 $5$ 个数据与 $p$、$q$ 两部分，分别估计下界．
+\xpath \map{$7s'^2\geq5\left[1.76+\left(2.8-\bar w\right)^2\right]+\frac{\left(p-q\right)^2}2\geq8.8+8$\so$s'^2\geq2.4>1.76$}
+\xcheck 第一部分由结论~\ref{c1:var}，第二部分由 $\left(p-\bar w\right)^2+\left(q-\bar w\right)^2\geq\frac{\left(p-q\right)^2}2$ 与 $p-q\geq4$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设处理后 $7$ 个数据的最大值为 $M$，最小值为 $N$，则 $M\geq p$，$N\leq q$，$M-N\geq p-q$，等号成立当且仅当 $M=p$ 且 $N=q$．
+
+由题设，$p$ 是最大值，$q$ 是最小值，故 $p\geq5$，$q\leq1$．
+
+原数据的平均数为 $2.8$，由结论~\ref{c1:var}，方差为 $\dfrac{48}5-2.8^2=1.76$，众数与中位数均为 $3$．
+\begin{labelled}
+\item[A：]取 $p=5$，$q=-10$，新平均数为 $\dfrac{14-5}7=\dfrac97<2.8$，平均数不一定变大．
+\item[C：]取 $p=6$，$q=0$，新数据 $0,1,2,3,3,5,6$ 的众数仍为 $3$，众数不一定变大．
+\item[D：]新数据排序为 $q,1,2,3,3,5,p$，中位数为第 $4$ 个数据 $3$，中位数不变．
+\item[B：]记新平均数为 $\bar w$．
+
+由结论~\ref{c1:var}，原 $5$ 个数据满足 $\sum\left(x_i-\bar w\right)^2=5\left[1.76+\left(2.8-\bar w\right)^2\right]\geq8.8$．
+
+由 $2\left(u^2+v^2\right)-\left(u-v\right)^2=\left(u+v\right)^2\geq0$，取 $u=p-\bar w$，$v=q-\bar w$，得
+$$
+\left(p-\bar w\right)^2+\left(q-\bar w\right)^2\geq\frac{\left(p-q\right)^2}2\geq\frac{\left(5-1\right)^2}2=8 .
+$$
+所以新方差 $s'^2\geq\dfrac{8.8+8}7=2.4>1.76$，方差一定变大．
+\end{labelled}
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+加入的两数到新平均数的偏离之和不小于原极差的一半，故方差增大．
+\end{remark}
+
+\section{成对数据的相关性}
+
+两个变量的取值成对出现时，以样本点 $\left(x_i,y_i\right)$（$i=1,2,\cdots,n$）作出\term{散点图}．样本点分布在一条直线附近时，称两个变量\term{线性相关}．记
+$$
+l_{xy}=\sum_{i=1}^n\left(x_i-\bar x\right)\left(y_i-\bar y\right),\quad l_{xx}=\sum_{i=1}^n\left(x_i-\bar x\right)^2,\quad l_{yy}=\sum_{i=1}^n\left(y_i-\bar y\right)^2 .
+$$
+
+\begin{conclusion}[样本相关系数]\label{c1:r}
+\begin{points}
+\item 当两列数据各自都不全相等时，$l_{xx}>0$ 且 $l_{yy}>0$，\term{样本相关系数}为 $r=\dfrac{l_{xy}}{\sqrt{l_{xx}l_{yy}}}$，其中 $l_{xy}=\sum\limits_{i=1}^nx_iy_i-n\bar x\bar y$，$l_{xx}=\sum\limits_{i=1}^nx_i^2-n\bar x^2$，$l_{yy}=\sum\limits_{i=1}^ny_i^2-n\bar y^2$．若有一列数据全相等，分母为零，$r$ 无定义．
+\item $\left\lvert r\right\rvert\leq1$；$r>0$ 时正相关，$r<0$ 时负相关；$\left\lvert r\right\rvert$ 越接近 $1$，线性相关程度越强；$\left\lvert r\right\rvert=1$ 当且仅当全部样本点在一条斜率不为 $0$ 的直线上．
+\item 若 $x_i'=ax_i+b$，$y_i'=cy_i+d$（$ac\neq0$），则 $ac>0$ 时 $x'$ 与 $y'$ 的相关系数为 $r$，$ac<0$ 时为 $-r$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+记 $u_i=x_i-\bar x$，$v_i=y_i-\bar y$．
+
+由柯西不等式，$\left(\sum u_iv_i\right)^2\leq\sum u_i^2\cdot\sum v_i^2$，即 $l_{xy}^2\leq l_{xx}l_{yy}$，得 $\left\lvert r\right\rvert\leq1$．
+
+等号成立当且仅当存在常数 $k$ 使 $v_i=ku_i$ 对一切 $i$ 成立，即全部样本点在直线 $y-\bar y=k\left(x-\bar x\right)$ 上；$l_{yy}\neq0$ 要求 $k\neq0$．
+
+变换后 $l_{x'y'}=ac\,l_{xy}$，$l_{x'x'}=a^2l_{xx}$，$l_{y'y'}=c^2l_{yy}$，代入定义得\mbox{结论~\ref{c1:r}（3）}．
+\end{derivation}
+
+\begin{attention}
+$r$ 只度量线性相关程度：
+\begin{points}
+\item $r=0$ 时两变量仍可能有确定的非线性关系；
+\item $\left\lvert r\right\rvert$ 的大小与回归直线斜率的大小无关；
+\item 删去或增加个别点可能明显改变 $r$：偏离其余点的趋势的点删去后 $\left\lvert r\right\rvert$ 增大，位于趋势延长线上的远点删去后 $\left\lvert r\right\rvert$ 可能减小．
+\end{points}
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS1-E05；类别：原创；精确路径：—；题号：—；范围：相关系数的四个高频误判：r=0 与非线性关系、线性变换、删点对 |r| 的影响、点在直线上时 r 与斜率．
+\begin{example}[][40mm][\aux{\FigParabolaZeroR}]
+关于成对数据的样本相关系数 $r$，有下列命题：
+\begin{statements}
+\item 若 $r=0$，则变量 $y$ 与 $x$ 之间不存在函数关系；
+\item 若成对数据 $\left(x_i,y_i\right)$ 的样本相关系数为 $r$，则成对数据 $\left(2x_i+1,\,5-3y_i\right)$ 的样本相关系数为 $-r$；
+\item 从一组成对数据中删去一个样本点，样本相关系数的绝对值一定不会变大；
+\item 若全部样本点都在直线 $y=-\dfrac13x+2$ 上，则 $r=-\dfrac13$．
+\end{statements}
+其中真命题的个数为\choice{$\mathrm B$}
+\begin{choices}(4)
+\task $0$
+\task $1$
+\task $2$
+\task $3$
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:r}（样本相关系数）；①③举反例，②由线性变换下的性质，④由定义计算．
+\end{approach}
+
+\begin{solution}
+\begin{statements}
+\item 取样本点 $\left(-2,4\right)$、$\left(-1,1\right)$、$\left(0,0\right)$、$\left(1,1\right)$、$\left(2,4\right)$，它们都在 $y=x^2$ 上（右图）．
+
+$\bar x=0$，$\bar y=2$，由\mbox{结论~\ref{c1:r}（1）}，$l_{xy}=\sum x_iy_i-0=-8-1+0+1+8=0$，$r=0$，而 $y$ 是 $x$ 的函数．①为假命题．
+\item 由\mbox{结论~\ref{c1:r}（3）}，$a=2$，$c=-3$，$ac<0$，相关系数为 $-r$．②为真命题．
+\item 取样本点 $\left(0,0\right)$、$\left(1,1\right)$、$\left(2,2\right)$、$\left(3,0\right)$：$\bar x=1.5$，$\bar y=0.75$，$l_{xy}=0.5$，$l_{xx}=5$，$l_{yy}=2.75$，$r=\dfrac{0.5}{\sqrt{13.75}}\approx0.13$．
+
+删去 $\left(3,0\right)$ 后，其余三点在直线 $y=x$ 上，由\mbox{结论~\ref{c1:r}（2）}，$r=1$．③为假命题．
+\item 由 $y_i-\bar y=-\dfrac13\left(x_i-\bar x\right)$，得 $l_{xy}=-\dfrac13l_{xx}$，$l_{yy}=\dfrac19l_{xx}$，$r=\dfrac{-\frac13l_{xx}}{\sqrt{\frac19l_{xx}^2}}=-1$．④为假命题．
+\end{statements}
+\result{真命题只有②，故选 $\mathrm B$．}
+\end{solution}
+
+
+\importance{2}
+% 题源ID：L03-MMS1-E06；类别：原题；精确路径：素材/2025二模/09-2025奉贤二模.pdf；题号：T9；范围：保留原题与所给公式，仅统一符号和排版．
+\begin{example}[2025奉贤二模·T9][40mm]
+通过随机抽样，获得某种商品消费者年需求量 $y$（单位：千克）与该商品每千克价格 $x$（单位：百元）之间的一组数据如下表所示：
+\begin{datatable}{ccccccccccc}
+价格 $x$ & 4 & 4 & 4.6 & 5 & 5.2 & 5.6 & 6 & 6.6 & 7 & 10\\
+\midrule
+需求量 $y$ & 3.5 & 3 & 2.7 & 2.4 & 2.5 & 2 & 1.5 & 1.2 & 1.2 & 1\\
+\end{datatable}
+那么线性相关系数 $r=$\blank{$-0.863$}（精确到 $0.001$）．
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:r}（样本相关系数）；解法一：作线性变换后计算；解法二：由原数据的和式计算．
+\end{approach}
+
+\begin{solution}
+由\mbox{结论~\ref{c1:r}（1）}，$\bar x=5.8$，$\bar y=2.1$．
+
+\method{解法一（线性变换）}由\mbox{结论~\ref{c1:r}（3）}，作变换 $u_i=5x_i-29$，$v_i=10y_i-21$（$ac=50>0$），相关系数不变．
+
+$u_i$ 依次为 $-9,-9,-6,-4,-3,-1,1,4,6,21$，$v_i$ 依次为 $14,9,6,3,4,-1,-6,-9,-9,-11$，二者的平均数均为 $0$．
+
+计算得
+$$
+\sum u_iv_i=-593,\quad\sum u_i^2=718,\quad\sum v_i^2=658 .
+$$
+\result{由样本相关系数的定义，$r=\dfrac{-593}{\sqrt{718\times658}}\approx-0.863$．}
+
+\method{解法二（和式计算）}$\sum x_iy_i=109.94$，$\sum x_i^2=365.12$，$\sum y_i^2=50.68$．
+
+由\mbox{结论~\ref{c1:r}（1）}，
+$$
+l_{xy}=109.94-10\times5.8\times2.1=-11.86,\quad l_{xx}=365.12-336.4=28.72,\quad l_{yy}=50.68-44.1=6.58 ,
+$$
+\result{$r=\dfrac{-11.86}{\sqrt{28.72\times6.58}}\approx-0.863$．}
+\end{solution}
+
+\begin{remark}
+样本点 $\left(10,1\right)$ 远离其余各点，删去后相关系数约为 $-0.973$，线性相关程度明显增强．
+\end{remark}
+
+\section{一元线性回归模型}
+
+两个变量线性相关时，以\term{经验回归方程} $\hat y=\hat bx+\hat a$ 刻画 $y$ 随 $x$ 变化的规律，并对 $y$ 作出预测．
+
+\begin{conclusion}[最小二乘法与残差]\label{c1:ls}
+\begin{points}
+\item 使 $Q\left(a,b\right)=\sum\limits_{i=1}^n\left(y_i-bx_i-a\right)^2$ 取最小值的 $\hat b=\dfrac{l_{xy}}{l_{xx}}=\dfrac{\sum x_iy_i-n\bar x\bar y}{\sum x_i^2-n\bar x^2}$，$\hat a=\bar y-\hat b\bar x$；经验回归直线过\term{样本中心} $\left(\bar x,\bar y\right)$．
+\item $\hat b=r\sqrt{\dfrac{l_{yy}}{l_{xx}}}$，$\hat b$ 与 $r$ 同号；$Q$ 的最小值为 $l_{yy}\left(1-r^2\right)$．
+\item \term{残差}（离差）$\hat e_i=y_i-\hat y_i$，残差之和为 $0$；残差平方和 $\sum\hat e_i^2$ 称为\term{拟合误差}，越小则拟合效果越好．
+\item 非线性关系经变换化为线性关系：$y=c\,\mathrm e^{dx}$（$c>0$）两边取自然对数得 $\ln y=\ln c+dx$；$y=a+b\ln x$ 令 $t=\ln x$；$y=a+\dfrac bx$ 令 $t=\dfrac1x$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigResidualLine}{残差为样本点与经验回归直线的纵向差，残差之和为 $0$}
+
+\begin{derivation}
+固定 $b$，$Q$ 是数据 $y_i-bx_i$ 关于 $a$ 的离差平方和，由结论~\ref{c1:var}，$a=\bar y-b\bar x$ 时最小．
+
+代入得
+$$
+Q=\sum\left[\left(y_i-\bar y\right)-b\left(x_i-\bar x\right)\right]^2=l_{xx}b^2-2l_{xy}b+l_{yy}=l_{xx}\left(b-\frac{l_{xy}}{l_{xx}}\right)^2+l_{yy}-\frac{l_{xy}^2}{l_{xx}} ,
+$$
+故 $b=\dfrac{l_{xy}}{l_{xx}}$ 时最小，最小值为 $l_{yy}-\dfrac{l_{xy}^2}{l_{xx}}=l_{yy}\left(1-r^2\right)$．
+
+残差之和 $\sum\hat e_i=\sum\left(y_i-\bar y\right)-\hat b\sum\left(x_i-\bar x\right)=0$．
+\end{derivation}
+
+\begin{attention}
+\begin{points}
+\item 预测值是 $x$ 取该值时 $y$ 的平均水平的估计，不是确定值．
+\item 自变量超出样本范围的预测不可靠．
+\item $x$ 取年份等大数时，以 $\hat y=\bar y+\hat b\left(x-\bar x\right)$ 计算，避免截距近似带来的误差．
+\end{points}
+\end{attention}
+
+\importance{2}
+% 题源ID：L03-MMS1-E07；类别：原创；精确路径：—；题号：—；范围：两条经验回归直线的交点为样本中心，斜率之积为 r^2，由斜率之比求方差之比．
+\begin{example}[][70mm][\aux{\FigTwoRegLines}]
+对成对数据 $\left(x_i,y_i\right)$（$i=1,2,\cdots,n$）用最小二乘法求得 $y$ 关于 $x$ 的经验回归方程为 $\hat y=0.8x+2$，$x$ 关于 $y$ 的经验回归方程为 $\hat x=0.45y+2.3$．
+\begin{parts}
+\item 求 $\bar x$、$\bar y$ 与样本相关系数 $r$；
+\item 已知 $x_1,x_2,\cdots,x_n$ 的方差为 $9$，求 $y_1,y_2,\cdots,y_n$ 的方差．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:ls}（最小二乘法与残差）；第（1）问：两条经验回归直线都过样本中心，两斜率之积为 $r^2$；第（2）问解法一：由斜率与相关系数的关系求标准差；解法二：由两斜率之比求方差之比．
+\end{approach}
+
+\begin{thinkmap}
+（1）\cue{特征：给出两条经验回归直线，斜率分别为 $\frac{l_{xy}}{l_{xx}}$ 与 $\frac{l_{xy}}{l_{yy}}$，没有原始数据}{二者都过样本中心，联立得 $\bar x$、$\bar y$；斜率之积为 $r^2$，$r$ 与 $\hat b$ 同号；不能由定义式 $r=\frac{l_{xy}}{\sqrt{l_{xx}l_{yy}}}$ 计算．}
+
+\map{（2）\goal{所求：$s_y^2$}\from\paths{\ok{解法一：$\hat b=r\cdot\frac{s_y}{s_x}$，$r$ 由第（1）问}\\[2pt]\ok{解法二：两斜率之比 $\frac{0.8}{0.45}=\frac{l_{yy}}{l_{xx}}=\frac{s_y^2}{s_x^2}$}\\[2pt]\no{由方差的定义计算}{没有原始数据}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由\mbox{结论~\ref{c1:ls}（1）}，两条经验回归直线都过样本中心 $\left(\bar x,\bar y\right)$（右图），故
+$$
+\bar y=0.8\bar x+2,\quad\bar x=0.45\bar y+2.3 ,
+$$
+解得 $\bar x=5$，$\bar y=6$．
+
+由最小二乘法，$0.8=\dfrac{l_{xy}}{l_{xx}}$，$0.45=\dfrac{l_{xy}}{l_{yy}}$，相乘得 $\dfrac{l_{xy}^2}{l_{xx}l_{yy}}=0.36$，即 $r^2=0.36$．
+
+由\mbox{结论~\ref{c1:ls}（2）}，$r$ 与 $\hat b=0.8$ 同号，故 $r=0.6$．
+
+\result{所以 $\bar x=5$，$\bar y=6$，$r=0.6$．}
+\item \method{解法一（斜率与相关系数）}记两组数据的方差为 $s_x^2=9$、$s_y^2$，则 $l_{xx}=ns_x^2$，$l_{yy}=ns_y^2$．
+
+\result{由\mbox{结论~\ref{c1:ls}（2）}，$0.8=r\cdot\dfrac{s_y}{s_x}=0.6\cdot\dfrac{s_y}3$，得 $s_y=4$，方差为 $16$．}
+
+\method{解法二（斜率之比）}\result{两个斜率之比 $\dfrac{0.8}{0.45}=\dfrac{l_{yy}}{l_{xx}}=\dfrac{s_y^2}{s_x^2}$，得 $s_y^2=9\times\dfrac{0.8}{0.45}=16$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+由 $\hat x=0.45y+2.3$ 解出的 $y=\dfrac{x-2.3}{0.45}$ 不是 $y$ 关于 $x$ 的经验回归直线．
+
+两条经验回归直线重合当且仅当 $\left\lvert r\right\rvert=1$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L03-MMS1-E08；类别：原题；精确路径：素材/2025二模/02-2025浦东二模.pdf；题号：T15；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2025浦东二模·T15][40mm]
+研究变量 $x$、$y$ 得到一组成对数据 $\left(x_i,y_i\right)$，$i=1,2,\cdots,n$，先进行一次线性回归分析，接着增加一个数据 $\left(x_{n+1},y_{n+1}\right)$，其中 $x_{n+1}=\dfrac1n\sum\limits_{i=1}^nx_i$，$y_{n+1}=\dfrac1n\sum\limits_{i=1}^ny_i$，再重新进行一次线性回归分析，则下列说法正确的是\choice{$\mathrm C$}
+\begin{choices}(2)
+\task 变量 $x$ 与变量 $y$ 的相关性变强
+\task 相关系数 $r$ 的绝对值变小
+\task 线性回归方程 $\hat y=\hat ax+\hat b$ 不变
+\task 拟合误差 $Q$ 变大
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:r}（样本相关系数）、结论~\ref{c1:ls}（最小二乘法与残差）；解法一：公式法，比较新旧样本的 $l_{xy}$、$l_{xx}$、$l_{yy}$；解法二：最小二乘法，比较新旧拟合误差函数的最小值点．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：增加的点 $\left(x_{n+1},y_{n+1}\right)$ 是原样本中心 $\left(\bar x,\bar y\right)$}{平均数不变，$l_{xy}$、$l_{xx}$、$l_{yy}$ 各多一个零项，$r$ 与经验回归方程都不变；该点在原经验回归直线上，残差为 $0$，拟合误差不变．}
+\end{thinkmap}
+
+\begin{solution}
+记原样本中心为 $\left(\bar x,\bar y\right)$，增加的点即 $\left(\bar x,\bar y\right)$．
+
+\method{解法一（公式法）}新样本的平均数为 $\dfrac{n\bar x+\bar x}{n+1}=\bar x$，同样为 $\bar y$．
+
+新样本的 $l_{xy}$、$l_{xx}$、$l_{yy}$ 比原样本各多一项 $\left(\bar x-\bar x\right)\left(\bar y-\bar y\right)=0$、$0$、$0$，故三者不变．
+
+由\mbox{结论~\ref{c1:r}（1）}，$r$ 不变，A、B 错误．
+
+由\mbox{结论~\ref{c1:ls}（1）}，斜率与截距不变，C 正确．
+
+增加的点在原经验回归直线上，残差为 $0$，由\mbox{结论~\ref{c1:ls}（3）}，拟合误差 $Q$ 不变，D 错误．
+
+\result{故选 $\mathrm C$．}
+
+\method{解法二（最小二乘法）}记原样本的拟合误差函数为 $Q\left(a,b\right)$，新样本的为 $Q_1\left(a,b\right)=Q\left(a,b\right)+\left(\bar y-b\bar x-a\right)^2$．
+
+原经验回归系数 $\left(\hat a_0,\hat b_0\right)$ 满足 $\bar y-\hat b_0\bar x-\hat a_0=0$，对任意 $\left(a,b\right)$，
+$$
+Q_1\left(a,b\right)\geq Q\left(a,b\right)\geq Q\left(\hat a_0,\hat b_0\right)=Q_1\left(\hat a_0,\hat b_0\right) ,
+$$
+故 $Q_1$ 的最小值点仍为 $\left(\hat a_0,\hat b_0\right)$，最小值不变．
+
+由最小二乘法，经验回归方程不变，拟合误差不变；结合解法一，$r$ 不变．
+
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+本题选项中的方程记作 $\hat y=\hat ax+\hat b$，$\hat a$ 为斜率．
+
+解法二不依赖公式，可推广：增加任一个位于原经验回归直线上的点，经验回归方程不变．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS1-E09；类别：规范化整理；精确路径：素材/2021一模/112-2021闵行一模.pdf；题号：T19；范围：删去题首关于数据拟合的背景叙述，保留拟合误差的定义、数据表与两问，统一符号．
+\begin{example}[2021闵行一模·T19][80mm][{\begin{datatable}{cc}
+$x$ & $y$\\
+\midrule
+1 & 2.2\\
+2 & 1\\
+3 & 2\\
+4 & 4.6\\
+5 & 7\\
+\end{datatable}}]
+对平面直角坐标系中的点列 $A_i\left(a_i,b_i\right)$（$i=1,2,\cdots,n$，$n\geq2$），用函数 $y=f\left(x\right)$ 拟合这组数据，定义函数 $y=f\left(x\right)$ 的拟合误差为
+$$
+\Delta\left(f\left(x\right)\right)=\frac1n\left[\left(f\left(a_1\right)-b_1\right)^2+\left(f\left(a_2\right)-b_2\right)^2+\cdots+\left(f\left(a_n\right)-b_n\right)^2\right] .
+$$
+已知有 $5$ 个点的坐标数据如右表所示．
+\begin{parts}
+\item 若用函数 $f_1\left(x\right)=x^2-4x+5$ 拟合上述数据，求 $\Delta\left(f_1\left(x\right)\right)$；
+\item 若用函数 $f_2\left(x\right)=2^{\left\lvert x-2\right\rvert}+m$ 拟合上述数据，求 $\Delta\left(f_2\left(x\right)\right)$ 的最小值及此时 $f_2\left(x\right)$ 的解析式，并判断用 $f_1\left(x\right)$、$f_2\left(x\right)$ 中的哪一个拟合上述数据更好．
+\end{parts}
+\end{example}
+
+\begin{approach}
+第（2）问解法一：将拟合误差化为 $m$ 的二次函数，由二次函数的性质求最小值；解法二：方差的性质，由结论~\ref{c1:var}（方差的计算），取 $c=-m$ 求最小值．
+\end{approach}
+
+\begin{solution}
+\begin{parts}
+\item $f_1\left(x\right)$ 在 $x=1,2,3,4,5$ 处的值为 $2,1,2,5,10$，与 $y$ 之差为 $-0.2,0,0,0.4,3$．
+
+由拟合误差的定义，
+$$
+\Delta\left(f_1\left(x\right)\right)=\frac15\left(0.04+0+0+0.16+9\right)=1.84 .
+$$
+
+\result{所以 $\Delta\left(f_1\left(x\right)\right)=1.84$．}
+\item $2^{\left\lvert x-2\right\rvert}$ 在 $x=1,2,3,4,5$ 处的值为 $2,1,2,4,8$，记 $d_i=2^{\left\lvert a_i-2\right\rvert}-b_i$，依次为 $-0.2,0,0,-0.6,1$，则 $f_2\left(a_i\right)-b_i=d_i+m$．
+
+\method{解法一（二次函数）}由拟合误差的定义，
+$$
+\Delta\left(f_2\left(x\right)\right)=\frac15\sum_{i=1}^5\left(d_i+m\right)^2=m^2+\frac25\left(\sum d_i\right)m+\frac15\sum d_i^2=m^2+0.08m+0.28 .
+$$
+\result{由二次函数的性质，$m=-0.04$ 时取最小值 $0.28-0.0016=0.2784$．}
+
+\method{解法二（方差的性质）}$d_i$ 的平均数 $\bar d=0.04$，方差 $s_d^2=\dfrac{1.4}5-0.04^2=0.2784$．
+
+由结论~\ref{c1:var}（取 $c=-m$），
+$$
+\Delta\left(f_2\left(x\right)\right)=\frac15\sum\left(d_i+m\right)^2=s_d^2+\left(\bar d+m\right)^2\geq0.2784 ,
+$$
+等号成立当且仅当 $m=-\bar d=-0.04$．
+
+\result{所以 $\Delta\left(f_2\left(x\right)\right)$ 的最小值为 $0.2784$，此时 $f_2\left(x\right)=2^{\left\lvert x-2\right\rvert}-0.04$．由 $0.2784<1.84$，用 $f_2\left(x\right)$ 拟合上述数据更好．}
+
+\centerfigure{\FigFitErrorCurves}{$f_2\left(x\right)=2^{\left\lvert x-2\right\rvert}-0.04$ 比 $f_1\left(x\right)$ 更接近各数据点}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+含待定常数 $m$ 的模型，拟合误差是 $m$ 的二次函数，最优的 $m$ 使残差的平均数为 $0$．
+
+这与经验回归直线过样本中心、残差之和为 $0$ 的道理相同，均为最小二乘法的结果．
+\end{remark}
+
+\section{列联表与独立性检验}
+
+\begin{conclusion}[独立性检验]\label{c1:chi}
+\begin{points}
+\item 两个分类变量的 $2\times2$ \term{列联表}中四个频数为 $a,b$（第一行）与 $c,d$（第二行），$n=a+b+c+d$，
+$$
+\chi^2=\frac{n\left(ad-bc\right)^2}{\left(a+b\right)\left(c+d\right)\left(a+c\right)\left(b+d\right)} .
+$$
+\item 提出\term{零假设} $H_0$：两个分类变量没有关联．计算 $\chi^2$，与临界值 $x_\alpha$ 比较：$\chi^2\geq x_\alpha$ 时，依据显著性水平 $\alpha$ 的\term{独立性检验}，推断 $H_0$ 不成立，认为两个变量有关联，这一推断犯错误的概率不超过 $\alpha$；$\chi^2<x_\alpha$ 时，没有充分证据推断 $H_0$ 不成立．
+\item 教材给出的临界值（$P\left(\chi^2\geq x_\alpha\right)\approx\alpha$）：
+\end{points}
+\begin{datatable}{ccccccc}
+$\alpha$ & $0.10$ & $0.05$ & $0.025$ & $0.01$ & $0.005$ & $0.001$\\
+\midrule
+$x_\alpha$ & $2.706$ & $3.841$ & $5.024$ & $6.635$ & $7.879$ & $10.828$\\
+\end{datatable}
+\end{conclusion}
+
+\begin{explanation}
+$H_0$ 成立时，各行的比例应接近，即 $\dfrac a{a+b}\approx\dfrac c{c+d}$，等价于 $ad-bc\approx0$，$\chi^2$ 较小；$\chi^2$ 较大说明观测数据与 $H_0$ 不相容．
+
+$\chi^2$ 只反映有无关联，关联的方向（例如哪一组的比例较高）须比较两行的频率．
+\end{explanation}
+
+\begin{attention}
+$\chi^2$ 与样本量有关：各频数同乘 $k$ 时 $\chi^2$ 变为原来的 $k$ 倍．
+
+同一 $\chi^2$ 依据不同的显著性水平，结论可能不同：$\chi^2=5$ 时，依据 $\alpha=0.05$ 的独立性检验能认为有关联，依据 $\alpha=0.01$ 则不能．
+
+“没有充分证据推断 $H_0$ 不成立”不等于“证明两变量无关”．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS1-E10；类别：规范化整理；精确路径：素材/2024二模/12-2024金山二模.pdf；题号：T9；范围：原卷 PDF 中 m 的范围的不等号字形缺失，据原卷答案 44 补写为“m≥40”（取“>”答案相同），其余不变．
+\begin{example}[2024金山二模·T9][45mm][{\begin{datatable}{cccc}
+& 未患病 & 患病 & 合计\\
+\midrule
+服用 & $m$ & $50-m$ & $50$\\
+未服用 & $80-m$ & $m-30$ & $50$\\
+\midrule
+合计 & $80$ & $20$ & $100$\\
+\end{datatable}}]
+为了考察某种药物预防疾病的效果，进行动物试验，得到如右列联表．取显著性水平 $\alpha=0.05$，若本次考察结果支持“药物对疾病预防有显著效果”，则 $m$（$m\geq40$，$m\in\N$）的最小值为\blank{$44$}．（参考值：$P\left(\chi^2\geq3.841\right)\approx0.05$）
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:chi}（独立性检验）；独立性检验（$\chi^2$），将 $\chi^2$ 表示为 $m$ 的函数，解不等式 $\chi^2\geq3.841$ 并检验相邻整数．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：列联表的四个频数都含整数 $m$}{将 $\chi^2$ 表示为 $m$ 的函数，解不等式 $\chi^2\geq3.841$ 后检验相邻整数；逐个 $m$ 计算 $\chi^2$ 须从 $m=40$ 起逐个试算．}
+
+\map{$\chi^2=\frac{\left(m-40\right)^2}4\geq3.841$\so\need{$40\leq m\leq50$（频数非负）\\$m-40\geq\sqrt{15.364}\approx3.92$}\so{}检验 $m=43$、$44$\so$44$}
+\end{thinkmap}
+
+\begin{solution}
+各频数非负，故 $40\leq m\leq50$．
+
+由\mbox{结论~\ref{c1:chi}（1）}，
+$$
+ad-bc=m\left(m-30\right)-\left(50-m\right)\left(80-m\right)=100m-4000 ,
+$$
+$$
+\chi^2=\frac{100\times\left(100m-4000\right)^2}{50\times50\times80\times20}=\frac{\left(m-40\right)^2}4 .
+$$
+
+由\mbox{结论~\ref{c1:chi}（2）}，须 $\chi^2\geq3.841$，即 $\left(m-40\right)^2\geq15.364$．
+
+由 $m\geq40$ 得 $m-40\geq\sqrt{15.364}\approx3.92$，$m\geq43.92$．
+
+$m=43$ 时 $\chi^2=2.25<3.841$；$m=44$ 时 $\chi^2=4\geq3.841$．
+
+\result{所以 $m$ 的最小值为 $44$．}
+\end{solution}
+
+\begin{remark}
+$m\geq40$ 保证服用组的未患病率 $\dfrac m{50}$ 不低于未服用组的 $\dfrac{80-m}{50}$，即关联的方向是“药物有效”．
+
+若无此限制，$m\leq36$ 时 $\chi^2$ 同样大于 $3.841$，但此时服用组的患病率更高．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS1-E11；类别：原创；精确路径：—；题号：—；范围：χ² 的计算、依据不同显著性水平的结论，以及样本量按比例扩大时 χ² 的变化．
+\begin{example}[][75mm][{\begin{datatable}{cccc}
+& 未感染 & 感染 & 合计\\
+\midrule
+接种 & $20$ & $5$ & $25$\\
+未接种 & $15$ & $10$ & $25$\\
+\midrule
+合计 & $35$ & $15$ & $50$\\
+\end{datatable}}]
+为研究某种疫苗的接种与感染某种疾病是否有关联，随机调查 $50$ 人，得到如右列联表．
+\begin{parts}
+\item 依据显著性水平 $\alpha=0.05$ 的独立性检验，能否认为接种疫苗与感染该疾病有关联；
+\item 若扩大调查规模，所得列联表中各频数均为上表相应频数的 $k$ 倍（$k$ 为正整数），求使依据 $\alpha=0.01$ 的独立性检验能认为二者有关联的 $k$ 的最小值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:chi}（独立性检验）；第（1）问：独立性检验（$\chi^2$）；第（2）问：各频数同乘 $k$ 时 $\chi^2$ 变为原来的 $k$ 倍，解关于 $k$ 的不等式．
+\end{approach}
+
+\begin{solution}
+\begin{parts}
+\item 零假设 $H_0$：接种疫苗与感染该疾病没有关联．
+
+由\mbox{结论~\ref{c1:chi}（1）}，
+$$
+\chi^2=\frac{50\times\left(20\times10-5\times15\right)^2}{25\times25\times35\times15}=\frac{50}{21}\approx2.381<3.841 .
+$$
+\result{由\mbox{结论~\ref{c1:chi}（2）}，依据 $\alpha=0.05$ 的独立性检验，没有充分证据推断 $H_0$ 不成立，不能认为二者有关联．}
+\item 各频数乘 $k$ 后，$n$ 变为 $kn$，$\left(ad-bc\right)^2$ 变为 $k^4\left(ad-bc\right)^2$，分母变为原来的 $k^4$ 倍，故
+$$
+\chi^2_k=\frac{kn\cdot k^4\left(ad-bc\right)^2}{k^4\left(a+b\right)\left(c+d\right)\left(a+c\right)\left(b+d\right)}=k\cdot\frac{50}{21} .
+$$
+
+须 $\dfrac{50k}{21}\geq6.635$，即 $k\geq\dfrac{6.635\times21}{50}=2.7867$．
+
+$k=2$ 时 $\chi^2_2\approx4.762<6.635$，$k=3$ 时 $\chi^2_3\approx7.143\geq6.635$．
+
+\result{所以 $k$ 的最小值为 $3$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+两组的感染率 $20\%$ 与 $40\%$ 不随 $k$ 改变，检验结论却随样本量改变：$\chi^2$ 衡量的是数据对“有关联”的支持程度，样本量越大，同样的比例差异越能推断 $H_0$ 不成立．
+\end{remark}
+
+\section{综合运用}
+
+\importance{3}
+% 题源ID：L03-MMS1-E12；类别：规范化整理；精确路径：素材/2025一模/05-2025虹口一模.pdf；题号：T19（1）（3）；范围：删去第（2）问（概率）；“法国奥运会”改为“巴黎奥运会”；频率分布直方图按原图重绘（[90,100] 处污损），茎叶图改为表格；其余不变．
+\begin{example}[2025虹口一模·T19（1）（3）][85mm][{\begin{tabular}{@{}c@{}}\FigHongkouHist\\[2mm]
+\begin{stemleaf}{r|l}
+5 & 1\enspace4\\
+6 & 1\enspace2\enspace3\enspace3\enspace5\\
+7 & 1\enspace3\enspace4\enspace4\enspace4\enspace5\enspace8\\
+8 & （污损）\\
+9 & （污损）\\
+\end{stemleaf}
+\end{tabular}}]
+某平台为了解观众对 2024 年巴黎奥运会的满意度，随机调查了本市 $1000$ 名观众，得到他们的满意度评分（满分 $100$ 分），将评分分为 $\left[50,60\right)$、$\left[60,70\right)$、$\left[70,80\right)$、$\left[80,90\right)$、$\left[90,100\right]$ 共 $5$ 层，绘制成频率分布直方图（如右上图）．平台在这些评分中以分层抽样的方式从这 $5$ 层中抽取了共 $20$ 名观众的评分，绘制成茎叶图，但茎叶图的 $8$、$9$ 两行受到了污损，可见部分如右下．
+\begin{parts}
+\item 求这 $20$ 名观众的满意度评分的第 $35$ 百分位数；
+\item 已知这 $1000$ 名观众的评分位于 $\left[50,80\right)$ 上的均值为 $67$，方差为 $64.7$，位于 $\left[50,100\right]$ 上的均值为 $73$，方差为 $134.6$，求这 $1000$ 名观众的评分位于 $\left[80,100\right]$ 上的均值与方差．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:pct}（百分位数）、结论~\ref{c1:strat}（分层抽样的平均数与方差）；第（2）问：分层抽样，由各层比例与合并公式逆向求解．
+\end{approach}
+
+\begin{thinkmap}
+（2）\cue{题设：已知全体与 $\left[50,80\right)$ 层的均值、方差，求 $\left[80,100\right]$ 层的均值与方差}{逆用分层抽样的平均数与方差公式，两层的权重 $0.7$、$0.3$ 由样本中 $\left[50,80\right)$ 有 $14$ 人得到；只给出各层的均值与方差，不能由原始数据计算．}
+
+\map{$0.7\times67+0.3\mu=73$\so$\mu=87$\so{}代入分层抽样的方差公式\so$\sigma^2=17.7$}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $20\times35\%=7$ 是整数，由\mbox{结论~\ref{c1:pct}（1）}，第 $35$ 百分位数是第 $7$ 个与第 $8$ 个数据的平均数．
+
+茎叶图中小于 $70$ 的数据有 $2+5=7$ 个，从小到大第 $7$ 个为 $65$，第 $8$ 个为 $71$．
+
+\result{所以第 $35$ 百分位数为 $\dfrac{65+71}2=68$．}
+\item 分层抽样中各层抽取的人数与各层的人数成比例，$\left[50,80\right)$ 中抽取 $2+5+7=14$ 人，占 $\dfrac{14}{20}=0.7$，故 $1000$ 名观众中 $\left[50,80\right)$ 占 $0.7$，$\left[80,100\right]$ 占 $0.3$．
+
+设 $\left[80,100\right]$ 上的均值为 $\mu$、方差为 $\sigma^2$．
+
+由结论~\ref{c1:strat}，
+$$
+0.7\times67+0.3\mu=73 ,
+$$
+解得 $\mu=87$．
+
+再由结论~\ref{c1:strat}，
+$$
+134.6=0.7\left[64.7+\left(67-73\right)^2\right]+0.3\left[\sigma^2+\left(87-73\right)^2\right]=70.49+0.3\sigma^2+58.8 ,
+$$
+解得 $\sigma^2=17.7$．
+
+\result{所以评分位于 $\left[80,100\right]$ 上的均值为 $87$，方差为 $17.7$．}
+\end{parts}
+\end{solution}
+
+\importance{2}
+% 题源ID：L03-MMS1-E13；类别：规范化整理；精确路径：素材/2024一模/168-2024奉贤一模.pdf；题号：T19；范围：将“请根据”“试完成”改为“完成”“根据”，“当年不会做评选为示范店”改为“当年不会被评选为示范店”；原题数据表置于题干下方，本稿置于右侧图下，“下表”相应改为“右表”；数据与要求不变；答案与原卷一致（模型①预测值 104.9 由保留三位小数的回归系数算得，精确系数下为 104.4，见点评）．
+\begin{example}[2024奉贤一模·T19][95mm][{\begin{tabular}{@{}c@{}}\aux{\FigFengxianModels\\[2mm]}
+\begin{datatable}[4pt]{cccccc}
+年份 $x$ & 2014 & 2015 & 2016 & 2017 & 2018\\
+\midrule
+利润额 $y$/万元 & 27.6 & 42.0 & 38.4 & 48.0 & 63.6\\
+\midrule
+年份 $x$ & 2019 & 2020 & 2021 & 2022 & 2023\\
+\midrule
+利润额 $y$/万元 & 63.7 & 72.8 & 80.1 & 60.5 & 99.3\\
+\end{datatable}
+\end{tabular}}]
+某连锁便利店从 2014 年到 2018 年销售商品品种为 $2000$ 种，从 2019 年开始，该便利店进行了全面升级，销售商品品种为 $3000$ 种．右表列出了从 2014 年到 2023 年的利润额．
+\begin{parts}
+\item 若某年的利润额超过 $45.0$ 万元，则该便利店当年被评选为示范店；若利润额不超过 $45.0$ 万元，则当年不会被评选为示范店．完成 $2\times2$ 列联表，并判断商品品种数量与便利店是否为示范店是否有关（显著性水平 $\alpha=0.05$，$P\left(\chi^2\geq3.841\right)\approx0.05$）；
+\item 根据 2014 年至 2023 年（剔除 2022 年）的数据建立 $y$ 与 $x$ 的线性回归模型①，根据 2019 年至 2023 年的数据建立 $y$ 与 $x$ 的线性回归模型②．分别用这两个模型预测 2024 年该便利店的利润额，并说明这样的预测值是否可靠（回归系数精确到 $0.001$，利润额精确到 $0.1$ 万元）．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c1:chi}、结论~\ref{c1:ls}；第（1）问：独立性检验（$\chi^2$）；第（2）问：最小二乘法，结合第（1）问与残差分析判断可靠性．
+\end{approach}
+
+\begin{solution}
+\begin{parts}
+\item 2014—2018 年中利润额超过 $45.0$ 万元的有 2017、2018 年，2019—2023 年各年均超过 $45.0$ 万元，列联表如下：
+\begin{datatable}{cccc}
+& 品种 2000 种 & 品种 3000 种 & 合计\\
+\midrule
+示范店 & $2$ & $5$ & $7$\\
+非示范店 & $3$ & $0$ & $3$\\
+\midrule
+合计 & $5$ & $5$ & $10$\\
+\end{datatable}
+零假设 $H_0$：商品品种数量与是否为示范店无关；由\mbox{结论~\ref{c1:chi}（1）}，$\chi^2=\frac{10\times\left(2\times0-5\times3\right)^2}{7\times3\times5\times5}=\frac{30}7\approx4.286\geq3.841$．\result{由\mbox{结论~\ref{c1:chi}（2）}，依据 $\alpha=0.05$ 的独立性检验，认为商品品种数量与是否为示范店有关．}其中部分理论频数小于 $5$，检验结论的可靠性有限．
+\item 模型①：取 $t=x-2018$，$9$ 组数据的 $\bar t=\dfrac19$，$\bar y=59.5$，$l_{ty}=525.4$，$l_{tt}=\dfrac{620}9$．
+
+由\mbox{结论~\ref{c1:ls}（1）}，$\hat b_1=\dfrac{525.4}{620/9}\approx7.627$，$\hat a_1=59.5-\hat b_1\times\dfrac{18163}9\approx-15332.178$，模型①为 $\hat y=7.627x-15332.178$，2024 年的预测值为 $7.627\times2024-15332.178\approx104.9$ 万元．
+
+斜率的舍入误差约 $0.0002$ 被 $x=2024$ 放大，按 $\hat y=\bar y+\hat b_1\left(x-\bar x\right)$ 以精确系数计算得 $104.4$，二者相差约 $0.5$．
+
+模型②：$\bar x=2021$，$\bar y=75.28$，$\hat b_2=\dfrac{58.9}{10}=5.890$，$\hat a_2=75.28-5.89\times2021=-11828.410$，2024 年的预测值为 $75.28+5.89\times3\approx93.0$ 万元．
+
+两个预测值都不可靠：由第（1）问，品种数量与经营效果有关，模型①混合了升级前后的数据；模型②中 2022 年（右图空心点）的残差为 $-20.67$，绝对值远大于其余各年（不超过 $12.24$），该年数据异常，使斜率偏小．
+
+\result{所以模型①、②对 2024 年利润额的预测值分别约为 $104.9$ 万元与 $93.0$ 万元，两个预测值都不可靠．}
+\end{parts}
+\end{solution}
+

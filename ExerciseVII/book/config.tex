@@ -1,0 +1,30 @@
+% The ExerciseVII books: palette, settings and cover (STYLE-GUIDE.md, section 2).
+% Both classes share one design with the semester handouts; the title, emblem and
+% epigraph belong to each book.
+\MMSSetup{palette=exercise-vii, term=2027年冬季, series=课后作业, kind=课后作业,
+  edge=2027年冬季\enspace 课后作业, mark=EXERCISE VII, numeral=VII, field=grid,
+  year=2027, author=Mareate}
+\ifclass{MMS2}{%
+  % The student edition of MMS2 carries no hint section.
+  \MMSSetup{hints=none, title size=40, book title=高中数学之思想方法,
+    english title=IDEAS AND METHODS IN HIGH SCHOOL MATHEMATICS}
+  % Descartes, Discours de la méthode (1637), second part.
+  \coverepigraph
+    {我所发现的每一条真理，\\都成为此后帮助我发现其他真理的规则．}
+    {Chaque vérité que je trouvais étant une règle qui me servait après à en trouver d'autres.}
+    {勒内·笛卡儿}
+    {DISCOURS DE LA MÉTHODE \textperiodcentered\ 1637}
+}{%
+  \MMSSetup{hints=end, book title=高中数学之证明,
+    english title=PROOF IN HIGH SCHOOL MATHEMATICS}
+  % Dedekind, Was sind und was sollen die Zahlen? (1888), first sentence of the
+  % preface; the Chinese rendering is the one chosen by the user (2026-11-01).
+  \coverepigraph
+    {科学之中，凡可证明者，\\便不当凭直觉用之．}
+    {Was beweisbar ist, soll in der Wissenschaft nicht ohne Beweis geglaubt werden.}
+    {理查德·戴德金}
+    {WAS SIND UND WAS SOLLEN DIE ZAHLEN? \textperiodcentered\ 1888}
+}
+\input{book/cover-emblem}
+\input{book/figures}
+\input{book/structure}

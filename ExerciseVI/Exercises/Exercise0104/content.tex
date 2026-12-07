@@ -1,0 +1,124 @@
+\unit{0104}
+
+\begin{exercise}[2025届华东师大二附中高三9月月考·T21（2）]
+正方形的边界方程为 $|x|+|y|=1$．若其四边所在的直线均与双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a,b>0$）相切，则该双曲线离心率的取值范围为\blank{$\left(1,\sqrt2\right)$}．
+\end{exercise}
+\begin{solution}
+双曲线关于两坐标轴对称，故只需使 $y=1-x$ 与它相切．联立后得 $\left(b^2-a^2\right)x^2+2a^2x-a^2\left(1+b^2\right)=0$．
+
+若 $a=b$，联立后只得一个单根，且直线平行于渐近线，故它不是切线．若 $a\ne b$，相切当且仅当判别式为零，即 $4a^2b^2\left(a^2-1-b^2\right)=0$，即 $a^2-b^2=1$．
+
+此时 $e^2=1+\dfrac{b^2}{a^2}=1+\dfrac{b^2}{1+b^2}$．当 $b^2$ 遍历 $\left(0,+\infty\right)$，$e$ 遍历 $\left(1,\sqrt2\right)$．
+\end{solution}
+
+\begin{exercise}[2024届七宝中学高三下三模·T20（2）]
+设 $0<\lambda<1$，过 $A\left(-\sqrt2,0\right)$、$D\left(0,1\right)$ 分别向椭圆 $\dfrac{x^2}{2}+y^2=\lambda$ 作有限斜率的切线，斜率依次为 $k_1,k_2$．则 $|k_1|+|k_2|$ 的最小值为\blank{$\sqrt2$}，此时 $\lambda=$\blank{$\dfrac12$}．
+\end{exercise}
+\begin{solution}
+对直线 $y=kx+h$，联立所得二次方程的判别式为零，等价于 $h^2=\lambda\left(1+2k^2\right)$．
+
+过 $A$ 时 $h=\sqrt2 k_1$，过 $D$ 时 $h=1$，故 $k_1^2=\dfrac{\lambda}{2\left(1-\lambda\right)}$、$k_2^2=\dfrac{1-\lambda}{2\lambda}$．
+
+两式均为正且乘积为 $\dfrac14$，所以 $|k_1|+|k_2|\geq\sqrt2$．等号当且仅当 $\lambda=\dfrac12$，此时取任一符号的各条有限斜率切线均可．
+\end{solution}
+
+\begin{exercise}[2024届七宝中学高三上期中·T15]
+在椭圆 $\dfrac{x^2}{2}+y^2=1$ 上取两条等长的弦，一条平行于 $y$ 轴，另一条平行于 $x$ 轴．设两条弦所在直线的交点为 $P$．下列说法中，正确的有哪些？
+\begin{choices}(1)
+\task $P$ 必在某条双曲线上
+\task $P$ 的轨迹为一条完整的双曲线
+\task $\left(0,\dfrac{\sqrt2}{2}\right)$ 可作为 $P$
+\task $\left(\sqrt2,1\right)$ 可作为 $P$
+\end{choices}
+\end{exercise}
+\begin{solution}
+A 正确．设 $P\left(x,y\right)$，竖直弦长为 $2\sqrt{1-\dfrac{x^2}{2}}$，水平弦长为 $2\sqrt{2\left(1-y^2\right)}$．两者相等，故 $2y^2-\dfrac{x^2}{2}=1$．
+
+B 错误．两条弦都有两个不同的端点，故 $|x|<\sqrt2$、$|y|<1$．
+
+C 正确．$x=0$、$y=\dfrac{\sqrt2}{2}$ 满足两条限制，且两弦长度均为 $2$．
+
+D 错误．该点虽满足方程，但所在的两条直线都是椭圆的切线，无法构成两条弦．
+
+故选 A、C．
+\end{solution}
+
+\begin{exercise}[2021届建平中学高三冲刺模拟卷3·T13]
+直线 $l$ 在平面 $\alpha$ 内，直线 $m$ 平行于平面 $\alpha$，且与 $l$ 异面．记 $m$ 在 $\alpha$ 上的正射影为 $m'$．动点 $P$ 在 $\alpha$ 内且到 $l$、$m$ 的距离相等．下列说法中，正确的有哪些？
+\begin{choices}(1)
+\task $m'$ 与 $l$ 相交
+\task $m'$ 与 $l$ 的交点在 $P$ 的轨迹上
+\task $P$ 的轨迹是一条双曲线
+\task $P$ 的轨迹的两条渐近线分别为 $l$ 与 $m'$
+\end{choices}
+\end{exercise}
+\begin{solution}
+A 正确．$m'$ 与 $m$ 平行，而 $l$ 与 $m$ 异面，故 $l$ 与 $m'$ 同在 $\alpha$ 内且不平行．
+
+B 错误．交点到 $l$ 的距离为 $0$，到 $m$ 的距离等于 $m$ 到 $\alpha$ 的距离 $h>0$．
+
+C 正确．记 $P$ 到 $l$、$m'$ 的有向距离分别为 $u$、$v$，则 $P$ 到 $m$ 的距离平方为 $v^2+h^2$．所求条件等价于 $\left(u-v\right)\left(u+v\right)=h^2$．
+
+两因式的零直线是 $l$ 与 $m'$ 的两条角平分线，互相垂直．以它们为坐标轴，方程为 $XY$ 等于非零常数，故轨迹为双曲线．
+
+D 错误．两条渐近线是上述两条角平分线．故选 A、C．
+\end{solution}
+
+\begin{exercise}[2025届交大附中高三9月月考·T20（2）]
+设 $A\left(-a,0\right)$、$B\left(a,0\right)$ 为双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a,b>0$）的左、右顶点．平行于 $y$ 轴的直线与该双曲线交于两个不同的点 $P$、$Q$，直线 $AP$ 与 $BQ$ 的交点为 $M$．求 $AP$ 与 $BQ$ 的斜率的乘积，并求点 $M$ 的轨迹．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+设 $P\left(t,u\right)$、$Q\left(t,-u\right)$，其中 $|t|>a$、$u\ne0$，且 $u^2=\dfrac{b^2}{a^2}\left(t^2-a^2\right)$．
+
+斜率的乘积为 $\dfrac{u}{t+a}\cdot\dfrac{-u}{t-a}=-\dfrac{b^2}{a^2}$．
+
+设 $M\left(x,y\right)$，联立 $y=\dfrac{u\left(x+a\right)}{t+a}$ 与 $y=-\dfrac{u\left(x-a\right)}{t-a}$，得 $x=\dfrac{a^2}{t}$、$y=\dfrac{au}{t}$．
+
+代入并消去 $t$、$u$，得 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$，且 $0<|x|<a$．
+
+反过来，取满足这两个条件的任一点 $\left(x,y\right)$，令 $t=\dfrac{a^2}{x}$、$u=\dfrac{ty}{a}$，即可得到符合条件的 $P$、$Q$，其交点为 $\left(x,y\right)$．
+
+故轨迹为曲线 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 中满足 $0<|x|<a$ 的部分．
+\end{solution}
+
+\begin{exercise}[2024届延安中学高三5月三模·T20（2）改编][0pt][\FigTaskOneFourSix]
+过点 $T\left(1,1\right)$ 的直线 $l$ 与抛物线 $x^2=2y$ 交于两个不同的点 $A$、$B$．抛物线在 $A$、$B$ 两点处的切线相交于点 $P$．写出切点弦 $AB$ 的方程（用 $P$ 的坐标表示），再求点 $P$ 的轨迹．
+
+\answerspace{13}
+\end{exercise}
+\begin{solution}
+竖直线 $x=1$ 与抛物线只有一个公共点，因此可设 $l\colon y=k\left(x-1\right)+1$．设 $A$、$B$ 的横坐标分别为 $u$、$v$．
+
+联立得 $x^2-2kx+2k-2=0$，其判别式为 $4\left[\left(k-1\right)^2+1\right]>0$．所以每个实数 $k$ 都对应一条符合条件的直线，且 $u+v=2k$、$uv=2k-2$．
+
+由 $y=\dfrac{x^2}2$，横坐标为 $u$ 的切点对应的切线方程为 $y=ux-\dfrac{u^2}2$，横坐标为 $v$ 的切点对应的切线方程为 $y=vx-\dfrac{v^2}2$．
+
+设 $P=\left(p,q\right)$．两条切线都过 $P$，故 $u$、$v$ 满足 $\dfrac{x^2}2=px-q$．因此 $A$、$B$ 均在直线 $y=px-q$ 上，此即切点弦方程．
+
+将两条切线方程相减，由 $u\ne v$ 得 $x_P=\dfrac{u+v}2=k$．代入任一切线方程得 $y_P=\dfrac{uv}2=k-1$．
+
+当 $k$ 遍历实数时，点 $\left(k,k-1\right)$ 遍历直线 $y=x-1$，所以所求轨迹为整条直线 $y=x-1$．
+\end{solution}
+
+\begin{exercise}[2024届建平中学高三下2月考试·T20（3）]
+过 $M\left(8,-4\right)$ 的直线与抛物线 $y^2=4x$ 有两个不同的交点 $A,B$．判断抛物线上是否存在点 $N$，使以 $AB$ 为直径的圆恒经过 $N$．若存在，求 $N$ 的坐标，若不存在，说明理由．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+过 $M$ 的水平线只有一个交点，其余直线可记作 $x=ty+8+4t$．两交点的纵坐标 $u,w$ 满足 $u+w=4t$、$uw=-32-16t$．
+
+将 $N$ 记为 $\left(\dfrac{v^2}{4},v\right)$．$N$ 在该圆上等价于 $\overrightarrow{NA}\cdot\overrightarrow{NB}=0$．
+
+该数量积为
+$$
+\left(u-v\right)\left(w-v\right)\left(1+\dfrac{\left(u+v\right)\left(w+v\right)}{16}\right) ,
+$$
+其中两因式分别化为 $v^2-32-4t\left(v+4\right)$ 和 $\dfrac{v^2-16+4t\left(v-4\right)}{16}$．
+
+在 $t=0$ 附近，联立方程的判别式持续为正，故两因式的乘积须在一个区间上恒为零．第一因式无法对 $t$ 恒为零，所以第二因式恒为零，解得 $v=4$．
+
+反之，$v=4$ 时对所有有两个交点的直线，第二因式均为零，故所求点唯一，是 $N\left(4,4\right)$．即使 $N$ 与某一弦端点重合，仍在该圆上．
+\end{solution}
+
+\answertable

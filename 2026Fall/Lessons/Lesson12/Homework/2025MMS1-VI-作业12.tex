@@ -1,0 +1,331 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第12课《空间思维与解析几何》（MMS1）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-3, class=MMS1, series=课后作业, number=作业 12, title=空间思维与解析几何, short title=空间思维与解析几何}
+\input{figures-hw12}
+\begin{document}
+\maketitle
+
+\section{圆锥曲线的空间来源与立体图形中的动点轨迹}
+
+% 题源ID：HW12-MMS1-P01；类别：规范化整理；
+% 精确路径：素材/2025一模/11-2025金山一模.pdf；题号：T15；原PDF页码：2；
+% 范围：选择题改为填空题，删去四个选项；删去原题图，以文字写明“两个全等的圆锥有公共顶点 P，两条轴在同一直线上”“AB 为底面圆 O 的直径”，其余数据与设问不变；原卷答案 D（3/5），与独立求解一致；对应讲义板块：圆锥曲线的空间来源．
+\difficulty{2}
+\begin{exercise}[2024金山一模·T15]
+古希腊数学家阿波罗尼斯用不同的平面截同一圆锥，得到了圆锥曲线．两个全等的圆锥有公共顶点 $P$，且两条轴在同一直线上，其中一个圆锥的底面圆心为 $O$，$AB$ 为该底面圆的直径，高 $PO=2$，底面圆的半径为 $4$，$M$ 为母线 $PB$ 的中点．用过点 $M$ 且垂直于该底面的平面截这两个圆锥，得到双曲线的一部分．若该平面与这个底面的交线 $EF\perp AB$，则双曲线的两条渐近线所成角的余弦值为\blank[7em]{$\dfrac35$}．
+\end{exercise}
+\begin{solution}
+设截面为 $\sigma$，$M$ 在底面内的射影为 $M'$．
+
+$PO\perp$ 底面，$M$ 为 $PB$ 的中点，由三角形中位线定理，$MM'\parallel PO$，$M'$ 为 $OB$ 的中点，$OM'=2$．
+
+$\sigma$ 与底面垂直，由平面与平面垂直的性质定理，$\sigma$ 内过 $M$ 且垂直于交线 $EF$ 的直线垂直于底面，这条直线与 $MM'$ 重合，所以 $M'\in EF$．
+
+又 $EF\perp AB$，故 $O$ 到 $EF$ 的距离为 $OM'=2$，$O\notin\sigma$．
+
+\centerfigure{\FigHwxiiaA}{双圆锥与平面截得的双曲线}
+
+$PO$、$MM'$ 都垂直于底面，由垂直于同一个平面的两条直线平行，$PO\parallel MM'$．
+
+又 $MM'\subset\sigma$，$O\notin\sigma$，由直线与平面平行的判定定理，$PO\parallel\sigma$，所以 $P\notin\sigma$，截面 $\sigma$ 与圆锥的轴所成的角 $\beta=0$．
+
+设圆锥的半顶角为 $\alpha$，由 $\tan\alpha=\dfrac{OB}{PO}=2$，得 $\cos\alpha=\dfrac{\sqrt5}5$．
+
+由平面截圆锥面的结论，$0=\beta<\alpha$，截线为双曲线，离心率
+$$
+e=\frac{\cos\beta}{\cos\alpha}=\sqrt5 .
+$$
+
+设双曲线的实半轴长、虚半轴长分别为 $a$、$b$，则 $\dfrac ba=\sqrt{e^2-1}=2$．
+
+每条渐近线与实轴所成的角 $\varphi$ 满足 $\tan\varphi=2$，$\varphi>\dfrac\pi4$，两条渐近线的夹角 $2\varphi$ 为钝角．
+
+所以两条渐近线所成的角为 $\pi-2\varphi$，由二倍角公式，
+$$
+\cos\left(\pi-2\varphi\right)=-\cos2\varphi=-\frac{1-\tan^2\varphi}{1+\tan^2\varphi}=\frac35 .
+$$
+
+因此，双曲线的两条渐近线所成角的余弦值为 $\dfrac35$．
+\end{solution}
+
+% 题源ID：HW12-MMS1-P02；类别：规范化整理；
+% 精确路径：素材/2021二模/085-2021杨浦二模.pdf；题号：T12；原PDF页码：1；
+% 范围：删去原题图与“如图”，其余条件与设问不变；原卷答案 3π/2，与独立求解一致；对应讲义板块：立体图形中的动点轨迹．
+\difficulty{2}
+\begin{exercise}[2021杨浦二模·T12]
+在棱长为 $2$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，点 $P$ 是平面 $ACC_1A_1$ 上一动点，且满足 $\overrightarrow{D_1P}\cdot\overrightarrow{CP}=0$，则满足条件的所有点 $P$ 所围成的平面区域的面积是\blank[7em]{$\dfrac{3\pi}2$}．
+\end{exercise}
+\begin{solution}
+设 $N$ 为线段 $D_1C$ 的中点．
+
+由 $\overrightarrow{D_1P}\cdot\overrightarrow{CP}=0$，得 $P=D_1$，或 $P=C$，或 $\angle D_1PC=\dfrac\pi2$．
+
+由直角三角形斜边上的中线等于斜边的一半，这三种情形都等价于 $\left\lvert PN\right\rvert=\dfrac12D_1C=\sqrt2$，所以点 $P$ 在以 $N$ 为球心、$\sqrt2$ 为半径的球面上．
+
+$AA_1\perp$ 平面 $A_1B_1C_1D_1$，$AA_1\subset$ 平面 $ACC_1A_1$，由平面与平面垂直的判定定理，平面 $ACC_1A_1\perp$ 平面 $A_1B_1C_1D_1$，交线为 $A_1C_1$．
+
+设 $O_1$ 为 $A_1C_1$ 的中点，由正方形的两条对角线互相垂直，$D_1O_1\perp A_1C_1$．
+
+由平面与平面垂直的性质定理，$D_1O_1\perp$ 平面 $ACC_1A_1$，$D_1$ 到平面 $ACC_1A_1$ 的距离为 $D_1O_1=\sqrt2$．
+
+$C$ 在平面 $ACC_1A_1$ 内，$N$ 为 $D_1C$ 的中点，所以 $N$ 到平面 $ACC_1A_1$ 的距离 $d=\dfrac{\sqrt2}2$．
+
+\centerfigure{\FigHwxiiaB}{平面 $ACC_1A_1$ 内动点 $P$ 的轨迹圆}
+
+由球面被平面所截的结论，满足条件的点 $P$ 构成平面 $ACC_1A_1$ 内的圆，其半径 $r$ 满足 $r^2=\left(\sqrt2\right)^2-d^2=\dfrac32$．
+
+因此，所求平面区域的面积为 $\pi r^2=\dfrac{3\pi}2$．
+\end{solution}
+
+% 题源ID：HW12-MMS1-P03；类别：规范化整理；
+% 精确路径：素材/2025一模/11-2025金山一模.pdf；题号：T16；原PDF页码：2；
+% 范围：选择题改为填空题，删去四个选项（3、6、7、10），其余条件与设问不变；原卷答案 D（10），与独立求解一致；对应讲义板块：立体图形中的动点轨迹．
+\difficulty{3}
+\begin{exercise}[2024金山一模·T16]
+已知三棱锥 $A_1$-$A_2A_3A_4$ 的侧棱长相等，且侧棱两两垂直．设 $P$ 为该三棱锥表面（含棱）上异于顶点 $A_1$、$A_2$、$A_3$、$A_4$ 的点，记 $D=\left\{d\mid d=\left\lvert PA_i\right\rvert,\ i=1,2,3,4\right\}$．若集合 $D$ 中有且只有 $2$ 个元素，则符合条件的点 $P$ 有\blank[7em]{$10$} 个．
+\end{exercise}
+\begin{solution}
+以 $A_1$ 为位似中心的位似不改变点的个数，设侧棱长为 $1$．
+
+侧棱两两垂直，以 $A_1$ 为原点，$A_1A_2$、$A_1A_3$、$A_1A_4$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系，则 $A_2\left(1,0,0\right)$，$A_3\left(0,1,0\right)$，$A_4\left(0,0,1\right)$．
+
+三棱锥的表面由平面 $x=0$、$y=0$、$z=0$ 和 $x+y+z=1$ 上的四个三角形组成．
+
+表面上的点满足 $x$、$y$、$z\geq0$，$x+y+z\leq1$，且 $x$、$y$、$z$ 中至少一个为 $0$ 或 $x+y+z=1$．
+
+对 $P\left(x,y,z\right)$，$\left\lvert PA_1\right\rvert=\left\lvert PA_2\right\rvert$ 当且仅当 $x=\dfrac12$，$\left\lvert PA_2\right\rvert=\left\lvert PA_3\right\rvert$ 当且仅当 $x=y$，其余各组同样由垂直平分面的方程给出．
+
+$D$ 中恰有 $2$ 个元素，当且仅当四个顶点分成两组，同组顶点到 $P$ 的距离相等，不同组的距离不等．
+
+交换 $A_2$、$A_3$、$A_4$ 的位置相当于交换坐标轴，将三棱锥变为自身，按分组方式分三类计数．
+
+第一类：分组为 $\left\{A_2,A_3,A_4\right\}$ 与 $\left\{A_1\right\}$，条件为 $x=y=z$，表面上只有 $A_1$ 与底面中心 $G\left(\dfrac13,\dfrac13,\dfrac13\right)$ 满足．
+
+由 $\left\lvert GA_1\right\rvert^2=\dfrac13$，$\left\lvert GA_2\right\rvert^2=\dfrac23$，两者不等，得 $1$ 个点．
+
+第二类：分组为 $\left\{A_1,A_3,A_4\right\}$ 与 $\left\{A_2\right\}$，条件为 $y=z=\dfrac12$，由 $y+z=1$，表面上只有 $\left(0,\dfrac12,\dfrac12\right)$，即棱 $A_3A_4$ 的中点满足．
+
+它到 $A_1$、$A_2$ 的距离的平方分别为 $\dfrac12$、$\dfrac32$，满足条件．
+
+交换坐标轴，棱 $A_2A_4$、$A_2A_3$ 的中点也满足条件，共 $3$ 个点．
+
+第三类：分组为 $\left\{A_1,A_2\right\}$ 与 $\left\{A_3,A_4\right\}$，条件为 $x=\dfrac12$，$y=z$．
+
+在平面 $y=0$ 或 $z=0$ 上得 $\left(\dfrac12,0,0\right)$，即棱 $A_1A_2$ 的中点；在平面 $x+y+z=1$ 上得 $\left(\dfrac12,\dfrac14,\dfrac14\right)$；平面 $x=0$ 上没有．
+
+这两点到 $A_1$、$A_3$ 的距离的平方分别为 $\dfrac14$、$\dfrac54$ 与 $\dfrac38$、$\dfrac78$，都满足条件．
+
+交换坐标轴，分组 $\left\{A_1,A_3\right\}$ 与 $\left\{A_2,A_4\right\}$、$\left\{A_1,A_4\right\}$ 与 $\left\{A_2,A_3\right\}$ 各得 $2$ 个点，共 $6$ 个点．
+
+这 $10$ 个点为底面中心、六条棱的中点和底面内的三个点 $\left(\dfrac12,\dfrac14,\dfrac14\right)$、$\left(\dfrac14,\dfrac12,\dfrac14\right)$、$\left(\dfrac14,\dfrac14,\dfrac12\right)$，互不相同．
+
+\centerfigure{\FigHwxiiaC}{三棱锥表面上与顶点距离取两个值的 $10$ 个点}
+
+因此，符合条件的点 $P$ 有 $10$ 个．
+\end{solution}
+
+\section{方程与曲线}
+
+% 题源ID：HW12-MMS1-P04；类别：原题；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学金山区一模卷--20251216.pdf；题号：T16；原PDF页码：2；
+% 范围：保留原题与选项，仅统一符号与排版；原卷无参考答案，答案独立求解（命题 q 中的最大距离实为 (1+3^(2/3))^(3/8)，小于 2^(5/8)）；对应讲义板块：方程与曲线．
+\difficulty{3}
+\begin{exercise}[2025金山一模·T16]
+记曲线 $C:\dfrac{\left\lvert x\right\rvert^n}{a}+\dfrac{\left\lvert y\right\rvert^n}{b}=1$（$a>0$ 且 $b>0$，$n>0$ 且 $n\in\R$）为 $C^{\,n}_{\left(a,b\right)}$，称其为“超椭圆”．命题 $p$：直线 $l:2x+9y-12=0$ 与超椭圆 $C^{\frac12}_{\left(3,2\right)}$ 有 $3$ 个不同交点；命题 $q$：超椭圆 $C^{\,8}_{\left(9,1\right)}$ 上的点到坐标原点距离的取值范围为 $\left[1,2^{\frac58}\right]$．则下列说法正确的是\choice{$\mathrm A$}
+\begin{choices}(2)
+\task 命题 $p$ 为真命题，命题 $q$ 为假命题
+\task 命题 $p$ 为假命题，命题 $q$ 为真命题
+\task 命题 $p$、$q$ 均为真命题
+\task 命题 $p$、$q$ 均为假命题
+\end{choices}
+\end{exercise}
+\begin{solution}
+判断 $p$：$C^{\frac12}_{\left(3,2\right)}$ 的方程为 $\dfrac{\sqrt{\left\lvert x\right\rvert}}3+\dfrac{\sqrt{\left\lvert y\right\rvert}}2=1$．
+
+记 $s=\dfrac{\sqrt{\left\lvert x\right\rvert}}3$，则 $s\in\left[0,1\right]$，$\left\lvert x\right\rvert=9s^2$，$\left\lvert y\right\rvert=4\left(1-s\right)^2$．
+
+直线 $l$ 上的点满足 $2x+9y=12$，而 $x\leq0$ 且 $y\leq0$ 时 $2x+9y\leq0$，所以第三象限及其边界上没有交点，按 $x$、$y$ 的符号分三种情形．
+
+当 $x\geq0$，$y\geq0$ 时，代入直线方程，得 $18s^2+36\left(1-s\right)^2=12$，即 $\left(3s-2\right)^2=0$，所以 $s=\dfrac23$，得交点 $Q_1\left(4,\dfrac49\right)$．
+
+当 $x\leq0$，$y\geq0$ 时，代入直线方程，得 $-18s^2+36\left(1-s\right)^2=12$，即 $3s^2-12s+4=0$．
+
+该方程在 $\left[0,1\right]$ 内只有一个根 $s=2-\dfrac{2\sqrt6}3$，得一个交点 $Q_2$，且 $x<0$，$y>0$．
+
+当 $x\geq0$，$y\leq0$ 时，代入直线方程，得 $18s^2-36\left(1-s\right)^2=12$，即 $3s^2-12s+8=0$．
+
+该方程在 $\left[0,1\right]$ 内只有一个根 $s=2-\dfrac{2\sqrt3}3$，得一个交点 $Q_3$，且 $x>0$，$y<0$．
+
+\centerfigure{\FigHwxiiaD}{超椭圆与直线 $2x+9y=12$ 的交点}
+
+三个交点位于不同象限，互不相同，所以 $p$ 为真命题．
+
+判断 $q$：$C^{\,8}_{\left(9,1\right)}$ 的方程为 $\dfrac{x^8}9+y^8=1$．
+
+记 $u=x^2$，$v=y^2$，则 $u$、$v\geq0$，$\dfrac{u^4}9+v^4=1$，曲线上的点到原点的距离的平方为 $u+v$．
+
+由 $\left(3^{-\frac14}u-3^{\frac14}v\right)^2\geq0$，得
+$$
+\left(u+v\right)^2\leq\left(\sqrt3+1\right)\left(\frac{u^2}{\sqrt3}+v^2\right) ;
+$$
+
+由 $\left(\dfrac{u^2}3-\sqrt3v^2\right)^2\geq0$，得
+$$
+\left(\frac{u^2}{\sqrt3}+v^2\right)^2=\left(\sqrt3\cdot\frac{u^2}3+v^2\right)^2\leq4\left(\frac{u^4}9+v^4\right)=4 .
+$$
+
+所以 $\left(u+v\right)^2\leq2\left(\sqrt3+1\right)$．
+
+又 $\left(2^{\frac58}\right)^4=4\sqrt2$，且 $\left(\sqrt3+1\right)^2=4+2\sqrt3<8=\left(2\sqrt2\right)^2$，故 $2\left(\sqrt3+1\right)<4\sqrt2$．
+
+所以曲线上每一点到原点的距离都小于 $2^{\frac58}$，距离的取值范围不是 $\left[1,2^{\frac58}\right]$，$q$ 为假命题．
+
+因此，答案为 $\mathrm A$．
+\end{solution}
+
+% 题源ID：HW12-MMS1-P05；类别：规范化整理；
+% 精确路径：素材/2024一模/156-2024闵行一模.pdf；题号：T20；原PDF页码：4；
+% 范围：仅取第（2）（3）问，删去第（1）问（|OK| 求 p）与原题图，保留公共题干；原PDF中“y≥0”“x≥0”的不等号字形缺失，按题图与原卷解答补全；原卷答案（2）2√3、（3）[16−8√3,160−64√6]，与独立求解一致；对应讲义板块：方程与曲线．
+\difficulty{3}
+\begin{exercise}[2023闵行一模·T20（2）（3）]
+已知 $0<p<4$，曲线 $\Gamma_1$、$\Gamma_2$ 的方程分别为 $y^2=2px$（$0\leq x\leq8$，$y\geq0$）和 $x^2=2py$（$0\leq y\leq8$，$x\geq0$），$\Gamma_1$ 与 $\Gamma_2$ 在第一象限内相交于点 $K\left(x_K,y_K\right)$．
+  \begin{parts}
+\item 若 $p=2$，定点 $T$ 的坐标为 $\left(4,0\right)$，动点 $M$ 在直线 $y=x$ 上，动点 $N\left(x_N,y_N\right)$（$0\leq x_N\leq4$）在曲线 $\Gamma_2$ 上，求 $\left\lvert MN\right\rvert+\left\lvert MT\right\rvert$ 的最小值；\answerspace{9}
+\item 已知点 $A\left(x_1,y_1\right)$（$0\leq x_1\leq x_K$）、$B\left(x_2,y_2\right)$（$x_K<x_2\leq8$）在曲线 $\Gamma_1$ 上，点 $A$、$B$ 关于直线 $y=x$ 的对称点分别为 $C$、$D$．设 $\left\lvert AC\right\rvert$ 的最大值为 $m$，$\left\lvert BD\right\rvert$ 的最大值为 $t$，若 $\dfrac mt\in\left[\dfrac12,2\right]$，求实数 $p$ 的取值范围．\answerspace{17}
+\end{parts}
+\end{exercise}
+\begin{solution}
+以 $y$ 代 $x$、以 $x$ 代 $y$，$\Gamma_1$ 的方程变为 $\Gamma_2$ 的方程，所以 $\Gamma_1$ 与 $\Gamma_2$ 关于直线 $y=x$ 对称．
+
+联立 $y^2=2px$ 与 $x^2=2py$，由 $x$、$y>0$，消去 $x$，得 $y^4=4p^2x^2=8p^3y$，解得 $y=2p$，$x=2p$，所以 $K\left(2p,2p\right)$．
+
+由 $0<p<4$，得 $2p<8$，所以 $K$ 在两段曲线上．
+
+\begin{parts}
+\item $p=2$ 时，$\Gamma_2$ 的方程为 $x^2=4y$，由 $0\leq x_N\leq4$，得 $y_N=\dfrac{x_N^2}4\leq x_N$，所以点 $N$ 在直线 $y=x$ 上或其下方．
+
+$T\left(4,0\right)$ 在直线 $y=x$ 的下方，设 $T$ 关于直线 $y=x$ 的对称点为 $T'$，则 $T'\left(0,4\right)$ 在直线 $y=x$ 的上方．
+
+直线 $y=x$ 是线段 $TT'$ 的垂直平分线，所以 $\left\lvert MT\right\rvert=\left\lvert MT'\right\rvert$．
+
+\centerfigure{\FigHwxiiaE}{$p=2$ 时折线 $N$-$M$-$T$ 与对称点 $T'$}
+
+由三角形两边之和大于第三边，
+$$
+\left\lvert MN\right\rvert+\left\lvert MT\right\rvert=\left\lvert MN\right\rvert+\left\lvert MT'\right\rvert\geq\left\lvert NT'\right\rvert ,
+$$
+
+等号在 $M$ 为线段 $NT'$ 与直线 $y=x$ 的交点时成立．
+
+又 $x_N^2=4y_N$，$0\leq y_N\leq4$，所以
+$$
+\left\lvert NT'\right\rvert^2=x_N^2+\left(y_N-4\right)^2=\left(y_N-2\right)^2+12\geq12 ,
+$$
+
+等号在 $y_N=2$，即 $N\left(2\sqrt2,2\right)$ 时成立．
+
+此时线段 $NT'$ 所在直线为 $y=4-\dfrac{\sqrt2}2x$，与 $y=x$ 交于 $M\left(8-4\sqrt2,8-4\sqrt2\right)$．
+
+因此，$\left\lvert MN\right\rvert+\left\lvert MT\right\rvert$ 的最小值为 $2\sqrt3$．
+
+\item $A$、$C$ 关于直线 $y=x$ 对称，$\left\lvert AC\right\rvert$ 等于 $A$ 到直线 $y=x$ 的距离的 $2$ 倍，由点到直线的距离公式，$\left\lvert AC\right\rvert=\sqrt2\,\left\lvert x_1-y_1\right\rvert$，同样 $\left\lvert BD\right\rvert=\sqrt2\,\left\lvert x_2-y_2\right\rvert$．
+
+$\Gamma_1$ 上的点满足 $y=\sqrt{2px}$，且 $\sqrt{2px}\geq x$ 当且仅当 $x\leq2p$（下图取 $p=3$）．
+
+\centerfigure{\FigHwxiiaF}{$p=3$ 时的曲线 $\Gamma_1$、$\Gamma_2$}
+
+对 $A$：$0\leq x_1\leq2p$，记 $s=\sqrt{x_1}\in\left[0,\sqrt{2p}\right]$，则
+$$
+\left\lvert AC\right\rvert=\sqrt2\left(\sqrt{2p}\,s-s^2\right)=\sqrt2\left[\frac p2-\left(s-\frac{\sqrt{2p}}2\right)^2\right] ,
+$$
+
+当 $s=\dfrac{\sqrt{2p}}2$，即 $x_1=\dfrac p2$ 时，$\left\lvert AC\right\rvert$ 取最大值，$m=\dfrac{\sqrt2}2p$．
+
+对 $B$：$2p<x_2\leq8$，记 $s=\sqrt{x_2}\in\left(\sqrt{2p},2\sqrt2\right]$，则
+$$
+\left\lvert BD\right\rvert=\sqrt2\left(s^2-\sqrt{2p}\,s\right)=\sqrt2\left[\left(s-\frac{\sqrt{2p}}2\right)^2-\frac p2\right] ,
+$$
+
+它在该区间上严格增，当 $x_2=8$ 时取最大值，$t=\sqrt2\left(8-4\sqrt p\right)$，由 $p<4$，$t>0$．
+
+于是 $16-8\sqrt p>0$，且
+$$
+\frac mt=\frac p{16-8\sqrt p} .
+$$
+
+由 $\dfrac p{16-8\sqrt p}\geq\dfrac12$，得 $\left(\sqrt p+2\right)^2\geq12$，所以 $\sqrt p\geq2\sqrt3-2$．
+
+由 $\dfrac p{16-8\sqrt p}\leq2$，得 $\left(\sqrt p+8\right)^2\leq96$，所以 $\sqrt p\leq4\sqrt6-8$．
+
+两者都在 $\left(0,2\right)$ 内，所以 $16-8\sqrt3\leq p\leq160-64\sqrt6$，满足 $0<p<4$．
+
+因此，实数 $p$ 的取值范围为 $\left[16-8\sqrt3,160-64\sqrt6\right]$．
+\end{parts}
+\end{solution}
+
+\section{空间与平面的转化}
+
+% 题源ID：HW12-MMS1-P06；类别：规范化整理；
+% 精确路径：素材/2021二模/081-2021徐汇二模.pdf；题号：T19；原PDF页码：3；
+% 范围：删去原题图，以文字补写“OP 竖直，P 在上底面中心的正上方”；第（2）问“请你设计出这三根绳子的长”写为“求此时这三根绳子的长”；原卷答案 1.17、1.17、0.85 米，与独立求解一致；对应讲义板块：空间与平面的转化．
+\difficulty{2}
+\begin{exercise}[2021徐汇二模·T19]
+元宵节是中国的传统节日之一．要将一个上底为正方形 $ABCD$ 的长方体状花灯挂起：将两根等长（长度大于 $A$、$C$ 两点之间的距离）的绳子的两头分别拴住 $A$、$C$ 和 $B$、$D$，再用一根绳子 $OP$ 在点 $P$ 处与上述两根绳子连结，并吊在天花板上的点 $O$ 处，使花灯呈水平状态，$OP$ 竖直，且 $P$ 在上底面中心的正上方．花灯上底面到天花板的距离设计为 $1$ 米，上底面边长为 $0.8$ 米．设 $\angle PAC=\theta$，所有绳子的总长为 $y$ 米（打结处的绳长忽略不计）．
+  \begin{parts}
+\item 将 $y$ 表示成 $\theta$ 的函数，并写出定义域；\answerspace{9}
+\item 要使绳子总长最短，求此时这三根绳子的长（精确到 $0.01$ 米）．\answerspace{15}
+\end{parts}
+\end{exercise}
+\begin{solution}
+设上底面的中心为 $H$，则 $O$、$P$、$H$ 在同一条竖直直线上，$PH\perp$ 上底面，$OH=1$，$HA=HB=HC=HD=0.4\sqrt2$．
+
+在过 $P$、$A$、$C$ 的竖直截面内，$\triangle PHA$ 是以 $\angle PHA$ 为直角的直角三角形，$\angle PAH=\theta$．
+
+四个直角三角形 $PHA$、$PHB$、$PHC$、$PHD$ 全等，所以 $PA=PB=PC=PD$．
+
+\centerfigure{\FigHwxiiaG}{花灯的上底面与绳长}
+
+\begin{parts}
+\item 在直角三角形 $PHA$ 中，$PA=\dfrac{0.4\sqrt2}{\cos\theta}$，$PH=0.4\sqrt2\tan\theta$，所以 $OP=OH-PH=1-0.4\sqrt2\tan\theta$．
+
+所有绳子的总长为
+$$
+y=4PA+OP=\frac{1.6\sqrt2}{\cos\theta}+1-0.4\sqrt2\tan\theta=\frac{0.4\sqrt2\left(4-\sin\theta\right)}{\cos\theta}+1 .
+$$
+
+绳子长度大于 $AC$，即 $2PA>2HA$，得 $\cos\theta<1$，所以 $\theta>0$．
+
+由 $OP>0$，得 $\tan\theta<\dfrac1{0.4\sqrt2}=\dfrac{5\sqrt2}4$．
+
+因此，$y=\dfrac{0.4\sqrt2\left(4-\sin\theta\right)}{\cos\theta}+1$，定义域为 $\left(0,\arctan\dfrac{5\sqrt2}4\right)$．
+
+\item 设 $\varphi$ 为锐角，且 $\sin\varphi=\dfrac{\sqrt{15}}4$，$\cos\varphi=\dfrac14$．
+
+由辅助角公式，$\sin\theta+\sqrt{15}\cos\theta=4\sin\left(\theta+\varphi\right)\leq4$，所以 $4-\sin\theta\geq\sqrt{15}\cos\theta$，即
+$$
+\frac{4-\sin\theta}{\cos\theta}\geq\sqrt{15} ,
+$$
+
+等号在 $\theta+\varphi=\dfrac\pi2$，即 $\sin\theta=\dfrac14$ 时成立．
+
+此时 $\tan\theta=\dfrac{\sqrt{15}}{15}<\dfrac{5\sqrt2}4$，$\theta$ 在定义域内，$y$ 的最小值为 $0.4\sqrt{30}+1\approx3.19$．
+
+此时 $\cos\theta=\dfrac{\sqrt{15}}4$，拴住 $A$、$C$ 的绳子与拴住 $B$、$D$ 的绳子长都为
+$$
+2PA=\frac{0.8\sqrt2}{\cos\theta}=\frac{3.2\sqrt{30}}{15}\approx1.17 ,
+$$
+
+绳子 $OP$ 的长为
+$$
+OP=1-0.4\sqrt2\tan\theta=1-\frac{0.4\sqrt{30}}{15}\approx0.85 .
+$$
+
+因此，绳子总长最短时，拴住 $A$、$C$ 与拴住 $B$、$D$ 的两根绳子长约为 $1.17$ 米，绳子 $OP$ 长约为 $0.85$ 米．
+\end{parts}
+\end{solution}
+
+\end{document}

@@ -1,0 +1,239 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 04：统计：最小二乘与相关系数（对应 2027Winter 第三课）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+% 2026-11-12第六轮修订：删去本节未用的中位数定义；样本相关系数移入定义 4.1（第1题已使用）；最小二乘法的结论写成不等式与等号条件；分层方差题的两问合并；审查记录见 planning/audit/Exercise04.md．
+\unit{04}
+\label{ex:04}
+
+对应寒假讲义第三课．方差、回归直线与相关系数都由平方和定义，须将平方和分解为便于判断的几部分．示范两种方法：拆分离差后展开，由交叉项为 $0$ 或交叉项的符号作出判断（例1）；将平方和配方，求出唯一的最小值点，再由它满足的等式推出残差的性质（例2）．
+
+\begin{definition}[数据的数字特征]\label{def:ev04:statistics}%
+  设 $n\in\N^*$，实数 $x_1,x_2,\ldots,x_n$ 为一组数据（其中的数可以相同）．称 $\overline x=\dfrac1n\displaystyle\sum_{i=1}^nx_i$ 为这组数据的平均数，$s^2=\dfrac1n\displaystyle\sum_{i=1}^n\left(x_i-\overline x\right)^2$ 为这组数据的方差．
+
+  对成对数据 $\left(x_i,y_i\right)$（$i=1,2,\ldots,n$），记 $S_{xx}=\displaystyle\sum_{i=1}^n\left(x_i-\overline x\right)^2$，$S_{yy}=\displaystyle\sum_{i=1}^n\left(y_i-\overline y\right)^2$，$S_{xy}=\displaystyle\sum_{i=1}^n\left(x_i-\overline x\right)\left(y_i-\overline y\right)$，其他字母表示的成对数据仿此记号．由定理~\ref{thm:ev01:square}，$S_{xx}>0$ 当且仅当 $x_1,\ldots,x_n$ 不全相等；当 $x_1,\ldots,x_n$ 不全相等且 $y_1,\ldots,y_n$ 也不全相等时，称 $r=\dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$ 为 $x$ 与 $y$ 的样本相关系数．
+\end{definition}
+
+% 题源ID：EVII-04-E01；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise04/content.tex；题号：例1；范围：2026-11-11第三轮修订：（1）保留原例1（离差平方和的分解，平均数是唯一最小值点；第3、4题引用）；（2）新增两组数据之和的方差公式，交叉项为2S_xy/n，加上同一常数时方差不变；2026-11-12第六轮修订：未改；教学功能：示范拆分离差、展开平方并分析交叉项，支撑第1、2、4题．
+\begin{example}[][0pt][{\begin{minipage}[t]{5.0cm}\EVFigIVExCenter\end{minipage}}]
+%
+设 $x_1,\ldots,x_n$ 与 $y_1,\ldots,y_n$ 为两组数据，方差分别为 $s_x^2$、$s_y^2$．证明：对任意实数 $c$，$\displaystyle\sum_{i=1}^n\left(x_i-c\right)^2=ns_x^2+n\left(\overline x-c\right)^2$，从而这个和当且仅当 $c=\overline x$ 时取得最小值；数据 $x_1+y_1,\ldots,x_n+y_n$ 的方差等于 $s_x^2+s_y^2+\dfrac2nS_{xy}$，从而它大于 $s_x^2+s_y^2$ 当且仅当 $S_{xy}>0$，且各 $y_i$ 都相等时它等于 $s_x^2$．
+\end{example}
+\begin{analysis}
+将离差拆成两部分后展开：$x_i-c=\left(x_i-\overline x\right)+\left(\overline x-c\right)$，$\left(x_i+y_i\right)-\left(\overline x+\overline y\right)=\left(x_i-\overline x\right)+\left(y_i-\overline y\right)$．平方项给出已知的量，结论由交叉项决定：前者交叉项含因子 $\displaystyle\sum_{i=1}^n\left(x_i-\overline x\right)=0$；后者交叉项之和为 $2S_{xy}$，它的符号反映两组数据是否同向变化，两组数据之和的方差一般不等于方差之和．
+\end{analysis}
+\begin{proof}
+由 $\displaystyle\sum_{i=1}^n\left(x_i-\overline x\right)=0$，展开得 $\displaystyle\sum_{i=1}^n\left(x_i-c\right)^2=\displaystyle\sum_{i=1}^n\left(x_i-\overline x\right)^2+2\left(\overline x-c\right)\displaystyle\sum_{i=1}^n\left(x_i-\overline x\right)+n\left(\overline x-c\right)^2=ns_x^2+n\left(\overline x-c\right)^2$．由定理~\ref{thm:ev01:square}，$n\left(\overline x-c\right)^2\geq0$，等号成立当且仅当 $c=\overline x$．
+
+数据 $x_i+y_i$ 的平均数为 $\overline x+\overline y$．展开 $\left(\left(x_i-\overline x\right)+\left(y_i-\overline y\right)\right)^2$ 并求和，得 $ns_x^2+ns_y^2+2S_{xy}$，除以 $n$ 即得方差公式．后两个结论由公式得到：各 $y_i$ 都相等时，$s_y^2=S_{xy}=0$．
+\end{proof}
+
+% 题源ID：EVII-04-E02；类别：原创；数学来源：经典结论（过原点的最小二乘直线）；精确路径：Exercises/Exercise04/content.tex；题号：例2；范围：2026-11-11第三轮修订新编，替换原例2（中位数使绝对离差之和最小，无习题引用）；对斜率配方得唯一最小值点，最小值点满足残差与x的乘积之和为0；反例说明没有常数项时残差之和可以不为0，直线不过样本中心；教学功能：示范最小二乘问题的配方、唯一性与正规方程，辨析回归直线过样本中心的来源，支撑第1、3、5题；2026-11-12第六轮修订：分析中写明回归直线经过样本中心是教材结论、由第3题证明．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigIVExOrigin\end{minipage}}]
+%
+设成对数据 $\left(x_i,y_i\right)$（$i=1,\ldots,n$）中 $x_1,\ldots,x_n$ 不全为 $0$，$Q\left(b\right)=\displaystyle\sum_{i=1}^n\left(y_i-bx_i\right)^2$．
+\begin{points}
+  \item 证明：$Q\left(b\right)$ 有唯一的最小值点 $b_0=\dfrac{\displaystyle\sum_{i=1}^nx_iy_i}{\displaystyle\sum_{i=1}^nx_i^2}$；
+  \item 记 $e_i=y_i-b_0x_i$，证明 $\displaystyle\sum_{i=1}^nx_ie_i=0$；并举例说明 $\displaystyle\sum_{i=1}^ne_i$ 可以不为 $0$，即直线 $y=b_0x$ 可以不经过点 $\left(\overline x,\overline y\right)$．
+\end{points}
+\end{example}
+\begin{analysis}
+$Q\left(b\right)$ 是 $b$ 的二次函数，二次项系数 $\displaystyle\sum_{i=1}^nx_i^2>0$，配方后同时得到最小值点与它的唯一性．最小值点满足的等式 $\displaystyle\sum_{i=1}^nx_i\left(y_i-b_0x_i\right)=0$ 说明残差与 $x$ 的乘积之和为 $0$；由它可将 $Q\left(b\right)$ 写成 $Q\left(b_0\right)+\left(b-b_0\right)^2\displaystyle\sum_{i=1}^nx_i^2$，交叉项消失，与例1的分解同理．
+
+带常数项的直线 $y=a+bx$ 中，对 $a$ 求最小值还给出残差之和为 $0$，教材中的回归直线因此经过点 $\left(\overline x,\overline y\right)$（第~\ref{task:ev04:least-squares}~题给出证明）；直线 $y=bx$ 没有可以调整的常数项，这一性质不能照搬．两个参数的最小二乘问题，可以先固定一个参数求最小值，再对另一个参数配方．
+\end{analysis}
+\begin{proof}
+\begin{parts}
+  \item 记 $A=\displaystyle\sum_{i=1}^nx_i^2$，$B=\displaystyle\sum_{i=1}^nx_iy_i$，$C=\displaystyle\sum_{i=1}^ny_i^2$．$x_1,\ldots,x_n$ 不全为 $0$，由定理~\ref{thm:ev01:square}，$A>0$．于是 $Q\left(b\right)=Ab^2-2Bb+C=A\left(b-\dfrac BA\right)^2+C-\dfrac{B^2}A\geq C-\dfrac{B^2}A$，等号成立当且仅当 $b=\dfrac BA$，故 $Q\left(b\right)$ 有唯一的最小值点 $b_0=\dfrac BA$．
+  \item $\displaystyle\sum_{i=1}^nx_ie_i=B-b_0A=0$．
+
+  取两组数据 $\left(1,1\right)$、$\left(2,3\right)$，则 $A=5$，$B=7$，$b_0=\dfrac75$，$e_1=-\dfrac25$，$e_2=\dfrac15$，$e_1+e_2=-\dfrac15\neq0$．又 $\overline x=\dfrac32$，$\overline y=2$，$b_0\overline x=\dfrac{21}{10}\neq2$，直线 $y=\dfrac75x$ 不经过点 $\left(\overline x,\overline y\right)$．
+\end{parts}
+\end{proof}
+% 题源ID：EVII-04-P01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/08-2024徐汇二模.pdf（第2页）；题号：T14；范围：保留原题与选项，统一符号与排版；2026-11-12第六轮修订：教师解答注明回归直线经过样本中心、百分位数为教材结论，相关系数改引定义4.1；教学功能：回归直线经过样本中心，样本中心对离差乘积和的贡献为0，百分位数（讲义板块一、三、四）．
+\difficulty{2}
+\begin{exercise}[2024徐汇二模·T14]
+\label{task:ev04:center}%
+为了研究 $y$ 关于 $x$ 的线性相关关系，收集了 $5$ 组样本数据（见下表），若已求得一元线性回归方程为 $y=ax+0.34$，则下列选项中正确的是（\blank[2em]{$\mathrm D$}）．
+\begin{datatable}{cccccc}
+$x$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+$y$ & $0.5$ & $0.9$ & $1$ & $1.1$ & $1.5$\\
+\end{datatable}
+\begin{choices}(1)
+  \task $a=0.21$
+  \task 当 $x=8$ 时，$y$ 的预测值为 $2.2$
+  \task 样本数据 $y$ 的第 $40$ 百分位数为 $1$
+  \task 去掉样本点 $\left(3,1\right)$ 后，$x$ 与 $y$ 的样本相关系数 $r$ 不会改变
+\end{choices}
+\end{exercise}
+\begin{hint}
+回归直线经过哪个点？样本点 $\left(3,1\right)$ 与样本中心有什么关系？
+\end{hint}
+\begin{solution}
+选 $\mathrm D$．$\overline x=3$，$\overline y=\dfrac{0.5+0.9+1+1.1+1.5}5=1$，由教材，回归直线经过 $\left(\overline x,\overline y\right)$（第~\ref{task:ev04:least-squares}~题给出证明）．
+\begin{labelled}
+  \item[A：]由 $1=3a+0.34$，$a=0.22$，错误．
+  \item[B：]$x=8$ 时预测值为 $0.22\times8+0.34=2.1$，错误．
+  \item[C：]$y$ 的数据从小到大为 $0.5,0.9,1,1.1,1.5$，$5\times40\%=2$ 是整数，按教材中百分位数的定义，第 $40$ 百分位数为 $\dfrac{0.9+1}2=0.95$，错误．
+  \item[D：]样本点 $\left(3,1\right)$ 恰为 $\left(\overline x,\overline y\right)$，去掉后平均数仍为 $3$ 与 $1$，且该点对 $S_{xx}$、$S_{yy}$、$S_{xy}$ 的贡献都为 $0$，故这三个量不变，相关系数 $r=\dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$（定义~\ref{def:ev04:statistics}）不变，正确．
+\end{labelled}
+\end{solution}
+
+% 题源ID：EVII-04-P03；类别：原创；数学来源：经典结论（最小二乘法）；精确路径：Exercises/Exercise04/content.tex；题号：第3题；范围：由原第33节第1题精简：固定斜率由例1求截距，再对斜率配方，证明回归直线的公式与唯一性；残差与x加权的残差之和为0及其逆命题（正规方程）；删去x全相等时最小值点不唯一一问（2026-11-10第二轮修订）；2026-11-12第五轮修订改为引导式三问：(a)题干给出固定斜率后的数据z_i，由例1求截距，(b)题干给出要配方的二次式，仿照例2配方并完成定理的证明，(c)正规方程及其逆命题；2026-11-12第六轮修订：定理的结论写成对任意实数a,b的不等式及等号条件（原写法“当且仅当……时取得最小值”涉及两个变量的最小值，第0章只定义一元函数的最小值），删去由x不全相等已蕴含的n≥2；教学功能：最小二乘法与正规方程（讲义板块四）．
+\needlines{17}
+\begin{theorem}[最小二乘法]\label{thm:ev04:least-squares}%
+  设成对数据 $\left(x_i,y_i\right)$（$i=1,\ldots,n$）中 $x_1,\ldots,x_n$ 不全相等，$Q\left(a,b\right)=\displaystyle\sum_{i=1}^n\left(y_i-a-bx_i\right)^2$，$\hat b=\dfrac{S_{xy}}{S_{xx}}$，$\hat a=\overline y-\hat b\overline x$，则对任意实数 $a,b$，$Q\left(a,b\right)\geq Q\left(\hat a,\hat b\right)$，等号成立当且仅当 $a=\hat a$ 且 $b=\hat b$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev04:least-squares}%
+称定理~\ref{thm:ev04:least-squares}中的直线 $y=\hat a+\hat bx$ 为 $y$ 关于 $x$ 的回归直线，$e_i=y_i-\hat a-\hat bx_i$（$i=1,\ldots,n$）为残差．
+
+\begin{parts}
+  \item
+  固定 $b$，记 $z_i=y_i-bx_i$（$i=1,\ldots,n$）．由例1证明 $Q\left(a,b\right)\geq Q\left(\overline y-b\overline x,b\right)$，等号成立当且仅当 $a=\overline y-b\overline x$．
+  \answerspace{9}
+
+  \needlines{14}
+  \item
+  证明 $Q\left(\overline y-b\overline x,b\right)=S_{yy}-2bS_{xy}+b^2S_{xx}$；仿照例2将它对 $b$ 配方，再结合（1）证明定理~\ref{thm:ev04:least-squares}．
+  \answerspace{16}
+
+  \needlines{12}
+  \item
+  证明 $e_1+\cdots+e_n=0$，$x_1e_1+\cdots+x_ne_n=0$；反之，若实数 $a,b$ 使 $\displaystyle\sum_{i=1}^n\left(y_i-a-bx_i\right)=0$ 且 $\displaystyle\sum_{i=1}^nx_i\left(y_i-a-bx_i\right)=0$，则 $a=\hat a$，$b=\hat b$．
+  \answerspace{14}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $Q\left(a,b\right)=\displaystyle\sum_{i=1}^n\left(z_i-a\right)^2$；$z_1,\ldots,z_n$ 的平均数是多少？
+  \item 将 $y_i-\left(\overline y-b\overline x\right)-bx_i$ 写成 $\left(y_i-\overline y\right)-b\left(x_i-\overline x\right)$ 后展开求和；配方前说明 $S_{xx}>0$．两个不等式连起来，并讨论两个等号同时成立的条件．
+  \item 将 $e_i$ 用 $x_i-\overline x$、$y_i-\overline y$ 表示；逆命题中先由第一个等式解出 $a$．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item $z_1,\ldots,z_n$ 的平均数为 $\overline y-b\overline x$．由例1（取 $c=a$），
+  $$
+    Q\left(a,b\right)=\displaystyle\sum_{i=1}^n\left(z_i-a\right)^2\geq\displaystyle\sum_{i=1}^n\left(z_i-\left(\overline y-b\overline x\right)\right)^2=Q\left(\overline y-b\overline x,b\right) ,
+  $$
+  等号成立当且仅当 $a=\overline y-b\overline x$．
+  \item $y_i-\left(\overline y-b\overline x\right)-bx_i=\left(y_i-\overline y\right)-b\left(x_i-\overline x\right)$，平方后求和，得 $Q\left(\overline y-b\overline x,b\right)=S_{yy}-2bS_{xy}+b^2S_{xx}$．$x_1,\ldots,x_n$ 不全相等，由定理~\ref{thm:ev01:square}，$S_{xx}>0$．配方得
+  $$
+    Q\left(\overline y-b\overline x,b\right)=S_{xx}\left(b-\hat b\right)^2+S_{yy}-\dfrac{S_{xy}^2}{S_{xx}}\geq Q\left(\overline y-\hat b\overline x,\hat b\right)=Q\left(\hat a,\hat b\right) ,
+  $$
+  等号成立当且仅当 $b=\hat b$．
+
+  由（1），$Q\left(a,b\right)\geq Q\left(\overline y-b\overline x,b\right)\geq Q\left(\hat a,\hat b\right)$，两个等号同时成立当且仅当 $b=\hat b$ 且 $a=\overline y-\hat b\overline x=\hat a$，即定理~\ref{thm:ev04:least-squares}成立．
+  \item 由 $\hat a=\overline y-\hat b\overline x$，$e_i=\left(y_i-\overline y\right)-\hat b\left(x_i-\overline x\right)$，故 $\displaystyle\sum_{i=1}^ne_i=0-\hat b\cdot0=0$，从而 $\displaystyle\sum_{i=1}^nx_ie_i=\displaystyle\sum_{i=1}^n\left(x_i-\overline x\right)e_i+\overline x\displaystyle\sum_{i=1}^ne_i=S_{xy}-\hat bS_{xx}=0$．
+
+  反之，由第一个等式，$n\overline y-na-nb\overline x=0$，$a=\overline y-b\overline x$．将第二个等式减去第一个等式的 $\overline x$ 倍，得 $\displaystyle\sum_{i=1}^n\left(x_i-\overline x\right)\left(\left(y_i-\overline y\right)-b\left(x_i-\overline x\right)\right)=S_{xy}-bS_{xx}=0$．由 $S_{xx}>0$，$b=\hat b$，从而 $a=\hat a$．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（1）（2）问将两个变量的最小化分两步完成：先对 $a$ 用例1，再像例2那样对 $b$ 配方．$\hat a=\overline y-\hat b\overline x$ 说明回归直线经过点 $\left(\overline x,\overline y\right)$．第（3）问的两个等式称为正规方程，它们刻画了回归直线：残差之和为 $0$，残差与 $x$ 的乘积之和也为 $0$．
+\end{remark}
+
+% 题源ID：EVII-04-P04；类别：原创；数学来源：经典结论（分层数据的方差分解）；精确路径：Exercises/Exercise04/content.tex；题号：第4题；范围：沿用原第33节第2题；由例1在每一层分解离差平方和，得到分层数据的平均数与方差公式；总方差不小于各层方差的加权平均及等号条件，并判断总方差介于各层方差之间的命题为假；2026-11-12第五轮修订改为引导式三问：(a)题干给出按层分组并对每层取c等于总平均数应用例1，(b)不等式与等号条件，(c)判断命题（少给提示）；2026-11-12第六轮修订：原(b)由定理直接作差一步得到，与原(c)合并为(b)；点评中删去以概率语言表述的一句（“层内方差的期望”未定义）；教学功能：分层数据的平均数与方差（讲义板块二）．
+\needlines{18}
+\begin{theorem}[分层数据的平均数与方差]\label{thm:ev04:stratified}%
+  将 $n$ 个数据分为 $k$ 层，第 $j$ 层有 $n_j$ 个数据（$n_j\geq1$，$n_1+\cdots+n_k=n$），平均数为 $\overline x_j$，方差为 $s_j^2$．记 $w_j=\dfrac{n_j}n$，全部数据的平均数与方差分别为 $\overline x$ 与 $s^2$，则 $\overline x=\displaystyle\sum_{j=1}^kw_j\overline x_j$，$s^2=\displaystyle\sum_{j=1}^kw_j\left(s_j^2+\left(\overline x_j-\overline x\right)^2\right)$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev04:stratified}%
+设数据的分层与记号如定理~\ref{thm:ev04:stratified}所述．
+
+\begin{parts}
+  \item
+  证明 $\overline x=\displaystyle\sum_{j=1}^kw_j\overline x_j$；再将全部数据的离差平方和 $ns^2$ 按层分为 $k$ 个和，对第 $j$ 层的 $n_j$ 个数据取 $c=\overline x$ 应用例1，证明定理~\ref{thm:ev04:stratified}．
+  \answerspace{11}
+
+  \needlines{12}
+  \item
+  证明 $s^2\geq w_1s_1^2+\cdots+w_ks_k^2$，并求等号成立的充要条件；再判断下述命题的真假，并说明理由：全部数据的方差介于各层方差的最小值与最大值之间．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 第 $j$ 层数据之和是多少？例1中取 $c=\overline x$ 时，第 $j$ 层的离差平方和等于什么？
+  \item 由定理~\ref{thm:ev04:stratified}作差，利用 $w_j>0$；对于命题，分析各层平均数之间的差异对 $s^2$ 的贡献，以及它与各层方差的大小有无关系．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 第 $j$ 层数据之和为 $n_j\overline x_j$，故全部数据之和为 $\displaystyle\sum_{j=1}^kn_j\overline x_j$，除以 $n$ 得 $\overline x=\displaystyle\sum_{j=1}^kw_j\overline x_j$．
+
+  全部数据的离差平方和 $ns^2$ 按层分为 $k$ 个和．对第 $j$ 层的 $n_j$ 个数据取 $c=\overline x$，由例1，该层之和为 $n_js_j^2+n_j\left(\overline x_j-\overline x\right)^2$．所以 $ns^2=\displaystyle\sum_{j=1}^kn_j\left(s_j^2+\left(\overline x_j-\overline x\right)^2\right)$，两边除以 $n$ 即得．
+  \item 由定理~\ref{thm:ev04:stratified}，$s^2-\displaystyle\sum_{j=1}^kw_js_j^2=\displaystyle\sum_{j=1}^kw_j\left(\overline x_j-\overline x\right)^2\geq0$．由 $w_j>0$，等号成立当且仅当每个 $\overline x_j=\overline x$，即各层的平均数全相等．
+
+  所给命题为假命题．由上式及 $w_1+\cdots+w_k=1$，$s^2\geq\displaystyle\sum_{j=1}^kw_js_j^2\geq\min\left\{s_1^2,\ldots,s_k^2\right\}$，下界部分成立．但取两层，第一层数据为 $0,0$，第二层为 $2,2$，则 $s_1^2=s_2^2=0$，而全部数据 $0,0,2,2$ 的平均数为 $1$，方差为 $1$，大于各层方差的最大值，故命题为假．
+\end{parts}
+\end{proof}
+\begin{remark}
+总方差由两部分组成：层内方差的加权平均 $\displaystyle\sum_{j=1}^kw_js_j^2$，与各层平均数相对于总平均数的离散程度 $\displaystyle\sum_{j=1}^kw_j\left(\overline x_j-\overline x\right)^2$．只有各层平均数全相等时，总方差才等于层内方差的加权平均；各层方差都接近 $0$ 时，总方差仍可能因层平均数相差较大而远大于 $0$．
+\end{remark}
+
+% 题源ID：EVII-04-P05；类别：原创；数学来源：经典结论（相关系数与平方和分解）；精确路径：Exercises/Exercise04/content.tex；题号：第5题；范围：用新增的第四个样本点比较完全负相关与零相关。由原第33节第3题改写：删去对原第08节柯西不等式的引用，改由平方和分解与残差平方和非负证明相关系数的绝对值不超过1，等号条件由第3题的唯一性得到；删去r与回归系数同号一问（2026-11-10第二轮修订）；删去原第4题（辛普森悖论）与原第5题（斯皮尔曼等级相关系数）；2026-11-12第五轮修订改为引导式三问：(a)题干给出拆分y_i−ȳ与交叉项为0的依据，证明平方和分解，(b)由(a)与残差平方和非负证明|r|≤1，(c)等号条件（少给提示）；2026-11-12第六轮修订：相关系数的定义从定理中移入定义4.1（第1题已使用），点评中“残差平方和越小”改为残差平方和在S_yy中所占的比例；教学功能：按点的位置解释相同横坐标下的相关系数。相关系数的性质与意义（讲义板块三、四）．
+\needlines{20}
+\begin{theorem}[相关系数]\label{thm:ev04:correlation}%
+  设成对数据 $\left(x_i,y_i\right)$（$i=1,\ldots,n$）中 $x_1,\ldots,x_n$ 不全相等，$y_1,\ldots,y_n$ 也不全相等，$r$ 为样本相关系数（定义~\ref{def:ev04:statistics}），则 $\left\lvert r\right\rvert\leq1$，且 $\left\lvert r\right\rvert=1$ 当且仅当点 $\left(x_1,y_1\right),\ldots,\left(x_n,y_n\right)$ 都在同一条直线上．
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev04:correlation}%
+设成对数据满足定理~\ref{thm:ev04:correlation}的条件，$\hat a$、$\hat b$、$e_i$ 如第~\ref{task:ev04:least-squares}~题，$\hat y_i=\hat a+\hat bx_i$（$i=1,\ldots,n$）．
+
+\begin{parts}
+  \item
+  由 $\hat y_i-\overline y=\hat b\left(x_i-\overline x\right)$ 及第~\ref{task:ev04:least-squares}~题（3），证明 $\displaystyle\sum_{i=1}^n\left(\hat y_i-\overline y\right)e_i=0$；再将 $y_i-\overline y=\left(\hat y_i-\overline y\right)+e_i$ 平方后求和，证明 $S_{yy}=\displaystyle\sum_{i=1}^n\left(\hat y_i-\overline y\right)^2+\displaystyle\sum_{i=1}^ne_i^2$．
+  \answerspace{13}
+
+  \needlines{9}
+  \item
+  证明 $\displaystyle\sum_{i=1}^ne_i^2=\left(1-r^2\right)S_{yy}$，并由此证明 $\left\lvert r\right\rvert\leq1$．
+  \answerspace{10}
+
+  \needlines{12}
+  \item
+  证明定理~\ref{thm:ev04:correlation}中的等号条件．在三个样本点 $\left(-1,1\right),\left(0,0\right),\left(1,-1\right)$ 中加入 $\left(t,u\right)$，其中 $t>1$ 为定值．分别求使新样本的 $r=-1$ 和 $r=0$ 的 $u$．
+  \answerspace{14}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 由 $\hat a=\overline y-\hat b\overline x$ 写出 $\hat y_i-\overline y$；交叉项之和化为 $\displaystyle\sum_{i=1}^nx_ie_i$ 与 $\displaystyle\sum_{i=1}^ne_i$．
+  \item 用 $S_{xy}$、$S_{xx}$ 表示 $\displaystyle\sum_{i=1}^n\left(\hat y_i-\overline y\right)^2$，再代入（1）；残差平方和非负．
+  \item 各点共线时，残差平方和的最小值是多少？加入第四个点后，分别考察它是否在原直线上，以及 $S_{xy}$ 是否为零．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由 $\hat a=\overline y-\hat b\overline x$，$\hat y_i-\overline y=\hat b\left(x_i-\overline x\right)$．由第~\ref{task:ev04:least-squares}~题（3），
+  $$
+    \displaystyle\sum_{i=1}^n\left(\hat y_i-\overline y\right)e_i=\hat b\left(\displaystyle\sum_{i=1}^nx_ie_i-\overline x\displaystyle\sum_{i=1}^ne_i\right)=0 .
+  $$
+
+  $y_i-\overline y=\left(\hat y_i-\overline y\right)+e_i$，平方后求和，交叉项之和为 $0$，即得 $S_{yy}=\displaystyle\sum_{i=1}^n\left(\hat y_i-\overline y\right)^2+\displaystyle\sum_{i=1}^ne_i^2$．
+  \item 由定义~\ref{def:ev04:statistics}，$S_{xx}>0$，$S_{yy}>0$，且
+  $$
+    \displaystyle\sum_{i=1}^n\left(\hat y_i-\overline y\right)^2=\hat b^2S_{xx}=\dfrac{S_{xy}^2}{S_{xx}}=r^2S_{yy} ,
+  $$
+  代入（1）得 $\displaystyle\sum_{i=1}^ne_i^2=\left(1-r^2\right)S_{yy}$．
+
+  残差平方和非负，$S_{yy}>0$，故 $r^2\leq1$，由定理~\ref{thm:ev01:square-order}，$\left\lvert r\right\rvert\leq1$．
+  \item 由（2），$\left\lvert r\right\rvert=1$ 当且仅当 $\displaystyle\sum_{i=1}^ne_i^2=0$，即每个 $e_i=0$，也即各点都在回归直线 $y=\hat a+\hat bx$ 上．
+
+  反之，两列数据各自都不全相等，共线时可将该直线写成 $y=\alpha+\beta x$，其残差平方和为零．由定理~\ref{thm:ev04:least-squares}的唯一性，它即回归直线，故 $\left\lvert r\right\rvert=1$．
+
+  前三个点在直线 $y=-x$ 上．第四点也在此直线上的充要条件是 $u=-t$；这时回归斜率为负，$r=-1$．
+
+  新样本的 $S_{xy}=-2+tu-\dfrac{tu}{4}=-2+\dfrac{3tu}{4}$．两列数据仍各有不同的取值，故 $r=0$ 当且仅当 $S_{xy}=0$，即 $u=\dfrac{8}{3t}$．
+\end{parts}
+\end{proof}
+\begin{remark}
+$r^2$ 等于 $\displaystyle\sum_{i=1}^n\left(\hat y_i-\overline y\right)^2$ 与 $S_{yy}$ 之比，即回归直线所能解释的部分在 $y$ 的离差平方和中所占的比例；$\left\lvert r\right\rvert$ 越接近 $1$，残差平方和在 $S_{yy}$ 中所占的比例 $1-r^2$ 越小，线性相关程度越高．又 $\hat b=\dfrac{S_{xy}}{S_{xx}}$，$r$ 与 $\hat b$ 都与 $S_{xy}$ 同号．
+\end{remark}
+
+\answertable

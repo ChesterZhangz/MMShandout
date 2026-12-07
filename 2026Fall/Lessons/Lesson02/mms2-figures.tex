@@ -1,0 +1,233 @@
+% 第二课（MMS2）图形。所有坐标均由方程算出，横纵单位相同。
+% \aux{...} 包裹的整幅图只在教师版出现。
+
+% 穿根法：P(x)=(x+1)(x-1)^2(x-3)；为便于显示，纵坐标取 y=1.2P/(3+|P|)，
+% 它与 P 同号且零点相同。
+\newcommand{\FigSignChart}{%
+\begin{tikzpicture}[scale=.8,declare function={P(\t)=(\t+1)*(\t-1)^2*(\t-3);}]
+\draw[mms/axis] (-2.2,0)--(4.4,0) node[right] {$x$};
+\draw[mms/curve,domain=-1.85:3.85,samples=120] plot (\x,{1.2*P(\x)/(3+abs(P(\x)))});
+\foreach \r in {-1,1,3} \node[mms/point] at (\r,0) {};
+\node[below left] at (-1,0) {$-1$};
+\node[above] at (1,0) {$1$};
+\node[below right] at (3,0) {$3$};
+\node at (-1.6,0.55) {$+$}; \node at (0,-0.3) {$-$}; \node at (2,-0.3) {$-$}; \node at (3.65,0.55) {$+$};
+\end{tikzpicture}}
+
+% 根的分布（左）：f(x)=(x-1.8)(x-3.4)/2，m=1，n=4，f(1)=0.96，f(4)=0.66，顶点 (2.6,-0.32)。
+\newcommand{\FigTwoRootsIn}{%
+\begin{tikzpicture}[scale=.66]
+\draw[mms/axis] (0.3,0)--(4.9,0) node[right] {$x$};
+\draw[mms/curve,domain=0.62:4.58,samples=70] plot (\x,{(\x-1.8)*(\x-3.4)/2});
+\draw[mms/guide] (1,0)--(1,0.96);
+\draw[mms/guide] (4,0)--(4,0.66);
+\draw[mms/guide] (2.6,-0.6)--(2.6,1.45) node[above] {$x=-\frac{b}{2a}$};
+\foreach \p in {(1,0.96),(4,0.66),(1.8,0),(3.4,0)} \node[mms/point] at \p {};
+\node[below] at (1,0) {$m$};
+\node[below] at (4,0) {$n$};
+\node[below] at (1.8,0) {$x_1$};
+\node[below] at (3.4,0) {$x_2$};
+\node[left] at (1,0.96) {$f\left(m\right)$};
+\node[right] at (4,0.66) {$f\left(n\right)$};
+\end{tikzpicture}}
+
+% 根的分布（右）：f(x)=(x-1.8)(x-4.6)/2，m=1，n=3.6，f(1)=1.44，f(3.6)=-0.9。
+\newcommand{\FigOneRootIn}{%
+\begin{tikzpicture}[scale=.66]
+\draw[mms/axis] (0.3,0)--(5.0,0) node[right] {$x$};
+\draw[mms/curve,domain=0.6:4.85,samples=70] plot (\x,{(\x-1.8)*(\x-4.6)/2});
+\draw[mms/guide] (1,0)--(1,1.44);
+\draw[mms/guide] (3.6,0)--(3.6,-0.9);
+\foreach \p in {(1,1.44),(3.6,-0.9),(1.8,0)} \node[mms/point] at \p {};
+\node[below] at (1,0) {$m$};
+\node[above] at (3.6,0) {$n$};
+\node[below] at (1.8,0) {$x_1$};
+\node[left] at (1,1.44) {$f\left(m\right)$};
+\node[below right] at (3.6,-0.9) {$f\left(n\right)$};
+\end{tikzpicture}}
+
+% y=x+4/x（x>0）：在 (0,2] 上递减，在 [2,+inf) 上递增，最小值点 (2,4)。
+\newcommand{\FigHook}{%
+\begin{tikzpicture}[scale=.34]
+\draw[mms/axis] (-0.3,0)--(7.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.3)--(0,8.4) node[above] {$y$};
+\draw[mms/curve,domain=0.57:6.8,samples=80] plot (\x,{\x+4/\x});
+\draw[mms/guide] (2,0)--(2,4)--(0,4);
+\node[mms/point] at (2,4) {};
+\node[below] at (2,0) {$\sqrt k$};
+\node[left] at (0,4) {$2\sqrt k$};
+\node[right] at (6.8,{6.8+4/6.8}) {$y=x+\frac kx$};
+\end{tikzpicture}}
+
+% 例 6（2021黄浦一模·T16，教师版解析）：x>0 时零点满足 k=g(x)，g(x)=-4/x（0<x≤2），g(x)=4/x-2x（2<x<4）．
+% g(0.4)=-10，g(2)=-2（实心），g(4)=-7（取不到，空心）；直线 y=-4.5 与图像交于 x=8/9≈0.889
+% 与 2x^2-4.5x-4=0 的正根 x=(4.5+sqrt(52.25))/4≈2.932．横轴单位 1cm，纵轴单位 0.3cm．
+\newcommand{\FigIIHuangpuK}{%
+\begin{tikzpicture}[x=1cm,y=.3cm]
+\draw[mms/axis] (-.2,0)--(4.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-10.6)--(0,1) node[above] {$y$};
+\draw[mms/curve,domain=.4:2,samples=80] plot (\x,{-4/\x});
+\draw[mms/curve,domain=2:4,samples=60] plot (\x,{4/\x-2*\x});
+\draw[mms/guide] (0,-2)--(4.3,-2) node[right] {$y=-2$};
+\draw[mms/guide] (0,-7)--(4.3,-7) node[right] {$y=-7$};
+\draw[mms/curve2] (0,-4.5)--(4.3,-4.5) node[right] {$y=k$};
+\draw[mms/guide] (2,0)--(2,-2); \draw[mms/guide] (4,0)--(4,-7);
+\node[mms/point] at (2,-2) {};
+\node[mms/open point] at (4,-7) {};
+\node[mms/point] at (.889,-4.5) {}; \node[mms/point] at (2.932,-4.5) {};
+\node[above] at (2,0) {$2$}; \node[above] at (4,0) {$4$}; \node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例 13：g(x)=|x+2|+|x-1|，折点 (-2,3)、(1,3)；直线 y=ax+2 过 P(0,2)，
+% 临界直线 y=x+2（过 (1,3)）与 y=-x/2+2（过 (-2,3)）。
+\newcommand{\FigAbsLine}{%
+\begin{tikzpicture}[scale=.42]
+\draw[mms/axis] (-4,0)--(3.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.6)--(0,6.9) node[above] {$y$};
+\draw[mms/curve] (-3.4,5.8)--(-2,3)--(1,3)--(2.6,6.2);
+\draw[mms/curve2] (-3.4,-1.4)--(2.9,4.9);
+\draw[mms/curve2] (-3.9,3.95)--(3.0,0.5);
+\draw[mms/guide] (-2,0)--(-2,3);
+\draw[mms/guide] (1,0)--(1,3);
+\foreach \p in {(0,2),(-2,3),(1,3)} \node[mms/point] at \p {};
+\node[below] at (-2,0) {$-2$};
+\node[below] at (1,0) {$1$};
+\node at (-0.85,1.8) {$P$};
+\node[right] at (2.9,4.9) {$a=1$};
+\node[below] at (-3.55,3.75) {$a=-\frac12$};
+\end{tikzpicture}}
+
+% 例 1（2023青浦二模·T7 题图）：y=(x-1)(x-2)，开口向上，与 x 轴交于 (1,0)、(2,0)，
+% 与 y 轴交于 (0,2)，顶点 (1.5,-0.25)；x=-0.2 时 y=2.64，x=3 时 y=2。
+\newcommand{\FigQuadGraph}{%
+\begin{tikzpicture}[x=.52cm,y=.52cm]
+\draw[mms/axis] (-.6,0)--(3.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-.6)--(0,3.1) node[above] {$y$};
+\draw[mms/curve,domain=-.2:3,samples=80] plot (\x,{(\x-1)*(\x-2)});
+\node[below left] at (0,0) {$O$};
+\node[below left] at (1,0) {$1$};
+\node[below right] at (2,0) {$2$};
+\end{tikzpicture}}
+
+% 例 1（教师版解析）：P(x)=(x-3)(3x-2)(2x+1)，一重零点 -1/2、2/3、3。
+% 穿根图只表示符号：纵坐标取 y=1.2P/(3+|P|)，与 P 同号且零点相同；P(-1)=-20，P(0)=6，P(2)=-20，P(3.6)≈43.3。
+% 数轴上的粗线为解集 (-1/2,2/3)∪(3,+∞)（端点空心）。
+\newcommand{\FigSignThree}{%
+\begin{tikzpicture}[scale=.8,declare function={P(\t)=(\t-3)*(3*\t-2)*(2*\t+1);}]
+\draw[mms/axis] (-1.6,0)--(4.4,0) node[right] {$x$};
+\draw[mms/curve,domain=-1.25:3.85,samples=120] plot (\x,{1.2*P(\x)/(3+abs(P(\x)))});
+\draw[mms/segment] (-.5,0)--(.6667,0); \draw[mms/segment] (3,0)--(4.1,0);
+\foreach \r in {-.5,.6667,3} \node[mms/open point] at (\r,0) {};
+\node[above left] at (-.5,0) {$-\frac12$};
+\node[below left] at (.6667,0) {$\frac23$};
+\node[above left] at (3,0) {$3$};
+\node at (-1.05,-.45) {$-$}; \node at (.1,.55) {$+$}; \node at (1.8,-.55) {$-$}; \node at (3.75,.55) {$+$};
+\end{tikzpicture}}
+
+% 例 2（2023学年七宝中学高三期末·T9，教师版解析）：t 轴上标出整数点处 f 的值
+% f(3)=-3，f(0)=f(2)=0，f(1)=1，f(-1)=3，f(-2)=8；不等式化为 t 介于 1 与 a 之间（不含端点）．
+% a>1 时 (1,a) 恰含一个值 3 当且仅当 3<a≤8：上方线段 3 处空心、8 处实心．横轴单位 0.75cm．
+\newcommand{\FigIIQibaoValues}{%
+\begin{tikzpicture}[x=.75cm,y=.55cm]
+\draw[mms/axis] (-4.3,0)--(9.8,0) node[right] {$t$};
+\foreach \t in {-3,0,1,3,8} {
+  \node[mms/closed point] at (\t,0) {};
+  \node[below,font=\scriptsize] at (\t,-.1) {$\t$};
+}
+\node[above,font=\scriptsize] at (-3,.12) {$x=3$};
+\node[above,font=\scriptsize] at (-.15,.12) {$x=0,\,2$};
+\node[above,font=\scriptsize] at (1.15,.95) {$x=1$};
+\draw[mms/guide] (1,.25)--(1,.95);
+\node[above,font=\scriptsize] at (3,.12) {$x=-1$};
+\node[above,font=\scriptsize] at (8,.12) {$x=-2$};
+\draw[mms/segment2] (3,2.2)--(8,2.2);
+\node[mms/open point,draw=mmsAccent] at (3,2.2) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (8,2.2) {};
+\node[above,font=\scriptsize] at (5.5,2.25) {$a$ 的取值范围};
+\draw[mms/guide] (3,.8)--(3,2.2); \draw[mms/guide] (8,.8)--(8,2.2);
+\end{tikzpicture}}
+
+% 例 3（教师版解析）：Q(x)=(x+2)(x-1)(x-3)，不等式 Q(x)≤0 且 x≠1。
+% 穿根图只表示符号：纵坐标取 y=1.2Q/(3+|Q|)；Q(-2.9)≈-20.7，Q(0)=6，Q(2)=-4，Q(3.9)≈15.4。
+% 解集 (-∞,-2]∪(1,3]：-2、3 实心，1 空心。
+\newcommand{\FigSignFrac}{%
+\begin{tikzpicture}[scale=.8,declare function={Q(\t)=(\t+2)*(\t-1)*(\t-3);}]
+\draw[mms/axis] (-3.3,0)--(4.4,0) node[right] {$x$};
+\draw[mms/curve,domain=-2.9:3.9,samples=120] plot (\x,{1.2*Q(\x)/(3+abs(Q(\x)))});
+\draw[mms/segment] (-3.2,0)--(-2,0); \draw[mms/segment] (1,0)--(3,0);
+\node[mms/closed point] at (-2,0) {}; \node[mms/open point] at (1,0) {}; \node[mms/closed point] at (3,0) {};
+\node[below right] at (-2,0) {$-2$};
+\node[below left] at (1,0) {$1$};
+\node[below right] at (3,0) {$3$};
+\node at (-2.6,-.55) {$-$}; \node at (-.5,.55) {$+$}; \node at (2,-.55) {$-$}; \node at (3.6,.55) {$+$};
+\end{tikzpicture}}
+
+% 例 4（教师版解析）：左边 L(x)=|2x-3|+|x-2|=5-3x（x<3/2），x-1（3/2≤x≤2），3x-5（x>2）；右边 R(x)=|x-1|。
+% x=0.2 时 L=4.4，R=0.8；x=3.2 时 L=4.6，R=2.2；两图像在 [3/2,2] 上重合（L=R=x-1）。
+\newcommand{\FigAbsCoincide}{%
+\begin{tikzpicture}[x=.6cm,y=.6cm]
+\draw[mms/axis] (-.3,0)--(3.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,5.1) node[above] {$y$};
+\draw[mms/curve2] (.2,.8)--(1,0)--(3.2,2.2) node[right] {$y=\left\lvert x-1\right\rvert$};
+\draw[mms/curve] (.2,4.4)--(1.5,.5)--(2,1)--(3.2,4.6) node[right] {$y=\left\lvert2x-3\right\rvert+\left\lvert x-2\right\rvert$};
+\draw[mms/guide] (1.5,0)--(1.5,.5); \draw[mms/guide] (2,0)--(2,1);
+\draw[mms/segment] (1.5,0)--(2,0);
+\node[mms/closed point] at (1.5,0) {}; \node[mms/closed point] at (2,0) {};
+\node[below] at (1.4,0) {$\frac32$}; \node[below] at (2.15,0) {$2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例 5（解法二）：φ(x)=x^2/(2(x-1))，1<x<4；φ(1.25)=3.125，φ(1.5)=2.25，φ(2)=2（最小值），φ(3)=2.25，
+% φ(4)=8/3（取不到）。直线 y=2.4 与图像交于 x=(4.8±√3.84)/2，即 1.4202 与 3.3798。
+\newcommand{\FigRootsSep}{%
+\begin{tikzpicture}[x=.9cm,y=.9cm]
+\draw[mms/axis] (-.2,0)--(4.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-.2)--(0,3.6) node[above] {$y$};
+\draw[mms/guide] (1,0)--(1,3.4);
+\draw[mms/curve,domain=1.25:4,samples=80] plot (\x,{\x*\x/(2*(\x-1))});
+\draw[mms/guide] (0,2)--(4.5,2) node[right] {$a=2$};
+\draw[mms/guide] (0,2.6667)--(4.5,2.6667) node[right] {$a=\frac83$};
+\draw[mms/curve2] (0,2.4)--(4.5,2.4);
+\draw[mms/guide] (2,0)--(2,2); \draw[mms/guide] (4,0)--(4,2.6667);
+\node[mms/open point] at (4,2.6667) {};
+\node[mms/point] at (1.4202,2.4) {}; \node[mms/point] at (3.3798,2.4) {};
+\node[mms/point] at (2,2) {};
+\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$}; \node[below] at (4,0) {$4$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例 10（解法二）：g(x)=1/x+4/(6-x)，0<x<6；g(0.3)≈4.035，g(1)=1.8，g(2)=3/2（x=y=2 时的值，不满足 x≥3），
+% g(3)=5/3，g(4)=2.25，g(5)=4.2，g(5.1)≈4.64。x<3 的部分为虚线，x≥3 的部分为实线；x=6 为渐近线。
+\newcommand{\FigGRestricted}{%
+\begin{tikzpicture}[x=.6cm,y=.6cm]
+\draw[mms/axis] (-.3,0)--(6.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,5.2) node[above] {$y$};
+\draw[mms/guide,domain=.3:3,samples=60] plot (\x,{1/\x+4/(6-\x)});
+\draw[mms/curve,domain=3:5.1,samples=60] plot (\x,{1/\x+4/(6-\x)});
+\draw[mms/guide] (6,0)--(6,5);
+\draw[mms/guide] (2,0)--(2,1.5); \draw[mms/guide] (3,0)--(3,1.6667);
+\node[mms/open point] at (2,1.5) {};
+\node[mms/point] at (3,1.6667) {};
+\node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$}; \node[below] at (6,0) {$6$};
+\node[left] at (5.0,4.64) {$y=g\left(x\right)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例 12（解法二）：h(x)=(x^2+2)/(2x-1)，x∈[0,1/2)∪(1/2,3]；渐近线 x=1/2。
+% 左支 h(0)=-2（最大值），画到 x=(-7+√55)/2≈0.208（h=-3.5）；右支自 x=(7-√27)/2≈0.902（h=3.5）画起，
+% h(1)=3，h(2)=2（最小值），h(3)=11/5。
+% 纵向取值跨度（约 7）为横向（约 3）的 2.3 倍，等单位时图形过窄、标注无法排布，故纵轴单位取横轴单位的 3/8．
+\newcommand{\FigSepT}{%
+\begin{tikzpicture}[x=1.2cm,y=.45cm]
+\draw[mms/axis] (-.2,0)--(3.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-3.8)--(0,4) node[above] {$y$};
+\draw[mms/guide] (.5,-3.7)--(.5,3.8);
+\draw[mms/curve,domain=0:.208,samples=40] plot (\x,{(\x*\x+2)/(2*\x-1)});
+\draw[mms/curve,domain=.902:3,samples=60] plot (\x,{(\x*\x+2)/(2*\x-1)});
+\draw[mms/curve2] (0,2)--(3.3,2) node[right] {$t=2$};
+\draw[mms/curve2] (0,-2)--(3.3,-2) node[right] {$t=-2$};
+\draw[mms/guide] (2,0)--(2,2);
+\node[mms/point] at (2,2) {}; \node[mms/point] at (0,-2) {}; \node[mms/point] at (3,2.2) {};
+\node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$}; \node[below right] at (.5,0) {$\frac12$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}

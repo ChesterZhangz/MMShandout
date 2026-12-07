@@ -1,0 +1,42 @@
+% !FRR editorial-standard: 2026-07
+% 示范题配图（2026-12-06，用户：例题都需要精确作图）．坐标由 Python 精确计算（四位小数），函数图象为逐点折线．每幅图一个宏，由 \EVSideFigure 放在示范题干与分析的右侧．
+
+\NewDocumentCommand{\EVFigIIExTree}{}{%
+\centerfigure[fig:ev02:ex-tree]{%
+  \begin{tikzpicture}[scale=.76]
+    \path[use as bounding box] (-0.25,-1.75) rectangle (5.35,1.75);
+    \fill[fill=mmsInk] (0,0) circle[radius=.9pt];
+    \draw[draw=mmsMuted,line width=.6pt] (0,0)--(1.25,0.95) node[pos=.42,above left,font=\scriptsize,inner sep=1pt] {$\tfrac m{m+n}$};
+    \node at (1.5,0.95) {红};
+    \draw[draw=mmsMuted,line width=.6pt] (0,0)--(1.25,-0.95) node[pos=.42,below left,font=\scriptsize,inner sep=1pt] {$\tfrac n{m+n}$};
+    \node at (1.5,-0.95) {白};
+    \draw[draw=mmsMuted,line width=.6pt] (1.75,0.95)--(4.05,1.45) node[midway,above,font=\scriptsize,inner sep=1pt] {$\tfrac{m-1}{m+n-1}$};
+    \node[draw=mmsAccent,fill=mmsAccent!12,rounded corners=1pt,inner sep=1.2pt] at (4.3,1.45) {红};
+    \draw[draw=mmsMuted,line width=.6pt] (1.75,0.95)--(4.05,0.45) node[midway,below,font=\scriptsize,inner sep=1pt] {$\tfrac n{m+n-1}$};
+    \node[rounded corners=1pt,inner sep=1.2pt] at (4.3,0.45) {白};
+    \draw[draw=mmsMuted,line width=.6pt] (1.75,-0.95)--(4.05,-0.45) node[midway,above,font=\scriptsize,inner sep=1pt] {$\tfrac m{m+n-1}$};
+    \node[rounded corners=1pt,inner sep=1.2pt] at (4.3,-0.45) {红};
+    \draw[draw=mmsMuted,line width=.6pt] (1.75,-0.95)--(4.05,-1.45) node[midway,below,font=\scriptsize,inner sep=1pt] {$\tfrac{n-1}{m+n-1}$};
+    \node[draw=mmsAccent,fill=mmsAccent!12,rounded corners=1pt,inner sep=1.2pt] at (4.3,-1.45) {白};
+    \node[anchor=west,font=\scriptsize,text=mmsAccent] at (4.8,0) {$B$};
+    \draw[draw=mmsAccent,line width=.5pt] (4.65,1.45)--(4.75,1.45)--(4.75,-1.45)--(4.65,-1.45);
+  \end{tikzpicture}%
+}{不放回取两次的树形图}%
+}
+
+\NewDocumentCommand{\EVFigIIExSchemes}{}{%
+\centerfigure[fig:ev02:ex-schemes]{%
+  \begin{tikzpicture}[scale=.85]
+    \path[use as bounding box] (-0.3,-1.05) rectangle (4.7,1.15);
+    \fill[fill=mmsInk] (0,0) circle[radius=.9pt];
+    \draw[draw=mmsMuted,line width=.6pt] (0,0)--(1.45,0.8) node[midway,above,font=\scriptsize] {$\tfrac12$};
+    \draw[draw=mmsMuted,line width=.6pt] (0,0)--(1.45,-0.8) node[midway,below,font=\scriptsize] {$\tfrac12$};
+    \node[anchor=west] at (1.45,0.8) {甲};
+    \node[anchor=west] at (1.45,-0.8) {乙};
+    \draw[draw=mmsMuted,line width=.6pt] (1.95,0.8)--(3.0,0.8) node[midway,above,font=\scriptsize] {$p_1^2$};
+    \draw[draw=mmsMuted,line width=.6pt] (1.95,-0.8)--(3.0,-0.8) node[midway,above,font=\scriptsize] {$p_2^2$};
+    \node[anchor=west,font=\scriptsize] at (3.0,0.8) {两题全对};
+    \node[anchor=west,font=\scriptsize] at (3.0,-0.8) {两题全对};
+  \end{tikzpicture}%
+}{方案一按题库分为两种情形}%
+}

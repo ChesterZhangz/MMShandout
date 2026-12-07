@@ -1,0 +1,245 @@
+% 第十四课课后作业答案配图（两班共用此文件）．
+% 每幅图的坐标均由题设算出，计算写在图前的注释中；宏只在 solution 环境中调用．
+
+% ---------------------------------------------------------------- MMS1
+% MMS1 第1题：|AB|=14，|BC|=d=21，A(14cosθ,0)、B(0,14sinθ)、C(-21cosθ,35sinθ)．
+% 取 θ=π/3：A(7,0)，B(0,7√3)≈(0,12.124)，C(-10.5,35·√3/2)≈(-10.5,30.311)；
+% 经检验 |BC|=21．轨迹为椭圆 x²/21²+y²/35²=1，用 ellipse 画出．单位长 0.07cm．
+\newcommand{\FigHwxivaA}{%
+\begin{tikzpicture}[x=0.07cm,y=0.07cm]
+  \draw[mms/axis] (-30,0) -- (31,0) node[right] {$x$};
+  \draw[mms/axis] (0,-40) -- (0,41) node[above] {$y$};
+  \draw[mms/curve] (0,0) ellipse [x radius=21,y radius=35];
+  \draw[mms/curve2] (7,0) -- (-10.5,30.311);
+  \node[mms/point] at (7,0) {}; \node[below right] at (7,0) {$A$};
+  \node[mms/point] at (0,12.124) {}; \node[left=1pt] at (0,12.124) {$B$};
+  \node[mms/point] at (-10.5,30.311) {}; \node[above left] at (-10.5,30.311) {$C$};
+  \node[below left] at (0,0) {$O$};
+  \node[right] at (3.5,6.062) {$14$};
+  \node[left] at (-5.25,21.218) {$d$};
+  \node[above right] at (13.5,25) {$\dfrac{x^2}{d^2}+\dfrac{y^2}{\left(14+d\right)^2}=1$};
+\end{tikzpicture}}
+
+% MMS1 第2题：曲线 √x+√y=1 的参数形式 (u²,(1-u)²)，u∈[0,1]；
+% 距原点最近的点为 u=1/2 时的 (1/4,1/4)，距离 √2/4；直线 x+y=1 位于曲线上方．单位长 4cm．
+\newcommand{\FigHwxivaB}{%
+\begin{tikzpicture}[scale=4]
+  \fill[mms/face] plot[domain=0:1,samples=80,variable=\t] ({\t*\t},{(1-\t)*(1-\t)}) -- (0,0) -- cycle;
+  \draw[mms/axis] (-0.08,0) -- (1.2,0) node[right] {$x$};
+  \draw[mms/axis] (0,-0.08) -- (0,1.2) node[above] {$y$};
+  \draw[mms/guide] (-0.05,1.05) -- (1.05,-0.05);
+  \node[mmsMuted,above right] at (0.55,0.45) {$x+y=1$};
+  \draw[mms/curve] plot[domain=0:1,samples=80,variable=\t] ({\t*\t},{(1-\t)*(1-\t)});
+  \draw[mms/guide] (0,0) -- (0.25,0.25);
+  \node[mms/point] at (0.25,0.25) {}; \node[above right=-1pt] at (0.25,0.25) {$\left(\frac14,\frac14\right)$};
+  \node[below left] at (0,0) {$O$};
+  \node[below] at (1,0) {$1$};
+  \node[left] at (0,1) {$1$};
+  \node[color=mmsMain] at (0.12,0.66) {$M$};
+\end{tikzpicture}}
+
+% MMS1 第3题：a²=12，b²=8，F1(-2,0)，F2(2,0)，A(0,2√2)≈(0,2.828)；
+% λ=1/2，B=(2+2λ,-λb)=(3,-√2)≈(3,-1.414)，9/12+2/8=1．单位长 0.75cm．
+\newcommand{\FigHwxivaC}{%
+\begin{tikzpicture}[scale=0.75]
+  \draw[mms/axis] (-4.2,0) -- (4.3,0) node[right] {$x$};
+  \draw[mms/axis] (0,-3.3) -- (0,3.6) node[above] {$y$};
+  \draw[mms/curve] (0,0) ellipse [x radius=3.4641,y radius=2.8284];
+  \draw[mms/curve2] (0,2.8284) -- (3,-1.4142);
+  \draw[mms/guide] (-2,0) -- (3,-1.4142);
+  \node[mms/point] at (0,2.8284) {}; \node[above right] at (0,2.8284) {$A$};
+  \node[mms/point] at (3,-1.4142) {}; \node[below right] at (3,-1.4142) {$B$};
+  \node[mms/point] at (-2,0) {}; \node[above] at (-2,0) {$F_1$};
+  \node[mms/point] at (2,0) {}; \node[above right] at (2,0) {$F_2$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 第4题：圆 (x-1)²+y²=1，C(1,0)，a=4，P(-3,4)；切点弦 4x-4y-3=0，即 y=x-3/4．
+% 联立 (x-1)²+(x-3/4)²=1，即 2x²-3.5x+0.5625=0，x=(7±√31)/8：
+% M((7+√31)/8,(1+√31)/8)≈(1.571,0.821)，N((7-√31)/8,(1-√31)/8)≈(0.179,-0.571)．单位长 0.85cm．
+\newcommand{\FigHwxivaD}{%
+\begin{tikzpicture}[scale=0.85]
+  \draw[mms/axis] (-3.8,0) -- (2.7,0) node[right] {$x$};
+  \draw[mms/axis] (0,-1.5) -- (0,4.7) node[above] {$y$};
+  \draw[mms/curve] (1,0) circle (1);
+  \draw[mms/tick] (-3,4) -- (1.571,0.821);
+  \draw[mms/tick] (-3,4) -- (0.179,-0.571);
+  \draw[mms/guide] (1,0) -- (1.571,0.821);
+  \draw[mms/guide] (1,0) -- (0.179,-0.571);
+  \draw[mms/curve2] (-0.05,-0.8) -- (2.3,1.55);
+  \node[mms/point] at (-3,4) {}; \node[above right] at (-3,4) {$P\left(-3,a\right)$};
+  \node[mms/point] at (1.571,0.821) {}; \node[above=1pt] at (1.571,0.821) {$M$};
+  \node[mms/point] at (0.179,-0.571) {}; \node[left] at (0.179,-0.571) {$N$};
+  \node[mms/point] at (1,0) {}; \node[below right] at (1,0) {$C$};
+\end{tikzpicture}}
+
+% MMS1 第5题：x0²=12/7，y0²=8/7，x0≈1.3093，y0≈1.0690．
+% P(x0,y0)≈(1.309,1.069)，Q(x0,-y0)≈(1.309,-1.069)，N(-x0,0)≈(-1.309,0)，M(0,y0/2)≈(0,0.535)，
+% B(-x0/2,5y0/4)≈(-0.655,1.336)，A(-3x0/2,-y0/4)≈(-1.964,-0.267)；
+% 经检验 A、B、P、Q 均满足 x²/4+y²/2=1，k_AB=√6/2≈1.2247．单位长 1.3cm．
+\newcommand{\FigHwxivaE}{%
+\begin{tikzpicture}[scale=1.3]
+  \draw[mms/axis] (-2.4,0) -- (2.5,0) node[right] {$x$};
+  \draw[mms/axis] (0,-1.7) -- (0,1.8) node[above] {$y$};
+  \draw[mms/curve] (0,0) ellipse [x radius=2,y radius=1.4142];
+  \draw[mms/tick] (-1.964,-0.267) -- (1.309,1.069);
+  \draw[mms/tick] (1.309,-1.069) -- (-0.655,1.336);
+  \draw[mms/guide] (1.309,1.069) -- (1.309,-1.069);
+  \draw[mms/curve2] (-1.964,-0.267) -- (-0.655,1.336);
+  \node[mms/point] at (1.309,1.069) {}; \node[above right] at (1.309,1.069) {$P$};
+  \node[mms/point] at (1.309,-1.069) {}; \node[below right] at (1.309,-1.069) {$Q$};
+  \node[mms/point] at (-1.309,0) {}; \node[below right=-1pt] at (-1.309,0) {$N$};
+  \node[mms/point] at (0,0.535) {}; \node[above left=-1pt] at (0,0.535) {$M$};
+  \node[mms/point] at (-0.655,1.336) {}; \node[above left] at (-0.655,1.336) {$B$};
+  \node[mms/point] at (-1.964,-0.267) {}; \node[below left] at (-1.964,-0.267) {$A$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 第6题：P(p,0)，p=-1/2，取 k=2．
+% QS：y=2(x+1/2)，与 x²/2+y²=1 联立得 9x²+8x=0，交点 (0,1)、(-8/9,-7/9)≈(-0.889,-0.778)，中点 M(-4/9,1/9)；
+% CD：y=-(x+1/2)/2，联立得 (3/4)x²+(1/4)x-15/16=0，交点 ≈(-1.297,0.399)、(0.964,-0.732)，中点 N(-1/6,-1/6)；
+% 直线 MN：y=-(x+1/3)，经过 T(-1/3,0)．单位长 2.2cm．
+\newcommand{\FigHwxivaF}{%
+\begin{tikzpicture}[scale=2.2]
+  \draw[mms/axis] (-1.5,0) -- (1.55,0) node[right] {$x$};
+  \draw[mms/axis] (0,-1.2) -- (0,1.25) node[above] {$y$};
+  \draw[mms/curve] (0,0) ellipse [x radius=1.4142,y radius=1];
+  \draw[mms/tick] (-0.8889,-0.7778) -- (0,1);
+  \draw[mms/tick] (-1.2971,0.3985) -- (0.9637,-0.7319);
+  \draw[mms/curve2] (-0.75,0.4167) -- (0.15,-0.4833);
+  \node[mms/point] at (0,1) {}; \node[above right] at (0,1) {$Q$};
+  \node[mms/point] at (-0.8889,-0.7778) {}; \node[below left] at (-0.8889,-0.7778) {$S$};
+  \node[mms/point] at (-1.2971,0.3985) {}; \node[above left] at (-1.2971,0.3985) {$C$};
+  \node[mms/point] at (0.9637,-0.7319) {}; \node[below right] at (0.9637,-0.7319) {$D$};
+  \node[mms/point] at (-0.5,0) {}; \node[below=1pt] at (-0.5,0) {$P$};
+  \node[mms/point] at (-0.4444,0.1111) {}; \node[above left=-1pt] at (-0.4444,0.1111) {$M$};
+  \node[mms/point] at (-0.1667,-0.1667) {}; \node[below left=-1pt] at (-0.1667,-0.1667) {$N$};
+  \node[mms/point] at (-0.3333,0) {}; \node[above right=-1pt] at (-0.3333,0) {$T$};
+  \node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS2
+% MMS2 第1题：圆 (x-1)²+y²=1，l1：y=2，l2：x=-1；取最小值时 θ=3π/4，
+% P(1-√2/2,√2/2)≈(0.293,0.707)；P 到 l1 的垂足 (0.293,2)，到 l2 的垂足 (-1,0.707)．单位长 1.2cm．
+\newcommand{\FigHwxivbA}{%
+\begin{tikzpicture}[scale=1.2]
+  \draw[mms/axis] (-1.7,0) -- (2.5,0) node[right] {$x$};
+  \draw[mms/axis] (0,-1.3) -- (0,2.6) node[above] {$y$};
+  \draw[mms/curve] (1,0) circle (1);
+  \draw[mms/curve2] (-1.6,2) -- (2.4,2) node[above left] {$l_1$};
+  \draw[mms/curve2] (-1,-1.2) -- (-1,2.45) node[above left] {$l_2$};
+  \draw[mms/guide] (0.2929,0.7071) -- (0.2929,2);
+  \draw[mms/guide] (0.2929,0.7071) -- (-1,0.7071);
+  \node[mms/point] at (0.2929,0.7071) {}; \node[below right] at (0.2929,0.7071) {$P$};
+  \node[mms/point] at (0.2929,2) {};
+  \node[mms/point] at (-1,0.7071) {};
+  \node[below left] at (0,0) {$O$};
+  \node[below] at (2,0) {$2$};
+  \node[below left] at (-1,0) {$-1$};
+\end{tikzpicture}}
+
+% MMS2 第2题：x²/4-y²=1，c=√5≈2.236，F1(-2.236,0)，F2(2.236,0)；渐近线 y=±x/2．
+% 满足条件的点 2≤x0<√5，对应右支上的弧，端点 (√5,±1/2) 不取，顶点 (2,0) 可取；
+% 参数 (2cosh t,sinh t)，弧对应 |t|<arsinh(1/2)≈0.4812；取 M(2.05,√(2.05²/4-1))≈(2.05,0.225)．单位长 0.9cm．
+\newcommand{\FigHwxivbB}{%
+\begin{tikzpicture}[scale=0.9]
+  \draw[mms/axis] (-3.8,0) -- (3.9,0) node[right] {$x$};
+  \draw[mms/axis] (0,-1.8) -- (0,1.9) node[above] {$y$};
+  \draw[mms/guide] (-3.6,-1.8) -- (3.6,1.8);
+  \draw[mms/guide] (-3.6,1.8) -- (3.6,-1.8);
+  \draw[mms/curve] plot[domain=-1.13:1.13,samples=60,variable=\t] ({2*cosh(\t)},{sinh(\t)});
+  \draw[mms/curve] plot[domain=-1.13:1.13,samples=60,variable=\t] ({-2*cosh(\t)},{sinh(\t)});
+  \draw[mms/guide] (2.2361,1.5) -- (2.2361,-1.5) node[below] {$x=\sqrt5$};
+  \draw[mms/segment2] plot[domain=-0.4812:0.4812,samples=30,variable=\t] ({2*cosh(\t)},{sinh(\t)});
+  \draw[mms/tick] (-2.2361,0) -- (2.05,0.2250) -- (2.2361,0);
+  \node[mms/point] at (2,0) {};
+  \node[mms/open point] at (2.2361,0.5) {};
+  \node[mms/open point] at (2.2361,-0.5) {};
+  \node[mms/point] at (2.05,0.2250) {}; \node[above left] at (2.05,0.2250) {$M$};
+  \node[mms/point] at (-2.2361,0) {}; \node[below] at (-2.2361,0) {$F_1$};
+  \node[mms/point] at (2.2361,0) {}; \node[below right] at (2.2361,0) {$F_2$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 第3题：C：x²-y²=3（参数 (±√3cosh t,sinh t)），圆 E：(x-4)²+y²=1；
+% 取 S(2,1)，E(4,0)，|SE|=√5；过 S 的切线的切点之一 T(4,1)，ET⊥ST，|ST|=2．单位长 0.7cm．
+\newcommand{\FigHwxivbC}{%
+\begin{tikzpicture}[scale=0.7]
+  \draw[mms/axis] (-4,0) -- (5.6,0) node[right] {$x$};
+  \draw[mms/axis] (0,-2.8) -- (0,2.9) node[above] {$y$};
+  \draw[mms/curve] plot[domain=-1.2:1.2,samples=60,variable=\t] ({1.7321*cosh(\t)},{1.7321*sinh(\t)});
+  \draw[mms/curve] plot[domain=-1.2:1.2,samples=60,variable=\t] ({-1.7321*cosh(\t)},{1.7321*sinh(\t)});
+  \draw[mms/curve2] (4,0) circle (1);
+  \draw[mms/guide] (2,1) -- (4,0) -- (4,1);
+  \draw[mms/curve2] (2,1) -- (4,1);
+  \draw[mms/tick] (4,0.8) -- (3.8,0.8) -- (3.8,1);
+  \node[mms/point] at (2,1) {}; \node[above left] at (2,1) {$S$};
+  \node[mms/point] at (4,1) {}; \node[above right] at (4,1) {$T$};
+  \node[mms/point] at (4,0) {}; \node[below right] at (4,0) {$E$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 第4题：Γ：x²=-2y（p=1），正方形 -5≤x≤5，-10≤y≤0；R(-5,0)，S(-5,-10)，N(5,-10)，M(5,0)．
+% 面积最小时 t=√10≈3.162：E(-√10,-5)，F(√10,-5)；切线 y=√10x+5 交 y=0 于 A(-√10/2,0)≈(-1.581,0)，
+% 交 y=-10 于 B(-3√10/2,-10)≈(-4.743,-10)；对称得 D(1.581,0)，C(4.743,-10)．单位长 0.48cm．
+\newcommand{\FigHwxivbD}{%
+\begin{tikzpicture}[scale=0.48]
+  \draw[mms/tick] (-5,0) -- (-5,-10) -- (5,-10) -- (5,0) -- cycle;
+  \draw[mms/curve] plot[domain=-4.4721:4.4721,samples=60,variable=\x] (\x,{-\x*\x/2});
+  \draw[mms/curve2] (-1.5811,0) -- (-4.7434,-10) -- (4.7434,-10) -- (1.5811,0);
+  \draw[mms/guide] (-3.1623,-5) -- (3.1623,-5);
+  \node[mms/point] at (-3.1623,-5) {}; \node[left] at (-3.1623,-5) {$E$};
+  \node[mms/point] at (3.1623,-5) {}; \node[right] at (3.1623,-5) {$F$};
+  \node[mms/point] at (0,0) {}; \node[above] at (0,0) {$O$};
+  \node[above] at (-1.5811,0) {$A$};
+  \node[above] at (1.5811,0) {$D$};
+  \node[below] at (-4.7434,-10) {$B$};
+  \node[below] at (4.7434,-10) {$C$};
+  \node[above left] at (-5,0) {$R$};
+  \node[above right] at (5,0) {$M$};
+  \node[below left] at (-5,-10) {$S$};
+  \node[below right] at (5,-10) {$N$};
+\end{tikzpicture}}
+
+% MMS2 第5题：C1：x²+y²=4，C2：x²+y²=1；取 P(2cos60°,2sin60°)=(1,√3)，
+% 切点 A、B 在 C2 上的极角为 60°±60°：A(1,0)，B(-1/2,√3/2)；切点弦到 O 的距离为 1/2．
+% 灰色细线为 P 的极角取 0°、120°、180°、240°、300° 时的切点弦（端点极角 φ±60°），均与圆 x²+y²=1/4 相切．单位长 1.4cm．
+\newcommand{\FigHwxivbE}{%
+\begin{tikzpicture}[scale=1.4]
+  \node[mms/point] at (0,0) {};
+  \draw[mms/axis] (-2.3,0) -- (2.4,0) node[right] {$x$};
+  \draw[mms/axis] (0,-2.3) -- (0,2.4) node[above] {$y$};
+  \foreach \p in {0,120,180,240,300} {\draw[mms/tick] ({\p-60}:1) -- ({\p+60}:1);}
+  \draw[mms/curve] (0,0) circle (2);
+  \draw[mms/curve] (0,0) circle (1);
+  \draw[mms/guide] (0,0) circle (0.5);
+  \draw[mms/tick] (1,1.7321) -- (1,0);
+  \draw[mms/tick] (1,1.7321) -- (-0.5,0.866);
+  \draw[mms/curve2] (1,0) -- (-0.5,0.866);
+  \node[mms/point] at (1,1.7321) {}; \node[above right] at (1,1.7321) {$P$};
+  \node[mms/point] at (1,0) {}; \node[below right] at (1,0) {$A$};
+  \node[mms/point] at (-0.5,0.866) {}; \node[above left] at (-0.5,0.866) {$B$};
+  \node[below left] at (0,0) {$O$};
+  \node[color=mmsMain] at (-1.75,1.45) {$C_1$};
+  \node[color=mmsMain] at (-0.95,-0.62) {$C_2$};
+\end{tikzpicture}}
+
+% MMS2 第6题：Γ：y=x²，A(1,2)；取 x1=-1，由 (x1+x2)-x1x2=2 得 x2=3/2．
+% B(-1,1)，C(3/2,9/4)；直线 BC：y=x/2+3/2，过 A(1,2)；
+% 切线 y=-2x-1 与 y=3x-9/4 交于 D(1/4,-3/2)，在直线 y=2x-2 上．单位长 0.95cm．
+\newcommand{\FigHwxivbF}{%
+\begin{tikzpicture}[scale=0.95]
+  \draw[mms/axis] (-2,0) -- (2.6,0) node[right] {$x$};
+  \draw[mms/axis] (0,-2.4) -- (0,3.9) node[above] {$y$};
+  \draw[mms/curve] plot[domain=-1.85:1.9,samples=60,variable=\x] (\x,{\x*\x});
+  \draw[mms/tick] (-1.8,0.6) -- (2.2,2.6);
+  \draw[mms/tick] (-1.35,1.7) -- (0.6,-2.2);
+  \draw[mms/tick] (0.0833,-2) -- (1.8,3.15);
+  \draw[mms/curve2,dashed] (-0.1,-2.2) -- (2.05,2.1) node[right] {$y=2x-2$};
+  \node[mms/point] at (-1,1) {}; \node[above left] at (-1,1) {$B$};
+  \node[mms/point] at (1.5,2.25) {}; \node[above left] at (1.5,2.25) {$C$};
+  \node[mms/point] at (1,2) {}; \node[above left] at (1,2) {$A$};
+  \node[mms/point] at (0.25,-1.5) {}; \node[left] at (0.25,-1.5) {$D$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+

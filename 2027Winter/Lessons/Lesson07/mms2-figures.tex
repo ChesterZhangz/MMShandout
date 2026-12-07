@@ -1,0 +1,103 @@
+% 第七课 化归与转化思想（MMS2）图形。命令名加前缀 B，与 MMS1 的图形区分。
+% 立体图采用斜二测：x 轴取 (-0.42cm,-0.32cm)（指向观察者），y 轴水平，z 轴竖直；被遮挡的棱画虚线（mms/hidden）。
+% 各点坐标均由题设数据算出（单位一致）；\aux{...} 中的辅助线、辅助点只在教师版出现。
+
+% 例13（2025长宁二模·T15）：平面 ABC 为 z=0，A(1.414,0,0)，B(0,-1.414,0)，C(0,1.414,0)（AB=AC=2，AB⊥AC），
+% E 为 AC 的中点 (0.707,0.707,0)，D(0,-0.3,0)；C 绕 DE 旋转 70° 得 C1(0.530,1.042,0.926)。
+% 翻折前的 DC、CE 画虚线。
+\newcommand{\FigBFold}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.55]
+\coordinate (A) at (1.414,0,0);
+\coordinate (B) at (0,-1.414,0);
+\coordinate (C) at (0,1.414,0);
+\coordinate (E) at (0.707,0.707,0);
+\coordinate (D) at (0,-0.3,0);
+\coordinate (C1) at (0.530,1.042,0.926);
+\draw[mms/hidden] (D)--(C) (C)--(E);
+\draw[mms/line] (A)--(B) (B)--(D) (D)--(E) (E)--(A) (D)--(C1) (E)--(C1) (C)--(C1);
+\foreach \p in {A,B,C,D,E,C1} \node[mms/point] at (\p) {};
+\node[below] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[below right] at (E) {$E$};
+\node[above] at (C1) {$C_1$};
+\end{tikzpicture}}
+
+% 例13 A 项的位置：D 为 BC 的中点 (0,0,0)，DE∥AB，C 在 DE 上的射影为 E；θ=π/2 时 C1=E+|EC|·(0,0,1)=(0.707,0.707,1)。
+\newcommand{\FigBFoldA}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.45]
+\coordinate (A) at (1.414,0,0);
+\coordinate (B) at (0,-1.414,0);
+\coordinate (C) at (0,1.414,0);
+\coordinate (E) at (0.707,0.707,0);
+\coordinate (D) at (0,0,0);
+\coordinate (C1) at (0.707,0.707,1);
+\draw[mms/hidden] (D)--(C) (C)--(E);
+\draw[mms/line] (A)--(B) (B)--(D) (D)--(E) (E)--(A) (D)--(C1);
+\draw[mms/curve] (E)--(C1);
+\draw[mms/mark] ($(E)!.18cm!(C1)$)--($(E)!.18cm!(C1)+(E)!.18cm!(A)-(E)$)--($(E)!.18cm!(A)$);
+\foreach \p in {A,B,C,D,E,C1} \node[mms/point] at (\p) {};
+\node[below] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[below right] at (E) {$E$};
+\node[above] at (C1) {$C_1$};
+\end{tikzpicture}}
+
+% 例4（2026全国一卷·T18）解析图：x²/4+y²/3=1，F(-1,0)，l：y=(√5/2)(x+1)（斜率 1.118）；
+% P(0.5,1.6771)，Q(-1.75,-0.8385)，R=-P=(-0.5,-1.6771)；△PFO 着色。
+\newcommand{\FigBArea}{%
+\begin{tikzpicture}[scale=0.56]
+\draw[mms/axis] (-2.6,0)--(2.7,0) node[below] {$x$};
+\draw[mms/axis] (0,-2.2)--(0,2.4) node[left] {$y$};
+\draw[mms/curve] (0,0) ellipse (2 and 1.732);
+\coordinate (O) at (0,0);
+\coordinate (F) at (-1,0);
+\coordinate (P) at (0.5,1.6771);
+\coordinate (Q) at (-1.75,-0.8385);
+\coordinate (R) at (-0.5,-1.6771);
+\fill[mms/face] (P)--(F)--(O)--cycle;
+\draw[mms/curve2] (-2.15,-1.2858)--(0.95,2.1801);
+\draw[mms/line] (P)--(Q)--(R)--cycle;
+\draw[mms/aux] (Q)--(O);
+\foreach \p in {O,F,P,Q,R} \node[mms/point] at (\p) {};
+\node[right] at (P) {$P$};
+\node[left] at (Q) {$Q$};
+\node[below] at (R) {$R$};
+\node[above left] at (F) {$F$};
+\node[below right] at (O) {$O$};
+\node[left] at (-2.15,-1.2858) {$l$};
+\end{tikzpicture}}
+
+% 例2（2026上海春考·T10）题图：取 |AE|=1 时的位置，B(0,0)，D(1,0)，E(2,0)，C(3,0)，A(1.5,0.866)。
+\newcommand{\FigBTriangle}{%
+\begin{tikzpicture}[scale=1.15]
+\coordinate (B) at (0,0);
+\coordinate (D) at (1,0);
+\coordinate (E) at (2,0);
+\coordinate (C) at (3,0);
+\coordinate (A) at (1.5,0.866);
+\draw[mms/line] (A)--(B)--(C)--cycle (A)--(D) (A)--(E);
+\node[above] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below] at (D) {$D$};
+\node[below] at (E) {$E$};
+\node[below] at (C) {$C$};
+\end{tikzpicture}}
+
+% 例1：重心 G 为原点，A(4/3,0)，取 θ=∠AGB=π/2，B(0,2)，C=-A-B=(-4/3,-2)；
+% E=(B+C)/2=(-2/3,0)，D=(A+C)/2=(0,-1)；|AE|=2，|BD|=3，S=4．
+\newcommand{\FigBMedians}{%
+\begin{tikzpicture}[scale=.9]
+\coordinate (A) at (1.3333,0); \coordinate (B) at (0,2); \coordinate (C) at (-1.3333,-2);
+\coordinate (E) at (-0.6667,0); \coordinate (D) at (0,-1); \coordinate (G) at (0,0);
+\fill[mmsSoft,opacity=.7] (A)--(B)--(G)--cycle;
+\draw[mms/line] (A)--(B)--(C)--cycle;
+\draw[mms/aux] (A)--(E) (B)--(D) (C)--(G);
+\draw (G)++(0,.18)--++(.18,0)--++(0,-.18);
+\foreach \P in {A,B,C,D,E,G} \node[mms/point] at (\P) {};
+\node[right] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below left] at (C) {$C$};
+\node[left] at (E) {$E$}; \node[below right] at (D) {$D$}; \node[below left,font=\scriptsize] at (G) {$G$};
+\end{tikzpicture}}

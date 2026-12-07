@@ -1,0 +1,88 @@
+% !FRR editorial-standard: 2026-07
+% \ref{ex:18}节：圆压缩为椭圆、首页示范图（四边形面积的最大值、过定点的弦的中点）、中点弦、圆内接三角形、共轭半径；数据见 figures-geometry.json．
+% 平面图：精确坐标，图中不标数值；首页一行示范图（\EVFig…Examples）放在示范之前，其余每幅图一个宏，由 \EVTaskFigure 放在引用它的题目中．
+
+% 每幅图一个宏，由 \EVSideFigure 放在它所属的文字旁边（2026-12-06）．
+\NewDocumentCommand{\EVFigXVIStretch}{}{%
+  %
+      \centerfigure[fig:ev18:stretch]{%
+              \begin{tikzpicture}[scale=.6]
+                \path[use as bounding box] (-1.9,-1.7) rectangle (1.9,1.7);
+                \pgfmathsetmacro{\EVStrPX}{1.5*cos(50)}
+                \pgfmathsetmacro{\EVStrPY}{1.5*sin(50)}
+                \pgfmathsetmacro{\EVStrQX}{1.5*cos(140)}
+                \pgfmathsetmacro{\EVStrQY}{1.5*sin(140)}
+                \pgfmathsetmacro{\EVStrPImY}{.6*\EVStrPY}
+                \pgfmathsetmacro{\EVStrQImY}{.6*\EVStrQY}
+                \draw[draw=mmsMuted,line width=.5pt] (-1.75,0)--(1.75,0);
+                \draw[draw=mmsMuted,line width=.6pt,dashed] (0,0) circle[radius=1.5];
+                \draw[draw=mmsMain,line width=.85pt]
+                  (0,0) ellipse[x radius=1.5,y radius=.9];
+                \draw[draw=mmsAccent,line width=.7pt,-{Stealth[length=1.5mm,width=1mm]}]
+                  (\EVStrPX,\EVStrPY)--(\EVStrPX,\EVStrPImY);
+                \draw[draw=mmsAccent,line width=.7pt,-{Stealth[length=1.5mm,width=1mm]}]
+                  (\EVStrQX,\EVStrQY)--(\EVStrQX,\EVStrQImY);
+                \fill[fill=mmsMuted] (\EVStrPX,\EVStrPY) circle[radius=1.1pt];
+                \fill[fill=mmsMuted] (\EVStrQX,\EVStrQY) circle[radius=1.1pt];
+                \fill[fill=mmsMain] (\EVStrPX,\EVStrPImY) circle[radius=1.1pt];
+                \fill[fill=mmsMain] (\EVStrQX,\EVStrQImY) circle[radius=1.1pt];
+                \fill[fill=mmsMain] (0,0) circle[radius=1.1pt];
+                \node[above right] at (\EVStrPX,\EVStrPY) {$P$};
+                \node[below left] at (\EVStrPX,\EVStrPImY) {$P'$};
+                \node[above left] at (\EVStrQX,\EVStrQY) {$Q$};
+                \node[below right] at (\EVStrQX,\EVStrQImY) {$Q'$};
+                \node[below] at (0,0) {$O$};
+              \end{tikzpicture}%
+            }{圆压缩为椭圆}%
+}
+
+\NewDocumentCommand{\EVFigXVIExArea}{}{%
+  %
+      \centerfigure[fig:ev18:ex-area]{%
+        \begin{tikzpicture}[scale=.62]
+          \path[use as bounding box] (-2.35,-2.3) rectangle (2.6,2.35);
+          \path[mms/set2] (0,0)--(2,0)--(1.4142,0.7071)--(0,1)--cycle;
+          \draw[draw=mmsMuted,line width=.5pt] (-2.25,0)--(2.45,0);
+          \draw[draw=mmsMuted,line width=.6pt,dashed] (0,0) circle[radius=2];
+          \draw[draw=mmsMain,line width=.85pt] (0,0) ellipse[x radius=2,y radius=1];
+          \draw[mms/guide] (2,0)--(1.4142,1.4142)--(0,2);
+          \draw[draw=mmsAccent,line width=.7pt,-{Stealth[length=1.5mm,width=1mm]}] (1.4142,1.4142)--(1.4142,0.7071);
+          \fill[fill=mmsInk] (0,0) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (2,0) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (0,1) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (0,2) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (1.4142,0.7071) circle[radius=1.1pt];
+          \fill[fill=mmsMuted] (1.4142,1.4142) circle[radius=1.1pt];
+          \node[below left] at (0,0) {$O$};
+          \node[below right] at (2,0) {$A$};
+          \node[left] at (0,1) {$B$};
+          \node[above left] at (0,2) {$B_0$};
+          \node[below left] at (1.4142,0.7071) {$P$};
+          \node[above right] at (1.4142,1.4142) {$P_0$};
+        \end{tikzpicture}%
+      }{面积最大的位置是弧中点的像}%
+}
+
+\NewDocumentCommand{\EVFigXVIExMidpoint}{}{%
+  %
+      \centerfigure[fig:ev18:ex-midpoint]{%
+        \begin{tikzpicture}[scale=.68]
+          \path[use as bounding box] (-2.25,-1.95) rectangle (2.3,2.0);
+          \draw[draw=mmsMuted,line width=.5pt] (-2.2,0)--(2.25,0);
+          \draw[draw=mmsMain,line width=.85pt] (0,0) ellipse[x radius=2,y radius=1];
+          \draw[draw=mmsAccent,line width=.7pt,dashed] (0.5,0) ellipse[x radius=0.5,y radius=0.25];
+          \draw[draw=mmsAccent,line width=.9pt] (0,-1)--(1.6,0.6);
+          \fill[fill=mmsInk] (0,0) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (1,0) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (0,-1) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (1.6,0.6) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (0.8,-0.2) circle[radius=1.1pt];
+          \node[above left] at (0,0) {$O$};
+          \node[above left] at (1,0) {$Q$};
+          \node[below left] at (0,-1) {$A$};
+          \node[above right] at (1.6,0.6) {$B$};
+          \node[below right] at (0.8,-0.2) {$M$};
+        \end{tikzpicture}%
+      }{过定点的弦的中点在一个椭圆上}%
+}
+

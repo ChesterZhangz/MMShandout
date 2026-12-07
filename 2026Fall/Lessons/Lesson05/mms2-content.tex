@@ -1,0 +1,594 @@
+% 第五课 指数、对数函数：方程、不等式与参数（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见 Lessons/Lesson05/SOURCES.md，验算见 checks/verify_mms2.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{指数、对数函数的单调性与大小比较}
+
+\term{指数函数} $y=a^x$ 与\term{对数函数} $y=\log_ax$ 的底数满足 $a>0$ 且 $a\neq1$；$y=a^x$ 的值域为 $\left(0,+\infty\right)$，$y=\log_ax$ 的定义域为 $\left(0,+\infty\right)$，值域为 $\R$．
+
+\figurepair{\FigExpLogUp}{底数大于 $1$：两函数严格递增}{\FigExpLogDown}{底数在 $0$ 与 $1$ 之间：两函数严格递减}
+
+\begin{conclusion}[运算法则与单调性]\label{c5b:mono}
+\begin{points}
+\item 设 $a>0$ 且 $a\neq1$，$M>0$，$N>0$，则 $\log_a\left(MN\right)=\log_aM+\log_aN$，$\log_a\dfrac MN=\log_aM-\log_aN$，$\log_aM^n=n\log_aM$（$n\in\R$）；换底公式 $\log_ab=\dfrac{\log_cb}{\log_ca}$（$a,c>0$ 且 $a,c\neq1$，$b>0$）．
+\item $a>1$ 时，$a^u<a^v\iff u<v$，$\log_au<\log_av\iff0<u<v$；$0<a<1$ 时，$a^u<a^v\iff u>v$，$\log_au<\log_av\iff u>v>0$．
+\item 幂函数 $y=x^\alpha$ 在 $\left(0,+\infty\right)$ 上，$\alpha>0$ 时严格递增，$\alpha<0$ 时严格递减．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[比较大小]\label{c5b:cmp}
+先比较各数与 $0$、$1$ 的大小，分出层次；同一层内选取适当的分数作\term{中间量}．设 $a>1$，$b>0$，$r$、$s$ 为正整数，则 $\log_ab<\dfrac rs\iff b^s<a^r$．
+\end{conclusion}
+
+\begin{derivation}
+由对数的定义，$a^{\log_aN}=N$，$\log_aa^x=x$；由换底公式，例如 $\log_4N=\dfrac{\log_2N}{\log_24}=\dfrac12\log_2N$．
+
+由对数函数的单调性，$\log_ab<\dfrac rs\iff b<a^{\frac rs}$；由幂函数 $y=x^s$ 在 $\left(0,+\infty\right)$ 上严格递增，$b<a^{\frac rs}\iff b^s<a^r$，对数与分数的比较化为两个整数幂的比较．
+\end{derivation}
+
+\begin{explanation}
+同一层内两数接近时，中间量先试分母为 $2$ 的分数，不能分开时再试分母为 $3$、$4$ 的分数：$\log_23$ 与 $\log_34$ 由 $\dfrac32$ 分开，$\log_34$ 与 $\log_45$ 须由 $\dfrac54$ 分开（$3^5=243<256=4^4$，$4^5=1024>625=5^4$）．
+
+形如 $\log_n\left(n+1\right)$ 的一组对数，作商后由基本不等式比较，不需要中间量（例~1 解法二）．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L05-MMS2-E01；类别：原创；精确路径：—；题号：—；范围：以 1 与 3/2 为中间量比较三个对数．
+\begin{example}[][30mm]
+设 $a=\log_23$，$b=\log_34$，$c=\log_43$，则 $a$、$b$、$c$ 按从小到大的顺序排列为\blank{$c<b<a$}．
+\end{example}
+
+\begin{solution}
+由对数函数的单调性，$\log_34>\log_33=1$，$\log_43<\log_44=1$，$\log_23>\log_22=1$，故 $c<1<b$，$c<1<a$．
+
+\method{解法一（中间量法）}取中间量 $\dfrac32$．
+
+由 $2^3=8<9=3^2$ 及幂函数 $y=x^{\frac12}$ 的单调性，$2^{\frac32}<3$，由对数函数的单调性，$a=\log_23>\log_22^{\frac32}=\dfrac32$．
+
+由 $4^2=16<27=3^3$ 及结论~\ref{c5b:cmp}，$b=\log_34<\dfrac32$．
+
+\result{所以 $c<b<a$．}
+
+\method{解法二（作商法）}由换底公式，$\dfrac1a=\log_32$，于是 $\dfrac ba=\log_34\cdot\log_32$．
+
+$\log_34$、$\log_32$ 均为正数且不相等，由基本不等式及对数运算法则，
+$$
+\log_34\cdot\log_32<\left(\frac{\log_34+\log_32}2\right)^2=\left(\frac{\log_38}2\right)^2<\left(\frac{\log_39}2\right)^2=1 .
+$$
+又 $a>0$，故 $b<a$．
+
+\result{所以 $c<b<a$．}
+\end{solution}
+
+\begin{remark}
+解法一须先估计中间量；解法二作商后用基本不等式，不需要中间量，适用于 $\log_n\left(n+1\right)$ 一类结构相同的对数．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E02；类别：原题；精确路径：素材/2024二模/11-2024ÇàĈÖĥŝÄ£.pdf（2024青浦二模）；题号：T8；范围：保留原题．
+\begin{example}[2024青浦二模·T8][30mm]
+已知 $f\left(x\right)=\lg x-1$，$g\left(x\right)=\lg x-3$，若 $\left\lvert f\left(x\right)\right\rvert+\left\lvert g\left(x\right)\right\rvert=\left\lvert f\left(x\right)+g\left(x\right)\right\rvert$，则满足条件的 $x$ 的取值范围是\blank{$\left(0,10\right]\cup\left[1000,+\infty\right)$}．
+\end{example}
+
+\begin{solution}
+两个对数有意义，须 $x>0$．
+
+令 $t=\lg x$．
+
+\method{解法一（平方法）}对实数 $u,v$，两边均非负，
+$$
+\left\lvert u\right\rvert+\left\lvert v\right\rvert=\left\lvert u+v\right\rvert\iff\left(\left\lvert u\right\rvert+\left\lvert v\right\rvert\right)^2=\left(u+v\right)^2\iff\left\lvert uv\right\rvert=uv\iff uv\geq0 .
+$$
+所以条件等价于 $\left(t-1\right)\left(t-3\right)\geq0$，即 $t\leq1$ 或 $t\geq3$．
+
+\method{解法二（分类讨论）}按 $t$ 与 $1$、$3$ 的大小分段去绝对值．
+\begin{branches}
+\item[$t\leq1$ 时：]左边 $=\left(1-t\right)+\left(3-t\right)=4-2t$，右边 $=\left\lvert2t-4\right\rvert=4-2t$，等式成立；
+\item[$1<t<3$ 时：]左边 $=\left(t-1\right)+\left(3-t\right)=2$，右边 $=\left\lvert2t-4\right\rvert<2$，等式不成立；
+\item[$t\geq3$ 时：]左边 $=\left(t-1\right)+\left(t-3\right)=2t-4=$ 右边，等式成立．
+\end{branches}
+所以 $t\leq1$ 或 $t\geq3$．
+
+由对数函数 $y=\lg x$ 严格递增，$\lg x\leq1$ 或 $\lg x\geq3$ 即 $0<x\leq10$ 或 $x\geq1000$．
+
+\result{所求范围为 $\left(0,10\right]\cup\left[1000,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一依据 $\left\lvert u\right\rvert+\left\lvert v\right\rvert=\left\lvert u+v\right\rvert\iff uv\geq0$，与三角不等式取等的条件一致，适用于一般的 $u$、$v$；解法二按 $\lg x$ 与 $1$、$3$ 的大小分段，计算直观．
+
+还原时须与定义域 $x>0$ 取交集．
+\end{remark}
+
+\section{定义域、底数与复合函数的单调性}
+
+函数 $y=\log_ag\left(x\right)$ 的定义域由 $g\left(x\right)>0$ 确定；定义域为 $\R$ 当且仅当 $g\left(x\right)>0$ 对一切实数 $x$ 成立．复合函数单调性的判断（同增异减）见第三课结论《严格单调函数与复合函数》．
+
+\begin{explanation}
+底数 $a$ 决定外层函数 $y=a^u$、$y=\log_au$ 的单调方向，含参数的底数须按 $a>1$ 与 $0<a<1$ 分类．
+
+二次项系数含参数时，须单独讨论系数为零的情形．
+
+“定义域为 $\R$”与“值域为 $\R$”的条件不同：$y=\log_a\left(kx^2+bx+c\right)$ 的定义域为 $\R$，要求真数恒为正（$k>0$ 且 $\Delta<0$，或 $k=b=0$ 且 $c>0$）；值域为 $\R$，要求真数取遍一切正数（$k>0$ 且 $\Delta\geq0$，或 $k=0$ 且 $b\neq0$）．
+\end{explanation}
+
+\begin{attention}
+$y=\log_ag\left(x\right)$ 在区间 $I$ 上单调，还要求 $g\left(x\right)>0$ 对 $I$ 内一切 $x$ 成立．
+
+真数在开区间 $I$ 上的下界在端点处取得而端点不属于 $I$ 时，下界等于 $0$ 仍可取（例~4 中 $u\left(2\right)=8a-1=0$，$a=\dfrac18$ 可取）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L05-MMS2-E03；类别：规范化整理；精确路径：素材/函数专题补充/2023学年交大附中高一期末原卷.pdf；题号：T9；范围：保留原函数与设问，补写底数条件 a>0 且 a≠1．
+\begin{example}[2023学年交大附中高一期末·T9][30mm]
+已知 $a>0$ 且 $a\neq1$，函数 $y=\log_a\left(kx^2-4kx+1-k\right)$ 的定义域为 $\R$，则实数 $k$ 的取值范围是\blank{$\left[0,\frac15\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：定义域为 $\R$}{真数 $kx^2-4kx+1-k>0$ 对一切实数 $x$ 成立；二次项系数含参数，$k=0$ 时不是二次式，须单独讨论．}
+
+\map{\casesplit{二次项系数 $k$ 的符号}{\when{$k=0$}{真数为 $1>0$，成立}\\\when{$k<0$}{开口向下，不能恒正}\\\when{$k>0$}{$\Delta=4k\left(5k-1\right)<0$，$0<k<\frac15$}}}
+
+也可变更主元：真数 $=ks+1$，$s=\left(x-2\right)^2-5\geq-5$，$k=0$ 与 $k\neq0$ 统一处理（解法二）．
+\end{thinkmap}
+
+\begin{solution}
+定义域为 $\R$，当且仅当 $kx^2-4kx+1-k>0$ 对一切实数 $x$ 成立．
+
+$k=0$ 时，不等式为 $1>0$，成立．
+
+\method{解法一（判别式法）}$k\neq0$ 时，由二次函数的图像与性质，二次式恒为正当且仅当 $k>0$ 且判别式
+$$
+\Delta=16k^2-4k\left(1-k\right)=4k\left(5k-1\right)<0 ,
+$$
+解得 $0<k<\dfrac15$．
+
+\method{解法二（变换主元）}真数可写成 $k\left[\left(x-2\right)^2-5\right]+1$．
+
+令 $s=\left(x-2\right)^2-5$，$x$ 取遍 $\R$ 时 $s$ 取遍 $\left[-5,+\infty\right)$，条件化为：$ks+1>0$ 对一切 $s\geq-5$ 成立．
+
+\begin{branches}
+\item[$k<0$ 时：]取 $s=-\dfrac2k>0$，$ks+1=-1<0$，不合题意；
+\item[$k>0$ 时：]$ks+1$ 在 $\left[-5,+\infty\right)$ 上严格递增，最小值为 $1-5k$，须 $1-5k>0$，即 $0<k<\dfrac15$．
+\end{branches}
+
+\centerfigure{\FigDomainLines}{$s\geq-5$ 时 $ks+1>0$ 恒成立当且仅当 $0\leq k<\tfrac15$}
+
+\result{所以 $k$ 的取值范围是 $\left[0,\dfrac15\right)$．}
+\end{solution}
+
+\begin{remark}
+$k=\dfrac15$ 时真数为 $\dfrac15\left(x-2\right)^2$，在 $x=2$ 处等于 $0$，定义域不是 $\R$．
+
+解法一须单独处理二次项系数为零的情形；解法二将参数 $k$ 看作一次函数的斜率，$k=0$ 与 $k\neq0$ 统一处理．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E04；类别：原题；精确路径：素材/2025一模/13-2025青浦一模.pdf；题号：T11；范围：保留原题．
+\begin{example}[2025青浦一模·T11][40mm]
+若函数 $y=\log_{\frac12}\left(ax^3-8x+15\right)$ 在区间 $\left(1,2\right)$ 上严格增，则实数 $a$ 的取值范围是\blank{$\left[\frac18,\frac23\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{要使 $y$ 在 $\left(1,2\right)$ 上严格增}\from{}外层 $\log_{\frac12}u$ 严格减\from\need{$u=ax^3-8x+15$ 在 $\left(1,2\right)$ 上严格减\\[2pt]$u\left(x\right)>0$ 对 $x\in\left(1,2\right)$ 恒成立}}
+
+\map{\goal{$u$ 严格减}\from\paths{\ok{定义法}：作差含因式 $a\left(x_1^2+x_1x_2+x_2^2\right)-8$\\[2pt]\ok{导数法}：$a\leq\frac8{3x^2}$ 恒成立\so$a\leq\frac23$}}
+
+\map{\goal{$u>0$ 恒成立}\from\paths{\ok{由 $u$ 递减看右端点}\from$u\left(2\right)=8a-1\geq0$（$x=2$ 取不到，可等于 $0$）\\[2pt]\no{分离参数 $a>\frac{8x-15}{x^3}$}{须另求该函数在 $\left(1,2\right)$ 上的单调性}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $u\left(x\right)=ax^3-8x+15$．
+
+由复合函数的单调性（第三课结论《严格单调函数与复合函数》（2））及真数为正的要求，题设等价于：$u$ 在 $\left(1,2\right)$ 上严格递减，且 $u\left(x\right)>0$ 对一切 $x\in\left(1,2\right)$ 成立．
+
+\method{解法一（定义法）}任取 $1<x_1<x_2\leq2$，
+$$
+u\left(x_2\right)-u\left(x_1\right)=\left(x_2-x_1\right)\left[a\left(x_2^2+x_1x_2+x_1^2\right)-8\right],
+$$
+其中 $3<x_2^2+x_1x_2+x_1^2<12$．
+\begin{branches}
+\item[$a\leq\dfrac23$ 时：]$a\left(x_2^2+x_1x_2+x_1^2\right)<8$，差为负，$u$ 在 $\left(1,2\right]$ 上严格递减；
+\item[$a>\dfrac23$ 时：]$r=\sqrt{\dfrac8{3a}}<2$；取 $x_1$、$x_2$ 满足 $\max\left\{1,r\right\}<x_1<x_2<2$，则 $x_2^2+x_1x_2+x_1^2>3x_1^2>3r^2=\dfrac8a$，差为正，不合题意．
+\end{branches}
+所以 $a\leq\dfrac23$．
+
+\method{解法二（导数法）}$u'\left(x\right)=3ax^2-8$．
+
+$u$ 在 $\left(1,2\right)$ 上严格递减，须 $u'\left(x\right)\leq0$ 对一切 $x\in\left(1,2\right)$ 成立，即 $a\leq\dfrac8{3x^2}$．
+
+$y=\dfrac8{3x^2}$ 在 $\left(1,2\right)$ 上严格递减，取值范围为 $\left(\dfrac23,\dfrac83\right)$，故 $a\leq\dfrac23$．
+
+反之，$a\leq\dfrac23$ 时，对 $x\in\left(1,2\right)$，$3ax^2<8$，$u'\left(x\right)<0$，由导数的符号与函数单调性的关系，$u$ 严格递减．
+
+\centerfigure{\FigCubicBound}{$a\leq\dfrac8{3x^2}$ 对 $x\in\left(1,2\right)$ 恒成立当且仅当 $a\leq\tfrac23$}
+
+两种解法均得 $a\leq\dfrac23$，且此时 $u$ 在 $\left(1,2\right]$ 上严格递减．
+
+于是 $u\left(x\right)>u\left(2\right)=8a-1$ 对一切 $x\in\left(1,2\right)$ 成立．
+
+\begin{branches}
+\item[$a\geq\dfrac18$ 时：]$u\left(x\right)>0$；
+\item[$a<\dfrac18$ 时：]$u\left(2\right)<0$，由 $u$ 的连续性，存在 $x_0\in\left(1,2\right)$ 使 $u\left(x_0\right)<0$，不合题意．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left[\dfrac18,\dfrac23\right]$．}
+\end{solution}
+
+\begin{remark}
+真数在 $\left(1,2\right)$ 上的下界 $u\left(2\right)=8a-1$ 取不到，所以 $u\left(2\right)=0$ 时真数仍在 $\left(1,2\right)$ 上恒为正，$a=\dfrac18$ 可取．
+
+解法一只用单调性的定义，须构造反例排除 $a>\dfrac23$；解法二化为导数恒非正，再分离参数，函数次数较高时更简便．
+\end{remark}
+
+\importance{1}
+% 题源ID：L05-MMS2-E05；类别：原题；精确路径：素材/2023二模/15-2023宝山二模.pdf；题号：T11；范围：保留原题．
+\begin{example}[2023宝山二模·T11][40mm]
+已知函数 $f\left(x\right)=\dfrac1{a^x+1}-\dfrac12$（$a>0$ 且 $a\neq1$），若关于 $x$ 的不等式 $f\left(ax^2+bx+c\right)>0$ 的解集为 $\left(1,2\right)$，其中 $b\in\left(-6,1\right)$，则实数 $a$ 的取值范围是\blank{$\left(1,2\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f\left(z\right)>0\iff a^z<a^0$}{外层的解集形式由底数 $a$ 决定；$a$ 又是二次函数 $q\left(x\right)=ax^2+bx+c$ 的二次项系数，开口向上．}
+
+\map{\casesplit{底数 $a$ 与 $1$ 的大小}{\when{$0<a<1$}{化为 $q\left(x\right)>0$，解集无界，舍去}\\\when{$a>1$}{化为 $q\left(x\right)<0$，$1$、$2$ 为 $q$ 的两根}}}
+
+$a>1$ 时由韦达定理，$b=-3a$，再由 $-6<b<1$ 得 $1<a<2$，并验证每个 $a$ 都能取到．
+\end{thinkmap}
+
+\begin{solution}
+对任意实数 $z$，$a^z+1>0$，故 $f\left(z\right)>0\iff a^z+1<2\iff a^z<1=a^0$．
+
+由指数函数的单调性，$a>1$ 时 $f\left(z\right)>0\iff z<0$；$0<a<1$ 时 $f\left(z\right)>0\iff z>0$．
+
+记 $q\left(x\right)=ax^2+bx+c$，其二次项系数 $a>0$，图像开口向上．
+
+\begin{branches}
+\item[$0<a<1$ 时：]原不等式即 $q\left(x\right)>0$．
+
+当 $x>1$ 且 $x>\dfrac{\left\lvert b\right\rvert+\left\lvert c\right\rvert}a$ 时，$q\left(x\right)\geq ax^2-\left(\left\lvert b\right\rvert+\left\lvert c\right\rvert\right)x=x\left[ax-\left(\left\lvert b\right\rvert+\left\lvert c\right\rvert\right)\right]>0$，这样的 $x$ 都属于解集，故解集不可能为 $\left(1,2\right)$．
+\item[$a>1$ 时：]原不等式即 $q\left(x\right)<0$，解集为 $\left(1,2\right)$ 当且仅当 $1$、$2$ 是方程 $q\left(x\right)=0$ 的两根．
+
+由韦达定理，$-\dfrac ba=3$，$\dfrac ca=2$，即 $b=-3a$，$c=2a$．
+
+由 $-6<-3a<1$ 及 $a>1$，得 $1<a<2$．
+\end{branches}
+
+反之，对每个 $a\in\left(1,2\right)$，取 $b=-3a$，$c=2a$，满足全部条件．
+
+\result{所以 $a$ 的取值范围是 $\left(1,2\right)$．}
+\end{solution}
+
+\begin{remark}
+底数 $a$ 同时决定外层函数的单调方向与二次函数的开口方向，须按 $a>1$ 与 $0<a<1$ 分类；求出 $b$、$c$ 后须由 $b$ 的范围限制 $a$，并验证每个 $a$ 都能取到．
+\end{remark}
+
+\section{指数、对数不等式}
+
+指数不等式与对数不等式的解法以同底化与换元为主．
+
+\begin{conclusion}[指数、对数不等式]\label{c5b:ineq}
+\begin{points}
+\item 同底化：将不等式化为 $a^u<a^v$ 或 $\log_au<\log_av$ 的形式，由\mbox{结论~\ref{c5b:mono}（2）}化为 $u$、$v$ 的不等式；底数含参数时按 $a>1$ 与 $0<a<1$ 分类．
+\item 真数条件：对数不等式先由各真数为正写出定义域，变形所得的解集与定义域取交集．
+\item 换元：含 $a^{2x}$ 与 $a^x$（或 $a^x$ 与 $a^{-x}$）时，令 $t=a^x$，$t>0$，化为关于 $t$ 的二次不等式；其解集与 $t$ 的范围取交集后，由 $t=a^x$ 的单调性还原为 $x$ 的范围．
+\end{points}
+不等式两边可写成同一个严格单调函数的函数值时，由单调性去掉函数符号，见第三课结论《解抽象不等式》．
+\end{conclusion}
+
+\begin{explanation}
+方法的取舍：含 $a^x$ 与 $a^{-x}$（或 $a^{2x}$）时换元化为二次不等式（例~7）；不等式一边是严格单调函数、另一边是常数时，试出使等号成立的值，将常数写成函数值，再由单调性写出解集（例~8 中 $3=f\left(1\right)$）．
+
+两边同乘 $t=a^x$ 时，$t>0$ 保证不等号方向不变．
+\end{explanation}
+
+\begin{attention}
+对数式的变形须保持真数为正；换元后关于 $t$ 的负数解须舍去；严格不等式的端点使两边相等，须排除．
+\end{attention}
+
+\importance{3}
+% 题源ID：L05-MMS2-E06；类别：规范化整理；精确路径：素材/2025二模/04-2025虹口二模.pdf；题号：T18；范围：取原第（1）问，保留原条件．
+\begin{example}[2025虹口二模·T18（1）][50mm]
+已知函数 $y=f\left(x\right)$ 的表达式为 $f\left(x\right)=2^x$，$x\in\R$．解不等式 $\log_2\left[f\left(x\right)-1\right]+\log_2f\left(x\right)\leq1$．
+\end{example}
+
+\begin{solution}
+两个对数的真数须为正：$2^x-1>0$ 且 $2^x>0$，由指数函数的单调性，得 $x>0$．
+
+\method{解法一（换元法）}令 $t=2^x$，则 $t>1$．
+
+由对数运算法则，原不等式即
+$$
+\log_2\left[t\left(t-1\right)\right]\leq\log_22 .
+$$
+
+由对数函数 $y=\log_2u$ 严格递增，等价于 $t\left(t-1\right)\leq2$，即 $\left(t-2\right)\left(t+1\right)\leq0$，得 $-1\leq t\leq2$．
+
+结合 $t>1$，得 $1<t\leq2$，即 $1<2^x\leq2$，由指数函数的单调性，$0<x\leq1$．
+
+\result{所以解集为 $\left(0,1\right]$．}
+
+\method{解法二（单调性）}由 $\log_22^x=x$，原不等式即 $h\left(x\right)\leq1$，其中 $h\left(x\right)=\log_2\left(2^x-1\right)+x$，$x>0$．
+
+由指数函数的单调性，$2^x-1$ 在 $\left(0,+\infty\right)$ 上严格递增且为正；由对数函数的单调性，$\log_2\left(2^x-1\right)$ 严格递增．
+
+两个严格递增函数之和严格递增，故 $h$ 在 $\left(0,+\infty\right)$ 上严格递增．
+
+又 $h\left(1\right)=\log_21+1=1$，所以 $h\left(x\right)\leq h\left(1\right)\iff0<x\leq1$．
+
+\result{故解集为 $\left(0,1\right]$．}
+
+\centerfigure{\FigLogIneqMono}{$h\left(x\right)$ 严格递增且 $h\left(1\right)=1$，$h\left(x\right)\leq1$ 的解集为 $\left(0,1\right]$}
+\end{solution}
+
+\begin{remark}
+若不先求定义域，由 $t\left(t-1\right)\leq2$ 得 $t\leq2$，即 $x\leq1$，会将 $x\leq0$ 计入解集．
+
+解法一化为二次不等式，适用于一般的指数型不等式；解法二先找出使等号成立的 $x=1$，再由单调性写出解集，适用于不等式两边可化为同一个单调函数的情形．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E07；类别：原创；精确路径：—；题号：—；范围：自编；含 2^x 与 2^{-x} 的指数不等式，换元 t=2^x 后两边乘 t>0 化为二次不等式，由 t>0 舍去负数解再回代．
+\begin{example}[][30mm]
+不等式 $2^{x+1}-3\cdot2^{-x}>1$ 的解集为\blank{$\left(\log_23-1,+\infty\right)$}．
+\end{example}
+
+\begin{solution}
+令 $t=2^x$，由指数函数的值域，$t>0$，且 $2^{x+1}=2t$，$2^{-x}=\dfrac1t$．
+
+原不等式化为 $2t-\dfrac3t>1$．
+
+由 $t>0$，两边乘 $t$，不等号方向不变，得 $2t^2-t-3>0$，即 $\left(2t-3\right)\left(t+1\right)>0$，解得 $t<-1$ 或 $t>\dfrac32$．
+
+由\mbox{结论~\ref{c5b:ineq}（3）}，与 $t>0$ 取交集，得 $t>\dfrac32$．
+
+由指数函数 $y=2^x$ 严格递增，$2^x>\dfrac32\iff x>\log_2\dfrac32=\log_23-1$．
+
+\result{所以解集为 $\left(\log_23-1,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+关于 $t$ 的解 $t<-1$ 与 $t=2^x>0$ 矛盾，须舍去；若两边乘 $t$ 前未确认 $t>0$，不等号的方向无依据．
+
+左边 $2^{x+1}-3\cdot2^{-x}$ 是两个严格递增函数之和，也可先解方程 $2^{x+1}-3\cdot2^{-x}=1$，再由单调性写出解集．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E08；类别：原题；精确路径：素材/2024二模/01-2024浦东二模.pdf；题号：T9；范围：保留原题．
+\begin{example}[2024浦东二模·T9][28mm]
+已知 $f\left(x\right)=2^x+x$，则不等式 $f\left(\left\lvert2x-3\right\rvert\right)<3$ 的解集为\blank{$\left(1,2\right)$}．
+\end{example}
+
+\begin{solution}
+由指数函数与一次函数的单调性，$y=2^x$ 与 $y=x$ 在 $\R$ 上严格递增，故 $f$ 严格递增．
+
+又 $f\left(1\right)=2+1=3$，原不等式即 $f\left(\left\lvert2x-3\right\rvert\right)<f\left(1\right)$，由第三课结论《解抽象不等式》，等价于 $\left\lvert2x-3\right\rvert<1$，解得 $1<x<2$．
+
+\result{所以解集为 $\left(1,2\right)$．}
+\end{solution}
+
+\begin{remark}
+将右边的常数 $3$ 写成函数值 $f\left(1\right)$，不等式化为 $f\left(u\right)<f\left(v\right)$ 的形式；方程 $2^x+x=3$ 不能用代数方法求解，其解 $x=1$ 由试值得到，唯一性由严格单调性保证．
+\end{remark}
+
+\section{换元求值域与最值}
+
+含 $a^x$ 与 $a^{2x}$、或含 $\log_ax$ 与 $\log_a^2x$ 的问题，可令 $t=a^x$ 或 $t=\log_ax$；$t=a^x$ 时 $t>0$．
+
+\begin{conclusion}[换元法]\label{c5b:sub}
+\begin{points}
+\item 方法步骤：求原式的定义域；设 $t=a^x$（或 $t=\log_ax$），由 $x$ 的范围求 $t$ 的范围；在 $t$ 的范围内求值域或最值；还原为 $x$．
+\item 形如 $\dfrac{t+p}{t+q}$（$p\neq q$）的分式可\term{分离常数}为 $1+\dfrac{p-q}{t+q}$，再由 $t$ 的范围及反比例函数的单调性求值域．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+$y=\dfrac{a^x+p}{a^x+q}$（$q<0$，$p\neq q$）的值域分为两段：$t=a^x>0$，$t+q$ 取遍 $\left(q,0\right)\cup\left(0,+\infty\right)$，值 $\dfrac pq$ 对应 $t\to0$，取不到（例~9 中为 $\dfrac12$）；$q>0$ 时值域是一个区间．
+
+含 $\log_a\left(bx\right)$ 与 $\log_ax$ 的式子，先由换底公式与运算法则化为同一个 $t=\log_ax$ 的式子；分母为 $t+c$ 时以 $t+c$ 为新元，再用基本不等式（例~10 中令 $t=1+\log_2x$）．
+\end{explanation}
+
+\begin{attention}
+换元后的解须属于 $t$ 的实际范围；取等的 $t$ 须在范围内，否则最值改由单调性确定．
+\end{attention}
+
+\importance{3}
+% 题源ID：L05-MMS2-E09；类别：原题；精确路径：素材/函数专题补充/2023学年上海中学高一期末原卷.pdf；题号：T8；范围：保留原题．
+\begin{example}[2023学年上海中学高一期末·T8][32mm]
+函数 $y=\dfrac{3^x-1}{3^x-2}$ 的值域是\blank{$\left(-\infty,\frac12\right)\cup\left(1,+\infty\right)$}．
+\end{example}
+
+\begin{solution}
+定义域为 $\left\{x\mid3^x\neq2\right\}$．
+
+令 $t=3^x$，由指数函数的值域，$t\in\left(0,2\right)\cup\left(2,+\infty\right)$，$y=\dfrac{t-1}{t-2}$．
+
+\method{解法一（分离常数）}$y=\dfrac{\left(t-2\right)+1}{t-2}=1+\dfrac1{t-2}$．
+
+令 $s=t-2$，则 $s\in\left(-2,0\right)\cup\left(0,+\infty\right)$．
+
+由反比例函数 $y=\dfrac1s$ 的单调性，$s\in\left(-2,0\right)$ 时 $\dfrac1s\in\left(-\infty,-\dfrac12\right)$，$s\in\left(0,+\infty\right)$ 时 $\dfrac1s\in\left(0,+\infty\right)$．
+
+\result{所以值域为 $\left(-\infty,\dfrac12\right)\cup\left(1,+\infty\right)$．}
+
+\centerfigure{\FigRangeShift}{$t>0$ 时 $y=1+\dfrac1{t-2}$ 取不到 $\left[\tfrac12,1\right]$ 中的值}
+
+\method{解法二（反解）}由 $y=\dfrac{t-1}{t-2}$ 得 $\left(y-1\right)t=2y-1$．
+
+$y=1$ 时得 $0=1$，矛盾，故 $y\neq1$，$t=\dfrac{2y-1}{y-1}$．
+
+$y$ 属于值域，当且仅当 $t=\dfrac{2y-1}{y-1}$ 满足 $t>0$ 且 $t\neq2$．
+
+由 $\dfrac{2y-1}{y-1}>0$，得 $y<\dfrac12$ 或 $y>1$；$\dfrac{2y-1}{y-1}=2$ 化为 $-1=-2$，无解．
+
+\result{所以值域为 $\left(-\infty,\dfrac12\right)\cup\left(1,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+若忽略 $t=3^x>0$，会得到错误结果 $\left(-\infty,1\right)\cup\left(1,+\infty\right)$；$t\to0$ 对应 $y\to\dfrac12$，该值取不到．
+
+解法一借助反比例函数的图像，取不到的值由图像读出；解法二将值域问题化为关于 $t$ 的方程在 $t$ 的范围内有解，适用于一次分式．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS2-E10；类别：原题；精确路径：素材/2023二模/13-2023浦东二模.pdf；题号：T9；范围：保留原题．
+\begin{example}[2023浦东二模·T9][32mm]
+函数 $y=\log_2x+\dfrac1{\log_4\left(2x\right)}$ 在区间 $\left(\dfrac12,+\infty\right)$ 上的最小值为\blank{$2\sqrt2-1$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\log_2x$ 与 $\log_4\left(2x\right)$ 的真数相差因子 $2$，底数相差平方}{换元 $t=\log_2\left(2x\right)>0$，则 $\log_4\left(2x\right)=\frac t2$，$y=t+\frac2t-1$；用基本不等式，并验证取等的 $t=\sqrt2$ 属于 $t$ 的范围．若换元 $t=\log_2x$，分母为 $\frac{t+1}2$，仍须整体代换 $t+1$．}
+\end{thinkmap}
+
+\begin{solution}
+令 $t=\log_2\left(2x\right)=1+\log_2x$．
+
+由 $x>\dfrac12$ 及对数函数的单调性，$t>0$．
+
+由换底公式，$\log_4\left(2x\right)=\dfrac{\log_2\left(2x\right)}{\log_24}=\dfrac t2$．
+
+于是
+$$
+y=\left(t-1\right)+\frac2t=t+\frac2t-1\geq2\sqrt2-1,
+$$
+其中不等号由基本不等式（$t>0$）得到，等号当且仅当 $t=\dfrac2t$，即 $t=\sqrt2$．
+
+此时 $x=2^{\sqrt2-1}>\dfrac12$，属于所给区间．
+
+\result{所以最小值为 $2\sqrt2-1$．}
+\end{solution}
+
+\begin{remark}
+取等的 $t=\sqrt2$ 须属于 $t$ 的范围 $\left(0,+\infty\right)$．
+\end{remark}
+
+\section{零点与方程有解}
+
+使 $f\left(x\right)=0$ 的实数 $x$ 称为函数 $y=f\left(x\right)$ 的\term{零点}．
+
+\begin{conclusion}[零点与有解]\label{c5b:root}
+\begin{points}
+\item \term{零点存在定理}：若 $y=f\left(x\right)$ 在 $\left[a,b\right]$ 上的图像连续不断，且 $f\left(a\right)f\left(b\right)<0$，则 $f$ 在 $\left(a,b\right)$ 内至少有一个零点；若 $f$ 在区间上严格单调，则至多有一个零点．
+\item 方程 $m=h\left(x\right)$ 在区间 $D$ 上有解当且仅当 $m$ 属于 $h$ 在 $D$ 上的值域．
+\item 若 $h$ 在 $D$ 上有最大值 $M$，则 $h\left(x\right)\leq a$ 对一切 $x\in D$ 成立当且仅当 $a\geq M$．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+分离参数：将参数移到一边，化为 $m=h\left(x\right)$ 或 $a\geq h\left(x\right)$；由单调性或换元求 $h$ 的值域或最值．
+
+由单调性只能求出 $h$ 的最值；值域中每个值都能取到，还须 $h$ 连续且无界（或另一端点值可取），由零点存在定理保证（例~12）．
+
+分段点属于哪一段，决定参数区间端点的开闭：例~11 中 $x=a$ 属于第一段，$a=8$ 时 $x=8$ 仍是零点，$a=9$ 时第二段的零点 $x=9$ 不复存在．
+\end{explanation}
+
+\begin{attention}
+求值域时检查端点值能否取到；分段点属于哪一段，决定该点处的零点是否计入．
+\end{attention}
+
+\importance{2}
+% 题源ID：L05-MMS2-E11；类别：原题；精确路径：素材/2025一模/09-2025杨浦一模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2025杨浦一模·T10][30mm]
+已知 $f\left(x\right)=\begin{cases}x^{\frac13},&0\leq x\leq a,\\ \log_3x,&x>a,\end{cases}$ 其中实数 $a>0$．若函数 $y=f\left(x\right)-2$ 有且仅有 $2$ 个零点，则 $a$ 的取值范围为\blank{$\left[8,9\right)$}．
+\end{example}
+
+\begin{solution}
+\begin{branches}
+\item[$0\leq x\leq a$ 时：]由幂函数 $y=x^{\frac13}$ 严格递增，$x^{\frac13}=2\iff x=8$，这一段有零点当且仅当 $8\leq a$；
+\item[$x>a$ 时：]由对数函数 $y=\log_3x$ 严格递增，$\log_3x=2\iff x=9$，这一段有零点当且仅当 $9>a$．
+\end{branches}
+每一段至多一个零点，所以恰有 $2$ 个零点当且仅当 $8\leq a<9$．
+
+\result{所以 $a$ 的取值范围为 $\left[8,9\right)$．}
+
+\centerfigure{\FigPieceZeros}{$a=8$：$x=8$ 属于第一段，$x=9$ 属于第二段，$y=2$ 与图像有 $2$ 个公共点}
+\end{solution}
+
+\begin{remark}
+分段点 $x=a$ 属于第一段：$a=8$ 时 $x=8$ 仍是零点；$a=9$ 时 $x=9$ 属于第一段，而 $9^{\frac13}\neq2$，第二段的零点不复存在．
+\end{remark}
+
+\importance{3}
+% 题源ID：L05-MMS2-E12；类别：原题；精确路径：素材/2023二模/04-2023闵行二模.pdf；题号：T9；范围：保留原题．
+\begin{example}[2023闵行二模·T9][30mm]
+若关于 $x$ 的方程 $\left(\dfrac12\right)^x+m=\sqrt{x+1}$ 在实数范围内有解，则实数 $m$ 的取值范围是\blank{$\left[-2,+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：参数 $m$ 单独出现}{分离参数，$m$ 属于 $h\left(x\right)=\sqrt{x+1}-\left(\frac12\right)^x$（$x\geq-1$）的值域（结论~\ref{c5b:root}（2））；令两曲线随 $m$ 平移比较，仍归结为 $h$ 的单调性．}
+
+\map{\goal{$h$ 的值域为 $\left[-2,+\infty\right)$}\from\need{$h$ 严格递增，最小值 $h\left(-1\right)=-2$\\$h$ 无上界\\每个 $m>-2$ 都取到（零点存在定理）}}
+\end{thinkmap}
+
+\begin{solution}
+定义域为 $x\geq-1$．
+
+方程等价于 $m=h\left(x\right)$，其中 $h\left(x\right)=\sqrt{x+1}-\left(\dfrac12\right)^x$．
+
+由\mbox{结论~\ref{c5b:root}（2）}，所求范围即 $h$ 的值域．
+
+由幂函数的单调性，$y=\sqrt{x+1}$ 在 $\left[-1,+\infty\right)$ 上严格递增；由指数函数的单调性，$y=-\left(\dfrac12\right)^x$ 严格递增．
+
+所以 $h$ 在 $\left[-1,+\infty\right)$ 上严格递增，最小值为 $h\left(-1\right)=-2$．
+
+又 $x\geq0$ 时 $h\left(x\right)\geq\sqrt{x+1}-1$，$h$ 无上界．
+
+对 $m>-2$，取 $X=\left(m+2\right)^2>0$，则 $h\left(X\right)\geq\sqrt{X+1}-1>\left(m+2\right)-1>m$．
+
+$h$ 在 $\left[-1,X\right]$ 上连续，$h\left(-1\right)-m<0<h\left(X\right)-m$，由零点存在定理，方程在 $\left(-1,X\right)$ 内有解；$m=-2$ 时 $x=-1$ 是解．
+
+所以 $h$ 的值域为 $\left[-2,+\infty\right)$．
+
+\result{故所求范围为 $\left[-2,+\infty\right)$．}
+
+\centerfigure{\FigSqrtExp}{方程有解当且仅当直线 $y=m$ 与曲线 $y=h\left(x\right)$ 有公共点}
+\end{solution}
+
+\begin{remark}
+$h$ 严格递增只给出最小值；值域中的每个值都能取到，由 $h$ 无上界及零点存在定理保证．
+\end{remark}
+
+\section{综合运用}
+
+\importance{3}
+% 题源ID：L05-MMS2-E13；类别：规范化整理；精确路径：素材/2021二模/072-2021松江二模.pdf；题号：T18（2）；范围：原题 f(x)=2^x+a·2^{-x}（a∈R）设两问；删去第（1）问（讨论奇偶性），题干直接写 f(x)=2^x+2^{-x}（原第（2）问中偶函数对应的 a=1），原第（2）问为唯一一问，条件与设问不变．
+\begin{example}[2021松江二模·T18（2）][70mm]
+已知函数 $f\left(x\right)=2^x+2^{-x}$．若方程 $f\left(2x\right)-k\cdot f\left(x\right)=3$ 在 $x\in\left[0,1\right]$ 上有实根，求实数 $k$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $f\left(2x\right)=4^x+4^{-x}$ 与 $f\left(x\right)=2^x+2^{-x}$ 同时出现，$x$ 限于 $\left[0,1\right]$，求 $k$ 使方程有实根．
+\xtry 令 $t=2^x\in\left[1,2\right]$，方程化为 $t^4-kt^3-3t^2-kt+1=0$．
+\xstuck 含参的四次方程，根的分布无从讨论．
+\xturn 四次式的系数左右对称，两边除以 $t^2$ 后只含 $t+\frac1t$；即整体换元 $u=2^x+2^{-x}$，$f\left(2x\right)=u^2-2$．
+\xpath \map{方程有实根\from{}$k=u-\frac5u$ 在 $u\in\left[2,\frac52\right]$ 上有解\from$k$ 属于 $u-\frac5u$ 的值域 $\left[-\frac12,\frac12\right]$}
+\xcheck $u$ 的范围须逐层求出：$t\in\left[1,2\right]$，$u=t+\frac1t$ 在 $\left[1,2\right]$ 上严格增，$u\in\left[2,\frac52\right]$；用二次方程根的分布也可，但须按区间内根的个数分类．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+令 $t=2^x$，由指数函数的单调性，$x\in\left[0,1\right]$ 时 $t\in\left[1,2\right]$．
+
+再令 $u=t+\dfrac1t$．
+
+任取 $1\leq t_1<t_2\leq2$，$\left(t_2+\dfrac1{t_2}\right)-\left(t_1+\dfrac1{t_1}\right)=\left(t_2-t_1\right)\left(1-\dfrac1{t_1t_2}\right)>0$，故 $u$ 关于 $t$ 严格递增，$u\in\left[2,\dfrac52\right]$．
+
+又 $f\left(2x\right)=4^x+4^{-x}=u^2-2$，原方程化为 $u^2-2-ku=3$．
+
+由 $u\geq2>0$，等价于
+$$
+k=u-\frac5u .
+$$
+
+由一次函数与反比例函数的单调性，函数 $y=u-\dfrac5u$ 在 $\left(0,+\infty\right)$ 上严格递增，在 $\left[2,\dfrac52\right]$ 上的值域为 $\left[-\dfrac12,\dfrac12\right]$．
+
+$x$ 取遍 $\left[0,1\right]$ 时 $u$ 取遍 $\left[2,\dfrac52\right]$．
+
+\result{所以由\mbox{结论~\ref{c5b:root}（2）}，$k$ 的取值范围是 $\left[-\dfrac12,\dfrac12\right]$．}
+\end{solution}
+
+\begin{remark}
+两次换元后须分别写出 $t$ 与 $u$ 的范围；$u$ 关于 $x$ 的取值范围由 $t$ 的范围与 $u=t+\dfrac1t$ 的单调性逐层确定．
+\end{remark}

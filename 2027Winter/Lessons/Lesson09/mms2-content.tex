@@ -1,0 +1,971 @@
+% 第九课 新定义与创新题（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms2.md，验算见 checks/verify_mms2.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 题干之后的【方法】（approach）只在教师版显示。
+
+\maketitle
+
+\section{新定义集合与运算}
+
+\term{新定义题}在题干中给出新的对象、运算或关系，要求依据定义作判断、计算或证明．
+
+\begin{conclusion}[阅读新定义的步骤]\label{c9b:read}
+\begin{points}
+\item 写出定义的数学表达：被定义的对象及其范围，定义的条件与结论，“任意”“存在”等\term{量词}及其次序；定义含“或”“且”时，分别写出各个分支．
+\item 检验理解：用题中给出的例子，或自造的简单例子（常数、一次函数、等差数列、特殊点），逐条对照定义．
+\item 化为已知：将定义中的条件改写为已知的概念或方法，如方程有解、不等式恒成立、函数的单调性与最值、数列的通项与前 $n$ 项和、坐标与向量的运算．
+\item 否定某个对象满足定义，找出一个不成立的条件并给出具体反例，反例常取在 $0$、负数或运算结果越出集合处；证明“对任意……都存在……”，须对一般的对象写出所存在的对象．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[运算与关系]\label{c9b:op}
+\begin{points}
+\item 集合 $G$ 关于运算 $*$ \term{封闭}，即对任意 $a,b\in G$，$a*b\in G$；方程 $x*a=b$ 在 $G$ 中有解，即存在 $x\in G$，使 $x*a=b$．
+\item 写出复数的实部与虚部，可将涉及共轭或实数的条件改写为实数之间的关系．
+\item 对新定义的运算，交换次序或改变括号后，须按定义分别计算，再判断所得等式对哪些对象成立．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c9b:op}（3）}：设 $\vec c=\left(x_3,y_3\right)$，则
+$$
+\vec a\otimes\vec c+\vec b\otimes\vec c=\left(x_1x_3-y_1y_3\right)+\left(x_2x_3-y_2y_3\right)=\left(x_1+x_2\right)x_3-\left(y_1+y_2\right)y_3=\left(\vec a+\vec b\right)\otimes\vec c .
+$$
+交换 $\vec a$、$\vec b$，$x_1x_2-y_1y_2$ 不变，故 $\vec a\otimes\vec b=\vec b\otimes\vec a$．
+
+数量积 $\vec a\cdot\vec b=x_1x_2+y_1y_2$ 具有同样的两条性质．
+\end{derivation}
+
+\begin{explanation}
+题干的示例往往同时示范“满足”与“不满足”，否定其余对象时可仿照示例的反例：例~\ref{e9b:group} 中 $\R$ 关于乘法不构成群的理由是 $0\times y=1$ 无解，①②的反例 $x+2=1$、$0\times y=1$ 都是这一类．
+
+定义有多条性质时，先检验最易失效的一条（例~\ref{e9b:group}③：数量积是实数，不是向量，封闭性不成立）；只有各条性质都成立的对象才须逐条证明．
+
+运算满足交换律与分配律时（例~\ref{e9b:otimes}），先合并再代入坐标：$\overrightarrow{OA_1}\otimes\overrightarrow{OA_2}+\overrightarrow{OA_2}\otimes\overrightarrow{OA_3}=\left(\overrightarrow{OA_1}+\overrightarrow{OA_3}\right)\otimes\overrightarrow{OA_2}$，三个动点减为一个．
+\end{explanation}
+
+\begin{attention}
+定义含“或”时，满足一个分支即符合定义；否定须说明每个分支都不成立（例~\ref{e9b:companion} 的前提与结论各有两个分支）．
+
+反例中的元素须属于所给的集合：$0\in\N$，$0\in\Q$；例~\ref{e9b:group}② 的反例 $0\times y=1$ 依赖 $0\in\Q$．
+\end{attention}
+
+\importance{3}
+% 题源ID：L09-MMS2-E01；类别：规范化整理；精确路径：2027Winter/references/2026上海高考（回忆版）.pdf（第1页；回忆版，网址 https://gaokao-math.pages.dev/普通高考/2026/2026上海.pdf，已渲染页面逐字核对）；题号：T15；范围：“如果满足……那么就称 z 与 ω 伴随。如果……”改述为“若……，则称 z 与 ω 伴随．若……”；选项不变；回忆版未附答案，答案 C 经独立求解与验算．
+\begin{example}[2026上海高考（回忆版）·T15][40mm]\label{e9b:companion}
+对于任意两个复数 $z$、$\omega$，若满足“$z-\omega\in\R$”或“$z-\bar\omega\in\R$”，则称 $z$ 与 $\omega$ 伴随．若 $z$ 与 $\omega$ 伴随，则 $\omega-\mathrm i$ 与 $z+\mathrm i$ 伴随的充要条件是\choice{$\mathrm C$}
+\begin{choices}(4)
+\task $\operatorname{Re}z+\operatorname{Re}\omega=0$
+\task $\operatorname{Re}z-\operatorname{Re}\omega=0$
+\task $\operatorname{Im}z+\operatorname{Im}\omega=0$
+\task $\operatorname{Im}z-\operatorname{Im}\omega=0$
+\end{choices}
+\end{example}
+
+\begin{approach}
+记 $y_1=\operatorname{Im}z$，$y_2=\operatorname{Im}\omega$，伴随化为 $y_1=y_2$ 或 $y_1=-y_2$，$\omega-\mathrm i$ 与 $z+\mathrm i$ 伴随化为 $y_2-y_1=2$ 或 $y_1+y_2=0$；按前提的两个分支分类；取 $z=\omega=\mathrm i$ 否定 A、B、D 的充分性．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：“伴随”只要求两个差中有一个为实数，实部不受限制}{设 $z=x_1+y_1\mathrm i$，$\omega=x_2+y_2\mathrm i$，伴随化为虚部的关系 $y_1=y_2$ 或 $y_1=-y_2$；$\omega-\mathrm i$ 与 $z+\mathrm i$ 伴随化为 $y_2-y_1=2$ 或 $y_1+y_2=0$．}
+
+\map{\casesplit{前提的两个分支}{\when{$y_1=y_2$}{伴随 $\iff y_1+y_2=0$}\\\when{$y_1=-y_2$}{必伴随，且 $y_1+y_2=0$}}\so{}充要条件为 $\operatorname{Im}z+\operatorname{Im}\omega=0$}
+\end{thinkmap}
+
+\begin{solution}
+设 $z=x_1+y_1\mathrm i$，$\omega=x_2+y_2\mathrm i$（$x_1,x_2,y_1,y_2\in\R$），则
+$$
+z-\omega=\left(x_1-x_2\right)+\left(y_1-y_2\right)\mathrm i,\qquad z-\bar\omega=\left(x_1-x_2\right)+\left(y_1+y_2\right)\mathrm i ,
+$$
+由\mbox{结论~\ref{c9b:op}（2）}，
+$$
+z\text{ 与\ }\omega\text{ 伴随}\iff y_1=y_2\quad\text{或}\quad y_1=-y_2 .
+$$
+
+$\omega-\mathrm i$ 的虚部为 $y_2-1$，$z+\mathrm i$ 的虚部为 $y_1+1$．
+
+以这两个复数分别代替定义中的 $z$、$\omega$，得 $\omega-\mathrm i$ 与 $z+\mathrm i$ 伴随，当且仅当 $y_2-1=y_1+1$ 或 $y_2-1=-\left(y_1+1\right)$，即
+$$
+y_2-y_1=2\quad\text{或}\quad y_1+y_2=0 .
+$$
+
+在前提的两个分支下分类．
+\begin{branches}
+\item[$y_1=y_2$ 时：]$y_2-y_1=0\neq2$，$\omega-\mathrm i$ 与 $z+\mathrm i$ 伴随当且仅当 $y_1+y_2=0$．
+\item[$y_1=-y_2$ 时：]$y_1+y_2=0$，$\omega-\mathrm i$ 与 $z+\mathrm i$ 伴随．
+\end{branches}
+
+两种情形下，所求充要条件都是 $y_1+y_2=0$，即 $\operatorname{Im}z+\operatorname{Im}\omega=0$．
+
+检验其余选项：取 $z=\omega=\mathrm i$，$z$ 与 $\omega$ 伴随，且满足 A、B、D 中的等式；而 $\omega-\mathrm i=0$ 与 $z+\mathrm i=2\mathrm i$ 的虚部 $0$、$2$ 既不相等也不互为相反数，二者不伴随．
+
+故 A、B、D 都不是充分条件．\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+前提与结论各有两个分支，须逐一组合讨论；只考虑分支“$z-\omega\in\R$”会误选 D．
+
+伴随的几何意义：复平面内 $z$、$\omega$ 对应的点到实轴的距离相等．
+\end{remark}
+
+\importance{3}
+% 题源ID：L09-MMS2-E02；类别：规范化整理；精确路径：素材/2024二模/06-2024静安二模.pdf（第2页，答案第5页）；题号：T16；范围：定义的三条性质改用列表排版，删去运算符号后的“（+）”“（×）”说明；“以下关于‘群’的真命题有（ ）个”改述为“其中真命题的个数为（ ）”；四个命题与选项不变，答案与原卷答案 B 一致．
+\begin{example}[2024静安二模·T16][40mm]\label{e9b:group}
+如果一个非空集合 $G$ 上定义了一个运算 $*$，满足如下性质，则称 $G$ 关于运算 $*$ 构成一个群：
+\begin{points}
+\item 封闭性，即对于任意的 $a,b\in G$，有 $a*b\in G$；
+\item 结合律，即对于任意的 $a,b,c\in G$，有 $\left(a*b\right)*c=a*\left(b*c\right)$；
+\item 对于任意的 $a,b\in G$，方程 $x*a=b$ 与 $a*y=b$ 在 $G$ 中都有解．
+\end{points}
+例如，整数集 $\Z$ 关于整数的加法构成群，因为任意两个整数的和还是整数，且满足加法结合律，对于任意的 $a,b\in\Z$，方程 $x+a=b$ 与 $a+y=b$ 都有整数解；而实数集 $\R$ 关于实数的乘法不构成群，因为方程 $0\times y=1$ 没有实数解．下列关于“群”的命题：
+\begin{statements}
+\item 自然数集 $\N$ 关于自然数的加法构成群；
+\item 有理数集 $\Q$ 关于有理数的乘法构成群；
+\item 平面向量集关于向量的数量积构成群；
+\item 复数集 $\C$ 关于复数的加法构成群．
+\end{statements}
+其中真命题的个数为\choice{$\mathrm B$}
+\begin{choices}(4)
+\task $0$
+\task $1$
+\task $2$
+\task $3$
+\end{choices}
+\end{example}
+
+\begin{approach}
+①②仿照题干的 $0\times y=1$ 找无解的方程（$x+2=1$，$0\times y=1$）；③数量积不是向量，封闭性不成立；④三条性质须全部验证．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 四个命题都是判断某个集合关于某个运算是否构成群，定义有三条性质；题干给出了一正一反两个示例．
+\xtry 对每个命题逐条证明三条性质．
+\xstuck 多数命题不成立，逐条证明做了无用功；且“不成立”须举出反例，不能由证明失败得出．
+\xturn 先检验最容易不成立的一条：封闭性看运算结果是否仍在集合中，可解性仿照题干的 $0\times y=1$ 找无解的方程；对其余命题再完整验证．
+\xpath \map{①：$x+2=1$ 无自然数解；②：$0\times y=1$ 无解；③：数量积不是向量\so{}只有④为真}
+\xcheck ④须三条性质都验证：两个复数的和仍为复数，加法满足结合律，$x=y=b-a$ 是方程的解．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+题干中的两个例子分别示范了“三条性质都成立”与“有一条性质不成立”．
+
+对每个命题逐条检验三条性质．
+\begin{statements}
+\item 取 $a=2$，$b=1$，方程 $x+2=1$ 的解为 $x=-1\notin\N$，性质（3）不成立，①为假命题．
+\item 取 $a=0$，$b=1$，方程 $0\times y=1$ 在 $\Q$ 中无解，性质（3）不成立，②为假命题．
+\item 两个平面向量的数量积是实数，不是平面向量，性质（1）不成立，③为假命题．
+\item 两个复数的和是复数，性质（1）成立；复数的加法满足结合律，性质（2）成立；对任意 $a,b\in\C$，$x=y=b-a\in\C$ 满足 $x+a=b$ 与 $a+y=b$，性质（3）成立．④为真命题．
+\end{statements}
+
+\result{真命题只有④，故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+去掉 $0$ 后，非零有理数集关于乘法构成群：非零有理数的积与倒数仍是非零有理数．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E03；类别：规范化整理；精确路径：素材/2025二模/11-2025松江二模.pdf（第1页，答案第5页）；题号：T11；范围：原卷 PDF 中新运算的符号字形缺失，记作“$\otimes$”；向量记号统一为 $\vec a$、$\overrightarrow{OA_1}$；其余不变，答案与原卷答案 $[0,16]$ 一致．
+\begin{example}[2025松江二模·T11][40mm]\label{e9b:otimes}
+设向量 $\vec a=\left(x_1,y_1\right)$，$\vec b=\left(x_2,y_2\right)$，记 $\vec a\otimes\vec b=x_1x_2-y_1y_2$．若点 $A_1$、$A_2$、$A_3$ 为圆 $C\colon x^2+y^2+4x-2y=0$ 上任意三点，且满足 $A_1A_2\perp A_2A_3$，则 $\left\lvert\overrightarrow{OA_1}\otimes\overrightarrow{OA_2}+\overrightarrow{OA_2}\otimes\overrightarrow{OA_3}\right\rvert$ 的取值范围是\blank{$\left[0,16\right]$}．
+\end{example}
+
+\begin{approach}
+由分配律合并为 $\left(\overrightarrow{OA_1}+\overrightarrow{OA_3}\right)\otimes\overrightarrow{OA_2}$；直角所对的弦 $A_1A_3$ 为直径，和向量为 $2\overrightarrow{OM}$；所求式化为 $2\left\lvert2x+y\right\rvert$，由直线 $2x+y=u$ 与圆有公共点求 $u$ 的范围．
+\end{approach}
+
+\begin{thinkmap}
+\map{\goal{目标：所求式的取值范围}\from\paths{\ok{由分配律合并}\so$\left(\overrightarrow{OA_1}+\overrightarrow{OA_3}\right)\otimes\overrightarrow{OA_2}$（\mbox{结论~\ref{c9b:op}（3）}）\\\no{设三点坐标逐项计算}{三个动点，变量过多}}}
+
+\map{\goal{化简 $\overrightarrow{OA_1}+\overrightarrow{OA_3}$}\from\paths{\ok{$A_1A_3$ 为直径}\so$2\overrightarrow{OM}=\left(-4,2\right)$\\\no{由垂直列数量积方程}{一个方程不能确定 $A_1$、$A_3$}}}
+
+\map{\goal{$u=2x+y$ 在圆上的范围（所求式 $=2\left\lvert u\right\rvert$）}\from\paths{\ok{直线与圆有公共点}\so$\frac{\left\lvert u+3\right\rvert}{\sqrt5}\leq\sqrt5$\\\ok{圆的参数方程与辅助角公式}（点评）}}
+\end{thinkmap}
+
+\begin{solution}
+圆 $C$ 的方程化为 $\left(x+2\right)^2+\left(y-1\right)^2=5$，圆心为 $M\left(-2,1\right)$，半径为 $\sqrt5$．
+
+由\mbox{结论~\ref{c9b:op}（3）}，
+$$
+\overrightarrow{OA_1}\otimes\overrightarrow{OA_2}+\overrightarrow{OA_2}\otimes\overrightarrow{OA_3}=\overrightarrow{OA_1}\otimes\overrightarrow{OA_2}+\overrightarrow{OA_3}\otimes\overrightarrow{OA_2}=\left(\overrightarrow{OA_1}+\overrightarrow{OA_3}\right)\otimes\overrightarrow{OA_2} .
+$$
+
+$A_1$、$A_2$、$A_3$ 在圆 $C$ 上，且 $\angle A_1A_2A_3=90^\circ$，由圆周角定理，$A_1A_3$ 是圆 $C$ 的直径，$M$ 是 $A_1A_3$ 的中点，$\overrightarrow{OA_1}+\overrightarrow{OA_3}=2\overrightarrow{OM}=\left(-4,2\right)$．
+
+设 $A_2\left(x,y\right)$，则所求式等于 $\left\lvert-4x-2y\right\rvert=2\left\lvert2x+y\right\rvert$．
+
+反之，对圆 $C$ 上任意一点 $A_2$，取不过 $A_2$ 的直径 $A_1A_3$，则 $A_1A_2\perp A_2A_3$，故 $A_2$ 取遍圆 $C$ 上的点．
+
+\centerfigure{\FigBCircleDiam}{$\overrightarrow{OA_1}+\overrightarrow{OA_3}=2\overrightarrow{OM}$；$2x+y$ 在切点 $A_2\left(0,2\right)$、$T\left(-4,0\right)$ 处取最大值 $2$ 与最小值 $-8$}
+
+记 $u=2x+y$，求 $u$ 在圆 $C$ 上的取值范围．
+
+直线 $2x+y=u$ 与圆 $C$ 有公共点，当且仅当圆心到直线的距离不大于半径：
+$$
+\frac{\left\lvert2\times\left(-2\right)+1-u\right\rvert}{\sqrt5}\leq\sqrt5 ,
+$$
+即 $\left\lvert u+3\right\rvert\leq5$，$-8\leq u\leq2$．
+
+\result{所以 $2\left\lvert u\right\rvert$ 的取值范围是 $\left[0,16\right]$：$u=-8$ 时取最大值 $16$，$u=0$（如 $A_2$ 为原点 $O$）时取最小值 $0$．}
+\end{solution}
+
+\begin{remark}
+$u$ 的范围也可由圆的参数方程与辅助角公式求得．
+
+$u$ 的范围 $\left[-8,2\right]$ 含 $0$，$\left\lvert u\right\rvert$ 的最小值为 $0$，只比较两端点的值会误得 $\left[4,16\right]$．
+\end{remark}
+
+\section{新定义函数}
+
+新定义函数题以函数的性质作为定义的内容．定义中“对任意 $x\in I$”的条件化为\term{恒成立问题}，“存在”的条件化为\term{有解问题}．
+
+\begin{conclusion}[新定义函数的转化]\label{c9b:func}
+\begin{points}
+\item “对任意 $x\in I$，$f\left(x\right)\leq g\left(x\right)$”即 $g\left(x\right)-f\left(x\right)\geq0$ 在 $I$ 上恒成立．分离参数为 $m\leq h\left(x\right)$ 后，$m$ 不大于 $h\left(x\right)$ 在 $I$ 上的最小值；最小值取不到时，$m$ 不大于 $h\left(x\right)$ 的值域的下端点（秋季第一课结论《恒成立与存在性的最值转化》）．
+\item 定义对任意两个自变量 $x_1$、$x_2$ 提出要求时，先由特殊的 $x_1$、$x_2$ 得到参数的必要条件，再验证充分性，见秋季第十六课结论《必要性探路》．
+\item 一条曲线是某个函数的图像，当且仅当每条竖直直线与它至多有一个公共点．
+\item 设 $\varphi\left(x\right)$ 在区间 $I$ 上可导，且 $\varphi'\left(x\right)$ 连续．若 $\varphi'\left(x\right)\leq0$（或 $\varphi'\left(x\right)\geq0$），且使等号成立的点只有有限个，则 $\varphi\left(x\right)$ 在 $I$ 上严格单调，取每个值至多一次；若 $\varphi'\left(x\right)$ 在 $I$ 上既有正值又有负值，则存在两个不同的自变量使 $\varphi\left(x\right)$ 的值相等．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c9b:func}（3）}：曲线是函数的图像，当且仅当每一条与 $y$ 轴平行的直线与它至多有一个公共点．
+
+将一条竖直直线顺时针转回 $\theta$，它与原图像的公共点数保持不变．当 $\theta=\dfrac\pi4$ 时，转回的直线倾斜角为 $\dfrac\pi4$，方程为 $y=x+b$．因此旋转后的曲线为函数图像，当且仅当对每个实数 $b$，方程 $f\left(x\right)-x=b$ 至多有一个解．
+
+\mbox{结论~\ref{c9b:func}（4）}后半部分：设 $\varphi'\left(p\right)>0>\varphi'\left(q\right)$，$p<q$（$p>q$ 时以最小值代替最大值）．
+
+由最值定理，$\varphi\left(x\right)$ 在 $\left[p,q\right]$ 上的最大值在某点 $r$ 处取到，由 $\varphi'\left(p\right)>0$ 与 $\varphi'\left(q\right)<0$，$\varphi\left(r\right)>\varphi\left(p\right)$，$\varphi\left(r\right)>\varphi\left(q\right)$，$p<r<q$．
+
+取 $v$ 介于 $\varphi\left(r\right)$ 与 $\max\left\{\varphi\left(p\right),\varphi\left(q\right)\right\}$ 之间，由零点存在定理，$\varphi\left(x\right)-v$ 在 $\left(p,r\right)$ 与 $\left(r,q\right)$ 内各有一个零点．
+\end{derivation}
+
+\begin{explanation}
+图像旋转后仍为函数的图像（例~\ref{e9b:rfunc}），由\mbox{结论~\ref{c9b:func}（3）}化为 $F\left(x\right)=f\left(x\right)-x$ 取每个值至多一次，不写旋转后曲线的方程；$F\left(x\right)$ 在区间上可导时，再由\mbox{结论~\ref{c9b:func}（4）}化为 $F'\left(x\right)$ 不变号，按参数分类．
+
+定义对两个自变量提出要求且函数分段时（例~\ref{e9b:propP}），特殊值须使各段都参与比较：先取分段点（$x_1=0$），得到各段在分段点附近的符号条件；再取关于分段点对称的两点（$x_1=\pm s$，$x_2=\mp t$），比较两段的增长速度．
+\end{explanation}
+
+\begin{attention}
+导数不变号推出严格单调，只对区间成立：例~\ref{e9b:rfunc}① 中 $m<2$ 时 $F'\left(x\right)=m-2-\dfrac1{x^2}<0$ 在定义域上恒成立，但 $F\left(x\right)$ 在 $\left(-\infty,0\right)$ 与 $\left(0,+\infty\right)$ 上的值域都是 $\R$，每个值取两次；定义域不是区间时，须比较各段的值域．
+
+定义中的不等号是否严格，决定参数范围的端点能否取到；最小值点须属于给定的区间（例~\ref{e9b:iperm}：$x=\dfrac12\in\left(0,+\infty\right)$）．
+
+定义比较的对象是 $x$ 还是 $\left\lvert x\right\rvert$，须按原文写出：例~\ref{e9b:propP} 若误读为“$x_1<x_2$ 时 $f\left(x_1\right)<f\left(x_2\right)$”，性质 $P$ 即为增函数，$\mathrm e^x$ 便具有性质 $P$．
+\end{attention}
+
+\importance{2}
+% 题源ID：L09-MMS2-E04；类别：规范化整理；精确路径：素材/2025一模/16-2025普陀一模.pdf（第2页，答案第6页）；题号：T16；范围：“对于命题”改述为“现有两个命题”；选项中两个结论之间补逗号；命题与选项不变，答案与原卷答案 B 一致．
+\begin{example}[2025普陀一模·T16][45mm]\label{e9b:rfunc}
+在平面直角坐标系中，将函数 $y=f\left(x\right)$ 的图像绕坐标原点 $O$ 逆时针旋转 $\dfrac\pi4$ 后，所得曲线仍然是某个函数的图像，则称函数 $y=f\left(x\right)$ 为“$R$ 函数”．现有两个命题：
+\begin{statements}
+\item 设 $m\in\R$，若函数 $g\left(x\right)=\left(m-1\right)x+\dfrac1x$ 为“$R$ 函数”，则 $m>1$；
+\item 设 $k\in\R$，若函数 $h\left(x\right)=\dfrac{k\left(x+1\right)}{\mathrm e^x}$ 为“$R$ 函数”，则满足条件的 $k$ 的整数值至少有 $4$ 个．
+\end{statements}
+则下列结论中正确的是\choice{$\mathrm B$}
+\begin{choices}(4)
+\task ①为真，②为真
+\task ①为真，②为假
+\task ①为假，②为真
+\task ①为假，②为假
+\end{choices}
+\end{example}
+
+\begin{approach}
+由\mbox{结论~\ref{c9b:func}（3）}化为 $F\left(x\right)=f\left(x\right)-x$ 取每个值至多一次；①的定义域不是区间，按 $m-2$ 的符号逐一检验；②中 $F'\left(x\right)=-kx\mathrm e^{-x}-1$，由 $x\mathrm e^{-x}\leq\dfrac1{\mathrm e}$ 确定 $F'\left(x\right)$ 不变号的 $k$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 旋转 $\frac\pi4$ 后仍为函数的图像，由\mbox{结论~\ref{c9b:func}（3）}，等价于 $F\left(x\right)=f\left(x\right)-x$ 取每个值至多一次；两个命题都含参数．
+\xtry 写出旋转后曲线的方程，判断每个横坐标是否只对应一个纵坐标．
+\xstuck 旋转后的方程中 $x$、$y$ 交织，含 $\frac1x$、$\mathrm e^x$，无法化简．
+\xturn 改用等价条件：$F\left(x\right)$ 取每个值至多一次；在区间上可导时化为 $F'\left(x\right)$ 不变号（\mbox{结论~\ref{c9b:func}（4）}），再按参数分类．
+\xpath \map{②\casesplit{$k$ 与 $-\mathrm e$、$0$ 的大小}{\when{$-\mathrm e\leq k\leq0$}{$F'\left(x\right)\leq0$，是“$R$ 函数”}\\\when{$k<-\mathrm e$ 或 $k>0$}{$F'\left(x\right)$ 变号，不是}}\so{}整数 $k$ 只有 $3$ 个}
+\xcheck ①中 $F\left(x\right)=\left(m-2\right)x+\frac1x$ 的定义域不是区间，须按 $m-2$ 的符号逐一检验，得 $m=2$．
+\end{explore}
+\end{thinkmap}
+
+\begin{analysis}
+检验理解：$f\left(x\right)=0$ 的图像为 $x$ 轴，旋转后为直线 $y=x$，是函数的图像；此时 $F\left(x\right)=-x$ 取每个值一次．
+\end{analysis}
+
+\begin{solution}
+①：$F\left(x\right)=g\left(x\right)-x=\left(m-2\right)x+\dfrac1x$（$x\neq0$），记 $p=m-2$．
+
+\begin{branches}
+\item[$p=0$ 时：]$F\left(x\right)=\dfrac1x$ 取每个值至多一次，$g\left(x\right)$ 是“$R$ 函数”．
+\item[$p>0$ 时：]取 $x_1=\dfrac1{2\sqrt p}$，$x_2=\dfrac2{\sqrt p}$，则 $x_1\neq x_2$，$F\left(x_1\right)=F\left(x_2\right)=\dfrac{5\sqrt p}2$，$g\left(x\right)$ 不是“$R$ 函数”．
+\item[$p<0$ 时：]$F\left(x\right)$ 在 $\left(-\infty,0\right)$ 上连续，$x\to-\infty$ 时 $F\left(x\right)\to+\infty$，$x\to0^-$ 时 $F\left(x\right)\to-\infty$，由零点存在定理，存在 $x_0<0$ 使 $F\left(x_0\right)=p+1=F\left(1\right)$，$g\left(x\right)$ 不是“$R$ 函数”．
+\end{branches}
+
+\figurepair{\FigBRtwo}{$m=2$：直线 $y=x+b$ 与图像至多一个公共点}{\FigBRthree}{$m=3$：直线 $y=x+\tfrac52$ 与图像有两个公共点}
+
+所以 $g\left(x\right)$ 为“$R$ 函数”当且仅当 $m=2$，此时 $m>1$，①为真命题．
+
+②：$F\left(x\right)=h\left(x\right)-x=k\left(x+1\right)\mathrm e^{-x}-x$，$F'\left(x\right)=-kx\mathrm e^{-x}-1$．
+
+记 $\psi\left(x\right)=x\mathrm e^{-x}$，$\psi'\left(x\right)=\left(1-x\right)\mathrm e^{-x}$，$\psi\left(x\right)$ 在 $\left(-\infty,1\right]$ 上严格增，在 $\left[1,+\infty\right)$ 上严格减，最大值为 $\psi\left(1\right)=\dfrac1{\mathrm e}$．
+
+按 $k$ 分类．
+\begin{branches}
+\item[$k=0$ 时：]$F'\left(x\right)=-1<0$，$F\left(x\right)$ 严格减．
+\item[$-\mathrm e\leq k<0$ 时：]$F'\left(x\right)=\left\lvert k\right\rvert\psi\left(x\right)-1\leq\dfrac{\left\lvert k\right\rvert}{\mathrm e}-1\leq0$，等号至多在 $x=1$ 处成立，由\mbox{结论~\ref{c9b:func}（4）}，$F\left(x\right)$ 严格减．
+\item[$k<-\mathrm e$ 时：]$F'\left(0\right)=-1<0$，$F'\left(1\right)=\dfrac{\left\lvert k\right\rvert}{\mathrm e}-1>0$，由\mbox{结论~\ref{c9b:func}（4）}，$h\left(x\right)$ 不是“$R$ 函数”．
+\item[$k>0$ 时：]$F'\left(0\right)=-1<0$，$F'\left(-\dfrac1k\right)=\mathrm e^{\frac1k}-1>0$，由\mbox{结论~\ref{c9b:func}（4）}，$h\left(x\right)$ 不是“$R$ 函数”．
+\end{branches}
+
+所以 $h\left(x\right)$ 为“$R$ 函数”当且仅当 $-\mathrm e\leq k\leq0$，整数 $k$ 只有 $-2,-1,0$，共 $3$ 个，②为假命题．\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+②中 $k=-\mathrm e$ 时 $F'\left(1\right)=0$，但 $F\left(x\right)$ 仍严格减，$k=-\mathrm e$ 属于所求范围．
+\end{remark}
+
+\importance{3}
+% 题源ID：L09-MMS2-E05；类别：规范化整理；精确路径：2027Winter/references/2026上海高考（回忆版）.pdf（第3页；回忆版，网址 https://gaokao-math.pages.dev/普通高考/2026/2026上海.pdf，以 250 dpi 渲染页面逐字核对定义式）；题号：T21（1）（2）；范围：取原第（1）（2）问，删去第（3）问；定义式与回忆版页面一致（“对于任意 $x\in I$，都有 $f_1(x)\leq f_i(x)$ 且 $f_1(x)+f_2(x)\leq f_i(x)+f_j(x)$”），仅改述为“若对任意……都有……，则称……”；回忆版未附答案，答案经独立求解与验算；定义式待官方原卷复核．
+\begin{example}[2026上海高考（回忆版）·T21（1）（2）][85mm]\label{e9b:iperm}
+已知 $\left(i,j,k\right)$ 是 $1,2,3$ 的一个排列．对函数 $f_1\left(x\right)$、$f_2\left(x\right)$、$f_3\left(x\right)$，若对于任意 $x\in I$，都有 $f_1\left(x\right)\leq f_i\left(x\right)$ 且 $f_1\left(x\right)+f_2\left(x\right)\leq f_i\left(x\right)+f_j\left(x\right)$，则称 $\left(i,j,k\right)$ 是关于 $f_1\left(x\right)$、$f_2\left(x\right)$、$f_3\left(x\right)$ 的一个 $I$ 排列．关于 $f_1\left(x\right)$、$f_2\left(x\right)$、$f_3\left(x\right)$ 的 $I$ 排列的总数记为 $n_I$．
+\begin{parts}
+\item 已知 $I=\left[3,+\infty\right)$，$f_1\left(x\right)=x$，$f_2\left(x\right)=0$，$f_3\left(x\right)=x^2+1$，判断 $\left(3,1,2\right)$ 是否为关于 $f_1\left(x\right)$、$f_2\left(x\right)$、$f_3\left(x\right)$ 的 $I$ 排列；
+\item 已知 $I=\left(0,+\infty\right)$，$f_1\left(x\right)=x-1$，$f_2\left(x\right)=x+m$，$f_3\left(x\right)=x^2$，若 $n_I=6$，求实数 $m$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{approach}
+列表写出六个排列的条件，合并为 $f_1\leq f_2$、$f_1\leq f_3$、$f_2\leq f_3$ 在 $I$ 上恒成立；$m\leq x^2-x$（$x>0$）分离参数，最小值点 $x=\dfrac12$ 属于 $I$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）$n_I=6$ 即六个排列都是 $I$ 排列；每个排列的条件是两个不等式在 $I$ 上恒成立．
+\xtry 对每个排列分别求出 $m$ 的范围，再取交集．
+\xstuck 六个排列共十二个不等式，多有重复，逐个求解繁且易漏．
+\xturn 先列表写出六个排列的条件，合并后只剩三个：$f_1\leq f_2$、$f_1\leq f_3$、$f_2\leq f_3$ 在 $I$ 上恒成立．
+\xpath \map{\need{$x-1\leq x+m\iff m\geq-1$\\$x^2-x+1\geq0$ 恒成立\\$m\leq x^2-x$\from{}分离参数，$m\leq-\frac14$}}
+\xcheck 最小值 $-\frac14$ 在 $x=\frac12\in I$ 处取到，右端点可取；只要求 $x>0$，不用判别式．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+写出定义的数学表达：$\left(i,j,k\right)$ 是 $I$ 排列，当且仅当在 $I$ 上恒有 $f_1\left(x\right)\leq f_i\left(x\right)$ 且 $f_1\left(x\right)+f_2\left(x\right)\leq f_i\left(x\right)+f_j\left(x\right)$．
+\begin{parts}
+\item $\left(i,j,k\right)=\left(3,1,2\right)$ 时，条件为：对任意 $x\geq3$，$x\leq x^2+1$ 且 $x+0\leq\left(x^2+1\right)+x$．
+
+\result{由 $x^2+1-x=\left(x-\dfrac12\right)^2+\dfrac34>0$ 与 $x^2+1>0$，两个不等式对一切 $x\geq3$ 成立，$\left(3,1,2\right)$ 是 $I$ 排列．}
+\item 逐个写出六个排列的条件（各不等式均指在 $I$ 上恒成立）：
+\begin{datatable}{cccccc}
+$\left(1,2,3\right)$ & $\left(1,3,2\right)$ & $\left(2,1,3\right)$ & $\left(2,3,1\right)$ & $\left(3,1,2\right)$ & $\left(3,2,1\right)$\\
+\midrule
+恒成立 & $f_2\leq f_3$ & $f_1\leq f_2$ & $f_1\leq f_2$，$f_1\leq f_3$ & $f_1\leq f_3$，$f_2\leq f_3$ & $f_1\leq f_3$\\
+\end{datatable}
+
+所以 $n_I=6$ 当且仅当在 $I$ 上恒有 $f_1\left(x\right)\leq f_2\left(x\right)$、$f_1\left(x\right)\leq f_3\left(x\right)$、$f_2\left(x\right)\leq f_3\left(x\right)$．
+
+$x-1\leq x+m$ 对 $x>0$ 恒成立，当且仅当 $m\geq-1$．
+
+$x-1\leq x^2$ 即 $x^2-x+1\geq0$，对一切实数 $x$ 成立．
+
+$x+m\leq x^2$ 对 $x>0$ 恒成立，即 $m\leq x^2-x$ 对 $x>0$ 恒成立．
+
+$x^2-x=\left(x-\dfrac12\right)^2-\dfrac14$ 在 $\left(0,+\infty\right)$ 上的最小值为 $-\dfrac14$，在 $x=\dfrac12\in I$ 处取到，故 $m\leq-\dfrac14$．
+
+\centerfigure{\FigBIperm}{$m=-\tfrac14$：$f_2$ 的图像与 $f_3$ 的图像相切于 $\left(\tfrac12,\tfrac14\right)$，三者满足 $f_1\leq f_2\leq f_3$}
+
+\result{所以 $m$ 的取值范围是 $\left[-1,-\dfrac14\right]$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+六个排列的条件由三个不等式 $f_1\leq f_2$、$f_1\leq f_3$、$f_2\leq f_3$ 组合而成，$n_I$ 只可能取 $1,2,4,6$．
+
+定义中的不等号不严格，$m=-1$ 时 $f_1=f_2$，$m=-\dfrac14$ 时 $f_2\left(\dfrac12\right)=f_3\left(\dfrac12\right)$，两端都可取到．
+
+若 $I=\left(1,+\infty\right)$，$x^2-x$ 在 $I$ 上没有最小值，条件化为 $m\leq0$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L09-MMS2-E06；类别：规范化整理；精确路径：2027Winter/references/2026上海春考（回忆版）.pdf（第3页，所附答案第13—14页；回忆版，网址 https://gaokao-math.pages.dev/春季高考/2026/2026上海春季.pdf）；题号：T21（1）（2）；范围：取原第（1）（2）问，删去第（3）问；PDF 文本层丢失定义中的绝对值符号，据页面图核定为“$\lvert x_1\rvert<\lvert x_2\rvert$”；删去“定义性质 P：”；第（1）问补“并说明理由”，第（2）问“求所有满足条件的实数 a 和 b 的解”改述为“求实数 a、b 的值”；答案与所附答案一致．
+\begin{example}[2026上海春考（回忆版）·T21（1）（2）][85mm]\label{e9b:propP}
+设 $f\left(x\right)$ 是定义在 $\R$ 上的函数．若对任意 $x_1,x_2\in\R$，当 $\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$ 时，$f\left(x_1\right)<f\left(x_2\right)$，则称函数 $f\left(x\right)$ 具有“性质 $P$”．
+\begin{parts}
+\item 判断函数 $f\left(x\right)=\mathrm e^x$ 是否具有“性质 $P$”，并说明理由；
+\item 若分段函数 $f\left(x\right)=\begin{cases}ax,&x\leq0,\\x+b,&x>0\end{cases}$ 具有“性质 $P$”，求实数 $a$、$b$ 的值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）取两个负数举反例；（2）先取 $x_1=0$ 得 $b\geq0$，$a<0$，再取 $x_1=\pm s$，$x_2=\mp t$ 并令 $s\to t$（解法一）或对每种情形构造反例（解法二），得 $a=-1$，$b=0$；最后验证 $f\left(x\right)=\left\lvert x\right\rvert$．
+\end{approach}
+
+\begin{analysis}
+检验理解：$f\left(x\right)=x^2$、$f\left(x\right)=\left\lvert x\right\rvert$ 具有性质 $P$；具有性质 $P$ 的函数在 $\left[0,+\infty\right)$ 上严格增，在 $\left(-\infty,0\right]$ 上严格减．
+\end{analysis}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）性质 $P$：函数值随 $\left\lvert x\right\rvert$ 的增大而增大；分段函数含两个参数．
+\xtry 按 $x_1$、$x_2$ 的符号，对一切 $\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$ 列出不等式，求 $a$、$b$．
+\xstuck 四种符号组合、两个参数，不等式对无穷多对 $x_1$、$x_2$ 成立，无法直接求解．
+\xturn 先必要后充分：取特殊的 $x_1$、$x_2$ 得出必要条件，再验证所得函数．
+\xpath \map{取 $x_1=0$\so$b\geq0$，$a<0$；\ 取 $x_1=\pm s$，$x_2=\mp t$，令 $s\to t$\so$a=-1$，$b=0$}
+\xcheck 充分性：$f\left(x\right)=\left\lvert x\right\rvert$ 具有性质 $P$；解法二以反证法逐种情形构造反例．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 不具有．
+
+取 $x_1=-2$，$x_2=-3$，则 $\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$，而 $f\left(x_1\right)=\mathrm e^{-2}>\mathrm e^{-3}=f\left(x_2\right)$．
+
+\result{所以 $f\left(x\right)=\mathrm e^x$ 不具有性质 $P$．}
+\item 必要性．
+
+取 $x_1=0$，$x_2=t>0$，得 $0<t+b$ 对一切 $t>0$ 成立；若 $b<0$，取 $t=-b$ 得 $t+b=0$，矛盾，故 $b\geq0$．
+
+取 $x_1=0$，$x_2=-1$，得 $0<-a$，故 $a<0$．
+
+\method{解法一（特殊值与逼近）}设 $0<s<t$．
+
+取 $x_1=s$，$x_2=-t$，得 $s+b<-at$；取 $x_1=-s$，$x_2=t$，得 $-as<t+b$．
+
+两个不等式对一切 $s\in\left(0,t\right)$ 成立，令 $s\to t$，得 $t+b\leq-at$ 与 $-at\leq t+b$，于是对任意 $t>0$，$\left(a+1\right)t+b=0$．
+
+取 $t=1$ 与 $t=2$，得 $a+1+b=0$，$2\left(a+1\right)+b=0$，解得 $a=-1$，$b=0$．
+
+\method{解法二（反证法）}若 $b>0$，取 $x_2=\dfrac b{2a}<0$，$x_1=-\dfrac{x_2}2>0$，则 $\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$，而 $f\left(x_1\right)=x_1+b>b>\dfrac b2=f\left(x_2\right)$，矛盾．
+
+故 $b=0$．
+
+\begin{branches}
+\item[$-1<a<0$ 时：]取 $x_2=-1$，$x_1=\dfrac{1-a}2\in\left(-a,1\right)$，则 $\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$，而 $f\left(x_1\right)=x_1>-a=f\left(x_2\right)$，矛盾．
+\item[$a<-1$ 时：]取 $x_1=-1$，$x_2=\dfrac{1-a}2\in\left(1,-a\right)$，则 $\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$，而 $f\left(x_2\right)=x_2<-a=f\left(x_1\right)$，矛盾．
+\end{branches}
+故 $a=-1$．
+
+充分性．
+
+$a=-1$，$b=0$ 时，$f\left(x\right)=\left\lvert x\right\rvert$．
+
+当 $\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$ 时，$f\left(x_1\right)=\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert=f\left(x_2\right)$，$f\left(x\right)$ 具有性质 $P$．
+
+\result{所以 $a=-1$，$b=0$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一由严格不等式取极限得到非严格不等式；解法二对每种情形构造具体的反例，不用极限．
+
+两种解法得到的都是必要条件，须验证 $f\left(x\right)=\left\lvert x\right\rvert$ 满足定义．
+\end{remark}
+
+\section{新定义数列}
+
+新定义数列题以数列的项、前 $n$ 项和或相邻项的关系作为定义的内容，定义对哪些下标成立须按原文写出．
+
+\begin{conclusion}[新定义数列的转化]\label{c9b:seq}
+\begin{points}
+\item $a_1=S_1$，$a_n=S_n-S_{n-1}$（$n\geq2$）．$\left\{a_n\right\}$ 为等差数列，当且仅当 $S_n=An^2+Bn$（$A$、$B$ 为常数），亦即 $\dfrac{S_n}n=An+B$．
+\item 平面上三点 $\left(x_1,y_1\right)$、$\left(x_2,y_2\right)$、$\left(x_3,y_3\right)$ 共线，当且仅当 $\left(x_1-x_2\right)y_3+\left(x_2-x_3\right)y_1+\left(x_3-x_1\right)y_2=0$．
+\item 判断数 $c$ 是否为数列 $\left\{a_n\right\}$ 的项，即判断关于\term{下标}的方程 $a_m=c$ 是否有正整数解．等比数列 $a_n=a_1q^{n-1}$（$a_1\neq0$，$q>0$，$q\neq1$）中，$\dfrac{a_k^2}{a_l}=a_1q^{2k-l-1}$；对整数 $t$，$a_1q^t$ 是数列的项当且仅当 $t\geq0$，它是第 $t+1$ 项．
+\item 定义给出相邻两项的变化规则时，找出每一步按确定规律变化的量（如坐标之和的\term{奇偶性}），由它得到各项满足的必要条件．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c9b:seq}（1）}：等差数列的 $S_n=na_1+\dfrac{n\left(n-1\right)}2d=\dfrac d2n^2+\left(a_1-\dfrac d2\right)n$．
+
+反之，$S_n=An^2+Bn$ 时，$a_1=A+B$，$n\geq2$ 时 $a_n=S_n-S_{n-1}=2An+B-A$，$n=1$ 时也适合，$\left\{a_n\right\}$ 是公差为 $2A$ 的等差数列．
+
+\mbox{结论~\ref{c9b:seq}（2）}：三点共线当且仅当向量 $\left(x_2-x_1,y_2-y_1\right)$ 与 $\left(x_3-x_1,y_3-y_1\right)$ 平行，即
+$$
+\left(x_2-x_1\right)\left(y_3-y_1\right)-\left(x_3-x_1\right)\left(y_2-y_1\right)=0 ,
+$$
+展开后它与所给式子互为相反数．
+
+\mbox{结论~\ref{c9b:seq}（3）}：$\dfrac{a_k^2}{a_l}=\dfrac{a_1^2q^{2k-2}}{a_1q^{l-1}}=a_1q^{2k-l-1}$．
+
+$q>0$，$q\neq1$ 时指数函数 $y=q^x$ 严格单调，$a_1q^t=a_1q^{m-1}\iff t=m-1$，故 $a_1q^t$ 是数列的项当且仅当 $m=t+1$ 为正整数．
+\end{derivation}
+
+\begin{explanation}
+定义中含未知常数时，先由定义的对称性确定它：例~\ref{e9b:rotmean} 中交换 $i$、$j$，左边变号，故 $c=0$，条件化为三点共线．
+
+判断数是否为数列的项，化为关于下标的方程后检验解为正整数且满足题设对下标的限制（例~\ref{e9b:xy}：$n=2k-l$，$k>l\geq1$）；“对任意 $n$ 都存在 $k$、$l$”须写出 $k$、$l$ 关于 $n$ 的表达式．
+
+判断“不能”“不存在”时（例~\ref{e9b:klist}（2）），列举有限个序列不能说明，须找出对一切序列都成立的量，如坐标之和的奇偶性．
+
+由 $S_n$ 求 $a_n$ 后须检验 $n=1$：$S_n=2^n-1$ 时 $a_1=1$ 适合 $a_n=2^{n-1}$（例~\ref{e9b:xy}）；$T_n=\left(n-t\right)^2$（$t\in\N^*$）时 $b_1=\left(t-1\right)^2$ 不适合 $b_n=2n-2t-1$（例~\ref{e9b:square}），$\left\lvert b_n\right\rvert$ 的前 $n$ 项和须将 $b_1$ 单独计入．
+\end{explanation}
+
+\begin{attention}
+$0=0^2$ 是完全平方数：例~\ref{e9b:square} 中 $t=1$ 时 $U_1=0$，否认这一点会将①判为假而误选 C．
+\end{attention}
+
+\importance{3}
+% 题源ID：L09-MMS2-E07；类别：原题；精确路径：素材/2025一模/07-2025徐汇一模.pdf（第2页，答案第5页）；题号：T16；范围：保留原题与选项，仅统一符号和排版；答案与原卷答案 A 一致．
+\begin{example}[2025徐汇一模·T16][45mm]\label{e9b:rotmean}
+已知数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$，设 $t_n=\dfrac{S_n}n$（$n$ 为正整数）．若存在常数 $c$，使得对任意两两不相等的正整数 $i$、$j$、$k$，都有 $\left(i-j\right)t_k+\left(j-k\right)t_i+\left(k-i\right)t_j=c$，则称数列 $\left\{a_n\right\}$ 为“轮换均值数列”．现有两个命题：
+\begin{statements}
+\item 任意等差数列 $\left\{a_n\right\}$ 都是“轮换均值数列”；
+\item 存在公比不为 $1$ 的等比数列 $\left\{b_n\right\}$ 是“轮换均值数列”．
+\end{statements}
+则下列说法正确的是\choice{$\mathrm A$}
+\begin{choices}(2)
+\task ①是真命题，②是假命题
+\task ①是假命题，②是真命题
+\task ①、②都是真命题
+\task ①、②都是假命题
+\end{choices}
+\end{example}
+
+\begin{approach}
+交换 $i$、$j$ 得 $c=0$；②解法一：取 $\left(i,j,k\right)=\left(1,2,3\right)$ 得 $\left(q-1\right)^2=0$；解法二：由\mbox{结论~\ref{c9b:seq}（1）（2）}，条件即点 $\left(n,t_n\right)$ 共线，亦即 $\left\{a_n\right\}$ 为等差数列．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 定义中常数 $c$ 未知，且对任意两两不等的 $i$、$j$、$k$ 成立；①为全称命题，②为存在命题．
+\xtry 对①代入等差数列的 $t_n$ 计算，对②设出等比数列计算．
+\xstuck 常数 $c$ 不确定，②中“存在”还须对 $c$ 讨论．
+\xturn 交换 $i$、$j$，左边变号，故 $c=-c$，$c=0$；条件化为点 $\left(i,t_i\right)$、$\left(j,t_j\right)$、$\left(k,t_k\right)$ 共线．
+\xpath \map{$c=0$\so{}三点共线\so$t_n$ 为 $n$ 的一次式或常数\so$\left\{a_n\right\}$ 为等差数列}
+\xcheck ②：公比不为 $1$ 的等比数列不是等差数列，取 $\left(i,j,k\right)=\left(1,2,3\right)$ 得 $\left(q-1\right)^2=0$，矛盾．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+确定常数 $c$．
+
+交换 $i$、$j$，左边化为 $\left(j-i\right)t_k+\left(i-k\right)t_j+\left(k-j\right)t_i$，它是原式的相反数．
+
+两式都等于 $c$，故 $c=-c$，$c=0$．
+
+于是 $\left\{a_n\right\}$ 为“轮换均值数列”，当且仅当对任意两两不相等的正整数 $i$、$j$、$k$，$\left(i-j\right)t_k+\left(j-k\right)t_i+\left(k-i\right)t_j=0$．
+
+①：设 $\left\{a_n\right\}$ 的公差为 $d$，则 $t_n=a_1+\dfrac{\left(n-1\right)d}2$．
+
+记 $t_n=un+v$（$u=\dfrac d2$，$v=a_1-\dfrac d2$），则
+$$
+\left(i-j\right)t_k+\left(j-k\right)t_i+\left(k-i\right)t_j=u\left[\left(i-j\right)k+\left(j-k\right)i+\left(k-i\right)j\right]+v\left[\left(i-j\right)+\left(j-k\right)+\left(k-i\right)\right]=0 ,
+$$
+取 $c=0$ 即满足定义，①为真命题．
+
+②：设 $\left\{b_n\right\}$ 的首项为 $b_1$（$b_1\neq0$），公比为 $q$（$q\neq1$）．
+
+\method{解法一（特殊值法）}取特殊下标．
+
+取 $\left(i,j,k\right)=\left(1,2,3\right)$，得 $-t_3-t_1+2t_2=0$，即 $2t_2=t_1+t_3$．
+
+由 $t_1=b_1$，$t_2=\dfrac{b_1\left(1+q\right)}2$，$t_3=\dfrac{b_1\left(1+q+q^2\right)}3$，得
+$$
+b_1\left(1+q\right)=b_1+\frac{b_1\left(1+q+q^2\right)}3 ,
+$$
+两边除以 $b_1$ 并整理得 $q^2-2q+1=0$，$q=1$，矛盾．\result{②为假命题．}
+
+\method{解法二（三点共线）}由\mbox{结论~\ref{c9b:seq}（2）}，条件即对任意两两不相等的 $i$、$j$、$k$，点 $\left(i,t_i\right)$、$\left(j,t_j\right)$、$\left(k,t_k\right)$ 共线．
+
+取 $i=1$，$j=2$，每个点 $\left(k,t_k\right)$ 都在过 $\left(1,t_1\right)$、$\left(2,t_2\right)$ 的直线上，$t_n$ 是 $n$ 的一次函数或常数．
+
+由\mbox{结论~\ref{c9b:seq}（1）}，这等价于 $\left\{a_n\right\}$ 为等差数列．
+
+等比数列的前三项 $b_1$、$b_1q$、$b_1q^2$ 若成等差数列，则 $2b_1q=b_1+b_1q^2$，$\left(q-1\right)^2=0$，矛盾．\result{②为假命题．}
+
+\result{故选 $\mathrm A$．}
+\end{solution}
+
+\begin{remark}
+解法二说明“轮换均值数列”与等差数列是同一类数列，①②都由这一结论判断；解法一只用一组下标，适合判断命题为假．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E08；类别：规范化整理；精确路径：素材/2025二模/08-2025宝山二模.pdf（第2页，答案第5页）；题号：T16；范围：命题②“存在无穷多个‘完全平方数列’的等差数列”改述为“存在无穷多个等差数列是‘完全平方数列’”；其余不变，答案与原卷答案 A 一致．
+\begin{example}[2025宝山二模·T16][45mm]\label{e9b:square}
+若对任意正整数 $n$，数列 $\left\{a_n\right\}$ 的前 $n$ 项和 $S_n$ 都是完全平方数，则称数列 $\left\{a_n\right\}$ 为“完全平方数列”．有如下两个命题：
+\begin{statements}
+\item 若数列 $\left\{b_n\right\}$ 的前 $n$ 项和 $T_n=\left(n-t\right)^2$（$t\in\N^*$），则使得数列 $\left\{\left\lvert b_n\right\rvert\right\}$ 为“完全平方数列”的 $t$ 值有且仅有一个；
+\item 存在无穷多个等差数列是“完全平方数列”．
+\end{statements}
+则下列选项中正确的是\choice{$\mathrm A$}
+\begin{choices}(2)
+\task ①是真命题，②是真命题
+\task ①是真命题，②是假命题
+\task ①是假命题，②是真命题
+\task ①是假命题，②是假命题
+\end{choices}
+\end{example}
+
+\begin{approach}
+①$b_1=T_1$ 单独求出，$t\geq2$ 时 $U_2=t^2-2$ 介于 $\left(t-1\right)^2$ 与 $t^2$ 之间；②构造 $a_n=p^2\left(2n-1\right)$，$S_n=\left(pn\right)^2$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs ①是关于 $t$ 的唯一性，②是存在无穷多个等差数列；“完全平方数列”要求每个前 $n$ 项和都是完全平方数．
+\xtry ①对每个 $t$ 求出 $\left\lvert b_n\right\rvert$ 的前 $n$ 项和 $U_n$．
+\xstuck $t\geq2$ 时 $b_n$ 有正有负，$U_n$ 的表达式随 $n$ 分段．
+\xturn 排除 $t\geq2$ 时举出一个 $n$ 即可：$U_2=t^2-2$ 介于相邻的完全平方数 $\left(t-1\right)^2$ 与 $t^2$ 之间；②构造一族数列，使 $S_n=\left(pn\right)^2$．
+\xpath \map{$t=1$：$U_n=\left(n-1\right)^2$\so{}①真；\ $a_n=p^2\left(2n-1\right)$\so$S_n=\left(pn\right)^2$\so{}②真}
+\xcheck ①还须说明 $t=1$ 满足：$U_n=0+1+3+\cdots+\left(2n-3\right)=\left(n-1\right)^2$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+①：由\mbox{结论~\ref{c9b:seq}（1）}，$b_1=T_1=\left(t-1\right)^2$；$n\geq2$ 时 $b_n=T_n-T_{n-1}=\left(n-t\right)^2-\left(n-1-t\right)^2=2n-2t-1$．
+
+记 $U_n=\left\lvert b_1\right\rvert+\left\lvert b_2\right\rvert+\cdots+\left\lvert b_n\right\rvert$．
+
+\begin{branches}
+\item[$t=1$ 时：]$b_1=0$，$n\geq2$ 时 $b_n=2n-3>0$，$U_n=0+1+3+\cdots+\left(2n-3\right)=\left(n-1\right)^2$，各项都是完全平方数，其中 $U_1=0=0^2$．
+\item[$t\geq2$ 时：]$\left\lvert b_2\right\rvert=\left\lvert3-2t\right\rvert=2t-3$，$U_2=\left(t-1\right)^2+2t-3=t^2-2$．
+
+由 $t\geq2$，$\left(t-1\right)^2<t^2-2<t^2$，$U_2$ 介于两个相邻的完全平方数之间，不是完全平方数．
+\end{branches}
+
+所以 $t$ 的值只有 $1$，①为真命题．
+
+②：对正整数 $p$，令 $a_n=p^2\left(2n-1\right)$，则 $\left\{a_n\right\}$ 是公差为 $2p^2$ 的等差数列，且
+$$
+S_n=p^2\left[1+3+\cdots+\left(2n-1\right)\right]=\left(pn\right)^2
+$$
+是完全平方数．
+
+$p$ 取不同的正整数得到不同的等差数列，②为真命题．
+
+\result{故选 $\mathrm A$．}
+\end{solution}
+
+\begin{remark}
+证明 $U_2=t^2-2$ 不是完全平方数，由它严格介于相邻的完全平方数 $\left(t-1\right)^2$ 与 $t^2$ 之间；判断“存在无穷多个”，给出含参数的一族例子．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E09；类别：规范化整理；精确路径：素材/2021一模/110-2021长宁一模.pdf（第4页，答案第7页）；题号：T21（1）（2）；范围：取原第（1）（2）问，删去第（3）问；“Y 数列”定义中的“$n\geq3$”在文本层中丢失不等号，据渲染页面核定；第（2）问“求证”改为“证明”；其余仅统一符号和排版；答案与原卷答案一致．
+\begin{example}[2021长宁一模·T21（1）（2）][75mm]\label{e9b:xy}
+若对于数列 $\left\{a_n\right\}$ 中的任意两项 $a_i$、$a_j$（$i>j$），在 $\left\{a_n\right\}$ 中都存在一项 $a_m$，使得 $a_m=\dfrac{a_i^2}{a_j}$，则称数列 $\left\{a_n\right\}$ 为“$X$ 数列”；若对于数列 $\left\{a_n\right\}$ 中的任意一项 $a_n$（$n\geq3$），在 $\left\{a_n\right\}$ 中都存在两项 $a_k$、$a_l$（$k>l$），使得 $a_n=\dfrac{a_k^2}{a_l}$，则称数列 $\left\{a_n\right\}$ 为“$Y$ 数列”．
+\begin{parts}
+\item 若数列 $\left\{a_n\right\}$ 是首项为 $1$、公差也为 $1$ 的等差数列，判断数列 $\left\{a_n\right\}$ 是否为“$X$ 数列”，并说明理由；
+\item 若数列 $\left\{a_n\right\}$ 的前 $n$ 项和 $S_n=2^n-1$（$n\in\N^*$），证明：数列 $\left\{a_n\right\}$ 为“$Y$ 数列”．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）取 $i=3$，$j=2$，$\dfrac{a_i^2}{a_j}=\dfrac92$ 不是整数；（2）$a_n=2^{n-1}$，由\mbox{结论~\ref{c9b:seq}（3）}化为下标的方程 $n=2k-l$，对一般的 $n$ 取 $k=n-1$，$l=n-2$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{（1）特征：判断“不是”，只须一组 $i>j$ 使 $\frac{a_i^2}{a_j}$ 不是数列中的项}{各项都是正整数，取 $\frac{a_i^2}{a_j}$ 不为整数的一组，如 $i=3$，$j=2$．}
+
+\begin{explore}
+\xobs （2）“$Y$ 数列”要求每个 $n\geq3$ 都有 $k>l$，使 $a_n=\frac{a_k^2}{a_l}$；已知 $S_n=2^n-1$．
+\xtry 求出前几项，验证 $a_3$、$a_4$ 能否这样表示．
+\xstuck 只能验证有限项，不能对一切 $n$ 说明．
+\xturn 先求通项 $a_n=2^{n-1}$，将条件化为下标的方程：$2^{2k-l-1}=2^{n-1}\iff n=2k-l$．
+\xpath \map{$n=2k-l$ 有正整数解 $k>l$\from{}取 $k=n-1$，$l=n-2$}
+\xcheck $n\geq3$ 时 $l=n-2\geq1$；$a_1=S_1=1$ 也适合通项．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 不是．
+
+由题设，$a_n=n$，数列的各项都是正整数．
+
+取 $i=3$，$j=2$，则 $i>j$，$\dfrac{a_i^2}{a_j}=\dfrac92$ 不是正整数，数列中没有一项等于 $\dfrac92$．
+
+\result{所以 $\left\{a_n\right\}$ 不是“$X$ 数列”．}
+\item 由\mbox{结论~\ref{c9b:seq}（1）}，$a_1=S_1=1$；$n\geq2$ 时，$a_n=S_n-S_{n-1}=2^n-2^{n-1}=2^{n-1}$，$n=1$ 时也适合．
+
+故 $\left\{a_n\right\}$ 是首项为 $1$、公比为 $2$ 的等比数列，$a_n=2^{n-1}$．
+
+由\mbox{结论~\ref{c9b:seq}（3）}，对 $k>l$，$\dfrac{a_k^2}{a_l}=2^{2k-l-1}$，它等于 $a_n=2^{n-1}$ 当且仅当 $n=2k-l$．
+
+对任意 $n\geq3$，取 $k=n-1$，$l=n-2$，则 $k>l\geq1$，且 $2k-l=n$．
+
+\result{所以对每个 $n\geq3$，$a_n=\dfrac{a_{n-1}^2}{a_{n-2}}$，数列 $\left\{a_n\right\}$ 为“$Y$ 数列”．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+“$X$ 数列”对任意两项提出要求，举出一组 $i$、$j$ 即可否定；“$Y$ 数列”对每个 $n\geq3$ 要求存在 $k$、$l$，须对一般的 $n$ 写出 $k$、$l$．
+
+$k>l\geq1$ 时 $2k-l=k+\left(k-l\right)\geq3$，故定义只对 $n\geq3$ 提出要求．
+
+第（2）问中的数列也是“$X$ 数列”：对 $i>j$，$\dfrac{a_i^2}{a_j}=2^{2i-j-1}$ 是第 $2i-j$ 项，且 $2i-j\geq i+1$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E10；类别：规范化整理；精确路径：2027Winter/references/2025北京.pdf（第2页；非官方排版，网址 https://gaokao-math.pages.dev/普通高考/2025/2025北京.pdf，已渲染页面核对）；题号：T21（1）（2）；范围：取原第（1）（2）问，删去第（3）问；相邻项的两组条件以“或”连接，写成同一行行间公式；排版本未附答案，答案经独立求解与穷举验算．
+\begin{example}[2025北京卷·T21（1）（2）][75mm]\label{e9b:klist}
+已知集合 $A=\left\{1,2,3,4,5,6,7,8\right\}$，$M=\left\{\left(x,y\right)\mid x\in A,\ y\in A\right\}$．从 $M$ 中选取 $n$ 个不同的元素组成一个序列：$\left(x_1,y_1\right)$，$\left(x_2,y_2\right)$，$\cdots$，$\left(x_n,y_n\right)$，其中 $\left(x_i,y_i\right)$ 称为该序列的第 $i$ 项（$i=1,2,\cdots,n$）．若该序列的相邻项 $\left(x_i,y_i\right)$、$\left(x_{i+1},y_{i+1}\right)$ 满足
+$$
+\begin{cases}\left\lvert x_{i+1}-x_i\right\rvert=3,\\\left\lvert y_{i+1}-y_i\right\rvert=4\end{cases}\text{或}\quad\begin{cases}\left\lvert x_{i+1}-x_i\right\rvert=4,\\\left\lvert y_{i+1}-y_i\right\rvert=3\end{cases}\qquad\left(i=1,2,\cdots,n-1\right),
+$$
+则称该序列为 $K$ 列．
+\begin{parts}
+\item 对于第 $1$ 项为 $\left(3,3\right)$ 的 $K$ 列，写出它的第 $2$ 项；
+\item 设 $\Gamma$ 为 $K$ 列，且 $\Gamma$ 中的项 $\left(x_i,y_i\right)$（$i=1,2,\cdots,n$）满足：当 $i$ 为奇数时，$x_i\in\left\{1,2,7,8\right\}$；当 $i$ 为偶数时，$x_i\in\left\{3,4,5,6\right\}$．判断 $\left(3,2\right)$、$\left(4,4\right)$ 能否同时为 $\Gamma$ 中的项，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）按 $\left(3,4\right)$、$\left(4,3\right)$ 两种步长分类，舍去越出 $A$ 的点；（2）$x+y$ 每一步改变奇数，奇偶性随下标交替；由横坐标的条件，两点的下标都为偶数，而 $3+2$ 与 $4+4$ 奇偶不同．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）要判断两点“能否同时为项”；相邻两项的坐标差为 $\left(\pm3,\pm4\right)$ 或 $\left(\pm4,\pm3\right)$，横坐标的范围随下标的奇偶交替．
+\xtry 从 $\left(3,2\right)$ 出发列举可能的 $K$ 列，看能否到达 $\left(4,4\right)$．
+\xstuck 分支多，且找不到时也不能断言“不能”．
+\xturn 找每一步按确定规律变化的量：$x+y$ 每步改变奇数，奇偶性交替；横坐标的条件确定两点下标的奇偶．
+\xpath \map{\need{两点的下标都为偶数\from$x\in\left\{3,4,5,6\right\}$\\下标同奇偶的项 $x+y$ 同奇偶}\so$3+2$ 与 $4+4$ 奇偶不同\so{}矛盾}
+\xcheck 反证法的假设只用到“二者都是项”，与它们的先后次序无关．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 第 $2$ 项 $\left(x_2,y_2\right)$ 满足 $x_2,y_2\in A$．
+
+\begin{branches}
+\item[$\left\lvert x_2-3\right\rvert=3$，$\left\lvert y_2-3\right\rvert=4$ 时：]$x_2\in\left\{0,6\right\}$，$y_2\in\left\{-1,7\right\}$，结合 $x_2,y_2\in A$ 得 $\left(x_2,y_2\right)=\left(6,7\right)$．
+\item[$\left\lvert x_2-3\right\rvert=4$，$\left\lvert y_2-3\right\rvert=3$ 时：]$x_2\in\left\{-1,7\right\}$，$y_2\in\left\{0,6\right\}$，得 $\left(x_2,y_2\right)=\left(7,6\right)$．
+\end{branches}
+
+\result{所以第 $2$ 项为 $\left(6,7\right)$ 或 $\left(7,6\right)$．}
+\item 不能．
+
+找出每一步按确定规律变化的量．
+
+相邻两项中，$\left\lvert x_{i+1}-x_i\right\rvert$ 与 $\left\lvert y_{i+1}-y_i\right\rvert$ 一个为 $3$、一个为 $4$，故 $\left(x_{i+1}+y_{i+1}\right)-\left(x_i+y_i\right)\in\left\{\pm1,\pm7\right\}$ 是奇数，$x_i+y_i$ 与 $x_{i+1}+y_{i+1}$ 的奇偶性不同．
+
+于是 $x_i+y_i$ 的奇偶性随 $i$ 交替变化：下标 $i$、$i'$ 同奇偶时，$x_i+y_i$ 与 $x_{i'}+y_{i'}$ 同奇偶．
+
+假设 $\left(3,2\right)$、$\left(4,4\right)$ 都是 $\Gamma$ 中的项．
+
+二者的横坐标属于 $\left\{3,4,5,6\right\}$，由题设，它们的下标都是偶数，故 $3+2$ 与 $4+4$ 同奇偶．
+
+而 $3+2=5$ 为奇数，$4+4=8$ 为偶数，矛盾．
+
+\centerfigure{\FigBKMoves}{实心点满足 $x+y$ 为偶数；每一步 $x+y$ 改变奇数，相邻两项一个为实心点、一个为空心点}
+
+\result{所以 $\left(3,2\right)$、$\left(4,4\right)$ 不能同时为 $\Gamma$ 中的项．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（2）问断言“不能”，构造若干 $K$ 列不能说明结论，须找出对一切 $K$ 列都成立的规律：$x_i+y_i$ 的奇偶性交替，题设又将下标的奇偶性与横坐标的范围对应起来．
+\end{remark}
+
+\section{新情境下的几何}
+
+新情境下的几何题以几何操作（平移、遮挡、截取）或几何关系（重心）给出定义，要求判断图形或点是否满足定义．
+
+\begin{conclusion}[几何定义的转化]\label{c9b:geo}
+\begin{points}
+\item 设 $a\leq x\leq b$ 时 $g\left(x\right)\leq f\left(x\right)$，$\Omega=\left\{\left(x,y\right)\mid a\leq x\leq b,\ g\left(x\right)\leq y\leq f\left(x\right)\right\}$．直线 $x=x_0$（$a\leq x_0\leq b$）截 $\Omega$ 所得线段的长为 $f\left(x_0\right)-g\left(x_0\right)$，中点为 $\left(x_0,\dfrac{f\left(x_0\right)+g\left(x_0\right)}2\right)$．
+\item 两条线段都在平面 $\alpha$ 内，线段 $UV$ 与 $\alpha$ 只有一个公共点 $E$ 时，$UV$ 与这两条线段的公共点只能是 $E$．$E$ 在线段 $KL$ 上，当且仅当存在 $\mu\in\left[0,1\right]$，使 $\overrightarrow{KE}=\mu\overrightarrow{KL}$．
+\item 设 $A$、$B$、$C$ 不共线．$O$ 为 $\triangle ABC$ 的\term{重心}，当且仅当 $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\vec0$，亦即 $BC$ 的中点 $N$ 满足 $\overrightarrow{ON}=-\dfrac12\overrightarrow{OA}$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c9b:geo}（3）}：$\triangle ABC$ 的重心 $G$ 满足 $\overrightarrow{OG}=\dfrac13\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}\right)$．
+
+$G=O$ 当且仅当三个向量之和为零向量，亦即 $\overrightarrow{OB}+\overrightarrow{OC}=-\overrightarrow{OA}$，两边除以 $2$ 得 $\overrightarrow{ON}=-\dfrac12\overrightarrow{OA}$．
+\end{derivation}
+
+\begin{explanation}
+图像选择题（例~\ref{e9b:shift}）先由定义得到图形的整体性质（截线长不变，平移后关于 $x$ 轴对称）排除选项，再取特殊位置（$x=\dfrac12$ 处的截线）比较边界与弦中点的高低，判断边界的凹凸．
+
+仅能依据这些定性特征，不能依据从选项图中量出的长度（选项图都是示意图）．
+
+判断空间中两条线段有无公共点（例~\ref{e9b:sight}），先找出线段所在的平面，由平面方程判断端点在平面的同侧还是两侧，再求交点，以参数是否属于 $\left[0,1\right]$ 判断交点是否在线段上（直观图中交叉的两条线段在空间中未必相交）．
+
+“对任意一点都存在”型的曲线性质（例~\ref{e9b:selfstab}）：证明成立时对一般的点构造（椭圆取离心角相差 $\dfrac{2\pi}3$ 的三点）；证明不成立时用反证法，构造不出不能说明不存在．
+\end{explanation}
+
+\begin{attention}
+平移对称后的边界为 $y=\pm\dfrac{f\left(x\right)-g\left(x\right)}2$，形状由 $f\left(x\right)-g\left(x\right)$ 决定：例~\ref{e9b:shift} 中两条抛物线相减后 $x^2$ 项抵消，边界是线段；按原边界为抛物线作判断会误选 B 或 C．
+
+重心要求 $A$、$B$、$C$ 不共线：$B$、$C$ 的坐标满足 $x_1+x_2=-x_0$，$y_1+y_2=-y_0$ 后，还须说明三点不共线（例~\ref{e9b:selfstab}① 由伸缩变换保持不共线说明）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L09-MMS2-E11；类别：规范化整理；精确路径：2027Winter/references/2026上海春考（回忆版）.pdf（第2页，所附答案第8页；回忆版，网址 https://gaokao-math.pages.dev/春季高考/2026/2026上海春季.pdf）；题号：T15；范围：“对于 −x²+x+1，−x²−x，直线 x=0 和直线 x=1 围成的封闭图形”改述为“由曲线 y=−x²+x+1、y=−x²−x 与直线 x=0、x=1 围成的封闭图形”；四个图像选项按原图以 TikZ 重绘（A 的上、下边界为线段；B 为两条上凸、下凹的对称曲线；C 为两条下凸、上凹的对称曲线；D 的上边界同 B、下边界同 C）；答案与所附答案 A 一致．
+\begin{example}[2026上海春考（回忆版）·T15][36mm]\label{e9b:shift}
+平移对称法在几何学中具有重要的应用．设平面直角坐标系 $xOy$ 中有一图形 $\Omega$，过 $\Omega$ 内任意一点 $P$ 作垂直于 $x$ 轴的直线 $l_P$，满足 $l_P\cap\Omega$ 为一线段．现沿 $l_P$ 方向平移这些线段，使得它们的中点均在 $x$ 轴上，这样的操作叫做平移对称法．对于由曲线 $y=-x^2+x+1$、$y=-x^2-x$ 与直线 $x=0$、$x=1$ 围成的封闭图形 $\Omega$，对它进行一次平移对称，得到的图像大致为\choice{$\mathrm A$}
+\begin{choices}(4)
+\task \FigBShiftA
+\task \FigBShiftB
+\task \FigBShiftC
+\task \FigBShiftD
+\end{choices}
+\end{example}
+
+\begin{approach}
+截线长 $2x+1$ 在平移中不变，解法一：新边界为 $y=\pm\left(x+\dfrac12\right)$；解法二：由关于 $x$ 轴对称排除 D，由 $x=\dfrac12$ 处的截线为 $\left[-1,1\right]$ 排除 B、C．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：平移对称只改变每条截线的位置，不改变截线的长度}{截线长为 $2x+1$，新图形的上、下边界为 $y=\pm\left(x+\frac12\right)$；或由关于 $x$ 轴对称与 $x=\frac12$ 处的截线排除选项．}
+\end{thinkmap}
+
+\begin{solution}
+在 $\left[0,1\right]$ 上，$\left(-x^2+x+1\right)-\left(-x^2-x\right)=2x+1>0$，曲线 $y=-x^2+x+1$ 在上方．
+
+由\mbox{结论~\ref{c9b:geo}（1）}，直线 $x=x_0$（$0\leq x_0\leq1$）截 $\Omega$ 所得线段的长为 $2x_0+1$．
+
+\method{解法一（坐标法）}平移后线段的中点在 $x$ 轴上，长不变，两个端点为 $\left(x_0,\pm\left(x_0+\dfrac12\right)\right)$．\result{所得图形的上、下边界为 $y=\pm\left(x+\dfrac12\right)$（$0\leq x\leq1$），是两条线段，故选 $\mathrm A$．}
+
+\figurepair{\FigBShiftOmega}{$\Omega$ 在 $x=\tfrac12$ 处的截线为 $\left[-\tfrac34,\tfrac54\right]$，长为 $2$}{\FigBShiftResult}{平移后截线为 $\left[-1,1\right]$，边界为 $y=\pm\left(x+\tfrac12\right)$}
+
+\method{解法二（特殊值排除）}特殊位置与对称性．
+
+所得图形的每条截线以 $x$ 轴上的点为中点，图形关于 $x$ 轴对称，D 的上、下边界不对称，排除 D．
+
+$x=\dfrac12$ 时截线长为 $2$，平移后为 $-1\leq y\leq1$．
+
+B 的上边界是过 $\left(0,\dfrac12\right)$、$\left(1,\dfrac32\right)$ 的上凸曲线，在 $x=\dfrac12$ 处高于这两点连线的中点 $\left(\dfrac12,1\right)$；C 的上边界在 $x=\dfrac12$ 处低于 $1$．\result{排除 B、C，故选 $\mathrm A$．}
+\end{solution}
+
+\begin{remark}
+平移只改变截线的位置，不改变截线的长，所得图形的边界为 $y=\pm\dfrac{f\left(x\right)-g\left(x\right)}2$．
+
+两个图形对应截线的长相等，由祖暅原理，二者面积相等：梯形的面积为 $\dfrac{\left(1+3\right)\times1}2=2$，故 $\Omega$ 的面积也为 $2$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E12；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2022年普通高等学校招生全国统一考试 上海数学试卷.pdf（第2页）；题号：T15；范围：保留原题与选项，题图按原图以 TikZ 重绘，仅统一符号和排版；原卷未附答案，答案 C 经坐标计算独立验算．
+\begin{example}[2022上海高考·T15][40mm][\FigBCube]\label{e9b:sight}
+如图，在正方体 $ABCD$-$A_1B_1C_1D_1$ 中，点 $P$、$Q$、$R$、$S$ 分别是棱 $AB$、$BC$、$BB_1$、$CD$ 的中点，联结 $A_1S$ 与 $B_1D$．空间内任意两点 $M$、$N$，若线段 $MN$ 上不存在点在线段 $A_1S$ 与 $B_1D$ 上，则称 $M$、$N$ 两点对视．下列选项中与点 $D_1$ 对视的是\choice{$\mathrm C$}
+\begin{choices}(2)
+\task 点 $P$
+\task 点 $B$
+\task 点 $Q$
+\task 点 $R$
+\end{choices}
+\end{example}
+
+\begin{approach}
+两条线段都在平面 $A_1B_1SD$（$x-z=0$）内，$D_1$ 与选项中的点在平面两侧；求线段 $D_1X$ 与平面的交点 $E$，判断 $E$ 是否在两条线段上．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：“对视”是否定形式：线段 $D_1X$ 与两条线段都没有公共点}{两条线段都在平面 $A_1B_1SD$ 内，$D_1$ 与各选项中的点在该平面两侧；求线段 $D_1X$ 与平面的交点 $E$，判断 $E$ 是否在两条线段上．}
+\end{thinkmap}
+
+\begin{solution}
+写出定义的数学表达：$D_1$ 与点 $X$ 对视，当且仅当线段 $D_1X$ 与线段 $A_1S$、$B_1D$ 都没有公共点．
+
+确定两条线段所在的平面．
+
+$A_1B_1\parallel AB\parallel DS$，由两条平行直线确定一个平面，$A_1$、$B_1$、$S$、$D$ 共面，记该平面为 $\alpha$，线段 $A_1S$、$B_1D$ 都在 $\alpha$ 内（图中阴影）．
+
+$DA$、$DC$、$DD_1$ 两两垂直，以 $D$ 为原点，分别以它们所在直线为 $x$、$y$、$z$ 轴建立空间直角坐标系，设棱长为 $2$．
+
+则 $A_1\left(2,0,2\right)$，$B_1\left(2,2,2\right)$，$S\left(0,1,0\right)$，$D_1\left(0,0,2\right)$，$P\left(2,1,0\right)$，$B\left(2,2,0\right)$，$Q\left(1,2,0\right)$，$R\left(2,2,1\right)$．
+
+平面 $\alpha$ 过 $D\left(0,0,0\right)$、$A_1\left(2,0,2\right)$、$B_1\left(2,2,2\right)$，其方程为 $x-z=0$．
+
+$D_1$ 满足 $x-z=-2<0$，$P$、$B$、$Q$、$R$ 都满足 $x-z>0$，线段 $D_1X$ 与 $\alpha$ 恰有一个公共点 $E$．
+
+由\mbox{结论~\ref{c9b:geo}（2）}，$D_1$ 与 $X$ 对视当且仅当 $E$ 既不在线段 $A_1S$ 上，也不在线段 $B_1D$ 上．
+
+线段 $B_1D$ 上的点为 $\left(2\nu,2\nu,2\nu\right)$，线段 $A_1S$ 上的点为 $\left(2-2\mu,\mu,2-2\mu\right)$（$\mu,\nu\in\left[0,1\right]$）．
+
+设 $\overrightarrow{D_1E}=\lambda\overrightarrow{D_1X}$，由 $E\in\alpha$ 求 $\lambda$．
+\begin{labelled}
+\item[A：]$E=\left(2\lambda,\lambda,2-2\lambda\right)$，得 $\lambda=\dfrac12$，$E\left(1,\dfrac12,1\right)$，在线段 $A_1S$ 上（$\mu=\dfrac12$），不对视．
+\item[B：]$E=\left(2\lambda,2\lambda,2-2\lambda\right)$，得 $\lambda=\dfrac12$，$E\left(1,1,1\right)$，在线段 $B_1D$ 上（$\nu=\dfrac12$），不对视．
+\item[C：]$E=\left(\lambda,2\lambda,2-2\lambda\right)$，得 $\lambda=\dfrac23$，$E\left(\dfrac23,\dfrac43,\dfrac23\right)$．
+
+三个坐标不全相等，$E$ 不在 $B_1D$ 上；由 $\mu=\dfrac43\notin\left[0,1\right]$，$E$ 不在 $A_1S$ 上．
+
+对视．
+\item[D：]$E=\left(2\lambda,2\lambda,2-\lambda\right)$，得 $\lambda=\dfrac23$，$E\left(\dfrac43,\dfrac43,\dfrac43\right)$，在线段 $B_1D$ 上（$\nu=\dfrac23$），不对视．
+\end{labelled}
+
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+B、A 两项也可由平面几何判断：$D_1B$ 与 $B_1D$ 是矩形 $BB_1D_1D$ 的两条对角线；$A_1D_1\parallel PS$ 且 $A_1D_1=PS$，$A_1D_1SP$ 是平行四边形，$D_1P$ 与 $A_1S$ 是它的两条对角线．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E13；类别：原题；精确路径：素材/2024一模/157-2024虹口一模.pdf（第2页，答案第6页）；题号：T16；范围：保留原题与选项，仅统一符号和排版；答案与原卷答案 B 一致．
+\begin{example}[2024虹口一模·T16][40mm]\label{e9b:selfstab}
+已知曲线 $\Gamma$ 的对称中心为 $O$，若对于 $\Gamma$ 上的任意一点 $A$，都存在 $\Gamma$ 上两点 $B$、$C$，使得 $O$ 为 $\triangle ABC$ 的重心，则称曲线 $\Gamma$ 为“自稳定曲线”．现有如下两个命题：
+\begin{statements}
+\item 任意椭圆都是“自稳定曲线”；
+\item 存在双曲线是“自稳定曲线”．
+\end{statements}
+则\choice{$\mathrm B$}
+\begin{choices}(2)
+\task ①假命题，②真命题
+\task ①真命题，②假命题
+\task ①②都是假命题
+\task ①②都是真命题
+\end{choices}
+\end{example}
+
+\begin{approach}
+①取离心角相差 $\dfrac{2\pi}3$ 的三点；②反证：$B$、$C$ 的方程相减（点差法）与相加，得 $\dfrac{u^2}{a^2}-\dfrac{v^2}{b^2}=3$ 与 $\dfrac{u^2}{a^2}-\dfrac{v^2}{b^2}\leq0$ 矛盾，$y_0=0$ 单独讨论．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs ①为“任意椭圆”，②为“存在双曲线”；$O$ 为重心即 $B$、$C$ 的坐标之和等于 $-A$ 的坐标．
+\xtry 对两个命题都设法构造 $B$、$C$．
+\xstuck 椭圆可由参数方程取离心角相差 $\frac{2\pi}3$ 的三点；双曲线上构造不出，而构造不出不能说明不存在．
+\xturn ②用反证法：设存在，$B$、$C$ 的方程相减（点差法）与相加，得到关于 $u=x_1-x_2$、$v=y_1-y_2$ 的两个关系．
+\xpath \map{\need{相加：$\frac{u^2}{a^2}-\frac{v^2}{b^2}=3$\\点差：$\frac{x_0u}{a^2}=\frac{y_0v}{b^2}$}\so$\frac{u^2}{a^2}-\frac{v^2}{b^2}\leq0$\so{}矛盾}
+\xcheck $y_0=0$ 时点差关系给出 $u=0$，须单独讨论：$-\frac{v^2}{b^2}=3$ 也矛盾．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+以曲线的对称轴为坐标轴建立坐标系（双曲线的实轴在 $x$ 轴上）．
+
+设 $A\left(x_0,y_0\right)$，由\mbox{结论~\ref{c9b:geo}（3）}，$O$ 为 $\triangle ABC$ 的重心，当且仅当 $A$、$B$、$C$ 不共线，且 $B\left(x_1,y_1\right)$、$C\left(x_2,y_2\right)$ 满足 $x_1+x_2=-x_0$，$y_1+y_2=-y_0$．
+
+①：设椭圆为 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a,b>0$），$A\left(a\cos\theta,b\sin\theta\right)$，取 $B$、$C$ 的参数分别为 $\theta+\dfrac{2\pi}3$、$\theta+\dfrac{4\pi}3$．
+
+由两角和的余弦公式，
+$$
+\cos\theta+\cos\left(\theta+\frac{2\pi}3\right)+\cos\left(\theta+\frac{4\pi}3\right)=\cos\theta\left(1-\frac12-\frac12\right)-\sin\theta\left(\frac{\sqrt3}2-\frac{\sqrt3}2\right)=0 ,
+$$
+由两角和的正弦公式，三个正弦之和也为 $0$，故三点的横坐标之和、纵坐标之和都为 $0$．
+
+三点由单位圆上正三角形的三个顶点经伸缩 $x'=ax$，$y'=by$ 得到，伸缩不改变三点不共线，$O$ 是 $\triangle ABC$ 的重心．①为真命题．
+
+②：设双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a,b>0$）是“自稳定曲线”，取其上一点 $A\left(x_0,y_0\right)$，则存在其上的点 $B\left(x_1,y_1\right)$、$C\left(x_2,y_2\right)$，$x_1+x_2=-x_0$，$y_1+y_2=-y_0$．
+
+记 $u=x_1-x_2$，$v=y_1-y_2$．
+
+$B$、$C$ 的方程相减（点差法），得 $\dfrac{\left(x_1+x_2\right)u}{a^2}=\dfrac{\left(y_1+y_2\right)v}{b^2}$，即 $\dfrac{x_0u}{a^2}=\dfrac{y_0v}{b^2}$．
+
+两个方程相加，由 $x_1^2+x_2^2=\dfrac{x_0^2+u^2}2$，$y_1^2+y_2^2=\dfrac{y_0^2+v^2}2$ 及 $\dfrac{x_0^2}{a^2}-\dfrac{y_0^2}{b^2}=1$，得 $\dfrac{u^2}{a^2}-\dfrac{v^2}{b^2}=3$．
+
+\begin{branches}
+\item[$y_0=0$ 时：]$x_0\neq0$，$u=0$，$-\dfrac{v^2}{b^2}=3$，矛盾．
+\item[$y_0\neq0$ 时：]以 $v=\dfrac{b^2x_0u}{a^2y_0}$ 代入，得
+$$
+\frac{u^2}{a^2}-\frac{v^2}{b^2}=\frac{u^2}{a^2y_0^2}\left(y_0^2-\frac{b^2x_0^2}{a^2}\right)=-\frac{b^2u^2}{a^2y_0^2}\leq0 ,
+$$
+矛盾．
+\end{branches}
+所以任何双曲线都不是“自稳定曲线”，②为假命题．\result{故选 $\mathrm B$．}
+
+\figurepair{\FigBSelfEllipse}{离心角相差 $\tfrac{2\pi}3$ 的三点，重心为 $O$}{\FigBSelfHyper}{$\overrightarrow{ON}=-\tfrac12\overrightarrow{OA}$，$N$ 位于两支之间}
+\end{solution}
+
+\begin{remark}
+重心条件化为“以满足 $\overrightarrow{ON}=-\dfrac12\overrightarrow{OA}$ 的点 $N$ 为中点的弦是否存在”：椭圆的情形中 $N$ 在椭圆内，弦存在；双曲线的情形中 $N$ 位于两支之间，点差法说明弦不存在．
+\end{remark}

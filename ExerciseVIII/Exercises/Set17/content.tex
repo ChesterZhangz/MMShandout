@@ -1,0 +1,409 @@
+% !FRR editorial-standard: 2026-07
+% ExerciseVIII 第十七套（第十五课选填后两题之后，6月12日交，限时70分钟）：专题第10、11、15题（中档偏上）．
+% 间隔复习：第2题（第十二课 平面向量与复数）．题位按 planning/stage3-plan.md 第四节第十七套一行．
+% 题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{17}
+
+\section{填空题}
+\sectionnote{本大题共有11题，满分49分，第1—6题每题4分，第7—11题每题5分．}
+
+% 题源ID：EVIII-S17-T01；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/141-2023ׁמֶײׂ»ִ£.pdf（2023杨浦一模）（第1页，答案第5页）；题号：T2（本卷作第1题）；范围：保留原题的两个集合，设问由 A∩B 改为差集 A−B（按定义给出），方案编号 A3．教学功能：按定义求差集，区间端点的取舍．
+\begin{exercise}[2023杨浦一模·T2]
+设集合 $A=\left\{x\mid 0\leq x\leq2\right\}$，$B=\left\{x\mid x-1\leq0\right\}$，记 $A-B=\left\{x\mid x\in A\ \text{且}\ x\notin B\right\}$，则 $A-B=$\blank[4em]{$\left(1,2\right]$}．
+\end{exercise}
+\begin{approach}
+$A-B=A\cap\complement_{\R}B$，在数轴上先取 $B$ 的补集再与 $A$ 求交，逐一核对端点（秋季第一课\enspace 集合的元素与区间运算）．
+\end{approach}
+\begin{solution}
+$B=\left(-\infty,1\right]$，$x\notin B\Leftrightarrow x>1$．所以 $A-B=\left\{x\mid 0\leq x\leq2\ \text{且}\ x>1\right\}=\left(1,2\right]$．端点 $1$ 属于 $B$，不在 $A-B$ 中；端点 $2$ 属于 $A$ 且不属于 $B$，在 $A-B$ 中．
+\end{solution}
+
+% 题源ID：EVIII-S17-T02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/15-2025闵行一模.pdf（第1页，答案第5页）；题号：T9（本卷作第2题）；范围：仅统一符号与排版，方案编号 E8（第十二课的复习）．教学功能：i 的幂的周期，“虚数”指虚部不为零的复数．
+\begin{exercise}[2025闵行一模·T9]
+已知 $f\left(n\right)=\mathrm i^{n+1}+\mathrm i^{n+2}+\mathrm i^{n+3}+\mathrm i^{n+4}+\mathrm i^{n+5}$（$\mathrm i$ 为虚数单位，$n$ 为正整数），当 $n_1$、$n_2$ 取遍所有正整数时，$f\left(n_1\right)+f\left(n_2\right)$ 的值中不同虚数的个数为\blank[3em]{$6$}．
+\end{exercise}
+\begin{approach}
+$\mathrm i^n$ 以 $4$ 为周期，连续四项之和为 $0$，先化简 $f\left(n\right)$ 再列举（秋季第七课\enspace 复数的概念与代数运算）．
+\end{approach}
+\begin{solution}
+$\mathrm i^{n+1}+\mathrm i^{n+2}+\mathrm i^{n+3}+\mathrm i^{n+4}=\mathrm i^{n+1}\left(1+\mathrm i-1-\mathrm i\right)=0$，所以 $f\left(n\right)=\mathrm i^{n+5}=\mathrm i^{n+1}$，其值取遍 $1$，$\mathrm i$，$-1$，$-\mathrm i$．
+
+$f\left(n_1\right)+f\left(n_2\right)$ 是从这四个数中可重复地取两个数之和，共有 $2$，$-2$，$0$，$2\mathrm i$，$-2\mathrm i$，$1+\mathrm i$，$1-\mathrm i$，$-1+\mathrm i$，$-1-\mathrm i$ 九个不同的值，其中虚数有 $2\mathrm i$，$-2\mathrm i$，$\pm1\pm\mathrm i$，共 $6$ 个．
+\end{solution}
+
+% 题源ID：EVIII-S17-T03；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/10-2025静安一模.pdf（第1页，答案第5页）；题号：T4（本卷作第3题）；范围：保留原题的条件 a1=−6，a3=0，设问由“前8项的和S8”改为“前n项和Sn的最小值”．方案编号 F3．撤换记录：原用 2022长宁一模·T10（S_n 的最小值 −12），已在秋季作业（2026Fall/Lessons/Lesson19/Homework/2025MMS2-VI-作业19.tex，标“2021年长宁区一模·T10”）中使用，撤下．教学功能：由通项的符号确定前 n 项和的最小值，零项使相邻两个和相等．
+\begin{exercise}[2025静安一模·T4]
+设 $\left\{a_n\right\}$ 是等差数列，$a_1=-6$，$a_3=0$，$S_n$ 为其前 $n$ 项和，则 $S_n$ 的最小值为\blank[3em]{$-9$}．
+\end{exercise}
+\begin{approach}
+前 $n$ 项和的最值由通项的符号确定：负项加完时和最小，某一项为 $0$ 时相邻两个和相等；也可用 ${S_n=\dfrac32n^2-\dfrac{15}2n}$，在正整数中取离对称轴 $n=\dfrac52$ 最近的 $n=2$、$3$（秋季第十九课\enspace 前 $n$ 项和的最值）．
+\end{approach}
+\begin{solution}
+公差 $d=\dfrac{a_3-a_1}2=3$，$a_n=3n-9$．当 $n\leq2$ 时 $a_n<0$，$a_3=0$，当 $n\geq4$ 时 $a_n>0$，所以 $S_1>S_2=S_3<S_4<S_5<\cdots$，$S_n$ 的最小值为 $S_2=S_3=-6-3=-9$．
+\end{solution}
+
+% 题源ID：EVIII-S17-T04；类别：规范化整理；精确路径：高中数学试卷/高三下学期/一二三模/上海市南洋模范中学2023届高三三模数学试题（含解析）/上海市南洋模范中学2023届高三三模数学试题（解析版）.docx（第5题，答案见题后解析）；题号：T5（本卷作第4题）；范围：“相互平行，则实数m的值是”改为“互相平行，则实数m=”，其余不变．学校全称：上海市南洋模范中学．方案编号 G1（与 01-13 的垂直条件不同）．教学功能：两直线平行的条件，排除重合．
+\begin{exercise}[2023南洋模范中学三模·T5]
+已知直线 $l_1:\left(m-2\right)x-3y-1=0$ 与直线 $l_2:mx+\left(m+2\right)y+1=0$ 互相平行，则实数 $m=$\blank[3em]{$-4$}．
+\end{exercise}
+\begin{solution}
+两直线平行或重合的必要条件为 $\left(m-2\right)\left(m+2\right)-\left(-3\right)\cdot m=0$，即 $m^2+3m-4=0$，$m=1$ 或 $m=-4$．
+
+当 $m=1$ 时，$l_1:x+3y+1=0$，$l_2:x+3y+1=0$，两直线重合，舍去．当 $m=-4$ 时，$l_1:6x+3y+1=0$，$l_2:4x+2y-1=0$，即 $2x+y+\dfrac13=0$ 与 $2x+y-\dfrac12=0$，两直线平行．所以 $m=-4$．
+\end{solution}
+
+% 题源ID：EVIII-S17-T05；类别：原创；精确路径：—；题号：—；范围：本套原创题之一（2021—2025届区一模、二模与名校三模的未用题中没有复合对数函数单调区间的填空题），方案编号 C4．教学功能：先求定义域，再按“同增异减”确定复合函数的严格增区间．
+\begin{exercise}
+函数 $y=\log_{\frac12}\left(x^2-4x+3\right)$ 的严格增区间为\blank[4em]{$\left(-\infty,1\right)$}．
+\end{exercise}
+\begin{approach}
+复合函数的单调区间先在定义域内划分内层函数的单调区间，再按外层函数的增减“同增异减”；若忽略定义域，会误答为 $\left(-\infty,2\right)$（秋季第五课\enspace 定义域、底数与复合函数的单调性）．
+\end{approach}
+\begin{solution}
+由 $x^2-4x+3>0$，得定义域为 $\left(-\infty,1\right)\cup\left(3,+\infty\right)$．$u=x^2-4x+3$ 在 $\left(-\infty,1\right)$ 上严格减，在 $\left(3,+\infty\right)$ 上严格增；$y=\log_{\frac12}u$ 在 $\left(0,+\infty\right)$ 上严格减．所以原函数在 $\left(-\infty,1\right)$ 上严格增，在 $\left(3,+\infty\right)$ 上严格减，严格增区间为 $\left(-\infty,1\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S17-T06；类别：原题；精确路径：高中数学试卷/高三下学期/一二三模/上海交通大学附属中学2023-2024学年高三下学期阶段测试数学试卷一（含解析）/上海交通大学附属中学2023-2024学年高三下学期阶段测试数学试卷一（解析版）.docx（第5题，答案见题后解析）；题号：T5（本卷作第6题）；范围：仅统一符号与排版．方案编号 E4．教学功能：夹角为锐角等价于数量积为正且两向量不同向，须排除共线．
+\begin{exercise}[2024交大附中阶段测试一·T5]
+已知平面向量 $\overrightarrow a=\left(1,2\right)$，$\overrightarrow b=\left(m,4\right)$，若 $\overrightarrow a$ 与 $\overrightarrow b$ 的夹角为锐角，则实数 $m$ 的取值范围为\blank[8em]{$\left(-8,2\right)\cup\left(2,+\infty\right)$}．
+\end{exercise}
+\begin{approach}
+数量积为正只说明夹角为锐角或零角，须再排除同向共线的情形（秋季第七课\enspace 平面向量的线性表示与数量积）．
+\end{approach}
+\begin{solution}
+夹角为锐角，当且仅当 $\overrightarrow a\cdot\overrightarrow b>0$ 且 $\overrightarrow a$ 与 $\overrightarrow b$ 不同向．$\overrightarrow a\cdot\overrightarrow b=m+8>0$，得 $m>-8$；$\overrightarrow a\parallel\overrightarrow b\Leftrightarrow1\times4-2m=0\Leftrightarrow m=2$，此时 $\overrightarrow b=2\overrightarrow a$，夹角为 $0$，应排除．所以 $m\in\left(-8,2\right)\cup\left(2,+\infty\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S17-T07；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2021二模/077-2021虹口二模.pdf（第1页，答案第5页）；题号：T9（本卷作第7题）；范围：单位写入数学模式；“若该三棱柱…”前的逗号改为句号；其余不变．方案编号 H2（与 06-15 正方体的三个球不同）．教学功能：正三棱柱外接球的球心在两底面中心连线的中点．
+\begin{exercise}[2021虹口二模·T9]
+已知直三棱柱的各棱长都相等，体积等于 $18\,\mathrm{cm}^3$．若该三棱柱的所有顶点都在球 $O$ 的表面上，则球 $O$ 的体积等于\blank[5em]{$\dfrac{28\sqrt7\pi}3$}$\mathrm{cm}^3$．
+\end{exercise}
+\begin{solution}
+设棱长为 $a$，则底面是边长为 $a$ 的正三角形，$\dfrac{\sqrt3}4a^2\cdot a=18$，$a^3=24\sqrt3=\left(2\sqrt3\right)^3$，$a=2\sqrt3$．
+
+球心 $O$ 是上、下底面中心连线的中点．底面外接圆半径 $r=\dfrac{a}{\sqrt3}=2$，球的半径 $R=\sqrt{r^2+\left(\dfrac a2\right)^2}=\sqrt{4+3}=\sqrt7$，体积 $V=\dfrac43\pi R^3=\dfrac{28\sqrt7\pi}3\,\mathrm{cm}^3$．
+\end{solution}
+
+% 题源ID：EVIII-S17-T08；类别：规范化整理；精确路径：高中数学试卷/高三下学期/一二三模/上海市光明中学2023-2024学年高三下学期三模数学试题（含解析）/上海市光明中学2023-2024学年高三下学期三模数学试题（解析版）.docx（第9题，答案见题后解析）；题号：T9（本卷作第8题）；范围：“切点恰为线段PF1的中点”前补“且”；“F1,F2”改为“F1、F2”．学校全称：上海市光明中学．方案编号 G5．教学功能：由切点为中点得中位线，再用椭圆的定义与勾股定理建立 a、b 的关系．
+\begin{exercise}[2024光明中学三模·T9]
+椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>b>0$）的左、右焦点分别为 $F_1$、$F_2$．若椭圆上存在点 $P$，使线段 $PF_1$ 与以椭圆短轴为直径的圆相切，且切点恰为线段 $PF_1$ 的中点，则该椭圆的离心率为\blank[3em]{$\dfrac{\sqrt5}3$}．
+\end{exercise}
+\begin{approach}
+中点与圆心 $O$（$F_1F_2$ 的中点）连成中位线，将切线条件转化为 $PF_2\perp PF_1$，再用焦半径之和 $2a$ 列式（秋季第八课\enspace 椭圆的定义、焦半径与焦点三角形；秋季第十五课\enspace 平行、相似与比例）．
+\end{approach}
+\begin{solution}
+设切点为 $M$，则 $M$ 是 $PF_1$ 的中点，$OM\perp PF_1$，$\left\lvert OM\right\rvert=b$．$O$ 是 $F_1F_2$ 的中点，所以 $OM$ 是 $\triangle PF_1F_2$ 的中位线，$PF_2\parallel OM$，$\left\lvert PF_2\right\rvert=2b$，$PF_2\perp PF_1$．
+
+由椭圆的定义，$\left\lvert PF_1\right\rvert=2a-2b$．在 $\mathrm{Rt}\triangle PF_1F_2$ 中，$\left(2a-2b\right)^2+\left(2b\right)^2=\left(2c\right)^2=4\left(a^2-b^2\right)$，化简得 $3b^2=2ab$，$b=\dfrac23a$，$c^2=a^2-b^2=\dfrac59a^2$，离心率 $e=\dfrac{\sqrt5}3$．
+\end{solution}
+
+% 题源ID：EVIII-S17-T09；类别：原创；精确路径：—；题号：—；范围：本套原创题之一（2021—2025届区一模、二模与名校三模的未用题中，构造等差或等比数列的递推填空题均已使用或为 a_n=2a_{n−1}+1 型的旧题），方案编号 F2．教学功能：取倒数构造等差数列求通项，再裂项求和．
+\begin{exercise}
+已知数列 $\left\{a_n\right\}$ 满足 $a_1=1$，$a_{n+1}=\dfrac{a_n}{2a_n+1}$（$n$ 为正整数），则 $a_1a_2+a_2a_3+\cdots+a_{10}a_{11}=$\blank[3em]{$\dfrac{10}{21}$}．
+\end{exercise}
+\begin{solution}
+由 $a_1=1>0$ 及递推式，各项都为正数．取倒数，$\dfrac1{a_{n+1}}=\dfrac{2a_n+1}{a_n}=\dfrac1{a_n}+2$，所以 $\left\{\dfrac1{a_n}\right\}$ 是首项为 $1$、公差为 $2$ 的等差数列，$\dfrac1{a_n}=2n-1$，$a_n=\dfrac1{2n-1}$．
+
+$a_ka_{k+1}=\dfrac1{\left(2k-1\right)\left(2k+1\right)}=\dfrac12\left(\dfrac1{2k-1}-\dfrac1{2k+1}\right)$，所以
+$$
+a_1a_2+a_2a_3+\cdots+a_{10}a_{11}=\dfrac12\left(1-\dfrac1{21}\right)=\dfrac{10}{21} .
+$$
+\end{solution}
+
+% 题源ID：EVIII-S17-T10；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/09-2023金山二模.pdf（第1页，答案第5页）；题号：T10；范围：“在区间(0,π)没有最值”改为“在区间(0,π)上没有最值”，其余不变．方案编号 D3（专题：中档偏上）．教学功能：开区间上没有最值等价于严格单调，整体代换后由相位区间确定 ω，核对端点能否取到．
+\begin{exercise}[2023金山二模·T10]
+若函数 $y=\sin\left(\omega x-\dfrac{\pi}3\right)$（常数 $\omega>0$）在区间 $\left(0,\pi\right)$ 上没有最值，则 $\omega$ 的取值范围是\blank[5em]{$\left(0,\dfrac56\right]$}．
+\end{exercise}
+\begin{approach}
+将 $\omega x-\dfrac{\pi}3$ 看作整体，“开区间上没有最值”转化为相位区间内不含 $\dfrac{\pi}2+k\pi$，即函数在该区间上严格单调；端点由开区间决定可以取到（秋季第六课\enspace 整体代换：由相位区间确定参数）．
+\end{approach}
+\begin{solution}
+令 $t=\omega x-\dfrac{\pi}3$，当 $x\in\left(0,\pi\right)$ 时，$t\in\left(-\dfrac{\pi}3,\omega\pi-\dfrac{\pi}3\right)$．$y=\sin t$ 在开区间上取得最大值或最小值，当且仅当区间内含有 $\dfrac{\pi}2+k\pi$（$k\in\Z$）形式的点．
+
+大于 $-\dfrac{\pi}3$ 的这类点中最小的是 $\dfrac{\pi}2$，所以没有最值的充要条件是 $\omega\pi-\dfrac{\pi}3\leq\dfrac{\pi}2$，即 $\omega\leq\dfrac56$．又 $\omega>0$，所以 $\omega\in\left(0,\dfrac56\right]$；$\omega=\dfrac56$ 时 $t$ 的区间为 $\left(-\dfrac{\pi}3,\dfrac{\pi}2\right)$，不含 $\dfrac{\pi}2$，函数在 $\left(0,\pi\right)$ 上严格增，没有最值．
+\end{solution}
+
+% 题源ID：EVIII-S17-T11；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/14-2024ğĈĈÖĥŝÄ£.pdf（2024黄浦二模）（第1页，答案第5页）；题号：T11；范围：原图按原卷重绘（虚线为以 AB 为直径的半圆与线段 AB，实线为步道）；“右图是…”改为“…（如图）”，删去“（第11题图）”；其余不变．方案编号 D13（专题：中档偏上；2023 T11 型，可用导数）．教学功能：以角为自变量建立步道长度的函数，用辅助角公式或导数求最大值．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意步道（实线）与以 AB 为直径的半圆（虚线）．
+\begin{exercise}[2024黄浦二模·T11][0pt][{%
+\begin{tikzpicture}[x=1.6cm,y=1.6cm,font=\footnotesize,line cap=round]
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (-1,0)--(1,0);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (1,0) arc[start angle=0,end angle=180,radius=1];
+  \draw[mmsInk,line width=.65pt] (-.75,0)--(-.75,.6614) (.75,0)--(.75,.6614);
+  \draw[mmsInk,line width=.65pt] (-.75,0) arc[start angle=180,end angle=0,radius=.375];
+  \draw[mmsInk,line width=.65pt] (0,0) arc[start angle=180,end angle=0,radius=.375];
+  \foreach \x/\n in {-1/A,-.75/C,0/O,.75/D,1/B}{\fill[mmsInk] (\x,0) circle[radius=.22mm]; \node[below,inner sep=2pt] at (\x,0) {$\n$};}
+  \fill[mmsInk] (-.75,.6614) circle[radius=.22mm] (.75,.6614) circle[radius=.22mm];
+  \node[above left,inner sep=1.5pt] at (-.75,.6614) {$E$};
+  \node[above right,inner sep=1.5pt] at (.75,.6614) {$F$};
+\end{tikzpicture}}]
+  某公园局部的平面示意图中，实线部分（由线段 $CE$、$DF$ 与分别以 $OC$、$OD$ 为直径的半圆弧组成）表示一条步道（如图）．其中点 $C$、$D$ 是线段 $AB$ 上的动点，点 $O$ 为线段 $AB$、$CD$ 的中点，点 $E$、$F$ 在以 $AB$ 为直径的半圆弧上，且 $\angle OCE$、$\angle ODF$ 均为直角．若 $AB=1$ 百米，则此步道的最大长度为\blank[5em]{$\dfrac{\sqrt{\pi^2+4}}2$}百米．
+\end{exercise}
+\begin{approach}
+以 $\angle EOC$ 为自变量，各段长度都用 $\theta$ 的三角函数表示，再用辅助角公式求最值，或求导判断单调性（秋季第六课\enspace 换元求最值；秋季第十七课\enspace 极值与最值）．
+\end{approach}
+\begin{solution}
+由对称性，$OC=OD$，$CE=DF$．设 $\angle EOC=\theta$（$0<\theta<\dfrac{\pi}2$），$OE=\dfrac12$，则 $OC=\dfrac12\cos\theta$，$CE=\dfrac12\sin\theta$．以 $OC$ 为直径的半圆弧长为 $\dfrac{\pi}2\cdot OC=\dfrac{\pi}4\cos\theta$．步道总长
+$$
+L\left(\theta\right)=2\cdot\dfrac12\sin\theta+2\cdot\dfrac{\pi}4\cos\theta=\sin\theta+\dfrac{\pi}2\cos\theta=\dfrac{\sqrt{\pi^2+4}}2\sin\left(\theta+\varphi\right) ,
+$$
+其中 $\tan\varphi=\dfrac{\pi}2$，$0<\varphi<\dfrac{\pi}2$．当 $\theta=\dfrac{\pi}2-\varphi\in\left(0,\dfrac{\pi}2\right)$ 时，$L$ 取得最大值 $\dfrac{\sqrt{\pi^2+4}}2$．
+
+也可求导：$L'\left(\theta\right)=\cos\theta-\dfrac{\pi}2\sin\theta$，在 $\tan\theta=\dfrac2{\pi}$ 处由正变负，$L$ 在该处取得最大值，$\sin\theta=\dfrac2{\sqrt{\pi^2+4}}$，$\cos\theta=\dfrac{\pi}{\sqrt{\pi^2+4}}$，$L=\dfrac{4+\pi^2}{2\sqrt{\pi^2+4}}=\dfrac{\sqrt{\pi^2+4}}2$．
+\end{solution}
+
+\section{选择题}
+\sectionnote{本大题共有3题，满分13分，第13、14题每题4分，第15题5分．}
+\setexercisenumber{13}
+
+% 题源ID：EVIII-S17-T13；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/14-2025ÇàĈÖĥŝÄ£.pdf（2025青浦二模）（第2页，答案第5页，选择题答案 C）；题号：T14（本卷作第13题）；范围：仅统一符号与排版．方案编号 C5．教学功能：用指数函数、对数函数、幂函数的单调性判断不等式是否与 m>n 等价．
+\begin{exercise}[2025青浦二模·T14]
+若正数 $m$、$n$、$a$ 均不为 $1$，则下列不等式中与“$m>n$”等价的是\choice{$\mathrm C$}
+\begin{choices}(4)
+  \task $a^m>a^n$
+  \task $\log_am>\log_an$
+  \task $m^a>n^a$
+  \task $\log_ma>\log_na$
+\end{choices}
+\end{exercise}
+\begin{approach}
+比较大小时先确定底数或指数的范围，再用相应函数的单调性；底数可能小于 $1$ 时，指数式、对数式的大小关系与真数或指数的大小关系可能相反（秋季第五课\enspace 指数、对数函数的单调性与大小比较）．
+\end{approach}
+\begin{solution}
+A：$y=a^x$ 当 $0<a<1$ 时严格减，此时 $m>n\Leftrightarrow a^m<a^n$，不等价．B：$y=\log_ax$ 当 $0<a<1$ 时严格减，同 A 的理由，不等价．C：$a>0$，幂函数 $y=x^a$ 在 $\left(0,+\infty\right)$ 上严格增，所以 $m>n\Leftrightarrow m^a>n^a$，等价．D：取 $m=4$，$n=2$，$a=2$，则 $\log_42=\dfrac12<\log_22=1$，$m>n$ 而 $\log_ma<\log_na$，不等价．选 $\mathrm C$．
+\end{solution}
+
+% 题源ID：EVIII-S17-T14；类别：原创；精确路径：—；题号：—；范围：本套原创题之一（2021—2025届区一模、二模与名校三模中未找到“能确定唯一三角形的条件”的判断题），方案编号 D10．四个选项依次为两解、无解、三角对应相似（无数个）、恰为直角三角形的唯一解．教学功能：已知两边及一边的对角时，比较 a 与 bsinA、b 判断解的个数．
+\begin{exercise}
+在 $\triangle ABC$ 中，角 $A$、$B$、$C$ 的对边分别为 $a$、$b$、$c$．下列条件中，能确定唯一的 $\triangle ABC$ 的是\choice{$\mathrm D$}
+\begin{choices}(2)
+  \task $a=3$，$b=4$，$A=\dfrac{\pi}4$
+  \task $a=2$，$b=4$，$A=\dfrac{\pi}3$
+  \task $A=\dfrac{\pi}4$，$B=\dfrac{\pi}3$，$C=\dfrac{5\pi}{12}$
+  \task $a=2\sqrt3$，$b=4$，$A=\dfrac{\pi}3$
+\end{choices}
+\end{exercise}
+\begin{approach}
+已知两边 $a$、$b$ 及 $A$（$A$ 为锐角）时，比较 $a$ 与 $b\sin A$、$b$：$a<b\sin A$ 无解，$a=b\sin A$ 或 $a\geq b$ 一解，$b\sin A<a<b$ 两解（秋季第七课\enspace 正弦定理、余弦定理与边角互化）．
+\end{approach}
+\begin{solution}
+A：$\sin B=\dfrac{b\sin A}a=\dfrac{2\sqrt2}3<1$，且 $b>a$，$B$ 可为锐角或钝角，两种情形下 $A+B<\pi$，有两个三角形．B：$\sin B=\dfrac{4\times\frac{\sqrt3}2}2=\sqrt3>1$，三角形不存在．C：只给出三个角，满足条件的三角形彼此相似，大小不确定，有无数个．D：$\sin B=\dfrac{4\times\frac{\sqrt3}2}{2\sqrt3}=1$，$B=\dfrac{\pi}2$，$C=\dfrac{\pi}6$，三角形唯一．选 $\mathrm D$．
+\end{solution}
+
+% 题源ID：EVIII-S17-T15；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2021二模/084-2021浦东二模.pdf（第2页，答案第5页，选择题答案 C）；题号：T15；范围：“下列函数是‘拟奇函数’的个数是①…④”改为“给出下列函数：①…④．其中是‘拟奇函数’的个数为”；其余不变．方案编号：函数新定义（判断型，2026春 T15 型；与 12-15“包裹函数”不同）；专题：中档偏上．教学功能：新定义转化为值域关于原点对称，逐个函数求值域判断．
+\begin{exercise}[2021浦东二模·T15]
+已知函数 $f\left(x\right)$（$x\in D$），若对任意的 $x\in D$，都存在 $t\in D$，使 $f\left(t\right)=-f\left(x\right)$ 成立，则称 $f\left(x\right)$ 是“拟奇函数”．给出下列函数：①~$f\left(x\right)=x^2$；②~$f\left(x\right)=\ln x$；③~$f\left(x\right)=x+\dfrac1x$；④~$f\left(x\right)=\cos x$．其中是“拟奇函数”的个数为\choice{$\mathrm C$}
+\begin{choices}(4)
+  \task $1$ 个
+  \task $2$ 个
+  \task $3$ 个
+  \task $4$ 个
+\end{choices}
+\end{exercise}
+\begin{approach}
+新定义先化为已知的性质：“存在 $t$ 使 $f\left(t\right)=-f\left(x\right)$”即值域关于原点对称，不要求函数为奇函数，③④中的 $t$ 可以由对称性构造（寒假 MMS2 第九课\enspace 新定义函数；秋季第三课\enspace 定义域与值域）．
+\end{approach}
+\begin{solution}
+$f\left(x\right)$ 是“拟奇函数”，当且仅当对值域中的每个数 $y$，$-y$ 也在值域中，即值域关于原点对称．
+
+①：值域为 $\left[0,+\infty\right)$，$f\left(1\right)=1$，而 $-1$ 不在值域中，不是．②：值域为 $\R$，是（对 $x>0$ 取 $t=\dfrac1x$）．③：值域为 $\left(-\infty,-2\right]\cup\left[2,+\infty\right)$，关于原点对称，是（取 $t=-x$）．④：值域为 $\left[-1,1\right]$，是（取 $t=\pi-x$）．共 $3$ 个，选 $\mathrm C$．
+\end{solution}
+
+\section{解答题}
+\sectionnote{本大题共有4题，满分60分，第17—19题每题14分，第20题18分；解答下列各题必须写出必要的步骤．}
+\setexercisenumber{17}
+
+% 题源ID：EVIII-S17-T17；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/06-2023静安二模.pdf（第1页，答案第5页，回归方程 y=0.186x+11.571）；题号：T9（本卷作第17题）；范围：保留原题的情境与10组数据（表格按原卷）；原题只求回归方程（填空），按上海卷第17题三问4/4/6的格式（2025 T17 型）改为：（1）脂肪含量的极差与中位数，（2）古典概型，（3）回归方程并预测；补“附”中的统计量与公式．方案编号 J10．教学功能：读成对数据求数字特征，古典概型，最小二乘法求回归方程并预测．
+\begin{exercise}[2023静安二模·T9]
+\partmarks{4,4,6}
+某运动生理学家在一项健身活动中选择了 $10$ 名男性参与者，以他们的皮下脂肪厚度来估计身体的脂肪含量，其中脂肪含量以占体重的百分比表示．得到体重 $x$（单位：$\mathrm{kg}$）和脂肪含量 $y$（单位：$\%$）的数据如下：
+
+\begin{datatable}{ccccccccccc}
+个体编号 & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$\\
+\midrule
+体重 $x$ & $89$ & $88$ & $66$ & $59$ & $93$ & $73$ & $82$ & $77$ & $100$ & $67$\\
+脂肪含量 $y$ & $28$ & $27$ & $24$ & $23$ & $29$ & $25$ & $29$ & $25$ & $30$ & $23$\\
+\end{datatable}
+
+附：$\bar x=79.4$，$\bar y=26.3$，$\sum\limits_{i=1}^{10}\left(x_i-\bar x\right)^2=1578.4$，$\sum\limits_{i=1}^{10}\left(x_i-\bar x\right)\left(y_i-\bar y\right)=292.8$；线性回归方程 $\hat y=\hat bx+\hat a$ 中的系数分别为
+  $$
+  \hat b=\dfrac{\sum\limits_{i=1}^{n}\left(x_i-\bar x\right)\left(y_i-\bar y\right)}{\sum\limits_{i=1}^{n}\left(x_i-\bar x\right)^2}\qquad\hat a=\bar y-\hat b\bar x .
+  $$
+
+\begin{parts}
+\item 求这 $10$ 名参与者脂肪含量的极差与中位数；\answerspace{6}
+\item 从这 $10$ 名参与者中随机选取 $2$ 人，求其中恰有 $1$ 人的脂肪含量高于（1）中所求中位数的概率；\answerspace{6}
+\item 求 $y$ 关于 $x$ 的线性回归方程（系数精确到 $0.001$），并估计体重为 $70\,\mathrm{kg}$ 的男性的脂肪含量（精确到 $0.1\%$）．\answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问先排序，数据个数为偶数时中位数取中间两数的平均数（寒假第三课\enspace 百分位数与频率分布直方图）；第（2）问按“高于中位数”将 $10$ 人分成两组各 $5$ 人，用组合数计数（寒假第二课\enspace 古典概型与事件的关系）；第（3）问用离差形式的最小二乘公式，回归直线经过 $\left(\bar x,\bar y\right)$（寒假第三课\enspace 一元线性回归模型）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 脂肪含量从小到大排列为 $23$，$23$，$24$，$25$，$25$，$27$，$28$，$29$，$29$，$30$．\score{1}
+
+  极差为 $30-23=7$．\score{1}
+
+  共 $10$ 个数据，中位数为第 $5$、$6$ 个数据的平均数 $\dfrac{25+27}2=26$．\score{2}
+  \item 从 $10$ 人中选 $2$ 人，样本空间共有 $\mathrm C_{10}^2=45$ 个等可能的样本点．\score{1}
+
+  脂肪含量高于 $26$ 的有 $5$ 人（$27$，$28$，$29$，$29$，$30$），不高于 $26$ 的有 $5$ 人．\score{1}
+
+  恰有 $1$ 人高于 $26$ 的选法有 $\mathrm C_5^1\mathrm C_5^1=25$ 种，\score{1}
+
+  所求概率 $P=\dfrac{25}{45}=\dfrac59$．\score{1}
+  \item $\hat b=\dfrac{292.8}{1578.4}\approx0.186$，\score{2}
+
+  $\hat a=\bar y-\hat b\bar x=26.3-\dfrac{292.8}{1578.4}\times79.4\approx11.571$，\score{2}
+
+  所以 $y$ 关于 $x$ 的线性回归方程为 $\hat y=0.186x+11.571$．\score{1}
+
+  当 $x=70$ 时，$\hat y=0.186\times70+11.571=24.591\approx24.6$，即体重为 $70\,\mathrm{kg}$ 的男性的脂肪含量约为 $24.6\%$．\score{1}
+
+  若用 $\hat b$ 的近似值 $0.186$ 计算，得 $\hat a\approx11.532$，预测值同样约为 $24.6\%$，同样给分．
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S17-T18；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/144-2023青浦一模.pdf（第2页，答案第6页）；题号：T18；范围：原图按原卷重绘（隐藏线 AB、A1E、BF 为虚线）；补条件 AB=AA1=2；第（1）问不变；第（2）问由“求证：平面A1EC⊥平面ACC1A1”改为“求平面A1EC与平面ABC所成锐二面角的大小”（第十七套第18题为二面角）．方案编号：正三棱柱，证线面平行与二面角．教学功能：取中点构造平行四边形证线面平行；延长 A1E 找两平面的交线，用三垂线作二面角的平面角（或用法向量）．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意正三棱柱与 E、F 的位置及平面 A1EC．
+\begin{exercise}[2023青浦一模·T18][0pt][{%
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.6,0); \coordinate (C) at (1.55,-.6);
+  \coordinate (A1) at (0,2.6); \coordinate (B1) at (2.6,2.6); \coordinate (C1) at (1.55,2);
+  \coordinate (E) at (2.6,1.3); \coordinate (F) at ($(A)!.5!(C)$);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(B) (A1)--(E) (F)--(B);
+  \draw[mmsInk,line width=.6pt] (A1)--(B1)--(C1)--cycle (A)--(A1) (B)--(B1) (C)--(C1) (A)--(C)--(B) (A1)--(C)--(E);
+  \foreach \p/\l/\q in {A/A/left,B/B/right,C/C/below,A1/A_1/above left,B1/B_1/above right,C1/C_1/above,E/E/right,F/F/below left}{
+    \fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\l$};}
+\end{tikzpicture}}]
+\partmarks{6,8}
+在正三棱柱 $ABC-A_1B_1C_1$ 中，$AB=AA_1=2$，$E$、$F$ 分别为 $BB_1$、$AC$ 的中点（如图）．
+
+\begin{parts}
+\item 求证：$BF\parallel$ 平面 $A_1EC$；\answerspace{12}
+\item 求平面 $A_1EC$ 与平面 $ABC$ 所成锐二面角的大小．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问取 $A_1C$ 的中点，构造平行四边形将线面平行化为线线平行（秋季第十课\enspace 线面平行的判定与性质）；第（2）问两平面只有一个公共点 $C$ 在图中可见，延长 $A_1E$ 与 $AB$ 得第二个公共点 $P$，找到交线后用三垂线作平面角（秋季第十一课\enspace 二面角：平面角的作法与向量求法）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 取 $A_1C$ 的中点 $G$（如下图），连接 $FG$、$EG$．因为 $F$ 为 $AC$ 的中点，所以 $FG\parallel AA_1$，$FG=\dfrac12AA_1$．\score{2}
+
+  又 $E$ 为 $BB_1$ 的中点，$BB_1\parallel AA_1$，$BB_1=AA_1$，所以 $BE\parallel FG$，$BE=FG$，四边形 $BEGF$ 是平行四边形，$BF\parallel EG$．\score{2}
+
+  因为 $EG\subset$ 平面 $A_1EC$，$BF\not\subset$ 平面 $A_1EC$，所以 $BF\parallel$ 平面 $A_1EC$．\score{2}
+  \item 在平面 $ABB_1A_1$ 内延长 $A_1E$、$AB$ 交于点 $P$．因为 $BE\parallel AA_1$，$BE=\dfrac12AA_1$，所以 $B$ 为 $AP$ 的中点，$AP=4$．$P$ 在平面 $A_1EC$ 内，也在平面 $ABC$ 内，所以两平面的交线为 $CP$．\score{2}
+
+  在 $\triangle ACP$ 中，$AC=2$，$AP=4$，$\angle CAP=\dfrac{\pi}3$，由余弦定理，$CP^2=4+16-2\times2\times4\times\dfrac12=12$，所以 $AC^2+CP^2=AP^2$，$AC\perp CP$．\score{2}
+
+  因为 $AA_1\perp$ 平面 $ABC$，所以 $AA_1\perp CP$；又 $AC\cap AA_1=A$，所以 $CP\perp$ 平面 $ACC_1A_1$，从而 $CP\perp A_1C$．\score{2}
+
+  所以 $\angle A_1CA$ 是平面 $A_1EC$ 与平面 $ABC$ 所成二面角的平面角．\score{1}
+
+  在 $\mathrm{Rt}\triangle A_1AC$ 中，$\tan\angle A_1CA=\dfrac{AA_1}{AC}=1$，$\angle A_1CA=\dfrac{\pi}4$，所以平面 $A_1EC$ 与平面 $ABC$ 所成锐二面角的大小为 $\dfrac{\pi}4$．\score{1}
+
+  也可建系：以 $A$ 为原点，$AC$ 所在直线为 $y$ 轴，过 $A$ 且在平面 $ABC$ 内垂直于 $AC$ 的直线为 $x$ 轴，$AA_1$ 所在直线为 $z$ 轴，则 $A_1\left(0,0,2\right)$，$C\left(0,2,0\right)$，$E\left(\sqrt3,1,1\right)$．$\overrightarrow{A_1C}=\left(0,2,-2\right)$，$\overrightarrow{A_1E}=\left(\sqrt3,1,-1\right)$，平面 $A_1EC$ 的一个法向量为 $\overrightarrow n=\left(0,1,1\right)$，平面 $ABC$ 的一个法向量为 $\overrightarrow m=\left(0,0,1\right)$，$\dfrac{\left\lvert\overrightarrow m\cdot\overrightarrow n\right\rvert}{\left\lvert\overrightarrow m\right\rvert\left\lvert\overrightarrow n\right\rvert}=\dfrac{\sqrt2}2$，所成锐二面角的大小为 $\dfrac{\pi}4$．
+\end{parts}
+\centerfigure{%
+  \begin{tikzpicture}[x=.82cm,y=.82cm,font=\footnotesize,line cap=round,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.6,0); \coordinate (C) at (1.55,-.6);
+    \coordinate (A1) at (0,2.6); \coordinate (B1) at (2.6,2.6); \coordinate (C1) at (1.55,2);
+    \coordinate (E) at (2.6,1.3); \coordinate (F) at ($(A)!.5!(C)$); \coordinate (G) at ($(A1)!.5!(C)$);
+    \coordinate (P) at (5.2,0);
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(B) (A1)--(E) (F)--(B);
+    \draw[mmsInk,line width=.6pt] (A1)--(B1)--(C1)--cycle (A)--(A1) (B)--(B1) (C)--(C1) (A)--(C)--(B) (A1)--(C)--(E);
+    \draw[mmsInk,line width=.45pt] (B)--(P) (E)--(P);
+    \draw[mmsAccent,line width=.6pt] (F)--(G)--(E) (C)--(P);
+    \foreach \p/\l/\q in {A/A/left,B/B/below,C/C/below,A1/A_1/above left,B1/B_1/above right,C1/C_1/above,E/E/above right,F/F/below left,G/G/left,P/P/right}{
+      \fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\l$};}
+  \end{tikzpicture}}{辅助线}
+\end{solution}
+
+% 题源ID：EVIII-S17-T19；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2022二模/1435-虹口区高三二模（2022.06）.pdf（2022虹口二模）（第3页，答案第5页）；题号：T18（本卷作第19题）；范围：保留原题的函数（取原题第（1）问所得 b=−1）；第（1）问由“求b并证明单调递增”改为“判断奇偶性并用导数证明严格增”；第（2）问由双变量不等式恒成立改为“对任意x>0，f(a+ln x)+f(−x)≤0恒成立”（与第一套第19题的“存在x使不等式成立”不同）．方案编号：函数性质与导数．教学功能：用奇偶性与单调性去掉 f，化为参数不等式恒成立，再用导数求最小值．
+\begin{exercise}[2022虹口二模·T18]
+\partmarks{6,8}
+已知函数 $f\left(x\right)=\dfrac{3^x-1}{3^x+1}$．
+
+\begin{parts}
+\item 判断函数 $y=f\left(x\right)$ 的奇偶性，并用导数证明 $y=f\left(x\right)$ 在 $\R$ 上是严格增函数；\answerspace{12}
+\item 若对任意 $x\in\left(0,+\infty\right)$，不等式 $f\left(a+\ln x\right)+f\left(-x\right)\leq0$ 恒成立，求实数 $a$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问先判断奇偶性，单调性由导数的符号得到（秋季第十七课\enspace 单调性）；第（2）问由奇偶性将 $f\left(-x\right)$ 移到右边，再由单调性去掉 $f$（秋季第三课\enspace 解抽象不等式）；“对任意 $x$ 恒成立”分离参数后与最小值比较，最小值用导数求（秋季第一课\enspace 恒成立与有解）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 定义域为 $\R$，关于原点对称．$f\left(-x\right)=\dfrac{3^{-x}-1}{3^{-x}+1}=\dfrac{1-3^x}{1+3^x}=-f\left(x\right)$，所以 $y=f\left(x\right)$ 是奇函数．\score{2}
+
+  $f\left(x\right)=1-\dfrac2{3^x+1}$，$f'\left(x\right)=\dfrac{2\cdot3^x\ln3}{\left(3^x+1\right)^2}$．\score{2}
+
+  对任意 $x\in\R$，$3^x>0$，$\ln3>0$，所以 $f'\left(x\right)>0$，$y=f\left(x\right)$ 在 $\R$ 上是严格增函数．\score{2}
+  \item 由 $f$ 是奇函数，$-f\left(-x\right)=f\left(x\right)$，不等式化为 $f\left(a+\ln x\right)\leq f\left(x\right)$．\score{2}
+
+  由 $f$ 在 $\R$ 上严格增，它等价于 $a+\ln x\leq x$，即 $a\leq x-\ln x$．\score{2}
+
+  所以原问题等价于：对任意 $x>0$，$a\leq x-\ln x$．设 $g\left(x\right)=x-\ln x$（$x>0$），只需 $a\leq g\left(x\right)$ 的最小值．\score{1}
+
+  $g'\left(x\right)=1-\dfrac1x=\dfrac{x-1}x$，当 $0<x<1$ 时 $g'\left(x\right)<0$，当 $x>1$ 时 $g'\left(x\right)>0$，$g\left(x\right)$ 在 $\left(0,1\right)$ 上严格减，在 $\left(1,+\infty\right)$ 上严格增，最小值为 $g\left(1\right)=1$．\score{2}
+
+  所以 $a$ 的取值范围是 $\left(-\infty,1\right]$．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S17-T20；类别：原创；精确路径：—；题号：—；范围：本套原创题之一（2021—2025届模考中未用的双曲线第20题没有“焦点到渐近线的距离、焦点三角形面积、由向量垂直求参数范围”的组合）．按 stage3-plan 第十七套：（1）焦点到渐近线的距离 4 分；（2）焦点三角形的面积 6 分（与第五套第20题的 PF1⊥PF2 不同，用 ∠F1PF2=π/3）；（3）由 OA⊥OB 求直线纵截距 m 的范围 8 分（与第五套第20题“过 F2 的直线与右支交于 A、B，MA⊥MB 求 M 的横坐标”不同）．教学功能：焦点到渐近线的距离等于 b；焦点三角形用定义与余弦定理；设而不求处理垂直条件，并核对与渐近线平行、判别式的限制．
+\begin{exercise}
+\partmarks{4,6,8}
+已知双曲线 $\Gamma:x^2-\dfrac{y^2}{b^2}=1$（$b>0$）的左、右焦点分别为 $F_1$、$F_2$，$O$ 为坐标原点．
+
+\begin{parts}
+\item 若 $F_2$ 到 $\Gamma$ 的渐近线的距离为 $\sqrt2$，求 $\Gamma$ 的离心率；\answerspace{8}
+\item 在（1）的条件下，点 $P$ 在 $\Gamma$ 上，且 $\angle F_1PF_2=\dfrac{\pi}3$，求 $\triangle PF_1F_2$ 的面积；\answerspace{12}
+\item 在（1）的条件下，直线 $l:y=kx+m$ 与 $\Gamma$ 交于 $A$、$B$ 两点，且 $\overrightarrow{OA}\perp\overrightarrow{OB}$，求实数 $m$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问焦点到渐近线的距离恒等于 $b$（秋季第八课\enspace 双曲线的渐近线）；第（2）问用定义 $\left\lvert u-v\right\rvert=2a$ 与余弦定理求 $uv$，不必求出 $P$ 的坐标（秋季第八课\enspace 双曲线的定义与焦点三角形）；第（3）问垂直条件用坐标写成数量积为零，设而不求代入韦达定理（秋季第九课\enspace 设而不求与向量条件），最后核对二次项系数不为零（直线不与渐近线平行）与判别式，$m^2=6$ 对应的直线与渐近线平行，只有一个交点（寒假 MMS2 第六课\enspace 解析几何中斜率的存在性与位置关系）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 设 $c=\sqrt{1+b^2}$，则 $F_2\left(c,0\right)$，$\Gamma$ 的渐近线为 $bx\pm y=0$．\score{1}
+
+  $F_2$ 到渐近线的距离 $d=\dfrac{bc}{\sqrt{b^2+1}}=b$，\score{1}
+
+  所以 $b=\sqrt2$，$c=\sqrt3$，\score{1}
+
+  离心率 $e=\dfrac ca=\sqrt3$．\score{1}
+  \item 由（1），$\Gamma:x^2-\dfrac{y^2}2=1$，$\left\lvert F_1F_2\right\rvert=2\sqrt3$．设 $\left\lvert PF_1\right\rvert=u$，$\left\lvert PF_2\right\rvert=v$，由双曲线的定义，$\left\lvert u-v\right\rvert=2$．\score{1}
+
+  在 $\triangle PF_1F_2$ 中，由余弦定理，$u^2+v^2-2uv\cos\dfrac{\pi}3=12$，即 $u^2+v^2-uv=12$．\score{2}
+
+  所以 $\left(u-v\right)^2+uv=12$，$uv=12-4=8$．\score{2}
+
+  $\triangle PF_1F_2$ 的面积 $S=\dfrac12uv\sin\dfrac{\pi}3=\dfrac12\times8\times\dfrac{\sqrt3}2=2\sqrt3$．\score{1}
+  \item 设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$．将 $y=kx+m$ 代入 $2x^2-y^2=2$，得
+$$
+  \left(2-k^2\right)x^2-2kmx-m^2-2=0 .
+$$
+\score{1}
+
+  直线与 $\Gamma$ 有两个交点，须 $2-k^2\neq0$，且 $\Delta=4k^2m^2+4\left(2-k^2\right)\left(m^2+2\right)>0$，即 $k^2<m^2+2$．\score{2}
+
+  由韦达定理，$x_1+x_2=\dfrac{2km}{2-k^2}$，$x_1x_2=-\dfrac{m^2+2}{2-k^2}$．\score{1}
+
+  $y_1y_2=k^2x_1x_2+km\left(x_1+x_2\right)+m^2=\dfrac{2m^2-2k^2}{2-k^2}$，所以
+$$
+  \overrightarrow{OA}\cdot\overrightarrow{OB}=x_1x_2+y_1y_2=\dfrac{m^2-2k^2-2}{2-k^2} .
+$$
+\score{2}
+
+  由 $\overrightarrow{OA}\perp\overrightarrow{OB}$，得 $m^2=2k^2+2$，即 $k^2=\dfrac{m^2-2}2$．\score{1}
+
+  由 $k^2\geq0$，得 $m^2\geq2$；由 $k^2\neq2$，得 $m^2\neq6$；此时 $m^2+2-k^2=\dfrac{m^2+6}2>0$，判别式条件成立．所以 $m$ 的取值范围是 $\left(-\infty,-\sqrt6\right)\cup\left(-\sqrt6,-\sqrt2\right]\cup\left[\sqrt2,\sqrt6\right)\cup\left(\sqrt6,+\infty\right)$．\score{1}
+\end{parts}
+\end{solution}
+
+\answertable

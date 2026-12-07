@@ -1,0 +1,254 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 17：圆锥曲线：定义、方程与焦半径（对应 2026Fall 第八课“焦半径的坐标形式”“焦半径的角度形式与焦点弦”的上海卷考点）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{17}
+\label{ex:17}
+
+对应秋季讲义第八课的焦半径与焦点弦，处理含有到焦点的距离的弦的条件，核心方法有二：
+\begin{points}
+  \item 焦半径公式将到焦点的距离化为横坐标的一次式，长度条件随之化为坐标的一次方程；
+  \item 椭圆关于原点对称，以两个焦点为端点的条件可以化为过同一焦点的焦点弦．
+\end{points}
+
+\begin{definition}[弦、焦点弦与焦半径]\label{def:ev17:focal}%
+  设 $F$ 为椭圆、双曲线或抛物线 $\Gamma$ 的一个焦点（定义~\ref{def:analytic:ellipse}—\ref{def:analytic:parabola}）．$\Gamma$ 上两个不同点之间的线段称为 $\Gamma$ 的弦，经过 $F$ 的弦称为焦点弦；$\Gamma$ 上的点 $P$ 与 $F$ 之间的线段 $PF$ 及其长度都称为焦半径．
+\end{definition}
+
+
+% 题源ID：EVII-17-E01；类别：原创；数学来源：经典结论（焦半径公式）与高中常见的焦点弦定比问题；精确路径：Exercises/Exercise17/content.tex；题号：例1；范围：（1）两焦点距离的平方差是一次式，距离之和已知时求出两个焦半径（第3题引用）；（2）焦点弦定比条件经焦半径化为横坐标的两个一次方程，求弦的斜率并检验．教学功能：示范焦半径把长度条件化为横坐标的一次方程，支撑第1、3、4题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.6cm}\EVFigXVExRatio\end{minipage}}]
+%
+设 $c>0$，$F_1\left(-c,0\right)$，$F_2\left(c,0\right)$．
+\begin{parts}
+  \item 设 $a>0$，点 $P\left(x,y\right)$ 满足 $PF_1+PF_2=2a$．证明：$PF_1=a+\dfrac{cx}a$，$PF_2=a-\dfrac{cx}a$；
+  \item 设 $F$ 为椭圆 $\dfrac{x^2}9+\dfrac{y^2}5=1$ 的右焦点，点 $A$、$B$ 在椭圆上，且 $\overrightarrow{AF}=2\overrightarrow{FB}$．求直线 $AB$ 的斜率\mbox{（如图~\ref{fig:ev17:ex-ratio}）}．
+\end{parts}
+\end{example}
+\begin{analysis}
+两个距离平方后相减，二次项全部消去，和已知时即可求出差．第（2）问若联立直线与椭圆，须解含斜率的二次方程再比较两根，计算繁．焦半径公式将 $AF$、$BF$ 化为横坐标的一次式：向量条件给出横坐标的一个一次方程，长度之比给出另一个，联立即得两点的横坐标，不必先设斜率．最后检验所得的点在椭圆上，并说明斜率有两个值．
+\end{analysis}
+\begin{solution}
+\begin{parts}
+  \item 由公理~\ref{ax:ev14:circle}中的距离公式，$PF_1^2-PF_2^2=\left(\left(x+c\right)^2+y^2\right)-\left(\left(x-c\right)^2+y^2\right)=4cx$．而 $PF_1+PF_2=2a>0$，故 $PF_1-PF_2=\dfrac{2cx}a$，与 $PF_1+PF_2=2a$ 相加、相减再除以 $2$，即得结论．
+  \item $a=3$，$c=2$，$F\left(2,0\right)$．由教材中椭圆的标准方程，椭圆上的点到两个焦点的距离之和为 $6$，由（1），$AF=3-\dfrac23x_A$，$BF=3-\dfrac23x_B$．由 $\overrightarrow{AF}=2\overrightarrow{FB}$，$2-x_A=2\left(x_B-2\right)$，$y_A=-2y_B$，且 $AF=2BF$，即 $3-\dfrac23x_A=6-\dfrac43x_B$．两个一次方程联立，得 $x_A=\dfrac34$，$x_B=\dfrac{21}8$．
+
+  于是 $y_A^2=5\left(1-\dfrac{x_A^2}9\right)=\dfrac{75}{16}$，$y_A=\pm\dfrac{5\sqrt3}4$，直线 $AB$ 的斜率为 $\dfrac{y_A}{x_A-2}=\mp\sqrt3$．反之，$A\left(\dfrac34,\pm\dfrac{5\sqrt3}4\right)$ 与 $B\left(\dfrac{21}8,\mp\dfrac{5\sqrt3}8\right)$ 都在椭圆上，且 $\overrightarrow{AF}=2\overrightarrow{FB}$．所以直线 $AB$ 的斜率为 $\sqrt3$ 或 $-\sqrt3$．
+\end{parts}
+\end{solution}
+
+% 题源ID：EVII-17-E02；类别：原创；数学来源：高中常见的平行焦半径与梯形面积问题；精确路径：Exercises/Exercise17/content.tex；题号：例2；范围：由中心对称把分别以两个焦点为端点的平行焦半径化为过一个焦点的焦点弦，梯形面积化为三角形面积，焦点弦设为 x=sy-1，以根与系数的关系表示纵坐标之差，求最大值并说明取到．教学功能：示范中心对称化为焦点弦的方法与焦点弦的设法，支撑第2题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.3cm}\EVFigXVExSymmetric\end{minipage}}]
+%
+已知椭圆 $\dfrac{x^2}4+\dfrac{y^2}3=1$ 的左、右焦点分别为 $F_1$、$F_2$，点 $A$、$B$ 在椭圆上且都在 $x$ 轴上方，$F_1A\parallel F_2B$．求四边形 $F_1F_2BA$ 面积的最大值\mbox{（如图~\ref{fig:ev17:ex-symmetric}）}．
+\end{example}
+\begin{analysis}
+两条平行的焦半径以不同的焦点为端点，分别设直线须用两个参数．椭圆关于原点对称，这一对称将 $F_2$ 变为 $F_1$，将 $B$ 变为椭圆上的点 $B'$，$\overrightarrow{F_2B}$ 变为 $-\overrightarrow{F_1B'}$，于是两条焦半径拼成过 $F_1$ 的一条焦点弦 $AB'$，梯形的面积也化为三角形的面积．
+
+焦点弦设为 $x=sy-1$，包含垂直于 $x$ 轴的位置；设为 $y=k\left(x+1\right)$ 会遗漏这一位置，而最大值恰在此处取到．
+\end{analysis}
+\begin{solution}
+$F_1\left(-1,0\right)$，$F_2\left(1,0\right)$．记 $B$ 关于原点的对称点为 $B'$．椭圆的方程关于原点对称，故 $B'$ 在椭圆上，$y_{B'}<0$，且 $\overrightarrow{F_1B'}=-\overrightarrow{F_2B}$．$\overrightarrow{F_1A}$、$\overrightarrow{F_2B}$ 平行且纵坐标都为正，二者同向，故 $\overrightarrow{F_1B'}$ 与 $\overrightarrow{F_1A}$ 反向，$F_1$ 在线段 $AB'$ 上，$AB'=F_1A+F_2B$．
+
+梯形 $F_1F_2BA$ 的高 $h$ 等于 $F_2$ 到直线 $AB'$ 的距离，故其面积 $S=\dfrac12\left(F_1A+F_2B\right)h=\dfrac12AB'\cdot h=S_{\triangle AB'F_2}$．又 $F_1$ 在线段 $AB'$ 上，$S=S_{\triangle AF_1F_2}+S_{\triangle B'F_1F_2}=y_A-y_{B'}$．
+
+直线 $AB'$ 经过 $F_1$ 且不平行于 $x$ 轴，设为 $x=sy-1$，代入椭圆方程得 $\left(3s^2+4\right)y^2-6sy-9=0$，$y_A$、$y_{B'}$ 是它的两根．由根与系数的关系，
+$$
+  \left(y_A-y_{B'}\right)^2=\dfrac{36s^2}{\left(3s^2+4\right)^2}+\dfrac{36}{3s^2+4}=\dfrac{144\left(s^2+1\right)}{\left(3s^2+4\right)^2}.
+$$
+
+记 $t=\sqrt{s^2+1}\geq1$，则 $S=\dfrac{12t}{3t^2+1}$，而 $3t^2+1-4t=\left(3t-1\right)\left(t-1\right)\geq0$，故 $S\leq3$，等号当且仅当 $t=1$，即 $s=0$．此时 $A\left(-1,\dfrac32\right)$，$B\left(1,\dfrac32\right)$，四边形为矩形，面积为 $3$．所以面积的最大值为 $3$．
+\end{solution}
+% 题源ID：EVII-17-P01；类别：规范化整理；精确路径：课程LaTeX/上海高考数学合集/原卷/2021年普通高等学校招生全国统一考试 上海数学试卷.pdf（第1页）；题号：T11；范围：长度记号 |AF| 等按本书写作 AF；其余不变．教学功能：由抛物线的焦半径得到横坐标之差，再求弦的斜率（讲义“焦半径的坐标形式”）．
+\difficulty{2}
+\begin{exercise}[2021上海高考·T11]
+已知点 $F$ 是抛物线 $\Gamma$：$y^2=2px$（$p>0$）的焦点，第一象限的点 $A$、$B$ 在 $\Gamma$ 上，已知 $AF=2$，$BF=4$，$AB=3$，则直线 $AB$ 的斜率为\blank[3em]{$\dfrac{\sqrt5}2$}．
+\end{exercise}
+\begin{hint}
+仿照例1，由抛物线的定义将 $AF$、$BF$ 化为横坐标的一次式，求出横坐标之差，再由 $AB$ 求纵坐标之差，并判断其符号．
+\end{hint}
+\begin{solution}
+由教材中抛物线的标准方程，$\Gamma$ 的焦点为 $F\left(\dfrac p2,0\right)$，准线为 $x=-\dfrac p2$．由抛物线的定义，$AF$ 等于 $A$ 到准线的距离，$x_A>0$，故 $AF=x_A+\dfrac p2=2$；$B$ 也在 $\Gamma$ 上，同理 $BF=x_B+\dfrac p2=4$，故 $x_B-x_A=2$．
+
+由距离公式，$\left(x_B-x_A\right)^2+\left(y_B-y_A\right)^2=9$，$\left(y_B-y_A\right)^2=5$．
+
+两点在第一象限，$y=\sqrt{2px}$ 随 $x$ 增大而增大，$x_B>x_A$，故 $y_B-y_A=\sqrt5$，斜率为 $\dfrac{\sqrt5}2$．
+\end{solution}
+\begin{remark}
+满足条件的 $p$ 存在：由 $x_A=2-\dfrac p2$，$x_B=4-\dfrac p2$，$y_A^2=4p-p^2$，$y_B^2=8p-p^2$，条件 $AB=3$ 化为 $\sqrt{8p-p^2}-\sqrt{4p-p^2}=\sqrt5$，平方整理得 $36p^2-120p+25=0$；代回检验，$0<p<4$ 中只有 $p=\dfrac{10+5\sqrt3}6$ 满足，此时 $x_A>0$，两点确在第一象限．与例1相同，焦半径将距离条件化为横坐标的条件．
+\end{remark}
+
+% 题源ID：EVII-17-P02；类别：规范化整理；精确路径：课程LaTeX/上海高考数学合集/原卷/2021年普通高等学校招生全国统一考试 上海数学试卷.pdf（第4页）；题号：T20；范围：只取第（3）问，连同共用题干作为一道题，删去第（1）（2）问；其余不变．教学功能：利用椭圆的中心对称把两个焦点的条件化为过一个焦点的焦点弦，再证明满足条件的直线存在且唯一（讲义“焦半径的角度形式与焦点弦”）．
+\needlines{19}
+\difficulty{2}
+\begin{exercise}[2021上海高考·T20（3）]
+\label{task:ev17:exam-focal}%
+已知点 $F_1$、$F_2$ 分别是椭圆 $\Gamma$：$\dfrac{x^2}2+y^2=1$ 的左、右焦点，直线 $l$ 过点 $P\left(m,0\right)$（$m<-\sqrt2$）交椭圆 $\Gamma$ 于 $x$ 轴上方的点 $A$、点 $B$ 两点，且点 $A$ 在线段 $BP$ 上．对任意点 $P$，是否存在唯一的直线 $l$，使得 $\overrightarrow{F_1A}\parallel\overrightarrow{F_2B}$ 成立？若存在，求出直线 $l$ 的斜率；若不存在，说明理由．
+
+\begin{parts}
+  \item
+  记 $B$ 关于原点的对称点为 $B'$．证明 $B'$ 在 $\Gamma$ 上，且 $\overrightarrow{F_1B'}=-\overrightarrow{F_2B}$；由此将条件 $\overrightarrow{F_1A}\parallel\overrightarrow{F_2B}$ 化为 $A$、$F_1$、$B'$ 三点之间的关系．
+  \answerspace{14}
+
+  \needlines{15}
+  \item
+  回答题中的问题．
+  \answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 利用椭圆的方程关于原点对称，并写出两个向量的坐标．
+  \item 仿照例2，将过 $F_1$ 的直线 $AB'$ 设为 $x=sy-1$，用 $s$ 表示直线 $AB$ 的斜率及其与 $x$ 轴交点的横坐标，再讨论 $m$ 与 $s$ 的对应．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item $a=\sqrt2$，$b=1$，$c=1$，$F_1\left(-1,0\right)$，$F_2\left(1,0\right)$．设 $B\left(x_B,y_B\right)$，则 $B'\left(-x_B,-y_B\right)$．由方程 $\dfrac{x^2}2+y^2=1$ 关于原点对称，$B'$ 在 $\Gamma$ 上，且 $y_{B'}<0$．又 $\overrightarrow{F_1B'}=\left(1-x_B,-y_B\right)=-\overrightarrow{F_2B}$，而 $F_1$ 不在 $\Gamma$ 上，$\overrightarrow{F_1A}\neq\overrightarrow{0}$，$\overrightarrow{F_1B'}\neq\overrightarrow{0}$．所以 $\overrightarrow{F_1A}\parallel\overrightarrow{F_2B}$ 当且仅当 $\overrightarrow{F_1A}\parallel\overrightarrow{F_1B'}$，即 $A$、$F_1$、$B'$ 三点共线．
+  \item 存在唯一的直线 $l$，其斜率为 $\dfrac1{\sqrt{2m^2-4}}$．由（1），只须讨论 $A$、$F_1$、$B'$ 三点共线的情形．
+  \begin{steps}
+    \item 设焦点弦．$A$ 在 $x$ 轴上方而 $B'$ 在下方，故直线 $AB'$ 不是 $x$ 轴，可设为 $x=sy-1$．代入椭圆方程得 $\left(s^2+2\right)y^2-2sy-1=0$，两根之积 $-\dfrac1{s^2+2}<0$，两根为
+    $$
+      y_1=\dfrac{s+\sqrt{2s^2+2}}{s^2+2}>0,\qquad y_2=\dfrac{s-\sqrt{2s^2+2}}{s^2+2}<0,
+    $$
+    于是 $A\left(sy_1-1,y_1\right)$，$B'\left(sy_2-1,y_2\right)$，$B\left(1-sy_2,-y_2\right)$，$y_1+y_2=\dfrac{2s}{s^2+2}$．
+    \item 求直线 $AB$．$x_B-x_A=2-s\left(y_1+y_2\right)=\dfrac4{s^2+2}>0$，$y_B-y_A=-\left(y_1+y_2\right)$，故直线 $AB$ 的斜率 $k=-\dfrac s2$．
+    \begin{branches}
+      \item[$s=0$ 时：]$AB$ 平行于 $x$ 轴，不经过 $P$；
+      \item[$s\neq0$ 时：]$AB$ 与 $x$ 轴交点的横坐标为 $x_A-\dfrac{y_A}k=sy_1-1+\dfrac{2y_1}s=\dfrac{\left(s^2+2\right)y_1}s-1=\dfrac{\sqrt{2s^2+2}}s$．
+    \end{branches}
+    \item 唯一性．若直线 $l$ 满足要求，则 $m=\dfrac{\sqrt{2s^2+2}}s$．由 $m<0$ 得 $s<0$，再由 $m^2=2+\dfrac2{s^2}$ 得 $s=-\sqrt{\dfrac2{m^2-2}}$．$s$ 由 $m$ 唯一确定，$A$、$B'$ 是直线 $x=sy-1$ 与 $\Gamma$ 的交点中分别位于 $x$ 轴上方与下方的点，$B$ 随之确定，所以 $l$ 至多一条．
+    \item 存在性．取 $s=-\sqrt{\dfrac2{m^2-2}}$，按上式作出 $A$、$B$，则 $y_A=y_1>0$，$y_B=-y_2>0$，直线 $AB$ 经过 $P\left(m,0\right)$，且 $\overrightarrow{F_1A}\parallel\overrightarrow{F_2B}$．又斜率 $k=-\dfrac s2>0$，$x_A-m=\dfrac{y_A}k>0$，$x_B-x_A>0$，故 $m<x_A<x_B$，$A$ 在线段 $BP$ 上．直线与椭圆至多有两个公共点，所以 $l$ 与 $\Gamma$ 恰交于 $A$、$B$．
+  \end{steps}
+
+  所以对任意点 $P$，满足条件的直线 $l$ 存在且唯一，斜率为 $-\dfrac s2=\dfrac12\sqrt{\dfrac2{m^2-2}}=\dfrac1{\sqrt{2m^2-4}}$．
+\end{parts}
+\end{solution}
+\begin{remark}
+关键一步是利用椭圆的中心对称：$\overrightarrow{F_2B}$ 与 $\overrightarrow{F_1B'}$ 互为相反向量，两个焦点的条件化为过 $F_1$ 的一条焦点弦 $AB'$．此后由焦点弦的参数 $s$ 同时确定直线 $AB$ 的斜率与截距，$m$ 与 $s$ 一一对应，存在与唯一一并得到；检验 $A$ 在线段 $BP$ 上是题设的要求，不能省去．
+\end{remark}
+
+% 题源ID：EVII-17-P03；类别：原创；数学来源：经典结论（椭圆的标准方程）；精确路径：Exercises/Exercise17/content.tex；题号：第3题；范围：第五轮改为引导式三问：(a) 由例1（1）的焦半径两边平方得到方程；(b) 由方程配方得到两个焦半径的平方；(c) 由 |x|≤a 判断符号后开方，证明满足方程的点在椭圆上．距离之和等于焦距时的点集移入点评，删去双曲线的标准方程与焦点准线两题．
+\needlines{16}
+\begin{theorem}[椭圆的标准方程]\label{thm:ev17:ellipse}%
+  设 $a>c>0$，$b=\sqrt{a^2-c^2}$，$F_1\left(-c,0\right)$，$F_2\left(c,0\right)$，则以 $F_1,F_2$ 为焦点、满足 $PF_1+PF_2=2a$ 的椭圆（定义~\ref{def:analytic:ellipse}）的方程是 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev17:ellipse}%
+设 $a>c>0$，$b=\sqrt{a^2-c^2}$，$F_1\left(-c,0\right)$，$F_2\left(c,0\right)$，$P\left(x,y\right)$．
+
+\begin{parts}
+  \item
+  设 $PF_1+PF_2=2a$．由例1（1），$PF_1=a+\dfrac{cx}a$；将这一等式两边平方，证明 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$．
+  \answerspace{10}
+
+  \needlines{9}
+  \item
+  设 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$．用 $x$ 表示 $y^2$，证明 $PF_1^2=\left(a+\dfrac{cx}a\right)^2$，$PF_2^2=\left(a-\dfrac{cx}a\right)^2$．
+  \answerspace{9}
+
+  \needlines{9}
+  \item
+  在第（2）问的条件下，证明 $\left\lvert x\right\rvert\leq a$，进而证明 $PF_1=a+\dfrac{cx}a$，$PF_2=a-\dfrac{cx}a$；并由此证明定理~\ref{thm:ev17:ellipse}．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 由距离公式，$PF_1^2=\left(x+c\right)^2+y^2$；与 $\left(a+\dfrac{cx}a\right)^2$ 比较后整理，再除以 $b^2$．
+  \item 由方程得 $y^2=b^2-\dfrac{b^2x^2}{a^2}$，代入 $PF_1^2=\left(x+c\right)^2+y^2$ 后配成完全平方．
+  \item 由方程得 $\dfrac{x^2}{a^2}\leq1$；开方前判断 $a\pm\dfrac{cx}a$ 的符号，再按定义~\ref{def:analytic:curve-equation}说明两个方向．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由例1（1）与距离公式，
+  $$
+    \left(x+c\right)^2+y^2=PF_1^2=\left(a+\dfrac{cx}a\right)^2=a^2+2cx+\dfrac{c^2x^2}{a^2},
+  $$
+  整理得 $\dfrac{a^2-c^2}{a^2}x^2+y^2=a^2-c^2$．
+
+  两边同除以 $b^2=a^2-c^2>0$，得 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$．
+  \item 由方程，$y^2=b^2-\dfrac{b^2x^2}{a^2}=a^2-c^2-\dfrac{\left(a^2-c^2\right)x^2}{a^2}$．于是
+  $$
+    PF_1^2=\left(x+c\right)^2+a^2-c^2-\dfrac{\left(a^2-c^2\right)x^2}{a^2}=\dfrac{c^2x^2}{a^2}+2cx+a^2=\left(a+\dfrac{cx}a\right)^2,
+  $$
+  将 $c$ 换为 $-c$，同理 $PF_2^2=\left(x-c\right)^2+y^2=\dfrac{c^2x^2}{a^2}-2cx+a^2=\left(a-\dfrac{cx}a\right)^2$．
+  \item 由方程，$\dfrac{x^2}{a^2}=1-\dfrac{y^2}{b^2}\leq1$，即 $x^2\leq a^2$，由定理~\ref{thm:ev01:square-order}，$\left\lvert x\right\rvert\leq a$．
+
+  于是 $\left\lvert\dfrac{cx}a\right\rvert\leq c<a$，故 $a+\dfrac{cx}a>0$，$a-\dfrac{cx}a>0$．由第（2）问与定理~\ref{thm:ev01:square-order}，$PF_1=a+\dfrac{cx}a$，$PF_2=a-\dfrac{cx}a$，$PF_1+PF_2=2a$．
+
+  第（1）问说明椭圆上的点都满足方程，上面说明满足方程的点都在椭圆上，由定义~\ref{def:analytic:curve-equation}，定理~\ref{thm:ev17:ellipse}成立．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（3）问开方时必须判断底数的符号，这是从方程回到椭圆的关键．定义~\ref{def:analytic:ellipse}中 $a>c$ 的条件不能删去：$a=c$ 时，同样的推导给出 $y=0$，$-c\leq x\leq c$，满足 $PF_1+PF_2=2c$ 的点组成线段 $F_1F_2$．由第（3）问，椭圆上的点满足 $PF_1=a+ex$，$PF_2=a-ex$（$e=\dfrac ca$），称为焦半径公式．
+\end{remark}
+
+% 题源ID：EVII-17-P04；类别：原创；数学来源：经典结论（焦点弦与通径），高中常见的焦点弦长问题；精确路径：Exercises/Exercise17/content.tex；题号：第4题；范围：第五轮改为引导式三问：题干给出方向角 θ 的存在；(a) 由焦半径的坐标形式与 x_A=c+AF·cosθ 得到焦半径的角度形式；(b) 设 FB=t·FA，证明 t<0，由 (a) 得到焦点弦两段倒数和为定值；(c) 求焦点弦长的最小值．
+\needlines{21}
+\begin{theorem}[椭圆的焦点弦]\label{thm:ev17:focal-chord}%
+  \sidefigure[4.0cm]{\EVFigXVFocalChord}{%
+  设椭圆 $C$：$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>b>0$）的离心率为 $e$，右焦点为 $F$．若点 $A$ 在 $C$ 上，实数 $\theta$ 满足 $\overrightarrow{FA}=AF\cdot\left(\cos\theta,\sin\theta\right)$\mbox{（如图~\ref{fig:ev17:focal-chord}）}，则 $AF=\dfrac{b^2}{a\left(1+e\cos\theta\right)}$；若过 $F$ 的直线与 $C$ 交于不同的两点 $A,B$，则 $\dfrac1{AF}+\dfrac1{BF}=\dfrac{2a}{b^2}$．}
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev17:focal-chord}%
+设椭圆 $C$：$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>b>0$），$c=\sqrt{a^2-b^2}$，$e=\dfrac ca$，$F\left(c,0\right)$．由 $\dfrac{c^2}{a^2}<1$，$F$ 不在 $C$ 上；对 $C$ 上任意一点 $A$，点 $\left(\dfrac{x_A-c}{AF},\dfrac{y_A}{AF}\right)$ 在单位圆上，由公理~\ref{ax:ev14:circle}（4），存在实数 $\theta$ 使 $\overrightarrow{FA}=AF\cdot\left(\cos\theta,\sin\theta\right)$，这样的 $\theta$ 称为 $\overrightarrow{FA}$ 的一个方向角．
+
+\begin{parts}
+  \item
+  设点 $A$ 在 $C$ 上，$\overrightarrow{FA}=AF\cdot\left(\cos\theta,\sin\theta\right)$．由定理~\ref{thm:ev17:ellipse}与例1（1），$AF=a-ex_A$；利用 $x_A=c+AF\cdot\cos\theta$，证明 $AF=\dfrac{b^2}{a\left(1+e\cos\theta\right)}$．
+  \answerspace{12}
+
+  \needlines{13}
+  \item
+  设过 $F$ 的直线与 $C$ 交于不同的两点 $A,B$，由公理~\ref{ax:ev16:coordinates}（3），存在实数 $t$ 使 $\overrightarrow{FB}=t\overrightarrow{FA}$．证明 $t<0$，并由第（1）问证明定理~\ref{thm:ev17:focal-chord}的第二个结论．
+  % !FRR necessary-exercise-figure: 方向角 θ 由向量 FA 的方向定义，图示给出 θ 的度量位置与焦点弦的两端，文字难以等价表述这一角的位置；图中不含推导．留白取名义18行，使留白在页面压缩30%后仍不低于图高．
+  \answerspace{20}
+
+  \needlines{12}
+  \item
+  求过 $F$ 的弦的长度的最小值，并指出取到最小值时弦的位置．
+  \answerspace{15}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 将 $x_A=c+AF\cdot\cos\theta$ 代入 $AF=a-ex_A$，解出 $AF$；除以 $1+e\cos\theta$ 前说明它为正．
+  \item 若 $t>0$，则 $\overrightarrow{FB}$ 与 $\overrightarrow{FA}$ 有相同的方向角，由第（1）问比较 $BF$ 与 $AF$；$t<0$ 时 $\theta+\pi$ 是 $\overrightarrow{FB}$ 的方向角，利用和角公式求 $\cos\left(\theta+\pi\right)$．
+  \item 由第（2）问，弦长等于 $AF+BF$；由第（1）问写成 $\theta$ 的式子，考虑 $\cos^2\theta$ 取何值时分母最大．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 由定理~\ref{thm:ev17:ellipse}，$A$ 到 $F_1\left(-c,0\right)$ 与 $F$ 的距离之和为 $2a$，由例1（1），$AF=a-\dfrac{cx_A}a=a-ex_A$．
+
+  由 $\overrightarrow{FA}=AF\cdot\left(\cos\theta,\sin\theta\right)$，$x_A=c+AF\cdot\cos\theta$，代入得 $AF=a-ec-e\cdot AF\cos\theta$，即 $AF\left(1+e\cos\theta\right)=a-ec=\dfrac{a^2-c^2}a=\dfrac{b^2}a$．
+
+  由定理~\ref{thm:ev14:sum}（1）与定理~\ref{thm:ev01:square}，$\cos^2\theta=1-\sin^2\theta\leq1$，由定理~\ref{thm:ev01:square-order}，$\left\lvert\cos\theta\right\rvert\leq1$，又 $0<e<1$，故 $1+e\cos\theta\geq1-e>0$．所以 $AF=\dfrac{b^2}{a\left(1+e\cos\theta\right)}$．
+  \item 设 $\overrightarrow{FA}=AF\cdot\left(\cos\theta,\sin\theta\right)$．$B\neq F$，故 $t\neq0$．
+
+  若 $t>0$，则 $BF=t\cdot AF$，$\overrightarrow{FB}=BF\cdot\left(\cos\theta,\sin\theta\right)$，由第（1）问，$BF=\dfrac{b^2}{a\left(1+e\cos\theta\right)}=AF$，于是 $t=1$，$B=A$，矛盾．所以 $t<0$．
+
+  此时 $BF=-t\cdot AF$，$\overrightarrow{FB}=BF\cdot\left(-\cos\theta,-\sin\theta\right)$．由定理~\ref{thm:ev14:sum}（2）中的和角公式与公理~\ref{ax:ev14:circle}（1）中的 $\cos\pi=-1$，$\sin\pi=0$，$\cos\left(\theta+\pi\right)=-\cos\theta$，$\sin\left(\theta+\pi\right)=-\sin\theta$，故 $\overrightarrow{FB}=BF\cdot\left(\cos\left(\theta+\pi\right),\sin\left(\theta+\pi\right)\right)$．
+
+  由第（1）问（以 $\theta+\pi$ 代替 $\theta$），$BF=\dfrac{b^2}{a\left(1-e\cos\theta\right)}$，于是
+  $$
+    \dfrac1{AF}+\dfrac1{BF}=\dfrac{a\left(1+e\cos\theta\right)+a\left(1-e\cos\theta\right)}{b^2}=\dfrac{2a}{b^2}.
+  $$
+  \item 最小值为 $\dfrac{2b^2}a$，此时弦垂直于 $x$ 轴．
+
+  设弦为 $AB$，$\overrightarrow{FB}=t\overrightarrow{FA}$．由第（2）问，$t<0$，$\overrightarrow{AB}=\left(t-1\right)\overrightarrow{FA}$，$AB=\left(1-t\right)AF=AF+BF$．由第（1）（2）问，
+  $$
+    AB=\dfrac{b^2}a\left(\dfrac1{1+e\cos\theta}+\dfrac1{1-e\cos\theta}\right)=\dfrac{2b^2}{a\left(1-e^2\cos^2\theta\right)}\geq\dfrac{2b^2}a,
+  $$
+  等号当且仅当 $\cos\theta=0$，即 $x_A=c$，弦在直线 $x=c$ 上．
+
+  直线 $x=c$ 与 $C$ 交于 $\left(c,\pm\dfrac{b^2}a\right)$，弦长为 $\dfrac{2b^2}a$，最小值取到．
+\end{parts}
+\end{solution}
+\begin{remark}
+焦半径只依赖于 $\overrightarrow{FA}$ 的方向角 $\theta$，过焦点的弦的两端对应 $\theta$ 与 $\theta+\pi$，倒数和中含 $\cos\theta$ 的项相互抵消；第（2）问中 $t<0$ 说明焦点在弦的两端之间．最短的焦点弦垂直于长轴，称为通径．第~\ref{task:ev17:exam-focal}~题中的 $A$、$B'$ 正是过左焦点的焦点弦的两端，由对称性，第（2）问的结论对左焦点同样成立：$\dfrac1{AF_1}+\dfrac1{B'F_1}=\dfrac{2a}{b^2}=2\sqrt2$．
+\end{remark}
+
+\answertable

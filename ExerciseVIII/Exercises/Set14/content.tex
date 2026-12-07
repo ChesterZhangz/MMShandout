@@ -1,0 +1,435 @@
+% !FRR editorial-standard: 2026-07
+% ExerciseVIII 第十四套（第十二课平面向量与复数之后，5月22日交，限时75分钟）：专题第2题（复数的运算）、第10题（数量积的范围）、第15题（复数的几何意义），第20题第（3）问（向量线性关系中系数的范围）．
+% 间隔复习：第11题（第六课 解三角形与三角应用）．
+% 题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{14}
+
+\section{填空题}
+\sectionnote{本大题共有11题，满分49分，第1—6题每题4分，第7—11题每题5分．}
+
+% 题源ID：EVIII-S14-T01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/14-2024ğĈĈÖĥŝÄ£.pdf（2024黄浦二模，第1页，答案第5页）；题号：T1；范围：仅统一符号与排版．教学功能：区间的并集，检查端点．
+\begin{exercise}[2024黄浦二模·T1]
+若集合 $A=\left[1,4\right]$，$B=\left[2,5\right]$，则 $A\cup B=$\blank[4em]{$\left[1,5\right]$}．
+\end{exercise}
+\begin{solution}
+$A\cup B=\left\{x\mid 1\leq x\leq4\text{ 或 }2\leq x\leq5\right\}=\left\{x\mid 1\leq x\leq5\right\}=\left[1,5\right]$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/12-2025崇明一模.pdf（第1页，答案第5页）；题号：T3；范围：仅统一符号与排版．教学功能：设复数的代数形式，由复数相等列方程（专题：复数的运算）．
+\begin{exercise}[2025崇明一模·T3]
+若复数 $z$ 满足 $2z+\overline z=1+\mathrm i$，其中 $\mathrm i$ 是虚数单位，则 $z=$\blank[4em]{$\dfrac13+\mathrm i$}．
+\end{exercise}
+\begin{approach}
+方程同时含 $z$ 与 $\overline z$，设 $z=a+b\mathrm i$（$a$、$b\in\R$）后由实部、虚部分别相等列方程（秋季第七课\enspace 复数的概念与代数运算）．
+\end{approach}
+\begin{solution}
+设 $z=a+b\mathrm i$（$a$、$b\in\R$），则 $2z+\overline z=3a+b\mathrm i=1+\mathrm i$．由复数相等，$3a=1$，$b=1$，所以 $z=\dfrac13+\mathrm i$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T03；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/05-2023奉贤二模.pdf（第1页，答案第6页）；题号：T10（本卷作第3题）；范围：仅统一符号与排版．教学功能：三角形的面积公式 $S=\dfrac12ab\sin C$ 与余弦定理联用，由面积条件求角．撤换：用户2026-11-12要求减少重复，原第3题2024黄浦一模·T8（由余弦定理求 cos A 再求 sin2A）与第十一套第3题设问相同，改为本题（方案编号D8）．
+\begin{exercise}[2023奉贤二模·T10]
+$\triangle ABC$ 的内角 $A$、$B$、$C$ 的对边分别为 $a$、$b$、$c$，若 $\triangle ABC$ 的面积为 $\dfrac{a^2+b^2-c^2}4$，则 $C=$\blank[3em]{$\dfrac{\pi}4$}．
+\end{exercise}
+\begin{approach}
+面积写成 $\dfrac12ab\sin C$，条件中的 $a^2+b^2-c^2$ 用余弦定理写成 $2ab\cos C$，比较两式得到角 $C$ 的三角函数值（秋季第七课\enspace 正弦定理、余弦定理与边角互化）．
+\end{approach}
+\begin{solution}
+由余弦定理，$a^2+b^2-c^2=2ab\cos C$，所以 $\triangle ABC$ 的面积 $S=\dfrac{2ab\cos C}4=\dfrac12ab\cos C$．又 $S=\dfrac12ab\sin C$，所以 $\sin C=\cos C$，即 $\tan C=1$．由 $C\in\left(0,\pi\right)$，得 $C=\dfrac{\pi}4$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T04；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/144-2023青浦一模.pdf（第1页，答案第5页）；题号：T6；范围：“f(x)在点(1,f(1))处的切线”改为“曲线y=f(x)在点(1,f(1))处的切线”．教学功能：导数的几何意义，斜率与倾斜角（第二阶段选填中的导数题）．
+\begin{exercise}[2023青浦一模·T6]
+已知函数 $f\left(x\right)=x^3-2x$，则曲线 $y=f\left(x\right)$ 在点 $\left(1,f\left(1\right)\right)$ 处的切线的倾斜角为\blank[3em]{$\dfrac{\pi}4$}．
+\end{exercise}
+\begin{approach}
+曲线在某点处切线的斜率等于该点的导数值（秋季第十七课\enspace 切线）．
+\end{approach}
+\begin{solution}
+$f'\left(x\right)=3x^2-2$，切线的斜率 $k=f'\left(1\right)=1$．倾斜角 $\theta\in\left[0,\pi\right)$ 且 $\tan\theta=1$，所以 $\theta=\dfrac{\pi}4$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T05；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/08-2023ğĈĈÖĥŝÄ£.pdf（2023黄浦二模，第1页，答案第5页）；题号：T7；范围：仅统一符号与排版．教学功能：由奇函数把自变量化到已知解析式的区间．
+\begin{exercise}[2023黄浦二模·T7]
+已知函数 $y=f\left(x\right)$ 是定义在 $\R$ 上的奇函数，且当 $x<0$ 时，$f\left(x\right)=\mathrm e^{ax}$．若 $f\left(\ln2\right)=-4$，则实数 $a$ 的值为\blank[3em]{$-2$}．
+\end{exercise}
+\begin{approach}
+已知解析式只在 $x<0$ 时给出，用 $f\left(x\right)=-f\left(-x\right)$ 将 $\ln2$ 换为 $-\ln2$（秋季第三课\enspace 奇偶性的判定与应用）．
+\end{approach}
+\begin{solution}
+$\ln2>0$，$-\ln2<0$．由奇函数，$f\left(\ln2\right)=-f\left(-\ln2\right)=-\mathrm e^{-a\ln2}=-2^{-a}$．由 $-2^{-a}=-4$，得 $-a=2$，$a=-2$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T06；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/13-2024崇明二模.pdf（第1页，答案第5页）；题号：T7；范围：仅统一符号与排版．教学功能：由二项展开式的通项列方程求参数．
+\begin{exercise}[2024崇明二模·T7]
+若 $\left(x+a\right)^5$ 的二项式展开式中 $x^2$ 的系数为 $10$，则 $a=$\blank[3em]{$1$}．
+\end{exercise}
+\begin{approach}
+由通项中 $x$ 的指数确定项数 $r$，再列系数方程（寒假第一课\enspace 二项展开式的通项）．
+\end{approach}
+\begin{solution}
+通项 $T_{r+1}=\mathrm C_5^rx^{5-r}a^r$．由 $5-r=2$，得 $r=3$，$x^2$ 的系数为 $\mathrm C_5^3a^3=10a^3=10$，所以 $a=1$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T07；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/08-2023ğĈĈÖĥŝÄ£.pdf（2023黄浦二模，第1页，答案第5页）；题号：T8；范围：原图按原卷重绘（圆柱与倒置的圆锥）；“cm”改为数学模式中的单位；其余不变．教学功能：组合体的表面积，区分去掉与新增的面．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意圆锥的顶点在下底面圆心、底面为圆柱的上底面．
+\begin{exercise}[2023黄浦二模·T8][0pt][{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,line cap=round,line join=round]
+  \fill[mmsRule!60] (-13.36,12.74)--(0,0)--(13.36,12.74) arc[start angle=-17.46,end angle=-162.54,x radius=14,y radius=4.2];
+  \draw[mmsMuted,line width=.4pt] (-13.36,12.74)--(0,0)--(13.36,12.74);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (14,0) arc[start angle=0,end angle=180,x radius=14,y radius=4.2];
+  \draw[mmsInk,line width=.6pt] (-14,0) arc[start angle=180,end angle=360,x radius=14,y radius=4.2];
+  \draw[mmsInk,line width=.6pt] (-14,0)--(-14,14) (14,0)--(14,14);
+  \draw[mmsInk,line width=.6pt] (0,14) ellipse[x radius=14,y radius=4.2];
+\end{tikzpicture}}]
+  如图，某学具可看作将一个底面半径与高都为 $10\,\mathrm{cm}$ 的圆柱挖去一个圆锥（此圆锥的顶点是圆柱的下底面圆心，底面是圆柱的上底面）所得到的几何体，则该学具的表面积为\blank[6em]{$\left(300+100\sqrt2\right)\pi$}$\mathrm{cm}^2$．
+\end{exercise}
+\begin{solution}
+该几何体的表面由圆柱的侧面、圆柱的下底面与圆锥的侧面组成，圆柱的上底面被挖去．圆柱的侧面积为 $2\pi\times10\times10=200\pi$，下底面面积为 $100\pi$．圆锥的母线长 $l=\sqrt{10^2+10^2}=10\sqrt2$，侧面积为 $\pi\times10\times10\sqrt2=100\sqrt2\pi$．所以表面积为 $\left(300+100\sqrt2\right)\pi\,\mathrm{cm}^2$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/10-2025金山二模.pdf（第1页，答案第5页）；题号：T9（本卷作第8题）；范围：仅统一符号与排版．教学功能：独立重复试验，用二项分布求“至少”型事件的概率．
+\begin{exercise}[2025金山二模·T9]
+体育课上需要进行投篮测试，规定每人投 $3$ 次，至少投中 $2$ 次才能通过测试．已知某同学每次投篮投中的概率均为 $0.6$，且各次投篮是否投中相互独立，则该同学通过测试的概率为\blank[3em]{$0.648$}．
+\end{exercise}
+\begin{approach}
+$3$ 次投篮是独立重复试验，投中次数服从二项分布，“至少投中 $2$ 次”按 $X=2$ 与 $X=3$ 两种互斥情形相加（寒假第二课\enspace 二项分布、超几何分布与正态分布）．
+\end{approach}
+\begin{solution}
+设该同学 $3$ 次投篮中投中的次数为 $X$，则 $X\sim B\left(3,0.6\right)$．通过测试即 $X\geq2$，
+$$
+P\left(X\geq2\right)=\mathrm C_3^2\times0.6^2\times0.4+\mathrm C_3^3\times0.6^3=0.432+0.216=0.648 .
+$$
+\end{solution}
+
+% 题源ID：EVIII-S14-T09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/13-2025ğĈĈÖĥŝÄ£.pdf（2025黄浦二模，第1页，答案第5页）；题号：T7；范围：仅统一符号与排版．教学功能：等比数列的基本量，由单调性取舍公比．
+\begin{exercise}[2025黄浦二模·T7]
+已知等比数列 $\left\{a_n\right\}$ 为严格增数列，其前 $n$ 项和为 $S_n$．若 $a_1a_{10}=a_8$，$S_4-S_1=\dfrac{21}4$，则该数列的公比为\blank[3em]{$4$}．
+\end{exercise}
+\begin{solution}
+设公比为 $q$．由 $a_1a_{10}=a_8$，得 $a_1^2q^9=a_1q^7$，所以 $a_1q^2=1$，即 $a_3=1$．于是
+$$
+S_4-S_1=a_2+a_3+a_4=\dfrac1q+1+q=\dfrac{21}4 ,
+$$
+整理得 $4q^2-17q+4=0$，$q=4$ 或 $q=\dfrac14$．因为 $a_3=1>0$，当 $q=\dfrac14$ 时数列各项为正且严格减，不符合题意；$q=4$ 时数列严格增．所以公比为 $4$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/139-2023崇明一模.pdf（第1页，答案第5页）；题号：T11（本卷作第10题）；范围：仅统一符号与排版．教学功能：用投影求动点数量积的范围（专题：数量积的范围）．
+\begin{exercise}[2023崇明一模·T11]
+在边长为 $2$ 的正六边形 $ABCDEF$ 中，点 $P$ 为其内部或边界上一点，则 $\overrightarrow{AD}\cdot\overrightarrow{BP}$ 的取值范围为\blank[5em]{$\left[-4,12\right]$}．
+\end{exercise}
+\begin{approach}
+$\overrightarrow{AD}\cdot\overrightarrow{BP}$ 等于 $\left\lvert\overrightarrow{AD}\right\rvert$ 乘 $\overrightarrow{BP}$ 在 $\overrightarrow{AD}$ 方向上的数量投影，只与 $P$ 在直线 $AD$ 方向上的位置有关（秋季第七课\enspace 投影与极化恒等式）．
+\end{approach}
+\begin{solution}
+以正六边形的中心为原点，$\overrightarrow{AD}$ 的方向为 $x$ 轴正方向建立坐标系，则 $A\left(-2,0\right)$，$D\left(2,0\right)$，$B\left(-1,-\sqrt3\right)$．设 $P\left(x,y\right)$，则 $\overrightarrow{AD}=\left(4,0\right)$，$\overrightarrow{BP}=\left(x+1,y+\sqrt3\right)$，
+$$
+\overrightarrow{AD}\cdot\overrightarrow{BP}=4\left(x+1\right) .
+$$
+点 $P$ 在正六边形内部或边界上时，$x$ 的取值范围是 $\left[-2,2\right]$，$x=-2$ 与 $x=2$ 分别在 $P=A$ 与 $P=D$ 时取到．所以取值范围为 $\left[-4,12\right]$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T11；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/01-2025黄浦一模.pdf（第1页，答案第5页）；题号：T11；范围：原图按原卷重绘（按题设尺寸取圆心位置，裁去的劣弧用虚线）；“cm”改为数学模式中的单位；其余不变．教学功能：在实物情境中构造三角形，用余弦定理与两角差的余弦计算（间隔复习：第六课 解三角形与三角应用）．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意缺口的形状与 A、B、C 的位置．
+\begin{exercise}[2025黄浦一模·T11][0pt][{%
+\begin{tikzpicture}[x=.95mm,y=.95mm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (O) at (-6.6,-3.2); \coordinate (A) at (0,8); \coordinate (B) at (0,0); \coordinate (C) at (6,0);
+  \draw[mmsInk,line width=.6pt] (A) arc[start angle=59.49,end angle=374.25,radius=13];
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (C) arc[start angle=14.25,end angle=59.49,radius=13];
+  \draw[mmsInk,line width=.6pt] (A)--(B)--(C);
+  \draw[mmsMuted,line width=.4pt] (0,1.6)--(1.6,1.6)--(1.6,0);
+  \foreach \p/\q in {A/above right,B/below left,C/right}{\fill[mmsInk] (\p) circle[radius=.28mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+\end{tikzpicture}}]
+  一个机器零件的形状是有缺口的圆形铁片，如图中实线部分为裁剪后的形状．已知这个圆的半径是 $13\,\mathrm{cm}$，$AB=8\,\mathrm{cm}$，$BC=6\,\mathrm{cm}$，且 $AB\perp BC$，则圆心到点 $B$ 的距离约为\blank[3em]{$7.3$}$\mathrm{cm}$（结果精确到 $0.1\,\mathrm{cm}$）．
+\end{exercise}
+\begin{approach}
+圆心、弦与半径构成等腰三角形，将未知距离 $OB$ 放进 $\triangle OAB$，先用两角差求夹角的余弦，再用余弦定理（秋季第七课\enspace 正弦定理、余弦定理与边角互化）．
+\end{approach}
+\begin{solution}
+设圆心为 $O$，连接 $OA$、$OC$、$AC$、$OB$．在 $\mathrm{Rt}\triangle ABC$ 中，$AC=\sqrt{8^2+6^2}=10$，$\cos\angle BAC=\dfrac45$，$\sin\angle BAC=\dfrac35$．在等腰 $\triangle OAC$ 中，$OA=OC=13$，$\cos\angle OAC=\dfrac{5}{13}$，$\sin\angle OAC=\dfrac{12}{13}$．
+
+裁去的部分在劣弧 $AC$ 一侧，圆心 $O$ 与点 $B$ 在直线 $AC$ 的同侧，且 $\angle OAC>\angle BAC$，所以 $\angle OAB=\angle OAC-\angle BAC$，
+$$
+\cos\angle OAB=\dfrac5{13}\times\dfrac45+\dfrac{12}{13}\times\dfrac35=\dfrac{56}{65} .
+$$
+在 $\triangle OAB$ 中，由余弦定理，$OB^2=13^2+8^2-2\times13\times8\times\dfrac{56}{65}=53.8$，$OB\approx7.3\,\mathrm{cm}$．
+\end{solution}
+
+\section{选择题}
+\sectionnote{本大题共有3题，满分13分，第13、14题每题4分，第15题5分．}
+\setexercisenumber{13}
+
+% 题源ID：EVIII-S14-T13；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/12-2025崇明一模.pdf（第1页，答案第5页）；题号：T14（本卷作第13题）；范围：选项“充分不必要”等改为上海卷的“充分非必要条件”等，题干“（ ）条件”改为点线与括号，“垂直于平面α内的两条直线”删去“平面”二字．教学功能：线面垂直的判定定理中“两条相交直线”的条件．
+\begin{exercise}[2025崇明一模·T14]
+已知直线 $l$ 和平面 $\alpha$，则“$l$ 垂直于 $\alpha$ 内的两条直线”是“$l\perp\alpha$”的\choice{$\mathrm B$}
+\begin{choices}(2)
+  \task 充分非必要条件
+  \task 必要非充分条件
+  \task 充要条件
+  \task 既非充分又非必要条件
+\end{choices}
+\end{exercise}
+\begin{approach}
+线面垂直的判定定理要求 $l$ 垂直于平面内的两条相交直线；判断充分性时构造两条平行直线作反例（秋季第十课\enspace 线面垂直与三垂线定理；秋季第一课\enspace 充分条件与必要条件）．
+\end{approach}
+\begin{solution}
+若 $l\perp\alpha$，则 $l$ 垂直于 $\alpha$ 内的任意直线，所以垂直于其中的两条直线，必要性成立．反之，若 $\alpha$ 内的两条直线互相平行，$l$ 垂直于它们时 $l$ 可以在 $\alpha$ 内，$l\perp\alpha$ 不一定成立，充分性不成立．选 $\mathrm B$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T14；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/13-2024崇明二模.pdf（第1—2页，答案第5页，选择题答案 C）；题号：T14；范围：频率分布条形图按原图重绘（A：0，0.2，0.7，0.1；B：0.1，0.2，0.4，0.3，与原图刻度一致）；“如图所示”改为“（如图）”；“两部门的服务满意度得分的第75百分位数”简作“两部门得分的第75百分位数”；其余不变．教学功能：由频率读百分位数，比较方差．
+% !FRR necessary-exercise-figure: 条形图给出两部门得分的全部频率，读图是解题任务．
+\begin{exercise}[2024崇明二模·T14][0pt][{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\scriptsize,line cap=round]
+  \foreach \v in {1,...,7}{
+    \draw[mmsRule,line width=.35pt,dash pattern=on .8mm off .6mm] (0,3*\v)--(37,3*\v);
+    \node[anchor=east] at (-.5,3*\v) {$0.\v$};}
+  \node[anchor=east] at (-.5,0) {$0$};
+  \draw[mmsMuted,line width=.5pt,-{Stealth[length=1.4mm]}] (0,0)--(39,0) node[anchor=west,inner sep=1pt] {得分};
+  \draw[mmsMuted,line width=.5pt,-{Stealth[length=1.4mm]}] (0,0)--(0,25.5) node[anchor=south,inner sep=1pt] {频率};
+  \foreach \i/\a/\b in {1/0/1,2/2/2,3/7/4,4/1/3}{
+    \ifnum\a>0 \filldraw[draw=mmsInk,fill=mmsMuted,line width=.4pt] (8*\i-3.2,0) rectangle (8*\i,3*\a);\fi
+    \draw[mmsInk,line width=.4pt,fill=white] (8*\i,0) rectangle (8*\i+3.2,3*\b);}
+  \foreach \i/\s in {1/2,2/3,3/4,4/5}{\node[anchor=north] at (8*\i,-.3) {$\s$分};}
+  \filldraw[draw=mmsInk,fill=mmsMuted,line width=.4pt] (26,27.6) rectangle ++(2.2,2.2);
+  \node[anchor=west,inner sep=1pt] at (28.6,28.7) {$A$ 部门};
+  \draw[mmsInk,line width=.4pt,fill=white] (26,24.2) rectangle ++(2.2,2.2);
+  \node[anchor=west,inner sep=1pt] at (28.6,25.3) {$B$ 部门};
+\end{tikzpicture}}]
+  某单位有 $A$、$B$ 两个部门，1 月份进行服务满意度问卷调查，得到两部门服务满意度得分的频率分布条形图（如图）．设 $A$、$B$ 两部门得分的第 $75$ 百分位数分别为 $n_1$、$n_2$，方差分别为 $s_1^2$、$s_2^2$，则下列说法正确的是\choice{$\mathrm C$}
+  \begin{choices}(2)
+    \task $n_1>n_2$，$s_1^2>s_2^2$
+    \task $n_1>n_2$，$s_1^2<s_2^2$
+    \task $n_1<n_2$，$s_1^2<s_2^2$
+    \task $n_1<n_2$，$s_1^2>s_2^2$
+  \end{choices}
+\end{exercise}
+\begin{approach}
+由累计频率首次超过 $0.75$ 的组确定第 $75$ 百分位数；方差按“各值与平均数之差的平方乘频率再求和”计算（寒假第三课\enspace 百分位数与频率分布直方图；平均数、方差与分层抽样）．
+\end{approach}
+\begin{solution}
+$A$ 部门得分为 $3$、$4$、$5$ 分的频率依次为 $0.2$、$0.7$、$0.1$，得分不超过 $3$ 分的频率为 $0.2<0.75$，不超过 $4$ 分的频率为 $0.9>0.75$，所以 $n_1=4$．$B$ 部门得分为 $2$、$3$、$4$、$5$ 分的频率依次为 $0.1$、$0.2$、$0.4$、$0.3$，不超过 $4$ 分的频率为 $0.7<0.75$，所以 $n_2=5$，$n_1<n_2$．
+
+$A$ 部门的平均分为 $3\times0.2+4\times0.7+5\times0.1=3.9$，$B$ 部门的平均分为 $2\times0.1+3\times0.2+4\times0.4+5\times0.3=3.9$．$s_1^2=0.2\times0.9^2+0.7\times0.1^2+0.1\times1.1^2=0.29$，$s_2^2=0.1\times1.9^2+0.2\times0.9^2+0.4\times0.1^2+0.3\times1.1^2=0.89$，$s_1^2<s_2^2$．选 $\mathrm C$．
+\end{solution}
+
+% 题源ID：EVIII-S14-T15；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/159-2024宝山一模.pdf（第2页，答案第5页，选择题答案 B）；题号：T15；范围：仅统一符号与排版．教学功能：复数的模的几何意义、共轭复数与实系数方程的虚根（专题：复数的几何意义，判断型）．
+\begin{exercise}[2024宝山一模·T15]
+已知 $z$ 是复数，$\overline z$ 是其共轭复数，则下列命题中正确的是\choice{$\mathrm B$}
+\begin{choices}(1)
+  \task $z^2=\left\lvert z\right\rvert^2$
+  \task 若 $\left\lvert z\right\rvert=1$，则 $\left\lvert z-1-\mathrm i\right\rvert$ 的最大值为 $\sqrt2+1$
+  \task 若 $z=\left(1-2\mathrm i\right)^2$，则复平面内 $\overline z$ 对应的点位于第一象限
+  \task 若 $1-3\mathrm i$ 是关于 $x$ 的方程 $x^2+px+q=0$（$p$、$q\in\R$）的一个根，则 $q=-8$
+\end{choices}
+\end{exercise}
+\begin{approach}
+$\left\lvert z-z_0\right\rvert$ 是复平面内两点间的距离，模的最值化为圆上的点到定点距离的最值（秋季第七课\enspace 复数的几何意义）．
+\end{approach}
+\begin{solution}
+A：取 $z=\mathrm i$，$z^2=-1$，$\left\lvert z\right\rvert^2=1$，不正确．
+
+B：$\left\lvert z\right\rvert=1$ 表示 $z$ 对应的点 $Z$ 在单位圆上，$\left\lvert z-1-\mathrm i\right\rvert$ 是点 $Z$ 到点 $M\left(1,1\right)$ 的距离．$\left\lvert OM\right\rvert=\sqrt2$，所以 $\left\lvert ZM\right\rvert\leq\left\lvert ZO\right\rvert+\left\lvert OM\right\rvert=1+\sqrt2$，当 $z=-\dfrac{\sqrt2}2-\dfrac{\sqrt2}2\mathrm i$ 时取等号，正确．
+
+C：$z=1-4\mathrm i+4\mathrm i^2=-3-4\mathrm i$，$\overline z=-3+4\mathrm i$，对应的点 $\left(-3,4\right)$ 在第二象限，不正确．
+
+D：实系数一元二次方程的虚根成对出现，另一根为 $1+3\mathrm i$，由韦达定理，$q=\left(1-3\mathrm i\right)\left(1+3\mathrm i\right)=10$，不正确．选 $\mathrm B$．
+\end{solution}
+
+\section{解答题}
+\sectionnote{本大题共有4题，满分60分，第17—19题每题14分，第20题18分；解答下列各题必须写出必要的步骤．}
+\setexercisenumber{17}
+
+% 题源ID：EVIII-S14-T17；类别：原创；精确路径：—；题号：—；范围：本套原创题之一（2023—2025届模考中可用的成对数据解答题均已在讲义、寒假作业或本册前几套中使用，未找到“比较两个变量的相关系数再作回归预测”的未用题）．按上海卷第17题三问4/4/6的格式（planning/item-style.md 第三节）．5块试验田的施肥量 x、日照时长 z 与亩产量 y：（1）r_xy=4√70/35≈0.96，r_zy=√35/10≈0.59；（2）回归方程 y=0.8x+1，x=7 时预测 6.6；（3）实测高于预测值的为第1、5块，任取2块恰有1块的概率 3/5．教学功能：用相关系数比较线性相关程度，建立回归方程并预测，再以预测值为标准作古典概型．
+\begin{exercise}
+\partmarks{4,4,6}
+某种植基地为研究某种作物的亩产量 $y$（单位：百千克）与施肥量 $x$（单位：千克）、日照时长 $z$（单位：小时）之间的关系，在 $5$ 块试验田中测得如下数据：
+
+\begin{datatable}{cccccc}
+试验田编号 & $1$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+施肥量 $x$ & $2$ & $4$ & $5$ & $6$ & $8$\\
+日照时长 $z$ & $9$ & $8$ & $12$ & $10$ & $11$\\
+亩产量 $y$ & $3$ & $4$ & $5$ & $5$ & $8$\\
+\end{datatable}
+
+附：样本相关系数与线性回归方程 $\hat y=\hat bx+\hat a$ 中的系数分别为
+  $$
+  r=\dfrac{\sum\limits_{i=1}^n\left(x_i-\bar x\right)\left(y_i-\bar y\right)}{\sqrt{\sum\limits_{i=1}^n\left(x_i-\bar x\right)^2\sum\limits_{i=1}^n\left(y_i-\bar y\right)^2}}\qquad\hat b=\dfrac{\sum\limits_{i=1}^n\left(x_i-\bar x\right)\left(y_i-\bar y\right)}{\sum\limits_{i=1}^n\left(x_i-\bar x\right)^2}\qquad\hat a=\bar y-\hat b\bar x .
+  $$
+\begin{parts}
+\item 分别求 $y$ 与 $x$、$y$ 与 $z$ 的样本相关系数（精确到 $0.01$），并判断亩产量与哪一个变量的线性相关程度更高；\answerspace{8}
+\item 建立 $y$ 关于 $x$ 的线性回归方程，并预测施肥量为 $7$ 千克时的亩产量；\answerspace{8}
+\item 若某块试验田的亩产量高于由（2）中回归方程得到的预测值，则称该试验田为“高产田”．从这 $5$ 块试验田中任取 $2$ 块，求恰有 $1$ 块是高产田的概率．\answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{approach}
+相关系数的绝对值越接近 $1$，线性相关程度越高，先比较 $\left\lvert r\right\rvert$ 再选择回归变量（寒假第三课\enspace 成对数据的相关性）；第（3）问先由回归方程逐个计算预测值，确定样本空间中的“高产田”，再按古典概型计数（寒假第三课\enspace 一元线性回归模型；寒假第二课\enspace 古典概型与事件的关系）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item $\bar x=5$，$\bar z=10$，$\bar y=5$．\score{1}
+
+  $x_i-\bar x$ 依次为 $-3$，$-1$，$0$，$1$，$3$；$y_i-\bar y$ 依次为 $-2$，$-1$，$0$，$0$，$3$．$\sum\left(x_i-\bar x\right)\left(y_i-\bar y\right)=16$，$\sum\left(x_i-\bar x\right)^2=20$，$\sum\left(y_i-\bar y\right)^2=14$，所以 $y$ 与 $x$ 的相关系数
+$$
+  r_1=\dfrac{16}{\sqrt{20\times14}}=\dfrac{4\sqrt{70}}{35}\approx0.96 .
+$$
+\score{1}
+
+  $z_i-\bar z$ 依次为 $-1$，$-2$，$2$，$0$，$1$，$\sum\left(z_i-\bar z\right)\left(y_i-\bar y\right)=7$，$\sum\left(z_i-\bar z\right)^2=10$，所以 $y$ 与 $z$ 的相关系数 $r_2=\dfrac{7}{\sqrt{10\times14}}=\dfrac{\sqrt{35}}{10}\approx0.59$．\score{1}
+
+  $\left\lvert r_1\right\rvert>\left\lvert r_2\right\rvert$，所以亩产量与施肥量的线性相关程度更高．\score{1}
+  \item $\hat b=\dfrac{16}{20}=0.8$，$\hat a=\bar y-\hat b\bar x=5-0.8\times5=1$，\score{2}
+
+  所以 $y$ 关于 $x$ 的线性回归方程为 $\hat y=0.8x+1$．\score{1}
+
+  当 $x=7$ 时，$\hat y=0.8\times7+1=6.6$，即施肥量为 $7$ 千克时，亩产量的预测值为 $6.6$ 百千克．\score{1}
+  \item 由 $\hat y=0.8x+1$，$5$ 块试验田的预测值依次为 $2.6$，$4.2$，$5$，$5.8$，$7.4$，实测值依次为 $3$，$4$，$5$，$5$，$8$，所以高产田是第 $1$、$5$ 块，其余 $3$ 块不是高产田．\score{2}
+
+  从 $5$ 块中任取 $2$ 块，共有 $\mathrm C_5^2=10$ 种等可能的取法，其中恰有 $1$ 块是高产田的取法有 $\mathrm C_2^1\mathrm C_3^1=6$ 种，\score{3}
+
+  所求概率 $P=\dfrac6{10}=\dfrac35$．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S14-T18；类别：原创；精确路径：—；题号：—；范围：本套原创题之二（2023—2025届模考中唯一以正四棱台为载体的解答题 2025徐汇二模·T17 已在讲义中使用）．正四棱台 AB=4，A₁B₁=2，AA₁=√6：高为 2，体积 56/3；二面角 A₁-BD-C₁ 的平面角为 ∠A₁OC₁，余弦为 1/3．教学功能：由侧棱与上下底面求棱台的高与体积；用线面垂直作出二面角的平面角．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；自编题，示意正四棱台的各顶点位置．
+\begin{exercise}[][0pt][{%
+\begin{tikzpicture}[x=6.8mm,y=6.8mm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (-3,-.6); \coordinate (B) at (1,-.6); \coordinate (C) at (3,.6); \coordinate (D) at (-1,.6);
+  \coordinate (A1) at (-1.5,1.7); \coordinate (B1) at (.5,1.7); \coordinate (C1) at (1.5,2.3); \coordinate (D1) at (-.5,2.3);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(D)--(C) (D)--(D1);
+  \draw[mmsInk,line width=.6pt] (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);
+  \foreach \p/\l/\q in {A/A/below left,B/B/below right,C/C/right,D/D/above left,A1/A_1/left,B1/B_1/below right,C1/C_1/right,D1/D_1/above}{
+    \fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\l$};}
+\end{tikzpicture}}]
+\partmarks{6,8}
+在正四棱台 $ABCD-A_1B_1C_1D_1$ 中，$AB=4$，$A_1B_1=2$，侧棱 $AA_1=\sqrt6$（如图）．
+
+\begin{parts}
+\item 求该正四棱台的体积；\answerspace{12}
+\item 求二面角 $A_1-BD-C_1$ 的大小．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问在对角面 $ACC_1A_1$ 中由侧棱求高；第（2）问由 $BD\perp$ 平面 $ACC_1A_1$ 得到平面角 $\angle A_1OC_1$，也可用两个平面的法向量求夹角（秋季第十一课\enspace 二面角：平面角的作法与向量求法）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 设上、下底面的中心分别为 $O_1$、$O$（如下图），则 $OO_1\perp$ 平面 $ABCD$，$OO_1$ 为棱台的高．在平面 $ACC_1A_1$ 内作 $A_1H\perp AC$，垂足为 $H$，则四边形 $OO_1A_1H$ 是矩形，$A_1H=OO_1$．\score{1}
+
+  $AO=2\sqrt2$，$A_1O_1=\sqrt2$，所以 $AH=AO-HO=\sqrt2$，$OO_1=A_1H=\sqrt{AA_1^2-AH^2}=\sqrt{6-2}=2$．\score{2}
+
+  上、下底面的面积分别为 $S'=4$，$S=16$，所以体积
+$$
+  V=\dfrac13h\left(S+S'+\sqrt{SS'}\right)=\dfrac13\times2\times\left(16+4+8\right)=\dfrac{56}3 .
+$$
+\score{3}
+  \item 连接 $AC$、$BD$，它们交于 $O$．正方形 $ABCD$ 中 $BD\perp AC$；又 $OO_1\perp$ 平面 $ABCD$，$BD\subset$ 平面 $ABCD$，所以 $BD\perp OO_1$．$AC$ 与 $OO_1$ 是平面 $ACC_1A_1$ 内的两条相交直线，所以 $BD\perp$ 平面 $ACC_1A_1$．\score{2}
+
+  $OA_1$、$OC_1$ 都在平面 $ACC_1A_1$ 内，所以 $OA_1\perp BD$，$OC_1\perp BD$，$\angle A_1OC_1$ 是二面角 $A_1-BD-C_1$ 的平面角．\score{2}
+
+  在直角梯形 $OO_1A_1A$ 中，$OA_1=\sqrt{OO_1^2+O_1A_1^2}=\sqrt{4+2}=\sqrt6$；$A_1$ 与 $C_1$ 关于直线 $OO_1$ 对称，所以 $OC_1=OA_1=\sqrt6$；又 $A_1C_1=2\sqrt2$．\score{2}
+
+  在 $\triangle A_1OC_1$ 中，$\cos\angle A_1OC_1=\dfrac{6+6-8}{2\times\sqrt6\times\sqrt6}=\dfrac13$，所以二面角 $A_1-BD-C_1$ 的大小为 $\arccos\dfrac13$．\score{2}
+\end{parts}
+\centerfigure{%
+  \begin{tikzpicture}[x=7.5mm,y=7.5mm,font=\footnotesize,line cap=round,line join=round]
+    \coordinate (A) at (-3,-.6); \coordinate (B) at (1,-.6); \coordinate (C) at (3,.6); \coordinate (D) at (-1,.6);
+    \coordinate (A1) at (-1.5,1.7); \coordinate (B1) at (.5,1.7); \coordinate (C1) at (1.5,2.3); \coordinate (D1) at (-.5,2.3);
+    \coordinate (O) at (0,0); \coordinate (O1) at (0,2); \coordinate (H) at (-1.5,-.3);
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(D)--(C) (D)--(D1) (A)--(C) (B)--(D) (O)--(O1) (A1)--(H);
+    \draw[mmsInk,line width=.6pt] (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);
+    \draw[mmsAccent,line width=.6pt] (A1)--(O)--(C1);
+    \foreach \p/\l/\q in {A/A/below left,B/B/below right,C/C/right,D/D/above left,A1/A_1/left,B1/B_1/below right,C1/C_1/right,D1/D_1/above,O/O/below,O1/O_1/right,H/H/above left}{
+      \fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\l$};}
+  \end{tikzpicture}}{辅助线}
+\end{solution}
+
+% 题源ID：EVIII-S14-T19；类别：原创；精确路径：—；题号：—；范围：本套原创题之四（按上海卷第19题两问6/8的格式，不用新定义；2023—2024届模考中未用的以导数为主的第18、19题没有“切线与零点”的两问题，2025届第19题按规定不用）．f(x)=e^x−a(x+1)：（1）由 x=0 处的切线与 x+y=0 平行得 a=2，切线 y=−x−1，严格减区间 (−∞,ln2)，严格增区间 (ln2,+∞)；（2）恰有两个零点当且仅当 a>1．教学功能：由切线斜率求参数，求单调区间；含参函数的零点个数，由最小值的符号与区间端点的函数值判断，取点时用切线不等式 e^t≥t+1．
+\begin{exercise}
+\partmarks{6,8}
+已知函数 $f\left(x\right)=\mathrm e^x-a\left(x+1\right)$，其中 $a$ 为实数．
+
+\begin{parts}
+\item 若曲线 $y=f\left(x\right)$ 在点 $\left(0,f\left(0\right)\right)$ 处的切线与直线 $x+y=0$ 平行，求 $a$ 的值，并求此时函数 $y=f\left(x\right)$ 的单调区间；\answerspace{12}
+\item 若函数 $y=f\left(x\right)$ 恰有两个零点，求 $a$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（2）问按导数的符号对 $a$ 分类，先由最小值 $f\left(\ln a\right)$ 的符号得到必要条件，再在最小值点两侧各取一点使函数值为正，由零点存在定理与单调性确定零点个数（秋季第十七课\enspace 零点与恒成立；秋季第五课\enspace 零点与方程有解）；取点 $x=4a$ 时用 $y=\mathrm e^x$ 在 $x=0$ 处的切线得到的不等式 $\mathrm e^t\geq t+1$（秋季第十八课\enspace 切线不等式与放缩）．也可看作直线 $y=a\left(x+1\right)$ 与曲线 $y=\mathrm e^x$ 有两个公共点：直线过定点 $\left(-1,0\right)$，曲线过该点的切线为 $y=x+1$，所以当且仅当 $a>1$ 时有两个公共点．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item $f'\left(x\right)=\mathrm e^x-a$．由切线与直线 $x+y=0$ 平行，$f'\left(0\right)=1-a=-1$，得 $a=2$；此时 $f\left(0\right)=-1$，切线方程为 $y=-x-1$，与直线 $x+y=0$ 不重合，所以 $a=2$．\score{3}
+
+  $f\left(x\right)=\mathrm e^x-2x-2$，$f'\left(x\right)=\mathrm e^x-2$．由 $f'\left(x\right)<0$，得 $x<\ln2$；由 $f'\left(x\right)>0$，得 $x>\ln2$．\score{2}
+
+  所以函数 $y=f\left(x\right)$ 的严格减区间为 $\left(-\infty,\ln2\right)$，严格增区间为 $\left(\ln2,+\infty\right)$．\score{1}
+  \item $f'\left(x\right)=\mathrm e^x-a$．当 $a=0$ 时，$f\left(x\right)=\mathrm e^x>0$，没有零点；当 $a<0$ 时，$f'\left(x\right)>0$，$y=f\left(x\right)$ 在 $\R$ 上严格增，至多有一个零点．两种情形都不符合题意．\score{2}
+
+  当 $a>0$ 时，由 $f'\left(x\right)=0$ 得 $x=\ln a$；$y=f\left(x\right)$ 在 $\left(-\infty,\ln a\right)$ 上严格减，在 $\left(\ln a,+\infty\right)$ 上严格增，最小值为 $f\left(\ln a\right)=a-a\left(\ln a+1\right)=-a\ln a$．\score{2}
+
+  若 $0<a\leq1$，则 $f\left(\ln a\right)=-a\ln a\geq0$，$f\left(x\right)\geq0$ 且至多在 $x=\ln a$ 处等于 $0$，至多有一个零点，不符合题意．\score{1}
+
+  若 $a>1$，则 $f\left(\ln a\right)<0$．又 $-1<0<\ln a$，$f\left(-1\right)=\mathrm e^{-1}>0$，所以 $y=f\left(x\right)$ 在 $\left(-1,\ln a\right)$ 上恰有一个零点．由切线不等式 $\mathrm e^t\geq t+1$，$\mathrm e^{4a}=\left(\mathrm e^{2a}\right)^2\geq\left(2a+1\right)^2$，于是
+$$
+  f\left(4a\right)=\mathrm e^{4a}-a\left(4a+1\right)\geq\left(2a+1\right)^2-4a^2-a=3a+1>0 .
+$$
+又 $4a>a>\ln a$，所以 $y=f\left(x\right)$ 在 $\left(\ln a,4a\right)$ 上恰有一个零点，共有两个零点．\score{2}
+
+  所以 $a$ 的取值范围是 $\left(1,+\infty\right)$．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S14-T20；类别：原创；精确路径：—；题号：—；范围：本套原创题之三（2023—2024届模考中未用的双曲线第20题均无“向量线性关系中系数的范围”设问，2025届第20题按规定不用）．双曲线 x²/9−y²/16=1：（1）由离心率与所过点求方程；（2）由定义把 |PF₁| 换成 |PF|+6 求最小值 6+√41；（3）过右焦点的直线与左、右两支交于 A、B，AF=λFB，λ 的取值范围为 (−∞,−4]．教学功能：双曲线的定义转化；非对称的向量条件用“两根之和的平方与两根之积的比”处理，并用几何关系取舍．
+\begin{exercise}
+\partmarks{4,6,8}
+已知双曲线 $\Gamma:\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的离心率为 $\dfrac53$，且 $\Gamma$ 经过点 $\left(3\sqrt2,4\right)$．
+
+\begin{parts}
+\item 求双曲线 $\Gamma$ 的方程；\answerspace{8}
+\item 设 $F_1$、$F$ 分别为 $\Gamma$ 的左、右焦点，点 $M\left(0,4\right)$，点 $P$ 在 $\Gamma$ 的右支上，求 $\left\lvert PM\right\rvert+\left\lvert PF_1\right\rvert$ 的最小值；\answerspace{12}
+\item 过 $\Gamma$ 的右焦点 $F$ 的直线 $l$ 与 $\Gamma$ 的左、右两支分别交于点 $A$、$B$．若 $\overrightarrow{AF}=\lambda\overrightarrow{FB}$，求实数 $\lambda$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（2）问用双曲线的定义将到左焦点的距离换为到右焦点的距离，化为三角形两边之和的最小值（秋季第八课\enspace 双曲线的定义与焦点三角形）；第（3）问的条件 $y_1=-\lambda y_2$ 关于 $y_1$、$y_2$ 不对称，用 $\dfrac{\left(y_1+y_2\right)^2}{y_1y_2}$ 将它化为韦达定理能表示的对称式，再由几何位置取舍（秋季第十三课\enspace 对称结构与非对称结构）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 由 $e=\dfrac ca=\dfrac53$，得 $c^2=\dfrac{25}9a^2$，$b^2=c^2-a^2=\dfrac{16}9a^2$．\score{1}
+
+  由点 $\left(3\sqrt2,4\right)$ 在 $\Gamma$ 上，$\dfrac{18}{a^2}-\dfrac{16}{b^2}=\dfrac{18}{a^2}-\dfrac9{a^2}=1$，得 $a^2=9$，$b^2=16$．\score{2}
+
+  双曲线 $\Gamma$ 的方程为 $\dfrac{x^2}9-\dfrac{y^2}{16}=1$．\score{1}
+  \item $c=5$，$F_1\left(-5,0\right)$，$F\left(5,0\right)$．点 $P$ 在右支上，由双曲线的定义，$\left\lvert PF_1\right\rvert-\left\lvert PF\right\rvert=2a=6$，所以 $\left\lvert PM\right\rvert+\left\lvert PF_1\right\rvert=\left\lvert PM\right\rvert+\left\lvert PF\right\rvert+6$．\score{2}
+
+  $\left\lvert PM\right\rvert+\left\lvert PF\right\rvert\geq\left\lvert MF\right\rvert=\sqrt{5^2+4^2}=\sqrt{41}$，当且仅当 $P$ 在线段 $MF$ 上时取等号．\score{2}
+
+  线段 $MF$ 上的点可写成 $\left(5t,4-4t\right)$（$0\leq t\leq1$），代入 $\Gamma$ 的方程得 $8t^2+9t-9=0$，它有根 $t_0=\dfrac{3\sqrt{41}-9}{16}\in\left(0,1\right)$，对应的点横坐标为正，在右支上，所以等号能取到．\score{1}
+
+  $\left\lvert PM\right\rvert+\left\lvert PF_1\right\rvert$ 的最小值为 $6+\sqrt{41}$．\score{1}
+  \item 当 $l$ 为 $x$ 轴时，$A\left(-3,0\right)$，$B\left(3,0\right)$，$\overrightarrow{AF}=\left(8,0\right)$，$\overrightarrow{FB}=\left(-2,0\right)$，$\lambda=-4$．
+
+  当 $l$ 与 $x$ 轴不重合时，设 $l:x=my+5$，$A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$．代入 $\Gamma$ 的方程，得 $\left(16m^2-9\right)y^2+160my+256=0$．\score{1}
+
+  $16m^2-9=0$ 时方程至多有一个解，不合题意；$16m^2-9\neq0$ 时，$y_1+y_2=-\dfrac{160m}{16m^2-9}$，$y_1y_2=\dfrac{256}{16m^2-9}$，于是
+$$
+  x_1x_2=m^2y_1y_2+5m\left(y_1+y_2\right)+25=-\dfrac{144m^2+225}{16m^2-9} .
+$$
+$A$、$B$ 分别在左、右两支上当且仅当 $x_1x_2<0$，即 $16m^2>9$；此时判别式 $\Delta=9216\left(m^2+1\right)>0$．\score{2}
+
+  由 $\overrightarrow{AF}=\lambda\overrightarrow{FB}$，得 $-y_1=\lambda y_2$．又 $y_1y_2=\dfrac{256}{16m^2-9}>0$，所以 $\lambda<0$．\score{1}
+
+  由 $y_1=-\lambda y_2$，得
+$$
+  \dfrac{\left(y_1+y_2\right)^2}{y_1y_2}=\dfrac{\left(1-\lambda\right)^2}{-\lambda}=\dfrac{100m^2}{16m^2-9}=\dfrac{25}4+\dfrac{225}{4\left(16m^2-9\right)} .
+$$
+\score{2}
+
+  $m^2$ 取遍 $\left(\dfrac9{16},+\infty\right)$ 时，右边取遍 $\left(\dfrac{25}4,+\infty\right)$．记 $\mu=-\lambda>0$，由 $\dfrac{\left(1+\mu\right)^2}\mu>\dfrac{25}4$，得 $\left(4\mu-1\right)\left(\mu-4\right)>0$，$\mu<\dfrac14$ 或 $\mu>4$．\score{1}
+
+  又 $x_1-5=my_1$，$x_2-5=my_2$，$\mu=\dfrac{y_1}{y_2}=\dfrac{5-x_1}{5-x_2}$；$x_1\leq-3<3\leq x_2$，且 $5-x_2$ 与 $5-x_1$ 同号，所以 $5-x_2>0$，$\mu>1$，只能 $\mu>4$，即 $\lambda<-4$．连同 $l$ 为 $x$ 轴的情形，$\lambda$ 的取值范围是 $\left(-\infty,-4\right]$．\score{1}
+\end{parts}
+\end{solution}
+
+\answertable

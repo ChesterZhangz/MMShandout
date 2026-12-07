@@ -1,0 +1,134 @@
+\unit{0303}
+
+\begin{exercise}[2023学年建平中学高二上期中·T5]
+在正方体 $ABCD-A_1B_1C_1D_1$ 中，异面直线 $AD_1$ 与 $B_1C$ 所成的角为\blank{$90^\circ$}．
+\end{exercise}
+\begin{solution}
+侧面 $ADD_1A_1$ 与侧面 $BCC_1B_1$ 互相平行，且 $B_1C\parallel A_1D$．
+
+正方形 $ADD_1A_1$ 的对角线 $AD_1$ 与 $A_1D$ 互相垂直，所以所求角为 $90^\circ$．
+\end{solution}
+
+\begin{exercise}[2022学年延安中学高二上期中·T1]
+长方体 $ABCD-A_1B_1C_1D_1$ 满足 $AB=2$、$AD=AA_1=1$．点 $E$ 在棱 $AB$ 上，且 $E$ 到平面 $ACD_1$ 的距离为 $\dfrac12$，则 $AE=$\blank{$\dfrac32$}．
+\label{task:0303-2}
+\end{exercise}
+\begin{solution}
+以 $A$ 为原点，沿 $AB$、$AD$、$AA_1$ 建系，得 $C\left(2,1,0\right)$、$D_1\left(0,1,1\right)$、$E\left(t,0,0\right)$，其中 $t=AE\in\left[0,2\right]$．
+
+向量 $\symbfit{n}=\left(1,-2,2\right)$ 同时垂直于 $\overrightarrow{AC}$、$\overrightarrow{AD_1}$，故为平面 $ACD_1$ 的一个法向量．
+
+点面距离为 $\dfrac{|\overrightarrow{AE}\cdot\symbfit{n}|}{|\symbfit{n}|}=\dfrac{t}{3}$．因为 $\dfrac{t}{3}=\dfrac12$，所以 $AE=\dfrac32$，在线段允许的范围内．
+\end{solution}
+
+\begin{exercise}[2025届东北三省三校高三二模·T17（1）][0pt][\FigTaskThreeThreeThree]
+在四棱锥 $P$-$ABCD$ 中，底面 $ABCD$ 是平行四边形，$PA\perp$ 平面 $ABCD$．已知该四棱锥的体积为 $\dfrac43$，$\triangle PBC$ 的面积为 $\sqrt2$，则点 $A$ 到平面 $PBC$ 的距离为\blank{$\sqrt2$}．
+\end{exercise}
+\begin{solution}
+对角线 $AC$ 将平行四边形分成两个等面积三角形，且两个三棱锥的高均为 $PA$，故 $V_{P-ABC}=\dfrac12 V_{P-ABCD}=\dfrac23$．
+
+改以 $\triangle PBC$ 为底，设点 $A$ 到其所在平面的距离为 $d$．由 $\dfrac13\cdot\sqrt2\,d=\dfrac23$，得 $d=\sqrt2$．
+\end{solution}
+
+\begin{exercise}[2023学年复兴中学高二上期中·T19（1）][0pt][\FigTaskThreeThreeFour]
+圆柱的两底面圆心为 $O$、$O_1$．$AB$ 是底面圆 $O$ 的一条直径，$A_1$ 是另一底面圆上满足 $AA_1\parallel OO_1$ 的点，$P$ 是底面圆 $O$ 上满足 $\angle AOP=120^\circ$ 的点．已知 $OA=2$，圆柱的表面积为 $20\pi$．直线 $A_1P$ 与平面 $ABP$ 所成角的正切值为\blank{$\dfrac{\sqrt3}{2}$}．
+\end{exercise}
+\begin{solution}
+设圆柱高为 $h$，由 $2\pi\cdot2^2+2\pi\cdot2h=20\pi$ 得 $AA_1=h=3$．
+
+因 $AA_1\perp\text{平面 }ABP$，所以 $AP$ 是 $A_1P$ 在平面 $ABP$ 上的射影，所求角为 $\angle A_1PA$．
+
+由余弦定理，$AP^2=2^2+2^2-2\cdot 2\cdot 2\cos 120^\circ=12$，故 $\tan\angle A_1PA=\dfrac{3}{2\sqrt3}=\dfrac{\sqrt3}{2}$．
+\end{solution}
+
+\begin{exercise}[2021学年人大附中高二上期末样题·T17（3）][0pt][\FigTaskThreeThreeFive]
+直三棱柱 $ABC-A_1B_1C_1$ 中，$AC\perp BC$，$AC=BC=1$，$AA_1=2$．点 $M$ 为侧棱 $BB_1$ 的中点．二面角 $C_1-A_1M-B_1$ 的余弦值为\blank{$\dfrac12$}．
+\end{exercise}
+\begin{solution}
+以 $C$ 为原点，沿 $CA$、$CB$、$CC_1$ 的方向分别建立 $x$ 轴、$y$ 轴、$z$ 轴．
+
+记 $\symbfit{a}=\overrightarrow{A_1M}=\left(-1,1,-1\right)$、$\symbfit{u}=\overrightarrow{A_1C_1}=\left(-1,0,0\right)$、$\symbfit{v}=\overrightarrow{A_1B_1}=\left(-1,1,0\right)$．
+
+去掉 $\symbfit{u}$、$\symbfit{v}$ 沿棱方向的分量，分别得到 $\symbfit{u}'=\symbfit{u}-\dfrac13\symbfit{a}=\dfrac13\left(-2,-1,1\right)$ 与 $\symbfit{v}'=\symbfit{v}-\dfrac23\symbfit{a}=\dfrac13\left(-1,1,2\right)$．
+
+两向量分别指向 $C_1$、$B_1$ 所在的半平面，且均垂直于 $A_1M$，所以它们的夹角是所求二面角的平面角．
+
+由 $\symbfit{u}'\cdot\symbfit{v}'=\dfrac13$、$|\symbfit{u}'|=|\symbfit{v}'|=\dfrac{\sqrt6}{3}$，得所求余弦值为 $\dfrac12$．
+\end{solution}
+
+\begin{exercise}[2024学年人大附中高二上期中练习·T17（2）]
+在直四棱柱 $ABCD-A_1B_1C_1D_1$ 中，底面 $ABCD$ 为直角梯形，$AB\parallel CD$，$CD\perp AD$，$AD=CD=2$，$AB=DD_1=1$．点 $F$ 是 $AA_1$ 的中点．平面 $CB_1F$ 与平面 $ABCD$ 所成锐二面角的余弦值为\blank{$\dfrac4{\sqrt{29}}$}．
+\end{exercise}
+\begin{solution}
+以 $A$ 为原点，取 $AB$、$AD$、$AA_1$ 的方向为三个坐标轴的正向，得 $B_1=\left(1,0,1\right)$、$C=\left(2,2,0\right)$、$F=\left(0,0,\dfrac12\right)$．
+
+$\overrightarrow{FB_1}=\left(1,0,\dfrac12\right)$、$\overrightarrow{FC}=\left(2,2,-\dfrac12\right)$ 都垂直于 $\symbfit{n}=\left(-2,3,4\right)$，故 $\symbfit{n}$ 是平面 $CB_1F$ 的法向量．
+
+平面 $ABCD$ 的一个法向量为 $\symbfit{k}=\left(0,0,1\right)$，故所求余弦为 $\dfrac{|\symbfit{n}\cdot\symbfit{k}|}{|\symbfit{n}||\symbfit{k}|}=\dfrac4{\sqrt{29}}$．
+\end{solution}
+
+\begin{exercise}[2024学年人大附中高二上期中练习·T20]
+棱长为 $1$ 的正方体 $ABCD-A_1B_1C_1D_1$ 中，$P$、$Q$、$R$ 分别为棱 $C_1D_1$、$AA_1$、$BC$ 的中点．点 $B$ 到平面 $PQR$ 的距离为\blank{$\dfrac{\sqrt3}{6}$}．
+\end{exercise}
+\begin{solution}
+以 $A$ 为原点，分别取 $AB$、$AD$、$AA_1$ 所在直线为 $x$ 轴、$y$ 轴、$z$ 轴，建立空间直角坐标系．
+
+此时 $P=\left(\dfrac12,1,1\right)$、$Q=\left(0,0,\dfrac12\right)$、$R=\left(1,\dfrac12,0\right)$，所以 $\overrightarrow{QP}=\left(\dfrac12,1,\dfrac12\right)$、$\overrightarrow{QR}=\left(1,\dfrac12,-\dfrac12\right)$．
+
+两向量均与 $\symbfit{n}=\left(1,-1,1\right)$ 垂直，因此 $\symbfit{n}$ 是平面 $PQR$ 的法向量．用 $\overrightarrow{QB}=\left(1,0,-\dfrac12\right)$ 得点 $B$ 到平面 $PQR$ 的距离为 $\dfrac{|\overrightarrow{QB}\cdot\symbfit{n}|}{|\symbfit{n}|}=\dfrac{\sqrt3}{6}$．
+\end{solution}
+
+\begin{exercise}[2022学年延安中学高二上期中·T2]
+底面为正方形且顶点在底面上的正射影是正方形中心的棱锥叫作正四棱锥．正四棱锥相邻侧面形成的内部二面角的取值范围为\blank{$\left(\dfrac\pi2,\pi\right)$}．
+\label{task:0303-8}
+\end{exercise}
+\begin{solution}
+令底面中心为原点，底面在 $z=0$，与 $x$、$y$ 轴平行的底边所在直线为 $y=\pm a$、$x=\pm a$，顶点为 $\left(0,0,h\right)$，其中 $a,h>0$．
+
+对相邻侧面 $hx+az=ah$、$hy+az=ah$，向量 $\left(h,0,a\right)$、$\left(0,h,a\right)$ 均指向棱锥外部．两外法向量的夹角与内部二面角 $\theta$ 互补．
+
+因此 $\cos\theta=-\dfrac{a^2}{h^2+a^2}=-\dfrac{1}{1+\left(\tfrac ha\right)^2}$．当 $\dfrac{h}{a}$ 遍历正实数时，$\cos\theta$ 恰遍历 $\left(-1,0\right)$，所以 $\theta\in\left(\dfrac\pi2,\pi\right)$．
+\end{solution}
+
+\begin{exercise}[2023学年复兴中学高二上期中·T6]
+点 $P$ 在二面角 $\alpha-l-\beta$ 的内部，$P$ 在半平面 $\alpha$、$\beta$ 上的正投影分别为 $A$、$B$，两个投影均不在棱 $l$ 上，且 $\angle APB=80^\circ$．
+\begin{parts}
+\item 求二面角 $\alpha-l-\beta$ 的大小．\answerspace{7}
+\item 若 $PA=PB=3$，求点 $P$ 到棱 $l$ 的距离．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 过点 $P$ 作垂直于 $l$ 的平面，交 $l$ 于 $O$．因为 $PA\perp\alpha$、$PB\perp\beta$，直线 $PA$、$PB$ 的方向均垂直于 $l$，所以 $A$、$B$ 均在这个截面内．截面内的 $\angle AOB$ 是二面角的平面角．
+
+四边形 $AOBP$ 在 $A$、$B$ 处的内角为直角，所以 $\angle AOB=180^\circ-\angle APB=100^\circ$．
+
+\item 直角三角形 $OAP$、$OBP$ 的斜边相同，且 $PA=PB$，故两个三角形全等，$\angle AOP=\angle BOP=50^\circ$．因此所求距离为 $OP=\dfrac{3}{\sin50^\circ}$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2023学年南洋模范高二上期中·T19][0pt][\FigTaskThreeThreeTen]
+在四棱锥 $M-ABCD$ 中，底面 $ABCD$ 是平行四边形，$AB=BC=BD$，且 $\angle MCB=\angle MCD$．
+
+\begin{parts}
+\item 求异面直线 $BD$ 与 $MC$ 所成角的余弦值．\answerspace{7}
+\item 若 $CM=CD=2$，二面角 $B-CM-D$ 的余弦值为 $\dfrac{7}{25}$，求 $\sin\angle DCM$．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 由 $AB=BC$ 知 $ABCD$ 是菱形，令 $O$ 为 $AC$ 与 $BD$ 的交点．由 $CB=CD$、$MC$ 为公共边且 $\angle MCB=\angle MCD$，得 $MB=MD$．
+
+$O$ 是 $BD$ 的中点，$CB=CD$ 且 $MB=MD$，故 $CO\perp BD$、$MO\perp BD$．由于 $CO$、$MO$ 相交，得 $BD\perp\text{平面 }MCO$，所以 $BD$ 与 $MC$ 所成角的余弦值为 $0$．
+
+\item 从 $B$、$D$ 向直线 $CM$ 作垂线．由于 $CB=CD$ 且两条射线 $CB$、$CD$ 与射线 $CM$ 所成角相等，两垂足重合，记为 $F$．此时 $BF=DF$，且 $\angle BFD$ 是二面角 $B-CM-D$ 的平面角．
+
+已知 $BD=BC=CD=2$，余弦定理给出 $4=2DF^2\left(1-\dfrac{7}{25}\right)$，得 $DF=\dfrac53$．
+
+因此 $\sin\angle DCM=\dfrac{DF}{DC}=\dfrac56$．
+
+\end{parts}
+\end{solution}
+
+\answertable

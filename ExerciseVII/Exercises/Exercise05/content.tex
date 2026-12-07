@@ -1,0 +1,265 @@
+% !FRR editorial-standard: 2026-07
+\unit{05}
+\label{ex:05}
+
+对应寒假讲义第四课，研究含任意与存在的命题（定义~\ref{def:foundation:proposition}）的真假与参数，核心方法有三条：
+\begin{points}
+  \item 证明先任意后存在的命题，须对每个任意的对象写出存在的对象的取法（可以依赖于前者），并验证它属于规定的范围；
+  \item 说明先存在后任意的命题为假，须对每个候选对象构造一个依赖于它的反例；
+  \item 恒成立问题先由特殊值得到参数的必要条件，再对这些参数证明不等式处处成立；化为最值比较时，须指出最值在何处取到．
+\end{points}
+
+\begin{definition}[两个变量的条件与多重量词]\label{def:ev05:nested-quantifiers}%
+  设 $D,E$ 为非空集合．若 $x$ 取 $D$ 中每个确定的值、$y$ 取 $E$ 中每个确定的值时，语句 $P\left(x,y\right)$ 都成为命题，则称 $P\left(x,y\right)$ 为关于 $x\in D$、$y\in E$ 的条件．
+
+  按定义~\ref{def:ev01:all}、定义~\ref{def:ev01:exists}，命题 $\forall x\in D,\ \exists y\in E,\ P\left(x,y\right)$ 表示：对 $D$ 中每个 $x$，命题 $\exists y\in E,\ P\left(x,y\right)$ 为真，其中的 $y$ 可以随 $x$ 选取．命题 $\exists y\in E,\ \forall x\in D,\ P\left(x,y\right)$ 表示：存在 $y\in E$，使命题 $\forall x\in D,\ P\left(x,y\right)$ 为真，同一个 $y$ 对 $D$ 中每个 $x$ 都适用．含更多量词的命题同样由外向内逐层理解．
+\end{definition}
+
+由含有一个量词的命题的否定（定义~\ref{def:foundation:negation}），逐层否定得：$\forall x\in D,\ \exists y\in E,\ P\left(x,y\right)$ 的否定为 $\exists x\in D,\ \forall y\in E$，$P\left(x,y\right)$ 不成立；$\exists y\in E,\ \forall x\in D,\ P\left(x,y\right)$ 的否定为 $\forall y\in E,\ \exists x\in D$，$P\left(x,y\right)$ 不成立．一个命题与它的否定恰有一个为真．
+
+% 题源ID：EVII-05-E01；类别：原创；精确路径：Exercises/Exercise05/content.tex；题号：例1；范围：2026-11-11 第三轮重新设计，替换原例1（y>x^2 的量词次序）；同一含参二次式在区间端点处的绝对值，先任意后存在时按 a 的符号构造 x，交换量词后对每个 x 取 a=-x 作反例；2026-11-12 第六轮：（2）的否定改为按定义 5.1 后的说明逐层否定量词；教学功能：示范存在对象随任意对象而定的构造及其范围验证，以及否定先存在后任意命题的方法，支撑第2、3、5题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.6cm}\EVFigVExEnds\end{minipage}}]
+%
+判断下列命题的真假，并证明．
+\begin{parts}
+  \item $\forall a\in\R,\ \exists x\in\left[-1,1\right],\ \left\lvert x^2+ax\right\rvert\geq1$；
+  \item $\exists x\in\left[-1,1\right],\ \forall a\in\R,\ \left\lvert x^2+ax\right\rvert\geq1$．
+\end{parts}
+\end{example}
+\begin{analysis}
+命题（1）中 $a$ 先给定，$x$ 可以随 $a$ 选取．$x^2$ 在 $x=\pm1$ 处最大；再使 $ax$ 与 $x^2$ 同号，两项相加不会抵消，所以 $a\geq0$ 时取 $x=1$，$a<0$ 时取 $x=-1$．
+
+命题（2）中 $x$ 先给定，$a$ 可以随 $x$ 改变．要说明它为假，须对每个 $x\in\left[-1,1\right]$ 找出一个使不等式不成立的 $a$；取 $a=-x$，两项恰好抵消．
+
+常见的错误有两种：在命题（1）中取一个与 $a$ 无关的 $x$，它对某些 $a$ 不适用；在命题（2）中只对某一个 $x$ 举出反例，这不能说明其他的 $x$ 也不满足要求．
+\end{analysis}
+\begin{solution}
+\begin{parts}
+  \item 为真命题．任取 $a\in\R$，按 $a$ 的符号选取 $x$：
+  \begin{branches}
+    \item[$a\geq0$ 时：]取 $x=1\in\left[-1,1\right]$，则 $\left\lvert x^2+ax\right\rvert=1+a\geq1$；
+    \item[$a<0$ 时：]取 $x=-1\in\left[-1,1\right]$，则 $\left\lvert x^2+ax\right\rvert=1-a>1$．
+  \end{branches}
+  \item 为假命题．逐层否定量词，并将 $\geq$ 改为 $<$，它的否定为 $\forall x\in\left[-1,1\right],\ \exists a\in\R,\ \left\lvert x^2+ax\right\rvert<1$．
+
+  任取 $x\in\left[-1,1\right]$，取 $a=-x$，则 $x^2+ax=0$，$\left\lvert x^2+ax\right\rvert=0<1$．所以否定为真，原命题为假．
+\end{parts}
+
+命题（1）中所取的 $x$ 由 $a$ 的符号决定，命题（2）的反例中所取的 $a$ 由 $x$ 决定．
+\end{solution}
+
+% 题源ID：EVII-05-E02；类别：原创；精确路径：Exercises/Exercise05/content.tex；题号：例2；范围：2026-11-11 第三轮重新设计，替换原例2（x^2-2x+a>0 的恒成立）；区间上的恒成立问题，端点给出必要条件并确定对称轴在区间内，再取 x=a 得 a=1，代回证明充分性，存在命题为其否定；教学功能：示范由特殊值得必要条件、由必要条件确定最值点、再证充分性的恒成立解法，支撑第1、2、4、6题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigVExOnly\end{minipage}}]
+%
+求全部实数 $a$，使命题 $\forall x\in\left[0,2\right],\ x^2-2ax+2a\geq1$ 为真；并对每个实数 $a$，判断命题 $\exists x\in\left[0,2\right],\ x^2-2ax+2a<1$ 的真假．
+\end{example}
+\begin{analysis}
+若求左边在 $\left[0,2\right]$ 上的最小值，须按对称轴 $x=a$ 在区间左侧、内部、右侧分三类讨论．命题对区间中的每个 $x$ 成立，其中的特殊值都可以先用．
+
+先取便于计算的端点 $x=0$、$x=2$，得到 $a$ 的必要条件；这个条件说明对称轴在区间内，于是再取最小值点 $x=a$，得到更强的必要条件．
+
+由特殊值得到的只是必要条件，所得的 $a$ 还须代回，证明不等式对每个 $x\in\left[0,2\right]$ 都成立．
+\end{analysis}
+\begin{solution}
+必要性：设命题为真．取 $x=0$，得 $2a\geq1$；取 $x=2$，得 $4-2a\geq1$．所以 $\dfrac12\leq a\leq\dfrac32$，从而 $a\in\left[0,2\right]$．再取 $x=a$，得 $-a^2+2a\geq1$，即 $\left(a-1\right)^2\leq0$．由定理~\ref{thm:ev01:square}，$a=1$．
+
+充分性：$a=1$ 时，对任意 $x\in\left[0,2\right]$，$x^2-2x+2=\left(x-1\right)^2+1\geq1$．所以所求的 $a$ 只有 $1$．
+
+第二个命题是第一个命题的否定，二者恰有一个为真，所以它为真当且仅当 $a\neq1$．具体地，$a<\dfrac12$ 时取 $x=0$，$a>\dfrac32$ 时取 $x=2$，$\dfrac12\leq a\leq\dfrac32$ 时取 $x=a$，都有 $x^2-2ax+2a<1$；它们正是必要性中所取的特殊值．
+\end{solution}
+% 题源ID：EVII-05-P01；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2013理科.pdf（单页长图，第一大题第12题，答案见 papers/fall/2013.tex 并独立验算）；题号：T12；范围：保留原题，仅统一符号和排版；教学功能：恒成立化为能取到的最小值的比较，定义域中的孤立点 x=0 单独给出必要条件（讲义第四课）．
+\difficulty{2}
+\begin{exercise}[2013上海高考·T12]
+设 $a$ 为实常数，$y=f\left(x\right)$ 是定义在 $\R$ 上的奇函数，当 $x<0$ 时，$f\left(x\right)=9x+\dfrac{a^2}{x}+7$．若 $f\left(x\right)\geq a+1$ 对一切 $x\geq0$ 成立，则 $a$ 的取值范围为\blank[5em]{$\left(-\infty,-\dfrac87\right]$}．
+\end{exercise}
+\begin{hint}
+先由奇函数写出 $x>0$ 时 $f\left(x\right)$ 的表达式；$x=0$ 也在 $x\geq0$ 的范围内，仿照例2，由 $f\left(0\right)$ 的值先得到 $a$ 的必要条件．在这个条件下求 $x>0$ 时 $f\left(x\right)$ 的最小值，并指出取到它的 $x$．
+\end{hint}
+\begin{solution}
+$f$ 是奇函数，$f\left(0\right)=-f\left(0\right)$，故 $f\left(0\right)=0$．取 $x=0$，得 $0\geq a+1$，所以 $a\leq-1$ 是必要条件．
+
+当 $x>0$ 时，$f\left(x\right)=-f\left(-x\right)=9x+\dfrac{a^2}x-7$．设 $a\leq-1$，则
+$$
+  9x+\dfrac{a^2}x+6a=\dfrac{\left(3x+a\right)^2}x\geq0 ,
+$$
+且 $x=-\dfrac a3>0$ 时取等号，所以 $f$ 在 $\left(0,+\infty\right)$ 上的最小值为 $-6a-7$．
+
+在 $a\leq-1$ 的前提下比较这个最小值与 $a+1$：
+\begin{branches}
+  \item[$-6a-7\geq a+1$ 时：]对一切 $x>0$，$f\left(x\right)\geq-6a-7\geq a+1$，条件成立；
+  \item[$-6a-7<a+1$ 时：]$x=-\dfrac a3$ 使不等式不成立．
+\end{branches}
+所以条件成立当且仅当 $-6a-7\geq a+1$，即 $a\leq-\dfrac87$．
+
+$a\leq-\dfrac87$ 蕴含 $a\leq-1$，所求范围为 $\left(-\infty,-\dfrac87\right]$．
+\end{solution}
+\begin{remark}
+$x\geq0$ 包含孤立的一点 $x=0$，由奇函数得 $f\left(0\right)=0$，给出 $a\leq-1$，这正是 $x>0$ 部分配方时所需 $a<0$ 的依据．$x>0$ 的部分须指出最小值在 $x=-\dfrac a3$ 处取到，才能将恒成立化为最小值不小于 $a+1$．
+\end{remark}
+
+% 题源ID：EVII-05-P03；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2022二模/1440-浦东新区高三二模（2022.06）.pdf（第2页，答案第6页）；题号：T16；范围：保留原题与选项，仅统一符号和排版；教学功能：判断先任意后存在与先存在后任意的命题，存在对象随任意对象而定（讲义第四课板块三）．
+\difficulty{2}
+\begin{exercise}[2022浦东二模·T16]
+已知 $f\left(x\right)=\left\lvert x\right\rvert$，$g\left(x\right)=x^2-ax$（$a\in\R$），实数 $x_1$、$x_2$ 满足 $x_1<x_2$．设 $p=\dfrac{f\left(x_1\right)-f\left(x_2\right)}{x_1-x_2}$，$q=\dfrac{g\left(x_1\right)-g\left(x_2\right)}{x_1-x_2}$，现有如下两个结论：
+\begin{statements}
+  \item 对于任意的实数 $a$，存在实数 $x_1$、$x_2$，使得 $p=q$；
+  \item 存在实数 $a>0$，对于任意的 $x_1$、$x_2\in\left(-\infty,a+1\right]$，都有 $p>q$．
+\end{statements}
+则\choice{$\mathrm C$}
+\begin{choices}(2)
+  \task ①②均正确
+  \task ①②均不正确
+  \task ①正确，②不正确
+  \task ①不正确，②正确
+\end{choices}
+\end{exercise}
+\begin{hint}
+先化简 $q$；结论①中 $x_1$、$x_2$ 可以随 $a$ 选取，仿照例1按 $a$ 的范围分别构造，使 $\left\lvert x_1\right\rvert$、$\left\lvert x_2\right\rvert$ 能去掉绝对值；判断结论②时，对任意给定的 $a>0$，寻找一对使 $p>q$ 不成立的 $x_1$、$x_2$．
+\end{hint}
+\begin{solution}
+选 $\mathrm C$．由 $g\left(x\right)=x^2-ax$，
+$$
+  q=\dfrac{x_1^2-x_2^2-a\left(x_1-x_2\right)}{x_1-x_2}=x_1+x_2-a .
+$$
+\begin{statements}
+  \item 正确．任取 $a\in\R$，按 $a$ 的范围构造 $x_1$、$x_2$：
+  \begin{branches}
+    \item[$a>-1$ 时：]取 $x_1=\dfrac{a+1}4$、$x_2=\dfrac{3\left(a+1\right)}4$，二者为正，$p=\dfrac{x_1-x_2}{x_1-x_2}=1$，$q=\left(a+1\right)-a=1$；
+    \item[$a\leq-1$ 时：]取 $x_1=\dfrac{3\left(a-1\right)}4$、$x_2=\dfrac{a-1}4$，二者为负，$p=-1$，$q=\left(a-1\right)-a=-1$．
+  \end{branches}
+  两种情形都有 $p=q$．
+  \item 不正确．任取 $a>0$，取 $x_1=a$、$x_2=a+1$，二者属于 $\left(-\infty,a+1\right]$ 且为正，$p=1$，$q=a+1>1$，$p>q$ 不成立．所以每个 $a>0$ 都不满足要求．
+\end{statements}
+$\mathrm A$、$\mathrm D$ 误判②为真，$\mathrm B$、$\mathrm D$ 误判①为假．
+\end{solution}
+\begin{remark}
+①中 $x_1$、$x_2$ 随 $a$ 选取，须对每个 $a$ 给出构造；②中 $a$ 先选定，只需对每个 $a>0$ 找到一对反例 $x_1$、$x_2$，即可说明②不正确．
+\end{remark}
+
+% 题源ID：EVII-05-P04；类别：原创；精确路径：Exercises/Exercise05/content.tex；题号：P04；范围：2026-11-12 第五轮改为引导式三问：(a) 由最小值点 x_0 证明定理（1）及其严格形式，(b) 对 -g 应用 (a) 证明（2），(c) 两边除以 x 后用定理求两个范围；教学功能：恒成立与有解化为最值比较（T，定理 thm:ev05:extremum-criterion）．
+\needlines{20}
+\begin{theorem}[恒成立、有解与最值]\label{thm:ev05:extremum-criterion}%
+  设函数 $g$ 的定义域为 $D$，$a\in\R$．
+  \begin{points}
+    \item 若 $g$ 在 $D$ 上有最小值 $m$，则 $\forall x\in D,\ g\left(x\right)\geq a$ 当且仅当 $m\geq a$；$\exists x\in D,\ g\left(x\right)\leq a$ 当且仅当 $m\leq a$．
+    \item 若 $g$ 在 $D$ 上有最大值 $M$，则 $\forall x\in D,\ g\left(x\right)\leq a$ 当且仅当 $M\leq a$；$\exists x\in D,\ g\left(x\right)\geq a$ 当且仅当 $M\geq a$．
+    \item 将（1）（2）的每个关系式中的 $\geq$、$\leq$ 分别换为 $>$、$<$，结论仍成立．
+  \end{points}
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev05:criterion}%
+本题中 $g$、$D$、$a$ 的意义与定理~\ref{thm:ev05:extremum-criterion}相同．
+
+\begin{parts}
+  \item
+  设 $g$ 在 $D$ 上有最小值 $m$，$x_0\in D$ 满足 $g\left(x_0\right)=m$．利用 $x_0$ 证明定理~\ref{thm:ev05:extremum-criterion}（1），并说明将其中与 $a$ 比较的 $\geq$、$\leq$ 分别换为 $>$、$<$ 后，同样的论证仍然成立．
+  \answerspace{13}
+
+  \needlines{9}
+  \item
+  设 $g$ 在 $D$ 上有最大值 $M$．证明 $-g$ 在 $D$ 上有最小值 $-M$；再对 $-g$ 与 $-a$ 应用第（1）问的结论，证明定理~\ref{thm:ev05:extremum-criterion}（2）及其严格形式．
+  \answerspace{9}
+
+  \needlines{12}
+  \item
+  将不等式两边除以 $x$，利用定理~\ref{thm:ev05:extremum-criterion}，求全部实数 $a$，使对任意 $x\in\left(0,+\infty\right)$，都有 $ax<x^2+4$；再求全部实数 $a$，使存在 $x\in\left[1,4\right]$，满足 $ax\leq x^2+4$．
+  \answerspace{13}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 恒成立的必要性与有解的充分性中都取 $x=x_0$；另两个方向利用 $g\left(x\right)\geq m$ 对一切 $x\in D$ 成立．
+  \item $g\left(x\right)\leq M$ 即 $-g\left(x\right)\geq-M$；将（2）中的每个关系式改写为 $-g$ 与 $-a$ 的关系式．
+  \item 分别求 $x+\dfrac4x$ 在 $\left(0,+\infty\right)$ 上的最小值与在 $\left[1,4\right]$ 上的最大值，用配方或作差说明，并指出取到它们的点．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 由最小值的定义（定义~\ref{def:foundation:extrema}），对任意 $x\in D$，$g\left(x\right)\geq m$，且 $g\left(x_0\right)=m$．
+
+  恒成立：若 $\forall x\in D,\ g\left(x\right)\geq a$，取 $x=x_0$，得 $m\geq a$；反之，若 $m\geq a$，则对任意 $x\in D$，$g\left(x\right)\geq m\geq a$．
+
+  有解：若存在 $x_1\in D$ 使 $g\left(x_1\right)\leq a$，则 $m\leq g\left(x_1\right)\leq a$；反之，若 $m\leq a$，则 $x_0$ 满足 $g\left(x_0\right)=m\leq a$．
+
+  换为严格不等号后，上面的推理依次成为 $m=g\left(x_0\right)>a$、$g\left(x\right)\geq m>a$、$m\leq g\left(x_1\right)<a$、$g\left(x_0\right)=m<a$，仍然成立，所以（1）的严格形式成立．
+  \item 设 $x_0\in D$ 满足 $g\left(x_0\right)=M$．对任意 $x\in D$，$g\left(x\right)\leq M$，即 $-g\left(x\right)\geq-M$，又 $-g\left(x_0\right)=-M$，故 $-g$ 在 $D$ 上有最小值 $-M$．
+
+  $g\left(x\right)\leq a$ 即 $-g\left(x\right)\geq-a$，$M\leq a$ 即 $-M\geq-a$；$g\left(x\right)\geq a$ 即 $-g\left(x\right)\leq-a$，$M\geq a$ 即 $-M\leq-a$．对 $-g$ 与 $-a$ 应用第（1）问的结论，即得（2）；对严格不等号同样改写，即得（2）的严格形式．
+  \item 对 $x>0$，由定理~\ref{thm:ev01:division}，$ax<x^2+4$ 当且仅当 $x+\dfrac4x>a$．记 $h\left(x\right)=x+\dfrac4x$，$x\in\left(0,+\infty\right)$，由定理~\ref{thm:ev01:square}与定理~\ref{thm:ev01:division}，$h\left(x\right)-4=\dfrac{\left(x-2\right)^2}{x}\geq0$，且 $h\left(2\right)=4$，故 $h$ 的最小值为 $4$．
+
+  由定理~\ref{thm:ev05:extremum-criterion}（1）（3），条件成立当且仅当 $4>a$．所求范围为 $\left(-\infty,4\right)$．
+
+  对 $x\in\left[1,4\right]$，$ax\leq x^2+4$ 当且仅当 $x+\dfrac4x\geq a$．在 $\left[1,4\right]$ 上，$5-h\left(x\right)=-\dfrac{\left(x-1\right)\left(x-4\right)}{x}\geq0$，且 $h\left(1\right)=5$，故 $h$ 在 $\left[1,4\right]$ 上的最大值为 $5$．
+
+  由定理~\ref{thm:ev05:extremum-criterion}（2），条件成立当且仅当 $5\geq a$．所求范围为 $\left(-\infty,5\right]$．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（1）问中最小值点 $x_0$ 用了两次：恒成立的必要性与有解的充分性．定理~\ref{thm:ev05:extremum-criterion}的前提是最值能取到，使用时须求出最值并指出取到它的点，如第（3）问中的 $x=2$ 与 $x=1$．若所得函数在区间上没有最值（如 $x\in\left(-1,0\right)$ 时的 $x+\frac1x$ 没有最大值），须回到不等式逐点论证．
+\end{remark}
+
+% 题源ID：EVII-05-P05；类别：原创；精确路径：Exercises/Exercise05/content.tex；题号：P05；范围：由二项式定理建立幂的上界，先取固定阈值检验量词次序，再对任意正误差选择项数并证明整段满足要求；教学功能：量词次序与数列极限的定义（T，定理 thm:ev05:quantifier-order）．
+\needlines{18}
+\begin{theorem}[量词的次序]\label{thm:ev05:quantifier-order}%
+  设 $D,E$ 为非空集合，$P\left(x,y\right)$ 是关于 $x\in D$、$y\in E$ 的条件（定义~\ref{def:ev05:nested-quantifiers}）．若命题 $\exists y\in E,\ \forall x\in D,\ P\left(x,y\right)$ 为真，则命题 $\forall x\in D,\ \exists y\in E,\ P\left(x,y\right)$ 为真．
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev05:order}%
+已知对任意实数 $c$，存在正整数 $N>c$（阿基米德性质）．
+
+\begin{parts}
+  \item
+  设 $h>0$．由二项式定理（定理~\ref{thm:ev01:binomial}）证明：对任意 $n\in\N^*$，$\left(1+h\right)^n\geq1+nh$．再对给定的 $a\in\left(0,1\right)$，记 $h=\dfrac1a-1$，取正整数 $N>\dfrac1h$，证明命题
+  $$
+    \forall a\in\left(0,1\right),\ \exists N\in\N^*,\ \forall n\in\N^*,\ n\geq N\Rightarrow a^n<\dfrac12
+  $$
+  为真．
+  \answerspace{9}
+
+  \needlines{16}
+  \item
+  证明定理~\ref{thm:ev05:quantifier-order}；再交换第（1）问命题中的前两个量词，写出所得命题，判断其真假并证明，从而说明定理~\ref{thm:ev05:quantifier-order}的逆命题不成立．
+  \answerspace{20}
+
+  \needlines{7}
+  \item
+  固定 $0<a<1$．给定任意正数 $\varepsilon$，求一个可取的正整数 $N$，使每个 $n\geq N$ 都满足 $a^n<\varepsilon$，并证明该取法成立．
+  \answerspace{5}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $n\geq2$ 时，展开式中 $1+nh$ 以外的各项都非负；由 $a=\dfrac1{1+h}$，$a^n<\dfrac12$ 即 $\left(1+h\right)^n>2$．
+  \item 定理中取使 $\forall x\in D,\ P\left(x,y_0\right)$ 成立的 $y_0$，对任取的 $x\in D$ 说明 $y_0$ 满足要求．交换后，同一个 $N$ 须对一切 $a\in\left(0,1\right)$ 有效．对给定的 $N$，考察 $a$ 越来越接近 $1$ 时 $a^N$ 的变化，可利用 $1-a^N=\left(1-a\right)\left(1+a+\cdots+a^{N-1}\right)$ 估计 $1-a^N$．
+  \item 沿用第（1）问的 $h$．为使 $a^n$ 小于指定误差，$1+nh$ 只要超过哪个数？
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item $n=1$ 时两边相等．$n\geq2$ 时，由定理~\ref{thm:ev01:binomial}，$\left(1+h\right)^n=1+nh+\mathrm C_n^2h^2+\cdots+h^n$，其中 $1+nh$ 以外的各项都非负，所以 $\left(1+h\right)^n\geq1+nh$．
+
+  任取 $a\in\left(0,1\right)$，记 $h=\dfrac1a-1>0$，则 $a=\dfrac1{1+h}$．取正整数 $N>\dfrac1h$，则对任意正整数 $n\geq N$，$nh\geq Nh>1$，$\left(1+h\right)^n\geq1+nh>2$，故 $a^n<\dfrac12$．所以原命题为真．
+  \item 设 $\exists y\in E,\ \forall x\in D,\ P\left(x,y\right)$ 为真，取 $y_0\in E$，使 $\forall x\in D,\ P\left(x,y_0\right)$ 成立．任取 $x\in D$，取 $y=y_0$，则 $P\left(x,y\right)$ 成立．因此 $\forall x\in D,\ \exists y\in E,\ P\left(x,y\right)$ 为真，定理~\ref{thm:ev05:quantifier-order}得证．
+
+  交换第（1）问命题中的前两个量词得
+  $$
+    \exists N\in\N^*,\ \forall a\in\left(0,1\right),\ \forall n\in\N^*,\ n\geq N\Rightarrow a^n<\dfrac12 .
+  $$
+
+  任取 $N\in\N^*$，取 $a=1-\dfrac1{2N}\in\left(0,1\right)$．由 $0<a<1$，$1+a+\cdots+a^{N-1}\leq N$，故
+  $$
+    1-a^N=\left(1-a\right)\left(1+a+\cdots+a^{N-1}\right)\leq N\left(1-a\right)=\dfrac12 ,
+  $$
+  即 $a^N\geq\dfrac12$．取 $n=N$，则 $n\geq N$，但 $a^n<\dfrac12$ 不成立，故这个 $N$ 不满足要求．
+
+  因此交换后所得命题为假命题．由第（1）问，交换前的命题为真，所以定理~\ref{thm:ev05:quantifier-order}的逆命题不成立．
+  \item 令 $h=\dfrac1a-1>0$．由题设的阿基米德性质，可取任一满足 $N>\dfrac1{h\varepsilon}$ 的正整数 $N$．对一切 $n\geq N$，第（1）问给出 $a^n\leq\dfrac1{1+nh}<\dfrac1{Nh}<\varepsilon$．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（1）问的命题中 $N$ 随 $a$ 而定，$a$ 越接近 $1$，$h$ 越小，所需的 $N$ 越大；交换后同一个 $N$ 须对一切 $a\in\left(0,1\right)$ 有效．这与例1的两个命题相同：先任意后存在时，存在的对象可以随任意的对象改变．
+\end{remark}
+
+\answertable

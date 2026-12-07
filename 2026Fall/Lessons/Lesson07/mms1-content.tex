@@ -1,0 +1,1011 @@
+% 第七课 解三角形、平面向量与复数（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{正弦定理、余弦定理与面积公式}
+
+在 $\triangle ABC$ 中，内角 $A$、$B$、$C$ 的对边分别为 $a$、$b$、$c$，外接圆半径为 $R$，面积为 $S$．
+
+\begin{conclusion}[边角关系]\label{c1:sides}
+\begin{points}
+\item \term{正弦定理}：$\dfrac a{\sin A}=\dfrac b{\sin B}=\dfrac c{\sin C}=2R$．
+\item \term{余弦定理}：$a^2=b^2+c^2-2bc\cos A$，$b^2=c^2+a^2-2ca\cos B$，$c^2=a^2+b^2-2ab\cos C$．
+\item \term{面积公式}：$S=\dfrac12bc\sin A=\dfrac12ca\sin B=\dfrac12ab\sin C$．
+\item \term{射影定理}：$c=a\cos B+b\cos A$，$a=b\cos C+c\cos B$，$b=c\cos A+a\cos C$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+由正弦定理与两角和的正弦公式，
+$$
+a\cos B+b\cos A=2R\left(\sin A\cos B+\cos A\sin B\right)=2R\sin\left(A+B\right)=2R\sin C=c ;
+$$
+轮换 $A$、$B$、$C$ 及其对边，同理可得射影定理的另两式．
+
+射影定理的几何意义：过 $C$ 作直线 $AB$ 的垂线，垂足为 $H$，以 $\overrightarrow{AB}$ 的方向为正向，$b\cos A$、$a\cos B$ 分别是 $AH$、$HB$ 的有向长度；$A$ 为钝角时 $H$ 在 $BA$ 的延长线上，$b\cos A<0$，等式仍成立．
+
+记 $h=CH$，则 $h=b\sin A=a\sin B$；$A$、$B$ 都不是直角时，$\dfrac1{\tan A}=\dfrac{b\cos A}h$，$\dfrac1{\tan B}=\dfrac{a\cos B}h$．
+
+\figurepair{\FigProjAcute}{垂足在边上：$c=b\cos A+a\cos B$}{\FigProjObtuse}{$A$ 为钝角：$b\cos A<0$，等式仍成立}
+\end{derivation}
+
+\begin{explanation}
+设 $G$ 为 $\triangle ABC$ 的重心，$E$ 为 $BC$ 的中点．
+
+由三角形重心的性质，$G$ 在中线 $AE$ 上且 $AG=2GE$，故 $\overrightarrow{GA}=-2\overrightarrow{GE}=-\left(\overrightarrow{GB}+\overrightarrow{GC}\right)$，即 $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec 0$．
+
+反之，若点 $G$ 满足上式，则 $\overrightarrow{GA}=-2\overrightarrow{GE}$，$G$ 在中线 $AE$ 上且 $AG=2GE$；上式关于 $A$、$B$、$C$ 对称，交换 $A$、$B$ 的位置，同理可得 $G$ 在 $AC$ 边的中线上，故 $G$ 为 $\triangle ABC$ 的重心．
+
+由已知两条中线构造三角形时，以此确定第三个顶点．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L07-MMS1-E01；类别：原题；精确路径：素材/2021二模/082-2021长宁二模.pdf；题号：T12；范围：保留原题．
+\begin{example}[2021长宁二模·T12][40mm]
+在 $\triangle ABC$ 中，$AC=2$，$\dfrac2{\tan A}+\dfrac1{\tan B}=1$．若 $\triangle ABC$ 的面积为 $2$，则 $AB=$\blank{$2\sqrt2$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 已知 $b=2$ 与面积 $c\sin A=2$，余切条件联系 $A$、$B$；未知量 $a$、$c$、$A$、$B$ 中，须由余切条件得出只含 $c$、$A$ 的第二个方程．
+\xtry 由余弦定理将 $\cos A$、$\cos B$ 化为边，$\sin A$、$\sin B$ 由面积表示．
+\xstuck $a$、$c$ 均未知，$\cos B$ 含 $a$，化边后方程次数高，无法消去 $a$．
+\xturn 余切是邻边与对边之比：作高 $h=CH=b\sin A$，则 $\dfrac1{\tan A}=\dfrac{b\cos A}h$，$\dfrac1{\tan B}=\dfrac{a\cos B}h$，条件化为 $2b\cos A+a\cos B=h$；再由射影定理 $a\cos B=c-b\cos A$ 消去 $a$．
+\xpath \map{$2\cos A+c=2\sin A$ 与 $c\sin A=2$\so{}消去 $c$：$\cos A\left(\sin A+\cos A\right)=0$\so$\tan A=-1$（$\cos A\neq0$）}
+\xcheck $A=\dfrac{3\pi}4$，$c=2\sqrt2$；回代得 $\tan B=\dfrac13$，余切条件与面积均成立．化切为弦、合并为 $\sin C$ 后用正弦定理，得同一方程．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $a=BC$，$b=AC=2$，$c=AB$．
+
+由题设，$\tan A$、$\tan B$ 有意义且不为零，故 $A\neq\dfrac\pi2$，$B\neq\dfrac\pi2$．
+
+过 $C$ 作直线 $AB$ 的垂线，垂足为 $H$，记 $h=CH=b\sin A$．
+
+由射影定理的几何意义，
+$$
+\frac1{\tan A}=\frac{b\cos A}h,\qquad\frac1{\tan B}=\frac{a\cos B}h .
+$$
+
+条件化为 $2b\cos A+a\cos B=h$．
+
+由射影定理，$a\cos B=c-b\cos A$，代入并以 $h=b\sin A$、$b=2$ 代换，得
+$$
+2\cos A+c=2\sin A .
+$$
+
+由三角形的面积公式，$S=\dfrac12bc\sin A=c\sin A=2$，故 $c=\dfrac2{\sin A}$．
+
+代入上式，得 $\sin A\cos A+1=\sin^2A$，即 $\cos A\left(\sin A+\cos A\right)=0$．
+
+因为 $\cos A\neq0$，所以 $\tan A=-1$．
+
+又 $A\in\left(0,\pi\right)$，故 $A=\dfrac{3\pi}4$，$c=\dfrac2{\sin\frac{3\pi}4}=2\sqrt2$．
+
+\centerfigure{\FigCotHeight}{$A=\dfrac{3\pi}4$：$2b\cos A+a\cos B=-2\sqrt2+3\sqrt2=\sqrt2=h$}
+
+检验：由余弦定理，$a^2=4+8-2\cdot2\cdot2\sqrt2\cos\dfrac{3\pi}4=20$，$\cos B=\dfrac{a^2+c^2-b^2}{2ac}=\dfrac3{\sqrt{10}}$，$\tan B=\dfrac13$，故 $\dfrac2{\tan A}+\dfrac1{\tan B}=-2+3=1$；面积为 $\dfrac12\cdot2\cdot2\sqrt2\cdot\dfrac{\sqrt2}2=2$．
+
+\result{所以 $AB=2\sqrt2$．}
+\end{solution}
+
+\begin{remark}
+化切为弦后，由两角和的正弦公式合并出 $\sin C$，再由正弦定理化边，得到同一方程 $2\cos A+c=2\sin A$，不需要作图；条件形如 $\dfrac p{\tan A}+\dfrac q{\tan B}=k$ 时两种途径均适用．
+
+有向射影 $b\cos A$ 在 $A$ 为钝角时为负，射影定理仍成立，故无须按垂足的位置分类．
+\end{remark}
+
+\importance{2}
+% 题源ID：L07-MMS1-E02；类别：原题；精确路径：素材/2025二模/16-2025长宁二模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2025长宁二模·T10][40mm][\aux{\FigMedians}]
+已知点 $D$、$E$ 分别是 $\triangle ABC$ 的边 $AC$、$BC$ 的中点，且 $AE=2$，$BD=3$，则 $\triangle ABC$ 的面积的取值范围是\blank{$\left(0,4\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：两条中线的长已知，夹角未定}{以重心 $G$ 为中转，取 $\theta=\angle AGB$ 为唯一变量；以三边为变量须解两个中线方程，面积还须海伦公式，代价大．}
+
+\map{\goal{面积的范围}\from\need{必要：$AG=\frac43$，$BG=2$，$S=3S_{\triangle ABG}$\so$S=4\sin\theta\in\left(0,4\right]$\\[3pt]充分：任取 $\theta\in\left(0,\pi\right)$，令 $\overrightarrow{GC}=-\overrightarrow{GA}-\overrightarrow{GB}$\so{}两中线长为 $2$、$3$}}
+\end{thinkmap}
+
+\begin{solution}
+设中线 $AE$、$BD$ 交于点 $G$，则 $G$ 为 $\triangle ABC$ 的重心．
+
+由三角形重心的性质，$AG=\dfrac23AE=\dfrac43$，$BG=\dfrac23BD=2$．
+
+设 $F$ 为 $AB$ 的中点．
+
+由三角形重心的性质，$G$ 在线段 $CF$ 上且 $GF=\dfrac13CF$，故 $G$、$C$ 到直线 $AB$ 的距离之比为 $1:3$，$S_{\triangle ABC}=3S_{\triangle ABG}$．
+
+记 $\theta=\angle AGB$，$\theta\in\left(0,\pi\right)$．
+
+由三角形的面积公式，
+$$
+S_{\triangle ABC}=3\cdot\frac12\cdot\frac43\cdot2\sin\theta=4\sin\theta\leq4 ,
+$$
+当且仅当 $\theta=\dfrac\pi2$ 时取等号．
+
+反之，任取 $\theta\in\left(0,\pi\right)$，作 $GA=\dfrac43$，$GB=2$，$\angle AGB=\theta$，再取点 $C$ 使 $\overrightarrow{GC}=-\overrightarrow{GA}-\overrightarrow{GB}$．
+
+设 $E$、$D$ 分别为 $BC$、$AC$ 的中点．
+
+由向量的线性运算，$\overrightarrow{GE}=\dfrac12\left(\overrightarrow{GB}+\overrightarrow{GC}\right)=-\dfrac12\overrightarrow{GA}$，故 $A$、$G$、$E$ 共线且 $AE=\dfrac32AG=2$；$\overrightarrow{GD}=\dfrac12\left(\overrightarrow{GA}+\overrightarrow{GC}\right)=-\dfrac12\overrightarrow{GB}$，故 $BD=\dfrac32BG=3$．
+
+此时 $\triangle ABC$ 满足题设，面积为 $4\sin\theta$．
+
+\result{所以面积的取值范围是 $\left(0,4\right]$．}
+\end{solution}
+
+\begin{remark}
+一般地，若 $\triangle ABC$ 的两条中线长分别为 $m$、$n$，所成的角为 $\theta$，则 $S_{\triangle ABC}=3\cdot\dfrac12\cdot\dfrac{2m}3\cdot\dfrac{2n}3\sin\theta=\dfrac23mn\sin\theta$，面积的取值范围为 $\left(0,\dfrac23mn\right]$，最大值在两条中线互相垂直时取得．
+
+求范围时须构造三角形，说明 $\theta$ 取遍 $\left(0,\pi\right)$．
+\end{remark}
+
+\section{三角形中的范围与最值}
+
+\begin{conclusion}[正弦值相等的两角]\label{c1:sineq}
+若 $x,y\in\left(0,\pi\right)$，则 $\sin x=\sin y$ 当且仅当 $x=y$ 或 $x+y=\pi$．
+\end{conclusion}
+
+\begin{conclusion}[三角形中的范围与最值]\label{c1:range}
+\begin{points}
+\item \term{化角}：由正弦定理，$a=2R\sin A$，$b=2R\sin B$，$c=2R\sin C$；以内角和消去一个角，由两角和差公式与二倍角公式化为一个角的三角函数，再由角的范围求值域．
+\item \term{化边}：三边用同一个变量表示，由余弦定理求一个内角的余弦，再由 $S^2=\dfrac14b^2c^2\left(1-\cos^2A\right)$ 将面积的平方化为该变量的函数；变量的范围由三角形的三边关系确定．
+\item 锐角三角形的角的范围由三个内角都小于 $\dfrac\pi2$ 共同确定：若 $B$ 为已知锐角，则 $\dfrac\pi2-B<A<\dfrac\pi2$．由余弦定理，$A$ 为锐角当且仅当 $b^2+c^2>a^2$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+正弦函数在 $\left(0,\dfrac\pi2\right]$ 上严格增，在 $\left[\dfrac\pi2,\pi\right)$ 上严格减，且 $\sin\left(\pi-y\right)=\sin y$，由此得结论~\ref{c1:sineq}．
+
+由面积公式 $S=\dfrac12bc\sin A$ 与同角三角函数的平方关系，得 $S^2=\dfrac14b^2c^2\left(1-\cos^2A\right)$．
+
+由 $A<\dfrac\pi2$ 与 $C=\pi-A-B<\dfrac\pi2$，得 $\dfrac\pi2-B<A<\dfrac\pi2$．
+
+下图中 $B$ 与边 $BC$ 固定，顶点 $A$ 在射线上运动：$A$ 位于 $A_1$ 时 $A=\dfrac\pi2$，位于 $A_2$ 时 $C=\dfrac\pi2$．
+
+\centerfigure{\FigAcuteRange}{$A$ 在线段 $A_1A_2$ 内部时 $\triangle ABC$ 为锐角三角形}
+\end{derivation}
+
+\begin{explanation}
+化角与化边的取舍：目标是边的齐次式（如 $\dfrac{a+c}b$），或有锐角、钝角等形状条件时化角，形状条件化为角的不等式；三边都能用同一个变量表示（如动点的位置）时化边，面积的平方化为该变量的多项式．
+
+自变量的范围取全部限制的交集，范围的端点常来自题设以外的隐含条件：$A=2B$ 的锐角三角形中，$A<\dfrac\pi2$ 只给出 $B<\dfrac\pi4$，$C=\pi-3B<\dfrac\pi2$ 给出 $B>\dfrac\pi6$；嘉定二模T11中“$P$ 在线段 $CB$ 上”只给出 $0\leq x\leq6$，三角形存在由三边关系给出 $2<x<4$．
+\end{explanation}
+
+\begin{attention}
+端点对应零角、直角或退化三角形时不可取；最值须给出取等的三角形．
+
+由 $\sin x=\sin y$ 求角时，$x=y$ 与 $x+y=\pi$ 两种情形均须讨论，各情形的角的范围分别求出．
+\end{attention}
+
+\importance{2}
+% 题源ID：L07-MMS1-E03；类别：原题；精确路径：素材/2023二模/03-2023嘉定二模.pdf；题号：T11；范围：保留原题与题图．
+\begin{example}[2023嘉定二模·T11][45mm][\FigRotateMeet]
+如图，线段 $AB$ 的长为 $8$，点 $C$ 在线段 $AB$ 上，$AC=2$．点 $P$ 为线段 $CB$ 上任意一点，点 $A$ 绕着点 $C$ 顺时针旋转，点 $B$ 绕着点 $P$ 逆时针旋转．若它们恰重合于点 $D$，则 $\triangle CDP$ 的面积的最大值为\blank{$2\sqrt2$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$CD=CA=2$ 固定，$PC+PD=PC+PB=6$ 为定值}{三边都由 $x=CP$ 表示，化边后由基本不等式求面积的最大值；或由椭圆的定义，面积化为 $P$ 到直线 $CD$ 的距离．自变量的范围由三角形的三边关系确定：$2<x<4$．}
+\end{thinkmap}
+
+\begin{solution}
+设 $CP=x$．
+
+由旋转的性质，$CD=CA=2$，$PD=PB=8-2-x=6-x$．
+
+由三角形的三边关系，$\triangle CDP$ 存在当且仅当 $2+x>6-x$，$2+\left(6-x\right)>x$，$x+\left(6-x\right)>2$，即 $2<x<4$．
+
+\method{解法一（基本不等式）}由余弦定理，
+$$
+\cos\angle DCP=\frac{CD^2+CP^2-PD^2}{2\cdot CD\cdot CP}=\frac{4+x^2-\left(6-x\right)^2}{4x}=\frac{3x-8}x .
+$$
+
+由三角形的面积公式及同角三角函数的平方关系，$\triangle CDP$ 的面积 $S$ 满足
+$$
+S^2=\left(\frac12\cdot2x\sin\angle DCP\right)^2=x^2-\left(3x-8\right)^2=8\left(x-2\right)\left(4-x\right) .
+$$
+
+由 $2<x<4$ 及基本不等式，$\left(x-2\right)\left(4-x\right)\leq\left(\dfrac{\left(x-2\right)+\left(4-x\right)}2\right)^2=1$，当且仅当 $x-2=4-x$，即 $x=3$ 时取等号．
+
+所以 $S\leq2\sqrt2$．
+
+取等的三角形存在：$x=3\in\left(2,4\right)$，$\triangle CDP$ 的三边为 $CD=2$，$CP=PD=3$，面积为 $\dfrac12\cdot2\cdot\sqrt{3^2-1^2}=2\sqrt2$．
+
+\result{所以 $\triangle CDP$ 的面积的最大值为 $2\sqrt2$．}
+
+\method{解法二（椭圆的定义）}在 $\triangle CDP$ 中，$CD=2$，$PC+PD=x+\left(6-x\right)=6>2$．
+
+以 $CD$ 的中点为原点、直线 $CD$ 为 $x$ 轴建立直角坐标系，由椭圆的定义，$P$ 在以 $C$、$D$ 为焦点、长轴长为 $6$ 的椭圆 $\dfrac{x^2}9+\dfrac{y^2}8=1$ 上．
+
+$S=\dfrac12\cdot CD\cdot\left\lvert y_P\right\rvert=\left\lvert y_P\right\rvert$．
+
+由椭圆的方程，$\left\lvert y_P\right\rvert\leq2\sqrt2$，当且仅当 $P$ 为短轴的端点，即 $PC=PD=3$ 时取等号．
+
+\centerfigure{\FigRotateEllipse}{$PC+PD=6$：$P$ 为短轴端点时到直线 $CD$ 的距离最大}
+
+$x=3\in\left(2,4\right)$．
+
+\result{所以 $\triangle CDP$ 的面积的最大值为 $2\sqrt2$．}
+\end{solution}
+
+\begin{remark}
+“$P$ 在线段 $CB$ 上”只给出 $0\leq x\leq6$；点 $D$ 存在还要求三边满足三角形的三边关系，自变量的范围为 $2<x<4$．
+
+解法一化边后由基本不等式求最值，适用于三边都能用一个变量表示的情形；解法二利用一边固定、另两边之和为定值，由椭圆的定义将面积的最值化为椭圆上的点到长轴的距离的最值．
+\end{remark}
+
+\importance{3}
+% 题源ID：L07-MMS1-E04；类别：原创；精确路径：—；题号：—；范围：锐角三角形的角的约束、正弦值相等的两种情形与两段值域的并集（等腰直角三角形对应的值同时被两种情形排除）；本轮审校将所求量由 c/b 改为 (a+c)/b．
+\begin{example}[][50mm]
+在锐角 $\triangle ABC$ 中，角 $A$、$B$、$C$ 的对边分别为 $a$、$b$、$c$，且 $a=2b\cos B$．求 $\dfrac{a+c}b$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$a=2b\cos B$ 是边与角的余弦混合的关系}{化角得 $\sin A=\sin2B$（解法一），或由余弦定理化边后分解因式 $\left(c-b\right)\left(a^2-b^2-bc\right)=0$（解法二），两条途径都给出两种情形．}
+
+\map{\casesplit{$A$ 与 $2B$ 的关系（结论~\ref{c1:sineq}）}{\when{$A=2B$}{锐角条件 $\frac\pi6<B<\frac\pi4$，$\frac{a+c}b=4t^2+2t-1\in\left(1+\sqrt2,2+\sqrt3\right)$}\\[2pt]\when{$A+2B=\pi$}{$c=b$，锐角条件 $\frac\pi4<B<\frac\pi2$，$\frac{a+c}b=2t+1\in\left(1,1+\sqrt2\right)$}}}
+
+其中 $t=\cos B$．两种情形的公共边界 $B=\dfrac\pi4$ 对应等腰直角三角形，被锐角条件排除，故 $1+\sqrt2$ 取不到．
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（化角）}由正弦定理，条件化为 $\sin A=2\sin B\cos B$；由二倍角公式，$\sin A=\sin2B$．
+
+$B$ 为锐角，故 $2B\in\left(0,\pi\right)$；又 $A\in\left(0,\pi\right)$，由结论~\ref{c1:sineq}，$A=2B$ 或 $A+2B=\pi$．
+
+两式同时成立时 $B=\dfrac\pi4$，$A=\dfrac\pi2$，与锐角三角形矛盾，故两种情形不同时成立．
+
+记 $t=\cos B$．
+\begin{branches}
+\item[$A=2B$ 时：]$C=\pi-3B$．
+
+三角形为锐角三角形，当且仅当 $0<2B<\dfrac\pi2$ 且 $0<\pi-3B<\dfrac\pi2$，即 $\dfrac\pi6<B<\dfrac\pi4$，$t\in\left(\dfrac{\sqrt2}2,\dfrac{\sqrt3}2\right)$．
+
+由正弦定理及二倍角公式，$\dfrac ab=\dfrac{\sin2B}{\sin B}=2t$；由两角和的正弦公式与二倍角公式，
+$$
+\frac cb=\frac{\sin3B}{\sin B}=\frac{\sin2B\cos B+\cos2B\sin B}{\sin B}=2\cos^2B+\cos2B=4t^2-1 ,
+$$
+故 $\dfrac{a+c}b=4t^2+2t-1$．
+
+该二次函数在 $\left(0,+\infty\right)$ 上严格增，$t=\dfrac{\sqrt2}2$ 时值为 $1+\sqrt2$，$t=\dfrac{\sqrt3}2$ 时值为 $2+\sqrt3$，所以 $\dfrac{a+c}b$ 取遍 $\left(1+\sqrt2,2+\sqrt3\right)$．
+\item[$A+2B=\pi$ 时：]$C=\pi-A-B=B$，$c=b$，$\dfrac{a+c}b=2t+1$．
+
+锐角条件为 $A=\pi-2B<\dfrac\pi2$ 且 $B<\dfrac\pi2$，即 $\dfrac\pi4<B<\dfrac\pi2$，$t\in\left(0,\dfrac{\sqrt2}2\right)$，所以 $\dfrac{a+c}b$ 取遍 $\left(1,1+\sqrt2\right)$．
+\end{branches}
+
+两种情形中，三个内角确定后由正弦定理取边，$\sin A=\sin2B$ 保证 $a=2b\cos B$，所以求得的每个值都能取到．
+
+\centerfigure{\FigAcuteCases}{$\dfrac{a+c}b$ 关于 $B$ 的图像在 $B=\dfrac\pi4$ 处断开，$1+\sqrt2$ 取不到}
+
+\result{所以 $\dfrac{a+c}b$ 的取值范围是 $\left(1,1+\sqrt2\right)\cup\left(1+\sqrt2,2+\sqrt3\right)$．}
+
+\method{解法二（化边）}由余弦定理，条件化为 $a=2b\cdot\dfrac{a^2+c^2-b^2}{2ac}$，即 $a^2c=b\left(a^2+c^2-b^2\right)$．
+
+移项并分解因式，得
+$$
+a^2\left(c-b\right)-b\left(c-b\right)\left(c+b\right)=0,\quad\text{即}\quad\left(c-b\right)\left(a^2-b^2-bc\right)=0 .
+$$
+
+所求式只与三边之比有关，取 $b=1$．
+
+由\mbox{结论~\ref{c1:range}（3）}，三角形为锐角三角形当且仅当每条边的平方小于另两边的平方和．
+\begin{branches}
+\item[$a^2=1+c$ 时：]锐角条件为 $1+c<1+c^2$，$1<\left(1+c\right)+c^2$，$c^2<\left(1+c\right)+1$，即 $1<c<2$；此时 $c-1<\sqrt{1+c}<c+1$，三边满足三角形的三边关系．
+
+$\dfrac{a+c}b=c+\sqrt{1+c}$ 在 $\left(1,2\right)$ 上严格增，取遍 $\left(1+\sqrt2,2+\sqrt3\right)$．
+\item[$c=b=1$ 时：]锐角条件为 $a^2<1+1$（另两个不等式 $1<a^2+1$ 恒成立），即 $0<a<\sqrt2$．
+
+$\dfrac{a+c}b=a+1$ 取遍 $\left(1,1+\sqrt2\right)$．
+\end{branches}
+
+两种情形的公共部分 $c=b$，$a^2=2b^2$ 是等腰直角三角形，在两种情形中均被排除．
+
+\result{所以取值范围是 $\left(1,1+\sqrt2\right)\cup\left(1+\sqrt2,2+\sqrt3\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一由 $\sin A=\sin2B$ 化角，须按结论~\ref{c1:sineq}写出两种情形，只写 $A=2B$ 会遗漏等腰的情形 $C=B$；解法二化边后分解因式，两种情形由因式 $c-b$ 与 $a^2-b^2-bc$ 自然给出，锐角条件化为三条边的不等式．
+
+两种情形的公共边界对应等腰直角三角形，故 $1+\sqrt2$ 不属于值域．
+\end{remark}
+
+\importance{2}
+% 题源ID：L07-MMS1-E05；类别：原题；精确路径：素材/2025二模/15-2025静安二模.pdf；题号：T12；范围：保留原题；题图为新增的示意图．
+\begin{example}[2025静安二模·T12][45mm][\FigFold]
+在边长为 $1$ 的正三角形 $ABC$ 的边 $AB$、$AC$ 上分别取 $D$、$E$ 两点，若沿线段 $DE$ 折叠该三角形时，顶点 $A$ 恰好落在边 $BC$ 上，则线段 $AD$ 的长度的最小值为\blank{$2\sqrt3-3$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 设 $A$ 落在 $BC$ 上的点为 $A'$，$x=AD$；折痕 $DE$ 垂直平分 $AA'$，故 $DA'=x$，$DB=1-x$．$A'$ 在 $BC$ 上移动，$x$ 随之变化．
+\xtry 在折痕所在的 $\triangle ADE$ 中列式求 $AD$．
+\xstuck $AE$、$\angle ADE$ 均未知，所列的式中不含 $A'$ 的位置，得不到 $x$ 的一元函数．
+\xturn $x$ 与 $1-x$ 同在 $\triangle DBA'$ 中，且 $\angle B=\dfrac\pi3$ 已知，应以 $\triangle DBA'$ 为研究对象，选一个刻画 $A'$ 位置的变量．
+\xpath \map{$x$ 的一元表达式\from\paths{\ok{正弦定理，变量 $\theta=\angle BDA'$}\so$x=\dfrac{\sqrt3}{\sqrt3+2\sin\left(\frac{2\pi}3-\theta\right)}$\\[2pt]\ok{坐标法，变量 $A'\left(t,0\right)$}\so$x=u+\frac3u-3$，$u=2-t$}}
+\xcheck 取等时 $DA'\perp BC$；折痕的另一端点 $E$ 须在边 $AC$ 上，$AE=\dfrac{3-\sqrt3}2\in\left(0,1\right)$，该折叠存在．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $A$ 落在 $BC$ 上的点为 $A'$，$AD=x$．
+
+由轴对称的性质，折痕 $DE$ 是线段 $AA'$ 的垂直平分线，折叠前后对应线段相等，$DA'=DA=x$，$DB=1-x$．
+
+\method{解法一（正弦定理）}按 $A'$ 的位置分类：
+\begin{branches}
+\item[$A'=B$ 时：]$DA=DB$，$x=\dfrac12$．
+\item[$A'=C$ 时：]折痕为 $AC$ 的垂直平分线，由正三角形的性质，它过点 $B$，$D=B$，$x=1$．
+\item[$A'$ 异于 $B$、$C$ 时：]$D\neq B$（否则 $BA'=BA=1$，$A'=C$），$\triangle DBA'$ 存在．
+
+设 $\angle BDA'=\theta$，由三角形内角和定理，$\angle DA'B=\dfrac{2\pi}3-\theta$，$0<\theta<\dfrac{2\pi}3$．
+
+在 $\triangle DBA'$ 中，由正弦定理，
+$$
+\frac{DA'}{\sin B}=\frac{DB}{\sin\angle DA'B},\quad\text{即}\quad\frac{2x}{\sqrt3}=\frac{1-x}{\sin\left(\frac{2\pi}3-\theta\right)} ,
+$$
+解得
+$$
+x=\frac{\sqrt3}{\sqrt3+2\sin\left(\frac{2\pi}3-\theta\right)}\geq\frac{\sqrt3}{\sqrt3+2}=2\sqrt3-3 ,
+$$
+当且仅当 $\dfrac{2\pi}3-\theta=\dfrac\pi2$，即 $\theta=\dfrac\pi6$，$DA'\perp BC$ 时取等号．
+
+又 $2\sqrt3-3<\dfrac12$．
+\end{branches}
+
+取等的位置存在：在 $AB$ 上取 $D$ 使 $AD=2\sqrt3-3$，$A'$ 为 $D$ 在 $BC$ 上的射影，则 $DA'=DB\sin\dfrac\pi3=\left(4-2\sqrt3\right)\cdot\dfrac{\sqrt3}2=2\sqrt3-3=DA$，$BA'=\dfrac{DB}2=2-\sqrt3\in\left(0,1\right)$．
+
+$AA'$ 的垂直平分线过 $D$，与 $AC$ 交于点 $E$，$AE=\dfrac{3-\sqrt3}2\in\left(0,1\right)$，沿 $DE$ 折叠时 $A$ 落在 $A'$．
+
+\centerfigure{\FigFoldMin}{$AD$ 最小时 $DA'\perp BC$，$BA'=2-\sqrt3$}
+
+\result{所以 $AD$ 的最小值为 $2\sqrt3-3$．}
+
+\method{解法二（坐标法）}以 $B$ 为原点、$\overrightarrow{BC}$ 的方向为 $x$ 轴正方向建立直角坐标系，则 $A\left(\dfrac12,\dfrac{\sqrt3}2\right)$．
+
+设 $A'\left(t,0\right)$，$0\leq t\leq1$；记 $s=BD=1-x$，则 $D\left(\dfrac s2,\dfrac{\sqrt3}2s\right)$．
+
+由 $DA'^2=DA^2$，得
+$$
+\left(\frac s2-t\right)^2+\frac34s^2=\left(1-s\right)^2,\quad\text{即}\quad s\left(2-t\right)=1-t^2 .
+$$
+
+于是 $x=1-s=\dfrac{t^2-t+1}{2-t}$．
+
+令 $u=2-t\in\left[1,2\right]$，则
+$$
+x=\frac{u^2-3u+3}u=u+\frac3u-3\geq2\sqrt3-3 ,
+$$
+由基本不等式，当且仅当 $u=\sqrt3$，即 $t=2-\sqrt3$ 时取等号．
+
+该位置与解法一的取等位置相同，$E$ 在边 $AC$ 上．
+
+\result{所以 $AD$ 的最小值为 $2\sqrt3-3$．}
+\end{solution}
+
+\begin{remark}
+折叠问题中，折痕是对应点连线的垂直平分线，折叠前后对应线段相等、对应角相等．
+
+两种方法求出的最小值，都须检验折痕的另一端点 $E$ 落在边 $AC$ 上；若 $E$ 落在边 $AC$ 的延长线上，该位置的折叠不存在．
+\end{remark}
+
+\section{平面向量的线性表示}
+
+\term{平面向量基本定理}：若 $\vec e_1$、$\vec e_2$ 是平面内两个不平行的向量，则对平面内任一向量 $\vec a$，存在唯一的一对实数 $x$、$y$，使 $\vec a=x\vec e_1+y\vec e_2$．
+
+\begin{conclusion}[三点共线与系数]\label{c1:collinear}
+\begin{points}
+\item 设 $A$、$B$ 为两个不同的点，$O$ 为任一点．点 $P$ 在直线 $AB$ 上当且仅当存在实数 $t$，使 $\overrightarrow{OP}=\left(1-t\right)\overrightarrow{OA}+t\overrightarrow{OB}$；$P$ 在线段 $AB$ 上当且仅当 $t\in\left[0,1\right]$．
+\item 设 $O$ 不在直线 $AB$ 上，$\overrightarrow{OP}=\lambda\overrightarrow{OA}+\mu\overrightarrow{OB}$（$\lambda,\mu\in\R$），则 $P$ 在直线 $AB$ 上 $\iff\lambda+\mu=1$；$P$ 在线段 $AB$ 上 $\iff\lambda+\mu=1$ 且 $\lambda,\mu\geq0$．
+\item 在（2）的条件下，$\lambda$、$\mu$ 各自取遍 $\left[0,1\right]$ 时，$P$ 取遍以 $OA$、$OB$ 为邻边的平行四边形（含边界）．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigCollinear}{$\lambda+\mu=1$ 时 $P$ 在直线 $AB$ 上；$\lambda,\mu\in\left[0,1\right]$ 时 $P$ 在平行四边形 $OADB$ 内}
+
+\begin{derivation}
+$P$ 在直线 $AB$ 上当且仅当存在实数 $t$，使 $\overrightarrow{AP}=t\overrightarrow{AB}$，即 $\overrightarrow{OP}-\overrightarrow{OA}=t\left(\overrightarrow{OB}-\overrightarrow{OA}\right)$，移项得（1）．
+
+$O$ 不在直线 $AB$ 上时，$\overrightarrow{OA}$、$\overrightarrow{OB}$ 不平行，由平面向量基本定理，系数唯一，比较系数得（2）．
+
+设 $\overrightarrow{OD}=\overrightarrow{OA}+\overrightarrow{OB}$．
+
+固定 $\mu\in\left[0,1\right]$，当 $\lambda$ 取遍 $\left[0,1\right]$ 时，$P$ 取遍以 $\mu\overrightarrow{OB}$ 的终点为起点、与 $\overrightarrow{OA}$ 同向且长为 $\left\lvert OA\right\rvert$ 的线段；$\mu$ 再取遍 $\left[0,1\right]$，这些线段组成平行四边形 $OADB$，得（3）．
+\end{derivation}
+
+\importance{3}
+% 题源ID：L07-MMS1-E06；类别：规范化整理；精确路径：素材/函数专题补充/2024届七宝中学高三期末原卷.pdf；题号：T16；范围：保留原题与四个选项，补注 λ、μ 为实数．
+\begin{example}[2023学年七宝中学高三期末·T16][30mm][\aux{\FigQibao}]
+已知平面向量 $\vec a$、$\vec b$、$\vec c$ 满足 $\left\lvert\vec b\right\rvert=2$，$\left\lvert\vec a+\vec b\right\rvert=1$，$\vec c=\lambda\vec a+\mu\vec b$，其中 $\lambda,\mu\in\R$ 且 $\lambda+2\mu=1$．若对每一个确定的向量 $\vec a$，记 $\left\lvert\vec c\right\rvert$ 的最小值为 $m$，则当 $\vec a$ 变化时，$m$ 的最大值为\choice{$\mathrm B$}
+\begin{choices}
+\task $\dfrac14$
+\task $\dfrac13$
+\task $\dfrac12$
+\task $1$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 两层最值：$\vec a$ 固定时 $m$ 是 $\left\lvert\vec c\right\rvert$ 关于 $\lambda$ 的最小值，再求 $m$ 随 $\vec a$ 变化的最大值；约束 $\lambda+2\mu=1$ 的系数和不为 $1$．
+\xtry 坐标化，将 $\left\lvert\vec c\right\rvert^2$ 写成 $\lambda$ 的二次函数，配方求 $m$．
+\xstuck $\vec a$ 本身含参数，配方所得的 $m$ 是分式，再对 $\vec a$ 求最大值须第二次消元．
+\xturn 将系数凑成和为 $1$：$\vec c=\lambda\vec a+2\mu\cdot\dfrac12\vec b$，取 $\overrightarrow{OQ}=\dfrac12\vec b$，则 $C$ 取遍直线 $AQ$，$m$ 是 $O$ 到直线 $AQ$ 的距离．已知的模只有 $\left\lvert\vec a+\vec b\right\rvert=1$，令 $\lambda=\mu$，得直线上的定长点．
+\xpath \map{$m$ 的上界\from\paths{\ok{$\lambda=\mu=\frac13$ 得 $H$，$\left\lvert OH\right\rvert=\frac13$，$m\leq\left\lvert OH\right\rvert$}\\[2pt]\ok{坐标法：$m=\dfrac{\left\lvert\sin\varphi\right\rvert}{\sqrt{10-6\cos\varphi}}\leq\frac13$}}}
+\xcheck 取等须 $OH\perp AQ$，即 $\left(\vec a+\vec b\right)\cdot\vec b=\dfrac23$；取 $\vec b=\left(2,0\right)$，$\vec a+\vec b=\left(\dfrac13,\dfrac{2\sqrt2}3\right)$，全部条件成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $\overrightarrow{OA}=\vec a$，$\overrightarrow{OQ}=\dfrac12\vec b$，$\overrightarrow{OC}=\vec c$，则 $\left\lvert OQ\right\rvert=1$．
+
+由 $\lambda+2\mu=1$，
+$$
+\overrightarrow{OC}=\lambda\overrightarrow{OA}+2\mu\overrightarrow{OQ}=\lambda\overrightarrow{OA}+\left(1-\lambda\right)\overrightarrow{OQ} .
+$$
+
+若 $A=Q$，则 $\vec a=\dfrac12\vec b$，$\left\lvert\vec a+\vec b\right\rvert=\dfrac32\left\lvert\vec b\right\rvert=3\neq1$，故 $A\neq Q$．
+
+由\mbox{结论~\ref{c1:collinear}（1）}，$\lambda$ 取遍实数时 $C$ 取遍直线 $AQ$，所以 $m$ 是点 $O$ 到直线 $AQ$ 的距离．
+
+\method{解法一（几何法）}取 $\lambda=\mu=\dfrac13$，得点 $H$，$\overrightarrow{OH}=\dfrac13\left(\vec a+\vec b\right)$，$H$ 在直线 $AQ$ 上，$\left\lvert OH\right\rvert=\dfrac13$．
+
+点到直线的距离不大于该点与直线上任一点的距离，故 $m\leq\dfrac13$，当且仅当 $OH\perp AQ$ 时取等号．
+
+记 $\vec p=\vec a+\vec b$，则 $\left\lvert\vec p\right\rvert=1$，$\overrightarrow{QA}=\vec a-\dfrac12\vec b=\vec p-\dfrac32\vec b$．
+
+$OH\perp AQ$ 即 $\vec p\cdot\left(\vec p-\dfrac32\vec b\right)=0$，亦即 $\vec p\cdot\vec b=\dfrac23$．
+
+取 $\vec b=\left(2,0\right)$，$\vec p=\left(\dfrac13,\dfrac{2\sqrt2}3\right)$，$\vec a=\vec p-\vec b=\left(-\dfrac53,\dfrac{2\sqrt2}3\right)$，全部条件成立且 $m=\dfrac13$．
+
+\result{所以 $m$ 的最大值为 $\dfrac13$，选 $\mathrm B$．}
+
+\method{解法二（坐标法）}以 $\vec b$ 的方向为 $x$ 轴正方向建立直角坐标系，则 $\vec b=\left(2,0\right)$，$Q\left(1,0\right)$．
+
+由 $\left\lvert\vec a+\vec b\right\rvert=1$，设 $\vec a+\vec b=\left(\cos\varphi,\sin\varphi\right)$，则 $A\left(\cos\varphi-2,\sin\varphi\right)$．
+
+直线 $AQ$ 的方程为 $\sin\varphi\cdot\left(x-1\right)-\left(\cos\varphi-3\right)y=0$．
+
+由点到直线的距离公式，
+$$
+m=\frac{\left\lvert\sin\varphi\right\rvert}{\sqrt{\sin^2\varphi+\left(\cos\varphi-3\right)^2}}=\frac{\left\lvert\sin\varphi\right\rvert}{\sqrt{10-6\cos\varphi}} .
+$$
+
+记 $u=\cos\varphi\in\left[-1,1\right]$，则 $m^2=\dfrac{1-u^2}{10-6u}$．
+
+由
+$$
+\frac19-m^2=\frac{10-6u-9\left(1-u^2\right)}{9\left(10-6u\right)}=\frac{\left(3u-1\right)^2}{9\left(10-6u\right)}\geq0 ,
+$$
+得 $m\leq\dfrac13$，当且仅当 $u=\dfrac13$ 时取等号．
+
+\result{所以 $m$ 的最大值为 $\dfrac13$，选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+一般地，若 $\vec c=\lambda\vec a+\mu\vec b$，$p\lambda+q\mu=1$（$p,q\neq0$），则 $\vec c=\left(p\lambda\right)\dfrac{\vec a}p+\left(q\mu\right)\dfrac{\vec b}q$，系数和为 $1$，$\vec c$ 的终点在过 $\dfrac{\vec a}p$、$\dfrac{\vec b}q$ 终点的直线上．
+
+解法一须先找出直线上到 $O$ 的距离不随 $\vec a$ 变化的点 $H$，计算量小；解法二不需要预先找出点 $H$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L07-MMS1-E07；类别：原题；精确路径：素材/2023一模/140-2023虹口一模.pdf；题号：T11；范围：保留原题．
+\begin{example}[2023虹口一模·T11][42mm][\aux{\FigCircumParallelogram}]
+在 $\triangle ABC$ 中，$AB=5$，$AC=6$，$\cos A=\dfrac15$，$O$ 是 $\triangle ABC$ 的外心．若 $\overrightarrow{OP}=x\overrightarrow{OB}+y\overrightarrow{OC}$，其中 $x,y\in\left[0,1\right]$，则动点 $P$ 的轨迹所覆盖图形的面积为\blank{$\dfrac{49\sqrt6}{24}$}．
+\end{example}
+
+\begin{solution}
+$\cos A=\dfrac15>0$，$A$ 为锐角．
+
+由圆周角定理，$\angle BOC=2A\in\left(0,\pi\right)$，故 $\overrightarrow{OB}$、$\overrightarrow{OC}$ 不平行．
+
+由\mbox{结论~\ref{c1:collinear}（3）}，$P$ 取遍以 $OB$、$OC$ 为邻边的平行四边形，其面积为 $2S_{\triangle OBC}$．
+
+由余弦定理，$BC^2=25+36-2\cdot5\cdot6\cdot\dfrac15=49$，$BC=7$．
+
+由同角三角函数的平方关系，$\sin A=\dfrac{2\sqrt6}5$；由正弦定理，外接圆半径 $R$ 满足
+$$
+2R=\frac{BC}{\sin A}=\frac{35}{2\sqrt6},\qquad R^2=\frac{1225}{96} .
+$$
+
+\method{解法一（面积公式）}由三角形的面积公式，$2S_{\triangle OBC}=\left\lvert OB\right\rvert\left\lvert OC\right\rvert\sin\angle BOC=R^2\sin2A$．
+
+由二倍角公式，$\sin2A=2\sin A\cos A=\dfrac{4\sqrt6}{25}$．
+
+\result{所以所求面积为 $\dfrac{1225}{96}\cdot\dfrac{4\sqrt6}{25}=\dfrac{49\sqrt6}{24}$．}
+
+\method{解法二（垂径定理）}取 $BC$ 的中点 $N$．
+
+由垂径定理，$ON\perp BC$；由等腰三角形的性质（三线合一），$ON$ 平分 $\angle BOC$，$\angle BON=A$．
+
+在 $\mathrm{Rt}\triangle BON$ 中，$\left\lvert ON\right\rvert=R\cos A$．
+
+于是
+$$
+2S_{\triangle OBC}=\left\lvert BC\right\rvert\cdot\left\lvert ON\right\rvert=7\cdot\frac{35}{4\sqrt6}\cdot\frac15=\frac{49\sqrt6}{24} .
+$$
+
+\result{所以所求面积为 $\dfrac{49\sqrt6}{24}$．}
+\end{solution}
+
+\begin{remark}
+系数的约束决定 $P$ 的轨迹：$x,y\in\left[0,1\right]$ 时为平行四边形；$x,y\geq0$ 且 $x+y\leq1$ 时为 $\triangle OBC$（含边界）；$x,y\geq0$ 且 $x+y=1$ 时为线段 $BC$．
+
+解法二以外心到边 $BC$ 的距离 $R\cos A$ 表示面积，比解法一的圆心角表示计算更短．
+
+$A$ 为钝角时 $\angle BOC=2\pi-2A$，外心与 $A$ 位于 $BC$ 的两侧，外心到 $BC$ 的距离为 $-R\cos A$．
+\end{remark}
+
+\section{数量积、投影与极化恒等式}
+
+设非零向量 $\vec a$、$\vec b$ 的夹角为 $\theta\in\left[0,\pi\right]$，则 $\vec a\cdot\vec b=\left\lvert\vec a\right\rvert\left\lvert\vec b\right\rvert\cos\theta$；若 $\vec a=\left(x_1,y_1\right)$，$\vec b=\left(x_2,y_2\right)$，则 $\vec a\cdot\vec b=x_1x_2+y_1y_2$．
+
+\begin{conclusion}[投影与数量积的界]\label{c1:proj}
+\begin{points}
+\item $\vec a$ 在 $\vec b$ 方向上的\term{数量投影}为 $\left\lvert\vec a\right\rvert\cos\theta=\dfrac{\vec a\cdot\vec b}{\left\lvert\vec b\right\rvert}$，\term{投影向量}为 $\dfrac{\vec a\cdot\vec b}{\left\lvert\vec b\right\rvert^2}\vec b$；数量投影的绝对值等于投影向量的模．
+\item $\left\lvert\vec a\cdot\vec b\right\rvert\leq\left\lvert\vec a\right\rvert\left\lvert\vec b\right\rvert$，当且仅当 $\vec a\parallel\vec b$ 时取等号．若 $\vec e$ 为单位向量，则 $\vec a\cdot\vec e\leq\left\lvert\vec a\right\rvert$，当且仅当 $\vec a$ 与 $\vec e$ 同向或 $\vec a=\vec 0$ 时取等号．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[极化恒等式]\label{c1:polar}
+$\vec a\cdot\vec b=\dfrac14\left(\left\lvert\vec a+\vec b\right\rvert^2-\left\lvert\vec a-\vec b\right\rvert^2\right)$．若 $M$ 为线段 $AB$ 的中点，则对任一点 $P$，$\overrightarrow{PA}\cdot\overrightarrow{PB}=\left\lvert PM\right\rvert^2-\dfrac14\left\lvert AB\right\rvert^2$．
+\end{conclusion}
+
+\begin{derivation}
+由 $\left\lvert\cos\theta\right\rvert\leq1$ 得\mbox{结论~\ref{c1:proj}（2）}；$\vec e$ 为单位向量时，$\vec a\cdot\vec e=\left\lvert\vec a\right\rvert\cos\theta$ 即 $\vec a$ 在 $\vec e$ 方向上的数量投影．
+
+设 $M$ 为线段 $AB$ 的中点，则 $\overrightarrow{PA}=\overrightarrow{PM}+\overrightarrow{MA}$，$\overrightarrow{PB}=\overrightarrow{PM}-\overrightarrow{MA}$，由数量积的运算律，$\overrightarrow{PA}\cdot\overrightarrow{PB}=\left\lvert\overrightarrow{PM}\right\rvert^2-\left\lvert\overrightarrow{MA}\right\rvert^2$，即极化恒等式．
+
+\figurepair{\FigProjection}{$\overrightarrow{OH}$ 为 $\vec a$ 在 $\vec b$ 方向上的投影向量}{\FigPolarization}{$\overrightarrow{PA}\cdot\overrightarrow{PB}=\left\lvert PM\right\rvert^2-\left\lvert MA\right\rvert^2$}
+\end{derivation}
+
+\begin{explanation}
+$A$、$B$ 固定时，由极化恒等式，数量积 $\overrightarrow{PA}\cdot\overrightarrow{PB}$ 的最值化为 $\left\lvert PM\right\rvert$ 的最值；$\overrightarrow{PA}\cdot\overrightarrow{PB}=0$ 表示 $P$ 在以 $AB$ 为直径的圆上（含 $P$ 与 $A$ 或 $B$ 重合的情形）．
+
+以 $O$ 为公共起点的向量 $\vec a$、$\vec b$、$\vec c$ 的终点记为 $A$、$B$、$C$，则 $\left(\vec c-\vec a\right)\cdot\left(\vec c-\vec b\right)=\overrightarrow{CA}\cdot\overrightarrow{CB}$，$\overrightarrow{CA}\cdot\overrightarrow{CB}=0$ 表示 $C$ 在以 $AB$ 为直径的圆上（长宁二模T12）；条件中出现两个向量之差的数量积时，先将其写成共起点的两个向量，再判断能否用极化恒等式．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L07-MMS1-E08；类别：原题；精确路径：素材/2024二模/03-2024长宁二模.pdf；题号：T12；范围：保留原题．
+\begin{example}[2024长宁二模·T12][40mm][\aux{\FigChangning}]
+已知平面向量 $\vec a$、$\vec b$、$\vec c$ 满足 $\left\lvert\vec a\right\rvert=\left\lvert\vec b\right\rvert=\sqrt{10}$，$\left\lvert\vec c\right\rvert=2$．若 $\left(\vec c-\vec a\right)\cdot\left(\vec c-\vec b\right)=0$，则 $\left\lvert\vec a-\vec b\right\rvert$ 的最小值为\blank{$2$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 三个向量的模已知，约束是 $\overrightarrow{CA}\cdot\overrightarrow{CB}=0$，所求为 $\left\lvert AB\right\rvert$ 的最小值．
+\xtry 坐标化，设出三个向量的坐标．
+\xstuck 六个坐标、四个约束，消元繁，也无从判断最小值在何种位置取得．
+\xturn 共起点 $C$ 的两个向量数量积为零，由极化恒等式，$\left\lvert CM\right\rvert=t=\dfrac12\left\lvert AB\right\rvert$（$M$ 为 $AB$ 的中点）；$\left\lvert OA\right\rvert=\left\lvert OB\right\rvert$ 又给出 $\left\lvert OM\right\rvert^2=10-t^2$．$O$、$M$、$C$ 两两间的距离都由 $t$ 与已知量表示，可用三角形不等式．
+\xpath \map{$\left\lvert OM\right\rvert\leq\left\lvert OC\right\rvert+\left\lvert CM\right\rvert$\so$10-t^2\leq\left(2+t\right)^2$\so$t\geq1$}
+不作图的途径：记 $s=\vec a\cdot\vec b$，由 $\left\lvert\vec c\cdot\left(\vec a+\vec b\right)\right\rvert\leq\left\lvert\vec c\right\rvert\left\lvert\vec a+\vec b\right\rvert$ 得 $\left(4+s\right)^2\leq4\left(20+2s\right)$，$s\leq8$．
+\xcheck 取等须 $C$ 在线段 $OM$ 上：$\vec a=\left(3,1\right)$，$\vec b=\left(3,-1\right)$，$\vec c=\left(2,0\right)$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $\overrightarrow{OA}=\vec a$，$\overrightarrow{OB}=\vec b$，$\overrightarrow{OC}=\vec c$．
+
+若 $\vec a=\vec b$，则条件化为 $\left\lvert\vec c-\vec a\right\rvert^2=0$，$\vec c=\vec a$，与 $\left\lvert\vec c\right\rvert\neq\left\lvert\vec a\right\rvert$ 矛盾，故 $\vec a\neq\vec b$．
+
+\method{解法一（极化恒等式）}设 $M$ 为 $AB$ 的中点，$t=\dfrac12\left\lvert AB\right\rvert>0$．
+
+由极化恒等式，
+$$
+\left(\vec c-\vec a\right)\cdot\left(\vec c-\vec b\right)=\overrightarrow{CA}\cdot\overrightarrow{CB}=\left\lvert CM\right\rvert^2-t^2=0 ,
+$$
+故 $\left\lvert CM\right\rvert=t$．
+
+若 $O\neq M$，由 $\left\lvert OA\right\rvert=\left\lvert OB\right\rvert$ 及等腰三角形的性质（三线合一），$OM\perp AB$；由勾股定理，$\left\lvert OM\right\rvert^2=\left\lvert OA\right\rvert^2-\left\lvert AM\right\rvert^2=10-t^2$．
+
+若 $O=M$，则 $AB$ 为圆 $x^2+y^2=10$ 的直径，$t=\sqrt{10}$，该式仍成立．
+
+由三角形不等式，$\left\lvert OM\right\rvert\leq\left\lvert OC\right\rvert+\left\lvert CM\right\rvert=2+t$，故 $10-t^2\leq\left(2+t\right)^2$，即 $\left(t+3\right)\left(t-1\right)\geq0$．
+
+由 $t>0$，得 $t\geq1$，$\left\lvert\vec a-\vec b\right\rvert=2t\geq2$．
+
+\method{解法二（数量积的界）}记 $s=\vec a\cdot\vec b$．
+
+由数量积的运算律，条件化为 $\left\lvert\vec c\right\rvert^2-\vec c\cdot\left(\vec a+\vec b\right)+\vec a\cdot\vec b=0$，即
+$$
+\vec c\cdot\left(\vec a+\vec b\right)=4+s .
+$$
+
+又 $\left\lvert\vec a+\vec b\right\rvert^2=20+2s$，$\left\lvert\vec a-\vec b\right\rvert^2=20-2s$．
+
+由\mbox{结论~\ref{c1:proj}（2）}，$\left\lvert\vec c\cdot\left(\vec a+\vec b\right)\right\rvert\leq\left\lvert\vec c\right\rvert\left\lvert\vec a+\vec b\right\rvert$，故
+$$
+\left(4+s\right)^2\leq4\left(20+2s\right),\quad\text{即}\quad s^2\leq64 .
+$$
+
+所以 $s\leq8$，$\left\lvert\vec a-\vec b\right\rvert^2=20-2s\geq4$，$\left\lvert\vec a-\vec b\right\rvert\geq2$．
+
+两种解法所得的下界均可取到：取 $\vec a=\left(3,1\right)$，$\vec b=\left(3,-1\right)$，$\vec c=\left(2,0\right)$，则 $\left\lvert\vec a\right\rvert=\left\lvert\vec b\right\rvert=\sqrt{10}$，$\left\lvert\vec c\right\rvert=2$，$\left(\vec c-\vec a\right)\cdot\left(\vec c-\vec b\right)=\left(-1,-1\right)\cdot\left(-1,1\right)=0$，$\left\lvert\vec a-\vec b\right\rvert=2$．
+
+\result{所以最小值为 $2$．}
+\end{solution}
+
+\begin{remark}
+解法一依赖图形：$C$ 在以 $AB$ 为直径的圆上；解法二只用数量积的运算律与 $\left\lvert\vec c\cdot\vec v\right\rvert\leq\left\lvert\vec c\right\rvert\left\lvert\vec v\right\rvert$，不需要作图．
+
+两种方法的取等条件均为 $\vec c$ 与 $\vec a+\vec b$ 同向且 $\vec a\cdot\vec b=8$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L07-MMS1-E09；类别：原题；精确路径：素材/2025一模/13-2025青浦一模.pdf；题号：T12；范围：保留原题．
+\begin{example}[2025青浦一模·T12][40mm][\aux{\FigChordProjection}]
+已知 $A$、$B$、$C$ 是单位圆上任意三个不同的点，则 $\dfrac{\overrightarrow{AB}\cdot\overrightarrow{AC}}{\left\lvert\overrightarrow{AB}\right\rvert}$ 的取值范围是\blank{$\left(-1,2\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：所求式是 $\overrightarrow{AC}$ 在 $\overrightarrow{AB}$ 方向上的数量投影 $\overrightarrow{AC}\cdot\vec e$}{以圆心 $O$ 为中转，由垂径定理 $\overrightarrow{OA}\cdot\vec e=-t$，化为 $\overrightarrow{OC}\cdot\vec e+t$；三点设角坐标化须三个角参数，所求式为分式，消元繁．}
+
+\map{\goal{取值范围}\from\need{必要：$\overrightarrow{OC}\cdot\vec e\in\left[-1,1\right]$，$t\in\left(0,1\right]$\so{}属于 $\left(-1,2\right]$；取 $2$ 须 $C=B$，排除\\[3pt]充分：任取 $v\in\left(-1,2\right)$，选 $t$ 与 $s=v-t$，构造 $A$、$B$、$C$}}
+\end{thinkmap}
+
+\begin{solution}
+设圆心为 $O$，$M$ 为 $AB$ 的中点，$\vec e=\dfrac{\overrightarrow{AB}}{\left\lvert\overrightarrow{AB}\right\rvert}$，$t=\dfrac12\left\lvert AB\right\rvert\in\left(0,1\right]$．
+
+所求式为 $\overrightarrow{AC}$ 在 $\vec e$ 方向上的数量投影 $\overrightarrow{AC}\cdot\vec e$．
+
+由垂径定理，$OM\perp AB$，故 $\overrightarrow{OA}\cdot\vec e=\left(\overrightarrow{OM}+\overrightarrow{MA}\right)\cdot\vec e=\overrightarrow{MA}\cdot\vec e=-t$．
+
+所以
+$$
+\overrightarrow{AC}\cdot\vec e=\overrightarrow{OC}\cdot\vec e-\overrightarrow{OA}\cdot\vec e=\overrightarrow{OC}\cdot\vec e+t .
+$$
+
+由\mbox{结论~\ref{c1:proj}（2）}，$-1\leq\overrightarrow{OC}\cdot\vec e\leq1$，故所求式属于 $\left[t-1,t+1\right]\subseteq\left(-1,2\right]$．
+
+若所求式等于 $2$，则 $t=1$ 且 $\overrightarrow{OC}\cdot\vec e=1$，即 $AB$ 为直径、$\overrightarrow{OB}=\vec e=\overrightarrow{OC}$，$C=B$，矛盾．
+
+所以所求式属于 $\left(-1,2\right)$．
+
+反之，任取 $v\in\left(-1,2\right)$．
+
+区间 $\left(\max\left\{0,v-1\right\},\min\left\{1,v+1\right\}\right)$ 非空，取其中的 $t$，令 $s=v-t\in\left(-1,1\right)$．
+
+取 $A\left(-t,\sqrt{1-t^2}\right)$，$B\left(t,\sqrt{1-t^2}\right)$，$C\left(s,-\sqrt{1-s^2}\right)$，三点在单位圆上且互不相同，$\vec e=\left(1,0\right)$，$\overrightarrow{AC}\cdot\vec e=s+t=v$．
+
+\result{所以所求范围是 $\left(-1,2\right)$．}
+\end{solution}
+
+\begin{remark}
+一般地，半径为 $r$ 的圆上弦 $AB$ 的单位方向向量 $\vec e$ 满足 $\overrightarrow{OA}\cdot\vec e=-\dfrac12\left\lvert AB\right\rvert$，从而对圆上任一点 $C$，$\overrightarrow{AC}\cdot\vec e=\overrightarrow{OC}\cdot\vec e+\dfrac12\left\lvert AB\right\rvert\in\left[\dfrac12\left\lvert AB\right\rvert-r,\dfrac12\left\lvert AB\right\rvert+r\right]$．
+
+右端点 $2$ 只在 $AB$ 为直径且 $C=B$ 时取得，被“三点互不相同”排除．
+\end{remark}
+
+\section{向量的最值}
+
+\begin{conclusion}[向量最值的两种途径]\label{c1:vecmax}
+\begin{points}
+\item \term{坐标化}：建立直角坐标系，目标与约束写成坐标的关系，消元后求最值．
+\item \term{几何化}：由三点共线、投影、极化恒等式将目标化为长度或距离，再由点的位置求最值．
+\item 向量 $\left(x,y\right)$ 绕原点逆时针旋转 $\dfrac\pi2$，得到向量 $\left(-y,x\right)$．
+\item \term{三角形不等式}：$\left\lvert\left\lvert\vec a\right\rvert-\left\lvert\vec b\right\rvert\right\rvert\leq\left\lvert\vec a\pm\vec b\right\rvert\leq\left\lvert\vec a\right\rvert+\left\lvert\vec b\right\rvert$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+设 $\left(x,y\right)=\left(r\cos\alpha,r\sin\alpha\right)$，由诱导公式，旋转所得向量为
+$$
+\left(r\cos\left(\alpha+\frac\pi2\right),\ r\sin\left(\alpha+\frac\pi2\right)\right)=\left(-r\sin\alpha,\ r\cos\alpha\right)=\left(-y,x\right) .
+$$
+\end{derivation}
+
+\begin{explanation}
+坐标化与几何化的取舍：图形中有直角、已知向量的模与夹角，或有旋转 $\dfrac\pi2$ 的条件时，先坐标化写出各向量；化得的目标是固定方向上的数量投影、约束是两个距离之和为定值时，改用几何化，由投影的界或椭圆的定义求最值，不写轨迹方程（金山一模T12 中坐标化得 $\left\lvert OA\right\rvert+\left\lvert QA\right\rvert=8$，椭圆的长轴不在坐标轴上，方程含 $xy$ 项）．
+
+几何化得到的界须与 $\left\lvert\vec a\cdot\vec b\right\rvert\leq\left\lvert\vec a\right\rvert\left\lvert\vec b\right\rvert$ 等其他约束比较，取较小的界后再构造取等的向量．
+\end{explanation}
+
+\begin{attention}
+求出最值后，须给出使等号成立的向量或点，并检验其满足全部条件；点互不相同、系数的范围等限制决定端点能否取到．
+\end{attention}
+
+\importance{3}
+% 题源ID：L07-MMS1-E10；类别：规范化整理；精确路径：素材/2025一模/11-2025金山一模.pdf；题号：T12；范围：原题中的单位向量 i 改记为 e，以免与虚数单位混淆，其余保留．
+\begin{example}[2025金山一模·T12][45mm][\aux{\FigFocusEllipse}]
+已知 $O$ 为坐标原点，向量 $\overrightarrow{OA}$、$\overrightarrow{OB}$ 满足 $\left\lvert\overrightarrow{OA}\right\rvert+\left\lvert\overrightarrow{OB}\right\rvert=8$．将 $\overrightarrow{OA}$ 绕点 $O$ 按逆时针方向旋转 $90^\circ$，得到向量 $\overrightarrow{OC}$．若 $\overrightarrow{OB}+\overrightarrow{OC}=\left(-3,3\right)$，$\vec e=\left(1,0\right)$，则 $\left(\overrightarrow{OA}+\overrightarrow{OB}\right)\cdot\vec e$ 的最大值为\blank{$4\sqrt2$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 设 $A\left(x,y\right)$，由旋转得 $\overrightarrow{OC}=\left(-y,x\right)$，$\overrightarrow{OB}=\left(y-3,3-x\right)$；目标化为 $x+y-3$，约束化为 $\left\lvert OA\right\rvert+\left\lvert QA\right\rvert=8$，其中 $Q\left(3,3\right)$．
+\xtry 由约束写出 $A$ 的轨迹方程，再求 $x+y$ 的最大值．
+\xstuck 约束是两个根式之和；$A$ 的轨迹是以 $O$、$Q$ 为焦点的椭圆，长轴在直线 $y=x$ 上，方程含 $xy$ 项，代入消元繁．
+\xturn $x+y$ 与沿 $\vec u=\dfrac{\sqrt2}2\left(1,1\right)$ 方向的数量投影成比例，且 $\vec u$ 是长轴方向；两条焦半径的投影不超过各自的长度，相加即得上界．
+\xpath \map{$x+y-3\leq4\sqrt2$\from\paths{\ok{投影：$\overrightarrow{OA}\cdot\vec u\leq\left\lvert OA\right\rvert$，$\overrightarrow{QA}\cdot\vec u\leq\left\lvert QA\right\rvert$，相加}\\[2pt]\ok{三角形不等式：$N$ 为 $OQ$ 的中点，$\left\lvert NA\right\rvert\leq4$}}}
+\xcheck 取等须 $\overrightarrow{OA}$、$\overrightarrow{QA}$ 均与 $\vec u$ 同向，$A\left(t,t\right)$，$t=\dfrac{3+4\sqrt2}2>3$，即长轴上远离原点的端点．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $\overrightarrow{OA}=\left(x,y\right)$．
+
+由\mbox{结论~\ref{c1:vecmax}（3）}，$\overrightarrow{OC}=\left(-y,x\right)$，于是 $\overrightarrow{OB}=\left(-3,3\right)-\left(-y,x\right)=\left(y-3,3-x\right)$，所求式为 $\left(\overrightarrow{OA}+\overrightarrow{OB}\right)\cdot\vec e=x+y-3$．
+
+记 $Q\left(3,3\right)$，则 $\left\lvert\overrightarrow{OB}\right\rvert=\sqrt{\left(x-3\right)^2+\left(y-3\right)^2}=\left\lvert QA\right\rvert$，条件化为 $\left\lvert OA\right\rvert+\left\lvert QA\right\rvert=8$．
+
+取单位向量 $\vec u=\dfrac{\sqrt2}2\left(1,1\right)$．
+
+\method{解法一（投影法）}由\mbox{结论~\ref{c1:proj}（2）}，
+$$
+\frac{\sqrt2}2\left(x+y\right)=\overrightarrow{OA}\cdot\vec u\leq\left\lvert OA\right\rvert ,\qquad
+\frac{\sqrt2}2\left(x+y-6\right)=\overrightarrow{QA}\cdot\vec u\leq\left\lvert QA\right\rvert .
+$$
+两式相加，得 $\dfrac{\sqrt2}2\left(2x+2y-6\right)\leq8$，即 $x+y-3\leq4\sqrt2$．
+
+等号成立当且仅当 $\overrightarrow{OA}$、$\overrightarrow{QA}$ 都与 $\vec u$ 同向或为零向量，即 $A\left(t,t\right)$，$t\geq3$．
+
+由 $\sqrt2t+\sqrt2\left(t-3\right)=8$，得 $t=\dfrac{3+4\sqrt2}2>3$，此时全部条件成立，$x+y-3=4\sqrt2$．
+
+\result{所以最大值为 $4\sqrt2$．}
+
+\method{解法二（三角形不等式）}设 $N\left(\dfrac32,\dfrac32\right)$ 为线段 $OQ$ 的中点，则 $\overrightarrow{NA}=\dfrac12\left(\overrightarrow{OA}+\overrightarrow{QA}\right)$．
+
+由三角形不等式，
+$$
+\left\lvert NA\right\rvert\leq\frac12\left(\left\lvert OA\right\rvert+\left\lvert QA\right\rvert\right)=4 .
+$$
+
+$\overrightarrow{NA}=\left(x-\dfrac32,y-\dfrac32\right)$，故 $x+y-3=\sqrt2\,\overrightarrow{NA}\cdot\vec u\leq\sqrt2\left\lvert NA\right\rvert\leq4\sqrt2$．
+
+两个等号同时成立当且仅当 $\overrightarrow{OA}$、$\overrightarrow{QA}$ 同向，且 $\overrightarrow{NA}$ 与 $\vec u$ 同向，即 $A=\left(\dfrac{3+4\sqrt2}2,\dfrac{3+4\sqrt2}2\right)$，与解法一的取等位置相同．
+
+\result{所以最大值为 $4\sqrt2$．}
+\end{solution}
+
+\begin{remark}
+由椭圆的定义，$\left\lvert OA\right\rvert+\left\lvert QA\right\rvert=8>\left\lvert OQ\right\rvert=3\sqrt2$ 表明 $A$ 在以 $O$、$Q$ 为焦点、长轴长为 $8$ 的椭圆上，长轴所在直线为 $y=x$．
+
+解法一将两条焦半径分别投影到长轴方向后相加；解法二以中点 $N$ 表示，得到椭圆上的点到中心的距离不大于长半轴长．
+
+两种方法的取等位置都是长轴上远离原点的端点．
+\end{remark}
+
+\importance{1}
+% 题源ID：L07-MMS1-E11；类别：原题；精确路径：素材/2025一模/08-2025宝山一模.pdf；题号：T12；范围：保留原题．
+\begin{example}[2025宝山一模·T12][45mm]
+已知平面向量 $\vec a$、$\vec b$ 满足 $\left\lvert\vec a\right\rvert=1$，$\left\lvert\vec b\right\rvert=m\in\left(1,2\right)$，且对任意的单位向量 $\vec c$ 满足 $\left\lvert\vec a\cdot\vec c\right\rvert+\left\lvert\vec b\cdot\vec c\right\rvert\leq\sqrt6$，则 $\vec a\cdot\vec b$ 的最大值为\blank[4em]{$\begin{cases}m,&1<m\leq\sqrt6-1\\\frac{5-m^2}2,&\sqrt6-1<m<2\end{cases}$}（用含 $m$ 的式子表示）．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件对任意单位向量 $\vec c$ 成立，含两个绝对值之和；所求 $d=\vec a\cdot\vec b$ 的最大值含参数 $m$．
+\xtry 设 $\vec c=\left(\cos\alpha,\sin\alpha\right)$，写成关于 $\alpha$ 的恒成立不等式．
+\xstuck 两个绝对值对一切 $\alpha$ 成立，去绝对值须按 $\alpha$ 分段，难以化简．
+\xturn 两个实数满足 $\left\lvert s\right\rvert+\left\lvert t\right\rvert=\max\left\{\left\lvert s+t\right\rvert,\left\lvert s-t\right\rvert\right\}$，绝对值之和化为两个单独的绝对值；再由数量积的界去掉“任意 $\vec c$”．
+\xpath \map{$\left\lvert\vec a\pm\vec b\right\rvert\leq\sqrt6$\so$\left\lvert d\right\rvert\leq\frac{5-m^2}2$；又 $\left\lvert d\right\rvert\leq\left\lvert\vec a\right\rvert\left\lvert\vec b\right\rvert=m$\so$d\leq d_0=\min\left\{m,\frac{5-m^2}2\right\}$}
+\xcheck 遗漏 $\left\lvert d\right\rvert\leq m$ 会得出错误答案；比较两个上界，$m\leq\sqrt6-1$ 时 $m$ 较小．取 $\vec a=\left(1,0\right)$，$\vec b=\left(d_0,\sqrt{m^2-d_0^2}\right)$，上界可取．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+对实数 $s$、$t$，有 $\left\lvert s\right\rvert+\left\lvert t\right\rvert=\max\left\{\left\lvert s+t\right\rvert,\left\lvert s-t\right\rvert\right\}$：$st\geq0$ 时 $\left\lvert s+t\right\rvert=\left\lvert s\right\rvert+\left\lvert t\right\rvert\geq\left\lvert s-t\right\rvert$，$st<0$ 时 $\left\lvert s-t\right\rvert=\left\lvert s\right\rvert+\left\lvert t\right\rvert>\left\lvert s+t\right\rvert$．
+
+取 $s=\vec a\cdot\vec c$，$t=\vec b\cdot\vec c$，条件化为：对任意单位向量 $\vec c$，
+$$
+\left\lvert\left(\vec a+\vec b\right)\cdot\vec c\right\rvert\leq\sqrt6\quad\text{且}\quad\left\lvert\left(\vec a-\vec b\right)\cdot\vec c\right\rvert\leq\sqrt6 .
+$$
+
+由\mbox{结论~\ref{c1:proj}（2）}，对任意向量 $\vec v$ 与单位向量 $\vec c$，$\left\lvert\vec v\cdot\vec c\right\rvert\leq\left\lvert\vec v\right\rvert$，且 $\vec v\neq\vec 0$ 时取 $\vec c=\dfrac{\vec v}{\left\lvert\vec v\right\rvert}$ 可取等号，所以上式等价于 $\left\lvert\vec a+\vec b\right\rvert\leq\sqrt6$ 且 $\left\lvert\vec a-\vec b\right\rvert\leq\sqrt6$．
+
+记 $d=\vec a\cdot\vec b$．
+
+由数量积的运算律，$\left\lvert\vec a\pm\vec b\right\rvert^2=1\pm2d+m^2$，两式化为 $1+m^2+2d\leq6$，$1+m^2-2d\leq6$，即 $\left\lvert d\right\rvert\leq\dfrac{5-m^2}2$．
+
+又由\mbox{结论~\ref{c1:proj}（2）}，$\left\lvert d\right\rvert\leq\left\lvert\vec a\right\rvert\left\lvert\vec b\right\rvert=m$．
+
+所以
+$$
+d\leq d_0=\min\left\{m,\frac{5-m^2}2\right\} .
+$$
+
+$d_0$ 可以取到：$1<m<2$ 时 $0<d_0\leq m$，取 $\vec a=\left(1,0\right)$，$\vec b=\left(d_0,\sqrt{m^2-d_0^2}\right)$，则 $\left\lvert\vec b\right\rvert=m$，$\vec a\cdot\vec b=d_0$，且 $\left\lvert d_0\right\rvert\leq\dfrac{5-m^2}2$，两个模的条件成立．
+
+比较两个上界：$m\leq\dfrac{5-m^2}2\iff m^2+2m-5\leq0\iff m\leq\sqrt6-1$（$m>0$）．
+
+\result{所以 $1<m\leq\sqrt6-1$ 时最大值为 $m$，$\sqrt6-1<m<2$ 时最大值为 $\dfrac{5-m^2}2$．}
+\end{solution}
+
+\begin{remark}
+一般地，“对任意单位向量 $\vec c$，$\left\lvert\vec a\cdot\vec c\right\rvert+\left\lvert\vec b\cdot\vec c\right\rvert\leq k$”等价于 $\left\lvert\vec a+\vec b\right\rvert\leq k$ 且 $\left\lvert\vec a-\vec b\right\rvert\leq k$．
+
+由此得到的上界 $\dfrac{5-m^2}2$ 不一定可取，须与 $\left\lvert\vec a\cdot\vec b\right\rvert\leq\left\lvert\vec a\right\rvert\left\lvert\vec b\right\rvert$ 比较；遗漏该比较是本题的常见错误．
+\end{remark}
+
+\section{复数的运算与几何意义}
+
+设 $z=a+b\mathrm i$（$a,b\in\R$），其\term{共轭复数}为 $\overline z=a-b\mathrm i$；复数 $z$ 与复平面内的点 $Z\left(a,b\right)$、向量 $\overrightarrow{OZ}$ 一一对应．
+
+\begin{conclusion}[共轭复数与模]\label{c1:conj}
+\begin{points}
+\item $z\overline z=a^2+b^2=\left\lvert z\right\rvert^2$；$z\neq0$ 时 $\dfrac1z=\dfrac{\overline z}{\left\lvert z\right\rvert^2}$．
+\item $\left\lvert z_1z_2\right\rvert=\left\lvert z_1\right\rvert\left\lvert z_2\right\rvert$，$\left\lvert\dfrac{z_1}{z_2}\right\rvert=\dfrac{\left\lvert z_1\right\rvert}{\left\lvert z_2\right\rvert}$（$z_2\neq0$）．
+\item 实系数一元二次方程 $x^2+px+q=0$ 的判别式 $\Delta=p^2-4q<0$ 时，两根 $\dfrac{-p\pm\sqrt{-\Delta}\,\mathrm i}2$ 互为\term{共轭虚数}，且 $x_1+x_2=-p$，$x_1x_2=\left\lvert x_1\right\rvert^2=q$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[复数的几何意义]\label{c1:geom}
+设 $z_0$、$z_1$、$z_2$ 对应点 $Z_0$、$Z_1$、$Z_2$，$r>0$，$z$ 对应点 $Z$．
+\begin{points}
+\item $\left\lvert z_1-z_2\right\rvert$ 是 $Z_1$、$Z_2$ 两点间的距离；$\left\lvert z-z_0\right\rvert=r$ 表示以 $Z_0$ 为圆心、$r$ 为半径的圆，$\left\lvert z-z_0\right\rvert\leq r$ 表示该圆及其内部．
+\item $\left\lvert z-z_1\right\rvert+\left\lvert z-z_2\right\rvert=2s$（$2s>\left\lvert z_1-z_2\right\rvert$）表示以 $Z_1$、$Z_2$ 为焦点、长轴长为 $2s$ 的椭圆．
+\item $\left\lvert ZZ_1\right\rvert+\left\lvert ZZ_2\right\rvert\geq\left\lvert Z_1Z_2\right\rvert$，当且仅当 $Z$ 在线段 $Z_1Z_2$ 上时取等号．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+由一元二次方程的求根公式得两根；韦达定理对复数根仍成立，且 $x_2=\overline{x_1}$，故 $x_1x_2=x_1\overline{x_1}=\left\lvert x_1\right\rvert^2$．
+
+由椭圆的定义得\mbox{结论~\ref{c1:geom}（2）}，由三角形不等式得（3）．
+\end{derivation}
+
+\importance{3}
+% 题源ID：L07-MMS1-E12；类别：原题；精确路径：素材/2024一模/156-2024闵行一模.pdf；题号：T15；范围：保留原题与四个选项．
+\begin{example}[2024闵行一模·T15][40mm]
+已知复数 $z_1$、$z_2$ 在复平面内对应的点分别为 $P$、$Q$，$\left\lvert OP\right\rvert=5$（$O$ 为坐标原点），且 $z_1^2-z_1z_2\sin\theta+z_2^2=0$，则对任意 $\theta\in\R$，下列选项中为定值的是\choice{$\mathrm A$}
+\begin{choices}
+\task $\left\lvert OQ\right\rvert$
+\task $\left\lvert PQ\right\rvert$
+\task $\triangle OPQ$ 的周长
+\task $\triangle OPQ$ 的面积
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：方程关于 $z_1$、$z_2$ 是二次齐次的，且 $z_2\neq0$}{两边同除以 $z_2^2$，化为 $w=\dfrac{z_1}{z_2}$ 的实系数方程 $w^2-w\sin\theta+1=0$；判别式小于零，两根共轭，$\left\lvert w\right\rvert^2=w\overline w=1$，故 $\left\lvert OQ\right\rvert=5$．其余三项由 $\left\lvert PQ\right\rvert=5\sqrt{2-\sin\theta}$ 判断．}
+\end{thinkmap}
+
+\begin{solution}
+若 $z_2=0$，则 $z_1^2=0$，与 $\left\lvert z_1\right\rvert=5$ 矛盾，故 $z_2\neq0$．
+
+两边同除以 $z_2^2$，记 $w=\dfrac{z_1}{z_2}$，得
+$$
+w^2-w\sin\theta+1=0 .
+$$
+
+\method{解法一（韦达定理）}这是关于 $w$ 的实系数一元二次方程，判别式 $\sin^2\theta-4<0$，两根 $\dfrac{\sin\theta\pm\sqrt{4-\sin^2\theta}\,\mathrm i}2$ 互为共轭虚数．
+
+由\mbox{结论~\ref{c1:conj}（3）}，$w\overline w=1$，即 $\left\lvert w\right\rvert=1$．
+
+\method{解法二（三角形式）}$w\neq0$，两边同除以 $w$，得 $w+\dfrac1w=\sin\theta$．
+
+设 $w=r\left(\cos\varphi+\mathrm i\sin\varphi\right)$，$r>0$，则
+$$
+w+\frac1w=\left(r+\frac1r\right)\cos\varphi+\left(r-\frac1r\right)\sin\varphi\cdot\mathrm i .
+$$
+
+其虚部为零．
+
+若 $\sin\varphi=0$，则 $w$ 为非零实数，由基本不等式，$\left\lvert w+\dfrac1w\right\rvert\geq2>\left\lvert\sin\theta\right\rvert$，矛盾．
+
+所以 $r-\dfrac1r=0$，$r=1$，即 $\left\lvert w\right\rvert=1$．
+
+由 $\left\lvert w\right\rvert=1$ 及\mbox{结论~\ref{c1:conj}（2）}，$\left\lvert z_2\right\rvert=\dfrac{\left\lvert z_1\right\rvert}{\left\lvert w\right\rvert}=5$，故 $\left\lvert OQ\right\rvert=5$ 为定值．
+
+又 $\left\lvert w\right\rvert=1$ 时 $\overline w=\dfrac1w$，$w$ 的实部为 $\dfrac12\left(w+\dfrac1w\right)=\dfrac{\sin\theta}2$，故 $\left\lvert w-1\right\rvert^2=\left(w-1\right)\left(\overline w-1\right)=2-\sin\theta$，
+$$
+\left\lvert PQ\right\rvert=\left\lvert z_1-z_2\right\rvert=\left\lvert z_2\right\rvert\left\lvert w-1\right\rvert=5\sqrt{2-\sin\theta} ,
+$$
+随 $\theta$ 变化，故 $\left\lvert PQ\right\rvert$ 与周长 $10+\left\lvert PQ\right\rvert$ 都不是定值．
+
+由余弦定理，$\cos\angle POQ=\dfrac{25+25-\left\lvert PQ\right\rvert^2}{50}=\dfrac{\sin\theta}2$；由三角形的面积公式及同角三角函数的平方关系，面积 $\dfrac{25}2\sin\angle POQ=\dfrac{25}2\sqrt{1-\dfrac{\sin^2\theta}4}$ 也随 $\theta$ 变化．
+
+\centerfigure{\FigUnitRatio}{$Q$ 取 $\left(5,0\right)$ 时，$P$ 在加粗的圆弧上，$\angle POQ\in\left[\dfrac\pi3,\dfrac{2\pi}3\right]$}
+
+\result{所以选 $\mathrm A$．}
+\end{solution}
+
+\begin{remark}
+解法一由实系数方程的虚根成对与韦达定理得 $\left\lvert w\right\rvert^2=w\overline w=1$；解法二由 $w+\dfrac1w$ 为实数得 $\left\lvert w\right\rvert=1$，不需要求根．
+
+一般地，若 $z_1^2+pz_1z_2+qz_2^2=0$（$p,q\in\R$，$p^2<4q$，$z_2\neq0$），则 $\left\lvert z_1\right\rvert=\sqrt q\,\left\lvert z_2\right\rvert$，两个复数的模之比与 $p$ 无关，而 $\left\lvert z_1-z_2\right\rvert^2=\left\lvert z_2\right\rvert^2\left(1+p+q\right)$ 随 $p$ 变化．
+\end{remark}
+
+\importance{2}
+% 题源ID：L07-MMS1-E13；类别：原题；精确路径：素材/2024一模/167-2024嘉定一模.pdf；题号：T11；范围：保留原题．
+\begin{example}[2024嘉定一模·T11][45mm][\aux{\FigSweep}]
+已知复平面上一个动点 $Z$ 对应复数 $z$，若 $\left\lvert z-4\mathrm i\right\rvert\leq2$，其中 $\mathrm i$ 是虚数单位，则向量 $\overrightarrow{OZ}$ 扫过的面积为\blank{$4\sqrt3+\dfrac{8\pi}3$}．
+\end{example}
+
+\begin{solution}
+由\mbox{结论~\ref{c1:geom}（1）}，$Z$ 取遍以 $M\left(0,4\right)$ 为圆心、$2$ 为半径的圆及其内部．
+
+向量 $\overrightarrow{OZ}$ 扫过的图形是全部线段 $OZ$ 的并集．
+
+$\left\lvert OM\right\rvert=4>2$，$O$ 在圆外．
+
+过 $O$ 作圆的两条切线，切点为 $T_1$、$T_2$．
+
+由切线的性质定理，$MT_1\perp OT_1$；由勾股定理，$\left\lvert OT_1\right\rvert=\sqrt{4^2-2^2}=2\sqrt3$；由 $\cos\angle OMT_1=\dfrac{\left\lvert MT_1\right\rvert}{\left\lvert OM\right\rvert}=\dfrac12$，得 $\angle OMT_1=\dfrac\pi3$．
+
+以 $O$ 为端点、在 $\angle T_1OT_2$ 内的每条射线与圆面的公共部分是一条线段，该射线上全部线段 $OZ$ 的并集是从 $O$ 到远端交点的线段；$\angle T_1OT_2$ 外的射线与圆面无公共点．
+
+所以扫过的图形由线段 $OT_1$、$OT_2$ 与远离 $O$ 的弧 $T_1T_2$ 围成，由 $\triangle OMT_1$、$\triangle OMT_2$ 与圆心角为 $2\pi-\dfrac{2\pi}3=\dfrac{4\pi}3$ 的扇形组成，面积为
+$$
+2\cdot\frac12\cdot2\sqrt3\cdot2+\frac12\cdot2^2\cdot\frac{4\pi}3=4\sqrt3+\frac{8\pi}3 .
+$$
+
+\result{故向量 $\overrightarrow{OZ}$ 扫过的面积为 $4\sqrt3+\dfrac{8\pi}3$．}
+\end{solution}
+
+\begin{remark}
+一般地，圆面的圆心到 $O$ 的距离为 $d$、半径为 $r$，且 $d>r$ 时，$\overrightarrow{OZ}$ 扫过的面积为 $r\sqrt{d^2-r^2}+r^2\left(\pi-\arccos\dfrac rd\right)$；$d\leq r$ 时 $O$ 在圆面上，扫过的图形即圆面本身，面积为 $\pi r^2$．
+\end{remark}
+
+\importance{1}
+% 题源ID：L07-MMS1-E14；类别：规范化整理；精确路径：素材/2025一模/09-2025杨浦一模.pdf；题号：T12；范围：原题记号“B⊂A”写作“B⊆A”（B 为圆，不可能与 A 相等，两种理解的答案相同），其余保留．
+\begin{example}[2025杨浦一模·T12][50mm][\aux{\FigJoukowski}]
+已知实数 $a>0$，$\mathrm i$ 是虚数单位，设集合
+$$
+\begin{gathered}
+A=\left\{z\mathrel{}\middle|\mathrel{}z=w+\frac1w,\ \left\lvert w\right\rvert>1,\ w\in\C\right\},\\
+B=\left\{z\mathrel{}\middle|\mathrel{}\left\lvert z-1+\mathrm i\right\rvert=a,\ z\in\C\right\} .
+\end{gathered}
+$$
+如果 $B\subseteq A$，则 $a$ 的取值范围为\blank{$\left(0,1\right)\cup\left(\sqrt{10},+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $B$ 是以 $N\left(1,-1\right)$ 为圆心、$a$ 为半径的圆；$A$ 由 $z=w+\dfrac1w$（$\left\lvert w\right\rvert>1$）给出，须先确定 $A$ 对应的点集．
+\xtry 设 $w=x+y\mathrm i$，求 $z$ 的实部与虚部．
+\xstuck 实部、虚部都是分式，条件 $\left\lvert w\right\rvert>1$ 无法转化为 $z$ 满足的简单关系．
+\xturn 条件只限制 $w$ 的模，应按模分层：$\left\lvert w\right\rvert=r$ 固定时，由三角形式，$z$ 取遍以 $F_1\left(-2,0\right)$、$F_2\left(2,0\right)$ 为焦点、长轴长为 $2\left(r+\dfrac1r\right)$ 的椭圆．也可反向判断：$z\notin A$ 当且仅当 $w^2-zw+1=0$ 的两根模都为 $1$（韦达定理 $w_1w_2=1$）．
+\xpath \map{$A$ 对应复平面去掉线段 $F_1F_2$\so$B\subseteq A$\from{}圆 $B$ 与线段 $F_1F_2$ 无公共点}
+\xcheck 线段上的点到 $N$ 的距离在 $x=1$ 时最小为 $1$，在 $x=-2$ 时最大为 $\sqrt{10}$，取遍 $\left[1,\sqrt{10}\right]$，故 $a\notin\left[1,\sqrt{10}\right]$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（三角形式）}设 $w=r\left(\cos\varphi+\mathrm i\sin\varphi\right)$，$r>1$，$\varphi\in\R$．
+
+由\mbox{结论~\ref{c1:conj}（1）}，$\dfrac1w=\dfrac{\overline w}{r^2}=\dfrac1r\left(\cos\varphi-\mathrm i\sin\varphi\right)$，故
+$$
+z=w+\frac1w=\left(r+\frac1r\right)\cos\varphi+\left(r-\frac1r\right)\sin\varphi\cdot\mathrm i .
+$$
+
+记 $p=r+\dfrac1r$，$q=r-\dfrac1r$，则 $p>q>0$，$p^2-q^2=4$．
+
+$r$ 固定、$\varphi$ 变化时，$z$ 对应的点 $Z$ 取遍椭圆 $\dfrac{x^2}{p^2}+\dfrac{y^2}{q^2}=1$，其焦点为 $F_1\left(-2,0\right)$、$F_2\left(2,0\right)$；由椭圆的定义，它是满足 $\left\lvert ZF_1\right\rvert+\left\lvert ZF_2\right\rvert=2p$ 的点的集合．
+
+函数 $p=r+\dfrac1r$ 在 $\left(1,+\infty\right)$ 上严格增，取值范围为 $\left(2,+\infty\right)$，所以 $A$ 中的复数对应的点是满足 $\left\lvert ZF_1\right\rvert+\left\lvert ZF_2\right\rvert>4$ 的全部点．
+
+由\mbox{结论~\ref{c1:geom}（3）}，$\left\lvert ZF_1\right\rvert+\left\lvert ZF_2\right\rvert\geq\left\lvert F_1F_2\right\rvert=4$，当且仅当 $Z$ 在线段 $F_1F_2$ 上时取等号．
+
+故 $A$ 由复平面上线段 $F_1F_2$ 以外的全部点对应的复数组成．
+
+$B$ 是以 $N\left(1,-1\right)$ 为圆心、$a$ 为半径的圆．
+
+$B\subseteq A$ 当且仅当该圆与线段 $F_1F_2$ 无公共点．
+
+线段上的点 $\left(x,0\right)$（$-2\leq x\leq2$）到 $N$ 的距离 $\sqrt{\left(x-1\right)^2+1}$ 连续变化，$x=1$ 时最小为 $1$，$x=-2$ 时最大为 $\sqrt{10}$，取遍 $\left[1,\sqrt{10}\right]$．
+
+\result{所以圆与线段有公共点当且仅当 $a\in\left[1,\sqrt{10}\right]$，$a$ 的取值范围为 $\left(0,1\right)\cup\left(\sqrt{10},+\infty\right)$．}
+
+\method{解法二（韦达定理）}对复数 $z$，$z\in A$ 当且仅当关于 $w$ 的方程 $w^2-zw+1=0$ 有模大于 $1$ 的根．
+
+设其两根为 $w_1$、$w_2$，由韦达定理，$w_1w_2=1$，故 $\left\lvert w_1\right\rvert\left\lvert w_2\right\rvert=1$：或者两根的模都等于 $1$，此时 $z\notin A$；或者两根中一个的模大于 $1$，此时 $z\in A$．
+
+两根的模都等于 $1$ 时，$w_2=\dfrac1{w_1}=\overline{w_1}$，由韦达定理，$z=w_1+\overline{w_1}$ 等于 $w_1$ 的实部的 $2$ 倍，是 $\left[-2,2\right]$ 中的实数．
+
+反之，若 $z=x\in\left[-2,2\right]$，则方程的两根为 $\dfrac{x\pm\sqrt{4-x^2}\,\mathrm i}2$，模都等于 $1$，$z\notin A$．
+
+所以 $A$ 由复平面上线段 $F_1F_2$ 以外的全部点对应的复数组成．
+
+以下同解法一．
+
+\result{所以 $a$ 的取值范围为 $\left(0,1\right)\cup\left(\sqrt{10},+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一给出 $A$ 的几何结构：圆 $\left\lvert w\right\rvert=r$（$r>1$）上的点经 $w\mapsto w+\dfrac1w$ 对应共焦点的椭圆，$r$ 增大时长半轴 $r+\dfrac1r$ 增大，$r=1$ 时 $z=2\cos\varphi$ 取遍线段 $F_1F_2$；解法二由两根之积为 $1$，判断 $z\notin A$ 的条件，推理更短．
+
+若条件改为 $\left\lvert w\right\rvert\geq1$，则 $A$ 为全体复数，$B\subseteq A$ 对一切 $a>0$ 成立．
+\end{remark}

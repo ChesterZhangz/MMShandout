@@ -1,0 +1,149 @@
+\unit{0106}
+
+\begin{exercise}[2025届交大附中高三9月月考·T9]
+设直线 $l$ 为抛物线 $y^2=4x$ 的准线．以抛物线上的某点为圆心的圆同时与 $l$ 和 $x$ 轴相切，则该圆的半径为\blank{$2$}．
+\end{exercise}
+\begin{solution}
+设圆心为 $P\left(x,y\right)$，其中 $x\geq0$、$y^2=4x$．相切条件要求两条直线到圆心的距离相等，即 $x+1=|y|$．
+
+两边均非负，平方得 $\left(x+1\right)^2=4x$，即 $x=1$，从而 $y=\pm2$．
+
+两点都满足原条件，且对应半径相同，均为 $2$．
+\end{solution}
+
+\begin{exercise}[2024届建平中学高三上期中·T11]
+设 $a,b>0$，过双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ 左焦点 $F_1$ 作圆 $x^2+y^2=a^2$ 的一条切线．若此切线与双曲线的两支各有一个交点，则双曲线离心率的取值范围为\blank{$\left(\sqrt2,+\infty\right)$}．
+\end{exercise}
+\begin{solution}
+设 $c=\sqrt{a^2+b^2}$．竖直线 $x=-c$ 与圆相离，所以切线可设为 $y=k\left(x+c\right)$．圆心到切线的距离为 $a$，故 $\dfrac{|k|c}{\sqrt{1+k^2}}=a$，即 $|k|=\dfrac ab$．
+
+令 $t=x+c$，交点满足 $\left(b^2-a^2k^2\right)t^2-2cb^2t+b^4=0$．对应多项式在 $t=c-a$ 和 $t=c+a$ 处均为负，这两处分别对应双曲线的两个顶点的横坐标．
+
+当 $b^2-a^2k^2>0$ 时，两个根分居区间 $\left[c-a,c+a\right]$ 两侧，恰好落在两支上．当二次项系数为零时至多一个交点．当系数为负时，根的积为负，且多项式在 $t=0$ 时为正，在 $t=c-a$ 处为负，故两根均小于 $c-a$，都在左支．
+
+所以条件等价于 $\dfrac ab<\dfrac ba$，即 $b>a$，离心率的取值范围为 $\left(\sqrt2,+\infty\right)$．
+\end{solution}
+
+\begin{exercise}[2024届建平中学高三下2月考试·T11改编]
+双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a,b>0$）的左、右焦点为 $F_1,F_2$．过 $F_1$ 的直线交双曲线两支于 $A,B$，其中 $B$ 在第一象限．若 $F_2$ 在线段 $AB$ 的垂直平分线上，且 $F_2$ 到直线 $AB$ 的距离为 $2a$，则双曲线的离心率为\blank{$\sqrt3$}．
+\end{exercise}
+\begin{solution}
+记 $c=\sqrt{a^2+b^2}$，从 $F_1$ 指向 $B$ 的单位向量为 $\left(u,v\right)$，则 $u,v>0$．用 $\left(-c+ut,vt\right)$ 表示直线上的点，联立得 $\left(c^2u^2-a^2\right)t^2-2cb^2ut+b^4=0$．
+
+因两交点不同且位于两支，该方程二次项系数非零．线段 $AB$ 的中点为 $F_2$ 在直线上的垂足，对应参数为 $2cu$．由根的和，$\dfrac{2cb^2u}{c^2u^2-a^2}=4cu$，故 $c^2u^2=a^2+\dfrac{b^2}{2}$．
+
+垂距为 $2cv$，因此 $4a^2=4c^2\left(1-u^2\right)=2b^2$，得 $e=\sqrt3$．
+
+此时 $u=\sqrt{\dfrac23},v=\dfrac1{\sqrt3}$，联立式二次项系数为 $a^2>0$，在 $t=\dfrac{c-a}{u}$、$t=\dfrac{c+a}{u}$ 处均为负，故两根分居这两值两侧，构形确能成立．
+\end{solution}
+
+\begin{exercise}[2023届建平中学高三三模·T11]
+一椭圆与一双曲线共用焦点 $F_1,F_2$，两曲线的一个交点 $P$ 满足 $\angle F_1PF_2=\dfrac\pi3$．设两曲线的离心率分别为 $e_1,e_2$，则 $e_1e_2$ 的最小值为\blank{$\dfrac{\sqrt3}{2}$}．
+\end{exercise}
+\begin{solution}
+记 $r=|PF_1|,s=|PF_2|$，则 $r,s>0$ 且 $r\ne s$．由余弦定理，$|F_1F_2|^2=r^2+s^2-rs$．
+
+由两曲线的定义，$e_1e_2=\dfrac{r^2+s^2-rs}{|r^2-s^2|}$．
+
+因 $4\left(r^2+s^2-rs\right)^2-3\left(r^2-s^2\right)^2=\left(r^2+s^2-4rs\right)^2\geq0$，得 $e_1e_2\geq\dfrac{\sqrt3}{2}$．
+
+取 $r=\left(2+\sqrt3\right)s$，构造夹角为 $\dfrac\pi3$ 的两边．三角不等式严格成立，故以 $r+s$ 为距离和、以 $|r-s|$ 为距离差的两曲线均存在，所求最小值为 $\dfrac{\sqrt3}{2}$．
+\end{solution}
+
+\begin{exercise}[2024届控江中学高三三模·T15]
+两条不重合的双曲线 $\Gamma_1$、$\Gamma_2$ 的中心均为原点，焦点均在 $x$ 轴上．它们的离心率分别为 $e_1$、$e_2$．下列说法中，正确的有哪些？
+\begin{choices}(1)
+\task 若 $e_1=e_2$，则两双曲线没有公共点
+\task 若两双曲线没有公共点，则 $e_1=e_2$
+\task 若 $e_1\ne e_2$，则两双曲线恰有四个公共点
+\task 两双曲线可能恰有两个公共点
+\end{choices}
+\end{exercise}
+\begin{solution}
+A 正确．两离心率相等时，$\dfrac{b^2}{a^2}$ 相同，故两方程均可写为 $x^2-\lambda y^2=a_i^2$（$\lambda>0$，$i=1,2$）．两曲线不重合，故 $a_1^2\ne a_2^2$，联立无解．
+
+B 错误．例如 $x^2-y^2=1$ 与 $x^2-\dfrac{y^2}{4}=\dfrac14$，相减得 $y^2=-1$，没有公共点，但离心率分别为 $\sqrt2$、$\sqrt5$．
+
+C 错误．B 中两条曲线的离心率不同，且没有公共点．
+
+D 正确．例如 $x^2-y^2=1$ 与 $x^2-\dfrac{y^2}{4}=1$，联立得 $y=0$，恰有 $\left(1,0\right)$、$\left(-1,0\right)$ 两个公共点．
+
+故选 A、D．
+\end{solution}
+
+\begin{exercise}[2023学年华东师大二附中高二上期末·T9]
+两个全等的直圆锥共顶点 $P$，轴线重合，底面分别位于 $P$ 的两侧．设其中一个圆锥的底面圆心为 $O$，$AB$ 是该底面的一条直径，$M$ 是母线 $PB$ 的中点．已知 $PO=2$，底面半径为 $4$．过 $M$ 作垂直于底面的平面 $\sigma$，使它与底面所在平面的交线垂直于 $AB$．在 $\sigma$ 内，以 $P$ 的正射影为原点，取平行于 $PO$ 的方向为 $y$ 轴方向，建立平面直角坐标系．设两圆锥的侧面与 $\sigma$ 的交线为 $C$．下列说法中，正确的有哪些？
+\begin{choices}(1)
+\task $C$ 在双曲线 $y^2-\dfrac{x^2}{4}=1$ 上
+\task $C$ 的四个端点为 $\left(2\sqrt3,2\right)$、$\left(-2\sqrt3,2\right)$、$\left(2\sqrt3,-2\right)$、$\left(-2\sqrt3,-2\right)$
+\task $C$ 由这条双曲线的两条完整分支组成
+\task 这条双曲线的两条渐近线所夹锐角的余弦值为 $\dfrac35$
+\end{choices}
+\end{exercise}
+\begin{solution}
+平面 $\sigma$ 平行于圆锥的轴线．由于 $M$ 是 $PB$ 的中点，$\sigma$ 到轴线的距离为 $\dfrac12|OB|=2$．
+
+在纵坐标为 $y$ 的高度处，圆锥的水平截面圆半径为 $2|y|$，其中 $|y|\leq2$．平面 $\sigma$ 上的点 $\left(x,y\right)$ 到圆锥轴线的距离为 $\sqrt{x^2+4}$．
+
+A 正确．由 $x^2+4=4y^2$ 得 $y^2-\dfrac{x^2}{4}=1$．反过来，满足该方程且 $|y|\leq2$ 的点均在相应圆锥的侧面上．
+
+B 正确．两底面对应 $y=2$、$y=-2$，代入可得 $x=\pm2\sqrt3$，所以这四点恰为交线的端点．
+
+C 错误．完整双曲线还含有 $|y|>2$ 的点．
+
+D 正确．两条渐近线 $y=\pm\dfrac{x}{2}$ 可分别取方向向量 $\left(2,1\right)$、$\left(2,-1\right)$，所夹锐角的余弦值为 $\dfrac{4-1}{5}=\dfrac35$．
+
+故选 A、B、D．
+\end{solution}
+
+\begin{exercise}[2024届格致中学高三下三模·T20（3）]
+设 $F_1$、$F_2$ 为椭圆 $\dfrac{x^2}{8}+\dfrac{y^2}{4}=1$ 的左、右焦点．过 $F_2$ 的直线 $l$ 与椭圆交于 $A$、$B$ 两点，直线 $F_1A$、$F_1B$ 分别与 $y$ 轴交于 $M$、$N$．是否存在直线 $l$，使 $S_{\triangle F_1AB}=S_{\triangle F_1MN}$，且两三角形都不退化？若存在，求出所有符合条件的直线方程．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+$F_1\left(-2,0\right)$、$F_2\left(2,0\right)$．$l$ 若为 $x$ 轴会使三角形退化，故设 $l\colon x=2+ty$．设两交点为 $\left(x_i,y_i\right)$（$i=1,2$）．
+
+联立得 $\left(t^2+2\right)y^2+4ty-4=0$，故 $y_1+y_2=-\dfrac{4t}{t^2+2}$、$y_1y_2=-\dfrac4{t^2+2}$，且两根不同．
+
+以弦 $AB$ 为底，由 $|AB|=\sqrt{1+t^2}|y_1-y_2|$ 和 $d\left(F_1,l\right)=\dfrac4{\sqrt{1+t^2}}$，得 $S_{\triangle F_1AB}=2|y_1-y_2|$．
+
+$M$、$N$ 存在要求 $x_1+2$、$x_2+2$ 均非零．两纵截距为 $\dfrac{2y_i}{x_i+2}=\dfrac{2y_i}{4+ty_i}$，故 $S_{\triangle F_1MN}=\dfrac{8|y_1-y_2|}{|\left(4+ty_1\right)\left(4+ty_2\right)|}$．
+
+面积相等当且仅当 $|\left(4+ty_1\right)\left(4+ty_2\right)|=4$．代入根与系数关系，得 $|8-t^2|=t^2+2$，其解为 $t=\pm\sqrt3$．
+
+此时面积均为正，且截距分母之积非零，故两条所求直线为 $x=2+\sqrt3y$ 和 $x=2-\sqrt3y$．
+\end{solution}
+
+\begin{exercise}[2025届控江中学高三9月月考·T20（2）]
+已知双曲线 $C\colon x^2-\dfrac{y^2}{3}=1$ 的右焦点为 $F$，坐标原点为 $O$．过 $F$ 的直线 $l$ 与 $C$ 的右支交于两个不同的点 $P$、$Q$．求 $\overrightarrow{OP}\cdot\overrightarrow{OQ}$ 的取值范围．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+$F\left(2,0\right)$．$x$ 轴只与右支交于一个点，故可设 $l\colon x=2+ty$．若 $P$、$Q$ 的纵坐标为 $y_1$、$y_2$，则它们满足 $\left(t^2-\dfrac13\right)y^2+4ty+3=0$．
+
+$t^2=\dfrac13$ 时方程为一次方程，须排除．其余情形的判别式为 $4\left(t^2+1\right)>0$．
+
+由韦达定理，两交点的横坐标之和为 $-\dfrac{4}{3\left(t^2-\dfrac{1}{3}\right)}$，横坐标之积为 $\dfrac{-t^2-\dfrac{4}{3}}{t^2-\dfrac{1}{3}}$．所以两交点均在右支当且仅当 $t^2<\dfrac13$．
+
+记两横坐标为 $x_1$、$x_2$，则 $\overrightarrow{OP}\cdot\overrightarrow{OQ}=x_1x_2+y_1y_2=-1-\dfrac4{1-3t^2}$．
+
+当 $t^2$ 从 $0$ 增大并趋近于 $\dfrac13$ 时，该值从 $-5$ 连续递减至负无穷，$-5$ 由竖直线 $x=2$ 取得．故取值范围为 $\left(-\infty,-5\right]$．
+\end{solution}
+
+\begin{exercise}[2024届控江中学高三三模·T20（3）]
+点 $P\left(s,t\right)$ 在抛物线 $y^2=4x$ 的第一象限内．过 $P$ 作抛物线在 $P$ 处的切线的垂线，与抛物线交于另一点 $R$．用 $s$ 表示 $|PR|$，并求 $|PR|$ 的最小值．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+由 $x=\dfrac{y^2}{4}$ 得切线方程 $x-s=\dfrac t2\left(y-t\right)$．因 $t>0$，其斜率为 $\dfrac2t$，垂线方程为 $x=s-\dfrac2t\left(y-t\right)$．
+
+将垂线方程代入抛物线，得 $y^2+\dfrac8t y-4s-8=0$．已知一个根为 $t$，故另一根为 $-t-\dfrac8t$．
+
+由垂线方程，$|PR|=\left(2t+\dfrac8t\right)\sqrt{1+\dfrac4{t^2}}=\dfrac{2\left(t^2+4\right)^{\tfrac{3}{2}}}{t^2}=\dfrac{4\left(s+1\right)^{\tfrac{3}{2}}}s$．
+
+因 $s>0$，基本不等式给出 $\left(s+1\right)^3=\left(\dfrac s2+\dfrac s2+1\right)^3\geq\dfrac{27s^2}{4}$．等号在 $s=2$ 时取到，对应 $t=2\sqrt2$．
+
+所以 $|PR|$ 的最小值为 $6\sqrt3$．
+\end{solution}
+
+\answertable

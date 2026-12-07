@@ -1,0 +1,172 @@
+% 第一课图形（两个班共用）。坐标在每幅图前的注释中写明，横纵单位一致。
+% 计数图示：树形图、位置图（座位、车位、日期）、隔板图与格点折线图。
+
+% 知识（两班）：插空法。4 个元素（圆心 x=1,2,3,4，半径 0.22）排成一列，
+% 空位标记位于 x=0.5,1.5,2.5,3.5,4.5，共 5 个（含两端）。
+\newcommand{\FigGapRule}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {1,2,3,4} {\fill[mmsSoft] (\x,0) circle (.22); \draw[mms/curve] (\x,0) circle (.22);}
+\foreach \x/\k in {.5/1,1.5/2,2.5/3,3.5/4,4.5/5} {
+  \draw[mms/mark] (\x-.12,-.52)--(\x,-.3)--(\x+.12,-.52);
+  \node[below,text=mmsAccent] at (\x,-.5) {$\k$};}
+\end{tikzpicture}}
+
+% 知识（两班）：隔板法。7 个相同元素位于 x=0,0.5,…,3（第 i 个在 0.5(i-1)），
+% 隔板位于第 2、3 个元素之间（x=0.75）与第 5、6 个元素之间（x=2.25），分组 2,3,2。
+\newcommand{\FigStarsBars}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,.5,1,1.5,2,2.5,3} \fill[mmsMain] (\x,0) circle (.13);
+\foreach \x in {.25,1.25,1.75,2.75} \draw[mmsMuted,line width=.4pt] (\x,-.12)--(\x,.12);
+\foreach \x in {.75,2.25} \draw[mmsAccent,line width=1.6pt] (\x,-.32)--(\x,.32);
+\node[below] at (.25,-.25) {$2$}; \node[below] at (1.5,-.25) {$3$}; \node[below] at (2.75,-.25) {$2$};
+\end{tikzpicture}}
+
+% MMS1 例2：A(0,2)，B(-√3,-1)≈(-1.7321,-1)，C(√3,-1)≈(1.7321,-1)，O 为原点。
+% 对称轴 OA：x=0；OB 方向 (-0.8660,-0.5)，取 t=2.4 与 t=-1.35 得端点 (-2.0785,-1.2)、(1.1691,0.675)；
+% OC 方向 (0.8660,-0.5)，端点 (2.0785,-1.2)、(-1.1691,0.675)。
+\newcommand{\FigTriangleSym}{%
+\begin{tikzpicture}[x=.6cm,y=.6cm]
+\draw[mms/axis] (-2.6,0)--(2.7,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.6)--(0,2.8) node[above] {$y$};
+\draw[mms/aux] (0,-1.35)--(0,2.45);
+\draw[mms/aux] (-2.0785,-1.2)--(1.1691,.675);
+\draw[mms/aux] (2.0785,-1.2)--(-1.1691,.675);
+\draw[mms/curve] (0,2)--(-1.7321,-1)--(1.7321,-1)--cycle;
+\foreach \p in {(0,2),(-1.7321,-1),(1.7321,-1)} \node[mms/point] at \p {};
+\node[above right] at (0,2) {$A$}; \node[below left] at (-1.7321,-1) {$B$};
+\node[below right] at (1.7321,-1) {$C$}; \node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例1：正方体的展开图（单位正方形边长 1，即 0.42cm）。上 (1,3)，左 (0,2)，前 (1,2)，右 (2,2)，
+% 下 (1,1)，后 (1,0)，括号内为正方形左下角坐标。深色表示黑色面。
+\newcommand{\HOcubenet}[1]{%
+\begin{tikzpicture}[x=.42cm,y=.42cm]
+\foreach \x/\y/\t in {1/3/上,0/2/左,1/2/前,2/2/右,1/1/下,1/0/后} {
+  \draw[mms/line,fill=white] (\x,\y) rectangle ++(1,1);
+  \node[font=\footnotesize,text=mmsMuted] at (\x+.5,\y+.5) {\t};}
+\foreach \x/\y/\t in {#1} {
+  \draw[mms/line,fill=mmsInk!80] (\x,\y) rectangle ++(1,1);
+  \node[font=\footnotesize,text=white] at (\x+.5,\y+.5) {\t};}
+\end{tikzpicture}}
+\newcommand{\FigCubeNetA}{\HOcubenet{1/3/上,1/2/前,2/2/右}}
+\newcommand{\FigCubeNetB}{\HOcubenet{1/3/上,1/2/前,1/1/下}}
+
+% MMS1 例3：树形图。根为排列 2,1,3（位于 (0,0)），子结点横坐标 2.6，纵坐标 1.2,0.4,-0.4,-1.2，
+% 依次为插入 4 后的 4,2,1,3（4 在 2 前）、2,4,1,3（4 在 1 前，4≥1+3，不满足）、
+% 2,1,4,3（4 在 3 前）、2,1,3,4（末尾）；插入位置写在 x=3.5 处，结论写在 x=5.4 处。
+\newcommand{\FigInsertTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=mmsMain,rounded corners=2pt,inner sep=3pt] (r) at (0,0) {$2,1,3$};
+\node[font=\footnotesize,text=mmsMuted] at (2.6,1.85) {新排列};
+\node[font=\footnotesize,text=mmsMuted] at (4.1,1.85) {$4$ 的位置};
+\node[font=\footnotesize,text=mmsMuted] at (5.9,1.85) {条件};
+\foreach \y/\t/\e/\s/\c in {1.2/{4,2,1,3}/{$2$ 之前}/line/{满足},.4/{2,4,1,3}/{$1$ 之前}/aux/{不满足：$4\geq1+3$},-.4/{2,1,4,3}/{$3$ 之前}/line/{满足},-1.2/{2,1,3,4}/{末尾}/line/{满足}} {
+  \node[inner sep=2pt] (c) at (2.6,\y) {$\t$};
+  \draw[mms/\s] (r.east)--(c.west);
+  \node[font=\footnotesize] at (4.1,\y) {\e};
+  \node[font=\footnotesize] at (5.9,\y) {\c};}
+\end{tikzpicture}}
+
+% MMS1 例6：学号位置图（单位 0.42cm）。上行 y=1.3 为 1～30（第 i 号在 x=i），
+% 取 a=3，b=10，c=17；删去 4～7 与 11～14（空心）。下行 y=0 为 1～22，对应 3、6、9。
+\newcommand{\FigGapCompress}{%
+\begin{tikzpicture}[x=.42cm,y=.42cm]
+\foreach \i in {1,...,30} \fill[mmsMuted] (\i,1.3) circle (.09);
+\foreach \i in {4,5,6,7,11,12,13,14} {\fill[white] (\i,1.3) circle (.2); \draw[mmsAccent,line width=.6pt] (\i,1.3) circle (.2);}
+\foreach \i in {3,10,17} \fill[mmsMain] (\i,1.3) circle (.24);
+\node[above] at (3,1.45) {$a$}; \node[above] at (10,1.45) {$b$}; \node[above] at (17,1.45) {$c$};
+\node[left,font=\footnotesize] at (.4,1.3) {$1$}; \node[right,font=\footnotesize] at (30.4,1.3) {$30$};
+\foreach \i in {1,...,22} \fill[mmsMuted] (\i,-1.3) circle (.09);
+\foreach \i in {3,6,9} \fill[mmsMain] (\i,-1.3) circle (.24);
+\node[below] at (3,-1.5) {$a$}; \node[below] at (6,-1.5) {$b-4$}; \node[below] at (9,-1.5) {$c-8$};
+\node[left,font=\footnotesize] at (.4,-1.3) {$1$}; \node[right,font=\footnotesize] at (22.4,-1.3) {$22$};
+\foreach \u/\v in {3/3,10/6,17/9} \draw[mms/vector,mmsMuted] (\u,1.0)--(\v,-1.0);
+\end{tikzpicture}}
+
+% MMS1 例14：f(x) 的图像（单位 0.42cm，横纵一致）。
+% 折线一：f(1),…,f(12)=1,2,3,2,3,2,3,4,3,4,5,4（f(6)=2）；
+% 折线二：1,0,-1,-2,-1,-2,-1,0,1,2,3,4（f(6)=-2）。关键点 (1,1)、(6,2)、(6,-2)、(12,4)。
+\newcommand{\FigLatticePath}{%
+\begin{tikzpicture}[x=.42cm,y=.42cm]
+\foreach \i in {1,...,12} \foreach \j in {-2,...,5} \fill[mmsRule] (\i,\j) circle (.06);
+\draw[mms/axis] (-.4,0)--(13.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.8)--(0,5.8) node[above] {$y$};
+\draw[mms/guide] (6,-2.4)--(6,5.4);
+\draw[mms/curve] (1,1)--(2,2)--(3,3)--(4,2)--(5,3)--(6,2)--(7,3)--(8,4)--(9,3)--(10,4)--(11,5)--(12,4);
+\draw[mms/curve2] (1,1)--(2,0)--(3,-1)--(4,-2)--(5,-1)--(6,-2)--(7,-1)--(8,0)--(9,1)--(10,2)--(11,3)--(12,4);
+\foreach \p in {(1,1),(6,2),(6,-2),(12,4)} \node[mms/point] at \p {};
+\node[left,font=\footnotesize] at (1,1.25) {$\left(1,1\right)$};
+\node[below right,font=\footnotesize] at (6,2) {$\left(6,2\right)$};
+\node[below right,font=\footnotesize] at (6,-2) {$\left(6,-2\right)$};
+\node[right,font=\footnotesize] at (12,4) {$\left(12,4\right)$};
+\node[below left,font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例1：树形图。编程在周二（y=1.0）或周三（y=-1.4）；书法：周二后为周三、周四、周五
+% （y=1.9,1.0,0.1），周三后为周四、周五（y=-1.0,-1.8）；每个叶结点后足球有 3 种。
+\newcommand{\FigSelectTree}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\footnotesize,text=mmsMuted] at (1.8,2.6) {编程}; \node[font=\footnotesize,text=mmsMuted] at (3.8,2.6) {书法};
+\node[font=\footnotesize,text=mmsMuted] at (5.7,2.6) {足球};
+\node[mms/point] (r) at (0,-.2) {};
+\node (a) at (1.8,1.0) {周二}; \node (b) at (1.8,-1.4) {周三};
+\draw[mms/line] (r)--(a.west); \draw[mms/line] (r)--(b.west);
+\foreach \y/\t in {1.9/周三,1.0/周四,.1/周五} {\node (c) at (3.8,\y) {\t}; \draw[mms/line] (a.east)--(c.west);
+  \node[font=\footnotesize,text=mmsAccent] at (5.7,\y) {$3$ 种};}
+\foreach \y/\t in {-1.0/周四,-1.8/周五} {\node (c) at (3.8,\y) {\t}; \draw[mms/line] (b.east)--(c.west);
+  \node[font=\footnotesize,text=mmsAccent] at (5.7,\y) {$3$ 种};}
+\end{tikzpicture}}
+
+% MMS2 例3：四棱锥 S-ABCD（斜二测，x 轴向前下方）。A(2,0,0)，B(2,2,0)，C(0,2,0)，D(0,0,0)，
+% S(1,1,2) 位于底面中心正上方。投影后 D 在轮廓内，AD、DC、SD 被遮挡，画虚线。
+\newcommand{\FigPyramid}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=.9]
+\coordinate (A) at (2,0,0); \coordinate (B) at (2,2,0); \coordinate (C) at (0,2,0);
+\coordinate (D) at (0,0,0); \coordinate (S) at (1,1,2);
+\draw[mms/hidden] (A)--(D)--(C); \draw[mms/hidden] (S)--(D);
+\draw[mms/line] (A)--(B)--(C); \draw[mms/line] (S)--(A); \draw[mms/line] (S)--(B); \draw[mms/line] (S)--(C);
+\node[above] at (S) {$S$}; \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$};
+\node[right] at (C) {$C$}; \node[below right=-1pt] at (D) {$D$};
+\end{tikzpicture}}
+
+% MMS2 例6：第 1 节为方框（宽 1.4，中心 x=0.7）；第 2～5 节中先排两门课（中心 x=2.9、4.3，
+% 宽 1.0），空位标记位于 x=2.1、3.6、5.1。
+\newcommand{\FigScheduleGaps}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[mms/line,fill=mmsSoft] (0,-.3) rectangle (1.4,.3); \node[font=\footnotesize] at (.7,0) {语或数};
+\node[above,font=\footnotesize,text=mmsMuted] at (.7,.3) {第 $1$ 节};
+\node[above,font=\footnotesize,text=mmsMuted] at (3.6,.3) {第 $2$～$5$ 节};
+\foreach \x/\t in {2.9/另一门,4.3/英语} {\draw[mms/curve] (\x-.5,-.25) rectangle (\x+.5,.25); \node[font=\footnotesize] at (\x,0) {\t};}
+\foreach \x in {2.1,3.6,5.1} \draw[mms/mark] (\x-.12,-.52)--(\x,-.3)--(\x+.12,-.52);
+\node[below,font=\footnotesize,text=mmsAccent] at (3.6,-.5) {艺术、体育插入其中两个空位};
+\end{tikzpicture}}
+
+% MMS2 例7：车位图。每行 5 个车位（宽 0.7，高 0.5），第 j 个车位为 [0.7(j-1),0.7j]。
+% 甲占车位 1-2、2-3、3-4、4-5（各行依次 y=0,-0.75,-1.5,-2.25），乙的可停车位标“乙”。
+\newcommand{\FigParking}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \j in {1,...,5} \node[font=\footnotesize,text=mmsMuted] at (.7*\j-.35,.5) {$\j$};
+\foreach \r/\a/\b/\n in {0/1/{3}/1,1/2/{1,4}/2,2/3/{2,5}/2,3/4/{3}/1} {
+  \foreach \j in {1,...,5} \draw[mms/line] (.7*\j-.7,-.75*\r-.25) rectangle (.7*\j,-.75*\r+.25);
+  \fill[mmsSoft] (.7*\a-.7,-.75*\r-.25) rectangle (.7*\a+.7,-.75*\r+.25);
+  \draw[mms/curve] (.7*\a-.7,-.75*\r-.25) rectangle (.7*\a+.7,-.75*\r+.25);
+  \node[font=\footnotesize] at (.7*\a,-.75*\r) {甲};
+  \foreach \j in \b \node[font=\footnotesize,text=mmsAccent] at (.7*\j-.35,-.75*\r) {乙};
+  \node[right,font=\footnotesize] at (3.6,-.75*\r) {$\n$ 种};}
+\end{tikzpicture}}
+
+% MMS2 例8：8 天（每天宽 0.55，行高 0.5）。三行分段方式依次为 2,3,3；3,2,3；3,3,2，
+% 各段画成矩形，段内标注天数；日期分界在下边缘画短刻度。
+\newcommand{\FigDutyBlocks}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \j in {1,...,8} \node[font=\footnotesize,text=mmsMuted] at (.55*\j-.275,.5) {$\j$};
+\foreach \r/\s/\t/\u in {0/2/3/3,1/3/2/3,2/3/3/2} {
+  \fill[mmsSoft] (.55*\s,-.75*\r-.25) rectangle (.55*\s+.55*\t,-.75*\r+.25);
+  \draw[mms/curve] (0,-.75*\r-.25) rectangle (4.4,-.75*\r+.25);
+  \draw[mms/curve] (.55*\s,-.75*\r-.25)--(.55*\s,-.75*\r+.25);
+  \draw[mms/curve] (.55*\s+.55*\t,-.75*\r-.25)--(.55*\s+.55*\t,-.75*\r+.25);
+  \foreach \j in {1,...,7} \draw[mmsMuted,line width=.4pt] (.55*\j,-.75*\r-.25)--(.55*\j,-.75*\r-.19);
+  \node[font=\footnotesize] at (.275*\s,-.75*\r) {$\s$ 天};
+  \node[font=\footnotesize] at (.55*\s+.275*\t,-.75*\r) {$\t$ 天};
+  \node[font=\footnotesize] at (4.4-.275*\u,-.75*\r) {$\u$ 天};}
+\end{tikzpicture}}

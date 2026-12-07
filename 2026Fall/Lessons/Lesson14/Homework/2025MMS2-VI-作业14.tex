@@ -1,0 +1,208 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第14课《解析几何中的设点法》（MMS2）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-3, class=MMS2, series=课后作业, number=作业 14, title=解析几何中的设点法, short title=设点法}
+\input{figures-hw14}
+\begin{document}
+\maketitle
+
+\section{曲线上点的设法}
+
+% 题源ID：HW14-MMS2-P01；类别：原题；
+% 精确路径：素材/2024一模/168-2024奉贤一模.pdf；题号：T11；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；原卷答案 4−√2，与独立求解一致；对应讲义板块：曲线上点的设法（三角参数）．
+\difficulty{1}
+\begin{exercise}[2023奉贤一模·T11]
+已知直线 $l_1:y-2=0$ 和直线 $l_2:x+1=0$，则曲线 $\left(x-1\right)^2+y^2=1$ 上一动点 $P$ 到直线 $l_1$ 和直线 $l_2$ 的距离之和的最小值是\blank[7em]{$4-\sqrt2$}．
+\end{exercise}
+\begin{solution}
+由圆的参数设法，设 $P\left(1+\cos\theta,\sin\theta\right)$，$\theta\in\left[0,2\pi\right)$．
+
+点 $P$ 到 $l_1$ 的距离为 $\left\lvert\sin\theta-2\right\rvert=2-\sin\theta$，到 $l_2$ 的距离为 $\left\lvert\cos\theta+2\right\rvert=2+\cos\theta$．
+
+由辅助角公式，距离之和为
+$$
+\left(2-\sin\theta\right)+\left(2+\cos\theta\right)=4+\sqrt2\cos\left(\theta+\frac\pi4\right)\geq4-\sqrt2 .
+$$
+
+当 $\theta=\dfrac{3\pi}4$，即 $P\left(1-\dfrac{\sqrt2}2,\dfrac{\sqrt2}2\right)$ 时，等号成立．
+
+\centerfigure{\FigHwxivbA}{圆与到两条直线的距离之和最小的点 $P$}
+
+因此，所求最小值为 $4-\sqrt2$．
+\end{solution}
+
+% 题源ID：HW14-MMS2-P02；类别：改编；
+% 精确路径：素材/2022一模/128-2022普陀一模.pdf；题号：T15；原PDF页码：2；
+% 范围：保留双曲线、焦点、右支上的点 M 及数量积条件；原题为四选一（判断 |MF1|+|MF2| 可能的值，选项 4、2√6、5、3√3），改为填空题，设问改为求 |MF1|+|MF2| 的取值范围；原卷答案 B（2√6）属于独立求得的范围 [2√5,5)；对应讲义板块：曲线上点的设法（坐标设法）．
+\difficulty{2}
+\begin{exercise}[2021普陀一模·T15]
+设点 $F_1$、$F_2$ 是双曲线 $C:\dfrac{x^2}4-y^2=1$ 的左、右两焦点，点 $M$ 是 $C$ 的右支上的任意一点．若 $\overrightarrow{F_2M}\cdot\overrightarrow{F_2F_1}>0$，则 $\left\lvert MF_1\right\rvert+\left\lvert MF_2\right\rvert$ 的取值范围是\blank[7em]{$\left[2\sqrt5,5\right)$}．
+\end{exercise}
+\begin{solution}
+由 $a=2$、$b=1$，得 $c=\sqrt5$，所以 $F_1\left(-\sqrt5,0\right)$，$F_2\left(\sqrt5,0\right)$．
+
+设 $M\left(x_0,y_0\right)$，由 $M$ 在右支上，$x_0\geq2$，$y_0^2=\dfrac{x_0^2}4-1$．
+
+由 $\overrightarrow{F_2M}\cdot\overrightarrow{F_2F_1}=-2\sqrt5\left(x_0-\sqrt5\right)>0$，得 $x_0<\sqrt5$，所以 $2\leq x_0<\sqrt5$．
+
+\centerfigure{\FigHwxivbB}{双曲线右支上满足条件的点 $M$}
+
+以 $y_0^2=\dfrac{x_0^2}4-1$ 代入两点间距离公式，得
+$$
+\begin{aligned}
+\left\lvert MF_1\right\rvert&=\sqrt{\frac54x_0^2+2\sqrt5x_0+4}=\frac{\sqrt5}2x_0+2,\\
+\left\lvert MF_2\right\rvert&=\sqrt{\frac54x_0^2-2\sqrt5x_0+4}=\left\lvert\frac{\sqrt5}2x_0-2\right\rvert .
+\end{aligned}
+$$
+
+由 $x_0\geq2$，得 $\dfrac{\sqrt5}2x_0\geq\sqrt5>2$，所以 $\left\lvert MF_2\right\rvert=\dfrac{\sqrt5}2x_0-2$，$\left\lvert MF_1\right\rvert+\left\lvert MF_2\right\rvert=\sqrt5x_0$．
+
+由 $2\leq x_0<\sqrt5$，得 $2\sqrt5\leq\sqrt5x_0<5$．
+
+因此，$\left\lvert MF_1\right\rvert+\left\lvert MF_2\right\rvert$ 的取值范围是 $\left[2\sqrt5,5\right)$．
+\end{solution}
+
+% 题源ID：HW14-MMS2-P03；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学宝山区一模卷20251210.pdf；题号：T20；原PDF页码：7；
+% 范围：取第（1）（2）问并合为一问（第（1）问“求双曲线 C 的标准方程”作为求解步骤，不单独设问），删去第（3）问及其示意图；原卷条件“a>0.b>0”中的标点改为“a>0，b>0”；原卷无参考答案，答案独立求解；对应讲义板块：曲线上点的设法（坐标设法与变量范围）．
+\difficulty{2}
+\begin{exercise}[2025宝山一模·T20（1）（2）]
+已知双曲线 $C:\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的离心率为 $\sqrt2$，点 $P\left(2,-1\right)$ 在双曲线 $C$ 上．设点 $S$ 是双曲线 $C$ 上的动点，$T$ 是圆 $E:\left(x-4\right)^2+y^2=1$ 上的动点，且直线 $ST$ 与圆 $E$ 相切，求 $\left\lvert ST\right\rvert$ 的最小值．\answerspace{14}
+\end{exercise}
+\begin{solution}
+设双曲线 $C$ 的半焦距为 $c$，由 $e=\dfrac ca=\sqrt2$，得 $c^2=2a^2$，$b^2=c^2-a^2=a^2$．
+
+点 $P\left(2,-1\right)$ 在 $C$ 上，所以 $\dfrac4{a^2}-\dfrac1{a^2}=1$，得 $a^2=b^2=3$，双曲线 $C$ 的标准方程为 $\dfrac{x^2}3-\dfrac{y^2}3=1$．
+
+圆 $E$ 的圆心为 $E\left(4,0\right)$，半径为 $1$．
+
+直线 $ST$ 与圆 $E$ 相切于点 $T$，由切线垂直于过切点的半径，得 $\left\lvert ST\right\rvert^2=\left\lvert SE\right\rvert^2-1$．
+
+\centerfigure{\FigHwxivbC}{切线 $ST$、圆 $E$ 与点 $S$}
+
+设 $S\left(x_0,y_0\right)$，则 $y_0^2=x_0^2-3$，且 $\left\lvert x_0\right\rvert\geq\sqrt3$，于是
+$$
+\left\lvert SE\right\rvert^2=\left(x_0-4\right)^2+x_0^2-3=2\left(x_0-2\right)^2+5\geq5>1 .
+$$
+
+所以点 $S$ 在圆 $E$ 外，切线存在，且 $\left\lvert ST\right\rvert^2=2\left(x_0-2\right)^2+4\geq4$．
+
+当 $x_0=2$ 时，$x_0$ 满足 $\left\lvert x_0\right\rvert\geq\sqrt3$，此时 $S\left(2,\pm1\right)$，等号成立．
+
+因此，$\left\lvert ST\right\rvert$ 的最小值为 $2$．
+\end{solution}
+
+\section{切线与切点}
+
+% 题源ID：HW14-MMS2-P04；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学虹口区一模卷20251202.pdf；题号：T10；原PDF页码：1；
+% 范围：删去原题图，将图中位置关系写入题干（A、D 在边 RM 上，B、C 在边 SN 上，Γ 的对称轴垂直于 RM），删去“小虹同学要”“如图所示”，EF 写作 |EF|；其余条件与设问不变；原卷无参考答案，答案独立求解；对应讲义板块：切线与切点（抛物线上一点处的切线）．
+\difficulty{2}
+\begin{exercise}[2025虹口一模·T10]
+在边长为 $10$ 的正方形纸片 $RSNM$ 上剪出等腰梯形 $ABCD$ 的图案，点 $A$、$D$ 在边 $RM$ 上，点 $B$、$C$ 在边 $SN$ 上，腰 $AB$、$CD$ 与正方形内的抛物线 $\Gamma$ 分别相切于 $E$、$F$ 两个点，其中 $\Gamma$ 的顶点 $O$ 为 $RM$ 的中点，$\Gamma$ 的对称轴垂直于 $RM$．若当点 $E$ 到 $RM$ 的距离为 $4.5$ 时，$\left\lvert EF\right\rvert=6$，则当等腰梯形 $ABCD$ 的面积取到最小值时，$\left\lvert EF\right\rvert=$\blank[7em]{$6.32$}（结果保留 $2$ 位小数）．
+\end{exercise}
+\begin{solution}
+以 $O$ 为原点，$RM$ 所在直线为 $x$ 轴，$\Gamma$ 的对称轴为 $y$ 轴建立平面直角坐标系，使正方形位于 $-10\leq y\leq0$，$-5\leq x\leq5$ 的范围，则 $\Gamma:x^2=-2py$（$p>0$）．
+
+设 $E\left(x_1,-\dfrac{x_1^2}{2p}\right)$，则 $\Gamma$ 在点 $E$ 处的切线方程为 $x_1x=-p\left(y-\dfrac{x_1^2}{2p}\right)$．
+
+分别令 $y=0$、$y=-10$，得切线 $AB$ 与 $RM$、$SN$ 的交点横坐标分别为 $\dfrac{x_1}2$、$\dfrac{x_1}2+\dfrac{10p}{x_1}$．
+
+设 $F$ 的横坐标为 $x_2$，切线 $CD$ 与 $RM$、$SN$ 的交点横坐标分别为 $\dfrac{x_2}2$、$\dfrac{x_2}2+\dfrac{10p}{x_2}$．
+
+等腰梯形两底的中点横坐标相同，所以
+$$
+\frac{x_1+x_2}4=\frac{x_1+x_2}4+5p\left(\frac1{x_1}+\frac1{x_2}\right) .
+$$
+
+得 $\dfrac1{x_1}+\dfrac1{x_2}=0$，即 $x_2=-x_1$，点 $E$、$F$ 关于 $y$ 轴对称．
+
+由 $E$ 到 $RM$ 的距离为 $4.5$ 时 $\left\lvert EF\right\rvert=6$，得 $\dfrac{3^2}{2p}=4.5$，所以 $p=1$，$\Gamma:x^2=-2y$．
+
+设 $E\left(-t,-\dfrac{t^2}2\right)$（$t>0$），则 $\left\lvert AD\right\rvert=t$，$\left\lvert BC\right\rvert=t+\dfrac{20}t$．
+
+\centerfigure{\FigHwxivbD}{正方形中的抛物线、梯形 $ABCD$ 与切点 $E$、$F$}
+
+梯形 $ABCD$ 的高为 $10$，由基本不等式，其面积
+$$
+\frac{10}2\left(2t+\frac{20}t\right)=10\left(t+\frac{10}t\right)\geq20\sqrt{10} .
+$$
+
+当且仅当 $t=\sqrt{10}$ 时等号成立．
+
+此时 $\dfrac t2+\dfrac{10}t=\dfrac{3\sqrt{10}}2<5$，$\dfrac{t^2}2=5<10$，点 $A$、$D$、$B$、$C$ 在相应的边上，切点在正方形内，等号可以取到．
+
+因此，$\left\lvert EF\right\rvert=2t=2\sqrt{10}\approx6.32$．
+\end{solution}
+
+% 题源ID：HW14-MMS2-P05；类别：原题；
+% 精确路径：素材/2022一模/124-2022青浦一模.pdf；题号：T16；原PDF页码：2；
+% 范围：保留原题与选项，仅统一符号与排版；原卷答案 B，与独立求解一致；对应讲义板块：切线与切点（切点弦）．
+\difficulty{2}
+\begin{exercise}[2021青浦一模·T16]
+从圆 $C_1:x^2+y^2=4$ 上的一点向圆 $C_2:x^2+y^2=1$ 引两条切线，连接两切点间的线段称为切点弦，则圆 $C_2$ 内不与任何切点弦相交的区域面积为\choice{$\mathrm B$}
+\begin{choices}(4)
+\task $\dfrac\pi6$
+\task $\dfrac\pi4$
+\task $\dfrac\pi3$
+\task $\dfrac\pi2$
+\end{choices}
+\end{exercise}
+\begin{solution}
+设 $P\left(x_0,y_0\right)$ 是圆 $C_1$ 上的点，$x_0^2+y_0^2=4$，两切点为 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$．
+
+圆 $C_2$ 在点 $A$ 处的切线垂直于半径 $OA$，方程为 $x_1x+y_1y=1$；在点 $B$ 处的切线方程为 $x_2x+y_2y=1$．
+
+点 $P$ 在两条切线上，所以 $x_1x_0+y_1y_0=1$，$x_2x_0+y_2y_0=1$，点 $A$、$B$ 都在直线 $x_0x+y_0y=1$ 上，切点弦 $AB$ 所在的直线为 $x_0x+y_0y=1$．
+
+原点到该直线的距离为 $\dfrac1{\sqrt{x_0^2+y_0^2}}=\dfrac12$，所以每条切点弦都不经过圆 $x^2+y^2<\dfrac14$ 内的点．
+
+\centerfigure{\FigHwxivbE}{圆 $C_1$、$C_2$ 与切点弦}
+
+反之，设点 $X$ 满足 $\dfrac12\leq\left\lvert OX\right\rvert<1$．
+
+过 $X$ 作圆 $x^2+y^2=\dfrac14$ 的切线，设其单位法向量为 $\mathbf n$，则切线方程为 $\mathbf n\cdot\left(x,y\right)=\dfrac12$．
+
+取 $P$ 满足 $\overrightarrow{OP}=2\mathbf n$，则 $P$ 在 $C_1$ 上，对应的切点弦所在直线为 $\overrightarrow{OP}\cdot\left(x,y\right)=1$，即该切线；$X$ 在圆 $C_2$ 内，所以 $X$ 在这条切点弦上．
+
+因此，不与任何切点弦相交的区域为圆 $x^2+y^2<\dfrac14$ 的内部，面积为 $\dfrac\pi4$，答案为 $\mathrm B$．
+\end{solution}
+
+% 题源ID：HW14-MMS2-P06；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学嘉定区一模卷20251202.pdf；题号：T20；原PDF页码：5；
+% 范围：仅取第（3）问，保留抛物线 y=x²、点 A(1,2) 及动直线、切线条件；删去原题图、第（1）（2）问及本问未用到的原点 O 与焦点 F，指令“求证”改为“证明”；原卷无参考答案，答案独立求解；对应讲义板块：切线与切点（过切点的切线与交轨法）．
+\difficulty{2}
+\begin{exercise}[2025嘉定一模·T20（3）]
+在平面直角坐标系中，已知抛物线 $\Gamma:y=x^2$，点 $A$ 的坐标为 $\left(1,2\right)$．过点 $A$ 的动直线与抛物线 $\Gamma$ 交于 $B$、$C$ 两点，过点 $B$、$C$ 分别作 $\Gamma$ 的切线，两条切线相交于点 $D$．证明：点 $D$ 的轨迹是一条直线．\answerspace{19}
+\end{exercise}
+\begin{solution}
+设 $B\left(x_1,x_1^2\right)$、$C\left(x_2,x_2^2\right)$，$x_1\neq x_2$．
+
+直线 $BC$ 的斜率为 $\dfrac{x_1^2-x_2^2}{x_1-x_2}=x_1+x_2$，所以直线 $BC$ 的方程为 $y=\left(x_1+x_2\right)x-x_1x_2$．
+
+点 $A\left(1,2\right)$ 在直线 $BC$ 上，所以 $\left(x_1+x_2\right)-x_1x_2=2$．
+
+抛物线 $x^2=y$ 在点 $B$ 处的切线方程为 $x_1x=\dfrac12\left(y+x_1^2\right)$，即 $y=2x_1x-x_1^2$；在点 $C$ 处的切线方程为 $y=2x_2x-x_2^2$．
+
+两式相减，得 $2\left(x_1-x_2\right)x=x_1^2-x_2^2$，所以 $x=\dfrac{x_1+x_2}2$；代入切线方程，得 $y=x_1x_2$，即 $D\left(\dfrac{x_1+x_2}2,x_1x_2\right)$．
+
+\centerfigure{\FigHwxivbF}{抛物线、动直线 $BC$ 与切线的交点 $D$}
+
+设 $D\left(u,v\right)$，则 $x_1+x_2=2u$，$x_1x_2=v$．
+
+代入 $\left(x_1+x_2\right)-x_1x_2=2$，得 $v=2u-2$，所以点 $D$ 在直线 $y=2x-2$ 上．
+
+反之，对直线 $y=2x-2$ 上的任一点 $\left(u,2u-2\right)$，关于 $z$ 的方程 $z^2-2uz+2u-2=0$ 的判别式为 $4\left(u-1\right)^2+4>0$，方程有两个不等实根 $x_1$、$x_2$．
+
+由韦达定理，$x_1+x_2=2u$，$x_1x_2=2u-2$，满足 $\left(x_1+x_2\right)-x_1x_2=2$．
+
+所以以 $B\left(x_1,x_1^2\right)$、$C\left(x_2,x_2^2\right)$ 为端点的弦所在直线经过点 $A$，两条切线的交点为 $\left(u,2u-2\right)$．
+
+因此，点 $D$ 的轨迹是直线 $y=2x-2$．
+\end{solution}
+
+\end{document}

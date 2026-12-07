@@ -1,0 +1,732 @@
+% 第二课 概率与随机变量（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\begin{preface}{\PrefaceFigTwo}{全概率公式：$P\!\left(A\right)$ 等于通向 $A$ 的各条路径上概率之积的和}
+条件概率与全概率公式的关键在于样本空间的划分：按第一步的结果或按可能的原因，将样本空间分为两两互斥的事件，所求事件的概率等于它在各部分中的概率之和；已知结果求原因的概率，由贝叶斯公式计算．随机变量将试验的结果对应为实数；期望的线性性不要求随机变量相互独立，适用于分布不便写出的计数问题．
+
+贝叶斯公式见于英国数学家贝叶斯身后于 1763 年发表的论文．本课依次讨论古典概型与事件的关系、条件概率与全概率公式、离散型随机变量的分布与数字特征、概率的递推与期望的线性性、常用分布、概率中的决策与最值问题．
+\end{preface}
+
+\section{古典概型与事件的关系}
+
+试验的样本空间 $\Omega$ 只含有限个样本点，且每个样本点发生的可能性相等时，称这种概率模型为\term{古典概型}．
+
+\begin{conclusion}[事件的关系与概率公式]\label{c20:event}
+\begin{points}
+\item 古典概型中，$P\left(A\right)=\dfrac{n\left(A\right)}{n\left(\Omega\right)}$，其中 $n\left(A\right)$、$n\left(\Omega\right)$ 分别为 $A$、$\Omega$ 包含的样本点个数；
+\item 若 $A\cap B=\varnothing$，则称 $A$、$B$ \term{互斥}，此时 $P\left(A\cup B\right)=P\left(A\right)+P\left(B\right)$；$P\left(\overline A\right)=1-P\left(A\right)$；一般地，$P\left(A\cup B\right)=P\left(A\right)+P\left(B\right)-P\left(A\cap B\right)$；
+\item 若 $P\left(A\cap B\right)=P\left(A\right)P\left(B\right)$，则称 $A$、$B$ \term{相互独立}；此时 $A$ 与 $\overline B$、$\overline A$ 与 $B$、$\overline A$ 与 $\overline B$ 也相互独立．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+互斥是事件之间的集合关系（没有公共样本点），独立是概率之间的数量关系；$P\left(A\right)>0$、$P\left(B\right)>0$ 时，互斥事件 $P\left(A\cap B\right)=0\neq P\left(A\right)P\left(B\right)$，一定不相互独立．
+
+分别由两个独立试验（如两颗骰子各自的点数）决定的事件相互独立，可以不经计算使用；同一次试验中的两个事件，仅能由 $P\left(A\cap B\right)=P\left(A\right)P\left(B\right)$ 判断是否独立，不能凭“互不影响”的直观判断（例~\ref{e20:indep} 中只改变 $n$，独立性随之改变）．
+
+古典概型的样本点须等可能：两颗骰子的点数和 $2,3,\cdots,12$ 不是等可能的样本点，须以有序数对 $\left(i,j\right)$ 为样本点；同色的球须编号后计数．
+\end{explanation}
+
+\importance{2}
+% 题源ID：L02-MMS1-E01；类别：规范化整理；精确路径：素材/2025二模/15-2025静安二模.pdf；题号：T11；范围：原卷 PDF 中范围条件的不等号字形缺失，据原卷答案 4 补写为 10≥m>n≥4；删去“假设”二字，其余不变．
+\begin{example}[2025静安二模·T11][38mm]
+从 $m$ 个男生和 $n$ 个女生（$10\geq m>n\geq4$）中任选 $2$ 个人当队长，事件 $A$ 表示选出的 $2$ 人性别相同，事件 $B$ 表示选出的 $2$ 人性别不同．如果事件 $A$ 的概率和事件 $B$ 的概率相等，那么 $m-n$ 的可能值为\blank{$4$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（1）}；古典概型，由 $P\left(A\right)=P\left(B\right)$ 列方程，以 $d=m-n$ 换元后由取值范围确定整数解．
+\end{approach}
+
+\begin{solution}
+由古典概型的概率公式，样本点共 $\mathrm C_{m+n}^2$ 个，$A$ 包含 $\mathrm C_m^2+\mathrm C_n^2$ 个样本点，$B$ 包含 $mn$ 个样本点．
+
+$P\left(A\right)=P\left(B\right)$ 当且仅当 $\mathrm C_m^2+\mathrm C_n^2=mn$，即 $\dfrac{m\left(m-1\right)}2+\dfrac{n\left(n-1\right)}2=mn$，整理得
+$$
+\left(m-n\right)^2=m+n .
+$$
+
+记 $d=m-n$，$d$ 为正整数，则 $m+n=d^2$，解得 $m=\dfrac{d^2+d}2$，$n=\dfrac{d^2-d}2$．
+
+由 $n\geq4$ 得 $d^2-d\geq8$，结合 $d$ 为正整数得 $d\geq4$；由 $m\leq10$ 得 $d^2+d\leq20$，得 $d\leq4$．
+
+\result{故 $d=4$（此时 $m=10$，$n=6$），$m-n$ 的可能值为 $4$．}
+\end{solution}
+
+\begin{remark}
+$A$、$B$ 互为对立事件，$P\left(A\right)=P\left(B\right)$ 等价于 $P\left(B\right)=\dfrac12$．
+
+方程 $\left(m-n\right)^2=m+n$ 的正整数解为相邻的两个三角形数 $\left(\dfrac{d\left(d+1\right)}2,\dfrac{d\left(d-1\right)}2\right)$．
+
+$d=3$ 时 $n=3$，被条件 $n\geq4$ 排除．
+\end{remark}
+
+\importance{3}
+% 题源ID：L02-MMS1-E02；类别：原创；精确路径：—；题号：—；范围：同一古典概型中“偶数”与“3 的倍数”的独立性随样本空间变化，按 n 除以 6 的余数分类．
+\begin{example}[][70mm]
+\label{e20:indep}设整数 $n\geq3$，从 $1,2,\cdots,n$ 中随机取一个数，事件 $A$：取到的数是偶数；事件 $B$：取到的数是 $3$ 的倍数．
+\begin{parts}
+\item 当 $n=8$ 时，判断 $A$ 与 $B$ 是否相互独立，并说明理由；
+\item 求使 $A$ 与 $B$ 相互独立的 $n$ 的全部取值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（1）（3）}；古典概型，由相互独立的定义列等式，按 $n$ 除以 $6$ 的余数分类讨论．
+\end{approach}
+
+\begin{thinkmap}
+（2）\cue{特征：$n\left(A\right)$、$n\left(B\right)$、$n\left(A\cap B\right)$ 依次为 $1\sim n$ 中 $2$、$3$、$6$ 的倍数的个数}{设 $n=6k+r$，独立 $\iff k\left(6k+r\right)=n\left(A\right)n\left(B\right)$，按余数 $r$ 分类；逐个代入 $n$ 只能检验有限个值，凭“互不影响”判断不可靠（$n=7$ 时不独立）．}
+
+\map{\casesplit{余数 $r$}{\when{$r=0$、$2$}{两边都等于 $6k^2+rk$，成立}\\\when{$r=1$}{$6k^2+k=6k^2$，$k=0$，与 $n\geq3$ 矛盾}\\\when{$r=3,4,5$}{$n\left(B\right)=2k+1$，右边大于左边}}\so$n=6k$ 或 $6k+2$（$k\geq1$）}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $n=8$ 时，$A=\left\{2,4,6,8\right\}$，$B=\left\{3,6\right\}$，$A\cap B=\left\{6\right\}$．
+
+由古典概型的概率公式，$P\left(A\right)=\dfrac12$，$P\left(B\right)=\dfrac14$，$P\left(A\cap B\right)=\dfrac18$．
+
+\result{$P\left(A\cap B\right)=P\left(A\right)P\left(B\right)$，由相互独立的定义，$A$ 与 $B$ 相互独立．}
+\item 设 $n=6k+r$，$k\in\N$，$r\in\left\{0,1,2,3,4,5\right\}$．
+
+$1,2,\cdots,n$ 中 $6$ 的倍数有 $k$ 个，$A\cap B$ 即“取到 $6$ 的倍数”．
+
+由相互独立的定义，
+$$
+A\text{、}B\text{ 相互独立}\iff\frac kn=\frac{n\left(A\right)}n\cdot\frac{n\left(B\right)}n\iff k\left(6k+r\right)=n\left(A\right)\cdot n\left(B\right) .
+$$
+按 $r$ 分类，逐一写出 $n\left(A\right)$、$n\left(B\right)$：
+\begin{branches}
+\item[$r=0$ 时：]$n\left(A\right)=3k$，$n\left(B\right)=2k$，右边 $=6k^2=$ 左边，等式成立．
+\item[$r=1$ 时：]$n\left(A\right)=3k$，$n\left(B\right)=2k$，$6k^2+k=6k^2$，得 $k=0$，$n=1$，与 $n\geq3$ 矛盾．
+\item[$r=2$ 时：]$n\left(A\right)=3k+1$，$n\left(B\right)=2k$，右边 $=6k^2+2k=$ 左边，等式成立．
+\item[$r\geq3$ 时：]$n\left(B\right)=2k+1$；$r=3$ 时 $n\left(A\right)=3k+1$，右边 $=6k^2+5k+1$；$r=4,5$ 时 $n\left(A\right)=3k+2$，右边 $=6k^2+7k+2$．
+
+右边均大于左边 $6k^2+rk$，不成立．
+\end{branches}
+$r=0$ 或 $r=2$ 时，由 $n\geq3$ 得 $k\geq1$．\result{所以 $A$ 与 $B$ 相互独立当且仅当 $n=6k$ 或 $n=6k+2$，$k$ 为正整数．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+“偶数”与“$3$ 的倍数”在直观上互不影响，但 $n=7$ 时 $P\left(A\cap B\right)=\dfrac17$，$P\left(A\right)P\left(B\right)=\dfrac{6}{49}$，二者不独立．
+\end{remark}
+
+\section{条件概率与全概率公式}
+
+设 $P\left(A\right)>0$，称 $P\left(B\,|\, A\right)=\dfrac{P\left(A\cap B\right)}{P\left(A\right)}$ 为在事件 $A$ 发生的条件下事件 $B$ 发生的\term{条件概率}．
+
+\begin{conclusion}[乘法公式、全概率公式与贝叶斯公式]\label{c20:total}
+\begin{points}
+\item \term{乘法公式}：$P\left(A\right)>0$ 时，$P\left(A\cap B\right)=P\left(A\right)P\left(B\,|\, A\right)$；
+\item \term{全概率公式}：若 $B_1,B_2,\cdots,B_n$ 两两互斥，$B_1\cup B_2\cup\cdots\cup B_n=\Omega$，且 $P\left(B_i\right)>0$（$i=1,2,\cdots,n$），则对任意事件 $A$，
+$$
+P\left(A\right)=\sum_{i=1}^nP\left(B_i\right)P\left(A\,|\, B_i\right) ;
+$$
+\item \term{贝叶斯公式}：在（2）的条件下，若 $P\left(A\right)>0$，则 $P\left(B_k\,|\, A\right)=\dfrac{P\left(B_k\right)P\left(A\,|\, B_k\right)}{\sum_{i=1}^nP\left(B_i\right)P\left(A\,|\, B_i\right)}$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigTotalTree}{全概率公式：将通向 $A$ 的各条路径的概率相加}
+
+\begin{explanation}
+树形图的第一层按“原因” $B_1,B_2,\cdots,B_n$ 分支，第二层写条件概率．
+
+树形图上的运算与三个公式对应如下：
+\begin{points}
+\item 沿路径相乘为乘法公式；
+\item 通向 $A$ 的各路径相加为全概率公式；
+\item 某条路径在通向 $A$ 的各路径中所占的比例为贝叶斯公式．
+\end{points}
+
+划分取“先发生的步骤的结果”或“原因”：多步取球以第一次的结果为划分（例~\ref{e20:polya}），抽检问题以产品中次品的个数为划分（例~\ref{e20:batch}）．
+
+已知结果求原因（如“通过检查的一批中没有次品的概率”）用贝叶斯公式；题中给出的 $P\left(A\,|\, B_k\right)$ 与所求的 $P\left(B_k\,|\, A\right)$ 是两个不同的条件概率，不能互相代替．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L02-MMS1-E03；类别：原题；精确路径：素材/2025二模/09-2025奉贤二模.pdf；题号：T10；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025奉贤二模·T10][38mm]
+\label{e20:polya}盒子中有大小与质地均相同的 $a$ 个红球和 $b$ 个白球，从中随机取 $1$ 个球，观察其颜色后放回，并同时放入与其相同颜色的球 $c$ 个（大小与质地均相同），再从中随机取 $1$ 个球，此次取到白球的概率是\blank{$\dfrac b{a+b}$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（1）}、\mbox{结论~\ref{c20:total}（2）}；以第一次取球的颜色为划分，全概率公式．
+\end{approach}
+
+\begin{solution}
+记 $A_1$、$A_2$ 分别为“第一次取到红球”“第一次取到白球”，$B$ 为“第二次取到白球”．
+
+$A_1$、$A_2$ 互斥且 $A_1\cup A_2=\Omega$，由古典概型的概率公式，$P\left(A_1\right)=\dfrac a{a+b}$，$P\left(A_2\right)=\dfrac b{a+b}$．
+
+$A_1$ 发生后盒中有 $a+c$ 个红球、$b$ 个白球；$A_2$ 发生后盒中有 $a$ 个红球、$b+c$ 个白球．
+
+故 $P\left(B\,|\, A_1\right)=\dfrac b{a+b+c}$，$P\left(B\,|\, A_2\right)=\dfrac{b+c}{a+b+c}$．
+
+\centerfigure{\FigPolyaTree}{两条通向“第二次取到白球”的路径}
+
+由全概率公式，
+$$
+P\left(B\right)=\frac a{a+b}\cdot\frac b{a+b+c}+\frac b{a+b}\cdot\frac{b+c}{a+b+c}=\frac{b\left(a+b+c\right)}{\left(a+b\right)\left(a+b+c\right)}=\frac b{a+b} .
+$$
+
+\result{所以此次取到白球的概率为 $\dfrac b{a+b}$．}
+\end{solution}
+
+\begin{remark}
+结果与 $c$ 无关．
+
+$c=0$ 为有放回地取球；“取出后不放回”相当于 $c=-1$，第二次取到白球的概率仍为 $\dfrac b{a+b}$，这是抽签结果与顺序无关的原因．
+
+由数学归纳法，按此规则继续取球，每一次取到白球的概率都等于 $\dfrac b{a+b}$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS1-E04；类别：改编；精确路径：素材/2024二模/06-2024静安二模.pdf；题号：T10；范围：原题为填空题，只求通过检查的概率；改为两问，增设第（2）问“已知通过检查，求没有次品的概率”（贝叶斯公式），数据不变．
+\begin{example}[2024静安二模·T10改编][70mm]
+\label{e20:batch}某工厂生产的产品以 $100$ 个为一批，在进行抽样检查时，只从每批中抽取 $10$ 个来检查，如果发现其中有次品，则认为这批产品是不合格的．假定每一批产品中的次品最多不超过 $2$ 个，并且其中恰有 $i$（$i=0,1,2$）个次品的概率如下表：
+\begin{datatable}{cccc}
+一批产品中次品的个数 $i$ & $0$ & $1$ & $2$\\
+\midrule
+概率 & $0.3$ & $0.5$ & $0.2$\\
+\end{datatable}
+\begin{parts}
+\item 求各批产品通过检查的概率（精确到 $0.01$）；
+\item 已知某批产品通过了检查，求该批产品中没有次品的概率（精确到 $0.01$）．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（1）}、\mbox{结论~\ref{c20:total}（2）（3）}；以次品个数为划分，古典概型求条件概率；全概率公式，贝叶斯公式．
+\end{approach}
+
+\begin{solution}
+记 $B_i$ 为“一批产品中恰有 $i$ 个次品”（$i=0,1,2$），$A$ 为“该批产品通过检查”．
+
+$B_0$、$B_1$、$B_2$ 两两互斥，并为全部可能；通过检查即抽取的 $10$ 个都是正品．
+
+由古典概型的概率公式，
+$$
+P\left(A\,|\, B_0\right)=1,\quad P\left(A\,|\, B_1\right)=\frac{\mathrm C_{99}^{10}}{\mathrm C_{100}^{10}}=\frac9{10},\quad P\left(A\,|\, B_2\right)=\frac{\mathrm C_{98}^{10}}{\mathrm C_{100}^{10}}=\frac{90\times89}{100\times99}=\frac{89}{110} .
+$$
+
+\centerfigure{\FigInspectTree}{三条通向“通过”的路径，右侧为路径概率}
+
+\begin{parts}
+\item 由全概率公式，
+$$
+P\left(A\right)=0.3\times1+0.5\times\frac9{10}+0.2\times\frac{89}{110}=\frac{1003}{1100}\approx0.91 .
+$$
+
+\result{所以各批产品通过检查的概率约为 $0.91$．}
+\item 由贝叶斯公式，
+$$
+P\left(B_0\,|\, A\right)=\frac{P\left(B_0\right)P\left(A\,|\, B_0\right)}{P\left(A\right)}=\frac{0.3}{\frac{1003}{1100}}=\frac{330}{1003}\approx0.33 .
+$$
+
+\result{所以该批产品中没有次品的概率约为 $0.33$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+检查前一批产品没有次品的概率为 $0.3$，通过检查后修正为约 $0.33$；通过检查的批次中仍约有 $67\%$ 含有次品．
+\end{remark}
+
+\section{离散型随机变量的分布、期望与方差}
+
+\begin{conclusion}[分布、期望与方差]\label{c20:ex}
+设\term{离散型随机变量} $X$ 的分布为 $\begin{pmatrix}x_1&x_2&\cdots&x_n\\p_1&p_2&\cdots&p_n\end{pmatrix}$，$p_i\geq0$，$\sum\limits_{i=1}^np_i=1$．
+\begin{points}
+\item $E\left[X\right]=\sum\limits_{i=1}^nx_ip_i$，$D\left[X\right]=\sum\limits_{i=1}^n\left(x_i-E\left[X\right]\right)^2p_i=E\left[X^2\right]-\left(E\left[X\right]\right)^2$；
+\item $E\left[aX+b\right]=aE\left[X\right]+b$，$D\left[aX+b\right]=a^2D\left[X\right]$；
+\item $X$、$Y$ 相互独立时，$D\left[X+Y\right]=D\left[X\right]+D\left[Y\right]$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+将 $D\left[X\right]$ 的定义式展开：$\sum\left(x_i^2-2x_iE\left[X\right]+\left(E\left[X\right]\right)^2\right)p_i=E\left[X^2\right]-2\left(E\left[X\right]\right)^2+\left(E\left[X\right]\right)^2=E\left[X^2\right]-\left(E\left[X\right]\right)^2$．
+\end{derivation}
+
+\begin{explanation}
+比较两个随机变量时先比较期望，期望相等时方差较小者取值较集中．
+
+方差与平移无关：$D\left[X-c\right]=D\left[X\right]$．
+
+比较几组数据的方差时，先各减去其平均数（例~\ref{e20:var} 中令 $y_i=x_i-\bar x$），只比较平方和．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L02-MMS1-E05；类别：原题；精确路径：素材/2025二模/13-2025ğĈĈÖĥŝÄ£.pdf（2025黄浦二模）；题号：T15；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2025黄浦二模·T15][42mm]
+\label{e20:var}设 $x_1<x_2<x_3<x_4$，随机变量 $X$ 取值 $x_1$、$x_2$、$x_3$、$x_4$ 的概率均为 $0.25$，随机变量 $X_1$ 取值 $\dfrac{x_1+x_2}2$、$\dfrac{x_2+x_3}2$、$\dfrac{x_3+x_4}2$、$\dfrac{x_4+x_1}2$ 的概率也均为 $0.25$，随机变量 $X_2$ 取值 $2x_1-x_2$、$2x_2-x_3$、$2x_3-x_4$、$2x_4-x_1$ 的概率也均为 $0.25$．若记 $D\left[X_1\right]$、$D\left[X_2\right]$ 分别为 $X_1$、$X_2$ 的方差，则\choice{$\mathrm A$}
+\begin{choices}(2)
+\task $D\left[X_1\right]<D\left[X_2\right]$
+\task $D\left[X_1\right]=D\left[X_2\right]$
+\task $D\left[X_1\right]>D\left[X_2\right]$
+\task $D\left[X_1\right]$ 与 $D\left[X_2\right]$ 的大小关系与 $x_1$、$x_2$、$x_3$、$x_4$ 的取值有关
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:ex}（1）}；期望与方差的定义，以 $y_i=x_i-\bar x$ 换元后作差比较，基本不等式．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $X_1$、$X_2$ 的取值由 $x_1,x_2,x_3,x_4$ 循环相邻地组合而成，四个取值之和都等于 $x_1+x_2+x_3+x_4$，三个随机变量的期望都是 $\bar x$．
+\xtry 取特殊值 $x_i=i$（$i=1,2,3,4$），算得 $D\left[X_1\right]=0.5$，$D\left[X_2\right]=7.25$．
+\xstuck 特殊值只能排除 B、C，不能排除 D；展开两个方差，得到四个变量的二次式，难以比较大小．
+\xturn 三者期望相同，以 $y_i=x_i-\bar x$ 平移消去平均数，两个方差都化为 $S=\sum y_i^2$ 与 $T=\sum y_iy_{i+1}$ 的组合．
+\xpath \map{$D\left[X_2\right]-D\left[X_1\right]=\frac{5S-4T}4-\frac{S+T}8=\frac{9\left(S-T\right)}8$\from$T\leq S$\from{}基本不等式}
+\xcheck $T=S$ 须 $y_1=y_2=y_3=y_4$，与 $x_1<x_2<x_3<x_4$ 矛盾，故 $D\left[X_1\right]<D\left[X_2\right]$ 对一切取值成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $\bar x=\dfrac{x_1+x_2+x_3+x_4}4$，$y_i=x_i-\bar x$（$i=1,2,3,4$），$y_5=y_1$，$S=\sum\limits_{i=1}^4y_i^2$，$T=\sum\limits_{i=1}^4y_iy_{i+1}$．
+
+$X_1$、$X_2$ 的四个取值之和都等于 $x_1+x_2+x_3+x_4$，由期望的定义，$E\left[X\right]=E\left[X_1\right]=E\left[X_2\right]=\bar x$．
+
+由方差的定义，
+$$
+D\left[X\right]=\frac S4,\quad D\left[X_1\right]=\frac14\sum_{i=1}^4\left(\frac{y_i+y_{i+1}}2\right)^2=\frac{S+T}8,\quad D\left[X_2\right]=\frac14\sum_{i=1}^4\left(2y_i-y_{i+1}\right)^2=\frac{5S-4T}4 .
+$$
+
+由基本不等式，$2y_iy_{i+1}\leq y_i^2+y_{i+1}^2$，求和得 $T\leq S$；等号当且仅当 $y_1=y_2=y_3=y_4$，与 $x_1<x_2<x_3<x_4$ 矛盾，故 $T<S$．
+
+\result{于是 $D\left[X_2\right]-D\left[X_1\right]=\dfrac{9\left(S-T\right)}8>0$，故选 $\mathrm A$．}
+\end{solution}
+
+\begin{remark}
+以 $D\left[X\right]$ 为参照：$D\left[X_1\right]-D\left[X\right]=\dfrac{T-S}8<0$，$D\left[X_2\right]-D\left[X\right]=S-T>0$，即 $D\left[X_1\right]<D\left[X\right]<D\left[X_2\right]$．
+
+取相邻值的平均数使数据更集中，方差减小；$2x_i-x_{i+1}=x_i+\left(x_i-x_{i+1}\right)$ 将数据向外推，方差增大．
+\end{remark}
+
+\section{概率的递推与期望的线性性}
+
+\begin{conclusion}[递推、示性变量与首步分析]\label{c20:linear}
+\begin{points}
+\item 多步试验中，以第 $n$ 步的结果为划分，由全概率公式建立 $P_{n+1}$ 与 $P_n$ 的\term{递推关系}；
+\item \term{期望的线性性}：$E\left[X_1+X_2+\cdots+X_n\right]=E\left[X_1\right]+E\left[X_2\right]+\cdots+E\left[X_n\right]$，不要求 $X_1,X_2,\cdots,X_n$ 相互独立；事件 $A_k$ 发生时 $I_k=1$，否则 $I_k=0$，则 $E\left[I_k\right]=P\left(A_k\right)$，故 $A_1,A_2,\cdots,A_n$ 中发生的个数 $X=\sum\limits_{k=1}^nI_k$ 满足 $E\left[X\right]=\sum\limits_{k=1}^nP\left(A_k\right)$；
+\item \term{首步分析}：按第一步的结果划分样本空间，若某一结果之后的情形与开始时相同，则所求概率在全概率公式的两边同时出现，解方程即得．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+对两个随机变量，
+$$
+E\left[X+Y\right]=\sum_{i,j}\left(x_i+y_j\right){P\left(X=x_i,Y=y_j\right)}=\sum_ix_iP\left(X=x_i\right)+\sum_jy_jP\left(Y=y_j\right)=E\left[X\right]+E\left[Y\right],
+$$
+推导中只用到概率的加法公式，未用到独立性．
+\end{derivation}
+
+\begin{explanation}
+\mbox{结论~\ref{c20:linear}（1）（2）（3）}依次适用于下列情形：
+\begin{points}
+\item 第 $n+1$ 步只依赖第 $n$ 步，且转移概率不变；
+\item 求“发生的次数”的期望，而分布难以求出；
+\item 过程在第一步后可能回到起始情形．
+\end{points}
+
+递推 $P_{n+1}=aP_n+b$（$a\neq1$）的两边同时减去不动点 $\dfrac b{1-a}$，得等比数列；$\left\lvert a\right\rvert<1$ 时 $P_n$ 随 $n$ 增大趋于不动点，可用于检验所求通项．
+
+首步分析也可求期望：抛掷均匀硬币直到连续两次正面朝上，所需次数的期望 $e$ 与第一次正面朝上后所需次数的期望 $e_1$ 满足 $e=1+\dfrac12e_1+\dfrac12e$，$e_1=1+\dfrac12e$，解得 $e=6$．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L02-MMS1-E06；类别：原创；精确路径：—；题号：—；范围：替换原拟使用的 2025徐汇二模T15（该题留作另一讲义）；三人非对称传球，由全概率公式得 P_{n+1}=aP_n+b，平移到不动点求通项，再用示性变量求回到甲手中次数的期望．
+\begin{example}[][90mm]
+甲、乙、丙三人传球，每次将球传给另外两人中的一人．下一次传给各人的概率只由当前持球者决定．甲持球时，等可能地传给乙或丙；乙或丙持球时，传给甲的概率为 $\dfrac23$，传给另一人的概率为 $\dfrac13$．第 $1$ 次由甲传出，记第 $n$ 次传球后球在甲手中的概率为 $P_n$（$n$ 为正整数）．
+\begin{parts}
+\item 求 $P_n$；
+\item 记前 $n$ 次传球中球传回甲手中的次数为 $X_n$，求 $E\left[X_n\right]$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:total}（2）}、\mbox{结论~\ref{c20:linear}（1）（2）}；全概率公式得递推，减去不动点构造等比数列；示性变量，期望的线性性．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 传球的去向只与持球者有关；所求是第 $n$ 次后球在甲手中的概率，以及前 $n$ 次中球回到甲手中的次数的期望．
+\xtry 分别记第 $n$ 次后球在甲、乙、丙手中的概率，列出三个数列的递推关系．
+\xstuck 三个数列相互关联，须消元才能得到单个数列的递推；逐条路径计算则有 $2^n$ 条路径，概率各不相同．
+\xturn 乙、丙持球时传给甲的概率都是 $\frac23$，下一次球是否到甲手中只取决于球“在甲手中”与“不在甲手中”，两个状态即可．
+\xpath \map{（1）$P_{n+1}=P_n\cdot0+\left(1-P_n\right)\cdot\frac23$\so{}减去不动点 $\frac25$\so{}公比为 $-\frac23$ 的等比数列}
+（2）$I_k$ 不相互独立，$X_n$ 的分布难以求出；由示性变量与期望的线性性，$E\left[X_n\right]=P_1+P_2+\cdots+P_n$．
+\xcheck $P_1=0$，$P_2=\frac23$，与通项公式的结果一致；算前几项后归纳通项，仍须证明．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 记 $A_n$ 为“第 $n$ 次传球后球在甲手中”．
+
+下一次球回到甲手中，只可能来自乙或丙．球在乙手中与球在丙手中是两个互斥情形，合起来的概率为 $1-P_n$，在这两个情形下传给甲的概率均为 $\dfrac23$．
+
+\figurepair{\FigPassTree}{第 $n$ 次与第 $n+1$ 次之间的转移}{\FigPassPlot}{$P_n$ 在 $\frac25$ 两侧交替，趋于 $\frac25$}
+
+按当前持球者合并两种传球路径，得 $P_{n+1}=\left(1-P_n\right)\cdot\dfrac23$，即
+$$
+P_{n+1}=-\frac23P_n+\frac23,\qquad P_1=0 .
+$$
+
+方程 $x=-\dfrac23x+\dfrac23$ 的解为 $x=\dfrac25$．
+
+将 $P_{n+1}=-\dfrac23P_n+\dfrac23$ 与 $\dfrac25=-\dfrac23\cdot\dfrac25+\dfrac23$ 两式相减，得 $P_{n+1}-\dfrac25=-\dfrac23\left(P_n-\dfrac25\right)$，又 $P_1-\dfrac25=-\dfrac25\neq0$，故 $\left\{P_n-\dfrac25\right\}$ 是公比为 $-\dfrac23$ 的等比数列，
+$$
+P_n=\frac25-\frac25\left(-\frac23\right)^{n-1}=\frac25+\frac35\left(-\frac23\right)^n .
+$$
+
+\result{所以 $P_n=\dfrac25+\dfrac35\left(-\dfrac23\right)^n$．}
+\item 第 $k$ 次传球后球在甲手中时记 $I_k=1$，否则 $I_k=0$（$k=1,2,\cdots,n$），则 $X_n=I_1+I_2+\cdots+I_n$，$E\left[I_k\right]=P_k$．
+
+由期望的线性性及等比数列的求和公式，
+$$
+E\left[X_n\right]=\sum_{k=1}^nP_k=\frac{2n}5+\frac35\cdot\frac{-\frac23\left[1-\left(-\frac23\right)^n\right]}{1+\frac23}=\frac{2n}5-\frac6{25}\left[1-\left(-\frac23\right)^n\right] .
+$$
+
+\result{所以 $E\left[X_n\right]=\dfrac{2n}5-\dfrac6{25}\left[1-\left(-\dfrac23\right)^n\right]$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$I_1,I_2,\cdots,I_n$ 不相互独立（$I_k=1$ 时 $I_{k+1}=0$），期望的线性性仍成立．
+
+$\dfrac25$ 是递推的不动点：传球次数增多时，球在甲手中的概率趋于 $\dfrac25$，$\dfrac{E\left[X_n\right]}n$ 也趋于 $\dfrac25$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS1-E07；类别：原题；精确路径：素材/2025二模/04-2025虹口二模.pdf；题号：T15；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2025虹口二模·T15][40mm]
+春节期间，小明和弟弟玩起了一种自定义游戏，规定先由弟弟掷一颗质量均匀的骰子，若弟弟掷出的点数为 $6$，则吃 $1$ 颗花生；若掷出其他点数，则记下这个点数，然后由小明开始两个人轮流掷这颗骰子，直至任意一方掷出这个记下的点数或者 $6$，一次游戏结束．若掷出的是这个记下的点数，则弟弟吃 $1$ 颗花生；若是 $6$，则小明吃 $3$ 颗花生．任意一次游戏中弟弟能吃到 $1$ 颗花生的概率为\choice{$\mathrm D$}
+\begin{choices}(4)
+\task $\dfrac5{24}$
+\task $\dfrac5{12}$
+\task $\dfrac38$
+\task $\dfrac7{12}$
+\end{choices}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:total}（2）}；以弟弟首掷的结果为划分，全概率公式．解法一：\mbox{结论~\ref{c20:event}（3）}，独立事件的乘法公式，等比数列求和；解法二：\mbox{结论~\ref{c20:linear}（3）}，首步分析．
+\end{approach}
+
+\begin{thinkmap}
+\cue{题设：记下点数 $k$ 后，每次投掷掷出 $k$ 与掷出 $6$ 的概率都是 $\frac16$，胜负只看二者谁先出现}{以弟弟首掷的结果为划分，用全概率公式；记下 $k$ 后弟弟吃到花生的概率与投掷者无关，由等比数列求和或首步分析 $p=\frac16+\frac23p$ 得 $p=\frac12$，再得 $P\left(E\right)=\frac16+\frac56p$．}
+\end{thinkmap}
+
+\begin{solution}
+记 $C_1$ 为“弟弟首掷为 $6$”，$C_2$ 为“弟弟首掷为 $1\sim5$ 点，记下的点数为 $k$”，$E$ 为“弟弟吃到花生”．
+
+$P\left(C_1\right)=\dfrac16$，$P\left(C_2\right)=\dfrac56$，$P\left(E\,|\, C_1\right)=1$．
+
+\centerfigure{\FigPeanutTree}{记下 $k$ 后的每次投掷：$k$、$6$、其他三种结果}
+
+$C_2$ 发生后，每次投掷掷出 $k$、$6$、其他点数的概率分别为 $\dfrac16$、$\dfrac16$、$\dfrac23$，各次投掷相互独立．
+
+弟弟是否吃到花生只取决于 $k$ 与 $6$ 谁先出现，与投掷者无关．
+
+\method{解法一（等比数列求和）}$E$ 发生当且仅当某次掷出 $k$，且此前各次都掷出其他点数．
+
+由相互独立事件的概率乘法公式与等比数列的求和公式，
+$$
+P\left(E\,|\, C_2\right)=\lim_{n\to\infty}\sum_{j=1}^n\left(\frac23\right)^{j-1}\cdot\frac16=\frac{\frac16}{1-\frac23}=\frac12 .
+$$
+
+\method{解法二（首步分析）}设 $C_2$ 发生后弟弟吃到花生的概率为 $p$．
+
+按下一次投掷的结果分类：掷出 $k$，弟弟吃到；掷出 $6$，弟弟吃不到；掷出其他点数，情形与投掷前相同．
+
+由全概率公式，$p=\dfrac16+\dfrac23p$，解得 $p=\dfrac12$．
+
+\result{由全概率公式，$P\left(E\right)=\dfrac16\times1+\dfrac56\times\dfrac12=\dfrac7{12}$，故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+每次投掷中掷出 $k$ 与掷出 $6$ 的概率相等，游戏以概率 $1$ 结束，故二者先出现的概率各为 $\dfrac12$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS1-E08；类别：规范化整理；精确路径：素材/2024二模/12-2024金山二模.pdf；题号：T19；范围：原卷 PDF 中“n≥2”的不等号字形缺失，据题意补写；将“n 号盒子中红球个数”明确为“操作结束后 n 号盒子中红球的个数”，其余不变．
+\begin{example}[2024金山二模·T19][100mm]
+有标号依次为 $1,2,\cdots,n$（$n\geq2$，$n\in\N$）的 $n$ 个盒子，标号为 $1$ 号的盒子里有 $3$ 个红球和 $3$ 个白球，其余盒子里都是 $1$ 个红球和 $1$ 个白球．现从 $1$ 号盒子里取出 $2$ 个球放入 $2$ 号盒子，再从 $2$ 号盒子里取出 $2$ 个球放入 $3$ 号盒子，$\cdots$，依次进行到从 $n-1$ 号盒子里取出 $2$ 个球放入 $n$ 号盒子为止．
+\begin{parts}
+\item 当 $n=2$ 时，求 $2$ 号盒子里有 $2$ 个红球的概率；
+\item 设操作结束后 $n$ 号盒子中红球的个数为随机变量 $X_n$，求 $X_3$ 的分布及 $E\left[X_3\right]$，并猜想 $E\left[X_n\right]$ 的值（无需证明此猜想）．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（1）}、\mbox{结论~\ref{c20:total}（2）}、\mbox{结论~\ref{c20:ex}（1）}；古典概型，以 $Y$ 为划分用全概率公式求分布与期望；由 $E\left[X_2\right]$、$E\left[X_3\right]$ 归纳猜想．
+\end{approach}
+
+\begin{solution}
+记从 $1$ 号盒子取出的 $2$ 个球中红球的个数为 $Y$．
+
+由古典概型的概率公式，${P\left(Y=0\right)}=\dfrac{\mathrm C_3^2}{\mathrm C_6^2}=\dfrac15$，${P\left(Y=1\right)}=\dfrac{\mathrm C_3^1\mathrm C_3^1}{\mathrm C_6^2}=\dfrac35$，${P\left(Y=2\right)}=\dfrac15$．
+\begin{parts}
+\item \result{$2$ 号盒子原有 $1$ 个红球，有 $2$ 个红球当且仅当 $Y=1$，所求概率为 $\dfrac35$．}
+\item $2$ 号盒子此时有 $4$ 个球，其中红球 $1+Y$ 个．
+
+记从 $2$ 号盒子取出的 $2$ 个球中红球的个数为 $Z$，则 $X_3=1+Z$．
+
+$Y=0,1,2$ 时，$2$ 号盒子分别为 $1$ 红 $3$ 白、$2$ 红 $2$ 白、$3$ 红 $1$ 白，由古典概型的概率公式求 $Z$ 的条件概率，例如 ${P\left(Z=0\,|\, Y=1\right)}=\dfrac{\mathrm C_2^2}{\mathrm C_4^2}=\dfrac16$，其余见下图．
+
+\centerfigure{\FigBoxChainTree}{以 $Y$ 为划分：七条路径与 $X_3$ 的取值}
+
+由全概率公式，${P\left(X_3=1\right)}=\dfrac15\times\dfrac12+\dfrac35\times\dfrac16=\dfrac15$，${P\left(X_3=3\right)}=\dfrac35\times\dfrac16+\dfrac15\times\dfrac12=\dfrac15$，${P\left(X_3=2\right)}=\dfrac35$．
+
+所以
+$$
+X_3\sim\begin{pmatrix}1&2&3\\[2pt]\frac15&\frac35&\frac15\end{pmatrix},\qquad E\left[X_3\right]=2 .
+$$
+
+\result{又 $E\left[X_2\right]=E\left[1+Y\right]=2$，猜想 $E\left[X_n\right]=2$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+猜想的证明：$n$ 号盒子（$n\geq2$）有 $4$ 个球，其中红球 $X_n$ 个时，取出的 $2$ 个球中红球个数的期望为 $2\times\dfrac{X_n}4$；由全概率公式，$E\left[X_{n+1}\right]=1+\dfrac12E\left[X_n\right]$．
+
+于是 $E\left[X_{n+1}\right]-2=\dfrac12\left(E\left[X_n\right]-2\right)$，而 $E\left[X_2\right]=2$，故 $E\left[X_n\right]=2$．
+
+另一种理由：交换红、白两种颜色，取球过程不变，$X_n$ 与 $4-X_n$ 同分布，$E\left[X_n\right]=4-E\left[X_n\right]$．
+\end{remark}
+
+\section{二项分布、超几何分布与正态分布}
+
+\begin{conclusion}[三种常用分布]\label{c20:dist}
+\begin{points}
+\item \term{二项分布}：在 $n$ 次独立重复试验中，每次事件 $A$ 发生的概率为 $p$，$A$ 发生的次数 $X\sim B\left(n,p\right)$，${P\left(X=k\right)}=\mathrm C_n^kp^k\left(1-p\right)^{n-k}$（$k=0,1,\cdots,n$），$E\left[X\right]=np$，$D\left[X\right]=np\left(1-p\right)$；
+\item \term{超几何分布}：$N$ 件产品中有 $M$ 件次品，不放回地任取 $n$ 件，次品数 $X$ 满足 ${P\left(X=k\right)}=\dfrac{\mathrm C_M^k\mathrm C_{N-M}^{n-k}}{\mathrm C_N^n}$（$n\leq N$，$k$ 为满足 $\max\left\{0,n-N+M\right\}\leq k\leq\min\left\{n,M\right\}$ 的整数），$E\left[X\right]=\dfrac{nM}N$；
+\item \term{正态分布}：$X\sim N\left(\mu,\sigma^2\right)$ 的密度曲线关于 $x=\mu$ 对称，$\sigma$ 越小曲线越集中；${P\left(\left\lvert X-\mu\right\rvert<\sigma\right)}\approx0.683$，${P\left(\left\lvert X-\mu\right\rvert<2\sigma\right)}\approx0.954$，${P\left(\left\lvert X-\mu\right\rvert<3\sigma\right)}\approx0.997$；$Z=\dfrac{X-\mu}\sigma\sim N\left(0,1\right)$；记 $\Phi\left(z\right)=P\left(Z<z\right)$，则 ${P\left(X<x\right)}=\Phi\left(\dfrac{x-\mu}\sigma\right)$，$\Phi\left(-z\right)=1-\Phi\left(z\right)$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigNormalSigma}{正态密度曲线关于 $x=\mu$ 对称，三个 $\sigma$ 区间的概率}
+
+\begin{explanation}
+有放回地抽取或独立重复的试验，次数服从二项分布；从有限总体中不放回地抽取，个数服从超几何分布．
+
+二者期望相同时，超几何分布的方差较小．
+
+题设说明总体容量远大于抽取的个数（如“从该市的居民中随机抽取”），或要求“以频率估计概率”时，不放回地抽取也按二项分布计算；总体只有几十个个体时，须按超几何分布计算．
+
+正态分布的区间概率由对称性化为已知区间的概率：
+$$
+{P\left(X<\mu\right)}=0.5,\qquad{P\left(X>\mu+a\right)}={P\left(X<\mu-a\right)} .
+$$
+\end{explanation}
+
+\importance{3}
+% 题源ID：L02-MMS1-E09；类别：原题；精确路径：素材/2025二模/07-2025徐汇二模.pdf；题号：T19；范围：保留原题两问与参考数据，仅统一符号和排版．
+\begin{example}[2025徐汇二模·T19][85mm]
+某公司生产的糖果每包标识“净含量 $500\,\mathrm g$”，但公司承认实际的净含量存在误差．已知每包糖果的实际净含量 $\xi$（单位：$\mathrm g$）服从正态分布 $N\left(500,2.5^2\right)$．
+\begin{parts}
+\item 随机抽取一包该公司生产的糖果，求其净含量误差超过 $5\,\mathrm g$ 的概率（精确到 $0.001$）；
+\item 随机抽取 $3$ 包该公司生产的糖果，记其中净含量小于 $497.5\,\mathrm g$ 的包数为 $X$．求 $X$ 的分布和期望（精确到 $0.001$）．
+\end{parts}
+参考数据：$\Phi\left(1\right)\approx0.8413$，$\Phi\left(2\right)\approx0.9772$，$\Phi\left(3\right)\approx0.9987$，其中 $y=\Phi\left(x\right)$ 为标准正态分布函数．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:dist}（1）（3）}；正态分布的标准化，正态分布的对称性；独立重复试验，二项分布．
+\end{approach}
+
+\begin{solution}
+记 $Z=\dfrac{\xi-500}{2.5}$，由正态分布的标准化，$Z\sim N\left(0,1\right)$．
+
+\figurepair{\FigCandyTails}{（1）误差超过 $5\,\mathrm g$：$\left\lvert Z\right\rvert>2$}{\FigCandyLeft}{（2）$\xi<497.5$：$Z<-1$}
+
+\begin{parts}
+\item 误差超过 $5\,\mathrm g$ 即 $\left\lvert\xi-500\right\rvert>5$，即 $\left\lvert Z\right\rvert>2$．
+
+由标准正态密度曲线的对称性，
+$$
+{P\left(\left\lvert Z\right\rvert>2\right)}=2\left(1-\Phi\left(2\right)\right)\approx2\times0.0228=0.0456\approx0.046 .
+$$
+
+\result{所以净含量误差超过 $5\,\mathrm g$ 的概率约为 $0.046$．}
+\item 每包净含量小于 $497.5\,\mathrm g$ 的概率 $p={P\left(Z<-1\right)}=1-\Phi\left(1\right)\approx0.1587$．
+
+$3$ 包糖果的净含量相互独立，$X\sim B\left(3,p\right)$．
+
+由二项分布的概率公式，
+$$
+X\sim\begin{pmatrix}0&1&2&3\\0.595&0.337&0.064&0.004\end{pmatrix},
+$$
+其中 ${P\left(X=0\right)}=0.8413^3$，${P\left(X=1\right)}=3\times0.1587\times0.8413^2$，${P\left(X=2\right)}=3\times0.1587^2\times0.8413$，${P\left(X=3\right)}=0.1587^3$．\result{由二项分布的期望公式，$E\left[X\right]=3p\approx0.476$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$495$、$505$ 是 $\mu\pm2\sigma$，第（1）问也可由 ${P\left(\left\lvert\xi-\mu\right\rvert<2\sigma\right)}\approx0.954$ 得到 $0.046$．
+\end{remark}
+
+\section{概率中的决策与最值问题}
+
+\begin{conclusion}[方案比较与概率的最值]\label{c20:decide}
+\begin{points}
+\item \term{方案比较}：求出各方案的期望（收益取较大者，成本取较小者），期望相等时比较方差；含参数时作差，因式分解后由参数的范围判定符号；
+\item 整数参数的增减见秋季第十九课结论《数列的单调性与最大（小）项》；安排顺序用交换论证，见秋季第十九课结论《贪心与交换论证》．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+以相邻两项之比判定增减的方法用于二项分布时，$\dfrac{P\left(X=k+1\right)}{P\left(X=k\right)}=\dfrac{\left(n-k\right)p}{\left(k+1\right)\left(1-p\right)}>1\iff k<\left(n+1\right)p-1$．
+
+故 $\left(n+1\right)p$ 不是整数时，${P\left(X=k\right)}$ 在不超过 $\left(n+1\right)p$ 的最大整数 $k$ 处最大；$\left(n+1\right)p$ 为整数时，在 $k=\left(n+1\right)p-1$ 与 $k=\left(n+1\right)p$ 处同为最大．
+
+作比时，相邻两项的组合数之比化为一次分式，不必展开阶乘．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L02-MMS1-E10；类别：规范化整理；精确路径：素材/2025二模/13-2025ğĈĈÖĥŝÄ£.pdf（2025黄浦二模）；题号：T19（2）；范围：删去第（1）问（不放回取球的条件概率与独立性，与例~3 的取球模型重复）；第（2）问的问句“要使参与者获奖的可能性最大、最小，该同学应分别如何放置白球的数量 n？”改述为“求使参与者获奖的概率最大、最小时白球的个数 n”，其余不变．
+\begin{example}[2025黄浦二模·T19（2）][70mm]
+一盒子中有大小与质地均相同的 $20$ 个小球，其中白球 $n$（$3\leq n\leq13$）个，其余为黑球．某同学要策划一个抽奖活动，参与者从盒中一次性随机取 $10$ 个球，若其中恰有 $3$ 个白球，则获奖，否则不获奖．求使参与者获奖的概率最大、最小时白球的个数 $n$．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:dist}（2）}；超几何分布，以相邻两项之比判定 $f\left(n\right)$ 的增减（秋季第十九课），再比较端点．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 获奖的概率 $f\left(n\right)=\frac{\mathrm C_n^3\mathrm C_{20-n}^7}{\mathrm C_{20}^{10}}$ 是整数 $n$（$3\leq n\leq13$）的函数，求它的最大值点与最小值点．
+\xtry 逐个计算 $11$ 个 $f\left(n\right)$，比较大小．
+\xstuck 组合数较大，逐个计算繁琐，也无法说明 $f\left(n\right)$ 的变化规律．
+\xturn $f\left(n\right)$ 是数列，相邻两项的组合数之比化为一次分式，以 $\frac{f\left(n+1\right)}{f\left(n\right)}$ 与 $1$ 的大小判定增减．
+\xpath \map{$\frac{f\left(n+1\right)}{f\left(n\right)}=\frac{\left(n+1\right)\left(13-n\right)}{\left(n-2\right)\left(20-n\right)}>1$\so$10n<53$\so{}$n\leq5$ 时增，$n\geq6$ 时减}
+\xcheck 最大值在 $n=6$ 处取得；先增后减的数列的最小值在端点，比较 $f\left(3\right)$ 与 $f\left(13\right)$，得 $f\left(13\right)$ 较小．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由超几何分布的概率公式，获奖的概率 $f\left(n\right)=\dfrac{\mathrm C_n^3\mathrm C_{20-n}^7}{\mathrm C_{20}^{10}}$，$3\leq n\leq13$．
+
+对 $3\leq n\leq12$，由组合数公式，
+$$
+\frac{f\left(n+1\right)}{f\left(n\right)}=\frac{\mathrm C_{n+1}^3}{\mathrm C_n^3}\cdot\frac{\mathrm C_{19-n}^7}{\mathrm C_{20-n}^7}=\frac{n+1}{n-2}\cdot\frac{13-n}{20-n} .
+$$
+
+$f\left(n+1\right)>f\left(n\right)\iff\left(n+1\right)\left(13-n\right)>\left(n-2\right)\left(20-n\right)\iff10n<53\iff n\leq5$；$n\geq6$ 时 $f\left(n+1\right)<f\left(n\right)$，故 $f\left(3\right)<f\left(4\right)<f\left(5\right)<f\left(6\right)$，$f\left(6\right)>f\left(7\right)>\cdots>f\left(13\right)$．
+
+\centerfigure{\FigHyperBars}{$f\left(n\right)$ 先增后减，在 $n=6$ 处最大}
+
+最大值为 $f\left(6\right)$；最小值为 $f\left(3\right)=\dfrac{\mathrm C_{17}^7}{\mathrm C_{20}^{10}}=\dfrac{19448}{\mathrm C_{20}^{10}}$ 与 $f\left(13\right)=\dfrac{\mathrm C_{13}^3}{\mathrm C_{20}^{10}}=\dfrac{286}{\mathrm C_{20}^{10}}$ 中较小的 $f\left(13\right)$．\result{所以 $n=6$ 时获奖的概率最大，$n=13$ 时获奖的概率最小．}
+\end{solution}
+
+\begin{remark}
+最大值点 $n=6$ 使白球占比 $\dfrac6{20}$ 等于获奖要求的占比 $\dfrac3{10}$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L02-MMS1-E11；类别：规范化整理；精确路径：素材/2024二模/10-2024松江二模.pdf；题号：T19；范围：第（3）问“试确定甲、丙谁先派出”改为“判断甲、丙中应先派出哪一位”，第（2）问删去“则”字，其余不变．
+\begin{example}[2024松江二模·T19][95mm]
+某素质训练营设计了一项闯关比赛．规定：三人组队参赛，每次只派一个人，且每人只派一次；如果一个人闯关失败，再派下一个人重新闯关；三人中只要有人闯关成功即视作比赛胜利，无需继续闯关．现有甲、乙、丙三人组队参赛，他们各自闯关成功的概率分别为 $p_1$、$p_2$、$p_3$，假定 $p_1$、$p_2$、$p_3$ 互不相等，且每人能否闯关成功的事件相互独立．
+\begin{parts}
+\item 计划依次派甲乙丙进行闯关，若 $p_1=\dfrac34$，$p_2=\dfrac23$，$p_3=\dfrac12$，求该小组比赛胜利的概率；
+\item 若依次派甲乙丙进行闯关，写出所需派出的人员数目 $X$ 的分布，并求 $X$ 的期望 $E\left[X\right]$；
+\item 已知 $1>p_1>p_2>p_3$，若乙只能安排在第二个派出，要使派出人员数目的期望较小，判断甲、丙中应先派出哪一位．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（2）（3）}、\mbox{结论~\ref{c20:ex}（1）}；对立事件，独立事件的乘法公式；交换论证（秋季第十九课），期望作差并因式分解．
+\end{approach}
+
+\begin{thinkmap}
+（3）
+\begin{explore}
+\xobs 乙固定在第二位，只比较“甲乙丙”与“丙乙甲”两种顺序下派出人数的期望 $E_1$、$E_2$；第（2）问已给出依次派出时的 $E\left[X\right]$．
+\xtry 按“闯关成功概率较大者先派”的直观，选择先派甲．
+\xstuck 直观判断不是证明；$p_1,p_2,p_3$ 只知大小关系，不能取特殊值，两期望之比也无法定号．
+\xturn 交换甲、丙，相当于在第（2）问的表达式中以 $p_3$ 代换 $p_1$；作差后因式分解．
+\xpath \map{$E_1-E_2=\left(p_1-p_3\right)\left(p_2-2\right)$\so\need{$p_1-p_3>0$\\$p_2-2<0$}\so$E_1<E_2$，先派甲}
+\xcheck $E\left[X\right]$ 中不含第三人的成功概率，比较结果只依赖前两人．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 比赛失败当且仅当三人都失败．\result{由对立事件的概率公式与相互独立事件的概率乘法公式，所求概率为 $1-\dfrac14\times\dfrac13\times\dfrac12=\dfrac{23}{24}$．}
+\item $X$ 的可能取值为 $1,2,3$；前两人都失败时派出丙，无论丙是否成功 $X=3$．
+
+\centerfigure{\FigSendChain}{依次派出的树形图，$X=3$ 与丙的结果无关}
+
+由相互独立事件的概率乘法公式，
+$$
+X\sim\begin{pmatrix}1&2&3\\p_1&\left(1-p_1\right)p_2&\left(1-p_1\right)\left(1-p_2\right)\end{pmatrix},
+$$
+\result{$E\left[X\right]=p_1+2\left(1-p_1\right)p_2+3\left(1-p_1\right)\left(1-p_2\right)=p_1p_2-2p_1-p_2+3$．}
+\item 依次派甲、乙、丙时 $E_1=p_1p_2-2p_1-p_2+3$；依次派丙、乙、甲时，以 $p_3$ 代换 $E\left[X\right]$ 中的 $p_1$ 得 $E_2=p_3p_2-2p_3-p_2+3$．
+
+作差并因式分解，
+$$
+E_1-E_2=p_2\left(p_1-p_3\right)-2\left(p_1-p_3\right)=\left(p_1-p_3\right)\left(p_2-2\right) .
+$$
+\result{由 $p_1>p_3$，$p_2<1<2$，得 $E_1-E_2<0$，所以应先派出甲．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$E\left[X\right]$ 中不含 $p_3$，最后一人的能力不影响派出人数．
+
+交换相邻两人的作差结果表明，闯关成功概率较大者先派出，可使派出人数的期望较小．
+\end{remark}
+
+\importance{2}
+% 题源ID：L02-MMS1-E12；类别：规范化整理；精确路径：素材/2025一模/14-2025浦东一模.pdf；题号：T19（2）；范围：删去第（1）问（总命中率的统计比较）；将游戏规则中的编号①②③改写为分句，补写“各次投篮是否命中相互独立”；“请证明”改为“证明”，“试问”改为“判断”；第（2）问的两小问编为（1）（2）．
+\begin{example}[2025浦东一模·T19（2）][90mm]
+某款游戏由游戏人物小 $a$、小 $b$ 轮流投篮对战，规则如下：小 $a$ 的命中率始终为 $0.4$，小 $b$ 的命中率始终为 $0.3$，各次投篮是否命中相互独立；投篮总次数最多为 $k$（$3\leq k\leq20$，$k\in\Z$）次，且同一个游戏人物不允许连续投篮；若投篮命中，则游戏结束，投中者获得胜利；若直至第 $k$ 次投篮都没有命中，则规定第二次投篮者获胜．每次游戏对战前须设置“第一次投篮人物”和“$k$”的值．
+\begin{parts}
+\item 若小 $a$ 第一次投篮，证明小 $a$ 获胜的概率较大；
+\item 若小 $b$ 第一次投篮，判断谁的获胜概率较大，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c20:event}（2）（3）}；独立事件的乘法公式，等比数列求和，对立事件；由指数函数的单调性确定 $k$ 的范围．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 投篮总次数 $k$ 有 $18$ 个取值；若第 $k$ 次仍未命中，第二次投篮者获胜．先投者在第 $1,3,5,\cdots$ 次投篮．
+\xtry 对给定的 $k$ 列出全部结果，分别计算两人获胜的概率．
+\xstuck $k$ 的每个取值都要单独计算，$k$ 的奇偶还决定最后一次由谁投篮，无法对一切 $k$ 作出判断．
+\xturn 先投者获胜当且仅当他在自己的某次投篮中命中，只与他的投篮次数 $m$ 有关；两人各投一次都不中的概率为 $0.42$，按“在自己的第 $i$ 次投篮时命中”分类，求和为等比数列．
+\xpath （1）$P_a=\frac{20}{29}\left(1-0.42^m\right)$，由 $k\geq3$ 得 $m\geq2$，$P_a>\frac12$．
+
+（2）$P_b=\frac{15}{29}\left(1-0.42^m\right)$，$P_b>\frac12\iff0.42^m<\frac1{30}$．
+\xcheck 由 $0.42^3>\frac1{30}>0.42^4$ 与指数函数的单调性，$m\geq4$，即 $k\geq7$；$P_b$ 不等于 $\frac12$，两人获胜概率的大小以 $k=7$ 为界．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+第一次投篮者在第 $1,3,5,\cdots$ 次投篮，记其投篮次数为 $m$（$k$ 为偶数时 $m=\frac k2$，$k$ 为奇数时 $m=\frac{k+1}2$），他获胜当且仅当在自己的某次投篮中命中．
+
+两人各投一次都不中的概率为 $0.42$，由相互独立事件的概率乘法公式，他在自己的第 $i$ 次投篮时命中而此前都不中的概率为 $p\cdot0.42^{i-1}$，$p$ 为他的命中率．
+\begin{parts}
+\item 小 $a$ 获胜的概率为
+$$
+P_a=\sum_{i=1}^m0.4\times0.42^{i-1}=\frac{0.4\left(1-0.42^m\right)}{0.58}=\frac{20}{29}\left(1-0.42^m\right) .
+$$
+\result{$k\geq3$ 时 $m\geq2$，$P_a\geq\dfrac{20}{29}\left(1-0.42^2\right)=\dfrac{20}{29}\times0.8236>\dfrac12$，小 $b$ 获胜的概率 $1-P_a<\dfrac12<P_a$，所以小 $a$ 获胜的概率较大．}
+\item 小 $b$ 获胜的概率为 $P_b=\sum\limits_{i=1}^m0.3\times0.42^{i-1}=\dfrac{15}{29}\left(1-0.42^m\right)$，其余情形小 $a$ 获胜，且
+$$
+P_b>\frac12\iff1-0.42^m>\frac{29}{30}\iff0.42^m<\frac1{30} .
+$$
+
+$0.42^3=0.074088>\dfrac1{30}$，$0.42^4\approx0.0311<\dfrac1{30}$，由指数函数的单调性，$0.42^m<\dfrac1{30}\iff m\geq4\iff k\geq7$，且 $P_b\neq\dfrac12$．
+
+\centerfigure{\FigShootPlot}{小 $b$ 先投时小 $b$ 获胜的概率，$k\geq7$ 时超过 $\frac12$}
+
+\result{所以 $3\leq k\leq6$ 时小 $a$ 获胜的概率较大，$7\leq k\leq20$ 时小 $b$ 获胜的概率较大．}
+\end{parts}
+\end{solution}

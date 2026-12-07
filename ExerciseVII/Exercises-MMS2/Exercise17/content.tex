@@ -1,0 +1,271 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业第17节：新定义——集合、运算与函数；对应寒假讲义第九课（MMS2）板块一、二．题源记录见本目录 SOURCES.md．
+\unit{17}
+\label{m2:ex:17}
+
+对应寒假讲义第九课的前两个板块：新定义集合与运算、新定义函数．阅读新定义时，先写出被定义的对象、范围与量词次序，再用简单的例子检验理解；定义中对任意对象成立的条件化为恒成立问题，对某个对象成立的条件化为有解问题，两者都可进一步化为值域或最值．判断对象不满足定义时，指出一条不成立的条件并给出反例．
+
+% 题源ID：EVII-M2-17-P01；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/02-2024嘉定二模.pdf（题面第1页，参考答案第5页）；题号：T12；范围：补写 n≥8，使第 211 个子集存在；其余不变，答案与参考答案 {0,1,4,6,7} 一致．
+\difficulty{1}
+\begin{exercise}[2024嘉定二模·T12]
+设正整数 $n\geq8$．若规定集合 $E=\left\{0,1,2,\ldots,n\right\}$ 的子集 $\left\{a_1,a_2,\ldots,a_m\right\}$ 为 $E$ 的第 $k$ 个子集，其中 $k=2^{a_1}+2^{a_2}+\cdots+2^{a_m}$，则 $E$ 的第 $211$ 个子集是 \blank[7em]{$\left\{0,1,4,6,7\right\}$}．
+\end{exercise}
+\begin{solution}
+$211=128+64+16+2+1=2^7+2^6+2^4+2^1+2^0$．每个正整数写成不同的 $2$ 的非负整数次幂之和的方式唯一（二进制表示），故 $E$ 的第 $211$ 个子集是 $\left\{0,1,4,6,7\right\}$．
+\end{solution}
+\begin{remark}
+这一规定建立了 $E$ 的子集与 $0,1,\ldots,2^{n+1}-1$ 之间的一一对应，空集对应 $0$；第 $k$ 个子集存在且唯一的依据是二进制表示的唯一性．
+\end{remark}
+
+% 题源ID：EVII-M2-17-P02；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/15-2024杨浦二模.pdf（题面第2页）；题号：T16；范围：两个结论保留原卷编号①②；向量记号统一；其余不变．原卷参考答案未能读出，答案 C 经独立验算．
+\difficulty{2}
+\begin{exercise}[2024杨浦二模·T16]
+平面上的向量 $\overrightarrow a$、$\overrightarrow b$ 满足 $\left\lvert\overrightarrow a\right\rvert=3$，$\left\lvert\overrightarrow b\right\rvert=4$，$\overrightarrow a\perp\overrightarrow b$．定义该平面上的向量集合 $A=\left\{\overrightarrow x\mid\left\lvert\overrightarrow x+\overrightarrow a\right\rvert<\left\lvert\overrightarrow x+\overrightarrow b\right\rvert,\ \overrightarrow x\cdot\overrightarrow a>\overrightarrow x\cdot\overrightarrow b\right\}$．给出如下两个结论：
+\begin{statements}
+  \item 对任意 $\overrightarrow c\in A$，存在该平面的向量 $\overrightarrow d\in A$，满足 $\left\lvert\overrightarrow c-\overrightarrow d\right\rvert=0.5$；
+  \item 对任意 $\overrightarrow c\in A$，存在该平面的向量 $\overrightarrow d\notin A$，满足 $\left\lvert\overrightarrow c-\overrightarrow d\right\rvert=0.5$．
+\end{statements}
+则下面判断正确的为\choice{$\mathrm C$}
+\begin{choices}(2)
+  \task ①正确，②错误
+  \task ①错误，②正确
+  \task ①正确，②正确
+  \task ①错误，②错误
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm C$．记 $\overrightarrow e=\overrightarrow a-\overrightarrow b$，则 $\left\lvert\overrightarrow e\right\rvert=5$．由 $\left\lvert\overrightarrow x+\overrightarrow a\right\rvert^2<\left\lvert\overrightarrow x+\overrightarrow b\right\rvert^2$，得 $2\overrightarrow x\cdot\overrightarrow a+9<2\overrightarrow x\cdot\overrightarrow b+16$，即 $\overrightarrow x\cdot\overrightarrow e<\dfrac72$；又 $\overrightarrow x\cdot\overrightarrow e>0$．故 $A=\left\{\overrightarrow x\mathrel{}\middle|\mathrel{}0<\overrightarrow x\cdot\overrightarrow e<\dfrac72\right\}$．
+
+记 $\overrightarrow x$ 在 $\overrightarrow e$ 方向上的数量投影为 $p\left(\overrightarrow x\right)=\dfrac{\overrightarrow x\cdot\overrightarrow e}5$，则 $\overrightarrow x\in A$ 当且仅当 $0<p\left(\overrightarrow x\right)<0.7$：起点在原点时，终点组成宽为 $0.7$ 的带形区域．
+
+逐条判断：
+\begin{statements}
+  \item 取与 $\overrightarrow e$ 垂直的单位向量 $\overrightarrow u$，$\overrightarrow d=\overrightarrow c+0.5\overrightarrow u$，则 $p\left(\overrightarrow d\right)=p\left(\overrightarrow c\right)$，$\overrightarrow d\in A$，$\left\lvert\overrightarrow c-\overrightarrow d\right\rvert=0.5$，结论正确；
+  \item 设 $p\left(\overrightarrow c\right)=s\in\left(0,0.7\right)$．$s\leq0.35$ 时取 $\overrightarrow d=\overrightarrow c-0.1\overrightarrow e$，$p\left(\overrightarrow d\right)=s-0.5<0$；$s>0.35$ 时取 $\overrightarrow d=\overrightarrow c+0.1\overrightarrow e$，$p\left(\overrightarrow d\right)=s+0.5>0.7$．两种情形都有 $\overrightarrow d\notin A$ 且 $\left\lvert\overrightarrow c-\overrightarrow d\right\rvert=0.5$，结论正确．
+\end{statements}
+$\mathrm A$、$\mathrm B$、$\mathrm D$ 都否定了①或②中的一个，均错误．
+\end{solution}
+\begin{remark}
+用数量积将集合的两个条件化为同一个投影的范围，集合的几何意义是带形区域；带宽 $0.7<2\times0.5$，故带内任一点向较近的一侧移动 $0.5$ 都会离开带形．
+\end{remark}
+
+% 题源ID：EVII-M2-17-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/16-2025长宁二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T1；范围：仅统一符号和排版．教学功能：区间交集的端点与开闭．
+\difficulty{1}
+\begin{exercise}[2025长宁二模·T1]
+已知集合 $A=\left(-2,1\right)$，$B=\left(0,3\right]$，则 $A\cap B=$\blank[4em]{$\left(0,1\right)$}．
+\end{exercise}
+\begin{solution}
+两个区间的公共部分满足 $x>0$ 且 $x<1$，两端点都不取，故 $A\cap B=\left(0,1\right)$．
+\end{solution}
+
+% 题源ID：EVII-M2-17-P08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/05-2025虹口一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T5；范围：仅统一符号和排版．教学功能：对数函数族中与参数无关的定点．
+\difficulty{1}
+\begin{exercise}[2025虹口一模·T5]
+设 $a>0$ 且 $a\neq1$，则函数 $y=2+\log_a x$ 的图像恒过的定点坐标为\blank[4em]{$\left(1,2\right)$}．
+\end{exercise}
+\begin{solution}
+对任意允许的 $a$，$\log_a1=0$，故图像都经过 $\left(1,2\right)$．\par 反之，若 $\left(x_0,y_0\right)$ 为共同点，分别取 $a=2$ 与 $a=\dfrac12$，得 $\log_2x_0=-\log_2x_0$，故 $x_0=1$，$y_0=2$．
+\end{solution}
+
+% 题源ID：EVII-M2-17-P09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/05-2025闵行二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T2；范围：保留原题，仅统一符号和排版．教学功能：把绝对值条件改写为区间，确定两个端点的开闭．
+\difficulty{1}
+\begin{exercise}[2025闵行二模·T2]
+已知 $x\in\R$，则不等式 $\left\lvert x-2\right\rvert\leq5$ 的解集为\blank[5em]{$\left[-3,7\right]$}．
+\end{exercise}
+\begin{solution}
+由 $\left\lvert x-2\right\rvert\leq5$，得 $-5\leq x-2\leq5$，即 $-3\leq x\leq7$．两端点均满足原不等式，故解集为 $\left[-3,7\right]$．
+\end{solution}
+
+% 题源ID：EVII-M2-17-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/05-2025虹口一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T8；范围：保留原题，仅统一符号和排版．教学功能：按定义区间消去式中的 f(-x)，再合并解集．
+\difficulty{1}
+\begin{exercise}[2025虹口一模·T8]
+已知 $f\left(x\right)=\begin{cases}x^2-x,&x\geq0,\\f\left(-x\right),&x<0,\end{cases}$ 则 $f\left(x\right)\leq6$ 的解集是\blank[5em]{$\left[-3,3\right]$}．
+\end{exercise}
+\begin{solution}
+按 $x$ 的符号分类：
+\begin{branches}
+  \item[$x\geq0$ 时：] $x^2-x\leq6$ 等价于 $\left(x-3\right)\left(x+2\right)\leq0$，结合 $x\geq0$ 得 $0\leq x\leq3$；
+  \item[$x<0$ 时：] $-x>0$，由定义得 $f\left(x\right)=f\left(-x\right)=x^2+x$，故 $x^2+x\leq6$ 等价于 $\left(x+3\right)\left(x-2\right)\leq0$，结合 $x<0$ 得 $-3\leq x<0$．
+\end{branches}
+两部分取并集，解集为 $\left[-3,3\right]$．
+\end{solution}
+
+% 题源ID：EVII-M2-17-P11；类别：原题；精确路径：2027Winter/references/2026北京.pdf（题面物理第1页；本地固定副本共4页，未附参考答案）；题号：T1；范围：保留原题，仅统一符号和排版．教学功能：按元素属于至少一个集合的定义求并集．
+\difficulty{1}
+\begin{exercise}[2026北京·T1]
+已知集合 $M=\left\{x\mid-1<x<3\right\}$，$N=\left\{x\mid x\geq2\right\}$，则 $M\cup N=$\choice{$\mathrm A$}
+\begin{choices}(4)
+  \task $\left\{x\mid x>-1\right\}$
+  \task $\left\{x\mid x<3\right\}$
+  \task $\left\{x\mid x\geq2\right\}$
+  \task $\left\{x\mid2\leq x<3\right\}$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm A$．$M=\left(-1,3\right)$，$N=\left[2,+\infty\right)$，两区间在 $\left[2,3\right)$ 内重叠，故 $M\cup N=\left(-1,+\infty\right)$．\par $-2$ 属于选项 $\mathrm B$ 的集合而不属于并集；$0$ 属于并集而不属于选项 $\mathrm C$、$\mathrm D$ 的集合，故其余三个选项均不符．
+\end{solution}
+
+% 题源ID：EVII-M2-17-P03；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/153-2023黄浦一模.pdf（题面第4页）；题号：T21（1）（2）；范围：取原第（1）（2）问，删去第（3）问；“试求”改为“求”；其余不变．原卷参考答案未能读出，答案经独立验算．
+\difficulty{2}
+\begin{exercise}[2023黄浦一模·T21]
+已知集合 $A$ 和定义域为 $\R$ 的函数 $y=f\left(x\right)$，若对任意 $t\in A$，$x\in\R$，都有 $f\left(x+t\right)-f\left(x\right)\in A$，则称 $f\left(x\right)$ 是关于 $A$ 的同变函数．
+
+\begin{parts}
+  \item
+  当 $A=\left(0,+\infty\right)$ 与 $A=\left(0,1\right)$ 时，分别判断 $f\left(x\right)=2^x$ 是否为关于 $A$ 的同变函数，并说明理由；
+  \answerspace{8}
+
+  \item
+  若 $f\left(x\right)$ 是关于 $\left\{2\right\}$ 的同变函数，且当 $x\in\left[0,2\right)$ 时，$f\left(x\right)=\sqrt{2x}$，求 $f\left(x\right)$ 在 $\left[2k,2k+2\right)$（$k\in\Z$）上的表达式，并比较 $f\left(x\right)$ 与 $x+\dfrac12$ 的大小．
+  \answerspace{11}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 对任意 $t>0$，$x\in\R$，$f\left(x+t\right)-f\left(x\right)=2^x\left(2^t-1\right)>0$，故 $f\left(x\right)=2^x$ 是关于 $\left(0,+\infty\right)$ 的同变函数．
+
+  取 $t=\dfrac12\in\left(0,1\right)$，$x=3$，则 $f\left(x+t\right)-f\left(x\right)=8\left(\sqrt2-1\right)>1$，不属于 $\left(0,1\right)$，故 $f\left(x\right)=2^x$ 不是关于 $\left(0,1\right)$ 的同变函数．
+  \item 由定义，对任意 $x\in\R$，$f\left(x+2\right)-f\left(x\right)=2$．由数学归纳法，对任意 $k\in\Z$ 与 $u\in\left[0,2\right)$，$f\left(u+2k\right)=f\left(u\right)+2k$．
+
+  $x\in\left[2k,2k+2\right)$ 时，$x-2k\in\left[0,2\right)$，故 $f\left(x\right)=\sqrt{2\left(x-2k\right)}+2k$（$k\in\Z$）．
+
+  设 $u=x-2k\in\left[0,2\right)$，则 $f\left(x\right)-\left(x+\dfrac12\right)=\sqrt{2u}-u-\dfrac12=-\left(\sqrt u-\dfrac{\sqrt2}2\right)^2\leq0$．
+
+  因此 $f\left(x\right)\leq x+\dfrac12$，当且仅当 $x=2k+\dfrac12$（$k\in\Z$）时等号成立．
+\end{parts}
+\end{solution}
+\begin{remark}
+对任意 $t\in A$ 提出要求的定义，判断为真须对全部 $t$、$x$ 证明，判断为假只需一组 $t$、$x$；$A=\left\{2\right\}$ 时定义化为 $f\left(x+2\right)=f\left(x\right)+2$，由一个周期区间上的表达式得到全体实数上的表达式．
+\end{remark}
+
+% 题源ID：EVII-M2-17-P04；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/06-2025嘉定一模.pdf（题面第4页）；题号：T21；范围：第（2）问“若存在，求出相应的 A 值点；若不存在，说明理由”保留；第（3）问“求函数 f(x) 的 A 值，并指出相应的 A 值点”保留；仅统一符号和排版．原卷参考答案未能读出，答案经独立验算．
+\difficulty{2}
+\begin{exercise}[2025嘉定一模·T21]
+设 $A$ 为非空集合，函数 $y=f\left(x\right)$ 的定义域为 $D$．若存在 $x_0\in D$，使得对任意的 $x\in D$，均有 $f\left(x\right)-f\left(x_0\right)\in A$，则称 $f\left(x_0\right)$ 为函数 $y=f\left(x\right)$ 的一个 $A$ 值，$x_0$ 为相应的 $A$ 值点．
+
+\begin{parts}
+  \item
+  若 $A=\left[-2,0\right]$，$f\left(x\right)=\sin x$，证明：$x_0=2k\pi+\dfrac\pi2$（$k\in\Z$）是函数 $y=f\left(x\right)$ 的一个 $A$ 值点，并写出相应的 $A$ 值；
+  \answerspace{5}
+
+  \item
+  若 $A=\left[0,+\infty\right)$，$f\left(x\right)=-x$，$g\left(x\right)=x^2+x+1$，分别判断函数 $y=f\left(x\right)$、$y=g\left(x\right)$ 是否存在 $A$ 值；若存在，求出相应的 $A$ 值点；若不存在，说明理由；
+  \answerspace{7}
+
+  \item
+  若 $A=\left(-\infty,0\right]$，且函数 $f\left(x\right)=\ln x+ax^2$（$a\in\R$）存在 $A$ 值，求函数 $y=f\left(x\right)$ 的 $A$ 值，并指出相应的 $A$ 值点．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $f\left(x_0\right)=\sin\left(2k\pi+\dfrac\pi2\right)=1$．对任意 $x\in\R$，$f\left(x\right)-f\left(x_0\right)=\sin x-1\in\left[-2,0\right]$，故 $x_0$ 是 $A$ 值点，相应的 $A$ 值为 $1$．
+  \item $A=\left[0,+\infty\right)$ 时，$f\left(x_0\right)$ 是 $A$ 值当且仅当 $f\left(x_0\right)$ 是 $f$ 的最小值．
+
+  $f\left(x\right)=-x$ 在 $\R$ 上严格减，没有最小值：对任意 $x_0$，取 $x=x_0+1$，$f\left(x\right)-f\left(x_0\right)=-1\notin A$．故 $y=f\left(x\right)$ 不存在 $A$ 值．
+
+  $g\left(x\right)=\left(x+\dfrac12\right)^2+\dfrac34$，$g\left(x\right)-g\left(-\dfrac12\right)=\left(x+\dfrac12\right)^2\geq0$，故 $y=g\left(x\right)$ 存在 $A$ 值 $\dfrac34$，相应的 $A$ 值点为 $-\dfrac12$；其余 $x_0$ 满足 $g\left(-\dfrac12\right)-g\left(x_0\right)<0$，都不是 $A$ 值点．
+  \item $A=\left(-\infty,0\right]$ 时，$f\left(x_0\right)$ 是 $A$ 值当且仅当 $f\left(x_0\right)$ 是 $f$ 的最大值．定义域为 $\left(0,+\infty\right)$，$f'\left(x\right)=\dfrac1x+2ax=\dfrac{2ax^2+1}x$．
+  \begin{branches}
+    \item[$a\geq0$ 时：] $f'\left(x\right)>0$，$f$ 严格增，没有最大值，不存在 $A$ 值；
+    \item[$a<0$ 时：] 令 $f'\left(x\right)=0$，得 $x_0=\dfrac1{\sqrt{-2a}}$．$0<x<x_0$ 时 $f'\left(x\right)>0$，$x>x_0$ 时 $f'\left(x\right)<0$，$f\left(x_0\right)$ 是最大值，且最大值点唯一．
+  \end{branches}
+  因此 $a<0$，$A$ 值为 $f\left(x_0\right)=-\dfrac12\ln\left(-2a\right)-\dfrac12$，相应的 $A$ 值点为 $\dfrac1{\sqrt{-2a}}$．
+\end{parts}
+\end{solution}
+\begin{remark}
+先存在 $x_0$、再对任意 $x$ 的定义，$A=\left[0,+\infty\right)$ 与 $A=\left(-\infty,0\right]$ 时分别化为最小值与最大值的存在；量词次序不能交换．
+\end{remark}
+
+% 题源ID：EVII-M2-17-P05；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/169-2024静安一模.pdf（题面第3—4页）；题号：T21；范围：“我们就称”改为“则称”；第（3）问“请说明理由”改为“说明理由”；其余不变．原卷参考答案未能读出，答案经独立验算．
+\difficulty{2}
+\begin{exercise}[2024静安一模·T21]
+如果函数 $y=f\left(x\right)$ 满足以下两个条件，则称 $y=f\left(x\right)$ 为 $L$ 型函数：
+
+\begin{points}
+  \item
+  对任意的 $x\in\left(0,1\right)$，总有 $f\left(x\right)>0$；
+  \item
+  当 $x_1>0$，$x_2>0$，$x_1+x_2<1$ 时，总有 $f\left(x_1+x_2\right)<f\left(x_1\right)+f\left(x_2\right)$ 成立．
+\end{points}
+
+\begin{parts}
+  \item
+  记 $g\left(x\right)=x^2+\dfrac12$，证明：$y=g\left(x\right)$ 为 $L$ 型函数；
+  \answerspace{6}
+
+  \item
+  设 $b\in\R$，记 $p\left(x\right)=\ln\left(x+b\right)$，若 $y=p\left(x\right)$ 是 $L$ 型函数，求 $b$ 的取值范围；
+  \answerspace{8}
+
+  \item
+  是否存在 $L$ 型函数 $y=r\left(x\right)$ 满足：对于任意的 $m\in\left(0,4\right)$，都存在 $x_0\in\left(0,1\right)$，使得等式 $r\left(x_0\right)=m$ 成立？说明理由．
+  \answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 逐条验证定义中的条件：
+  \begin{points}
+    \item $x\in\left(0,1\right)$ 时 $g\left(x\right)=x^2+\dfrac12>0$，条件（1）成立；
+    \item 设 $x_1>0$，$x_2>0$，$x_1+x_2<1$，则 $g\left(x_1+x_2\right)-g\left(x_1\right)-g\left(x_2\right)=2x_1x_2-\dfrac12\leq\dfrac{\left(x_1+x_2\right)^2}2-\dfrac12<0$，条件（2）成立．
+  \end{points}
+  因此 $y=g\left(x\right)$ 为 $L$ 型函数．
+  \item 逐条化简定义中的条件：
+  \begin{points}
+    \item 对任意 $x\in\left(0,1\right)$，$\ln\left(x+b\right)>0$，即 $x+b>1$ 恒成立，当且仅当 $b\geq1$（$b<1$ 时取 $x\in\left(0,\min\left\{1,1-b\right\}\right)$，则 $x+b<1$）．此时 $p\left(x\right)$ 在 $\left(0,1\right)$ 上有定义；
+    \item $\ln\left(x_1+x_2+b\right)<\ln\left(x_1+b\right)+\ln\left(x_2+b\right)\Longleftrightarrow x_1+x_2+b<\left(x_1+b\right)\left(x_2+b\right)\Longleftrightarrow x_1x_2+\left(b-1\right)\left(x_1+x_2\right)+b\left(b-1\right)>0$．$b\geq1$ 时左边不小于 $x_1x_2>0$，条件（2）成立．
+  \end{points}
+  因此 $b$ 的取值范围是 $\left[1,+\infty\right)$．
+  \item 存在．取 $r\left(x\right)=4\sqrt x$．$x\in\left(0,1\right)$ 时 $r\left(x\right)>0$；$x_1>0$，$x_2>0$ 时 $\left(\sqrt{x_1}+\sqrt{x_2}\right)^2=x_1+x_2+2\sqrt{x_1x_2}>x_1+x_2$，故 $r\left(x_1+x_2\right)<r\left(x_1\right)+r\left(x_2\right)$，$r$ 是 $L$ 型函数．
+
+  对任意 $m\in\left(0,4\right)$，取 $x_0=\dfrac{m^2}{16}\in\left(0,1\right)$，则 $r\left(x_0\right)=m$．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（2）问中，条件（1）对 $b=1$ 仍成立，端点须单独检验；（3）判断存在，给出一个满足全部条件的具体函数并逐条验证．
+\end{remark}
+
+% 题源ID：EVII-M2-17-P06；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/12-2024金山二模.pdf（题面第4页）；题号：T21；范围：名称中的引号删去，记作 S 函数；第（1）问补写两函数的定义域均为 (0,+∞)（定义要求定义域相同）；其余不变．原卷参考答案未能读出，答案经独立验算．
+\difficulty{3}
+\begin{exercise}[2024金山二模·T21]
+已知函数 $y=f\left(x\right)$ 与 $y=g\left(x\right)$ 有相同的定义域 $D$．若存在常数 $a$（$a\in\R$），使得对于任意的 $x_1\in D$，都存在 $x_2\in D$，满足 $f\left(x_1\right)+g\left(x_2\right)=a$，则称函数 $y=g\left(x\right)$ 是函数 $y=f\left(x\right)$ 关于 $a$ 的 $S$ 函数．
+
+\begin{parts}
+  \item
+  若 $f\left(x\right)=\ln x$，$g\left(x\right)=\mathrm e^x$，定义域均为 $\left(0,+\infty\right)$，判断函数 $y=g\left(x\right)$ 是否是 $y=f\left(x\right)$ 关于 $0$ 的 $S$ 函数，并说明理由；
+  \answerspace{4}
+
+  \item
+  若函数 $y=f\left(x\right)$ 与 $y=g\left(x\right)$ 均存在最大值与最小值，且函数 $y=g\left(x\right)$ 是 $y=f\left(x\right)$ 关于 $a$ 的 $S$ 函数，$y=f\left(x\right)$ 又是 $y=g\left(x\right)$ 关于 $a$ 的 $S$ 函数，证明：$f\left(x\right)$ 的最小值与 $g\left(x\right)$ 的最大值之和等于 $a$；
+  \answerspace{7}
+
+  \item
+  已知 $f\left(x\right)=\left\lvert x-1\right\rvert$，$g\left(x\right)=\sqrt x$，其定义域均为 $\left[0,t\right]$．给定正实数 $t$，若存在唯一的 $a$，使得 $y=g\left(x\right)$ 是 $y=f\left(x\right)$ 关于 $a$ 的 $S$ 函数，求 $t$ 的所有可能值．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 不是．若是，取 $x_1=1$，则存在 $x_2>0$，使 $\ln1+\mathrm e^{x_2}=0$，即 $\mathrm e^{x_2}=0$，不可能．
+  \item 设 $f$ 的最小值、最大值分别为 $m_1$、$M_1$，$g$ 的最小值、最大值分别为 $m_2$、$M_2$．
+
+  取 $x_1$ 使 $f\left(x_1\right)=m_1$，由 $g$ 是 $f$ 关于 $a$ 的 $S$ 函数，存在 $x_2$ 使 $g\left(x_2\right)=a-m_1$，故 $a-m_1\leq M_2$，即 $a\leq m_1+M_2$．
+
+  取 $x_1$ 使 $g\left(x_1\right)=M_2$，由 $f$ 是 $g$ 关于 $a$ 的 $S$ 函数，存在 $x_2$ 使 $f\left(x_2\right)=a-M_2$，故 $a-M_2\geq m_1$，即 $a\geq m_1+M_2$．
+
+  因此 $m_1+M_2=a$．
+  \item $g\left(x\right)=\sqrt x$ 在 $\left[0,t\right]$ 上的值域为 $\left[0,\sqrt t\right]$；$f\left(x\right)$ 在 $\left[0,t\right]$ 上连续，值域为闭区间 $\left[m,M\right]$．$g$ 是 $f$ 关于 $a$ 的 $S$ 函数，当且仅当对任意 $y\in\left[m,M\right]$，$a-y\in\left[0,\sqrt t\right]$，即 $M\leq a\leq m+\sqrt t$．这样的 $a$ 唯一，当且仅当 $M=m+\sqrt t$．
+  \begin{branches}
+    \item[$0<t\leq1$ 时：] $f$ 在 $\left[0,t\right]$ 上严格减，$M=1$，$m=1-t$，由 $1=1-t+\sqrt t$，得 $t=1$；
+    \item[$1<t\leq2$ 时：] $M=1$，$m=0$，由 $1=\sqrt t$，得 $t=1$，不在 $\left(1,2\right]$ 内；
+    \item[$t>2$ 时：] $M=t-1$，$m=0$，由 $t-1=\sqrt t$，得 $\sqrt t=\dfrac{1+\sqrt5}2$，$t=\dfrac{3+\sqrt5}2>2$，符合．
+  \end{branches}
+  因此 $t$ 的所有可能值为 $1$ 与 $\dfrac{3+\sqrt5}2$．
+\end{parts}
+\end{solution}
+\begin{remark}
+对任意 $x_1$ 都存在 $x_2$ 的等式条件化为值域的包含关系：$\left\{a-f\left(x_1\right)\right\}\subseteq g$ 的值域．（3）再化为区间端点的不等式，唯一性对应两端点相等．
+\end{remark}
+
+\answertable

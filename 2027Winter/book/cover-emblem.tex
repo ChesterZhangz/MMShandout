@@ -1,0 +1,43 @@
+% Winter emblem (replaces the fall ellipse; same position and scale).
+% A Galton board: eight rows of pegs, one ball's path (R L R R L R L R) in
+% brass, and the nine bins below with heights C(8,k)/2^8, the binomial
+% distribution B(8,1/2); the curve is the normal density with the same mean 4
+% and variance 2, drawn on the same scale.  Counting, probability and
+% statistics in one figure: the paths to bin k are counted by C(8,k).
+% Bins and pegs are 8 mm apart; the tallest bar (k = 4) is 36 mm.
+\renewcommand{\coveremblem}{%
+  \begin{scope}[shift={(152,80)}]
+    % Baseline and the vertical axis of symmetry.
+    \draw[mmsMain,opacity=.22,line width=.46pt] (-42,0)--(42,0) (0,-4)--(0,96);
+    % Bars of B(8,1/2); the ball's bin k = 5 is brass.
+    \foreach \k/\c in {0/1,1/8,2/28,3/56,4/70,5/56,6/28,7/8,8/1}{
+      \pgfmathsetmacro\EVx{8*(\k-4)}%
+      \pgfmathsetmacro\EVh{36*\c/70}%
+      \ifnum\k=5
+        \fill[mmsAccent,opacity=.32] (\EVx-2.8,0) rectangle (\EVx+2.8,\EVh);
+        \draw[mmsAccent,line width=.6pt] (\EVx-2.8,0) rectangle (\EVx+2.8,\EVh);
+      \else
+        \fill[mmsMain,opacity=.1] (\EVx-2.8,0) rectangle (\EVx+2.8,\EVh);
+        \draw[mmsMain,opacity=.55,line width=.5pt] (\EVx-2.8,0) rectangle (\EVx+2.8,\EVh);
+      \fi
+    }
+    % Normal density with mean 4 and variance 2, scaled like the bars:
+    % height 36*(256/70)*exp(-u^2/4)/sqrt(4 pi), u in bin units.
+    \draw[mmsMain,line width=1.05pt,variable=\u,samples=90,domain=-4.9:4.9,smooth]
+      plot ({8*\u},{36*256/70*exp(-\u*\u/4)/sqrt(4*pi)});
+    % Pegs: row r (r = 0..7) at height 90-6.4r, peg j at 8(j-r/2).
+    \foreach \r in {0,...,7}{
+      \foreach \j in {0,...,\r}{
+        \fill[mmsMain,opacity=.55] ({8*(\j-\r/2)},{90-6.4*\r}) circle[radius=.85];
+      }
+    }
+    % The ball's path: R L R R L R L, then R into bin 5.
+    \draw[mmsAccent,line width=.8pt]
+      (0,96)--(0,90)--(4,83.6)--(0,77.2)--(4,70.8)--(8,64.4)--(4,58)--(8,51.6)--(4,45.2)--(8,38.8)--(8,36*56/70+1.4);
+    \foreach \p in {(0,90),(4,83.6),(0,77.2),(4,70.8),(8,64.4),(4,58),(8,51.6),(4,45.2)}{
+      \draw[mmsMain,line width=.62pt,fill=mmsPaper] \p circle[radius=1.5];
+    }
+    \draw[mmsAccent,opacity=.5,line width=.55pt] (0,96) circle[radius=4.6];
+    \fill[mmsAccent] (0,96) circle[radius=1.6];
+  \end{scope}
+}

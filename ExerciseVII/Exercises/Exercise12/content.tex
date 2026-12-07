@@ -1,0 +1,266 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 12：连续与零点存在定理（对应 2027Winter 第六课）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{12}
+\label{ex:12}
+
+确定方程的根所在的区间与根的个数，要将至少一个与至多一个分开证明，内容对应寒假讲义第六课：
+\begin{points}
+  \item 函数在闭区间上连续且两端的函数值异号时，由零点存在定理，区间内至少有一个根；
+  \item 函数严格单调时，至多有一个根．
+\end{points}
+例1示范这一方法及根的比较，例2示范换元后的计数与根的个数的奇偶；下面给出连续的精确定义与连续函数的运算，
+
+\begin{definition}[连续]\label{def:ev12:continuity}%
+  设函数 $f$ 在含至少两个数的区间 $I$ 上有定义，$x_0\in I$．若对任意 $\varepsilon>0$，存在 $\delta>0$，使对任意 $x\in I$，$\left\lvert x-x_0\right\rvert<\delta$ 时都有 $\left\lvert f\left(x\right)-f\left(x_0\right)\right\rvert<\varepsilon$，则称 $f$ 在 $x_0$ 处连续；$f$ 在 $I$ 上每一点都连续时，称 $f$ 在 $I$ 上连续，也称 $f$ 为 $I$ 上的连续函数．这是定义~\ref{def:foundation:continuity}的精确表述．
+\end{definition}
+
+\begin{theorem}[绝对值的乘法与三角不等式]\label{thm:ev12:triangle}%
+  对任意 $a,b\in\R$，$\left\lvert ab\right\rvert=\left\lvert a\right\rvert\left\lvert b\right\rvert$，且 $\left\lvert a+b\right\rvert\leq\left\lvert a\right\rvert+\left\lvert b\right\rvert$．
+\end{theorem}
+
+\begin{theorem}[连续函数的运算]\label{thm:ev12:operations}%
+  设函数 $f,g$ 在含至少两个数的区间 $I$ 上有定义，$h$ 为实数，则
+  \begin{points}
+    \item 常值函数与函数 $y=x$ 在任一含至少两个数的区间上连续；
+    \item 若 $f,g$ 在 $x_0\in I$ 处连续，则 $f+g$、$f-g$、$fg$ 在 $x_0$ 处连续；
+    \item 若 $f,g$ 在 $I$ 上连续，则 $f+g$、$f-g$、$fg$ 在 $I$ 上连续；
+    \item 若 $f$ 在 $I$ 上连续，则 $f$ 在 $I$ 的任一含至少两个数的子区间上连续，函数 $F\left(x\right)=f\left(x+h\right)$ 在区间 $\left\{x\in\R\mid x+h\in I\right\}$ 上连续；
+    \item 多项式函数在任一含至少两个数的区间上连续．
+  \end{points}
+\end{theorem}
+
+% 题源ID：EVII-12-E01；类别：原创；数学来源：经典问题；精确路径：Exercises/Exercise12/content.tex；题号：例1；范围：严格单调给出至多一个根、端点异号给出至少一个根，再取中间点缩小根所在的区间；把一个根代入另一个函数判断符号，比较两个方程的根；第五轮改为由定理 thm:ev12:operations（已移至例1之前）得到连续，零点存在定理作为教材结论引用；教学功能：零点的定位、计数与比较，支撑第1、2题．
+\begin{example}[][0pt][{\begin{minipage}[t]{5.0cm}\EVFigXIIExRoots\end{minipage}}]
+%
+设整数 $n\geq2$，$f_n\left(x\right)=x^n+x-1$．证明：$f_n$ 在 $\left(0,+\infty\right)$ 内恰有一个零点 $x_n$，且 $\dfrac12<x_n<1$；并证明 $x_n<x_{n+1}$．
+\end{example}
+\begin{analysis}
+恰有一个零点包含至少一个与至多一个两部分：两端异号只给出至少一个，严格单调给出至多一个，缺一不可．
+
+$x_n$ 没有公式．比较 $x_n$ 与 $x_{n+1}$ 时，将 $x_n$ 代入 $f_{n+1}$：由 $x_n^n=1-x_n$ 可以确定 $f_{n+1}\left(x_n\right)$ 的符号，再由 $f_{n+1}$ 的单调性得出大小．
+\end{analysis}
+\begin{proof}
+若 $0<u<v$，则 $v^n-u^n=\left(v-u\right)\left(v^{n-1}+v^{n-2}u+\cdots+u^{n-1}\right)>0$，故 $f_n$ 在 $\left(0,+\infty\right)$ 上为严格增函数，至多有一个零点．
+
+由定理~\ref{thm:ev12:operations}，$f_n$ 在 $\left[\dfrac12,1\right]$ 上连续；$f_n\left(\dfrac12\right)=\dfrac1{2^n}-\dfrac12<0$，$f_n\left(1\right)=1>0$．由教材中的零点存在定理，$f_n$ 在 $\left(\dfrac12,1\right)$ 内有零点．所以 $f_n$ 在 $\left(0,+\infty\right)$ 内恰有一个零点 $x_n$，且 $\dfrac12<x_n<1$．
+
+由 $x_n^n=1-x_n$，得
+$$
+  f_{n+1}\left(x_n\right)=x_n\cdot x_n^n+x_n-1=x_n^n\left(x_n-1\right)<0=f_{n+1}\left(x_{n+1}\right) .
+$$
+由 $f_{n+1}$ 严格递增，$x_n<x_{n+1}$．
+\end{proof}
+
+% 题源ID：EVII-12-E02；类别：原创；精确路径：Exercises/Exercise12/content.tex；题号：例2；范围：换元t=x+1/x后，零点个数由中间变量的根及其原像个数决定；由F(x)=F(1/x)，零点除x=1外成对出现，零点个数为奇数当且仅当1是零点；教学功能：换元计数与由对称性判断零点个数的奇偶，支撑第1题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigXIIExTwo\end{minipage}}]
+%
+设 $a\in\R$，$F\left(x\right)=x^2+\dfrac1{x^2}+a\left(x+\dfrac1x\right)-1$（$x>0$）．求 $F$ 的零点个数，并说明零点个数为奇数当且仅当 $F\left(1\right)=0$．
+\end{example}
+\begin{analysis}
+令 $t=x+\dfrac1x$，则 $F\left(x\right)=t^2+at-3$．计数分两层：$t$ 的方程有哪些根，每个根对应几个 $x$．
+
+$t>2$ 时对应互为倒数的两个 $x$，边界值 $t=2$ 只对应 $x=1$，它改变零点个数的奇偶．
+\end{analysis}
+\begin{solution}
+对 $x>0$，$t=\left(\sqrt x-\dfrac1{\sqrt x}\right)^2+2\geq2$，等号当且仅当 $x=1$；$t>2$ 时，$x^2-tx+1=0$ 的判别式为正，两根之和为 $t$、之积为 $1$，恰有两个正根．
+
+$\varphi\left(t\right)=t^2+at-3$ 的两根之积为 $-3$，恰有一个正根 $t_0$，$F$ 的零点即 $x+\dfrac1x=t_0$ 的正根．对 $s>0$，$\varphi\left(s\right)<0$ 当且仅当 $s<t_0$，而 $\varphi\left(2\right)=1+2a$．
+\begin{branches}
+  \item[$a<-\dfrac12$ 时：]$t_0>2$，$F$ 有两个零点；
+  \item[$a=-\dfrac12$ 时：]$t_0=2$，$F$ 只有零点 $1$；
+  \item[$a>-\dfrac12$ 时：]$t_0<2$，$F$ 没有零点．
+\end{branches}
+零点个数为奇数当且仅当 $a=-\dfrac12$，即 $F\left(1\right)=1+2a=0$．
+\end{solution}
+% 题源ID：EVII-12-P01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/04-2023闵行二模.pdf（第2页，答案第5页；已回看题面与答案图像且一致）；题号：T15；范围：保留原题与选项，统一符号与排版；教学功能：把零点化为二次方程的根，在每个长为π的区间内分别计数，由零点总数的奇偶性排除一般情形，再逐一检验两种临界情形（讲义第六课板块二）．
+\difficulty{2}
+\begin{exercise}[2023闵行二模·T15]
+\label{task:ev12:parity}%
+已知 $f\left(x\right)=\cos2x-a\sin x$，若存在正整数 $n$，使函数 $y=f\left(x\right)$ 在区间 $\left(0,n\pi\right)$ 内有 $2023$ 个零点，则实数 $a$ 所有可能的值为\choice{$\mathrm B$}
+\begin{choices}(4)
+  \task $1$
+  \task $-1$
+  \task $0$
+  \task $1$ 或 $-1$
+\end{choices}
+\end{exercise}
+\begin{hint}
+令 $t=\sin x$，方程 $2t^2+at-1=0$ 的两根之积为 $-\dfrac12$；仿照例2，在每个区间 $\left(k\pi,\left(k+1\right)\pi\right)$ 内分别计数，再考虑零点总数的奇偶性．
+\end{hint}
+\begin{solution}
+选 $\mathrm B$．$f\left(x\right)=1-2\sin^2x-a\sin x$，故 $f\left(x\right)=0$ 当且仅当 $t=\sin x$ 满足 $2t^2+at-1=0$．其判别式 $a^2+8>0$，两根 $t_1<t_2$ 满足 $t_1t_2=-\dfrac12$，故 $t_1<0<t_2$．$\sin x=0$ 时 $f\left(x\right)=1$，所以零点都不是 $\pi$ 的整数倍．
+
+在每个区间 $\left(2k\pi,\left(2k+1\right)\pi\right)$ 内 $\sin x>0$，零点即 $\sin x=t_2$ 的解，个数 $p$ 在 $t_2<1$、$t_2=1$、$t_2>1$ 时依次为 $2$、$1$、$0$；在每个区间 $\left(\left(2k+1\right)\pi,\left(2k+2\right)\pi\right)$ 内 $\sin x<0$，零点即 $\sin x=t_1$ 的解，个数 $q$ 在 $t_1>-1$、$t_1=-1$、$t_1<-1$ 时依次为 $2$、$1$、$0$．
+
+于是 $n=2m$ 时零点共 $m\left(p+q\right)$ 个，$n=2m+1$ 时共 $\left(m+1\right)p+mq$ 个．若 $p,q$ 都是偶数，零点个数为偶数，不能为 $2023$．故 $t_2=1$ 或 $t_1=-1$；由 $t_1t_2=-\dfrac12$，二者不同时成立．
+\begin{branches}
+  \item[$t_2=1$ 时：]$2+a-1=0$，$a=-1$，$t_1=-\dfrac12$，$p=1$，$q=2$，零点个数为 $3m$ 或 $3m+1$；取 $m=674$，$n=1349$，恰有 $2023$ 个零点．
+  \item[$t_1=-1$ 时：]$a=1$，$t_2=\dfrac12$，$p=2$，$q=1$，零点个数为 $3m$ 或 $3m+2$，而 $2023=3\times674+1$，不可能．
+\end{branches}
+所以 $a=-1$．$\mathrm A$、$\mathrm D$ 含 $a=1$；$\mathrm C$ 中 $a=0$ 时 $p=q=2$，零点个数为偶数，均错误．
+\end{solution}
+
+% 题源ID：EVII-12-P03；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise12/content.tex；题号：第3题；范围：由原09节第1题精简：保留二分区间套与零点存在定理的证明，删去条件必要性的反例一问，2^(n-1)≥n 改由伯努利不等式直接得到；第三轮将原例2（局部保号性）并入为第 (a) 问并写成定理；第五轮改为引导式小问：(a) 给出 ε=g(x0)/2 证明局部保号性，(b) 归纳证明二分的不变量与长度趋于0，(c) 对公共点分两种情形用 (a) 导出矛盾，第六轮局部保号性补出区间含至少两个数的条件；教学功能：由连续的定义证明局部保号性，再用区间套证明零点存在定理（讲义板块一、四）．
+\needlines{22}
+\begin{theorem}[局部保号性]\label{thm:ev12:sign}%
+  设函数 $g$ 在含至少两个数的区间 $I$ 上有定义，在 $x_0\in I$ 处连续，且 $g\left(x_0\right)\neq0$，则存在 $\delta>0$，使对任意 $x\in I$，$\left\lvert x-x_0\right\rvert<\delta$ 时 $g\left(x\right)$ 与 $g\left(x_0\right)$ 同号．
+\end{theorem}
+\begin{theorem}[零点存在定理]\label{thm:ev12:zero}%
+  若函数 $f$ 在闭区间 $\left[a,b\right]$ 上连续，且 $f\left(a\right)<0<f\left(b\right)$，则存在 $c\in\left(a,b\right)$，使 $f\left(c\right)=0$．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev12:zero}%
+设 $f$ 满足定理~\ref{thm:ev12:zero}的条件．令 $a_1=a$，$b_1=b$；对每个 $n\in\N^*$，记 $m_n=\dfrac{a_n+b_n}2$．若 $f\left(m_n\right)\geq0$，令 $a_{n+1}=a_n$，$b_{n+1}=m_n$；否则令 $a_{n+1}=m_n$，$b_{n+1}=b_n$．
+
+\begin{parts}
+  \item
+  设 $g$ 满足定理~\ref{thm:ev12:sign}的条件，且 $g\left(x_0\right)>0$．在定义~\ref{def:ev12:continuity}中取 $\varepsilon=\dfrac{g\left(x_0\right)}2$，证明：存在 $\delta>0$，使 $x\in I$ 且 $\left\lvert x-x_0\right\rvert<\delta$ 时 $g\left(x\right)>\dfrac{g\left(x_0\right)}2$；再对 $-g$ 应用这一结论，证明定理~\ref{thm:ev12:sign}．
+  \answerspace{12}
+
+  \needlines{13}
+  \item
+  证明：对每个 $n\in\N^*$，$\left[a_{n+1},b_{n+1}\right]\subseteq\left[a_n,b_n\right]$，$b_n-a_n=\dfrac{b-a}{2^{n-1}}$，并用数学归纳法证明 $f\left(a_n\right)<0\leq f\left(b_n\right)$；再由 $2^{n-1}\geq n$（定理~\ref{thm:ev10:bernoulli}）与定理~\ref{thm:ev11:archimedes}，证明 $\left[a_n,b_n\right]$（$n\in\N^*$）是长度趋于 $0$ 的区间套（定义~\ref{def:ev11:nested}）．
+  \answerspace{14}
+
+  \needlines{12}
+  \item
+  由定理~\ref{thm:ev11:nested}，设 $c$ 是这列区间的公共点．分别假设 $f\left(c\right)>0$ 与 $f\left(c\right)<0$，对 $c$ 应用定理~\ref{thm:ev12:sign}得到 $\delta$，再取 $n$ 使 $b_n-a_n<\delta$，导出矛盾；由此证明定理~\ref{thm:ev12:zero}．
+  \answerspace{13}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 由 $\left\lvert g\left(x\right)-g\left(x_0\right)\right\rvert<\dfrac{g\left(x_0\right)}2$ 推出 $g\left(x_0\right)-g\left(x\right)<\dfrac{g\left(x_0\right)}2$；对 $-g$ 应用前，先说明 $-g$ 也在 $x_0$ 处连续．
+  \item 两种情形下新区间都是 $\left[a_n,b_n\right]$ 的一半；归纳时按 $f\left(m_k\right)\geq0$ 与 $f\left(m_k\right)<0$ 分别检验端点的符号．
+  \item $a_n,b_n,c$ 都属于 $\left[a_n,b_n\right]$，故 $\left\lvert a_n-c\right\rvert\leq b_n-a_n$；最后由 $f\left(a\right)<0<f\left(b\right)$ 说明 $c$ 不是端点．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 在定义~\ref{def:ev12:continuity}中取 $\varepsilon=\dfrac{g\left(x_0\right)}2$，得 $\delta>0$，使 $x\in I$ 且 $\left\lvert x-x_0\right\rvert<\delta$ 时 $\left\lvert g\left(x\right)-g\left(x_0\right)\right\rvert<\dfrac{g\left(x_0\right)}2$．由定理~\ref{thm:ev01:absolute}，$g\left(x_0\right)-g\left(x\right)\leq\left\lvert g\left(x\right)-g\left(x_0\right)\right\rvert<\dfrac{g\left(x_0\right)}2$，故 $g\left(x\right)>\dfrac{g\left(x_0\right)}2>0$．
+
+  若 $g\left(x_0\right)<0$，由 $\left\lvert\left(-g\right)\left(x\right)-\left(-g\right)\left(x_0\right)\right\rvert=\left\lvert g\left(x\right)-g\left(x_0\right)\right\rvert$，$-g$ 在 $x_0$ 处连续，且 $-g\left(x_0\right)>0$．由上一段，存在 $\delta>0$，使 $x\in I$ 且 $\left\lvert x-x_0\right\rvert<\delta$ 时 $-g\left(x\right)>0$，即 $g\left(x\right)<0$．定理~\ref{thm:ev12:sign}得证．
+  \item $m_n$ 是 $\left[a_n,b_n\right]$ 的中点，两种情形下 $\left[a_{n+1},b_{n+1}\right]$ 都是 $\left[a_n,m_n\right]$ 或 $\left[m_n,b_n\right]$，包含于 $\left[a_n,b_n\right]$，且长度减半，故 $b_n-a_n=\dfrac{b-a}{2^{n-1}}$，各区间都包含于 $\left[a,b\right]$，$f\left(m_n\right)$ 有意义．
+
+  对 $n$ 归纳证明 $f\left(a_n\right)<0\leq f\left(b_n\right)$．$n=1$ 时由题设成立．设 $f\left(a_k\right)<0\leq f\left(b_k\right)$：若 $f\left(m_k\right)\geq0$，则 $f\left(a_{k+1}\right)=f\left(a_k\right)<0\leq f\left(m_k\right)=f\left(b_{k+1}\right)$；否则 $f\left(a_{k+1}\right)=f\left(m_k\right)<0\leq f\left(b_k\right)=f\left(b_{k+1}\right)$．
+
+  任取 $\varepsilon>0$．由定理~\ref{thm:ev10:bernoulli}，$2^{n-1}\geq n$；由定理~\ref{thm:ev11:archimedes}取 $n>\dfrac{b-a}\varepsilon$，则 $b_n-a_n\leq\dfrac{b-a}n<\varepsilon$．所以区间套的长度趋于 $0$．
+  \item 由定理~\ref{thm:ev11:nested}，区间套有公共点 $c\in\left[a,b\right]$．下面说明 $f\left(c\right)>0$ 与 $f\left(c\right)<0$ 都不可能．
+  \begin{branches}
+    \item[$f\left(c\right)>0$ 时：]由定理~\ref{thm:ev12:sign}，存在 $\delta>0$，使 $x\in\left[a,b\right]$ 且 $\left\lvert x-c\right\rvert<\delta$ 时 $f\left(x\right)>0$．取 $n$ 使 $b_n-a_n<\delta$，则 $\left\lvert a_n-c\right\rvert\leq b_n-a_n<\delta$，故 $f\left(a_n\right)>0$，与 $f\left(a_n\right)<0$ 矛盾．
+    \item[$f\left(c\right)<0$ 时：]由定理~\ref{thm:ev12:sign}，存在 $\delta>0$，使 $x\in\left[a,b\right]$ 且 $\left\lvert x-c\right\rvert<\delta$ 时 $f\left(x\right)<0$；取 $n$ 使 $b_n-a_n<\delta$，则 $\left\lvert b_n-c\right\rvert<\delta$，$f\left(b_n\right)<0$，与 $f\left(b_n\right)\geq0$ 矛盾．
+  \end{branches}
+  所以 $f\left(c\right)=0$．又 $f\left(a\right)<0<f\left(b\right)$，故 $c\neq a$，$c\neq b$，即 $c\in\left(a,b\right)$．
+\end{parts}
+\end{proof}
+\begin{remark}
+定理~\ref{thm:ev12:sign}将点 $x_0$ 处的符号推广到 $x_0$ 附近，取 $\varepsilon$ 为 $\left\lvert g\left(x_0\right)\right\rvert$ 的一半是关键．第（2）问的区间套即二分法的过程；第（3）问中，区间套使 $a_n,b_n$ 都落进公共点附近局部保号的范围．若 $f\left(a\right)>0>f\left(b\right)$，对 $-f$ 应用定理~\ref{thm:ev12:zero}即可．
+\end{remark}
+
+% 题源ID：EVII-12-P04；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise12/content.tex；题号：第4题；范围：由原09节第3题恢复并精简，替换原第4题（三次方程的二分步数，属计算）：证明奇次多项式必有零点；第五轮改为引导式小问：题干给出界 M，(a) 估计低次部分，(b) 奇次时由 p(±M) 异号得零点，(c) 偶次时举例并证明常数项为负时至少两个零点；绝对值的三角不等式与连续函数的运算（K）移到例1之前；教学功能：对一般多项式应用零点存在定理时，须由估计构造函数值异号的两点，首项决定绝对值较大处的符号（讲义第六课板块二）．
+\needlines{15}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev12:odd}%
+设 $n\in\N^*$，$a_0,a_1,\ldots,a_{n-1}$ 为实数，$p\left(x\right)=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$，$M=1+\left\lvert a_0\right\rvert+\left\lvert a_1\right\rvert+\cdots+\left\lvert a_{n-1}\right\rvert$．
+
+\begin{parts}
+  \item
+  设 $\left\lvert x\right\rvert\geq M$．利用 $\left\lvert x\right\rvert^k\leq\left\lvert x\right\rvert^{n-1}$（$0\leq k\leq n-1$）与定理~\ref{thm:ev12:triangle}，证明 $\left\lvert p\left(x\right)-x^n\right\rvert<\left\lvert x\right\rvert^n$．
+  \answerspace{13}
+
+  \needlines{7}
+  \item
+  设 $n$ 为奇数．由第（1）问判断 $p\left(M\right)$ 与 $p\left(-M\right)$ 的符号，证明 $p$ 至少有一个零点（定义~\ref{def:foundation:equation}）．
+  \answerspace{7}
+
+  \needlines{9}
+  \item
+  设 $n$ 为偶数．举例说明 $p$ 可以没有零点；并证明：若 $a_0<0$，则 $p$ 至少有两个零点．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $\left\lvert x\right\rvert\geq M\geq1$；由定理~\ref{thm:ev12:triangle}及归纳法，有限个数之和的绝对值不超过各数绝对值之和，再将各项放大为 $\left\lvert a_k\right\rvert\left\lvert x\right\rvert^{n-1}$．
+  \item $p\left(M\right)\geq M^n-\left\lvert p\left(M\right)-M^n\right\rvert$；$n$ 为奇数时 $\left(-M\right)^n=-M^n$；再利用定理~\ref{thm:ev12:operations}与定理~\ref{thm:ev12:zero}．
+  \item 举例时考虑函数值处处为正的二次多项式；$a_0<0$ 时比较 $p\left(-M\right)$、$p\left(0\right)$、$p\left(M\right)$ 的符号，在两个区间上分别应用定理~\ref{thm:ev12:zero}．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 设 $\left\lvert x\right\rvert\geq M$，则 $\left\lvert x\right\rvert\geq1$，对 $0\leq k\leq n-1$，$\left\lvert x\right\rvert^k\leq\left\lvert x\right\rvert^{n-1}$．
+
+  由定理~\ref{thm:ev12:triangle}及归纳法，有限个数之和的绝对值不超过各数绝对值之和，且 $\left\lvert a_kx^k\right\rvert=\left\lvert a_k\right\rvert\left\lvert x\right\rvert^k$．于是
+  $$
+    \left\lvert p\left(x\right)-x^n\right\rvert\leq\left(\left\lvert a_0\right\rvert+\cdots+\left\lvert a_{n-1}\right\rvert\right)\left\lvert x\right\rvert^{n-1}=\left(M-1\right)\left\lvert x\right\rvert^{n-1}<M\left\lvert x\right\rvert^{n-1}\leq\left\lvert x\right\rvert^n .
+  $$
+  \item 记 $R\left(x\right)=p\left(x\right)-x^n$．由第（1）问，$p\left(M\right)\geq M^n-\left\lvert R\left(M\right)\right\rvert>0$；由 $n$ 为奇数，$\left(-M\right)^n=-M^n$，故 $p\left(-M\right)\leq-M^n+\left\lvert R\left(-M\right)\right\rvert<0$．
+
+  由定理~\ref{thm:ev12:operations}，$p$ 在 $\left[-M,M\right]$ 上连续；由 $p\left(-M\right)<0<p\left(M\right)$ 及定理~\ref{thm:ev12:zero}，存在 $c\in\left(-M,M\right)$ 使 $p\left(c\right)=0$．
+  \item $n=2$ 时取 $p\left(x\right)=x^2+1$，则 $p\left(x\right)\geq1$，没有零点．
+
+  设 $a_0<0$，则 $p\left(0\right)=a_0<0$．$n$ 为偶数，$\left(-M\right)^n=M^n$，由第（1）问，$p\left(M\right)>0$，$p\left(-M\right)\geq M^n-\left\lvert R\left(-M\right)\right\rvert>0$．
+
+  由定理~\ref{thm:ev12:operations}，$p$ 在 $\left[0,M\right]$ 与 $\left[-M,0\right]$ 上连续．由 $p\left(0\right)<0<p\left(M\right)$ 及定理~\ref{thm:ev12:zero}，$p$ 在 $\left(0,M\right)$ 内有零点；对 $-p$ 在 $\left[-M,0\right]$ 上应用定理~\ref{thm:ev12:zero}，$p$ 在 $\left(-M,0\right)$ 内有零点．这两个零点不同，所以 $p$ 至少有两个零点．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（1）问说明 $\left\lvert x\right\rvert$ 足够大时首项决定 $p\left(x\right)$ 的符号，$M$ 给出了足够大的一个具体界限；零点存在定理只给出零点，寻找异号的两点是使用它的关键．奇次与偶次的区别在于 $\left(-M\right)^n$ 的符号；偶次时还需要一个函数值为负的点，第（3）问取了 $x=0$．
+\end{remark}
+
+% 题源ID：EVII-12-P05；类别：原创；数学来源：经典结论（水平弦定理的1/n情形）；精确路径：Exercises/Exercise12/content.tex；题号：第5题；范围：原09节第4题；第五轮改为引导式小问：(a) 给出辅助函数 g 并证明 n 个值之和为0，(b) 按有无零值分情形用零点存在定理，(c) 路程问题；教学功能：把n个函数值相加为0推出存在异号或零值，再用零点存在定理；应用于路程问题．
+\needlines{12}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev12:chord}%
+设 $f$ 在 $\left[0,1\right]$ 上连续，且 $f\left(0\right)=f\left(1\right)$．
+
+\begin{parts}
+  \item
+  设整数 $n\geq2$，$g\left(x\right)=f\left(x+\dfrac1n\right)-f\left(x\right)$，$x\in\left[0,1-\dfrac1n\right]$．证明：$g$ 在 $\left[0,1-\dfrac1n\right]$ 上连续，且 $g\left(0\right)+g\left(\dfrac1n\right)+\cdots+g\left(\dfrac{n-1}n\right)=0$．
+  \answerspace{10}
+
+  \needlines{9}
+  \item
+  设 $n\in\N^*$．利用第（1）问，按 $g\left(0\right),g\left(\dfrac1n\right),\ldots,g\left(\dfrac{n-1}n\right)$ 中有无 $0$ 分两种情形，证明：存在 $x\in\left[0,1-\dfrac1n\right]$，使 $f\left(x\right)=f\left(x+\dfrac1n\right)$．
+  \answerspace{9}
+
+  \needlines{9}
+  \item
+  一名跑步者从出发到第 $1$ 小时末恰好跑了 $10$ 千米，他已跑的路程是时间的连续函数．证明：存在某个长为 $\dfrac15$ 小时的时间段，他在这段时间内恰好跑了 $2$ 千米．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 利用定理~\ref{thm:ev12:operations}（4）（3）；求和时相邻两项相消．
+  \item $n=1$ 时单独取点；$n\geq2$ 且这 $n$ 个数都不为 $0$ 时，由它们的和为 $0$ 找出异号的两个，在相应的两点之间应用定理~\ref{thm:ev12:zero}．
+  \item 设 $t$ 小时末已跑 $d\left(t\right)$ 千米，用 $d\left(t\right)$ 与 $t$ 构造一个满足第（2）问条件的函数．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由定理~\ref{thm:ev12:operations}（4），$x\mapsto f\left(x+\dfrac1n\right)$ 在 $\left[-\dfrac1n,1-\dfrac1n\right]$ 上连续，从而在 $\left[0,1-\dfrac1n\right]$ 上连续；$f$ 在 $\left[0,1-\dfrac1n\right]$ 上连续．由定理~\ref{thm:ev12:operations}（3），$g$ 在 $\left[0,1-\dfrac1n\right]$ 上连续．
+
+  逐项相消，
+  $$
+    g\left(0\right)+g\left(\dfrac1n\right)+\cdots+g\left(\dfrac{n-1}n\right)=f\left(1\right)-f\left(0\right)=0 .
+  $$
+  \item $n=1$ 时取 $x=0$，$f\left(0\right)=f\left(1\right)$．设 $n\geq2$，记 $g$ 为第（1）问中的函数．
+  \begin{branches}
+    \item[某个 $g\left(\dfrac kn\right)=0$ 时：]取 $x=\dfrac kn$．
+    \item[这 $n$ 个数都不为 $0$ 时：]它们之和为 $0$，故存在 $i,j\in\left\{0,1,\ldots,n-1\right\}$ 使 $g\left(\dfrac in\right)<0<g\left(\dfrac jn\right)$．若 $i<j$，在 $\left[\dfrac in,\dfrac jn\right]$ 上对 $g$ 应用定理~\ref{thm:ev12:zero}；若 $i>j$，在 $\left[\dfrac jn,\dfrac in\right]$ 上对 $-g$ 应用定理~\ref{thm:ev12:zero}．
+  \end{branches}
+  两种情形都得到 $x\in\left[0,1-\dfrac1n\right]$ 使 $g\left(x\right)=0$，即 $f\left(x\right)=f\left(x+\dfrac1n\right)$．
+  \item 设 $t$ 小时末已跑 $d\left(t\right)$ 千米，$d$ 在 $\left[0,1\right]$ 上连续，$d\left(0\right)=0$，$d\left(1\right)=10$．令 $f\left(t\right)=d\left(t\right)-10t$，由定理~\ref{thm:ev12:operations}，$f$ 连续，且 $f\left(0\right)=0=f\left(1\right)$．
+
+  由第（2）问（$n=5$），存在 $t\in\left[0,\dfrac45\right]$ 使 $f\left(t\right)=f\left(t+\dfrac15\right)$，即 $d\left(t+\dfrac15\right)-d\left(t\right)=10\times\dfrac15=2$．所以在 $t$ 到 $t+\dfrac15$ 这段时间内，他恰好跑了 $2$ 千米．
+\end{parts}
+\end{proof}
+\begin{remark}
+$n=2$ 时，结论说明图像上有一条长为 $\dfrac12$ 的水平弦．$n$ 个数之和为 $0$ 时必有非正数与非负数，这是将有限个点的信息交给零点存在定理的关键．第（3）问减去 $10t$，将平均速度的条件化为 $f\left(0\right)=f\left(1\right)$．将 $\dfrac1n$ 改为不是这种形式的数（如 $\dfrac25$），结论可能不成立，这里不要求证明．
+\end{remark}
+
+\answertable

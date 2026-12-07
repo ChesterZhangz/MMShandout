@@ -1,0 +1,846 @@
+% 第十九课 数列中的极值与范围问题（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+
+\maketitle
+
+\section{数列的单调性与最大（小）项}
+
+数列 $\left\{a_n\right\}$ 是定义域为正整数集（或其有限子集）的函数 $a_n=f\left(n\right)$．若对任意正整数 $n$，$a_{n+1}>a_n$，则称 $\left\{a_n\right\}$ 为\term{严格增数列}；若 $a_{n+1}<a_n$，则称 $\left\{a_n\right\}$ 为\term{严格减数列}．若存在 $k$，使 $a_k\geq a_n$ 对一切 $n$ 成立，则称 $a_k$ 为\term{最大项}；最小项的定义类似．
+
+\begin{conclusion}[数列的单调性与最大（小）项]\label{c19b:mono}
+\begin{points}
+\item \term{作差法}：比较 $a_{n+1}-a_n$ 与 $0$ 的大小；各项为正时，也可用作商法，比较 $\dfrac{a_{n+1}}{a_n}$ 与 $1$ 的大小．
+\item 设 $a_n=f\left(n\right)$，$x_0\geq1$，$f\left(x\right)$ 在 $\left[1,x_0\right]$ 上严格减、在 $\left[x_0,+\infty\right)$ 上严格增，则 $\left\{a_n\right\}$ 的最小项为 $a_{\left[x_0\right]}$ 与 $a_{\left[x_0\right]+1}$ 中的较小者，其中 $\left[x_0\right]$ 表示不超过 $x_0$ 的最大整数．
+\item 累加法：若 $a_{n+1}-a_n=g\left(n\right)$，则 $n\geq2$ 时 $a_n=a_1+g\left(1\right)+g\left(2\right)+\cdots+g\left(n-1\right)$．
+\item 积 $T_n=b_1b_2\cdots b_n$ 满足 $\left\lvert T_{n+1}\right\rvert=\left\lvert T_n\right\rvert\cdot\left\lvert b_{n+1}\right\rvert$，$T_n$ 的符号由 $b_1,b_2,\cdots,b_n$ 中负数的个数的奇偶性决定．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c19b:mono}（2）}：记 $m=\left[x_0\right]$．
+
+$n\leq m$ 时 $n,m\in\left[1,x_0\right]$，由 $f\left(x\right)$ 严格减得 $a_n\geq a_m$；$n\geq m+1$ 时 $n,m+1\in\left[x_0,+\infty\right)$，由 $f\left(x\right)$ 严格增得 $a_n\geq a_{m+1}$．
+
+\mbox{结论~\ref{c19b:mono}（3）}：将 $a_2-a_1=g\left(1\right)$，$a_3-a_2=g\left(2\right)$，$\cdots$，$a_n-a_{n-1}=g\left(n-1\right)$ 相加．
+\end{derivation}
+
+\begin{explanation}
+通项是 $n$ 的函数时，先求对应函数的单调区间，在分界点两侧的整数处比较；也可作差，由 $a_{n+1}-a_n$ 的符号的变化位置确定最大（小）项．
+
+含参数时，写出 $a_{n+1}-a_n>0$（或 $<0$）对指定的 $n$ 成立，按一次函数或二次函数的单调性求参数．
+
+积数列分别讨论符号与绝对值．
+\end{explanation}
+
+\begin{attention}
+$n$ 只取正整数，函数的最值点不是整数时，最小值在相邻两个整数处比较，基本不等式的等号可能取不到．
+
+函数 $f\left(x\right)$ 在 $\left[1,+\infty\right)$ 上单调是数列 $\left\{f\left(n\right)\right\}$ 单调的充分条件，不是必要条件；由函数的单调区间求参数会漏解．
+\end{attention}
+
+\importance{3}
+% 题源ID：L19-MMS2-E01；类别：规范化整理；精确路径：素材/2024一模/164-2024普陀一模.pdf；题号：T9；范围：原卷“n≥1”中的“≥”字形缺失，据题意补写；其余保留原题．
+\begin{example}[2024普陀一模·T9][40mm]
+若数列 $\left\{a_n\right\}$ 满足 $a_1=12$，$a_{n+1}=a_n+2n$（$n\geq1$，$n\in\N$），则 $\dfrac{a_n}n$ 的最小值是\blank{$6$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$a_{n+1}-a_n=2n$，相邻项的差已知}{累加法求出 $a_n=n^2-n+12$，所求化为 $b_n=n+\dfrac{12}n-1$ 的最小项．}
+
+\map{\goal{$b_n$ 的最小项}\from\paths{\ok{函数 $x+\frac{12}x-1$ 的单调性}\from{}比较 $b_3$、$b_4$（解法一）\\[2pt]\ok{作差法：$b_{n+1}-b_n$ 的符号（解法二）}\\[2pt]\no{基本不等式}{等号在 $n=2\sqrt3$ 处，取不到}}}
+\end{thinkmap}
+
+\begin{solution}
+由\mbox{结论~\ref{c19b:mono}（3）}，$n\geq2$ 时 $a_n=12+2\left(1+2+\cdots+\left(n-1\right)\right)=n^2-n+12$，$n=1$ 时也成立．
+
+记 $b_n=\dfrac{a_n}n=n+\dfrac{12}n-1$．
+
+\method{解法一（函数的单调性）}$f\left(x\right)=x+\dfrac{12}x-1$ 在 $\left(0,2\sqrt3\right]$ 上严格减，在 $\left[2\sqrt3,+\infty\right)$ 上严格增，$3<2\sqrt3<4$．
+
+由\mbox{结论~\ref{c19b:mono}（2）}，最小项为 $b_3$ 与 $b_4$ 中的较小者，$b_3=3+4-1=6$，$b_4=4+3-1=6$．
+
+\method{解法二（作差法）}
+$$b_{n+1}-b_n=1-\frac{12}{n\left(n+1\right)}=\frac{n\left(n+1\right)-12}{n\left(n+1\right)} .$$
+$n=1,2$ 时为负，$n=3$ 时为 $0$，$n\geq4$ 时为正，故 $b_1>b_2>b_3=b_4<b_5<\cdots$．
+
+\centerfigure{\FigLxixHook}{$b_n$ 在 $n=3$、$4$ 处同时取得最小值 $6$}
+
+\result{所以 $\dfrac{a_n}n$ 的最小值是 $6$．}
+\end{solution}
+
+\begin{remark}
+由基本不等式，$n+\dfrac{12}n\geq4\sqrt3$，等号在 $n=2\sqrt3$ 时成立，$n$ 不是整数，$4\sqrt3-1$ 取不到．
+
+解法二同时给出取最小值的全部 $n$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L19-MMS2-E02；类别：规范化整理；精确路径：素材/2023二模/14-2023ÇàĈÖĥŝÄ£.pdf（文件名乱码，卷首为“上海市青浦区 2023 届高三二模数学试卷”）；题号：T10；范围：“对任意 n∈[9,+∞)”改为“对任意正整数 n≥9”，其余保留原题．
+\begin{example}[2023青浦二模·T10][40mm]
+已知数列 $\left\{a_n\right\}$ 满足 $a_n=an^2+n$，若满足 $a_1<a_2<a_3<a_4<a_5<a_6$ 且对任意正整数 $n\geq9$，都有 $a_n>a_{n+1}$，则实数 $a$ 的取值范围是\blank{$\left(-\dfrac1{11},-\dfrac1{19}\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{要使两段的单调性成立}\from\paths{\ok{作差：$a\left(2n+1\right)+1$ 关于 $n$ 单调（解法一）}\\[2pt]\ok{对称轴 $x=-\frac1{2a}$ 的位置（解法二）}\\[2pt]\no{$ax^2+x$ 在 $\left[1,6\right]$ 上增、在 $\left[9,+\infty\right)$ 上减}{仅为充分条件}}}
+
+\map{\need{$a<0$\from$n\geq9$ 时 $a_n>a_{n+1}$\\$11a+1>0$（$a_5<a_6$）\\$19a+1<0$（$a_9>a_{10}$）}\so$-\frac1{11}<a<-\frac1{19}$}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（作差法）}$a_{n+1}-a_n=a\left(2n+1\right)+1$．
+
+若 $a\geq0$，则 $a_{n+1}-a_n>0$ 对一切 $n$ 成立，与 $n\geq9$ 时 $a_n>a_{n+1}$ 矛盾，故 $a<0$，$a\left(2n+1\right)+1$ 随 $n$ 增大严格减．
+
+$a_1<a_2<\cdots<a_6$ 即 $a\left(2n+1\right)+1>0$ 对 $n=1,2,\cdots,5$ 成立，等价于 $n=5$ 时成立：$11a+1>0$，$a>-\dfrac1{11}$．
+
+$n\geq9$ 时 $a\left(2n+1\right)+1<0$ 恒成立，等价于 $n=9$ 时成立：$19a+1<0$，$a<-\dfrac1{19}$．
+
+\method{解法二（二次函数的对称性）}由解法一，$a<0$．
+
+$f\left(x\right)=ax^2+x$ 的图像开口向下，对称轴为 $x=x_0=-\dfrac1{2a}$，离对称轴越近函数值越大．
+
+$a_5<a_6$ 当且仅当 $6$ 比 $5$ 离 $x_0$ 近，即 $x_0>\dfrac{11}2$；此时 $n\leq5$ 时都有 $a_n<a_{n+1}$．
+
+$a_9>a_{10}$ 当且仅当 $x_0<\dfrac{19}2$；此时 $n\geq9$ 时都有 $a_n>a_{n+1}$．
+
+由 $\dfrac{11}2<-\dfrac1{2a}<\dfrac{19}2$ 得 $-\dfrac1{11}<a<-\dfrac1{19}$．
+
+\centerfigure{\FigLxixParabola}{$a=-\tfrac1{15}$ 时对称轴 $x=7.5$ 位于 $\tfrac{11}2$ 与 $\tfrac{19}2$ 之间}
+
+\result{所以 $a$ 的取值范围是 $\left(-\dfrac1{11},-\dfrac1{19}\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一将“对多个 $n$ 成立”化为端点处的一个不等式，依据是 $a\left(2n+1\right)+1$ 关于 $n$ 单调；解法二比较 $n$ 与 $n+1$ 到对称轴的距离，对称轴不必落在整数处．
+
+若要求 $f\left(x\right)$ 在 $\left[1,6\right]$ 上严格增、在 $\left[9,+\infty\right)$ 上严格减，得 $6\leq-\dfrac1{2a}\leq9$，比正确答案窄．
+\end{remark}
+
+\importance{2}
+% 题源ID：L19-MMS2-E03；类别：原题；精确路径：素材/2022一模/136-2022金山一模.pdf；题号：T11；范围：保留原题，仅统一符号和排版；答案与原卷参考答案 2020 一致．
+\begin{example}[2022金山一模·T11][40mm]
+若数列 $\left\{a_n\right\}$ 满足 $a_n+a_{n+1}+a_{n+2}+\cdots+a_{n+k}=0$（$n\in\N^*$，$k\in\N^*$），则称数列 $\left\{a_n\right\}$ 为“$k$ 阶相消数列”．已知“$2$ 阶相消数列”$\left\{b_n\right\}$ 的通项公式为 $b_n=2\cos\omega n$，记 $T_n=b_1b_2\cdots b_n$，$1\leq n\leq2021$，$n\in\N^*$，则当 $n=$\blank{$2020$}时，$T_n$ 取得最小值．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs “$2$ 阶相消”即 $b_n+b_{n+1}+b_{n+2}=0$ 对一切 $n$ 成立；须由此确定 $\omega$，再研究积 $T_n$ 的最小值．
+\xtry 取 $n=1$，解三角方程 $\cos\omega+\cos2\omega+\cos3\omega=0$．
+\xstuck 方程的解不止一类，解出后还须逐一验证对一切 $n$ 成立．
+\xturn 由和差化积公式，首末两项之和 $\cos\omega n+\cos\omega\left(n+2\right)=2\cos\omega\left(n+1\right)\cos\omega$，于是条件化为 $2\cos\omega\left(n+1\right)\cdot\left(1+2\cos\omega\right)=0$ 对一切 $n$ 成立；$\cos\omega\left(n+1\right)$ 不能恒为 $0$，故 $\cos\omega=-\dfrac12$．
+\xpath \map{$b_n$ 依次为 $-1,-1,2$ 循环\so\need{$T_n<0$\from$n=3k+1$\\$\left\lvert T_n\right\rvert=2^k$ 尽量大}\so$k=673$，$n=2020$}
+\xcheck $T_{2020}=-2^{673}$；其余使 $T_n<0$ 的 $n$ 都满足 $\left\lvert T_n\right\rvert\leq2^{672}$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由定义，$b_n+b_{n+1}+b_{n+2}=0$ 对一切 $n$ 成立．
+
+由和差化积公式，$\cos\omega n+\cos\omega\left(n+2\right)=2\cos\omega\left(n+1\right)\cos\omega$，故
+$$2\cos\omega\left(n+1\right)\cdot\left(1+2\cos\omega\right)=0 .$$
+若 $1+2\cos\omega\neq0$，则 $\cos2\omega=\cos3\omega=\cos4\omega=0$，而 $\cos4\omega=2\cos^22\omega-1=-1$，矛盾．
+
+故 $\cos\omega=-\dfrac12$，$\omega=2k\pi\pm\dfrac{2\pi}3$（$k\in\Z$），$b_n=2\cos\dfrac{2n\pi}3$．
+
+$b_n$ 依次为 $-1,-1,2$ 循环．
+
+\method{解法一（通项公式）}由\mbox{结论~\ref{c19b:mono}（4）}，$\left\lvert T_n\right\rvert=2^{\left[\frac n3\right]}$，$T_n$ 的符号由前 $n$ 项中 $-1$ 的个数 $n-\left[\dfrac n3\right]$ 的奇偶性决定．
+
+$1\leq n\leq2021$ 时 $\left[\dfrac n3\right]\leq673$，等号当且仅当 $n\in\left\{2019,2020,2021\right\}$．
+
+三者中 $n-673$ 为奇数的只有 $n=2020$，$T_{2020}=-2^{673}$．
+
+其余 $n$ 若 $T_n<0$，则 $\left\lvert T_n\right\rvert\leq2^{672}$，$T_n\geq-2^{672}>-2^{673}$．
+
+\method{解法二（按周期分组）}每相邻三项 $b_{3k-2}b_{3k-1}b_{3k}=\left(-1\right)\left(-1\right)\cdot2=2$，故 $T_{3k}=2^k$，$T_{3k+1}=-2^k$，$T_{3k+2}=2^k$（$k\in\N$，$T_0=1$）．
+
+$T_n<0$ 当且仅当 $n=3k+1$，且 $T_{3k+1}=-2^k$ 随 $k$ 增大严格减．
+
+$3k+1\leq2021$ 时 $k\leq673$，故最小值为 $T_{2020}=-2^{673}$．
+
+\result{所以 $n=2020$ 时 $T_n$ 取得最小值．}
+\end{solution}
+
+\begin{remark}
+积数列的最小值须为负数且绝对值最大．
+
+解法一写出 $\left\lvert T_n\right\rvert$ 与符号的一般式，再在绝对值最大的几个 $n$ 中挑选负数；解法二以每个周期的积为一个因子，负的项构成一个单调子列，周期较短时更简洁．
+\end{remark}
+
+\section{前 \texorpdfstring{$n$}{n} 项和的最值}
+
+数列的\term{前 $n$ 项和} $S_n=a_1+a_2+\cdots+a_n$ 满足 $a_1=S_1$，$a_n=S_n-S_{n-1}$（$n\geq2$）．公差为 $d$ 的等差数列 $S_n=na_1+\dfrac{n\left(n-1\right)}2d$；公比为 $q$（$q\neq1$）的等比数列 $S_n=\dfrac{a_1\left(1-q^n\right)}{1-q}$．
+
+\begin{conclusion}[前 $n$ 项和的最值]\label{c19b:sum}
+\begin{points}
+\item $S_{n+1}-S_n=a_{n+1}$：$a_{n+1}>0$ 时 $S_{n+1}>S_n$，$a_{n+1}<0$ 时 $S_{n+1}<S_n$．
+\item 公差 $d<0$ 的等差数列，$S_n$ 取最大值当且仅当 $a_n\geq0\geq a_{n+1}$；公差 $d>0$ 的等差数列，$S_n$ 取最小值当且仅当 $a_n\leq0\leq a_{n+1}$．
+\item 等差数列的 $S_n=\dfrac d2n^2+\left(a_1-\dfrac d2\right)n$ 是 $n$ 的二次式（$d\neq0$），最值在离对称轴最近的整数处取得．
+\item 连续 $k$ 项的和 $W_n=a_{n+1}+a_{n+2}+\cdots+a_{n+k}=S_{n+k}-S_n$ 满足 $W_{n+1}-W_n=a_{n+k+1}-a_{n+1}$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c19b:sum}（2）}：$d<0$ 时 $\left\{a_n\right\}$ 严格减，由\mbox{结论~\ref{c19b:sum}（1）}，$S_n$ 在 $a_n\geq0$ 的范围内不减、在 $a_n\leq0$ 的范围内不增．
+
+\mbox{结论~\ref{c19b:sum}（4）}：$W_{n+1}$ 与 $W_n$ 有 $k-1$ 个公共项，$W_{n+1}$ 多出 $a_{n+k+1}$，少了 $a_{n+1}$．
+\end{derivation}
+
+\begin{explanation}
+求 $S_n$ 的最值有两种方法：由 $a_n$ 的符号变化位置确定（适用于各种数列），由 $S_n$ 的二次函数表示配方（适用于等差数列）．
+
+等比数列 $S_n$ 的最值按公比的符号讨论：$q>0$ 时各项同号，$\left\{S_n\right\}$ 单调；$q<0$ 时各项正负相间，奇数项与偶数项分别单调．
+
+$\sum\left\lvert x_i-c\right\rvert$ 是数轴上点 $c$ 到各点 $x_i$ 的距离之和；偶数个点时，$c$ 位于中间两点之间（含端点）时和最小．
+\end{explanation}
+
+\begin{attention}
+$a_k=0$ 时 $S_{k-1}=S_k$，最值在两处取得；题设“当且仅当 $n=k$ 时取最大值”须写成严格不等式 $a_k>0>a_{k+1}$．
+
+无穷数列的 $S_n$ 单调时可能没有最大值（最小值），极限值取不到．
+\end{attention}
+
+\importance{3}
+% 题源ID：L19-MMS2-E04；类别：原题；精确路径：素材/2023一模/147-2023闵行一模.pdf；题号：T17；范围：保留原题两问，仅统一符号和排版．
+\begin{example}[2023闵行一模·T17][70mm]
+在等差数列 $\left\{a_n\right\}$ 中，$a_1=25$，$a_2\neq a_1$，$a_1$、$a_{11}$、$a_{13}$ 成等比数列，$\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$．
+\begin{parts}
+\item 求数列 $\left\{a_n\right\}$ 的通项公式；
+\item 求 $S_n$ 的最大值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（2）特征：$a_n=27-2n$，公差为负}{$S_n$ 在最后一个正项处最大：$a_{13}=1>0$，$a_{14}=-1<0$（解法一）；或 $S_n=-\left(n-13\right)^2+169$，对称轴 $n=13$ 为整数（解法二）．}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 设公差为 $d$，由 $a_2\neq a_1$ 得 $d\neq0$．
+
+由等比中项的定义，$a_{11}^2=a_1a_{13}$，即 $\left(25+10d\right)^2=25\left(25+12d\right)$，整理得 $100d^2+200d=0$，$d=-2$．
+
+\result{所以 $a_n=27-2n$．}
+\item \method{解法一（项的符号）}$d<0$，$a_n\geq0\iff n\leq\dfrac{27}2$，故 $a_{13}=1>0$，$a_{14}=-1<0$．
+
+由\mbox{结论~\ref{c19b:sum}（2）}，$S_{13}$ 最大，$S_{13}=\dfrac{13\left(25+1\right)}2=169$．
+
+\method{解法二（二次函数）}$S_n=\dfrac{n\left(25+27-2n\right)}2=26n-n^2=-\left(n-13\right)^2+169$，$n=13$ 时取最大值 $169$．
+
+\centerfigure{\FigLxixSnMax}{$S_n=26n-n^2$ 在 $n=13$ 处取得最大值 $169$}
+
+\result{所以 $S_n$ 的最大值为 $169$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一不必求出 $S_n$，由 $a_n$ 由正变负的位置确定最大值；解法二的对称轴为整数 $13$，若对称轴不是整数，须比较两侧的整数．
+\end{remark}
+
+\importance{2}
+% 题源ID：L19-MMS2-E05；类别：原题；精确路径：素材/2024二模/14-2024ğĈĈÖĥŝÄ£.pdf（文件名乱码，卷首为“上海市黄浦区 2024 届高三二模数学试卷”）；题号：T10；范围：保留原题，仅统一符号和排版．
+\begin{example}[2024黄浦二模·T10][40mm]
+已知数列 $\left\{a_n\right\}$ 是给定的等差数列，其前 $n$ 项和为 $S_n$，若 $a_9a_{10}<0$，且当 $m=m_0$ 与 $n=n_0$ 时，$\left\lvert S_m-S_n\right\rvert$（$m,n\in\left\{x\mid x\leq30,\ x\in\N^*\right\}$）取得最大值，则 $\left\lvert m_0-n_0\right\rvert$ 的值为\blank{$21$}．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{所求 $\left\lvert m_0-n_0\right\rvert$}\from{}$\left\lvert S_m-S_n\right\rvert$ 的最大值\from{}$S_1,\cdots,S_{30}$ 的最大项与最小项}
+
+\map{\goal{最大项与最小项的位置}\from\paths{\ok{项的符号}\from\need{$S_9$ 为一个最值（$a_9a_{10}<0$）\\另一个在 $S_1$、$S_{30}$ 中比较（$S_{30}-S_1=29a_{16}$）}\\[2pt]\ok{对称轴位于 $\left(\frac{17}2,\frac{19}2\right)$}\from{}离对称轴最近、最远的整数\\[2pt]\no{求出 $a_1$、$d$}{条件只有一个不等式}}}
+\end{thinkmap}
+
+\begin{solution}
+$\left\lvert S_m-S_n\right\rvert$ 的最大值等于 $S_1,S_2,\cdots,S_{30}$ 中的最大值减去最小值．
+
+由 $a_9a_{10}<0$ 得公差 $d\neq0$．
+
+\method{解法一（项的符号）}
+\begin{branches}
+\item[$d>0$ 时：]$a_9<0<a_{10}$．
+
+由\mbox{结论~\ref{c19b:sum}（1）}，$\left\{S_n\right\}$ 在 $n\leq9$ 时严格减，$n\geq9$ 时严格增，$S_9$ 是唯一的最小值；最大值为 $S_1$ 与 $S_{30}$ 中的较大者．
+
+由等差数列的性质，
+$$S_{30}-S_1=a_2+a_3+\cdots+a_{30}=29a_{16},$$
+$a_{16}>a_{10}>0$，故 $S_{30}$ 最大．
+
+所以 $\left\{m_0,n_0\right\}=\left\{9,30\right\}$．
+\item[$d<0$ 时：]$a_9>0>a_{10}$，$S_9$ 最大，$S_{30}-S_1=29a_{16}<0$，$S_{30}$ 最小，结论相同．
+\end{branches}
+
+\method{解法二（二次函数）}$S_n=\dfrac d2n^2+\left(a_1-\dfrac d2\right)n$，对称轴为 $x=\dfrac12-\dfrac{a_1}d$．
+
+由 $\left(a_1+8d\right)\left(a_1+9d\right)<0$，两边除以 $d^2$ 得 $-9<\dfrac{a_1}d<-8$，对称轴位于 $\left(\dfrac{17}2,\dfrac{19}2\right)$ 内．
+
+$1,2,\cdots,30$ 中，$9$ 离对称轴最近且唯一，$30$ 离对称轴最远（距离大于 $20$，而 $1$ 的距离小于 $9$）．
+
+所以 $S_9$、$S_{30}$ 分别是一个最小值、一个最大值（$d>0$），或分别是最大值、最小值（$d<0$）．
+
+\centerfigure{\FigLxixSnRange}{$a_n=2n-19$ 时 $S_9$ 最小、$S_{30}$ 最大}
+
+\result{所以 $\left\lvert m_0-n_0\right\rvert=21$．}
+\end{solution}
+
+\begin{remark}
+解法一由项的符号确定一个最值，另一个在端点 $S_1$ 与 $S_{30}$ 中比较，二者之差是 $29$ 项之和，由中间项 $a_{16}$ 的符号判断；解法二将条件 $a_9a_{10}<0$ 化为对称轴的位置，两个最值都由到对称轴的距离确定，不必按 $d$ 的符号讨论．
+\end{remark}
+
+\importance{2}
+% 题源ID：L19-MMS2-E06；类别：规范化整理；精确路径：素材/2022二模/1445-崇明区高三二模（2022.06）.pdf；题号：T15；范围：选项中的“递增数列”“递减数列”改为“严格增数列”“严格减数列”，其余保留原题；答案与原卷参考答案 C 一致．
+\begin{example}[2022崇明二模·T15][36mm]
+已知无穷等比数列 $\left\{a_n\right\}$ 中 $a_1=2$，$\left\lvert a_2\right\rvert<2$，它的前 $n$ 项和为 $S_n$，则下列命题正确的是\choice{$\mathrm C$}
+\begin{choices}(2)
+\task 数列 $\left\{S_n\right\}$ 是严格增数列
+\task 数列 $\left\{S_n\right\}$ 是严格减数列
+\task 数列 $\left\{S_n\right\}$ 存在最小项
+\task 数列 $\left\{S_n\right\}$ 存在最大项
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\map{\casesplit{公比 $q$ 的符号}{\when{$0<q<1$}{严格增，最小项为 $S_1$，无最大项}\\\when{$-1<q<0$}{不单调，最小项为 $S_2$，最大项为 $S_1$}}\so{}只有 C 恒成立}
+\end{thinkmap}
+
+\begin{solution}
+公比 $q=\dfrac{a_2}2$，$0<\left\lvert q\right\rvert<1$，$S_n=\dfrac{2\left(1-q^n\right)}{1-q}$，记 $S=\dfrac2{1-q}$，则 $S_n-S=-\dfrac{2q^n}{1-q}$．
+
+\method{解法一（分类讨论）}按公比的符号分类．
+\begin{branches}
+\item[$0<q<1$ 时：]各项为正，由\mbox{结论~\ref{c19b:sum}（1）}，$\left\{S_n\right\}$ 严格增，最小项为 $S_1=2$；$S_n<S$ 且 $S_n$ 可以任意接近 $S$，没有最大项．
+\item[$-1<q<0$ 时：]各项正负相间，$\left\{S_n\right\}$ 不单调．
+
+$n$ 为偶数时 $S_n<S$，且偶数项随 $n$ 增大严格增；$n$ 为奇数时 $S_n>S$．
+
+故最小项为 $S_2=2+2q$，最大项为 $S_1=2$．
+\end{branches}
+综合两种情形，A 在 $q<0$ 时不成立，B、D 在 $q>0$ 时不成立；两种情形都有最小项．
+
+\method{解法二（特殊值排除）}取 $q=\dfrac12$，$S_n=4-\dfrac4{2^n}$ 严格增，排除 B；$S_n<4$ 且可以任意接近 $4$，没有最大项，排除 D．
+
+取 $q=-\dfrac12$，$S_1=2>S_2=1$，排除 A．
+
+\figurepair{\FigLxixGeoPos}{$q=\tfrac12$：严格增，$4$ 取不到}{\FigLxixGeoNeg}{$q=-\tfrac12$：$S_2$ 最小，$S_1$ 最大}
+
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+解法一证明 C 对一切满足条件的公比成立，并说明最大项何时存在；解法二用两个特殊公比排除三个选项，不能代替对 C 的证明．
+
+$S_n$ 趋于 $\dfrac{a_1}{1-q}$ 而取不到，判断最大项是否存在须比较 $S_n$ 与 $\dfrac{a_1}{1-q}$ 的大小．
+\end{remark}
+
+\importance{2}
+% 题源ID：L19-MMS2-E07；类别：原题；精确路径：素材/2024一模/161-2024青浦一模.pdf；题号：T11；范围：保留原题，仅统一符号和排版；答案与原卷参考答案“2 或 3”一致．
+\begin{example}[2024青浦一模·T11][40mm]
+已知数列 $\left\{a_n\right\}$ 的通项公式为 $a_n=\left\lvert n-18\right\rvert$，记 $S_n=\sum\limits_{i=1}^na_i$，若 $S_{n+30}-S_n=225$，则正整数 $n$ 的值为\blank{$2$ 或 $3$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$W_n=S_{n+30}-S_n=\sum\limits_{k=n+1}^{n+30}\left\lvert k-18\right\rvert$ 是 $30$ 个连续整数到 $18$ 的距离之和}{距离之和在 $18$ 位于中间两数之间时最小；先求 $W_n$ 的最小值，再判断 $225$ 能否取到．}
+
+\map{\goal{$W_n$ 的取值规律}\from\paths{\ok{作差：$W_{n+1}-W_n=a_{n+31}-a_{n+1}$（解法一）}\\[2pt]\ok{几何意义：$18$ 位于中间两数之间（解法二）}\\[2pt]\no{写出 $S_n$ 的分段表达式}{$n$、$n+30$ 与 $18$ 的位置须分三类}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $W_n=S_{n+30}-S_n=a_{n+1}+a_{n+2}+\cdots+a_{n+30}$．
+
+\method{解法一（作差法）}由\mbox{结论~\ref{c19b:sum}（4）}，
+$$W_{n+1}-W_n=a_{n+31}-a_{n+1}=\left(n+13\right)-\left\lvert n-17\right\rvert .$$
+$n\leq17$ 时 $W_{n+1}-W_n=2n-4$；$n\geq17$ 时 $W_{n+1}-W_n=30$．
+
+故 $W_1>W_2=W_3<W_4<W_5<\cdots$，$W_n$ 的最小值为 $W_2=W_3$．
+
+$W_2=a_3+a_4+\cdots+a_{32}=\left(15+14+\cdots+1\right)+0+\left(1+2+\cdots+14\right)=120+105=225$．
+
+所以 $W_n=225$ 当且仅当 $n=2$ 或 $3$．
+
+\method{解法二（绝对值的几何意义）}$W_n=\sum\limits_{k=n+1}^{n+30}\left\lvert k-18\right\rvert$ 是数轴上点 $18$ 到 $n+1,n+2,\cdots,n+30$ 这 $30$ 个点的距离之和．
+
+这 $30$ 个点从两端起配对：$n+i$ 与 $n+31-i$（$i=1,2,\cdots,15$）．
+
+由绝对值三角不等式，$\left\lvert n+i-18\right\rvert+\left\lvert n+31-i-18\right\rvert\geq31-2i$，等号当且仅当 $n+i\leq18\leq n+31-i$．
+
+求和得 $W_n\geq\sum\limits_{i=1}^{15}\left(31-2i\right)=225$，等号当且仅当 $n+15\leq18\leq n+16$，即 $n=2$ 或 $3$．
+
+\centerfigure{\FigLxixWindow}{$n=2$ 时窗口 $a_3,\cdots,a_{32}$ 以 $a_{18}=0$ 为中心，和最小}
+
+\result{所以 $n=2$ 或 $3$．}
+\end{solution}
+
+\begin{remark}
+连续 $30$ 项之和随窗口右移的变化量只取决于移入的项与移出的项；解法二说明点 $18$ 位于中间两点 $n+15$、$n+16$ 之间时距离之和最小，且最小值 $225$ 恰为题设的值，故答案有两个．
+\end{remark}
+
+\section{数列不等式中的参数}
+
+若存在常数 $M$，使 $\left\lvert a_n\right\rvert\leq M$ 对一切正整数 $n$ 成立，则称 $\left\{a_n\right\}$ 为\term{有界数列}．
+
+\begin{conclusion}[数列不等式中的参数]\label{c19b:para}
+\begin{points}
+\item $\lambda\leq b_n$ 对一切 $n$ 成立当且仅当 $\lambda$ 不大于 $\left\{b_n\right\}$ 的最小项；$\lambda\geq b_n$ 对一切 $n$ 成立当且仅当 $\lambda$ 不小于最大项．
+\item 若 $\left\{b_n\right\}$ 没有最小项，$b_n>m$ 对一切 $n$ 成立，且 $b_n$ 可以任意接近 $m$，则 $\lambda\leq b_n$ 恒成立当且仅当 $\lambda\leq m$．
+\item 若 $h\left(x\right)$ 是开口向下的二次函数，则 $h\left(k\right)>0$ 对 $k=1,2,\cdots,m$ 都成立当且仅当 $h\left(1\right)>0$ 且 $h\left(m\right)>0$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c19b:para}（3）}：开口向下的二次函数在闭区间 $\left[1,m\right]$ 上的最小值在端点处取得，故 $h\left(1\right)>0$、$h\left(m\right)>0$ 时 $h\left(x\right)>0$ 对 $x\in\left[1,m\right]$ 成立．
+\end{derivation}
+
+\begin{explanation}
+参数不便分离时，将 $a_{n+1}-S_n$ 等表达式看作 $n$ 的函数，按（3）由端点确定．
+
+双向不等式 $\left\lvert b_n-t\right\rvert<1$ 化为 $t-1<b_n<t+1$，分别对上界、下界处理．
+\end{explanation}
+
+\begin{attention}
+两个条件分别给出参数范围后须取交集，交集可能为空集，此时参数不存在．
+
+分离参数时须确定所除式子的符号，正负不同的 $n$ 分别处理．
+\end{attention}
+
+\importance{3}
+% 题源ID：L19-MMS2-E08；类别：规范化整理；精确路径：素材/2022二模/1446-闵行区高三二模（2022.06）.pdf；题号：T18；范围：第（2）问“是否存在……？若存在……，若不存在，请说明理由”改为“判断是否存在……；若存在……；若不存在，说明理由”，其余保留原题．
+\begin{example}[2022闵行二模·T18][80mm]
+已知 $\left\{a_n\right\}$ 是公差为 $d$ 的等差数列，前 $n$ 项和为 $S_n$，$a_1,a_2,a_3,a_4$ 的平均值为 $4$，$a_5,a_6,a_7,a_8$ 的平均值为 $12$．
+\begin{parts}
+\item 求证：$S_n=n^2$；
+\item 判断是否存在实数 $t$，使得 $\left\lvert\dfrac{a_{n+1}}{a_n}-t\right\rvert<1$ 对任意 $n\in\N^*$ 恒成立；若存在，求出 $t$ 的取值范围；若不存在，说明理由．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）\goal{要判断 $t$ 是否存在}\from$t-1<r_n<t+1$ 恒成立\from\paths{\ok{分离 $t$，求 $r_n$ 的最值}\\\no{逐一试验 $t$}{无穷多个取值}}}
+
+\map{\need{$t+1>3$\from{}最大项 $r_1=3$\\$t-1\leq1$\from$r_n=\frac{a_{n+1}}{a_n}=1+\frac2{2n-1}>1$，可任意接近 $1$}\so{}$t>2$ 与 $t\leq2$ 矛盾，$t$ 不存在}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由题设，$4a_1+6d=16$，$4a_1+22d=48$，解得 $d=2$，$a_1=1$．
+
+\result{由等差数列求和公式，$S_n=n+n\left(n-1\right)=n^2$．}
+\item $a_n=2n-1$，记 $r_n=\dfrac{a_{n+1}}{a_n}=\dfrac{2n+1}{2n-1}=1+\dfrac2{2n-1}$，$\left\{r_n\right\}$ 严格减，最大项为 $r_1=3$；$r_n>1$，且 $r_n-1=\dfrac2{2n-1}$ 可以任意接近 $0$．
+
+题设等价于 $t-1<r_n<t+1$ 对一切 $n$ 成立．
+
+$r_n<t+1$ 恒成立，由\mbox{结论~\ref{c19b:para}（1）}，当且仅当 $3<t+1$，即 $t>2$．
+
+$r_n>t-1$ 恒成立，由\mbox{结论~\ref{c19b:para}（2）}，当且仅当 $t-1\leq1$，即 $t\leq2$．
+
+\centerfigure{\FigLxixBand}{带形 $t-1<y<t+1$ 的宽为 $2$，不能同时容纳 $r_1=3$ 与趋于 $1$ 的各项}
+
+\result{两个条件不能同时成立，所以不存在满足条件的 $t$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$\left\{r_n\right\}$ 的取值在 $\left(1,3\right]$ 中，左端取不到、右端取到，区间长度为 $2$，而开带形的宽为 $2$，故不能容纳．
+
+若条件改为 $\left\lvert\dfrac{a_{n+1}}{a_n}-t\right\rvert\leq1$，则 $t=2$ 满足．
+\end{remark}
+
+\importance{3}
+% 题源ID：L19-MMS2-E09；类别：原题；精确路径：素材/2021一模/107-2021崇明一模.pdf；题号：T21（1）（2）；范围：取原第（1）（2）问，删去第（3）问，其余保留原题．
+\begin{example}[2021崇明一模·T21（1）（2）][90mm]
+对于数列 $\left\{a_n\right\}$，若从第二项起的每一项均大于该项之前的所有项的和，则称 $\left\{a_n\right\}$ 为 $P$ 数列．
+\begin{parts}
+\item 若数列 $1$，$2$，$x$，$8$ 是 $P$ 数列，求实数 $x$ 的取值范围；
+\item 设数列 $a_1,a_2,a_3,\cdots,a_{10}$ 是首项为 $-1$、公差为 $d$ 的等差数列，若该数列是 $P$ 数列，求 $d$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）$P$ 数列即 $a_{k+1}>S_k$ 对 $k=1,2,\cdots,9$ 成立，共 $9$ 个关于 $d$ 的一次不等式．
+\xtry 逐个解这 $9$ 个不等式，再求交集．
+\xstuck 化为 $\dfrac{k\left(k-3\right)}2d<k-1$ 后，$d$ 的系数在 $k=1,2$ 时为负、$k=3$ 时为 $0$、$k\geq4$ 时为正，不等号的方向随 $k$ 改变，逐个求解繁琐．
+\xturn 按系数的符号分类后分离参数，比较 $g\left(k\right)=\dfrac{2\left(k-1\right)}{k\left(k-3\right)}$ 的最小项（解法一）；或将 $h\left(k\right)=a_{k+1}-S_k$ 视为 $k$ 的二次函数，$d>0$ 时开口向下，只须检验两端（解法二）．
+\xpath \map{\casesplit{$d$ 的系数 $k\left(k-3\right)$ 的符号}{\when{$k=1,2$}{$d>0$，$d>-1$}\\\when{$k=3$}{恒成立}\\\when{$4\leq k\leq9$}{$d<g\left(k\right)$，$g\left(k\right)$ 严格减，最小为 $g\left(9\right)=\frac8{27}$}}}
+\xcheck 二次函数法：$h\left(1\right)=d>0$ 为必要条件；$d>0$ 时只须 $h\left(1\right)>0$ 且 $h\left(9\right)=8-27d>0$，同样得 $0<d<\dfrac8{27}$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由定义，$2>1$，$x>1+2$，$8>1+2+x$．
+
+\result{所以 $x$ 的取值范围是 $\left(3,5\right)$．}
+\item 记 $S_k=a_1+a_2+\cdots+a_k$，由定义，数列是 $P$ 数列当且仅当 $a_{k+1}>S_k$ 对 $k=1,2,\cdots,9$ 成立．
+
+$a_{k+1}=-1+kd$，$S_k=-k+\dfrac{k\left(k-1\right)}2d$，记
+$$h\left(k\right)=a_{k+1}-S_k=-\frac d2k^2+\left(\frac{3d}2+1\right)k-1 .$$
+
+\method{解法一（分离参数）}$h\left(k\right)>0$ 即
+$$\frac{k\left(k-3\right)}2d<k-1 .$$
+\begin{branches}
+\item[$k=1$ 时：]$-d<0$，$d>0$．
+\item[$k=2$ 时：]$-d<1$，$d>-1$．
+\item[$k=3$ 时：]$0<2$，恒成立．
+\item[$4\leq k\leq9$ 时：]$k\left(k-3\right)>0$，$d<g\left(k\right)=\dfrac{2\left(k-1\right)}{k\left(k-3\right)}$．
+\end{branches}
+
+作差，
+$$g\left(k\right)-g\left(k+1\right)=\frac{2\left(k^2-k+2\right)}{k\left(k+1\right)\left(k-3\right)\left(k-2\right)}>0 ,$$
+$\left\{g\left(k\right)\right\}$ 严格减，$4\leq k\leq9$ 时的最小项为 $g\left(9\right)=\dfrac{16}{54}=\dfrac8{27}$．
+
+由\mbox{结论~\ref{c19b:para}（1）}，$d<\dfrac8{27}$．
+
+\method{解法二（二次函数）}$h\left(1\right)=d>0$ 是必要条件．
+
+$d>0$ 时 $h\left(x\right)$ 是开口向下的二次函数，由\mbox{结论~\ref{c19b:para}（3）}，$h\left(k\right)>0$ 对 $k=1,2,\cdots,9$ 成立当且仅当 $h\left(1\right)>0$ 且 $h\left(9\right)>0$．
+
+$h\left(9\right)=-\dfrac{81}2d+\dfrac{27}2d+9-1=8-27d>0$，$d<\dfrac8{27}$．
+
+\result{所以 $d$ 的取值范围是 $\left(0,\dfrac8{27}\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一的系数 $k\left(k-3\right)$ 在 $k=1,2$ 时为负、$k=3$ 时为 $0$，分离参数时不等号方向随之改变，须分类；解法二不分离参数，由开口方向将 $9$ 个不等式化为两个端点处的不等式，起决定作用的是 $a_{10}>S_9$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L19-MMS2-E10；类别：规范化整理；精确路径：素材/2022二模/1440-浦东新区高三二模（2022.06）.pdf；题号：T21（2）；范围：取第（2）问，将题干中“B 型数列”的定义并入题目，“递减数列”改为“严格减数列”，其余保留原题．
+\begin{example}[2022浦东二模·T21（2）][70mm]
+已知数列 $\left\{x_n\right\}$，若存在 $B\in\R$，使得 $\left\{\left\lvert x_n-B\right\rvert\right\}$ 为严格减数列，则称 $\left\{x_n\right\}$ 为“$B$ 型数列”．已知 $2022$ 项的数列 $\left\{u_n\right\}$ 中，$u_n=\left(-1\right)^n\cdot\left(2022-n\right)$（$n\in\N^*$，$1\leq n\leq2022$），求使得 $\left\{u_n\right\}$ 为“$B$ 型数列”的实数 $B$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $\left\{u_n\right\}$ 正负相间，绝对值逐项减 $1$；“$B$ 型”要求 $\left\lvert u_n-B\right\rvert>\left\lvert u_{n+1}-B\right\rvert$ 对 $n=1,2,\cdots,2021$ 都成立．
+\xtry 按 $u_n-B$、$u_{n+1}-B$ 的符号去绝对值．
+\xstuck $u_n$ 的符号随 $n$ 交替，$B$ 的位置又未知，情形过多．
+\xturn 两边非负，平方后作差，由平方差公式化为 $\left(u_n-u_{n+1}\right)\left(u_n+u_{n+1}-2B\right)>0$，其中 $u_n+u_{n+1}=\left(-1\right)^n$ 只与奇偶有关（解法一）；也可理解为 $B$ 与 $u_{n+1}$ 位于相邻两项中点的同侧（解法二）．
+\xpath \map{\casesplit{$n$ 的奇偶}{\when{$n$ 为奇数}{中点为 $-\frac12$，$B>-\frac12$}\\\when{$n$ 为偶数}{中点为 $\frac12$，$B<\frac12$}}\so$-\frac12<B<\frac12$}
+\xcheck $1\leq n\leq2021$ 中奇数、偶数都出现，两个条件须同时成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（平方差）}$\left\{\left\lvert u_n-B\right\rvert\right\}$ 严格减，当且仅当对 $n=1,2,\cdots,2021$，$\left(u_n-B\right)^2-\left(u_{n+1}-B\right)^2>0$．
+
+由平方差公式，即
+$$\left(u_n-u_{n+1}\right)\left(u_n+u_{n+1}-2B\right)>0 .$$
+
+计算得 $u_n+u_{n+1}=\left(-1\right)^n\left[\left(2022-n\right)-\left(2021-n\right)\right]=\left(-1\right)^n$，$u_n-u_{n+1}=\left(-1\right)^n\left(4043-2n\right)$．
+
+$4043-2n>0$，上式化为 $\left(-1\right)^n\left(\left(-1\right)^n-2B\right)>0$，即
+$$1-2B\cdot\left(-1\right)^n>0 .$$
+
+\begin{branches}
+\item[$n$ 为奇数时：]$1+2B>0$，$B>-\dfrac12$；
+\item[$n$ 为偶数时：]$1-2B>0$，$B<\dfrac12$．
+\end{branches}
+$n$ 取遍 $1,2,\cdots,2021$，两类都出现．
+
+\method{解法二（数轴上的距离）}$\left\lvert u_n-B\right\rvert$ 是数轴上点 $B$ 到点 $u_n$ 的距离．
+
+$\left\lvert u_{n+1}-B\right\rvert<\left\lvert u_n-B\right\rvert$ 当且仅当 $B$ 与 $u_{n+1}$ 位于 $u_n$、$u_{n+1}$ 的中点 $\dfrac{u_n+u_{n+1}}2=\dfrac{\left(-1\right)^n}2$ 的同侧（不含中点）．
+\begin{branches}
+\item[$n$ 为奇数时：]$u_n<0\leq u_{n+1}$，中点为 $-\dfrac12$，须 $B>-\dfrac12$；
+\item[$n$ 为偶数时：]$u_{n+1}<0<u_n$，中点为 $\dfrac12$，须 $B<\dfrac12$．
+\end{branches}
+
+\centerfigure{\FigLxixMidpoints}{相邻两项的中点交替为 $-\tfrac12$ 与 $\tfrac12$，$B$ 须位于二者之间}
+
+\result{所以 $B$ 的取值范围是 $\left(-\dfrac12,\dfrac12\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一将绝对值的比较化为平方的比较，用平方差公式分解，适用于一般的数列；解法二用绝对值的几何意义，“到 $u_{n+1}$ 更近”等价于“位于中点靠 $u_{n+1}$ 的一侧”．
+
+$B=\pm\dfrac12$ 时某些相邻两项的距离相等，数列不严格减．
+\end{remark}
+
+\importance{2}
+% 题源ID：L19-MMS2-E11；类别：原题；精确路径：素材/2024一模/163-2024金山一模.pdf；题号：T18；范围：保留原题两问，仅统一符号和排版；答案与原卷参考答案 λ<8 一致．
+\begin{example}[2024金山一模·T18][70mm]
+已知数列 $\left\{a_n\right\}$ 满足 $\log_2a_{n+1}=1+\log_2a_n$，且 $a_1=2$．
+\begin{parts}
+\item 求 $a_{10}$ 的值；
+\item 若数列 $\left\{a_n+\dfrac\lambda{a_n}\right\}$ 为严格增数列，其中 $\lambda$ 是常数，求 $\lambda$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）\goal{目标：$c_{n+1}>c_n$ 恒成立}\from\paths{\ok{作差后分离参数}\from$\lambda<2^{2n+1}$ 恒成立\from{}最小项 $2^3=8$\\[2pt]\no{$x+\frac\lambda x$ 在 $\left[2,+\infty\right)$ 上增}{充分不必要，漏解}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由对数的运算性质，$a_{n+1}=2a_n$，且 $a_n>0$，$\left\{a_n\right\}$ 是首项为 $2$、公比为 $2$ 的等比数列，$a_n=2^n$．
+
+\result{所以 $a_{10}=2^{10}=1024$．}
+\item 记 $c_n=2^n+\dfrac\lambda{2^n}$，则
+$$c_{n+1}-c_n=2^n-\frac\lambda{2^{n+1}}=\frac{2^{2n+1}-\lambda}{2^{n+1}} .$$
+
+$\left\{c_n\right\}$ 严格增，当且仅当 $\lambda<2^{2n+1}$ 对一切正整数 $n$ 成立．
+
+$\left\{2^{2n+1}\right\}$ 严格增，最小项为 $2^3=8$，由\mbox{结论~\ref{c19b:para}（1）}，$\lambda<8$．
+
+\result{所以 $\lambda$ 的取值范围是 $\left(-\infty,8\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$\lambda>0$ 时 $f\left(x\right)=x+\dfrac\lambda x$ 在 $\left[\sqrt\lambda,+\infty\right)$ 上严格增，要求 $\sqrt\lambda\leq2$ 得 $\lambda\leq4$；而 $4<\lambda<8$ 时 $f\left(x\right)$ 在 $\left[2,4\right]$ 上不单调，仍有 $f\left(2\right)<f\left(4\right)$．
+
+数列只比较 $x=2^n$ 处的函数值，作差法给出充要条件．
+\end{remark}
+
+\section{通项与求和后的范围问题}
+
+由 $S_n$ 或 $a_n$ 与 $S_n$ 的关系求出通项，再求和，最后讨论和的单调性与取值范围．
+
+\begin{conclusion}[通项与求和]\label{c19b:range}
+\begin{points}
+\item 关系式同时含 $a_n$ 与 $S_n$ 时，将 $n$ 换为 $n-1$ 后相减，得 $n\geq2$ 时 $a_n$ 与 $a_{n-1}$ 的关系；$a_1$ 由 $n=1$ 时的关系式单独求出．
+\item \term{裂项相消}：若 $b_n=c_{n+1}-c_n$，则 $b_1+b_2+\cdots+b_n=c_{n+1}-c_1$．
+\item \term{错位相减}：$b_n=a_nq^n$（$\left\{a_n\right\}$ 为等差数列，$q\neq1$）时，将 $T_n=b_1+b_2+\cdots+b_n$ 与 $qT_n$ 错开一位相减，化为等比数列求和．
+\item 和的范围：$b_n>0$ 时 $\left\{T_n\right\}$ 严格增，最小项为 $T_1$；若又有 $T_n=L-r_n$，$r_n>0$ 且 $r_n$ 可以任意接近 $0$，则 $T_n$ 的取值都在 $\left[T_1,L\right)$ 中，$L$ 取不到．
+\item $\left\{T_n\right\}$ 严格增时，满足 $T_n>c$ 的最小正整数 $n$ 是使 $T_{n-1}\leq c<T_n$ 的 $n$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c19b:range}（3）}：设 $a_n=a_1+\left(n-1\right)d$，
+$$T_n-qT_n=a_1q+d\left(q^2+q^3+\cdots+q^n\right)-a_nq^{n+1} .$$
+\end{derivation}
+
+\begin{explanation}
+求通项时检验 $n=1$ 是否满足 $n\geq2$ 时的公式，不满足则分段写出．
+
+求和后讨论范围：由 $T_{n+1}-T_n=b_{n+1}$ 判断单调性，写出最小项（或最大项）与 $T_n$ 能任意接近而取不到的值．
+
+相邻两个和十分接近时，须由所差的项的符号判断大小，不能由近似值比较（例~12 中 $S_{15}\approx-69.16$，$S_{16}\approx-69.13$，由 $a_{16}>0$ 判断）．
+\end{explanation}
+
+\begin{attention}
+$\left\{T_n\right\}$ 有上界而无最大项时，$\mu>T_n$ 恒成立的条件是 $\mu\geq L$，等号可取．
+\end{attention}
+
+\importance{3}
+% 题源ID：L19-MMS2-E12；类别：规范化整理；精确路径：/Users/chesterzhang/Desktop/Viquard/MMS课程/课程LaTeX/上海高考数学合集/原卷/2010上海理.pdf（第 1 页）；题号：T20；范围：第（2）问“并指出 n 为何值时，S_n 取得最小值，并说明理由”改为“并求 S_n 取得最小值时 n 的值，说明理由”，其余保留原题．
+\begin{example}[2010上海高考·T20][90mm]
+已知数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$，且 $S_n=n-5a_n-85$，$n\in\N^*$．
+\begin{parts}
+\item 证明：$\left\{a_n-1\right\}$ 是等比数列；
+\item 求数列 $\left\{S_n\right\}$ 的通项公式，并求 $S_n$ 取得最小值时 $n$ 的值，说明理由．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）\goal{欲证 $\left\{a_n-1\right\}$ 是等比数列}\from\need{$a_n-1=\frac56\left(a_{n-1}-1\right)$（$n\geq2$）\from{}作差消去 $S_n$\\$a_1-1\neq0$\from$n=1$ 时 $S_1=a_1$}}
+
+\map{（2）\goal{$S_n$ 何时最小}\from\paths{\ok{$S_{n+1}-S_n=a_{n+1}$ 的符号}\from$a_{n+1}=1-15\left(\frac56\right)^n$ 严格增\\[2pt]\no{视 $S_n$ 为 $x$ 的函数求导}{极值点不是整数，仍须比较相邻两项}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $n=1$ 时，$a_1=1-5a_1-85$，$a_1=-14$．
+
+$n\geq2$ 时，$S_{n-1}=\left(n-1\right)-5a_{n-1}-85$，与原式相减得 $a_n=1-5a_n+5a_{n-1}$，即
+$$a_n-1=\frac56\left(a_{n-1}-1\right) .$$
+
+$a_1-1=-15\neq0$，由数学归纳法，$a_n-1\neq0$ 对一切 $n$ 成立．
+
+\result{所以 $\left\{a_n-1\right\}$ 是首项为 $-15$、公比为 $\dfrac56$ 的等比数列．}
+\item 由（1），$a_n=1-15\left(\dfrac56\right)^{n-1}$，代入 $S_n=n-5a_n-85$，
+$$S_n=n-90+75\left(\frac56\right)^{n-1} .$$
+
+由\mbox{结论~\ref{c19b:sum}（1）}，$S_{n+1}-S_n=a_{n+1}=1-15\left(\dfrac56\right)^n$，随 $n$ 增大严格增．
+
+计算得 $15\left(\dfrac56\right)^{14}\approx1.17>1$，$15\left(\dfrac56\right)^{15}\approx0.97<1$．
+
+故 $n\leq14$ 时 $a_{n+1}<0$，$S_{n+1}<S_n$；$n\geq15$ 时 $a_{n+1}>0$，$S_{n+1}>S_n$．
+
+$S_1>S_2>\cdots>S_{15}<S_{16}<\cdots$．
+
+\centerfigure{\FigLxixSnFifteen}{$S_n$ 先减后增，在 $n=15$ 处取得最小值}
+
+\result{所以 $S_n=n-90+75\left(\dfrac56\right)^{n-1}$，$n=15$ 时 $S_n$ 取得最小值．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$a_n$ 与 $S_n$ 的关系式作差后只对 $n\geq2$ 成立，等比数列的首项须由 $n=1$ 单独求出，并说明各项不为 $0$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L19-MMS2-E13；类别：原题；精确路径：素材/2024二模/05-2024虹口二模.pdf；题号：T17；范围：保留原题两问，仅统一符号和排版．
+\begin{example}[2024虹口二模·T17][70mm]
+已知等差数列 $\left\{a_n\right\}$ 满足 $a_2=5$，$a_9+7=2a_6$．
+\begin{parts}
+\item 求 $\left\{a_n\right\}$ 的通项公式；
+\item 设数列 $\left\{b_n\right\}$ 前 $n$ 项和为 $S_n$，且 $b_n=a_{n+1}^2-a_n^2$，若 $S_m>432$，求正整数 $m$ 的最小值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（2）特征：$b_n=a_{n+1}^2-a_n^2$ 是相邻两项的平方差}{裂项相消得 $S_m=a_{m+1}^2-a_1^2$（解法一）；或由平方差公式得 $b_n=8n+8$，按等差数列求和（解法二）；$b_n>0$，$\left\{S_m\right\}$ 严格增，最小的 $m$ 由 $S_m>432$ 解出．}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 设公差为 $d$，由题设，$a_1+d=5$，$a_1+8d+7=2\left(a_1+5d\right)$，解得 $a_1=3$，$d=2$．
+
+\result{所以 $a_n=2n+1$．}
+\item \method{解法一（裂项相消）}由\mbox{结论~\ref{c19b:range}（2）}，
+$$S_m=\left(a_2^2-a_1^2\right)+\left(a_3^2-a_2^2\right)+\cdots+\left(a_{m+1}^2-a_m^2\right)=a_{m+1}^2-a_1^2=\left(2m+3\right)^2-9 .$$
+
+$S_m>432\iff\left(2m+3\right)^2>441\iff2m+3>21\iff m>9$．
+
+\method{解法二（等差数列求和）}$b_n=\left(a_{n+1}-a_n\right)\left(a_{n+1}+a_n\right)=2\left(4n+4\right)=8n+8$，$\left\{b_n\right\}$ 是首项为 $16$、公差为 $8$ 的等差数列，
+$$S_m=\frac{m\left(16+8m+8\right)}2=4m^2+12m .$$
+
+$b_n>0$，$\left\{S_m\right\}$ 严格增；$S_9=324+108=432$，$S_{10}=400+120=520>432$．
+
+由\mbox{结论~\ref{c19b:range}（5）}，$m$ 的最小值为 $10$．
+
+\result{所以 $m$ 的最小值为 $10$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$S_9=432$ 不满足严格不等式，最小值为 $10$；求满足不等式的最小 $n$ 时，须检验相邻两项．
+\end{remark}
+
+\importance{3}
+% 题源ID：L19-MMS2-E14；类别：原创；精确路径：—；题号：—；范围：由 S_n 与 a_n 的关系求通项，错位相减（或裂项相消）求 T_n，T_n 的最小项与取不到的上确界给出双向参数的最值．
+\begin{example}[][90mm]
+已知数列 $\left\{a_n\right\}$ 的前 $n$ 项和 $S_n$ 满足 $S_n=2a_n-2$（$n\in\N^*$），记 $b_n=\dfrac n{a_n}$，数列 $\left\{b_n\right\}$ 的前 $n$ 项和为 $T_n$．
+\begin{parts}
+\item 求 $a_n$ 与 $T_n$；
+\item 若 $\lambda\leq T_n<\mu$ 对一切正整数 $n$ 成立，求 $\lambda$ 的最大值与 $\mu$ 的最小值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（1）特征：$b_n=\dfrac n{2^n}$ 是等差数列与等比数列对应项之积}{错位相减；或将 $b_n$ 裂为 $\dfrac{n+1}{2^{n-1}}-\dfrac{n+2}{2^n}$ 后相消；不能拆为等差、等比数列之和，分组求和不可行．}
+
+\map{（2）\goal{$\lambda\leq T_n<\mu$ 恒成立}\from{}$T_n$ 的取值范围\from\need{最小项 $T_1=\frac12$\from$b_n>0$，$\left\{T_n\right\}$ 严格增\\$T_n<2$ 且可任意接近 $2$\from$2-T_n=\frac{n+2}{2^n}$}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $n=1$ 时，$a_1=2a_1-2$，$a_1=2$．
+
+$n\geq2$ 时，$S_{n-1}=2a_{n-1}-2$，与原式相减得 $a_n=2a_n-2a_{n-1}$，$a_n=2a_{n-1}$．
+
+$\left\{a_n\right\}$ 是首项为 $2$、公比为 $2$ 的等比数列，$a_n=2^n$，$b_n=\dfrac n{2^n}$．
+
+\method{解法一（错位相减）}
+$$T_n=\frac12+\frac2{2^2}+\cdots+\frac n{2^n},\qquad\frac12T_n=\frac1{2^2}+\cdots+\frac{n-1}{2^n}+\frac n{2^{n+1}} .$$
+两式相减，
+$$\frac12T_n=\frac12+\frac1{2^2}+\cdots+\frac1{2^n}-\frac n{2^{n+1}}=1-\frac1{2^n}-\frac n{2^{n+1}} .$$
+
+\method{解法二（裂项相消）}记 $c_n=\dfrac{n+2}{2^n}$，则
+$$c_{n-1}-c_n=\frac{2\left(n+1\right)-\left(n+2\right)}{2^n}=\frac n{2^n}=b_n ,$$
+由\mbox{结论~\ref{c19b:range}（2）}，$T_n=c_0-c_n=2-\dfrac{n+2}{2^n}$．
+
+\result{所以 $a_n=2^n$，$T_n=2-\dfrac{n+2}{2^n}$．}
+\item $b_n>0$，$\left\{T_n\right\}$ 严格增，最小项为 $T_1=\dfrac12$．
+
+$T_n=2-\dfrac{n+2}{2^n}<2$；由 $2^n\geq n^2$（$n\geq4$）得 $0<\dfrac{n+2}{2^n}\leq\dfrac{n+2}{n^2}$，$\dfrac{n+2}{2^n}$ 可以任意接近 $0$，$T_n$ 可以任意接近 $2$．
+
+由\mbox{结论~\ref{c19b:para}（1）}，$\lambda\leq T_n$ 恒成立当且仅当 $\lambda\leq\dfrac12$．
+
+$T_n<\mu$ 恒成立：若 $\mu<2$，则存在 $n$ 使 $T_n>\mu$；若 $\mu\geq2$，则 $T_n<2\leq\mu$．
+
+故 $T_n<\mu$ 恒成立当且仅当 $\mu\geq2$．
+
+\centerfigure{\FigLxixTnRange}{$T_n$ 严格增，取值在 $\left[\tfrac12,2\right)$ 中，$2$ 取不到}
+
+\result{所以 $\lambda$ 的最大值为 $\dfrac12$，$\mu$ 的最小值为 $2$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+错位相减适用于等差数列与等比数列对应项之积；裂项相消须先构造 $c_n=\dfrac{pn+r}{2^n}$，由 $c_{n-1}-c_n=b_n$ 定出系数，所得结果可直接写出 $2-T_n$ 的形式，便于讨论范围．
+
+$T_n$ 的下界取到、上界取不到，$\lambda$ 与 $\mu$ 的端点都可取．
+\end{remark}
+
+\section{递推数列中的最值与周期}
+
+由递推关系 $a_{n+1}=f\left(a_n\right)$ 或 $a_n$ 与 $S_n$ 的关系确定的数列，先由递推式求出通项或周期，再讨论最值．
+
+\begin{conclusion}[递推数列中的最值与周期]\label{c19b:rec}
+\begin{points}
+\item 若 $x\geq T$ 时 $f\left(x\right)=f\left(x-T\right)+c$（$T>0$），则 $f\left(x\right)$ 在 $\left[\left(n-1\right)T,nT\right)$ 上的最大值（若存在）构成公差为 $c$ 的等差数列．
+\item 若 $S_{n+1}+S_n=g\left(n\right)$，则 $n\geq2$ 时 $a_{n+1}+a_n=g\left(n\right)-g\left(n-1\right)$，$n=1$ 时 $a_2+2a_1=g\left(1\right)$；还有 $S_{n+2}-S_n=g\left(n+1\right)-g\left(n\right)$．
+\item 若 $a_{n+1}+a_n=c$ 对 $n\geq k$ 成立，则 $a_{n+2}=a_n$（$n\geq k$），$\left\{a_n\right\}$ 从第 $k$ 项起是周期为 $2$ 的数列．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c19b:rec}（1）}：$x\in\left[nT,\left(n+1\right)T\right)$ 时 $x-T\in\left[\left(n-1\right)T,nT\right)$，$f\left(x\right)$ 的值是 $f\left(x-T\right)$ 的值加 $c$，最大值也加 $c$．
+
+\mbox{结论~\ref{c19b:rec}（3）}：$a_{n+2}+a_{n+1}=c=a_{n+1}+a_n$，两边消去 $a_{n+1}$ 得 $a_{n+2}=a_n$．
+\end{derivation}
+
+\begin{explanation}
+递推式只对部分 $n$ 成立时，前几项单独计算，再按周期或等差规律写出其余各项．
+
+求周期数列的最值，只比较一个周期内的项；求和时按周期分组．
+\end{explanation}
+
+\begin{attention}
+由 $S_{n+1}+S_n=g\left(n\right)$ 作差得到的关系不含 $n=1$，$a_2$ 与 $a_1$ 的关系须单独求出．
+\end{attention}
+
+\importance{3}
+% 题源ID：L19-MMS2-E15；类别：规范化整理；精确路径：素材/2021一模/112-2021闵行一模.pdf；题号：T9；范围：原卷分段条件“x≥2”中的“≥”字形缺失，据题意补写；其余保留原题；答案与原卷参考答案 64 一致．
+\begin{example}[2021闵行一模·T9][40mm]
+已知定义在 $\left[0,+\infty\right)$ 上的函数 $f\left(x\right)$ 满足
+$$f\left(x\right)=\begin{cases}15-\left\lvert x-1\right\rvert,&0\leq x<2,\\f\left(x-2\right)-2,&x\geq2,\end{cases}$$
+设 $f\left(x\right)$ 在 $\left[2n-2,2n\right)$（$n\in\N^*$）上的最大值记作 $a_n$，$S_n$ 为数列 $\left\{a_n\right\}$ 的前 $n$ 项和，则 $S_n$ 的最大值为\blank{$64$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$x\geq2$ 时 $f\left(x\right)=f\left(x-2\right)-2$，图像每右移 $2$ 个单位下移 $2$ 个单位}{各段的最大值依次减 $2$，$a_n=17-2n$ 为等差数列；$S_n$ 在最后一个正项 $a_8=1$ 处最大，不必逐段写出 $f\left(x\right)$．}
+\end{thinkmap}
+
+\begin{solution}
+$x\in\left[0,2\right)$ 时 $f\left(x\right)=15-\left\lvert x-1\right\rvert$，最大值为 $f\left(1\right)=15$，$a_1=15$．
+
+由\mbox{结论~\ref{c19b:rec}（1）}（$T=2$，$c=-2$），$a_{n+1}=a_n-2$，$\left\{a_n\right\}$ 是首项为 $15$、公差为 $-2$ 的等差数列，$a_n=17-2n$．
+
+$a_8=1>0$，$a_9=-1<0$，由\mbox{结论~\ref{c19b:sum}（2）}，$S_8$ 最大，$S_8=\dfrac{8\left(15+1\right)}2=64$．
+
+\result{所以 $S_n$ 的最大值为 $64$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L19-MMS2-E16；类别：规范化整理；精确路径：素材/2022二模/1448-普陀区高三二模（2022.06）.pdf；题号：T15；范围：选项 B 中的“递增数列”改为“严格增数列”，其余保留原题与选项；答案与原卷参考答案 D 一致．
+\begin{example}[2022普陀二模·T15][40mm]
+数列 $\left\{a_n\right\}$ 的前 $n$ 项的和 $S_n$ 满足 $S_{n+1}+S_n=n$（$n\in\N^*$），则下列选项中正确的是\choice{$\mathrm D$}
+\begin{choices}(2)
+\task 数列 $\left\{a_{n+1}+a_n\right\}$ 是常数列
+\task 若 $a_1<\dfrac13$，则 $\left\{a_n\right\}$ 是严格增数列
+\task 若 $a_1=-1$，则 $S_{2022}=1013$
+\task 若 $a_1=1$，则 $\left\{a_n\right\}$ 的最小项的值为 $-1$
+\end{choices}
+\end{example}
+
+\begin{solution}
+由\mbox{结论~\ref{c19b:rec}（2）}，$n\geq2$ 时 $a_{n+1}+a_n=1$；$n=1$ 时 $a_2+2a_1=1$，$a_2=1-2a_1$．
+
+由\mbox{结论~\ref{c19b:rec}（3）}，$\left\{a_n\right\}$ 从第 $2$ 项起依次为 $1-2a_1,2a_1,1-2a_1,2a_1,\cdots$．
+\begin{labelled}
+\item[A：]$a_2+a_1=1-a_1$，$a_3+a_2=1$，$a_1\neq0$ 时不是常数列，错误．
+\item[B：]$a_4=a_2$，$\left\{a_n\right\}$ 不是严格增数列，错误．
+\item[C：]由\mbox{结论~\ref{c19b:rec}（2）}，$S_{n+2}-S_n=1$，$S_{2022}=S_2+1010=\left(a_1+a_2\right)+1010=1012$，错误．
+\item[D：]各项依次为 $1,-1,2,-1,2,\cdots$，最小项的值为 $-1$，正确．
+\end{labelled}
+
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+作差得到的 $a_{n+1}+a_n=1$ 只对 $n\geq2$ 成立，$a_1$ 不参与周期；C 若误用 $a_1+a_2=1$，得 $S_{2022}=1011$．
+\end{remark}

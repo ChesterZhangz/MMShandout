@@ -1,0 +1,202 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第11课《空间中的角、距离与条件反求》（MMS2）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-3, class=MMS2, series=课后作业, number=作业 11, title=空间中的角、距离与条件反求, short title=空间角与距离}
+\input{figures-hw11}
+\begin{document}
+\maketitle
+
+\section{异面直线所成的角与线面角}
+
+% 题源ID：HW11-MMS2-P01；类别：原题；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学奉贤区一模卷20251211.pdf；题号：T7；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；原卷无参考答案，答案独立求解；对应讲义板块：异面直线所成的角与线面角．
+\difficulty{1}
+\begin{exercise}[2025奉贤一模·T7]
+在正四棱台 $ABCD$-$A_1B_1C_1D_1$ 中，异面直线 $AA_1$ 与 $D_1B_1$ 所成角的大小为\blank[7em]{$\dfrac\pi2$}．
+\end{exercise}
+\begin{solution}
+设上、下底面的中心分别为 $O_1$、$O$，由正棱台的定义，$OO_1\perp$ 上底面，所以 $B_1D_1\perp OO_1$．
+
+正方形 $A_1B_1C_1D_1$ 的对角线互相垂直，所以 $B_1D_1\perp A_1C_1$．
+
+$A_1C_1$、$OO_1$ 是交于点 $O_1$ 的两条直线，由直线与平面垂直的判定定理，$B_1D_1\perp$ 平面 $A_1C_1O$．
+
+棱台的侧棱延长后交于一点 $S$，上、下底面平行，由平面与平面平行的性质定理，平面 $SAC$ 与两底面的交线 $A_1C_1\parallel AC$．
+
+所以 $A$、$C$、$C_1$、$A_1$ 共面，$O\in AC$，该平面即平面 $A_1C_1O$，$AA_1\subset$ 平面 $A_1C_1O$．
+
+\centerfigure{\FigHwxibA}{正四棱台与平面 $A_1C_1O$}
+
+因此，$D_1B_1\perp AA_1$，异面直线 $AA_1$ 与 $D_1B_1$ 所成角的大小为 $\dfrac\pi2$．
+\end{solution}
+
+% 题源ID：HW11-MMS2-P02；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学普陀区一模卷--20251216.pdf；题号：T8；原PDF页码：1；
+% 范围：删去原题图（翻折过程与面面垂直条件均已在题干文字中），“使得点 A 至点 P 的位置”写为“使点 A 到达点 P 的位置”；原卷无参考答案，答案独立求解；对应讲义板块：异面直线所成的角与线面角．
+\difficulty{2}
+\begin{exercise}[2025普陀一模·T8]
+在 $\triangle ABC$ 中，$A=\dfrac\pi3$，$AB=2$，$AC=5$，$D$ 为 $AC$ 边上的一点，且 $AD=2$．将 $\triangle ABD$ 沿 $BD$ 边折起，使点 $A$ 到达点 $P$ 的位置，且平面 $PBD\perp$ 平面 $BDC$，则直线 $PC$ 与平面 $BDC$ 所成的角的正弦值为\blank[7em]{$\dfrac{\sqrt3}4$}．
+\end{exercise}
+\begin{solution}
+在 $\triangle ABD$ 中，$AB=AD=2$，$A=\dfrac\pi3$，所以 $\triangle ABD$ 是正三角形，$BD=2$，$\angle ADB=\dfrac\pi3$．
+
+翻折后 $PB=PD=BD=2$，取 $BD$ 的中点 $M$，则 $PM\perp BD$，$PM=\sqrt3$．
+
+平面 $PBD\perp$ 平面 $BDC$，交线为 $BD$，$PM\subset$ 平面 $PBD$，$PM\perp BD$，由平面与平面垂直的性质定理，$PM\perp$ 平面 $BDC$，所以 $MC$ 是 $PC$ 在平面 $BDC$ 内的射影，所求角为 $\angle PCM$．
+
+\centerfigure{\FigHwxibB}{折起后的四面体与线面角 $\angle PCM$}
+
+$B$、$D$、$C$ 的位置不随翻折改变，在 $\triangle MDC$ 中，$MD=1$，$DC=AC-AD=3$，$\angle MDC=\pi-\angle ADB=\dfrac{2\pi}3$，由余弦定理，得
+$$
+MC^2=1+9-2\cdot1\cdot3\cos\frac{2\pi}3=13 .
+$$
+
+由 $PM\perp MC$，得 $PC=\sqrt{PM^2+MC^2}=4$，$\sin\angle PCM=\dfrac{PM}{PC}=\dfrac{\sqrt3}4$．
+
+因此，直线 $PC$ 与平面 $BDC$ 所成的角的正弦值为 $\dfrac{\sqrt3}4$．
+\end{solution}
+
+\section{二面角：平面角的作法与向量求法}
+
+% 题源ID：HW11-MMS2-P03；类别：规范化整理；
+% 精确路径：素材/2025一模/05-2025虹口一模.pdf；题号：T9；原PDF页码：1；
+% 范围：删去原题图（图中信息均已在题干文字中），其余条件与设问不变；原卷答案 −1，与独立求解一致；对应讲义板块：二面角：平面角的作法与向量求法．
+\difficulty{2}
+\begin{exercise}[2024虹口一模·T9]
+已知正三角形 $ABC$ 和正方形 $BCDE$ 的边长均为 $2$，且二面角 $A$-$BC$-$D$ 的大小为 $\dfrac\pi6$，则 $\overrightarrow{AC}\cdot\overrightarrow{BD}=$\blank[7em]{$-1$}．
+\end{exercise}
+\begin{solution}
+取 $BC$ 的中点 $M$，由 $AB=AC$，得 $AM\perp BC$，$AM=\sqrt3$．
+
+在正方形 $BCDE$ 所在平面内过 $M$ 作 $MN\parallel CD$，$N$ 与 $D$ 在 $BC$ 的同侧，由 $CD\perp BC$，得 $MN\perp BC$．
+
+射线 $MA$、$MN$ 都垂直于棱 $BC$，由定义法，$\angle AMN$ 是二面角 $A$-$BC$-$D$ 的平面角，$\angle AMN=\dfrac\pi6$．
+
+过 $M$ 作平面 $BCDE$ 的垂线 $Mz$，则 $MC$、$MN$、$Mz$ 是交于点 $M$ 的两两垂直的三条直线．
+
+以 $M$ 为原点，$MC$、$MN$、$Mz$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系（$z$ 轴正方向指向 $A$ 所在的一侧），则 $B\left(-1,0,0\right)$，$C\left(1,0,0\right)$，$D\left(1,2,0\right)$．
+
+由 $BC\perp$ 平面 $AMN$，$A$ 在 $yz$ 平面内，又 $AM=\sqrt3$，$\angle AMN=\dfrac\pi6$，得 $A\left(0,\dfrac32,\dfrac{\sqrt3}2\right)$．
+
+\centerfigure{\FigHwxibC}{二面角为 $\dfrac\pi6$ 的正三角形与正方形}
+
+$\overrightarrow{AC}=\left(1,-\dfrac32,-\dfrac{\sqrt3}2\right)$，$\overrightarrow{BD}=\left(2,2,0\right)$，由数量积的坐标运算，$\overrightarrow{AC}\cdot\overrightarrow{BD}=2-3=-1$．
+
+因此，$\overrightarrow{AC}\cdot\overrightarrow{BD}=-1$．
+\end{solution}
+
+% 题源ID：HW11-MMS2-P04；类别：规范化整理；
+% 精确路径：素材/2023二模/08-2023ğĈĈÖĥŝÄ£.pdf（黄浦区二模）；题号：T15；原PDF页码：2；
+% 范围：删去原题图（图中信息均已在题干文字中），保留四个选项；原卷答案 D，与独立求解一致；对应讲义板块：二面角：平面角的作法与向量求法．
+\difficulty{2}
+\begin{exercise}[2023黄浦二模·T15]
+$\triangle ABD$ 与 $\triangle BCD$ 都是等腰直角三角形，其底边分别为 $BD$ 与 $BC$，点 $E$、$F$ 分别为线段 $BD$、$AC$ 的中点．设二面角 $A$-$BD$-$C$ 的大小为 $\alpha$，当 $\alpha$ 在区间 $\left(0,\pi\right)$ 内变化时，下列结论正确的是\choice{$\mathrm D$}
+\begin{choices}(2)
+\task 存在某一 $\alpha$ 值，使得 $AC\perp BD$
+\task 存在某一 $\alpha$ 值，使得 $EF\perp BD$
+\task 存在某一 $\alpha$ 值，使得 $EF\perp CD$
+\task 存在某一 $\alpha$ 值，使得 $AB\perp CD$
+\end{choices}
+\end{exercise}
+\begin{solution}
+设 $BD=2$，等腰直角三角形 $ABD$ 的底边为 $BD$，所以 $AE\perp BD$，$AE=1$．
+
+等腰直角三角形 $BCD$ 的底边为 $BC$，所以 $DB=DC=2$，$CD\perp BD$．
+
+在平面 $BCD$ 内过 $E$ 作 $Ey\perp BD$（正方向指向 $C$ 所在的一侧），过 $E$ 作平面 $BCD$ 的垂线 $Ez$，则 $ED$、$Ey$、$Ez$ 是交于点 $E$ 的两两垂直的三条直线．
+
+以 $E$ 为原点，$ED$、$Ey$、$Ez$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系，则 $B\left(-1,0,0\right)$，$D\left(1,0,0\right)$，$C\left(1,2,0\right)$．
+
+射线 $EA$、$Ey$ 都垂直于棱 $BD$，所以 $\alpha$ 是二面角 $A$-$BD$-$C$ 的平面角．
+
+于是 $A\left(0,\cos\alpha,\sin\alpha\right)$，$F\left(\dfrac12,\dfrac{2+\cos\alpha}2,\dfrac{\sin\alpha}2\right)$．
+
+\centerfigure{\FigHwxibD}{二面角 $\alpha$ 变化时的两个等腰直角三角形（取 $\alpha=\dfrac{2\pi}3$）}
+
+A：$\overrightarrow{AC}\cdot\overrightarrow{BD}=\left(1,2-\cos\alpha,-\sin\alpha\right)\cdot\left(2,0,0\right)=2\neq0$，A 错误．
+
+B：$\overrightarrow{EF}\cdot\overrightarrow{BD}=\dfrac12\cdot2=1\neq0$，B 错误．
+
+C：$\overrightarrow{EF}\cdot\overrightarrow{CD}=\dfrac{2+\cos\alpha}2\cdot\left(-2\right)=-\left(2+\cos\alpha\right)<0$，C 错误．
+
+D：$\overrightarrow{AB}\cdot\overrightarrow{CD}=\left(-1,-\cos\alpha,-\sin\alpha\right)\cdot\left(0,-2,0\right)=2\cos\alpha$，当 $\alpha=\dfrac\pi2$ 时为 $0$，即 $AB\perp CD$，D 正确．
+
+因此，答案为 $\mathrm D$．
+\end{solution}
+
+\section{点到平面的距离与条件反求}
+
+% 题源ID：HW11-MMS2-P05；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学虹口区一模卷20251202.pdf；题号：T17；原PDF页码：3；
+% 范围：仅取第（2）问，删去第（1）问（点 F 与 EF、PA 不相交的证明）及原题图，保留公共条件；原卷无参考答案，答案独立求解；对应讲义板块：点到平面的距离．
+\difficulty{2}
+\begin{exercise}[2025虹口一模·T17（2）]
+已知四棱锥 $P$-$ABCD$ 的底面是边长为 $2$ 的菱形，点 $E$ 为 $PC$ 的中点．若 $PC\perp$ 平面 $ABCD$，$AC=BD$，$EC=1$，求点 $A$ 到平面 $EBD$ 的距离．\answerspace{18}
+\end{exercise}
+\begin{solution}
+菱形 $ABCD$ 的对角线相等，所以 $ABCD$ 是正方形，$CB\perp CD$．
+
+由 $PC\perp$ 平面 $ABCD$，$CB$、$CD$、$CP$ 是交于点 $C$ 的两两垂直的三条直线．
+
+以 $C$ 为原点，$CB$、$CD$、$CP$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系，则 $A\left(2,2,0\right)$，$B\left(2,0,0\right)$，$D\left(0,2,0\right)$，$E\left(0,0,1\right)$．
+
+\centerfigure{\FigHwxibE}{四棱锥 $P$-$ABCD$ 与空间直角坐标系}
+
+$\overrightarrow{EB}=\left(2,0,-1\right)$，$\overrightarrow{ED}=\left(0,2,-1\right)$，设平面 $EBD$ 的法向量为 $\vec n=\left(x,y,z\right)$，由 $\vec n\perp\overrightarrow{EB}$，$\vec n\perp\overrightarrow{ED}$，得
+$$
+\begin{cases}
+2x-z=0,\\
+2y-z=0,
+\end{cases}
+$$
+
+取 $z=2$，得 $\vec n=\left(1,1,2\right)$．
+
+由 $\overrightarrow{BA}=\left(0,2,0\right)$ 及点到平面的距离的向量公式，得
+$$
+d=\frac{\left\lvert\overrightarrow{BA}\cdot\vec n\right\rvert}{\left\lvert\vec n\right\rvert}=\frac{2}{\sqrt6}=\frac{\sqrt6}3 .
+$$
+
+因此，点 $A$ 到平面 $EBD$ 的距离为 $\dfrac{\sqrt6}3$．
+\end{solution}
+
+% 题源ID：HW11-MMS2-P06；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学崇明区一模卷20251212.pdf；题号：T18；原PDF页码：3；
+% 范围：仅取第（2）问，删去第（1）问（AD⊥C1E）、仅用于第（1）问的点 D 及原题图，“棱锥 B1-A1C1E”写为“三棱锥 B1-A1C1E”；原卷无参考答案，答案独立求解；对应讲义板块：由角与距离反求位置．
+\difficulty{2}
+\begin{exercise}[2025崇明一模·T18（2）]
+在直棱柱 $ABC$-$A_1B_1C_1$ 中，$\angle BAC=90^\circ$，$AB=AC=\sqrt2$，$AA_1=3$，点 $E$ 是棱 $BB_1$ 上一点．当异面直线 $AC$、$C_1E$ 所成的角为 $60^\circ$ 时，求三棱锥 $B_1$-$A_1C_1E$ 的体积．\answerspace{19}
+\end{exercise}
+\begin{solution}
+由 $AB\perp AC$，直棱柱的侧棱 $AA_1\perp$ 底面 $ABC$，$AB$、$AC$、$AA_1$ 是交于点 $A$ 的两两垂直的三条直线．
+
+以 $A$ 为原点，$AB$、$AC$、$AA_1$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系，则 $C\left(0,\sqrt2,0\right)$，$C_1\left(0,\sqrt2,3\right)$；设 $E\left(\sqrt2,0,t\right)$，$0\leq t\leq3$．
+
+$\overrightarrow{AC}=\left(0,\sqrt2,0\right)$，$\overrightarrow{C_1E}=\left(\sqrt2,-\sqrt2,t-3\right)$，由异面直线所成角的向量公式，
+$$
+\cos60^\circ=\frac{\left\lvert\overrightarrow{AC}\cdot\overrightarrow{C_1E}\right\rvert}{\left\lvert\overrightarrow{AC}\right\rvert\,\left\lvert\overrightarrow{C_1E}\right\rvert}=\frac{2}{\sqrt2\cdot\sqrt{4+\left(t-3\right)^2}} ,
+$$
+
+得 $4+\left(t-3\right)^2=8$，$t=1$ 或 $t=5$．
+
+$t=5$ 不在 $\left[0,3\right]$ 内，舍去，所以 $t=1$，$B_1E=3-1=2$．
+
+此时 $\overrightarrow{C_1E}$ 与 $\overrightarrow{AC}$ 不共线，$E\notin$ 平面 $ACC_1A_1$，$AC$ 与 $C_1E$ 是异面直线．
+
+\centerfigure{\FigHwxibF}{直棱柱与异面直线 $AC$、$C_1E$}
+
+由 $BB_1\perp$ 平面 $A_1B_1C_1$，$EB_1$ 是三棱锥 $E$-$A_1B_1C_1$ 的高，$S_{\triangle A_1B_1C_1}=\dfrac12\cdot\sqrt2\cdot\sqrt2=1$．
+
+由棱锥的体积公式，得
+$$
+V_{B_1\text{-}A_1C_1E}=V_{E\text{-}A_1B_1C_1}=\frac13\cdot1\cdot2=\frac23 .
+$$
+
+因此，三棱锥 $B_1$-$A_1C_1E$ 的体积为 $\dfrac23$．
+\end{solution}
+
+\end{document}

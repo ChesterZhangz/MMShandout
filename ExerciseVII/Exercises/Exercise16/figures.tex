@@ -1,0 +1,84 @@
+% !FRR editorial-standard: 2026-07
+% \ref{ex:16}节：向量分解、三点共线、等和线与塞瓦定理，以及首页示范图（外心、正六边形中的等和线）；数据见 figures-geometry.json．
+% 平面图：精确坐标，图中不标数值；首页一行示范图（\EVFig…Examples）放在示范之前，其余每幅图一个宏，由 \EVTaskFigure 放在引用它的题目中．
+
+\NewDocumentCommand{\EVFigXIVLevel}{}{%
+\centerfigure[fig:ev16:level]{%
+  \begin{tikzpicture}[scale=.8]
+    \path[use as bounding box] (-0.3,-0.25) rectangle (3.1594,2.1982);
+    \draw[draw=mmsMuted,line width=.55pt] (1.715,0.13)--(0.285,1.17);
+    \draw[draw=mmsMain,line width=.85pt] (2.8594,0.2618)--(0.5406,1.9482);
+    \draw[mms/guide] (1.55,0.25)--(2.635,0.425);
+    \draw[mms/guide] (0.45,1.05)--(0.765,1.785);
+    \draw[draw=mmsMuted,line width=.55pt,-{Stealth[length=1.6mm,width=1.1mm]}] (0,0)--(1.55,0.25);
+    \draw[draw=mmsMuted,line width=.55pt,-{Stealth[length=1.6mm,width=1.1mm]}] (0,0)--(0.45,1.05);
+    \draw[draw=mmsAccent,line width=.9pt,-{Stealth[length=1.6mm,width=1.1mm]}] (0,0)--(1.4756,1.2682);
+    \fill[fill=mmsInk] (0,0) circle[radius=.85pt];
+    \fill[fill=mmsInk] (1.55,0.25) circle[radius=.85pt];
+    \fill[fill=mmsInk] (0.45,1.05) circle[radius=.85pt];
+    \fill[fill=mmsInk] (2.635,0.425) circle[radius=.85pt];
+    \fill[fill=mmsInk] (0.765,1.785) circle[radius=.85pt];
+    \fill[fill=mmsInk] (1.4756,1.2682) circle[radius=.85pt];
+    \node[below left] at (0,0) {$O$};
+    \node[below] at (1.55,0.25) {$A$};
+    \node[left] at (0.45,1.05) {$B$};
+    \node[below right] at (2.635,0.425) {$A'$};
+    \node[above left] at (0.765,1.785) {$B'$};
+    \node[above right] at (1.4756,1.2682) {$P$};
+  \end{tikzpicture}%
+}{等和线}%
+}
+
+% 每幅图一个宏，由 \EVSideFigure 放在它所属的文字旁边（2026-12-06）．
+\NewDocumentCommand{\EVFigXIVExCircumcenter}{}{%
+  %
+      \centerfigure[fig:ev16:ex-circumcenter]{%
+        \begin{tikzpicture}[scale=.72]
+          \path[use as bounding box] (-0.75,-0.6) rectangle (2.75,3.0);
+          \draw[mms/guide] (1,1.1547) circle[radius=1.5275];
+          \draw[draw=mmsMain,line width=.85pt] (0,0)--(2,0)--(1.5,2.5981)--cycle;
+          \draw[draw=mmsMuted,line width=.55pt] (1,1.1547)--(1,0);
+          \draw[draw=mmsMuted,line width=.55pt] (1,1.1547)--(0.75,1.299);
+          \draw[draw=mmsMuted,line width=.5pt] (1.14,0)--(1.14,0.14)--(1,0.14);
+          \draw[draw=mmsMuted,line width=.5pt] (0.82,1.4203)--(0.9412,1.3503)--(0.8712,1.229);
+          \draw[draw=mmsAccent,line width=.9pt,-{Stealth[length=1.6mm,width=1.1mm]}] (0,0)--(1,1.1547);
+          \fill[fill=mmsInk] (0,0) circle[radius=1.2pt];
+          \fill[fill=mmsInk] (2,0) circle[radius=1.2pt];
+          \fill[fill=mmsInk] (1.5,2.5981) circle[radius=1.2pt];
+          \fill[fill=mmsInk] (1,1.1547) circle[radius=1.2pt];
+          \fill[fill=mmsInk] (1,0) circle[radius=1.2pt];
+          \fill[fill=mmsInk] (0.75,1.299) circle[radius=1.2pt];
+          \node[below left] at (0,0) {$A$};
+          \node[below right] at (2,0) {$B$};
+          \node[above] at (1.5,2.5981) {$C$};
+          \node[right] at (1,1.1547) {$O$};
+          \node[below] at (1,0) {$M$};
+          \node[left] at (0.75,1.299) {$N$};
+        \end{tikzpicture}%
+      }{外心到两边的垂足是两边的中点}%
+}
+
+\NewDocumentCommand{\EVFigXIVExLevel}{}{%
+  %
+      \centerfigure[fig:ev16:ex-level]{%
+        \begin{tikzpicture}[scale=.85]
+          \path[use as bounding box] (-0.95,-0.45) rectangle (1.95,2.35);
+          \path[mms/set2] (1.5,0.866)--(1,1.7321)--(0,1.7321)--cycle;
+          \draw[draw=mmsMain,line width=.85pt] (0,0)--(1,0)--(1.5,0.866)--(1,1.7321)--(0,1.7321)--(-0.5,0.866)--cycle;
+          \draw[mms/guide] (1.2598,-0.15)--(-0.7598,1.016);
+          \draw[mms/guide] (1.7598,0.716)--(-0.2598,1.8821);
+          \draw[mms/guide] (1.6495,1.3571)--(0.3505,2.1071);
+          \draw[draw=mmsMuted,line width=.55pt,-{Stealth[length=1.6mm,width=1.1mm]}] (0,0)--(1,0);
+          \draw[draw=mmsMuted,line width=.55pt,-{Stealth[length=1.6mm,width=1.1mm]}] (0,0)--(-0.5,0.866);
+          \draw[draw=mmsAccent,line width=.9pt,-{Stealth[length=1.6mm,width=1.1mm]}] (0,0)--(0.75,1.35);
+          \fill[fill=mmsInk] (0.75,1.35) circle[radius=1.1pt];
+          \node[below left] at (0,0) {$A$};
+          \node[below] at (1,0) {$B$};
+          \node[right] at (1.5,0.866) {$C$};
+          \node[above right] at (1,1.7321) {$D$};
+          \node[above left] at (0,1.7321) {$E$};
+          \node[left] at (-0.5,0.866) {$F$};
+          \node[right] at (0.75,1.35) {$P$};
+        \end{tikzpicture}%
+      }{等和线与 $BF$ 平行}%
+}

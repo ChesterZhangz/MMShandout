@@ -1,0 +1,741 @@
+% 第九课 直线截曲线——弦的存在与结构（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{公共点的个数}
+
+将直线方程代入圆锥曲线方程，消去 $y$，得到方程 $Ax^2+Bx+C=0$．直线的斜率存在时，该方程的实根与公共点一一对应．
+
+\begin{conclusion}[公共点的个数]\label{c9:meet}
+\begin{points}
+\item $A\neq0$ 时，$\Delta>0$ 时直线与曲线有两个公共点；$\Delta=0$ 时有一个公共点，直线与曲线\term{相切}；$\Delta<0$ 时没有公共点．
+\item $A=0$ 时，直线与曲线至多有一个公共点：对双曲线，此时直线与渐近线平行；对抛物线，此时直线与对称轴平行．
+\item 斜率为 $k$ 的直线与双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$，当 $\left\lvert k\right\rvert<\dfrac ba$ 时，与左、右两支各有一个公共点．
+\item 过点 $\left(x_0,y_0\right)$ 的直线，斜率存在时设为 $y-y_0=k\left(x-x_0\right)$，斜率不存在的直线 $x=x_0$ 另行讨论．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c9:meet}（3）}：将 $y=kx+m$ 代入 $b^2x^2-a^2y^2=a^2b^2$，得
+$$
+\left(b^2-a^2k^2\right)x^2-2a^2kmx-a^2\left(m^2+b^2\right)=0 .
+$$
+$\left\lvert k\right\rvert<\dfrac ba$ 时二次项系数为正，常数项为负，判别式 $\Delta>0$；由韦达定理，两根之积为负，两个公共点的横坐标异号，分别在左支与右支上．
+\end{derivation}
+
+\begin{explanation}
+判断公共点的个数：联立消元，先讨论二次项系数是否为零，再由判别式判断．
+
+过定点的直线：定点在椭圆内部时，每条直线都与椭圆有两个公共点；定点在椭圆外部时，过该点的两条切线将其余直线分为两类，两条切线之间、含椭圆一侧的直线有两个公共点，其余直线没有公共点．
+
+对椭圆，“只有一个公共点”与“相切”等价，过椭圆外一点恰有两条切线．
+
+椭圆上的点到定直线的距离的最值：设与该直线平行的直线，由 $\Delta=0$ 求出两条切线，椭圆夹在两条切线之间，最值等于定直线与切线之间的距离，在切点处取得．
+\end{explanation}
+
+\begin{attention}
+设 $y-y_0=k\left(x-x_0\right)$ 时，斜率不存在的直线 $x=x_0$ 不在其中，须单独讨论，它可能与曲线相切．
+
+双曲线中与渐近线平行的直线与曲线只有一个公共点，但不相切．
+\end{attention}
+
+\importance{3}
+% 题源ID：L09-MMS2-E01；类别：原创；精确路径：—；题号：—；范围：过椭圆外一点的直线与椭圆的公共点个数，斜率不存在的直线为切线．
+\begin{example}[][48mm][\aux{\FigTangentsT}]
+已知椭圆 $\Gamma\colon\dfrac{x^2}4+y^2=1$ 和点 $T\left(2,1\right)$．
+\begin{parts}
+\item 若过点 $T$ 的直线 $l$ 与 $\Gamma$ 有两个公共点，求 $l$ 的斜率的取值范围；
+\item 若过点 $T$ 的直线 $l$ 与 $\Gamma$ 有且只有一个公共点，求 $l$ 的方程．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{\casesplit{$l$ 的斜率是否存在}{\when{不存在}{$x=2$ 与 $\Gamma$ 相切于 $\left(2,0\right)$，只有一个公共点}\\[2pt]\when{存在}{$y=k\left(x-2\right)+1$，$\Delta=64k$：$k>0$ 时两个公共点，$k=0$ 时一个}}}
+\end{thinkmap}
+
+\begin{solution}
+直线 $x=2$ 过点 $T$，代入椭圆方程得 $y=0$，它与 $\Gamma$ 只有一个公共点 $\left(2,0\right)$．
+
+斜率存在时，设 $l\colon y=k\left(x-2\right)+1$，代入 $x^2+4y^2=4$，整理得
+$$
+\left(1+4k^2\right)x^2+8k\left(1-2k\right)x+16k^2-16k=0 .
+$$
+
+二次项系数 $1+4k^2>0$，判别式 $\Delta=64k^2\left(1-2k\right)^2-4\left(1+4k^2\right)\left(16k^2-16k\right)=64k$．
+\begin{parts}
+\item 直线 $x=2$ 只有一个公共点，不合题意，故 $l$ 的斜率存在．
+
+由\mbox{结论~\ref{c9:meet}（1）}，$\Delta=64k>0$，得 $k>0$．
+
+\result{所以 $l$ 的斜率的取值范围是 $\left(0,+\infty\right)$．}
+
+\item
+\begin{branches}
+\item[斜率存在时：]由 $\Delta=64k=0$，得 $k=0$，$l\colon y=1$，与 $\Gamma$ 相切于点 $\left(0,1\right)$．
+\item[斜率不存在时：]$x=2$ 与 $\Gamma$ 只有一个公共点．
+\end{branches}
+
+\result{所以 $l$ 的方程为 $y=1$ 或 $x=2$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+由\mbox{结论~\ref{c9:meet}（4）}，设直线为 $y=k\left(x-2\right)+1$ 时，斜率不存在的直线 $x=2$ 不在其中，而该直线与椭圆相切，第（2）问若不单独讨论即漏解．
+
+两条切线 $y=1$、$x=2$ 之间（含中心方向）的直线与椭圆交于两点，对应斜率 $k>0$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E02；类别：规范化整理；精确路径：素材/2025一模/15-2025闵行一模.pdf；题号：T20；范围：取原第（2）问，仅统一符号和排版．
+\begin{example}[2025闵行一模·T20（2）][48mm]
+已知圆 $O\colon x^2+y^2=1$，双曲线 $\Gamma\colon x^2-\dfrac{y^2}{b^2}=1$，直线 $l\colon y=kx+b$，其中 $k\in\R$，$b>0$．若 $l$ 与圆 $O$ 相切，证明：$l$ 与双曲线 $\Gamma$ 的左、右两支各有一个公共点．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$l$ 与圆 $O$ 相切，给出 $b^2=1+k^2$；曲线为双曲线，渐近线的斜率为 $\pm b$}{与渐近线的斜率比较：$\left\lvert k\right\rvert<b$ 时直线与两支各交于一点；或联立消元，二次项系数 $b^2-k^2=1>0$，由两根之积 $x_1x_2<0$ 判断两根异号．求出交点的坐标须开方，判断符号繁．}
+\end{thinkmap}
+
+\begin{solution}
+$l$ 与圆相切，圆心到 $l$ 的距离等于半径，由点到直线的距离公式，$\dfrac b{\sqrt{1+k^2}}=1$，即 $b^2=1+k^2$．
+
+\method{解法一（韦达定理）}将 $y=kx+b$ 代入 $b^2x^2-y^2=b^2$，得 $b^2x^2-\left(kx+b\right)^2=b^2$，整理为
+$$
+\left(b^2-k^2\right)x^2-2kbx-2b^2=0 .
+$$
+
+其中 $b^2-k^2=1$，方程为 $x^2-2kbx-2b^2=0$，判别式 $\Delta=4k^2b^2+8b^2>0$，方程有两个不等实根 $x_1$、$x_2$．
+
+由韦达定理，$x_1x_2=-2b^2<0$，两根异号．
+
+两个交点均在双曲线上，横坐标为负者在左支上，为正者在右支上．
+
+\result{所以 $l$ 与左、右两支各有一个公共点．}
+
+\method{解法二（斜率比较）}$\Gamma$ 的实半轴长为 $1$，虚半轴长为 $b$，渐近线的斜率为 $\pm b$．
+
+由 $b^2=1+k^2>k^2$ 及 $b>0$，得 $\left\lvert k\right\rvert<b$．
+
+\centerfigure{\FigTangentBranches}{$k=\tfrac12$：$l$ 与圆相切于 $T$，斜率小于渐近线斜率 $\tfrac{\sqrt5}2$，与两支各交于一点}
+
+\result{由\mbox{结论~\ref{c9:meet}（3）}，$l$ 与 $\Gamma$ 的左、右两支各有一个公共点．}
+\end{solution}
+
+\begin{remark}
+解法一由两根之积为负得到两根异号：一元二次方程的二次项系数与常数项异号时，判别式必为正．
+
+解法二将相切条件 $b^2=1+k^2$ 化为斜率与渐近线斜率的比较，不需联立．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E03；类别：规范化整理；精确路径：素材/2023一模/148-2023宝山一模.pdf；题号：T20；范围：取原第（2）问，直接给出原第（1）问由 P(1,3)、Q(3,1)、M(−3,1)、N(0,2) 中恰有三点在椭圆上确定的椭圆方程，仅统一符号和排版．
+\begin{example}[2023宝山一模·T20（2）][50mm]
+已知椭圆 $C\colon\dfrac{x^2}{12}+\dfrac{y^2}4=1$ 上的两点 $M\left(-3,1\right)$、$N\left(0,2\right)$．点 $E$ 是椭圆 $C$ 上的一个动点，求 $\triangle EMN$ 面积的最大值．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：底边 $MN$ 固定，$\left\lvert MN\right\rvert=\sqrt{10}$}{面积的最大值化为椭圆上的点 $E$ 到直线 $MN$ 的距离 $d$ 的最大值．}
+
+\map{\goal{$d$ 的最大值}\from\paths{\ok{平行切线：$x-3y+c=0$ 与椭圆相切}\from$\Delta=0$\\[2pt]\ok{参数法：$E\left(2\sqrt3\cos\theta,2\sin\theta\right)$}\from{}辅助角公式\\\no{设 $E\left(x_0,y_0\right)$ 后消元}{$x_0$ 以 $y_0$ 表示含正负号与根式}}}
+\end{thinkmap}
+
+\begin{solution}
+直线 $MN$ 的斜率为 $\dfrac13$，方程为 $x-3y+6=0$；由两点间的距离公式，$\left\lvert MN\right\rvert=\sqrt{10}$．
+
+设 $E$ 到直线 $MN$ 的距离为 $d$，则 $S_{\triangle EMN}=\dfrac12\left\lvert MN\right\rvert d=\dfrac{\sqrt{10}}2d$．
+
+\method{解法一（平行切线）}设与 $MN$ 平行的直线为 $x-3y+c=0$，以 $x=3y-c$ 代入 $x^2+3y^2=12$，得
+$$
+12y^2-6cy+c^2-12=0 .
+$$
+
+由\mbox{结论~\ref{c9:meet}（1）}，直线与椭圆相切当且仅当 $\Delta=36c^2-48\left(c^2-12\right)=0$，即 $c=\pm4\sqrt3$．
+
+椭圆夹在两条切线 $x-3y+4\sqrt3=0$、$x-3y-4\sqrt3=0$ 之间，直线 $MN$ 的 $c=6\in\left(-4\sqrt3,4\sqrt3\right)$，故 $d$ 的最大值是直线 $MN$ 与切线 $x-3y-4\sqrt3=0$ 的距离 $\dfrac{6+4\sqrt3}{\sqrt{10}}$．
+
+$c=-4\sqrt3$ 时切点的纵坐标 $y=\dfrac{6c}{24}=-\sqrt3$，横坐标 $x=3y-c=\sqrt3$，最大值在 $E\left(\sqrt3,-\sqrt3\right)$ 处取得．
+
+\centerfigure{\FigMsTwoParTangent}{与 $MN$ 平行的切线 $x-3y-4\sqrt3=0$ 的切点 $E$ 到 $MN$ 的距离最大}
+
+\method{解法二（参数法）}设 $E\left(2\sqrt3\cos\theta,2\sin\theta\right)$，由点到直线的距离公式与辅助角公式，
+$$
+d=\frac{\left\lvert2\sqrt3\cos\theta-6\sin\theta+6\right\rvert}{\sqrt{10}}=\frac{\left\lvert4\sqrt3\cos\left(\theta+\frac\pi3\right)+6\right\rvert}{\sqrt{10}}\leq\frac{4\sqrt3+6}{\sqrt{10}} ,
+$$
+当且仅当 $\cos\left(\theta+\dfrac\pi3\right)=1$，即 $\theta=-\dfrac\pi3$，$E\left(\sqrt3,-\sqrt3\right)$ 时取等号．
+
+\result{所以 $\triangle EMN$ 面积的最大值为 $\dfrac{\sqrt{10}}2\cdot\dfrac{6+4\sqrt3}{\sqrt{10}}=3+2\sqrt3$．}
+\end{solution}
+
+\begin{remark}
+底边固定的三角形面积的最值化为椭圆上的点到定直线的距离的最值：解法一由判别式求平行切线，解法二由椭圆的参数方程化为三角函数的最值．
+\end{remark}
+
+\section{中点弦与点差法}
+
+设椭圆的弦 $AB$ 的中点为 $M\left(x_0,y_0\right)$．将 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$ 的坐标分别代入椭圆方程，两式相减，得到弦的斜率与中点坐标的关系，这种方法称为\term{点差法}．
+
+\begin{conclusion}[中点弦]\label{c9:mid}
+\begin{points}
+\item 椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 的弦 $AB$ 的斜率 $k$ 存在，中点为 $M\left(x_0,y_0\right)$，则 $\dfrac{x_0}{a^2}+\dfrac{ky_0}{b^2}=0$；$x_0\neq0$ 时，$k\cdot k_{OM}=-\dfrac{b^2}{a^2}$．
+\item 斜率为 $k$（$k\neq0$）的平行弦的中点都在直线 $y=-\dfrac{b^2}{a^2k}x$ 上．
+\item 以点 $M\left(x_0,y_0\right)$ 为中点的弦存在，当且仅当 $M$ 在椭圆内部，即 $\dfrac{x_0^2}{a^2}+\dfrac{y_0^2}{b^2}<1$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigMidpointChord}{椭圆的弦 $AB$ 的斜率与 $OM$ 的斜率之积为 $-\tfrac{b^2}{a^2}$}
+
+\begin{derivation}
+$A$、$B$ 在椭圆上，两个方程相减，得
+$$
+\frac{\left(x_1+x_2\right)\left(x_1-x_2\right)}{a^2}+\frac{\left(y_1+y_2\right)\left(y_1-y_2\right)}{b^2}=0 .
+$$
+弦的斜率存在，$x_1\neq x_2$，两边同除以 $x_1-x_2$，由中点坐标公式得 $\dfrac{2x_0}{a^2}+\dfrac{2ky_0}{b^2}=0$；$x_0\neq0$ 时两边同除以 $2x_0$，得\mbox{结论~\ref{c9:mid}（1）}．
+
+$k\neq0$ 时解出 $y_0=-\dfrac{b^2}{a^2k}x_0$，得\mbox{结论~\ref{c9:mid}（2）}．
+
+\mbox{结论~\ref{c9:mid}（3）}：弦的中点在弦上，弦除端点外都在椭圆内部，故中点在椭圆内部．
+
+反之，$M$ 在椭圆内部时，过 $M$ 的每条直线与椭圆交于两点；取过 $M$、斜率由（1）确定的直线（$y_0=0$ 时取 $x=x_0$），其弦的中点 $M'$ 在这条直线上，又由（2）在直线 $OM$ 上，两直线只交于 $M$，故 $M'=M$．
+\end{derivation}
+
+\begin{explanation}
+点差法适用于条件或目标同时含有弦的中点与弦的斜率的问题．
+
+与联立消元、韦达定理相比，点差法不需解方程；所得关系只是必要条件，椭圆中由中点在内部判断弦存在，一般曲线由判别式检验．
+\end{explanation}
+
+\begin{attention}
+点差法求出直线后，须说明弦存在：中点在椭圆外部或椭圆上时，点差法仍能求出一条直线，但它与椭圆没有两个公共点．
+\end{attention}
+
+\importance{2}
+% 题源ID：L09-MMS2-E04；类别：规范化整理；精确路径：素材/2025一模/08-2025宝山一模.pdf；题号：T20；范围：取原第（2）问，明确 O 为坐标原点，仅统一符号和排版．
+\begin{example}[2025宝山一模·T20（2）][48mm]
+已知椭圆 $\dfrac{x^2}9+\dfrac{y^2}3=1$ 的右顶点为 $P$，$O$ 为坐标原点．直线 $AP$ 与椭圆交于不同的两点 $A$、$P$，弦 $AP$ 的中点为 $H$．若直线 $OH$ 的斜率为 $-\dfrac13$，求直线 $AP$ 的方程．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：条件含弦 $AP$ 的中点 $H$ 与 $OH$ 的斜率，直线过椭圆上的定点 $P\left(3,0\right)$}{由点差法 $k_{AP}\cdot k_{OH}=-\dfrac{b^2}{a^2}=-\dfrac13$ 求斜率，再检验另一个交点 $A\neq P$；或设直线 $y=k\left(x-3\right)$，由已知根 $x=3$ 与两根之积求 $x_A$，再由 $k_{OH}=-\dfrac13$ 定 $k$．}
+\end{thinkmap}
+
+\begin{solution}
+$P\left(3,0\right)$．
+
+\method{解法一（点差法）}由\mbox{结论~\ref{c9:mid}（1）}，$k_{AP}\cdot k_{OH}=-\dfrac{b^2}{a^2}=-\dfrac13$，所以 $k_{AP}=1$，直线为 $y=x-3$．
+
+检验：代入 $x^2+3y^2=9$，得 $2x^2-9x+9=0$，$x=3$ 或 $x=\dfrac32$，$A\left(\dfrac32,-\dfrac32\right)$，中点 $H\left(\dfrac94,-\dfrac34\right)$，$k_{OH}=-\dfrac13$．
+
+\result{所以直线 $AP$ 的方程为 $y=x-3$．}
+
+\method{解法二（韦达定理）}直线 $x=3$ 与椭圆只有一个公共点 $P$，故直线 $AP$ 的斜率存在，设为 $y=k\left(x-3\right)$．
+
+代入 $x^2+3y^2=9$，得
+$$
+\left(1+3k^2\right)x^2-18k^2x+27k^2-9=0 .
+$$
+
+$x=3$ 是方程的一个根，由韦达定理，$3x_A=\dfrac{27k^2-9}{1+3k^2}$，$x_A=\dfrac{9k^2-3}{1+3k^2}$．
+
+由中点坐标公式，$x_H=\dfrac{x_A+3}2=\dfrac{9k^2}{1+3k^2}$，$y_H=k\left(x_H-3\right)=-\dfrac{3k}{1+3k^2}$．
+
+$k=0$ 时 $H$ 为原点，$OH$ 的斜率不存在，故 $k\neq0$，$k_{OH}=\dfrac{y_H}{x_H}=-\dfrac1{3k}$．
+
+由 $-\dfrac1{3k}=-\dfrac13$ 得 $k=1$，此时 $x_A=\dfrac32\neq3$．
+
+\result{所以直线 $AP$ 的方程为 $y=x-3$．}
+\end{solution}
+
+\begin{remark}
+解法一由点差法求弦的斜率，直线过椭圆上的点 $P$，须检验另一个交点 $A$ 异于 $P$；解法二利用已知根 $x=3$，由两根之积求出另一个交点．
+\end{remark}
+
+\importance{3}
+% 题源ID：L09-MMS2-E05；类别：原创；精确路径：—；题号：—；范围：点差法的必要性与中点弦的存在性．
+\begin{example}[][44mm]
+已知椭圆 $\dfrac{x^2}4+y^2=1$．分别判断是否存在以 $H_1\left(1,\dfrac12\right)$ 为中点的弦、以 $H_2\left(1,1\right)$ 为中点的弦；若存在，求出弦所在直线的方程．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{要判断以 $H$ 为中点的弦是否存在}\from\paths{\ok{位置关系：$H$ 在椭圆内部}（结论（3），不需联立）\\[2pt]\ok{点差法求出直线后联立}\from$\Delta>0$\\\no{只用点差法}{只得必要条件，$H_2$ 也能求出直线}}}
+
+\map{\goal{以 $H_1$ 为中点的弦的斜率 $k$}\from\paths{\ok{点差法：$k\cdot k_{OH_1}=-\frac14$}\\[2pt]\ok{韦达定理：$x_1+x_2=2$}（先排除直线 $x=1$）}}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（点差法）}
+\begin{branches}
+\item[对 $H_1$：]由\mbox{结论~\ref{c9:mid}（1）}，$k\cdot\dfrac{1/2}1=-\dfrac14$，$k=-\dfrac12$，直线为 $y-\dfrac12=-\dfrac12\left(x-1\right)$，即 $x+2y-2=0$．
+
+代入椭圆方程得 $x^2-2x=0$，两个交点为 $\left(0,1\right)$、$\left(2,0\right)$，其中点为 $H_1$．
+
+所以弦存在，方程为 $x+2y-2=0$．
+
+\item[对 $H_2$：]由点差法，$k\cdot\dfrac11=-\dfrac14$，$k=-\dfrac14$，直线为 $y-1=-\dfrac14\left(x-1\right)$，即 $x+4y-5=0$．
+
+代入椭圆方程，得 $5x^2-10x+9=0$，判别式 $\Delta=100-180<0$，直线与椭圆没有交点．
+
+所以以 $H_2$ 为中点的弦不存在．
+\end{branches}
+
+\result{所以以 $H_1$ 为中点的弦存在，所在直线的方程为 $x+2y-2=0$；以 $H_2$ 为中点的弦不存在．}
+
+\method{解法二（位置关系）}$\dfrac14+\left(\dfrac12\right)^2<1$，$H_1$ 在椭圆内部；$\dfrac14+1^2>1$，$H_2$ 在椭圆外部．
+
+由\mbox{结论~\ref{c9:mid}（3）}，以 $H_1$ 为中点的弦存在，以 $H_2$ 为中点的弦不存在．
+
+求以 $H_1$ 为中点的弦：直线 $x=1$ 被椭圆截得的弦的中点为 $\left(1,0\right)$，不合题意，故弦的斜率存在，设为 $y=k\left(x-1\right)+\dfrac12$，代入 $x^2+4y^2=4$，得
+$$
+\left(1+4k^2\right)x^2+4k\left(1-2k\right)x+\left(1-2k\right)^2-4=0 .
+$$
+由韦达定理，$x_1+x_2=-\dfrac{4k\left(1-2k\right)}{1+4k^2}=2$，解得 $k=-\dfrac12$，弦所在直线的方程为 $x+2y-2=0$．
+
+\centerfigure{\FigMidExist}{$H_1$ 在椭圆内部，以 $H_1$ 为中点的弦存在；$H_2$ 在椭圆外部，点差法所得直线与椭圆没有公共点}
+
+\result{所以以 $H_1$ 为中点的弦存在，所在直线的方程为 $x+2y-2=0$；以 $H_2$ 为中点的弦不存在．}
+\end{solution}
+
+\begin{remark}
+对 $H_1$、$H_2$，点差法都能求出一条直线，只有经过检验才能判断弦是否存在．
+
+解法二先由点与椭圆的位置关系判断存在性，再求直线，判断时不需联立．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E06；类别：规范化整理；精确路径：素材/2024二模/02-2024嘉定二模.pdf；题号：T20；范围：取原第（2）问，仅统一符号和排版．
+\begin{example}[2024嘉定二模·T20（2）][54mm]
+已知椭圆 $\dfrac{x^2}4+\dfrac{y^2}2=1$，不同的两点 $A$、$B$ 在椭圆上，且直线 $AB$ 的斜率为 $1$．求弦 $AB$ 的中点 $H$ 的轨迹方程．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：一组斜率为 $1$ 的平行弦的中点}{由点差法，中点在过中心的直线上；轨迹还须确定 $x_0$ 的范围．也可设 $y=x+m$，由韦达定理消去 $m$，范围由 $\Delta>0$ 给出．}
+
+\map{\goal{$H\left(x_0,y_0\right)$ 的轨迹}\from\need{必要：点差法\so$x_0+2y_0=0$；$H$ 在椭圆内部\so$\left\lvert x_0\right\rvert<\frac{2\sqrt6}3$\\[2pt]充分：该段上每点在椭圆内部\so{}以它为中点、斜率为 $1$ 的弦存在}}
+\end{thinkmap}
+
+\begin{solution}
+设 $H\left(x_0,y_0\right)$．
+
+\method{解法一（点差法）}由\mbox{结论~\ref{c9:mid}（1）}，$\dfrac{x_0}4+\dfrac{y_0}2\cdot1=0$，即 $x_0+2y_0=0$，$H$ 在直线 $x+2y=0$ 上．
+
+由\mbox{结论~\ref{c9:mid}（3）}，$H$ 在椭圆内部：以 $y_0=-\dfrac{x_0}2$ 代入 $\dfrac{x_0^2}4+\dfrac{y_0^2}2<1$，得 $\dfrac38x_0^2<1$，即 $-\dfrac{2\sqrt6}3<x_0<\dfrac{2\sqrt6}3$．
+
+\centerfigure{\FigParallelMid}{斜率为 $1$ 的弦的中点在直线 $x+2y=0$ 上，两端为切点，不在轨迹上}
+
+反之，直线 $x+2y=0$ 上满足该范围的点在椭圆内部，由\mbox{结论~\ref{c9:mid}（3）}，以它为中点的弦存在；由\mbox{结论~\ref{c9:mid}（1）}，$x_0\neq0$ 时弦的斜率 $k$ 满足 $\dfrac{x_0}4-\dfrac{kx_0}4=0$，$k=1$；$x_0=0$ 时弦 $y=x$ 的中点为原点．
+
+\result{所以 $H$ 的轨迹方程为 $x+2y=0$（$-\dfrac{2\sqrt6}3<x<\dfrac{2\sqrt6}3$）．}
+
+\method{解法二（参数法）}设 $AB\colon y=x+m$，代入 $x^2+2y^2=4$，得 $3x^2+4mx+2m^2-4=0$．
+
+由判别式 $\Delta=16m^2-12\left(2m^2-4\right)>0$，得 $m^2<6$．
+
+由韦达定理与中点坐标公式，$x_0=-\dfrac{2m}3$，$y_0=x_0+m=\dfrac m3$．
+
+消去参数 $m$，得 $x_0+2y_0=0$；由 $m^2<6$，$-\dfrac{2\sqrt6}3<x_0<\dfrac{2\sqrt6}3$．
+
+\result{所以 $H$ 的轨迹方程为 $x+2y=0$（$-\dfrac{2\sqrt6}3<x<\dfrac{2\sqrt6}3$），是直线 $x+2y=0$ 在椭圆内部的部分．}
+\end{solution}
+
+\begin{remark}
+椭圆的一组平行弦的中点在同一条过中心的直线上，轨迹为该直线在椭圆内部的部分；两个端点是斜率为 $1$ 的切线的切点．
+\end{remark}
+
+\section{设而不求与向量条件}
+
+两个交点的坐标\term{设而不求}，由\term{韦达定理}表示 $x_1+x_2$、$x_1x_2$；向量条件由坐标运算化为这两个量的关系．
+
+\begin{conclusion}[设而不求与弦长]\label{c9:vieta}
+\begin{points}
+\item 设直线：斜率存在时设 $y=kx+m$，另行讨论直线 $x=s$；过点 $\left(n,0\right)$ 的直线可设为 $x=ty+n$，另行讨论 $x$ 轴．
+\item 联立消元，由 $A\neq0$，$\Delta>0$ 写出参数的范围；由韦达定理写出 $x_1+x_2$、$x_1x_2$，将条件与目标化为这两个量的表达式．
+\item 直线 $y=kx+m$ 与曲线交于 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$ 时，$\left\lvert AB\right\rvert=\sqrt{1+k^2}\,\left\lvert x_1-x_2\right\rvert=\sqrt{1+k^2}\cdot\dfrac{\sqrt\Delta}{\left\lvert A\right\rvert}$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[向量条件的坐标化]\label{c9:vec}
+\begin{points}
+\item $\overrightarrow{AM}\perp\overrightarrow{AN}$ 当且仅当 $\left(x_1-x_A\right)\left(x_2-x_A\right)+\left(y_1-y_A\right)\left(y_2-y_A\right)=0$；$A$ 异于 $M$、$N$ 时，以 $MN$ 为直径的圆过点 $A$ 当且仅当 $\overrightarrow{AM}\cdot\overrightarrow{AN}=0$．
+\item 设 $H$ 为 $MN$ 的中点，则 $\overrightarrow{QM}+\overrightarrow{QN}=2\overrightarrow{QH}$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+弦长：由 $y_1-y_2=k\left(x_1-x_2\right)$ 及两点间的距离公式，$\left\lvert AB\right\rvert=\sqrt{1+k^2}\,\left\lvert x_1-x_2\right\rvert$；由韦达定理，$\left(x_1-x_2\right)^2=\left(x_1+x_2\right)^2-4x_1x_2=\dfrac{\Delta}{A^2}$．
+
+以 $MN$ 为直径的圆：$A$ 异于 $M$、$N$ 时，由圆周角定理的推论（直径所对的圆周角是直角）及其逆命题，$A$ 在圆上当且仅当 $\angle MAN=90^\circ$．
+
+向量和：$\overrightarrow{QM}+\overrightarrow{QN}=\left(\overrightarrow{QH}+\overrightarrow{HM}\right)+\left(\overrightarrow{QH}+\overrightarrow{HN}\right)$，而 $\overrightarrow{HM}+\overrightarrow{HN}=\vec0$．
+\end{derivation}
+
+\begin{explanation}
+数量积条件展开后含 $x_1x_2$、$x_1+x_2$ 与 $y_1y_2$、$y_1+y_2$，将 $y_i$ 以直线方程代换后代入韦达定理．
+
+直线过 $x$ 轴上的点时设为 $x=ty+n$，可避免斜率不存在的讨论．
+\end{explanation}
+
+\begin{attention}
+二次项系数可能为负，弦长公式中的 $\left\lvert A\right\rvert$ 不能写作 $A$；设 $x=ty+n$ 时须单独检验 $x$ 轴．
+
+由 $\overrightarrow{AM}\cdot\overrightarrow{AN}=0$ 得到“以 $MN$ 为直径的圆过 $A$”，要求 $A$ 异于 $M$、$N$；求得的直线若经过点 $A$，则交点与 $A$ 重合，须舍去．
+\end{attention}
+
+\importance{2}
+% 题源ID：L09-MMS2-E07；类别：原创；精确路径：—；题号：—；范围：过 x 轴上非焦点的定点的弦，由弦长求直线，设 x=ty+1 并单独检验 x 轴．
+\begin{example}[][50mm]
+已知椭圆 $\Gamma\colon\dfrac{x^2}4+y^2=1$，过点 $D\left(1,0\right)$ 的直线 $l$ 与 $\Gamma$ 交于 $A$、$B$ 两点．若 $\left\lvert AB\right\rvert=\dfrac{8\sqrt2}5$，求直线 $l$ 的方程．
+\end{example}
+
+\begin{thinkmap}
+\map{\casesplit{$l$ 是否为 $x$ 轴}{\when{$x$ 轴}{$\left\lvert AB\right\rvert=4$，舍去}\\[2pt]\when{其余直线}{设 $l\colon x=ty+1$（含斜率不存在的直线），以 $t$ 表示 $\left\lvert AB\right\rvert$}}}
+
+\map{\goal{以 $t$ 表示 $\left\lvert AB\right\rvert$}\from\paths{\ok{弦长公式 $\sqrt{1+t^2}\,\left\lvert y_1-y_2\right\rvert$}\from{}韦达定理\\\no{焦半径公式}{$D\left(1,0\right)$ 不是焦点，焦点为 $\left(\pm\sqrt3,0\right)$}\\\no{解出 $A$、$B$ 的坐标}{坐标含 $t$ 的根式，运算繁}}}
+\end{thinkmap}
+
+\begin{solution}
+$l$ 为 $x$ 轴时，$A$、$B$ 为 $\left(\pm2,0\right)$，$\left\lvert AB\right\rvert=4$，不合题意．
+
+由\mbox{结论~\ref{c9:vieta}（1）}，设 $l\colon x=ty+1$，$A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$，代入 $x^2+4y^2=4$，得
+$$
+\left(t^2+4\right)y^2+2ty-3=0 .
+$$
+
+$D$ 在椭圆内部，判别式 $\Delta=4t^2+12\left(t^2+4\right)=16\left(t^2+3\right)>0$．
+
+由韦达定理，$y_1+y_2=-\dfrac{2t}{t^2+4}$，$y_1y_2=-\dfrac3{t^2+4}$，故 $\left(y_1-y_2\right)^2=\left(y_1+y_2\right)^2-4y_1y_2=\dfrac{\Delta}{\left(t^2+4\right)^2}$．
+
+由 $x_1-x_2=t\left(y_1-y_2\right)$ 及两点间的距离公式，
+$$
+\left\lvert AB\right\rvert=\sqrt{1+t^2}\,\left\lvert y_1-y_2\right\rvert=\frac{4\sqrt{\left(t^2+1\right)\left(t^2+3\right)}}{t^2+4} .
+$$
+
+由 $\left\lvert AB\right\rvert=\dfrac{8\sqrt2}5$，两边平方并记 $u=t^2$，得 $25\left(u+1\right)\left(u+3\right)=8\left(u+4\right)^2$，即 $17u^2+36u-53=0$，$\left(u-1\right)\left(17u+53\right)=0$．
+
+由 $u\geq0$，$u=1$，$t=\pm1$．
+
+\result{所以 $l$ 的方程为 $y=x-1$ 或 $y=-x+1$．}
+\end{solution}
+
+\begin{remark}
+直线设为 $x=ty+n$ 时，由 $x_1-x_2=t\left(y_1-y_2\right)$，弦长为 $\sqrt{1+t^2}\,\left\lvert y_1-y_2\right\rvert$，与\mbox{结论~\ref{c9:vieta}（3）}中 $x$、$y$ 的地位互换．
+\end{remark}
+
+\importance{3}
+% 题源ID：L09-MMS2-E08；类别：规范化整理；精确路径：素材/2022二模/1440-浦东新区高三二模（2022.06）.pdf；题号：T20；范围：取原第（2）问（原第（1）问为通径长的直接计算，不采用），明确 O 为坐标原点，仅统一符号和排版．
+\begin{example}[2022浦东二模·T20（2）][60mm][\aux{\FigLeftFocusChord}]
+已知椭圆 $E\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 的左焦点为 $F_1$，过 $F_1$ 的直线 $l$ 与椭圆交于不同的两点 $A$、$B$，$O$ 为坐标原点．若 $\overrightarrow{OA}\cdot\overrightarrow{OB}=-2$，求直线 $l$ 的方程．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：直线过 $x$ 轴上的点 $F_1$，条件为 $\overrightarrow{OA}\cdot\overrightarrow{OB}$ 的值}{设 $l\colon x=ty-1$（含斜率不存在的直线），$x$ 轴单独检验（数量积为 $-4$，舍去）；数量积坐标化为 $x_1x_2+y_1y_2$，其中 $x_1x_2=\left(ty_1-1\right)\left(ty_2-1\right)$，由韦达定理化为 $t$ 的方程．用极化恒等式须同时求弦的中点与弦长，运算更繁．}
+\end{thinkmap}
+
+\begin{solution}
+$F_1\left(-1,0\right)$．
+
+$l$ 为 $x$ 轴时，$A$、$B$ 为 $\left(\pm2,0\right)$，$\overrightarrow{OA}\cdot\overrightarrow{OB}=-4$，不合题意．
+
+由\mbox{结论~\ref{c9:vieta}（1）}，设 $l\colon x=ty-1$，$A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$，代入 $3x^2+4y^2=12$，得
+$$
+\left(3t^2+4\right)y^2-6ty-9=0 .
+$$
+
+$F_1$ 在椭圆内部，判别式 $\Delta=36t^2+36\left(3t^2+4\right)>0$ 恒成立．
+
+由韦达定理，$y_1+y_2=\dfrac{6t}{3t^2+4}$，$y_1y_2=-\dfrac9{3t^2+4}$．
+
+于是
+$$
+x_1x_2=\left(ty_1-1\right)\left(ty_2-1\right)=t^2y_1y_2-t\left(y_1+y_2\right)+1=\frac{4-12t^2}{3t^2+4} .
+$$
+
+由数量积的坐标运算，$\overrightarrow{OA}\cdot\overrightarrow{OB}=x_1x_2+y_1y_2=\dfrac{-12t^2-5}{3t^2+4}=-2$，解得 $t^2=\dfrac12$，$t=\pm\dfrac{\sqrt2}2$．
+
+\result{所以 $l$ 的方程为 $y=\sqrt2\left(x+1\right)$ 或 $y=-\sqrt2\left(x+1\right)$．}
+\end{solution}
+
+\begin{remark}
+直线过 $x$ 轴上的点 $F_1$ 时，设为 $x=ty-1$ 可包含斜率不存在的情形，但不包含 $x$ 轴本身，须单独检验．
+\end{remark}
+
+\section{焦点弦}
+
+过焦点的弦称为\term{焦点弦}．椭圆上的点到焦点的距离（焦半径）的公式见第八课结论《椭圆的定义与焦半径》．
+
+\begin{conclusion}[焦点弦]\label{c9:focal}
+\begin{points}
+\item 过焦点 $F\left(c,0\right)$ 且不与 $x$ 轴重合的弦所在直线可设为 $x=ty+c$；弦 $PQ$ 满足 $\overrightarrow{PF}=\lambda\overrightarrow{FQ}$ 时，$y_P=-\lambda y_Q$．
+\item 椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>b>0$）的离心率为 $e$，焦点弦 $AB$ 的端点为 $A\left(x_1,y_1\right)$、$B\left(x_2,y_2\right)$：过右焦点时 $\left\lvert AB\right\rvert=2a-e\left(x_1+x_2\right)$，过左焦点时 $\left\lvert AB\right\rvert=2a+e\left(x_1+x_2\right)$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+$\overrightarrow{PF}=\lambda\overrightarrow{FQ}$ 的纵坐标满足 $0-y_P=\lambda\left(y_Q-0\right)$，得\mbox{结论~\ref{c9:focal}（1）}．
+
+焦点弦长：焦点在弦 $AB$ 上，$\left\lvert AB\right\rvert=\left\lvert AF\right\rvert+\left\lvert BF\right\rvert$；由第八课结论（椭圆的定义与焦半径），过右焦点时 $\left\lvert AF\right\rvert+\left\lvert BF\right\rvert=\left(a-ex_1\right)+\left(a-ex_2\right)$，过左焦点时为 $\left(a+ex_1\right)+\left(a+ex_2\right)$，得\mbox{结论~\ref{c9:focal}（2）}．
+\end{derivation}
+
+\begin{explanation}
+焦点弦被焦点分为两条焦半径，由焦半径公式，弦长与两段的和、积都化为 $x_1+x_2$、$x_1x_2$ 的式子，适用于条件或目标含焦点弦长、焦点到端点的距离的问题；与弦长公式相比不需对判别式开方．
+
+焦点弦定比的条件由\mbox{结论~\ref{c9:focal}（1）}化为纵坐标之比，与韦达定理联立消元．
+
+检验定比问题的答案：设射线 $F_1A$ 的方向角为 $\theta$（$F_1$ 为左焦点），以 $x_A=-c+\left\lvert AF_1\right\rvert\cos\theta$ 代入焦半径公式 $\left\lvert AF_1\right\rvert=a+ex_A$，得 $\left\lvert AF_1\right\rvert=\dfrac{b^2}{a-c\cos\theta}$；焦点弦被焦点分成的两段之比为 $\lambda$（$\lambda>1$）时，$e\left\lvert\cos\theta\right\rvert=\dfrac{\lambda-1}{\lambda+1}$．
+
+徐汇二模T20（2）中 $e=\dfrac12$，$\lambda=2$，得 $\left\lvert\cos\theta\right\rvert=\dfrac23$，直线的斜率为 $\pm\dfrac{\sqrt5}2$，与解答一致．
+\end{explanation}
+
+\importance{2}
+% 题源ID：L09-MMS2-E09；类别：规范化整理；精确路径：素材/2023一模/149-2023浦东一模.pdf；题号：T20；范围：取原第（2）问，原题的椭圆 C1、直线 l1 记作 Γ、l，删去与本问无关的左焦点 F1，右焦点 F2 记作 F，仅统一符号和排版．
+\begin{example}[2023浦东一模·T20（2）][50mm]
+已知椭圆 $\Gamma\colon\dfrac{x^2}4+y^2=1$ 的右焦点为 $F$，直线 $l$ 过点 $F$ 且与圆 $x^2+y^2=1$ 相切，$l$ 与 $\Gamma$ 交于 $A$、$B$ 两点．求弦长 $\left\lvert AB\right\rvert$．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$l$ 过焦点 $F$，所求为焦点弦长}{先由 $l$ 与圆相切求斜率：圆心到 $l\colon y=k\left(x-\sqrt3\right)$ 的距离为 $1$；弦长用焦半径公式 $2a-e\left(x_1+x_2\right)$，只须两根之和，弦长公式则须计算判别式并开方．}
+\end{thinkmap}
+
+\begin{solution}
+$a=2$，$c=\sqrt3$，$F\left(\sqrt3,0\right)$，离心率 $e=\dfrac{\sqrt3}2$．
+
+直线 $x=\sqrt3$ 到原点的距离为 $\sqrt3\neq1$，故 $l$ 的斜率存在，设 $l\colon y=k\left(x-\sqrt3\right)$．
+
+由点到直线的距离公式，$\dfrac{\sqrt3\left\lvert k\right\rvert}{\sqrt{1+k^2}}=1$，得 $k^2=\dfrac12$．
+
+代入 $x^2+4y^2=4$，得 $x^2+2\left(x-\sqrt3\right)^2=4$，即
+$$
+3x^2-4\sqrt3x+2=0 ,
+$$
+判别式 $\Delta=48-24=24>0$；由韦达定理，$x_1+x_2=\dfrac{4\sqrt3}3$．
+
+\method{解法一（焦半径）}由\mbox{结论~\ref{c9:focal}（2）}，$\left\lvert AB\right\rvert=2a-e\left(x_1+x_2\right)=4-\dfrac{\sqrt3}2\cdot\dfrac{4\sqrt3}3=2$．
+
+\method{解法二（弦长公式）}由\mbox{结论~\ref{c9:vieta}（3）}，$\left\lvert AB\right\rvert=\sqrt{1+k^2}\cdot\dfrac{\sqrt\Delta}3=\sqrt{\dfrac32}\cdot\dfrac{2\sqrt6}3=2$．
+
+$k=\dfrac{\sqrt2}2$ 与 $k=-\dfrac{\sqrt2}2$ 的两条直线关于 $x$ 轴对称，弦长相等．
+
+\result{所以 $\left\lvert AB\right\rvert=2$．}
+\end{solution}
+
+\begin{remark}
+焦点弦长由焦半径公式化为 $x_1+x_2$ 的一次式，只用到两根之和；弦长公式须计算判别式并开方．
+\end{remark}
+
+\importance{3}
+% 题源ID：L09-MMS2-E10；类别：规范化整理；精确路径：素材/2024二模/08-2024徐汇二模.pdf；题号：T20；范围：取原第（2）问，仅统一符号和排版．
+\begin{example}[2024徐汇二模·T20（2）][60mm][\aux{\FigRatioChord}]
+已知椭圆 $C\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 的左焦点为 $F_1$，右顶点为 $A_2$．直线 $l$ 与椭圆交于不同的两点 $M$、$N$，且 $l$ 不过点 $A_2$．若 $\overrightarrow{NF_1}=2\overrightarrow{F_1M}$，求直线 $l$ 的方程．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{目标：直线 $l$}\from\need{$l$ 过 $F_1$\from$\overrightarrow{NF_1}=2\overrightarrow{F_1M}$\\$l$ 的斜率}}
+
+\map{\goal{$l$ 的斜率}\from\paths{\ok{纵坐标之比：$y_N=-2y_M$}\from{}与韦达定理联立，消去 $y_M$\\[2pt]\ok{焦半径：$\left\lvert NF_1\right\rvert=2\left\lvert F_1M\right\rvert$}\from{}与 $x_N=-3-2x_M$ 联立，求 $x_M$}}
+\end{thinkmap}
+
+\begin{solution}
+由 $\overrightarrow{NF_1}=2\overrightarrow{F_1M}$，$F_1\left(-1,0\right)$ 在直线 $l$ 上．
+
+\method{解法一（韦达定理）}$l$ 不过 $A_2$，不是 $x$ 轴，由\mbox{结论~\ref{c9:focal}（1）}，设 $l\colon x=ty-1$，代入 $3x^2+4y^2=12$，得
+$$
+\left(3t^2+4\right)y^2-6ty-9=0 ,
+$$
+由韦达定理，$y_M+y_N=\dfrac{6t}{3t^2+4}$，$y_My_N=-\dfrac9{3t^2+4}$．
+
+由\mbox{结论~\ref{c9:focal}（1）}，$y_N=-2y_M$．
+
+代入得 $-y_M=\dfrac{6t}{3t^2+4}$，$-2y_M^2=-\dfrac9{3t^2+4}$．
+
+消去 $y_M$：$2\cdot\dfrac{36t^2}{\left(3t^2+4\right)^2}=\dfrac9{3t^2+4}$，即 $72t^2=9\left(3t^2+4\right)$，$t^2=\dfrac45$，$t=\pm\dfrac{2\sqrt5}5$．
+
+\result{所以直线 $l$ 的方程为 $x=\pm\dfrac{2\sqrt5}5y-1$，即 $y=\pm\dfrac{\sqrt5}2\left(x+1\right)$．}
+
+\method{解法二（焦半径）}设 $M\left(x_M,y_M\right)$，$N\left(x_N,y_N\right)$．
+
+由 $\overrightarrow{NF_1}=2\overrightarrow{F_1M}$ 的横坐标，$-1-x_N=2\left(x_M+1\right)$，即 $x_N=-3-2x_M$．
+
+又 $\left\lvert NF_1\right\rvert=2\left\lvert F_1M\right\rvert$，由第八课结论（椭圆的定义与焦半径），$\left\lvert F_1M\right\rvert=2+\dfrac12x_M$，$\left\lvert NF_1\right\rvert=2+\dfrac12x_N$，于是 $2+\dfrac12x_N=4+x_M$，即 $x_N=4+2x_M$．
+
+与 $x_N=-3-2x_M$ 联立，得 $x_M=-\dfrac74$．
+
+代入椭圆方程，$y_M^2=3\left(1-\dfrac{49}{64}\right)=\dfrac{45}{64}$，$y_M=\pm\dfrac{3\sqrt5}8$．
+
+\result{直线 $l$ 即直线 $F_1M$，斜率为 $\dfrac{y_M}{x_M+1}=\mp\dfrac{\sqrt5}2$，所以 $l$ 的方程为 $y=\pm\dfrac{\sqrt5}2\left(x+1\right)$．}
+\end{solution}
+
+\begin{remark}
+过焦点的弦被焦点分成定比时，可将向量关系化为纵坐标之比，与韦达定理联立消元；也可由焦半径公式将长度之比化为横坐标的一次方程，不需联立直线与椭圆．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E11；类别：原创；精确路径：—；题号：—；范围：焦点弦被焦点分成的两段的倒数和为定值，并由此求两段之积的取值范围，含斜率不存在的弦．
+\begin{example}[][64mm]
+已知椭圆 $\Gamma\colon\dfrac{x^2}9+\dfrac{y^2}5=1$ 的左焦点为 $F$，过 $F$ 的直线 $l$ 与 $\Gamma$ 交于 $A$、$B$ 两点．
+\begin{parts}
+\item 证明：$\dfrac1{\left\lvert AF\right\rvert}+\dfrac1{\left\lvert BF\right\rvert}$ 为定值；
+\item 求 $\left\lvert AF\right\rvert\cdot\left\lvert BF\right\rvert$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）\goal{欲证 $\frac{\left\lvert AF\right\rvert+\left\lvert BF\right\rvert}{\left\lvert AF\right\rvert\cdot\left\lvert BF\right\rvert}$ 为定值}\from\need{斜率不存在：$\left\lvert AF\right\rvert=\left\lvert BF\right\rvert=\frac53$\\$l\colon y=k\left(x+2\right)$：和与积以 $x_1+x_2$、$x_1x_2$ 表示}}
+
+\map{\goal{以 $x_1$、$x_2$ 表示 $\left\lvert AF\right\rvert$、$\left\lvert BF\right\rvert$}\from\paths{\ok{焦半径公式 $\left\lvert AF\right\rvert=3+\frac23x_1$}（$F$ 为焦点，一次式）\\\no{两点间的距离公式}{含根式，不能代入韦达定理}}}
+
+\map{（2）\goal{目标：$\left\lvert AF\right\rvert\cdot\left\lvert BF\right\rvert$ 的范围}\from\paths{\ok{由（1）：$\left\lvert AF\right\rvert\cdot\left\lvert BF\right\rvert=\frac56\left\lvert AB\right\rvert$}\from$\left\lvert AB\right\rvert$ 的范围\\\no{基本不等式}{$\left\lvert AF\right\rvert+\left\lvert BF\right\rvert$ 不是定值，得不到范围}}}
+\end{thinkmap}
+
+\begin{solution}
+$a=3$，$b^2=5$，$c=2$，$F\left(-2,0\right)$，离心率 $e=\dfrac23$．
+
+设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$；由第八课结论（椭圆的定义与焦半径），$\left\lvert AF\right\rvert=3+\dfrac23x_1$，$\left\lvert BF\right\rvert=3+\dfrac23x_2$．
+\begin{parts}
+\item
+\begin{branches}
+\item[斜率不存在时：]$l\colon x=-2$，$y^2=5\left(1-\dfrac49\right)=\dfrac{25}9$，$\left\lvert AF\right\rvert=\left\lvert BF\right\rvert=\dfrac53$，$\dfrac1{\left\lvert AF\right\rvert}+\dfrac1{\left\lvert BF\right\rvert}=\dfrac65$．
+\item[斜率存在时：]设 $l\colon y=k\left(x+2\right)$，代入 $5x^2+9y^2=45$，得
+$$
+\left(5+9k^2\right)x^2+36k^2x+36k^2-45=0 .
+$$
+
+$F$ 在椭圆内部，$\Delta>0$；由韦达定理，$x_1+x_2=-\dfrac{36k^2}{5+9k^2}$，$x_1x_2=\dfrac{36k^2-45}{5+9k^2}$．
+
+于是
+$$
+\left\lvert AF\right\rvert+\left\lvert BF\right\rvert=6+\frac23\left(x_1+x_2\right)=\frac{30\left(1+k^2\right)}{5+9k^2} ,
+$$
+$$
+\left\lvert AF\right\rvert\cdot\left\lvert BF\right\rvert=9+2\left(x_1+x_2\right)+\frac49x_1x_2=\frac{25\left(1+k^2\right)}{5+9k^2} .
+$$
+
+所以 $\dfrac1{\left\lvert AF\right\rvert}+\dfrac1{\left\lvert BF\right\rvert}=\dfrac{\left\lvert AF\right\rvert+\left\lvert BF\right\rvert}{\left\lvert AF\right\rvert\cdot\left\lvert BF\right\rvert}=\dfrac{30}{25}=\dfrac65$．
+\end{branches}
+
+\result{所以 $\dfrac1{\left\lvert AF\right\rvert}+\dfrac1{\left\lvert BF\right\rvert}$ 为定值 $\dfrac65$．}
+
+\item 由第（1）问，$\left\lvert AF\right\rvert\cdot\left\lvert BF\right\rvert=\dfrac56\left(\left\lvert AF\right\rvert+\left\lvert BF\right\rvert\right)=\dfrac56\left\lvert AB\right\rvert$．
+
+斜率存在时，
+$$
+\left\lvert AB\right\rvert=\frac{30\left(1+k^2\right)}{5+9k^2}=\frac{10}3\left(1+\frac4{5+9k^2}\right) ,
+$$
+由 $k^2\in\left[0,+\infty\right)$，$\dfrac4{5+9k^2}\in\left(0,\dfrac45\right]$，得 $\left\lvert AB\right\rvert\in\left(\dfrac{10}3,6\right]$，$k=0$ 时取 $6$．
+
+斜率不存在时，$\left\lvert AB\right\rvert=\dfrac{10}3$（通径）．
+
+故 $\left\lvert AB\right\rvert\in\left[\dfrac{10}3,6\right]$．
+
+\result{所以 $\left\lvert AF\right\rvert\cdot\left\lvert BF\right\rvert$ 的取值范围是 $\left[\dfrac{25}9,5\right]$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+一般地，椭圆的焦点弦被焦点分成的两段满足 $\dfrac1{\left\lvert AF\right\rvert}+\dfrac1{\left\lvert BF\right\rvert}=\dfrac{2a}{b^2}$，于是 $\left\lvert AF\right\rvert\cdot\left\lvert BF\right\rvert=\dfrac{b^2}{2a}\left\lvert AB\right\rvert$；焦点弦长的最小值为通径长 $\dfrac{2b^2}a$，最大值为长轴长 $2a$．
+\end{remark}
+
+\section{综合运用}
+
+\importance{3}
+% 题源ID：L09-MMS2-E12；类别：规范化整理；精确路径：素材/2022二模/1431-宝山区高三二模（2022.06）.pdf；题号：T20；范围：取原第（3）问，保留原题中的双曲线、直线 y=kx+1 与两个不同交点的条件（原题的焦点 F1、F2 只用于第（1）问，不列出），问句“是否存在……？”改为指令“判断是否存在……．”，补充仅在教师版出现的精确 TikZ 图，仅统一符号和排版．
+\begin{example}[2022宝山二模·T20（3）][70mm][\aux{\FigIsoscelesRight}]
+已知双曲线 $\Gamma\colon\dfrac{x^2}2-y^2=1$，直线 $l\colon y=kx+1$ 与 $\Gamma$ 有两个不同的交点 $A$、$B$．设 $P$ 为 $x$ 轴上一点．判断是否存在实数 $k$（$k>0$），使得 $\triangle PAB$ 是以点 $P$ 为直角顶点的等腰直角三角形．若存在，求出 $k$ 的值及点 $P$ 的坐标；若不存在，说明理由．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 存在性问题，未知量为 $k$ 与 $P\left(m,0\right)$；等腰直角三角形给出 $\left\lvert PA\right\rvert=\left\lvert PB\right\rvert$ 与 $\angle APB=90^\circ$ 两个条件；两个交点要求 $0<k<1$，$k\neq\dfrac{\sqrt2}2$．
+\xtry 由 $\left\lvert PA\right\rvert=\left\lvert PB\right\rvert$ 与勾股定理 $\left\lvert PA\right\rvert^2+\left\lvert PB\right\rvert^2=\left\lvert AB\right\rvert^2$ 列方程．
+\xstuck 三条边须分别表示，$\left\lvert PA\right\rvert$、$\left\lvert PB\right\rvert$ 是 $x_1$、$x_2$ 的非对称式，不能代入韦达定理，运算繁．
+\xturn 两个条件都化为对称式：等腰化为 $PG\perp AB$（$G$ 为 $AB$ 的中点），记 $D=1-2k^2$，由韦达定理得 $m=\dfrac{3k}D$；直角化为 $\overrightarrow{PA}\cdot\overrightarrow{PB}=0$，或斜边上的中线 $\left\lvert PG\right\rvert=\dfrac12\left\lvert AB\right\rvert$．
+\xpath \map{$\overrightarrow{PA}\cdot\overrightarrow{PB}=-\dfrac4D-\dfrac{3k^2}{D^2}+1=0$（$y_1y_2=1$）\so$4k^4+k^2-3=0$\so$k^2=\frac34$}
+\xcheck $k=\dfrac{\sqrt3}2$ 满足 $0<k<1$ 且 $k\neq\dfrac{\sqrt2}2$；反过来验证 $P\left(-3\sqrt3,0\right)$ 时两个条件都成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+将 $y=kx+1$ 代入 $x^2-2y^2=2$，得
+$$
+\left(1-2k^2\right)x^2-4kx-4=0 .
+$$
+由\mbox{结论~\ref{c9:meet}（1）}（2），$l$ 与 $\Gamma$ 有两个不同的交点，当且仅当 $1-2k^2\neq0$ 且 $\Delta=16\left(1-k^2\right)>0$．
+
+结合 $k>0$，得 $0<k<1$ 且 $k\neq\dfrac{\sqrt2}2$．
+
+设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$，记 $D=1-2k^2$．
+
+由韦达定理，$x_1+x_2=\dfrac{4k}D$，$x_1x_2=-\dfrac4D$；弦 $AB$ 的中点 $G$ 的坐标为 $x_0=\dfrac{2k}D$，$y_0=kx_0+1=\dfrac1D$．
+
+设 $P\left(m,0\right)$．
+
+$\left\lvert PA\right\rvert=\left\lvert PB\right\rvert$ 时，由等腰三角形的性质（三线合一），$PG\perp AB$，即 $\dfrac{y_0}{x_0-m}=-\dfrac1k$，得 $m=x_0+ky_0=\dfrac{3k}D$．
+
+\method{解法一（斜边上的中线）}此时 $x_0-m=-ky_0$，由两点间的距离公式，$\left\lvert PG\right\rvert=\sqrt{1+k^2}\,\left\lvert y_0\right\rvert=\dfrac{\sqrt{1+k^2}}{\left\lvert D\right\rvert}$．
+
+由\mbox{结论~\ref{c9:vieta}（3）}，$\left\lvert AB\right\rvert=\sqrt{1+k^2}\cdot\dfrac{\sqrt\Delta}{\left\lvert D\right\rvert}=\dfrac{4\sqrt{1+k^2}\,\sqrt{1-k^2}}{\left\lvert D\right\rvert}$．
+
+由直角三角形斜边上的中线等于斜边的一半，$\left\lvert PG\right\rvert=\dfrac12\left\lvert AB\right\rvert$，得 $\sqrt{1-k^2}=\dfrac12$，$k^2=\dfrac34$．
+
+\method{解法二（数量积）}$y_1y_2=k^2x_1x_2+k\left(x_1+x_2\right)+1=1$，由数量积的坐标运算，
+$$
+\overrightarrow{PA}\cdot\overrightarrow{PB}=x_1x_2-m\left(x_1+x_2\right)+m^2+y_1y_2=-\frac4D-\frac{3k^2}{D^2}+1 .
+$$
+
+由 $\overrightarrow{PA}\cdot\overrightarrow{PB}=0$，两边乘 $D^2$，得 $D^2-4D-3k^2=0$，以 $D=1-2k^2$ 代入，整理为 $4k^4+k^2-3=0$，即 $\left(4k^2-3\right)\left(k^2+1\right)=0$，$k^2=\dfrac34$．
+
+两种解法均得 $k^2=\dfrac34$，由 $k>0$，$k=\dfrac{\sqrt3}2$，满足 $0<k<1$ 且 $k\neq\dfrac{\sqrt2}2$，此时 $D=-\dfrac12$，$m=-3\sqrt3$．
+
+反之，$k=\dfrac{\sqrt3}2$，$P\left(-3\sqrt3,0\right)$ 时，$PG\perp AB$，由线段垂直平分线的性质定理，$\left\lvert PA\right\rvert=\left\lvert PB\right\rvert$；又 $\overrightarrow{PA}\cdot\overrightarrow{PB}=0$，$\angle APB=90^\circ$．
+
+\result{所以存在 $k=\dfrac{\sqrt3}2$，此时 $P\left(-3\sqrt3,0\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一用斜边上的中线，须计算弦长；解法二用数量积，代入韦达定理即可，$y_1y_2=1$ 使计算简化．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS2-E13；类别：规范化整理；精确路径：素材/2024二模/12-2024金山二模.pdf；题号：T20；范围：取原第（2）问，仅统一符号和排版．
+\begin{example}[2024金山二模·T20（2）][54mm]
+已知椭圆 $\Gamma\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 的右焦点为 $F$，点 $Q\left(0,\dfrac12\right)$．斜率为 $\dfrac12$ 的直线 $l$ 与椭圆交于不同的两点 $M$、$N$．若 $\overrightarrow{QF}$ 与 $\overrightarrow{QM}+\overrightarrow{QN}$ 平行，求直线 $l$ 的方程．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\overrightarrow{QM}+\overrightarrow{QN}=2\overrightarrow{QH}$（$H$ 为 $MN$ 的中点），弦的斜率已知}{条件化为中点 $H$ 在直线 $QF$ 上，再由点差法确定 $H$ 所在的另一条直线；也可设 $y=\dfrac12x+m$，由韦达定理得 $\overrightarrow{QM}+\overrightarrow{QN}=\left(-m,\dfrac32m-1\right)$，再用平行的坐标条件．}
+
+\map{\goal{中点 $H$}\from\need{$H$ 在直线 $QF$ 上\\$H$ 在 $y=-\frac32x$ 上\from$\frac{x_0}4+\frac{y_0}3\cdot\frac12=0$（点差法）\\弦存在：联立检验}}
+\end{thinkmap}
+
+\begin{solution}
+$F\left(1,0\right)$，$\overrightarrow{QF}=\left(1,-\dfrac12\right)$．
+
+\method{解法一（点差法）}设 $MN$ 的中点为 $H\left(x_0,y_0\right)$，由\mbox{结论~\ref{c9:vec}（2）}，$\overrightarrow{QM}+\overrightarrow{QN}=2\overrightarrow{QH}$，所以 $\overrightarrow{QH}\parallel\overrightarrow{QF}$，$H$ 在直线 $QF\colon y=\dfrac12-\dfrac12x$ 上．
+
+由\mbox{结论~\ref{c9:mid}（1）}，$\dfrac{x_0}4+\dfrac{y_0}3\cdot\dfrac12=0$，即 $y_0=-\dfrac32x_0$，$H$ 在直线 $y=-\dfrac32x$ 上．
+
+$Q$ 不在这条直线上，故 $H\neq Q$．
+
+联立两条直线的方程，得 $H\left(-\dfrac12,\dfrac34\right)$，直线 $l$ 过 $H$、斜率为 $\dfrac12$：$y=\dfrac12x+1$．
+
+检验：代入椭圆方程得 $x^2+x-2=0$，两根为 $1$、$-2$，直线与椭圆有两个交点．
+
+\result{所以 $l$ 的方程为 $y=\dfrac12x+1$．}
+
+\method{解法二（韦达定理）}设 $l\colon y=\dfrac12x+m$，代入 $3x^2+4y^2=12$，得 $x^2+mx+m^2-3=0$．
+
+由判别式 $\Delta=12-3m^2>0$，得 $m^2<4$．
+
+由韦达定理，$x_1+x_2=-m$，$y_1+y_2=\dfrac12\left(x_1+x_2\right)+2m=\dfrac32m$，于是
+$$
+\overrightarrow{QM}+\overrightarrow{QN}=\left(x_1+x_2,\,y_1+y_2-1\right)=\left(-m,\,\frac32m-1\right) .
+$$
+
+由两向量平行的坐标条件，$\left(-m\right)\cdot\left(-\dfrac12\right)-\left(\dfrac32m-1\right)\cdot1=0$，得 $m=1$，满足 $m^2<4$．
+
+\centerfigure{\FigVecMid}{$\overrightarrow{QM}+\overrightarrow{QN}=2\overrightarrow{QH}$：中点 $H$ 是直线 $QF$ 与 $y=-\tfrac32x$ 的交点}
+
+\result{所以 $l$ 的方程为 $y=\dfrac12x+1$．}
+\end{solution}
+
+\begin{remark}
+解法一由点差法求中点 $H$，须检验弦存在；解法二由韦达定理表示向量和，判别式同时给出存在性．
+\end{remark}

@@ -1,0 +1,228 @@
+{
+  "schema_version": 2,
+  "source": "Exercises/Exercise18/figures.tex",
+  "source_sha256": "908db933ec05a1953240222615471b647ce21a0ae204ff95a7a3cc50cbafc690",
+  "labels_in_print_order": [
+    "fig:ev18:stretch",
+    "fig:ev18:ex-area",
+    "fig:ev18:ex-midpoint",
+    "fig:ev16:stretch",
+    "fig:ev16:midpoint-chord",
+    "fig:ev16:inscribed",
+    "fig:ev16:conjugate"
+  ],
+  "coordinate_unit": "TikZ cm before the per-figure scale",
+  "layout": {
+    "macros": {
+      "EVFigXVIExamples": {
+        "placement": "examples",
+        "labels": [
+          "fig:ev18:stretch",
+          "fig:ev18:ex-area",
+          "fig:ev18:ex-midpoint"
+        ],
+        "scales": [
+          0.72,
+          0.55,
+          0.62
+        ],
+        "canvas_widths_cm": [
+          2.736,
+          2.723,
+          2.821
+        ],
+        "canvas_heights_cm": [
+          2.448,
+          2.558,
+          2.449
+        ]
+      },
+      "EVFigXVIMidpointChord": {
+        "placement": "task",
+        "labels": [
+          "fig:ev16:midpoint-chord"
+        ],
+        "canvas_width_cm": null,
+        "canvas_height_cm": null
+      },
+      "EVFigXVIInscribed": {
+        "placement": "task",
+        "labels": [
+          "fig:ev16:inscribed"
+        ],
+        "canvas_width_cm": 2.805,
+        "canvas_height_cm": 2.72
+      },
+      "EVFigXVIConjugate": {
+        "placement": "task",
+        "labels": [
+          "fig:ev16:conjugate"
+        ],
+        "canvas_width_cm": null,
+        "canvas_height_cm": null
+      }
+    },
+    "numeric_coordinates_or_equations_printed": false,
+    "font_or_picture_downscaling": false
+  },
+  "figures": {
+    "stretch": {
+      "label": "fig:ev16:stretch",
+      "caption": "圆压缩为椭圆",
+      "circle_radius_a": 1.5,
+      "lambda": 0.6,
+      "ellipse_b": 0.8999999999999999,
+      "P": [
+        0.9641814145298091,
+        1.149066664678467
+      ],
+      "P_image": [
+        0.9641814145298091,
+        0.6894399988070802
+      ],
+      "Q": [
+        -1.1490666646784669,
+        0.9641814145298092
+      ],
+      "Q_image": [
+        -1.1490666646784669,
+        0.5785088487178855
+      ],
+      "P_on_circle": 4.440892098500626e-16,
+      "Q_on_circle": 0.0,
+      "P_image_on_ellipse": 0.0,
+      "Q_image_on_ellipse": 0.0,
+      "arrows": "vertical segments from each circle point to its image (x unchanged)"
+    },
+    "midpoint_chord": {
+      "label": "fig:ev16:midpoint-chord",
+      "caption": "中点弦",
+      "A0_deg": 200,
+      "B0_deg": 80,
+      "A0": [
+        -1.4095389311788626,
+        -0.513030214988503
+      ],
+      "B0": [
+        0.2604722665003956,
+        1.477211629518312
+      ],
+      "M0": [
+        -0.5745333323392335,
+        0.4820907072649045
+      ],
+      "A": [
+        -1.4095389311788626,
+        -0.3078181289931018
+      ],
+      "B": [
+        0.2604722665003956,
+        0.8863269777109871
+      ],
+      "M": [
+        -0.5745333323392335,
+        0.28925442435894266
+      ],
+      "A_on_ellipse": 0.0,
+      "B_on_ellipse": -1.1102230246251565e-16,
+      "M_is_midpoint_of_AB": [
+        0.0,
+        0.0
+      ],
+      "OM0_dot_A0B0": -2.220446049250313e-16,
+      "k_AB": 0.7150521555565258,
+      "k_OM": -0.5034597787063679,
+      "k_AB_times_k_OM": -0.3599999999999999,
+      "minus_b2_over_a2": -0.35999999999999993,
+      "right_angle_mark_at": "M0 (side 0.15)"
+    },
+    "conjugate": {
+      "label": "fig:ev16:conjugate",
+      "caption": "共轭半径",
+      "P0_deg": 35,
+      "Q0_deg": 125,
+      "P0": [
+        1.2287280664334876,
+        0.8603646545265691
+      ],
+      "Q0": [
+        -0.8603646545265693,
+        1.2287280664334874
+      ],
+      "P": [
+        1.2287280664334876,
+        0.5162187927159414
+      ],
+      "Q": [
+        -0.8603646545265693,
+        0.7372368398600925
+      ],
+      "OP0_dot_OQ0": -4.440892098500626e-16,
+      "conjugacy_x1x2_over_a2_plus_y1y2_over_b2": -5.551115123125783e-17,
+      "OP2_plus_OQ2": 3.06,
+      "a2_plus_b2": 3.0599999999999996,
+      "area_OPQ": 0.6749999999999999,
+      "ab_over_2": 0.6749999999999999,
+      "label_positions": "P label at (1,0.24) and Q label at (-0.86,0.43), placed inside the ellipse clear of OP, OQ",
+      "right_angle_mark_at": "O (side 0.18)"
+    },
+    "verification": "All residuals below 1e-12 (Python math, same formulas as the pgfmath source).",
+    "inscribed": {
+      "label": "fig:ev16:inscribed",
+      "r": 1.35,
+      "angles_deg": [
+        100,
+        218,
+        335
+      ],
+      "d": 0.705373
+    },
+    "ex_area": {
+      "label": "fig:ev18:ex-area",
+      "ellipse": "x^2/4+y^2=1",
+      "circle_radius": 2,
+      "A": [
+        2,
+        0
+      ],
+      "B": [
+        0,
+        1
+      ],
+      "B0": [
+        0,
+        2
+      ],
+      "P": [
+        1.4142,
+        0.7071
+      ],
+      "P0": [
+        1.4142,
+        1.4142
+      ],
+      "max_area": 1.4142
+    },
+    "ex_midpoint": {
+      "label": "fig:ev18:ex-midpoint",
+      "ellipse": "x^2/4+y^2=1",
+      "Q": [
+        1,
+        0
+      ],
+      "locus": "(x-1/2)^2+4y^2=1/4",
+      "A": [
+        0,
+        -1
+      ],
+      "B": [
+        1.6,
+        0.6
+      ],
+      "M": [
+        0.8,
+        -0.2
+      ]
+    }
+  }
+}

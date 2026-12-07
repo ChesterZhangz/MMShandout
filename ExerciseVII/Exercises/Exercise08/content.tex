@@ -1,0 +1,217 @@
+% !FRR editorial-standard: 2026-07
+\unit{08}
+\label{ex:08}
+
+研究求最值与证不等式的两种方法，对应寒假讲义第十课与秋季讲义第二课：
+\begin{points}
+  \item 调整法对最优对象作局部改变，比较改变前后的量，排除最优对象不可能具有的特征；使用前须说明最优对象存在，或从任意对象出发经有限步调整到达指定对象；
+  \item 由平方非负，将条件化为平方之和，或以平均数为中心设元，由取等条件确定对象．
+\end{points}
+
+% 题源ID：EVII-08-E01；类别：原创；数学来源：经典问题（定和正整数拆分的最大积）；精确路径：Exercises/Exercise08/content.tex；题号：例1；范围：2026-11-11 第三轮重新设计，替换原例1（柯西不等式的判别式证明）；取积最大的拆分，依次排除加数 1、不小于 5 的加数、三个 2，得 10=3+3+2+2；2026-11-12 第六轮：写明最优表示存在的依据（定义 7.1），把不妨设改为拆 4 后仍最优再用第三种调整；教学功能：调整法，最优对象由有限性保证存在，局部改变的差由简单因式定号，支撑第1、5、6题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.9cm}\EVFigVIIIExSplit\end{minipage}}]
+%
+将 $10$ 表示为若干个正整数之和（不计加数的顺序），求这些正整数之积的最大值．
+\end{example}
+\begin{analysis}
+表示方法只有有限种，必有一种使积最大．保持和为 $10$，对一两个加数作局部改变并比较前后的积：若积严格增大，最优表示中就不会有被改变的加数．可作的改变有去掉 $1$、拆开较大的数、将三个 $2$ 换为两个 $3$．逐一列举全部表示计算量大，也说明不了结论为何成立．
+\end{analysis}
+\begin{solution}
+全部表示方法的积组成非空有限数集，它有最大值（定义~\ref{def:foundation:extrema}），取一种使积最大的表示．下面三种调整都使积严格增大，与积最大矛盾：
+\begin{branches}
+  \item[含加数 $1$ 时：]由和为 $10$，表示中另有加数 $a$，将 $1$ 与 $a$ 合并为 $a+1$，由 $1\cdot a<a+1$；
+  \item[含加数 $a\geq5$ 时：]将 $a$ 拆为 $2$ 与 $a-2$，由 $2\left(a-2\right)-a=a-4>0$；
+  \item[含三个 $2$ 时：]换为两个 $3$，这三个数之积由 $8$ 变为 $9$．
+\end{branches}
+于是积最大的表示中各加数都属于 $\left\{2,3,4\right\}$．将其中每个 $4$ 拆为 $2+2$，积不变，所得表示的积仍最大，各加数都是 $2$ 或 $3$；对它再用第三种调整，其中 $2$ 至多两个．
+
+设有 $p$ 个 $3$、$q$ 个 $2$，$3p+2q=10$，$q\leq2$．$q=0$、$q=1$ 时 $3p$ 分别为 $10$、$8$，没有整数解，故 $q=2$，$p=2$．所以积的最大值为 $3\times3\times2\times2=36$．
+\end{solution}
+
+% 题源ID：EVII-08-E02；类别：原创；精确路径：Exercises/Exercise08/content.tex；题号：例2；范围：2026-11-11 第三轮重新设计，替换原例2（二元均值不等式与 x+9/x 的最值）；三数和为 6，（1）两两之差的平方和为 0 得 a=b=c=2，（2）b,c 以平均数为中心设元，bc≤m^2 化为 a(3a-12)≤0，端点处 b=c；教学功能：平方和为 0 逐项取等，以平均数为中心设元把存在性条件化为不等式，支撑第2、3、4、6题．
+\begin{example}[][0pt][{\begin{minipage}[t]{5.0cm}\EVFigVIIIExRange\end{minipage}}]
+%
+设实数 $a,b,c$ 满足 $a+b+c=6$．
+\begin{parts}
+  \item 若 $ab+bc+ca=12$，求 $a,b,c$；
+  \item 若 $ab+bc+ca=9$，证明 $0\leq a\leq4$，并求 $a=0$、$a=4$ 时 $b,c$ 的值．
+\end{parts}
+\end{example}
+\begin{analysis}
+对（1），两个条件组合成两两之差的平方和，它为 $0$，每个平方都为 $0$．在（2）中，$b,c$ 的和与积都由 $a$ 确定，以平均数 $m$ 为中心设 $b=m-d$、$c=m+d$，则 $bc=m^2-d^2\leq m^2$，当且仅当 $b=c$ 时取等号；于是 $b,c$ 存在的条件化为 $a$ 的不等式．消去 $c$ 所得的二元二次式难以确定 $a$ 的范围．
+\end{analysis}
+\begin{solution}
+\begin{parts}
+  \item $\left(a-b\right)^2+\left(b-c\right)^2+\left(c-a\right)^2=2\left(a+b+c\right)^2-6\left(ab+bc+ca\right)=0$，由定理~\ref{thm:ev01:square}得 $a=b=c=2$．
+  \item $b+c=6-a$，$bc=9-a\left(b+c\right)=\left(a-3\right)^2$．记 $m=\dfrac{6-a}2$，$d=\dfrac{c-b}2$，则 $bc=m^2-d^2\leq m^2$，即 $4\left(a-3\right)^2\leq\left(6-a\right)^2$，$\left(3a-12\right)a\leq0$．$a<0$ 或 $a>4$ 时两个因式同号，所以 $0\leq a\leq4$．$a=0$ 或 $a=4$ 时 $bc=m^2$，$d=0$，$b=c=m$：$a=0$ 时 $b=c=3$，$a=4$ 时 $b=c=1$．
+\end{parts}
+\end{solution}
+% 题源ID：EVII-08-P01；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2009上海理.pdf（第1页，第一大题第13题，答案见 papers/fall/2009.tex 并独立验算）；题号：T13；范围：保留原题，仅统一符号和排版；教学功能：调整法，比较相邻格点的路程之和，最优位置在中位数处（讲义第十课）．
+\difficulty{2}
+\begin{exercise}[2009上海高考·T13]
+\label{task:ev08:street}%
+某地街道呈现东—西、南—北向的网格状，相邻街距都为 $1$，两街道相交的点称为格点．若以互相垂直的两条街道为轴建立直角坐标系，现有下述格点 $\left(-2,2\right)$、$\left(3,1\right)$、$\left(3,4\right)$、$\left(-2,3\right)$、$\left(4,5\right)$、$\left(6,6\right)$ 为报刊零售点．确定一个格点（除零售点外）\blank[4em]{$\left(3,3\right)$}为发行站，使 $6$ 个零售点沿街道到发行站之间路程的和最短．
+\end{exercise}
+\begin{hint}
+沿街道从格点 $\left(x,y\right)$ 到 $\left(a,b\right)$ 的最短路程为 $\left\lvert x-a\right\rvert+\left\lvert y-b\right\rvert$，横、纵坐标可以分开处理；仿照例1作局部改变，比较 $x$ 换为 $x+1$ 前后横向路程之和的变化，它由哪些零售点的个数决定？
+\end{hint}
+\begin{solution}
+沿街道从格点 $\left(x,y\right)$ 到 $\left(a,b\right)$ 的最短路程为 $\left\lvert x-a\right\rvert+\left\lvert y-b\right\rvert$．记零售点的横坐标为 $-2,-2,3,3,4,6$，纵坐标为 $1,2,3,4,5,6$，路程之和为 $F\left(x\right)+G\left(y\right)$，其中 $F\left(x\right)$、$G\left(y\right)$ 分别是 $x$、$y$ 到相应六个数的距离之和．
+
+对整数 $x$，将 $x$ 换为 $x+1$，到不大于 $x$ 的数的距离各增加 $1$，到不小于 $x+1$ 的数的距离各减少 $1$，故 $F\left(x+1\right)-F\left(x\right)$ 等于前者的个数减去后者的个数．$x\leq2$ 时它至多为 $2-4<0$，$x\geq3$ 时它至少为 $4-2>0$，所以 $F$ 仅在 $x=3$ 处取最小值．
+
+$G\left(y+1\right)-G\left(y\right)=2y-6$（$0\leq y\leq6$），$y\leq2$ 时为负，$y=3$ 时为 $0$，$y\geq4$ 时为正（$y<0$ 或 $y>6$ 时符号分别同 $y\leq2$、$y\geq4$），所以 $G$ 仅在 $y=3$、$y=4$ 处取最小值．
+
+路程之和最短的格点为 $\left(3,3\right)$ 与 $\left(3,4\right)$，其中 $\left(3,4\right)$ 是零售点，所以发行站为 $\left(3,3\right)$．
+\end{solution}
+\begin{remark}
+调整法：比较相邻两个格点的路程之和，差只取决于两侧零售点的个数，一侧较多就向这一侧移动，直到两侧个数持平，即中位数的位置．
+\end{remark}
+
+% 题源ID：EVII-08-P02；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2017年上海高考数学试卷.pdf（第2页）；题号：T11；范围：保留原题，仅统一符号和排版；教学功能：两项各有上界，和等于上界之和时每一项都取等，由取等条件确定变量（讲义第十课、秋季第二课）．
+\difficulty{2}
+\begin{exercise}[2017上海高考·T11]
+已知 $\alpha_1$、$\alpha_2\in\R$，且满足等式 $\dfrac1{2+\sin\alpha_1}+\dfrac1{2+\sin2\alpha_2}=2$，则 $\left\lvert10\pi-\alpha_1-\alpha_2\right\rvert$ 的最小值为\blank[3em]{$\dfrac\pi4$}．
+\end{exercise}
+\begin{hint}
+每个分式至多为多少？与例2（1）中平方和为 $0$ 的道理相同，两个分式之和等于 $2$ 时各取何值？再将 $\alpha_1+\alpha_2$ 写成含整数参数的形式．
+\end{hint}
+\begin{solution}
+由 $\sin\alpha_1\geq-1$ 得 $2+\sin\alpha_1\geq1$，$\dfrac1{2+\sin\alpha_1}\leq1$，等号成立当且仅当 $\sin\alpha_1=-1$；以 $\sin2\alpha_2$ 代替 $\sin\alpha_1$，同理 $\dfrac1{2+\sin2\alpha_2}\leq1$，等号成立当且仅当 $\sin2\alpha_2=-1$．两式之和为 $2$，所以两个等号都成立．
+
+于是 $\alpha_1=-\dfrac\pi2+2k\pi$，$2\alpha_2=-\dfrac\pi2+2m\pi$，即 $\alpha_2=-\dfrac\pi4+m\pi$，$k,m\in\Z$．$\alpha_1+\alpha_2=-\dfrac{3\pi}4+N\pi$，其中 $N=2k+m$ 可取任意整数（取 $k=0$，$m=N$）．
+
+$\left\lvert10\pi-\alpha_1-\alpha_2\right\rvert=\left\lvert\dfrac{43}4-N\right\rvert\pi$，对整数 $N$，它在 $N=11$ 时取最小值 $\dfrac\pi4$．
+\end{solution}
+\begin{remark}
+两项各不超过 $1$，和等于 $2$ 迫使每一项都取到上界，等号成立的条件给出了 $\alpha_1$、$\alpha_2$ 的全部可能值．
+\end{remark}
+
+% 题源ID：EVII-08-P04；类别：原创；数学来源：经典定理（柯西不等式）；精确路径：Exercises/Exercise08/content.tex；题号：P04；范围：2026-11-11 按主线要求恢复原例1的柯西不等式，改为学生证明的定理：n 元形式及等号条件，由平方和关于 t 的二次式非负证明，再用于线性约束下平方和的最小值并由等号条件确定取到的点；2026-11-12 第五轮改为引导式三问：(a) 展开平方和并取 t=B/A 证不等式，(b) 由平方和为 0 证等号条件，(c) 应用；2026-11-12 第六轮：(b) 补 A>0 当且仅当 a_i 不全为 0；教学功能：定理 8.1 柯西不等式（T，thm:ev08:cauchy），平方非负与取等条件．
+\needlines{19}
+\begin{theorem}[柯西不等式]\label{thm:ev08:cauchy}%
+  设 $n\in\N^*$，$a_1,\ldots,a_n,b_1,\ldots,b_n\in\R$，则 $\left(a_1b_1+\cdots+a_nb_n\right)^2\leq\left(a_1^2+\cdots+a_n^2\right)\left(b_1^2+\cdots+b_n^2\right)$；当 $a_1,\ldots,a_n$ 不全为 $0$ 时，等号成立当且仅当存在 $\lambda\in\R$，使 $b_i=\lambda a_i$（$i=1,\ldots,n$）．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev08:cauchy}%
+记 $A=a_1^2+\cdots+a_n^2$，$B=a_1b_1+\cdots+a_nb_n$，$C=b_1^2+\cdots+b_n^2$．
+
+\begin{parts}
+  \item
+  证明：对任意实数 $t$，$\left(a_1t-b_1\right)^2+\cdots+\left(a_nt-b_n\right)^2=At^2-2Bt+C$．设 $A>0$，在上式中取 $t=\dfrac BA$，证明 $B^2\leq AC$；再证明 $A=0$ 时 $B^2\leq AC$ 也成立．
+  \answerspace{13}
+
+  \needlines{10}
+  \item
+  设 $A>0$．证明：$B^2=AC$ 当且仅当存在 $\lambda\in\R$，使 $b_i=\lambda a_i$（$i=1,\ldots,n$），从而完成定理~\ref{thm:ev08:cauchy}的证明；其中必要性考察第（1）问的平方和在 $t=\dfrac BA$ 处的值．
+  \answerspace{10}
+
+  \needlines{9}
+  \item
+  设实数 $x,y,z$ 满足 $x+2y+2z=6$．求 $x^2+y^2+z^2$ 的最小值，并求取到最小值时的 $x,y,z$．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 逐项展开 $\left(a_it-b_i\right)^2$ 再相加；平方和对一切 $t$ 非负，在 $t=\dfrac BA$ 处也非负．$A=0$ 时每个 $a_i$ 为何值？
+  \item 平方和为 $0$ 时每一项都为 $0$；充分性以 $b_i=\lambda a_i$ 代入 $B$、$C$．
+  \item 对 $\left(1,2,2\right)$ 与 $\left(x,y,z\right)$ 应用定理~\ref{thm:ev08:cauchy}，再由等号成立的条件确定 $x,y,z$．
+\end{parts}
+\end{hint}
+\begin{solution}
+\begin{parts}
+  \item 对每个 $i$，$\left(a_it-b_i\right)^2=a_i^2t^2-2a_ib_it+b_i^2$，相加即得
+  $$
+    \left(a_1t-b_1\right)^2+\cdots+\left(a_nt-b_n\right)^2=At^2-2Bt+C .
+  $$
+
+  设 $A>0$．由定理~\ref{thm:ev01:square}，左边对任意 $t\in\R$ 非负．取 $t=\dfrac BA$，得 $C-\dfrac{B^2}A\geq0$，两边乘以 $A$，即 $B^2\leq AC$．
+
+  若 $A=0$，由定理~\ref{thm:ev01:square}，每个 $a_i=0$，于是 $B=0$，$B^2=0=AC$，不等式也成立．
+  \item 若 $B^2=AC$，则 $t=\dfrac BA$ 时第（1）问的平方和等于 $C-\dfrac{B^2}A=0$．由定理~\ref{thm:ev01:square}，每一项 $a_it-b_i=0$，取 $\lambda=\dfrac BA$，即得 $b_i=\lambda a_i$．
+
+  反之，若 $b_i=\lambda a_i$（$i=1,\ldots,n$），则 $B=\lambda A$，$C=\lambda^2A$，故 $B^2=\lambda^2A^2=AC$．
+
+  由定理~\ref{thm:ev01:square}，$A>0$ 当且仅当 $a_1,\ldots,a_n$ 不全为 $0$．结合第（1）问，定理~\ref{thm:ev08:cauchy}得证．
+  \item 由定理~\ref{thm:ev08:cauchy}，$36=\left(x+2y+2z\right)^2\leq\left(1+4+4\right)\left(x^2+y^2+z^2\right)$，故 $x^2+y^2+z^2\geq4$．
+
+  等号成立当且仅当存在实数 $\lambda$，使 $x=\lambda$，$y=2\lambda$，$z=2\lambda$；代入约束得 $9\lambda=6$，$\lambda=\dfrac23$．取 $x=\dfrac23$，$y=z=\dfrac43$，则 $x+2y+2z=6$，$x^2+y^2+z^2=4$．
+
+  所以最小值为 $4$，当且仅当 $x=\dfrac23$，$y=z=\dfrac43$ 时取到．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（1）问将 $B^2\leq AC$ 看作二次式 $At^2-2Bt+C$ 非负的条件：一个平方和对一切 $t$ 非负，在最小值点 $t=\dfrac BA$ 处也非负．第（2）问中平方和为 $0$ 迫使每一项为 $0$，这正是等号条件的来源，与例2（1）同理．第（3）问由不等式只得到下界，须由等号条件求出取到它的点，最小值才确定．
+\end{remark}
+
+% 题源ID：EVII-08-P06；类别：原创；精确路径：Exercises/Exercise08/content.tex；题号：P06；范围：先证保持和不变、使乘积增大的一步调整，再证明n元均值不等式，并以配凑求无盖盒容积的最大值，不用导数；2026-11-12 第五轮：(a) 题干给出乘积比较的恒等式，(b) 写明反复调整至多 n-1 次，(c) 写明利用定理；2026-11-12 第六轮：算术平均数由 A 改记为 a 上加横线（与第4题 A 区分，与 04节平均数记号一致）；教学功能：定理 8.3 均值不等式（T，thm:ev08:am-gm），调整法．
+\needlines{24}
+\begin{theorem}[均值不等式]\label{thm:ev08:am-gm}%
+  设整数 $n\geq2$，正数 $a_1,a_2,\ldots,a_n$ 的算术平均数为 $\overline a=\dfrac{a_1+a_2+\cdots+a_n}{n}$，则 $a_1a_2\cdots a_n\leq\overline a^n$，且等号成立当且仅当 $a_1=a_2=\cdots=a_n$．
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev08:amgm}%
+设整数 $n\geq2$，$a_1,a_2,\ldots,a_n$ 为正数，算术平均数为 $\overline a$．
+
+\begin{parts}
+  \item
+  设 $a_1,a_2,\ldots,a_n$ 不全相等．证明：存在 $i,j$ 使 $a_i<\overline a<a_j$；将 $a_i$ 换为 $\overline a$、$a_j$ 换为 $a_i+a_j-\overline a$，其余不变，所得各数仍为正数，平均数仍为 $\overline a$，乘积严格增大，且等于 $\overline a$ 的项数至少增加 $1$．其中乘积的比较利用
+  $$
+    \overline a\left(a_i+a_j-\overline a\right)-a_ia_j=\left(\overline a-a_i\right)\left(a_j-\overline a\right) .
+  $$
+  \answerspace{16}
+
+  \needlines{15}
+  \item
+  对不全相等的 $a_1,a_2,\ldots,a_n$ 反复作第（1）问的调整．证明至多调整 $n-1$ 次后各数都等于 $\overline a$，并由此证明定理~\ref{thm:ev08:am-gm}．
+  \answerspace{19}
+
+  \needlines{12}
+  \item
+  \sidefigure[3.6cm]{\EVFigVBox}{%
+  设 $c>0$．将边长为 $c$ 的正方形铁皮的四角各剪去一个边长为 $x$（$0<x<\dfrac c2$）的小正方形，再折成无盖的长方体盒子．利用定理~\ref{thm:ev08:am-gm}，求盒子容积的最大值，并证明\mbox{（如图~\ref{fig:ev08:box}）}．}
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 若每个数都不小于 $\overline a$，和会如何？乘积中只有两个因数改变，由题中的恒等式比较；第 $i,j$ 项原来都不等于 $\overline a$．
+  \item 等于 $\overline a$ 的项数每次至少增加 $1$；若恰有 $n-1$ 项等于 $\overline a$，由平均数为 $\overline a$，最后一项等于多少？
+  \item 求出容积关于 $x$ 的表达式，将它乘以适当的常数，使三个正因数之和为常数，并检验三者能否同时相等．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 若每个 $a_k\geq\overline a$，则和不小于 $n\overline a$，且等于 $n\overline a$ 时每个 $a_k=\overline a$，与不全相等矛盾；故存在 $a_i<\overline a$；将不等号反向，同理存在 $a_j>\overline a$．
+
+  新数 $a_i+a_j-\overline a>a_i>0$，其余数不变，各数仍为正数；和不变，平均数仍为 $\overline a$．
+
+  展开即得题中的恒等式，且 $\left(\overline a-a_i\right)\left(a_j-\overline a\right)>0$，故 $\overline a\left(a_i+a_j-\overline a\right)>a_ia_j$；其余因数为正且不变，所以乘积严格增大．
+
+  第 $i$ 项变为 $\overline a$，第 $i,j$ 项原来都不等于 $\overline a$，其余项不变，所以等于 $\overline a$ 的项数至少增加 $1$．
+  \item \begin{branches}
+    \item[$a_1,\ldots,a_n$ 全相等时：]它们都等于 $\overline a$，等号成立．
+    \item[$a_1,\ldots,a_n$ 不全相等时：]由第（1）问作一次调整；调整后各数仍为正数，平均数仍为 $\overline a$，只要各项不全等于 $\overline a$，就可以再作一次调整．
+
+    若恰有 $n-1$ 项等于 $\overline a$，由和为 $n\overline a$，最后一项也等于 $\overline a$；所以各项不全等于 $\overline a$ 时，等于 $\overline a$ 的项数至多为 $n-2$．作了 $s$ 次调整后，等于 $\overline a$ 的项数不少于 $s$；若这时各项仍不全等于 $\overline a$，则 $s\leq n-2$．所以调整至多进行 $n-1$ 次，之后各项都等于 $\overline a$，乘积为 $\overline a^n$．
+
+    每次乘积严格增大，且至少调整一次，所以原乘积小于 $\overline a^n$．
+  \end{branches}
+  因此 $a_1a_2\cdots a_n\leq\overline a^n$，等号成立当且仅当各数全相等．
+  \item 盒子的底面是边长为 $c-2x$ 的正方形，高为 $x$，其中 $0<x<\dfrac c2$，容积 $V=x\left(c-2x\right)^2$．
+
+  三个正数 $4x$、$c-2x$、$c-2x$ 之和为 $2c$，由定理~\ref{thm:ev08:am-gm}，
+  $$
+    4V=4x\left(c-2x\right)\left(c-2x\right)\leq\left(\dfrac{2c}3\right)^3 ,
+  $$
+  即 $V\leq\dfrac{2c^3}{27}$．等号成立当且仅当 $4x=c-2x$，即 $x=\dfrac c6$，而 $\dfrac c6\in\left(0,\dfrac c2\right)$．所以容积的最大值为 $\dfrac{2c^3}{27}$．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（1）问是一步调整：与例2（2）的道理相同，两数之和不变时，两数越接近，积越大．第（2）问每次调整使乘积增大、等于 $\overline a$ 的项数增加，有限步后到达全相等的情形，因此不需要先证明最大值存在．第（3）问系数 $4$ 的来由：须使三个因数之和为常数，且三者能同时相等．$x\cdot\left(c-2x\right)\cdot\left(c-2x\right)$ 的三个因数之和 $2c-3x$ 随 $x$ 变化；乘以 $4$ 后和为 $2c$，且 $4x=c-2x$ 在允许范围内有解．
+\end{remark}
+
+\answertable

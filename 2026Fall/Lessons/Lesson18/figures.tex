@@ -1,0 +1,358 @@
+% 第十八课图形（两个班共用）。坐标由所注方程算出；除注明者外横纵单位一致。
+% 宏名统一以 \FigLxviii 开头。
+
+% 知识（两班）：f(x)=0.3x^2+0.4，P(1,0.7)，Q(3,3.1)，Q'(2,1.6)；
+% 割线 PQ：y=1.2x-0.5（斜率 1.2），割线 PQ'：y=0.9x-0.2（斜率 0.9），切线：y=0.6x+0.1（f'(1)=0.6）。
+\newcommand{\FigLxviiiSecant}{%
+\begin{tikzpicture}[x=.56cm,y=.56cm]
+\draw[mms/axis] (-.3,0)--(3.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,3.8) node[above] {$y$};
+\draw[mms/curve,domain=0:3.25,samples=60] plot (\x,{0.3*\x*\x+0.4});
+\draw[mms/curve2] (.45,.04)--(3.3,3.46);
+\draw[mms/curve2] (.3,.07)--(3.5,2.95);
+\draw[mms/line] (0,.1)--(3.6,2.26) node[right] {切线};
+\draw[mms/guide] (1,.7)--(3,.7)--(3,3.1);
+\node[below] at (2,.7) {$\Delta x$};
+\node[right] at (3,1.2) {$\Delta y$};
+\node[mms/point] at (1,.7) {}; \node[above left] at (1,.7) {$P$};
+\node[mms/point] at (3,3.1) {}; \node[left] at (3,3.15) {$Q$};
+\node[mms/point] at (2,1.6) {}; \node[above left] at (2,1.6) {$Q'$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 知识（两班）：f(x)=0.5e^{0.6x}，x∈[0,3.2]，f(3.2)≈3.410。
+% 切点 x0=1.5，f(x0)≈1.2298，f'(x0)=0.3e^{0.9}≈0.7379，切线在 x=0、3.2 处的值为 0.1230、2.4842。
+\newcommand{\FigLxviiiConvexTangent}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\draw[mms/axis] (-.3,0)--(3.7,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,3.7) node[above] {$y$};
+\draw[mms/curve,domain=0:3.2,samples=60] plot (\x,{0.5*exp(0.6*\x)});
+\draw[mms/curve2] (0,.123)--(3.2,2.4842);
+\draw[mms/guide] (1.5,0)--(1.5,1.2298);
+\node[mms/point] at (1.5,1.2298) {};
+\node[below] at (1.5,0) {$x_0$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 知识（两班）：同一函数 f(x)=0.5e^{0.6x}；A(0.4,0.6356)，B(3,3.0248)；
+% 中点横坐标 1.7，弦上 M(1.7,1.8302)，曲线上 N(1.7,1.3866)。
+\newcommand{\FigLxviiiConvexChord}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\draw[mms/axis] (-.3,0)--(3.7,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,3.7) node[above] {$y$};
+\draw[mms/curve,domain=0:3.2,samples=60] plot (\x,{0.5*exp(0.6*\x)});
+\draw[mms/curve2] (.4,.6356)--(3,3.0248);
+\draw[mms/guide] (.4,0)--(.4,.6356); \draw[mms/guide] (3,0)--(3,3.0248);
+\draw[mms/guide] (1.7,0)--(1.7,1.8302);
+\node[mms/point] at (.4,.6356) {}; \node[mms/point] at (3,3.0248) {};
+\node[mms/point] at (1.7,1.8302) {}; \node[mms/point] at (1.7,1.3866) {};
+\node[above left] at (1.7,1.8302) {$M$}; \node[right] at (1.7,1.3166) {$N$};
+\node[below] at (.4,0) {$x_1$}; \node[below] at (3,0) {$x_2$};
+\node[below] at (1.7,0) {$\frac{x_1+x_2}2$};
+\end{tikzpicture}}
+
+% 知识（两班）：y=e^x（x∈[-2.2,1.2]，e^{1.2}≈3.320）与切线 y=x+1（x∈[-2.2,1.5]）切于 (0,1)。
+\newcommand{\FigLxviiiExpTangent}{%
+\begin{tikzpicture}[x=.48cm,y=.48cm]
+\draw[mms/axis] (-2.5,0)--(3.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.5)--(0,3.7) node[above] {$y$};
+\draw[mms/curve,domain=-2.2:1.2,samples=60] plot (\x,{exp(\x)});
+\draw[mms/curve2] (-2.2,-1.2)--(1.5,2.5) node[right] {$y=x+1$};
+\node[right] at (1.2,3.32) {$y=\mathrm e^x$};
+\node[mms/point] at (0,1) {};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 知识（两班）：y=ln x（x∈[0.15,3.4]，ln0.15≈-1.897，ln3.4≈1.224）与切线 y=x-1（x∈[0,3.2]）切于 (1,0)；
+% 与上图关于直线 y=x 对称。
+\newcommand{\FigLxviiiLnTangent}{%
+\begin{tikzpicture}[x=.48cm,y=.48cm]
+\draw[mms/axis] (-.5,0)--(4.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.2)--(0,3.1) node[above] {$y$};
+\draw[mms/curve,domain=0.15:3.4,samples=60] plot (\x,{ln(\x)});
+\draw[mms/curve2] (0,-1)--(3.2,2.2) node[right] {$y=x-1$};
+\node[right] at (3.4,1.224) {$y=\ln x$};
+\node[mms/point] at (1,0) {};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例2（1）：y=ln x，M(2,-1)，最近点 P(1,0)，|MP|=√2≈1.4142；
+% 切线 y=x-1（x∈[0.1,2.8]），法线 MP：y=1-x（x∈[0.3,2.5]）。
+\newcommand{\FigLxviiiNearest}{%
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[mms/axis] (-.3,0)--(3.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.7)--(0,1.7) node[above] {$y$};
+\draw[mms/curve,domain=0.2:3.6,samples=60] plot (\x,{ln(\x)});
+\draw[mms/curve2] (2,-1) circle (1.4142);
+\draw[mms/line] (.1,-.9)--(2.8,1.8) node[right] {$y=x-1$};
+\draw[mms/guide] (.3,.7)--(2.5,-1.5);
+\draw[mms/line] (2,-1)--(1,0);
+\node[mms/point] at (2,-1) {}; \node[below left] at (2,-1) {$M$};
+\node[mms/point] at (1,0) {}; \node[above=3pt] at (1,0) {$P$};
+\node[right] at (3.6,1.28) {$y=\ln x$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例2（2）：示意曲线 y=0.5+0.8(x-1)+0.3(x-1)^2，t=1，N(1,0.5)，f'(1)=0.8，g(1)=1.25；
+% M1(0,1.75)，M2(2,-0.75)，N 为 M1M2 的中点；数值检验 N 同为 M1、M2 的最近点（x∈[-0.3,2.4]）；
+% 切线 y=0.5+0.8(x-1)，x∈[-0.2,2.3]；M1M2 的斜率 -1.25，与切线斜率之积为 -1。
+\newcommand{\FigLxviiiCommonNearest}{%
+\begin{tikzpicture}[x=.85cm,y=.85cm]
+\draw[mms/curve,domain=-0.3:2.4,samples=60] plot (\x,{0.5+0.8*(\x-1)+0.3*(\x-1)*(\x-1)});
+\draw[mms/line] (-.2,-.46)--(2.3,1.54) node[right] {切线};
+\draw[mms/curve2] (0,1.75)--(2,-.75);
+\draw[mms/mark] ($(1,.5)+(.1562,.125)$)--($(1,.5)+(.1562,.125)+(.125,-.1562)$)--($(1,.5)+(.125,-.1562)$);
+\node[mms/point] at (0,1.75) {}; \node[left] at (0,1.75) {$M_1$};
+\node[mms/point] at (2,-.75) {}; \node[right] at (2,-.75) {$M_2$};
+\node[mms/point] at (1,.5) {}; \node[above left] at (1,.5) {$N$};
+\node[left] at (-.3,0) {$y=f\left(x\right)$};
+\end{tikzpicture}}
+
+% MMS1 例3：f(x)=0.12(x+1)^2+0.6（f' 严格增），f(0)=0.72；x3=-1.5，f(x3)=0.63，f'(x3)=-0.12；
+% 切线 y=0.63-0.12(x+1.5) 在 x=-6 处为 1.17，在 x=-2.25 处等于 f(0)；f(-6)=3.6。
+% 横纵单位一致，0.55cm。
+\newcommand{\FigLxviiiNegSlope}{%
+\begin{tikzpicture}[x=.5cm,y=.5cm]
+\draw[mms/axis] (-6.4,0)--(1.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,3.9) node[above] {$y$};
+\draw[mms/curve,domain=-6:1.4,samples=60] plot (\x,{0.12*(\x+1)*(\x+1)+0.6});
+\draw[mms/curve2] (-6,1.17)--(1,.33);
+\draw[mms/guide] (-6.2,.72)--(0,.72);
+\draw[mms/guide] (-1.5,0)--(-1.5,.63);
+\node[mms/point] at (-1.5,.63) {}; \node[mms/point] at (0,.72) {};
+\node[below] at (-1.5,0) {$x_3$};
+\node[left] at (-6.2,.72) {$f\left(0\right)$};
+\node[above] at (-5.2,1.07) {切线};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例4（1）：y=ln x，x∈[0.8,2.25]；弦 y=(x-1)ln2（过 (1,0)、(2,ln2)）；
+% 平行切线切点 x*=1/ln2≈1.4427，y*=-ln ln2≈0.3665，切线 y=x ln2-1-ln ln2，截距≈-0.6335。
+% 横纵单位不一致：三条线在 (1,2) 上的竖直间距不超过 0.07，纵向放大为 x=2.3cm、y=3.4cm 以便区分。
+\newcommand{\FigLxviiiLnBand}{%
+\begin{tikzpicture}[x=2.3cm,y=3.4cm]
+\draw[mms/axis] (.7,0)--(2.45,0) node[right] {$x$};
+\draw[mms/curve,domain=0.8:2.25,samples=60] plot (\x,{ln(\x)});
+\draw[mms/curve2] (.85,-.104)--(2.2,.8318);
+\draw[mms/line] (.85,-.0443)--(2.2,.8913);
+\draw[mms/guide] (1,-.15)--(1,.25); \draw[mms/guide] (2,0)--(2,.75);
+\node[mms/point] at (1.4427,.3665) {};
+\node[below] at (1,-.15) {$1$}; \node[below] at (2,0) {$2$};
+\node[below right] at (1.75,.52) {弦};
+\node[above left] at (1,.0596) {切线};
+\end{tikzpicture}}
+
+% MMS1 例4（2）：示意函数 f(x)=0.2(x-1)^3-0.5(x-1)+1，拐点 (1,1)，切线 y=1.5-0.5x；
+% x=-0.8 时曲线 0.7336、切线 1.9；x=2.8 时曲线 1.2664、切线 0.1。
+\newcommand{\FigLxviiiInflection}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[mms/axis] (-1,0)--(3.1,0) node[right] {$x$};
+\draw[mms/axis] (0,-.2)--(0,2.1) node[above] {$y$};
+\draw[mms/curve,domain=-0.8:2.8,samples=60] plot (\x,{0.2*(\x-1)^3-0.5*(\x-1)+1});
+\draw[mms/curve2] (-.8,1.9)--(2.8,.1);
+\node[mms/point] at (1,1) {}; \node[above right] at (1,1) {拐点};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例5：f(x)=0.8x^2+0.3x（f(0)=0，f' 严格增），x=0.9，p=0.5；
+% B(0.9,0.918)，Q(0.45,0.297)，弦 OB 上的点 R(0.45,0.459)，|QR|=F_p(x)=0.162。
+\newcommand{\FigLxviiiChordOrigin}{%
+\begin{tikzpicture}[x=2.2cm,y=2.2cm]
+\draw[mms/axis] (-.08,0)--(1.18,0) node[right] {$x$};
+\draw[mms/axis] (0,-.08)--(0,1.25) node[above] {$y$};
+\draw[mms/curve,domain=0:1.05,samples=60] plot (\x,{0.8*\x*\x+0.3*\x});
+\draw[mms/curve2] (0,0)--(.9,.918);
+\draw[mms/guide] (.45,0)--(.45,.459); \draw[mms/guide] (.9,0)--(.9,.918);
+\draw[mms/mark,line width=1.2pt] (.45,.297)--(.45,.459);
+\node[mms/point] at (.9,.918) {}; \node[left] at (.9,.95) {$B$};
+\node[mms/point] at (.45,.297) {}; \node[mms/point] at (.45,.459) {};
+\node[right] at (.45,.297) {$Q$};
+\node[below] at (.45,0) {$px$}; \node[below] at (.9,0) {$x$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例9（2）：k(t)=ln t/t，t∈[0.5,9]，k(0.5)≈-1.386，最大值 k(e)=1/e≈0.3679，k(9)≈0.2441；
+% y=1/4 与曲线交于 t≈1.4296、8.6132；y=-0.5 与曲线交于 t≈0.7035。
+% 横纵单位不一致：t 的范围约为 9，k 的范围约为 1.8，取 x=0.4cm、y=1.6cm 以便看清交点。
+\newcommand{\FigLxviiiLnOverT}{%
+\begin{tikzpicture}[x=.4cm,y=1.6cm]
+\draw[mms/axis] (-.3,0)--(9.8,0) node[right] {$t$};
+\draw[mms/axis] (0,-1.5)--(0,.75) node[above] {$y$};
+\draw[mms/curve,domain=0.5:9,samples=100] plot (\x,{ln(\x)/\x});
+\draw[mms/curve2] (0,.3679)--(9.3,.3679) node[right] {$y=\frac1{\mathrm e}$};
+\draw[mms/guide] (0,.25)--(9.3,.25);
+\draw[mms/curve2] (0,-.5)--(9.3,-.5) node[right] {$y=a\leq0$};
+\node[mms/point] at (2.7183,.3679) {}; \node[mms/point] at (.7035,-.5) {};
+\node[mms/point] at (1.4296,.25) {}; \node[mms/point] at (8.6132,.25) {};
+\draw[mms/guide] (2.7183,0)--(2.7183,.3679);
+\node[below] at (2.7183,0) {$\mathrm e$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例12（2）：a=1/4，f(x)=ln x-x/4，x∈[0.7,9.4]；x0=4，f(4)=ln4-1≈0.3863；
+% 零点 x1≈1.4296，x2≈8.6132，中点≈5.0214；对称曲线 y=f(8-x)，x∈[4,7.3]，零点 x1'=8-x1≈6.5704。
+% 横纵单位不一致：横向范围约 9.5，纵向约 1，取 x=0.45cm、y=1.9cm。
+\newcommand{\FigLxviiiShift}{%
+\begin{tikzpicture}[x=.45cm,y=1.9cm]
+\draw[mms/axis] (-.3,0)--(10,0) node[right] {$x$};
+\draw[mms/axis] (0,-.6)--(0,.62) node[above] {$y$};
+\draw[mms/curve,domain=0.7:9.4,samples=100] plot (\x,{ln(\x)-0.25*\x});
+\draw[mms/curve2,dash pattern=on 1.4mm off 1mm,domain=4:7.3,samples=60] plot (\x,{ln(8-\x)-0.25*(8-\x)});
+\draw[mms/guide] (4,0)--(4,.3863);
+\node[mms/point] at (1.4296,0) {}; \node[mms/point] at (8.6132,0) {};
+\node[mms/point] at (6.5704,0) {};
+\node[below right] at (1.4296,0) {$x_1$}; \node[below left] at (8.6132,0) {$x_2$};
+\node[below] at (4,0) {$x_0$}; \node[below left] at (6.5704,0) {$x_1'$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例13（1）：y=ln x，A(1,0)，B(3,ln3≈1.0986)，弦 AB 的斜率 ln3/2≈0.5493；
+% A 处切线 y=x-1（x∈[0.6,2.2]）；B 处切线 y=ln3+(x-3)/3（x∈[1.6,3.5]，端点值 0.6319、1.2653）；
+\newcommand{\FigLxviiiLnChord}{%
+\begin{tikzpicture}[x=.75cm,y=.75cm]
+\draw[mms/axis] (-.2,0)--(3.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.7)--(0,1.6) node[above] {$y$};
+\draw[mms/curve,domain=0.55:3.6,samples=60] plot (\x,{ln(\x)});
+\draw[mms/curve2] (1,0)--(3,1.0986);
+\draw[mms/line] (.6,-.4)--(2.2,1.2);
+\draw[mms/line] (1.6,.6319)--(3.5,1.2653);
+\node[mms/point] at (1,0) {}; \node[below right] at (1,0) {$A$};
+\node[mms/point] at (3,1.0986) {}; \node[below right] at (3,1.0986) {$B$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例2 题图：倒立圆锥形杯体，杯口宽 6、杯深 8，水深 4 时水面半径 1.5；杯脚 2.5。
+% 坐标（单位 cm 按 0.28cm 缩放）：顶点 (0,0)，杯口 (±3,8)，水面 (±1.5,4)。
+\newcommand{\FigLxviiiCup}{%
+\begin{tikzpicture}[x=.28cm,y=.28cm]
+\fill[mmsSoft] (-1.5,4)--(0,0)--(1.5,4)--cycle;
+\draw[mms/line] (-3,8)--(0,0)--(3,8)--cycle;
+\draw[mms/curve] (-1.5,4)--(1.5,4);
+\draw[mms/line] (0,0)--(0,-2.5); \draw[mms/line] (-1.6,-2.5)--(1.6,-2.5);
+\draw[mms/guide] (-3,8.9)--(3,8.9); \node[above] at (0,8.9) {$6$};
+\draw[mms/guide] (4.3,0)--(4.3,8); \node[right] at (4.3,4) {$8$};
+\draw[mms/guide] (-2.7,0)--(-2.7,4); \node[left] at (-2.7,2) {$4$};
+\draw[mms/guide] (0,0)--(4.3,0); \draw[mms/guide] (3,8)--(4.3,8);
+\draw[mms/guide] (-1.5,4)--(-2.7,4); \draw[mms/guide] (0,0)--(-2.7,0);
+\end{tikzpicture}}
+
+% MMS2 例3：f(x)=1.5x+0.3sin(πx)，奇函数，图像关于点 (1,1.5) 对称；
+% x=-0.4、0.4、1.6 处 f 为 -0.8853、0.8853、2.1147，f' 均为 1.5+0.3πcos(0.4π)≈1.7912。
+% 三条切线各取切点两侧 0.4 的线段。
+\newcommand{\FigLxviiiCenterSym}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\draw[mms/axis] (-1.1,0)--(3,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.5)--(0,4.6) node[above] {$y$};
+\draw[mms/curve,domain=-0.6:2.6,samples=80] plot (\x,{1.5*\x+0.3*sin(180*\x)});
+\foreach \a/\b in {-0.4/-0.8853,0.4/0.8853,1.6/2.1147}
+  {\draw[mms/curve2] (\a-.4,\b-.7165)--(\a+.4,\b+.7165); \node[mms/point] at (\a,\b) {};}
+\node[mms/point] at (1,1.5) {}; \node[above=2pt] at (1,1.5) {$C$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例4：a=-3，b=3，f(x)=x^3-3x^2+3x=(x-1)^3+1，x∈[-0.25,2.2]，f(-0.25)≈-0.9531，f(2.2)=2.728；
+% 拐点 (1,1) 处切线 y=1；x=1.6 处 f=1.216，f'=1.08，切线 y=1.216+1.08(x-1.6)，
+% 在 x=-0.4、2.2 处为 -0.944、1.864，另一公共点 (-0.2,-0.728)。
+\newcommand{\FigLxviiiCubicTangent}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[mms/axis] (-.6,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.1)--(0,3) node[above] {$y$};
+\draw[mms/curve,domain=-0.25:2.2,samples=60] plot (\x,{\x*\x*\x-3*\x*\x+3*\x});
+\draw[mms/curve2] (-.5,1)--(2.4,1);
+\draw[mms/line] (-.4,-.944)--(2.2,1.864);
+\node[mms/point] at (1,1) {}; \node[mms/point] at (1.6,1.216) {};
+\node[mms/point] at (-.2,-.728) {};
+\node[above left] at (1,1) {拐点};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例5：y=e^d-e^{-d}，d∈[0,1.6]（d=1.6 时≈4.7511），切线 y=2d。
+% 横纵单位不一致：横向范围 1.6、纵向约 4.8，取 x=1.3cm、y=.6cm。
+\newcommand{\FigLxviiiSinh}{%
+\begin{tikzpicture}[x=1.3cm,y=.6cm]
+\draw[mms/axis] (-.2,0)--(2,0) node[right] {$d$};
+\draw[mms/axis] (0,-.3)--(0,5.2) node[above] {$y$};
+\draw[mms/curve,domain=0:1.6,samples=60] plot (\x,{exp(\x)-exp(-\x)});
+\draw[mms/curve2] (0,0)--(1.8,3.6) node[right] {$y=2d$};
+\node[right] at (1.6,4.75) {$y=\mathrm e^d-\mathrm e^{-d}$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例7：y=e^x（x∈[-2,1.15]），y=x，y=ln x（x∈[0.15,3.2]）；
+% 竖直线段 x=0 上 (0,0)-(0,1)，x=1 上 (1,0)-(1,1)，长度都为 1。
+\newcommand{\FigLxviiiGaps}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\draw[mms/axis] (-2.3,0)--(3.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.3)--(0,3.6) node[above] {$y$};
+\draw[mms/line] (-2.1,-2.1)--(3.3,3.3) node[above] {$y=x$};
+\draw[mms/curve,domain=-2:1.15,samples=60] plot (\x,{exp(\x)});
+\draw[mms/curve,domain=0.15:3.2,samples=60] plot (\x,{ln(\x)});
+\draw[mms/mark,line width=1.4pt] (0,0)--(0,1); \draw[mms/mark,line width=1.4pt] (1,0)--(1,1);
+\node[mms/point] at (0,1) {}; \node[mms/point] at (1,0) {}; \node[mms/point] at (1,1) {};
+\node[right] at (1.15,3.16) {$y=\mathrm e^x$};
+\node[below] at (3.2,1.12) {$y=\ln x$};
+\end{tikzpicture}}
+
+% MMS2 例10：f(x)=ln x/x，x∈[0.6,9]，f(0.6)≈-0.8514，f(e)=1/e≈0.3679，f(2)=f(4)=ln2/2≈0.3466，f(9)≈0.2441。
+% 横纵单位不一致：横向范围约 9、纵向约 1.2，取 x=.45cm、y=2.4cm。
+\newcommand{\FigLxviiiLnOverX}{%
+\begin{tikzpicture}[x=.45cm,y=2.4cm]
+\draw[mms/axis] (-.3,0)--(9.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.95)--(0,.62) node[above] {$y$};
+\draw[mms/curve,domain=0.6:9,samples=100] plot (\x,{ln(\x)/\x});
+\draw[mms/curve2] (0,.3466)--(9.3,.3466);
+\draw[mms/guide] (2,0)--(2,.3466); \draw[mms/guide] (4,0)--(4,.3466); \draw[mms/guide] (2.7183,0)--(2.7183,.3679);
+\node[mms/point] at (2,.3466) {}; \node[mms/point] at (4,.3466) {};
+\node[below] at (2,0) {$2$}; \node[below] at (2.7183,0) {$\mathrm e$}; \node[below] at (4,0) {$4$};
+\node[above] at (8,.3466) {$y=\frac{\ln2}2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例12（1）：F(x)=x(x-1)(x-2)，x∈[-0.25,2.25]，F(±端点)=∓0.7031；
+% 弦 OA（A(1,0)）在 x 轴上；切点 x0=1-√3/3≈0.4226，F(x0)≈0.3849，水平切线 x∈[0,0.85]。
+\newcommand{\FigLxviiiCubicRolle}{%
+\begin{tikzpicture}[x=1.4cm,y=1.4cm]
+\draw[mms/axis] (-.45,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-.85)--(0,.9) node[above] {$y$};
+\draw[mms/curve,domain=-0.25:2.25,samples=60] plot (\x,{\x*(\x-1)*(\x-2)});
+\draw[mms/curve2,line width=1.2pt] (0,0)--(1,0);
+\draw[mms/line] (0,.3849)--(.85,.3849);
+\draw[mms/guide] (.4226,0)--(.4226,.3849);
+\node[mms/point] at (.4226,.3849) {}; \node[mms/point] at (1,0) {};
+\node[below] at (.4226,0) {$x_0$}; \node[above right] at (1,0) {$1$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例3 解法二：f(x)=0.5e^{0.6x}（f' 严格增），x∈[0,3.55]；长度为 1 的弦 [0.4,1.4]、[2.4,3.4]：
+% f(0.4)=0.6356，f(1.4)=1.1582，f(2.4)=2.1103，f(3.4)=3.8453，斜率 0.5226、1.7350；
+% 过渡弦 [0.4,3.4]（虚线）斜率 1.0699，介于二者之间。
+\newcommand{\FigLxviiiUnitChords}{%
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\draw[mms/axis] (-.3,0)--(3.95,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,4.5) node[above] {$y$};
+\draw[mms/curve,domain=0:3.55,samples=60] plot (\x,{0.5*exp(0.6*\x)});
+\draw[mms/curve2,line width=1.1pt] (.4,.6356)--(1.4,1.1582);
+\draw[mms/curve2,line width=1.1pt] (2.4,2.1103)--(3.4,3.8453);
+\draw[mms/guide] (.4,.6356)--(3.4,3.8453);
+\foreach \a/\b in {.4/.6356,1.4/1.1582,2.4/2.1103,3.4/3.8453}
+  {\draw[mms/guide] (\a,0)--(\a,\b); \node[mms/point] at (\a,\b) {};}
+\node[below] at (.4,0) {$x_2$}; \node[below] at (1.4,0) {$x_2+1$};
+\node[below] at (2.4,0) {$x_1$}; \node[below] at (3.4,0) {$x_1+1$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例13 解法二：f(x)=x ln x，x∈[0.15,2.6]，f(0.15)≈-0.2846，f(2.6)≈2.4843；
+% A(0.6,-0.3065)，切线斜率 ln0.6+1≈0.4892，x∈[0.15,2.4] 时值为 -0.5266、0.5740；
+% B(2.2,1.7346)，切线斜率 ln2.2+1≈1.7885，x∈[1.4,2.6] 时值为 0.3038、2.4500；弦 AB 斜率≈1.2757。
+\newcommand{\FigLxviiiXlnxChord}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[mms/axis] (-.3,0)--(3,0) node[right] {$x$};
+\draw[mms/axis] (0,-.8)--(0,2.8) node[above] {$y$};
+\draw[mms/curve,domain=0.15:2.6,samples=80] plot (\x,{\x*ln(\x)});
+\draw[mms/curve2] (.6,-.3065)--(2.2,1.7346);
+\draw[mms/line] (.15,-.5266)--(2.4,.574);
+\draw[mms/line] (1.4,.3038)--(2.6,2.45);
+\node[mms/point] at (.6,-.3065) {}; \node[below] at (.6,-.35) {$A$};
+\node[mms/point] at (2.2,1.7346) {}; \node[left] at (2.15,1.8) {$B$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}

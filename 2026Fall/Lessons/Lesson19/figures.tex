@@ -1,0 +1,305 @@
+% 第十九课图形（两个班共用）。坐标由所注通项或方程算出并写在各图之前。
+% 数列的点图以 (n, a_n) 为点；纵、横单位不等的图在注释中说明原因。
+% 实心点为数列的项，强调色的点为解答中特别指出的项，虚线为参考线。
+
+% MMS1 例1：b_n=990/n+(n+1)/2，n=36,…,54。横坐标 (n-36)×0.26，纵坐标 (b_n-44.8)×2.6（单位 cm）。
+% b_36=46，b_40=45.25，b_44=b_45=45，b_50=45.3，b_54≈45.833。
+% 相邻项只差百分之几，纵向放大 10 倍才能分辨，故横纵单位不等。
+\newcommand{\FigLxixMinPoints}{%
+\begin{tikzpicture}[x=1cm,y=.7cm]
+\draw[mms/axis] (-.3,0)--(5.1,0) node[right] {$n$};
+\draw[mms/axis] (-.3,0)--(-.3,3.5) node[above] {$b_n$};
+\draw[mms/guide] (-.3,.52)--(4.9,.52);
+\node[left] at (-.3,.52) {$45$};
+\draw[mmsMuted,line width=.4pt] (-.36,3.12)--(-.24,3.12) node[left=3pt,text=mmsInk] {$46$};
+\foreach \x/\n in {0/36,1.04/40,3.64/50} \draw[mmsMuted,line width=.4pt] (\x,.07)--(\x,-.07) node[below,text=mmsInk] {$\n$};
+\foreach \x/\y in {0/3.12,.26/2.488,.52/1.957,.78/1.52,1.04/1.17,1.3/.9,1.56/.706,1.82/.58,2.6/.577,2.86/.686,3.12/.845,3.38/1.051,3.64/1.3,3.9/1.591,4.16/1.92,4.42/2.286,4.68/2.687}
+  \node[mms/point] at (\x,\y) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (2.08,.52) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (2.34,.52) {};
+\draw[mms/guide] (2.08,.52)--(2.08,0); \draw[mms/guide] (2.34,.52)--(2.34,0);
+\node[below] at (2.21,0) {\scriptsize $44,45$};
+\end{tikzpicture}}
+
+% MMS1 例3（λ=-1）：f(x)=|x+1|-|x-1|，折线 (-3,-2)(-1,-2)(1,2)(3,2)；直线 y=x。
+% 从 a_2=-0.4 出发：a_3=-0.8，a_4=-1.6，a_5=-2，此后 a_n=-2。f(x)<x 在 [-2,2] 上只对 x∈(-2,0) 成立。单位 0.55cm，横纵相同。
+\newcommand{\FigLxixCobweb}{%
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[mms/axis] (-3.3,0)--(3.5,0) node[right] {$x$};
+\draw[mms/axis] (0,-3.1)--(0,3.1) node[above] {$y$};
+\draw[mms/curve2] (-3,-3)--(3,3) node[above] {$y=x$};
+\draw[mms/curve] (-3.2,-2)--(-1,-2)--(1,2)--(3.2,2);
+\node[above left] at (-1.6,-2) {$y=f\left(x\right)$};
+\draw[mms/segment2] (-2,0)--(0,0);
+\node[mms/open point,draw=mmsAccent] at (-2,0) {}; \node[mms/open point,draw=mmsAccent] at (0,0) {};
+\draw[mmsInk,line width=.5pt] (-.4,0)--(-.4,-.8)--(-.8,-.8)--(-.8,-1.6)--(-1.6,-1.6)--(-1.6,-2)--(-2,-2);
+\foreach \x/\y in {-.4/-.8,-.8/-1.6,-1.6/-2,-2/-2} \node[mms/point] at (\x,\y) {};
+\node[above] at (-2,.05) {$-2$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例5：a_0=0，a_1,…,a_5=3,6,9,12,15，k=6,…,20 时 a_k=-18（k 为偶数）或 15（k 为奇数），a_21=15。
+% 横向 0.25cm、纵向 0.105cm：20 项与取值范围 [-18,15] 同时显示，故横纵单位不等。
+\newcommand{\FigLxixSumPath}{%
+\begin{tikzpicture}[x=.25cm,y=.105cm]
+\draw[mms/axis] (0,0)--(22,0) node[right] {$k$};
+\draw[mms/axis] (0,-21)--(0,19) node[above] {$a_k$};
+\draw[mms/guide] (0,15)--(21,15); \draw[mms/guide] (0,-18)--(21,-18);
+\node[left] at (0,15) {$15$}; \node[left] at (0,-18) {$-18$};
+\draw[mmsMuted,line width=.4pt] (0,0)--(1,3)--(2,6)--(3,9)--(4,12)--(5,15)--(6,-18)--(7,15)--(8,-18)--(9,15)--(10,-18)--(11,15)--(12,-18)--(13,15)--(14,-18)--(15,15)--(16,-18)--(17,15)--(18,-18)--(19,15)--(20,-18)--(21,15);
+\foreach \x/\y in {1/3,2/6,3/9,4/12,5/15,6/-18,7/15,8/-18,9/15,10/-18,11/15,12/-18,13/15,14/-18,15/15,16/-18,17/15,18/-18,19/15,20/-18}
+  \node[mms/point] at (\x,\y) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (21,15) {};
+\node[above] at (21,15.5) {$a_{21}$};
+\node[below] at (20,-19) {$20$};
+\end{tikzpicture}}
+
+% MMS1 例6：T_{n+1}/T_n，n=1,…,8：4，7.75，3.6129，7.5089，3.6005，7.5003，3.6000，7.5000。
+% 纵坐标 (比值-3)×0.55 个纵向单位（纵向单位 0.75cm），横坐标 0.5n cm；纵轴从 3 开始，故横纵单位不等。
+% 虚线 y=0.33 对应 18/5，y=2.475 对应 15/2。
+\newcommand{\FigLxixRatio}{%
+\begin{tikzpicture}[x=1cm,y=.75cm]
+\draw[mms/axis] (0,0)--(4.6,0) node[right] {$n$};
+\draw[mms/axis] (0,0)--(0,3) node[above] {$\dfrac{T_{n+1}}{T_n}$};
+\draw[mms/guide] (0,.33)--(4.3,.33); \draw[mms/guide] (0,2.475)--(4.3,2.475);
+\node[left] at (0,.33) {$\frac{18}5$}; \node[left] at (0,2.475) {$\frac{15}2$};
+\foreach \x/\y in {.5/.55,1.5/.337,2.5/.330,3.5/.33} \node[mms/closed point] at (\x,\y) {};
+\foreach \x/\y in {1/2.6125,2/2.480,3/2.475,4/2.475} \node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (\x,\y) {};
+\foreach \x/\n in {.5/1,1/2,2/4,3/6,4/8} \draw[mmsMuted,line width=.4pt] (\x,.06)--(\x,-.06) node[below,text=mmsInk] {$\n$};
+\end{tikzpicture}}
+
+% MMS1 例7：a_n=2/3+(1/3)(-1/2)^{n-1}，n=1,…,10：1，0.5，0.75，0.625，0.6875，0.65625，0.671875，0.6640625，0.66797，0.66602。
+% 纵坐标 (a_n-0.4)×4 个纵向单位（纵向单位 0.65cm），横坐标 0.45n cm；纵轴只取 [0.4,1] 一段，故横纵单位不等。y=2/3 对应 1.0667。
+\newcommand{\FigLxixOscillate}{%
+\begin{tikzpicture}[x=1cm,y=.65cm]
+\draw[mms/axis] (0,0)--(4.9,0) node[right] {$n$};
+\draw[mms/axis] (0,0)--(0,2.8) node[above] {$a_n$};
+\draw[mms/guide] (0,1.0667)--(4.7,1.0667); \node[left] at (0,1.0667) {$\frac23$};
+\draw[mmsMuted,line width=.4pt] (-.06,2.4)--(.06,2.4); \node[left] at (0,2.4) {$1$};
+\foreach \x/\y in {.45/2.4,1.35/1.4,2.25/1.15,3.15/1.0875,4.05/1.0719} \node[mms/closed point] at (\x,\y) {};
+\foreach \x/\y in {.9/.4,1.8/.9,2.7/1.025,3.6/1.05625,4.5/1.0641} \node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (\x,\y) {};
+\node[right] at (1.5,2.0) {\small 奇数项};
+\node[right] at (2.0,.4) {\small 偶数项};
+\end{tikzpicture}}
+
+% MMS1 例8：y=cos x，x∈(0,6π]；b=0.4，(0,6π] 内 cos a=b 的最大解 a=6π-arccos 0.4≈17.690，6π≈18.850，5π≈15.708。
+% 横向 0.3cm/1、纵向 0.7cm/1：一个横轴跨三个周期，故横纵单位不等。
+\newcommand{\FigLxixCosMax}{%
+\begin{tikzpicture}[x=.3cm,y=.7cm]
+\draw[mms/axis] (-.3,0)--(21,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.5) node[above] {$y$};
+\draw[mms/curve,domain=0:18.85,samples=200] plot (\x,{cos(\x r)});
+\draw[mms/guide] (0,.4)--(19.3,.4); \node[left] at (0,.4) {$b$};
+\draw[mms/guide] (18.85,1)--(18.85,0); \draw[mms/guide] (17.69,.4)--(17.69,0);
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (17.69,.4) {};
+\node[below] at (15.708,0) {$5\pi$}; \node[below right] at (18.85,0) {$6\pi$};
+\draw[mmsMuted,line width=.4pt] (15.708,.07)--(15.708,-.07);
+\node[above left] at (17.9,.45) {$a$};
+\end{tikzpicture}}
+
+% MMS1 例9：贪心得到的数列 a_1,…,a_8=0,-1,1,-2,2,-3,3,-4；约束线 y=(x-1)/2。单位 0.36cm，横纵相同。
+\newcommand{\FigLxixGreedyPath}{%
+\begin{tikzpicture}[x=.36cm,y=.36cm]
+\draw[mms/axis] (0,0)--(9.3,0) node[right] {$n$};
+\draw[mms/axis] (0,-4.6)--(0,4.4) node[above] {$a_n$};
+\draw[mms/curve2] (.5,-.25)--(8.8,3.9) node[right] {$y=\frac{x-1}2$};
+\draw[mmsMuted,line width=.4pt] (1,0)--(2,-1)--(3,1)--(4,-2)--(5,2)--(6,-3)--(7,3)--(8,-4);
+\foreach \x/\y in {1/0,2/-1,3/1,4/-2,5/2,6/-3,7/3,8/-4} \node[mms/point] at (\x,\y) {};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS1 例12：数列前 11 项 1,-1,1,3,-3,3,5,-5,5,7,-7；-1,-3,-5,-7 首次出现于 n=2,5,8,11。
+% 横向 0.42cm、纵向 0.15cm：纵向取值跨度大于横向，故横纵单位不等。
+\newcommand{\FigLxixChain}{%
+\begin{tikzpicture}[x=.42cm,y=.15cm]
+\draw[mms/axis] (0,0)--(12.2,0) node[right] {$n$};
+\draw[mms/axis] (0,-8.2)--(0,8.4) node[above] {$a_n$};
+\draw[mmsMuted,line width=.4pt] (1,1)--(2,-1)--(3,1)--(4,3)--(5,-3)--(6,3)--(7,5)--(8,-5)--(9,5)--(10,7)--(11,-7);
+\foreach \x/\y in {1/1,3/1,4/3,6/3,7/5,9/5,10/7} \node[mms/point] at (\x,\y) {};
+\foreach \x/\y in {2/-1,5/-3,8/-5,11/-7} \node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (\x,\y) {};
+\foreach \x/\y in {5/-3,8/-5,11/-7} \node[below] at (\x,\y) {$\y$};
+\node[below left] at (2,-1) {$-1$};
+\foreach \x in {2,5,8,11} \draw[mmsMuted,line width=.4pt] (\x,.15)--(\x,-.15);
+\node[above] at (5,0) {$5$}; \node[above] at (8,0) {$8$}; \node[above] at (11,0) {$11$};
+\end{tikzpicture}}
+
+% MMS2 例1：b_n=n+12/n-1，n=1,…,8：12，7，6，6，6.4，7，7.714，8.5；曲线 y=x+12/x-1，x∈[1,8.6]。
+% 横向 0.5cm、纵向 0.3cm：纵向取值到 12，故横纵单位不等。
+\newcommand{\FigLxixHook}{%
+\begin{tikzpicture}[x=.5cm,y=.3cm]
+\draw[mms/axis] (0,0)--(9.4,0) node[right] {$n$};
+\draw[mms/axis] (0,0)--(0,13) node[above] {$b_n$};
+\draw[mms/curve,domain=1:8.6,samples=60] plot (\x,{\x+12/\x-1});
+\draw[mms/guide] (0,6)--(4.6,6); \node[left] at (0,6) {$6$};
+\draw[mms/guide] (3,6)--(3,0); \draw[mms/guide] (4,6)--(4,0);
+\foreach \x/\y in {1/12,2/7,5/6.4,6/7,7/7.7143,8/8.5} \node[mms/point] at (\x,\y) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (3,6) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (4,6) {};
+\node[below] at (3,0) {$3$}; \node[below] at (4,0) {$4$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例2：a=-1/15 时 f(x)=x-x^2/15，对称轴 x=7.5；a_n=f(n)，n=1,…,13：
+% 0.933，1.733，2.4，2.933，3.333，3.6，3.733，3.733，3.6，3.333，2.933，2.4，1.733。单位 0.42cm，横纵相同。
+\newcommand{\FigLxixParabola}{%
+\begin{tikzpicture}[x=.42cm,y=.42cm]
+\draw[mms/axis] (0,0)--(14.5,0) node[right] {$x$};
+\draw[mms/axis] (0,0)--(0,4.9) node[above] {$y$};
+\draw[mms/curve,domain=0:14,samples=60] plot (\x,{\x-\x*\x/15});
+\draw[mms/guide] (5.5,0)--(5.5,4.4); \draw[mms/guide] (9.5,0)--(9.5,4.4);
+\draw[mmsAccent,line width=.5pt,dash pattern=on .6mm off .6mm] (7.5,0)--(7.5,4.4);
+\foreach \x/\y in {1/.9333,2/1.7333,3/2.4,4/2.9333,5/3.3333,6/3.6,7/3.7333,8/3.7333,9/3.6,10/3.3333,11/2.9333,12/2.4,13/1.7333}
+  \node[mms/point] at (\x,\y) {};
+\node[below] at (5.5,0) {$\frac{11}2$}; \node[below] at (9.5,0) {$\frac{19}2$};
+\node[above] at (7.5,4.4) {$x=-\frac1{2a}$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例4：S_n=26n-n^2，n=1,…,25（S_13=169 最大）；横向 0.2cm、纵向 0.016cm，S_n 达到 169，故横纵单位不等。
+\newcommand{\FigLxixSnMax}{%
+\begin{tikzpicture}[x=.2cm,y=.016cm]
+\draw[mms/axis] (0,0)--(28,0) node[right] {$n$};
+\draw[mms/axis] (0,0)--(0,195) node[above] {$S_n$};
+\draw[mms/guide] (0,169)--(13,169)--(13,0);
+\foreach \n in {1,...,12,14,15,...,25} \node[mms/point] at (\n,{26*\n-\n*\n}) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (13,169) {};
+\node[left] at (0,169) {$169$}; \node[below] at (13,0) {$13$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例5（示意）：a_n=2n-19，a_9=-1，a_10=1，S_n=n^2-18n，n=1,…,30；S_1=-17，S_9=-81（最小），S_30=360（最大）。
+% 横向 0.17cm、纵向 0.007cm：S_n 的跨度为 441，故横纵单位不等。
+\newcommand{\FigLxixSnRange}{%
+\begin{tikzpicture}[x=.17cm,y=.007cm]
+\draw[mms/axis] (0,0)--(32.5,0) node[right] {$n$};
+\draw[mms/axis] (0,-110)--(0,420) node[above] {$S_n$};
+\foreach \n in {1,...,8,10,11,...,29} \node[mms/point,minimum size=2.4pt] at (\n,{\n*\n-18*\n}) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (9,-81) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (30,360) {};
+\node[below] at (9,-85) {$S_9$}; \node[left] at (30,370) {$S_{30}$};
+\draw[mms/guide] (30,360)--(30,0); \node[below] at (30,0) {$30$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例6：a_1=2。q=1/2：S_n=4-4(1/2)^n，n=1,…,8：2，3，3.5，3.75，3.875，3.938，3.969，3.984，上方虚线 y=4 取不到。
+% q=-1/2：S_n=(4/3)(1-(-1/2)^n)：2，1，1.5，1.25，1.375，1.313，1.344，1.328，虚线 y=4/3。单位 0.45cm，横纵相同。
+\newcommand{\FigLxixGeoPos}{%
+\begin{tikzpicture}[x=.45cm,y=.45cm]
+\draw[mms/axis] (0,0)--(9.2,0) node[right] {$n$};
+\draw[mms/axis] (0,0)--(0,4.8) node[above] {$S_n$};
+\draw[mms/guide] (0,4)--(8.8,4); \node[left] at (0,4) {$4$};
+\foreach \x/\y in {2/3,3/3.5,4/3.75,5/3.875,6/3.9375,7/3.9688,8/3.9844} \node[mms/point] at (\x,\y) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (1,2) {};
+\node[left] at (0,2) {$2$}; \draw[mms/guide] (0,2)--(1,2);
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+\newcommand{\FigLxixGeoNeg}{%
+\begin{tikzpicture}[x=.45cm,y=.45cm]
+\draw[mms/axis] (0,0)--(9.2,0) node[right] {$n$};
+\draw[mms/axis] (0,0)--(0,4.8) node[above] {$S_n$};
+\draw[mms/guide] (0,1.3333)--(8.8,1.3333); \node[right] at (8.8,1.3333) {$\frac43$};
+\draw[mmsMuted,line width=.4pt] (1,2)--(2,1)--(3,1.5)--(4,1.25)--(5,1.375)--(6,1.3125)--(7,1.3438)--(8,1.3281);
+\foreach \x/\y in {1/2,3/1.5,4/1.25,5/1.375,6/1.3125,7/1.3438,8/1.3281} \node[mms/point] at (\x,\y) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (2,1) {};
+\node[below] at (2,.95) {$S_2$};
+\node[left] at (0,2) {$2$}; \draw[mms/guide] (0,2)--(1,2);
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% （旧稿 MMS2 例8，现未使用）a_n=2n-15，n=1,…,12：-13,-11,…,-1,1,3,…,9；n≤7 时 |a_n|=-a_n 画为空心点。
+% 横向 0.4cm、纵向 0.13cm：纵向跨度 26，故横纵单位不等。
+\newcommand{\FigLxixAbsTerms}{%
+\begin{tikzpicture}[x=.4cm,y=.13cm]
+\draw[mms/axis] (0,0)--(13.2,0) node[right] {$n$};
+\draw[mms/axis] (0,-15)--(0,15.5) node[above] {$y$};
+\foreach \n in {1,...,12} \node[mms/point] at (\n,{2*\n-15}) {};
+\foreach \n in {1,...,7} {\draw[mms/guide] (\n,{2*\n-15})--(\n,{15-2*\n}); \node[mms/open point,draw=mmsAccent] at (\n,{15-2*\n}) {};}
+\draw[mmsMuted,line width=.4pt] (7.5,.4)--(7.5,-.4);
+\node[below right] at (7.5,0) {$7.5$};
+\node[left] at (0,13) {$13$}; \node[left] at (0,-13) {$-13$};
+\end{tikzpicture}}
+
+% MMS2 例8：r_n=(2n+1)/(2n-1)，n=1,…,8：3，1.667，1.4，1.286，1.222，1.182，1.154，1.133；
+% t=2 时带形 1<y<3（浅色）不含 r_1=3。单位 0.5cm，横纵相同。
+\newcommand{\FigLxixBand}{%
+\begin{tikzpicture}[x=.5cm,y=.5cm]
+\fill[mmsSoft] (0,1) rectangle (8.8,3);
+\draw[mms/axis] (0,0)--(9.4,0) node[right] {$n$};
+\draw[mms/axis] (0,0)--(0,3.8) node[above] {$y$};
+\draw[mms/guide] (0,1)--(8.8,1); \draw[mms/guide] (0,3)--(8.8,3);
+\node[left] at (0,1) {$1$}; \node[left] at (0,3) {$3$};
+\foreach \x/\y in {2/1.6667,3/1.4,4/1.2857,5/1.2222,6/1.1818,7/1.1538,8/1.1333} \node[mms/point] at (\x,\y) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (1,3) {};
+\node[above right] at (1,3) {$r_1$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例10（解法二）：u_n=(-1)^n(2022-n) 的最后六项 u_2017=-5，u_2018=4，u_2019=-3，u_2020=2，u_2021=-1，u_2022=0；
+% 相邻两项的中点依次为 -1/2，1/2，-1/2，1/2，-1/2。数轴单位 1cm。
+\newcommand{\FigLxixMidpoints}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[mms/axis] (-5.6,0)--(4.9,0) node[right] {$x$};
+\draw[mms/segment2] (-.5,0)--(.5,0);
+\node[mms/open point,draw=mmsAccent] at (-.5,0) {}; \node[mms/open point,draw=mmsAccent] at (.5,0) {};
+\foreach \x/\n in {-5/2017,-3/2019,-1/2021} {\node[mms/point] at (\x,0) {}; \node[below] at (\x,-.05) {\scriptsize $u_{\n}$};}
+\foreach \x/\n in {4/2018,2/2020,0/2022} {\node[mms/point] at (\x,0) {}; \node[above] at (\x,.05) {\scriptsize $u_{\n}$};}
+\node[below] at (-.5,-.5) {$-\frac12$}; \node[below] at (.5,-.5) {$\frac12$};
+\draw[mms/guide] (-.5,0)--(-.5,-.5); \draw[mms/guide] (.5,0)--(.5,-.5);
+\end{tikzpicture}}
+
+% （旧稿 MMS2 例14，现未使用）直线 y=x 上的点 (1,1)、(2,2)、(3,3)、(4,4)；g_1(x)=(x-1)(x-2)+x 过前两点，g_2(x)=(x-3)(x-4)+x 过后两点。
+% g_1(0.3)=1.49，g_1(1.5)=1.25，g_1(2.7)=3.89；g_2(2.3)=3.49，g_2(3.5)=3.25，g_2(4.7)=5.89。单位 0.6cm，横纵相同。
+\newcommand{\FigLxixParabolas}{%
+\begin{tikzpicture}[x=.6cm,y=.6cm]
+\draw[mms/axis] (-.3,0)--(5.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,6.2) node[above] {$y$};
+\draw[mms/line] (0,0)--(5,5) node[below right] {$y=x$};
+\draw[mms/curve,domain=.3:2.7,samples=50] plot (\x,{(\x-1)*(\x-2)+\x});
+\draw[mms/curve2,domain=2.3:4.7,samples=50] plot (\x,{(\x-3)*(\x-4)+\x});
+\foreach \x in {1,2,3,4} \node[mms/point] at (\x,\x) {};
+\node[above right] at (.3,1.55) {$g_1$}; \node[left] at (4.5,5.3) {$g_2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例7：a_k=|k-18|，k=1,…,36；n=2 时窗口 k=3,…,32（浅色）以 a_18=0 为中心，和为 120+105=225。
+% 横向 0.16cm、纵向 0.1cm：横向 36 项，纵向最大 18，故横纵单位不等。
+\newcommand{\FigLxixWindow}{%
+\begin{tikzpicture}[x=.16cm,y=.1cm]
+\fill[mmsSoft] (2.5,0) rectangle (32.5,16);
+\draw[mms/axis] (0,0)--(38,0) node[right] {$k$};
+\draw[mms/axis] (0,0)--(0,19) node[above] {$y$};
+\foreach \k in {1,...,36} \node[mms/point,scale=.7] at (\k,{abs(\k-18)}) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (18,0) {};
+\node[below] at (18,0) {$18$}; \node[below] at (3,0) {$3$}; \node[below] at (32,0) {$32$};
+\node[left] at (0,15) {$15$}; \draw[mms/guide] (0,15)--(3,15);
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例12：S_n=n-90+75(5/6)^{n-1}，n=1,…,30：S_1=-14，S_5≈-48.83，S_10≈-65.46，S_14≈-68.99，
+% S_15≈-69.16（最小），S_16≈-69.13，S_20≈-67.65，S_25≈-64.06，S_30≈-59.62。
+% 横向 0.2cm、纵向 0.04cm：纵向跨度约 70，故横纵单位不等；横轴画在 y=0 处，各点在其下方。
+\newcommand{\FigLxixSnFifteen}{%
+\begin{tikzpicture}[x=.2cm,y=.04cm]
+\draw[mms/axis] (0,0)--(32,0) node[right] {$n$};
+\draw[mms/axis] (0,-75)--(0,5) node[above] {$y$};
+\foreach \n in {1,...,30} \node[mms/point,scale=.7] at (\n,{\n-90+75*(5/6)^(\n-1)}) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (15,-69.159) {};
+\draw[mms/guide] (15,0)--(15,-69.159);
+\node[above] at (15,0) {$15$};
+\draw[mms/guide] (0,-69.159)--(15,-69.159); \node[left] at (0,-69.159) {$S_{15}$};
+\node[left] at (0,-14) {$-14$}; \draw[mms/guide] (0,-14)--(1,-14);
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例14：T_n=2-(n+2)/2^n，n=1,…,9：0.5，1，1.375，1.625，1.781，1.875，1.930，1.961，1.979；
+% 上方虚线 y=2 取不到。横向 0.55cm、纵向 1.2cm，横纵单位不等（纵向放大以分辨各项）。
+\newcommand{\FigLxixTnRange}{%
+\begin{tikzpicture}[x=.55cm,y=1.2cm]
+\draw[mms/axis] (0,0)--(10,0) node[right] {$n$};
+\draw[mms/axis] (0,0)--(0,2.5) node[above] {$y$};
+\draw[mms/guide] (0,2)--(9.6,2); \node[left] at (0,2) {$2$};
+\draw[mms/guide] (0,.5)--(1,.5); \node[left] at (0,.5) {$\frac12$};
+\foreach \n in {2,...,9} \node[mms/point] at (\n,{2-(\n+2)/2^\n}) {};
+\node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (1,.5) {};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}

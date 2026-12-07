@@ -1,0 +1,203 @@
+% 第十六课《参数类型问题》课后作业答案配图．
+% 每幅图一个无参数宏，只在 solution 环境中以 \centerfigure 调用．
+% 宏名：xvi 为课次，a/b 为 MMS1/MMS2，A、B、… 为序号．图中坐标均按题设计算．
+
+% ---------------------------------------------------------------- MMS1
+
+% MMS1 第2题：h(x)=(x+1)^2 e^{-x}，分离参数后 a=h(x)，x<-2 或 x>0．
+% h'(x)=(x+1)(1-x)e^{-x}；h(-1)=0，h(1)=4/e≈1.4715，h(0)=1，h(-2)=e^2≈7.3891．
+% h(-2.08)=1.1664·e^{2.08}≈9.34（左支的绘制起点）；h(5.5)=42.25·e^{-5.5}≈0.17．
+% 区间 [-2,0] 不在定义范围内，画灰色虚线；(-2,e^2) 与 (0,1) 为空心点．
+\newcommand{\FigHwxviaA}{%
+\begin{tikzpicture}[x=0.75cm,y=0.38cm]
+  \draw[mms/axis] (-2.8,0) -- (5.9,0) node[below] {$x$};
+  \draw[mms/axis] (0,-0.6) -- (0,10.2) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[mms/guide] (-2.6,7.389) -- (5.6,7.389) node[right,mmsInk] {$\mathrm e^2$};
+  \draw[mms/guide] (-0.2,1.4715) -- (5.6,1.4715) node[right,mmsInk] {$\dfrac4{\mathrm e}$};
+  \draw[mms/guide] (1,0) -- (1,1.4715);
+  \draw[mms/guide] (-2,0) -- (-2,7.389);
+  \draw[mms/guide] plot[domain=-2:0,samples=80] (\x,{(\x+1)*(\x+1)*exp(-\x)});
+  \draw[mms/curve] plot[domain=-2.08:-2,samples=30] (\x,{(\x+1)*(\x+1)*exp(-\x)});
+  \draw[mms/curve] plot[domain=0:5.5,samples=120] (\x,{(\x+1)*(\x+1)*exp(-\x)});
+  \node[mms/open point] at (-2,7.389) {};
+  \node[mms/open point] at (0,1) {};
+  \node[mms/point] at (1,1.4715) {};
+  \node[below] at (-2,0) {$-2$};
+  \node[below] at (1,0) {$1$};
+  \node[below] at (-1,0) {$-1$};
+  \node[right] at (0.05,0.75) {$1$};
+  \node[left] at (-2.05,9.2) {$y=h\left(x\right)$};
+\end{tikzpicture}}
+
+% MMS1 第3题：|PB|-|PA|=2，P 在 x^2-y^2/3=1 的左支上（x≤-1），焦点 A(-2,0)、B(2,0)．
+% 左支参数方程 x=-cosh s，y=√3 sinh s，s∈[-1.2,1.2]：cosh1.2≈1.811，√3 sinh1.2≈2.613．
+% 渐近线 y=±√3x；取 t=b/a=1，直线 y=±x 与左支交于 x=-1/√(1-1/3)≈-1.2247，
+% 交点 (-1.2247,-1.2247) 与 (-1.2247,1.2247)．
+\newcommand{\FigHwxviaB}{%
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \draw[mms/axis] (-2.9,0) -- (2.9,0) node[below] {$x$};
+  \draw[mms/axis] (0,-3.1) -- (0,3.2) node[left] {$y$};
+  \node at (0.42,-0.2) {$O$};
+  \draw[mms/guide] (-1.732,-3) -- (1.732,3) node[above] {$y=\sqrt3x$};
+  \draw[mms/guide] (-1.732,3) -- (1.732,-3);
+  \draw[mms/curve] plot[domain=-1.2:1.2,samples=80] ({-cosh(\x)},{sqrt(3)*sinh(\x)});
+  \draw[mms/curve2,dashed] (-2.6,-2.6) -- (2.6,2.6) node[right] {$y=tx$};
+  \draw[mms/curve2,dashed] (-2.6,2.6) -- (2.6,-2.6) node[right] {$y=-tx$};
+  \node[mms/point] at (-2,0) {}; \node[below] at (-2,0) {$A$};
+  \node[mms/point] at (2,0) {}; \node[below] at (2,0) {$B$};
+  \node[mms/point] at (-1.2247,1.2247) {}; \node[above right] at (-1.2247,1.2247) {$P$};
+  \node[mms/point] at (-1.2247,-1.2247) {};
+\end{tikzpicture}}
+
+% MMS1 第4题：0≤k≤e 时 f(x)=e^x-kx≥0，即曲线 y=e^x 不在直线 y=kx 的下方．
+% y=ex 是 y=e^x 在 (1,e)≈(1,2.718) 处的切线，且过原点；取 k=1.5 作为 0≤k<e 的示例．
+% e^{1.6}≈4.953，e·1.75≈4.757，1.5·1.9=2.85．
+\newcommand{\FigHwxviaC}{%
+\begin{tikzpicture}[x=1.2cm,y=0.8cm]
+  \draw[mms/axis] (-2.2,0) -- (2.4,0) node[below] {$x$};
+  \draw[mms/axis] (0,-1.3) -- (0,5.6) node[left] {$y$};
+  \node[below right] at (0,0) {$O$};
+  \draw[mms/curve] plot[domain=-2.1:1.6,samples=100] (\x,{exp(\x)}) node[left] {$y=\mathrm e^x$};
+  \draw[mms/guide] (-0.45,-1.223) -- (1.75,4.757) node[right,mmsInk] {$y=\mathrm ex$};
+  \draw[mms/curve2,dashed] (-0.8,-1.2) -- (1.9,2.85) node[right] {$y=kx$};
+  \draw[mms/guide] (1,0) -- (1,2.718);
+  \node[mms/point] at (1,2.718) {}; \node[left] at (1,2.718) {$\left(1,\mathrm e\right)$};
+  \node[below] at (1,0) {$1$};
+\end{tikzpicture}}
+
+% MMS1 第5题：q(x)=3x^2+3ax+a^2-3，x≥-1，对称轴 x=-a/2．
+% a=1：q(x)=3x^2+3x-2，顶点 (-1/2,-11/4)，q(-1)=-2，q(1.05)≈4.458；最小值为负．
+% a=4：q(x)=3x^2+12x+13，对称轴 x=-2<-1，q(-2)=1，q(-1)=4，q(-0.9)=4.63；
+% 在 [-1,+∞) 上严格增，最小值 q(-1)=a^2-3a=4>0．x<-1 部分画灰色虚线．
+\newcommand{\FigHwxviaD}{%
+\begin{tikzpicture}[x=1.3cm,y=0.36cm]
+  \draw[mms/axis] (-2.8,0) -- (1.7,0) node[below] {$x$};
+  \draw[mms/axis] (0,-3.2) -- (0,5.8) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[mms/guide] (-1,-2) -- (-1,5.4);
+  \draw[mms/guide] plot[domain=-2.6:-1,samples=50] (\x,{3*\x*\x+12*\x+13});
+  \draw[mms/curve] plot[domain=-1:-0.9,samples=30] (\x,{3*\x*\x+12*\x+13}) node[right] {$a=4$};
+  \draw[mms/curve2,dashed] plot[domain=-1:1.05,samples=60] (\x,{3*\x*\x+3*\x-2}) node[right] {$a=1$};
+  \node[mms/point] at (-1,4) {}; \node[left] at (-1,4) {$4$};
+  \draw[mms/guide] (-2,0) -- (-2,1);
+  \node[mms/point] at (-2,1) {};
+  \node[below] at (-2,0) {$-2$};
+  \node[mms/point] at (-1,-2) {}; \node[left] at (-1,-2) {$-2$};
+  \node[mms/point] at (-0.5,-2.75) {}; \node[below left] at (-0.5,-2.75) {$\left(-\frac12,-\frac{11}4\right)$};
+  \node[below right] at (-1,0) {$-1$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- MMS2
+
+% MMS2 第1题：以 t 为主元，x=log_2(t-1)，y=log_3 t，z=log_5 t，t>1．
+% t=2：x=0，y≈0.631，z≈0.431；t=9：x=3，y=2，z≈1.365；
+% t=10：x≈3.170，y≈2.096，z≈1.431；x=-2.5 时 t=1+2^{-2.5}≈1.177．
+\newcommand{\FigHwxvibA}{%
+\begin{tikzpicture}[x=0.55cm,y=0.75cm]
+  \draw[mms/axis] (-0.4,0) -- (10.9,0) node[below] {$t$};
+  \draw[mms/axis] (0,-2.7) -- (0,3.8);
+  \node[below left] at (0,0) {$O$};
+  \draw[mms/curve] plot[domain=1.177:10,samples=150] (\x,{ln(\x-1)/ln(2)}) node[right] {$x$};
+  \draw[mms/curve2,dashed] plot[domain=1:10,samples=80] (\x,{ln(\x)/ln(3)}) node[right] {$y$};
+  \draw[mms/tick] plot[domain=1:10,samples=80] (\x,{ln(\x)/ln(5)}) node[right,mmsInk] {$z$};
+  \draw[mms/guide] (1,-2.6) -- (1,0.4);
+  \draw[mms/guide] (2,0) -- (2,0.631);
+  \draw[mms/guide] (9,0) -- (9,3);
+  \node[mms/point] at (2,0) {}; \node[mms/point] at (2,0.631) {}; \node[mms/point] at (2,0.431) {};
+  \node[mms/point] at (9,3) {}; \node[mms/point] at (9,2) {}; \node[mms/point] at (9,1.365) {};
+  \node[below] at (1,-2.6) {$1$};
+  \node[below] at (2,0) {$2$};
+  \node[below] at (9,0) {$9$};
+\end{tikzpicture}}
+
+% MMS2 第2题：对任意 x∈[1,√2]，u(x)<a<v(x)，u(x)=x^2-2/x，v(x)=x^2+2/x．
+% u(1)=-1，u(√2)=2-√2≈0.586；v(1)=3，v(√2)=2+√2≈3.414；v'(x)=2x-2/x^2，v 在 x=1 处取极小值．
+% 辅助区间 [0.6,1.65]：u(0.6)≈-2.973，u(1.65)≈1.510；v(0.55)≈3.939，v(1.65)≈3.935．
+% 实数 a 落在 (2-√2,3) 内，图中以两条水平虚线标出．
+\newcommand{\FigHwxvibB}{%
+\begin{tikzpicture}[x=2.6cm,y=0.75cm]
+  \draw[mms/axis] (-0.1,0) -- (1.85,0) node[below] {$x$};
+  \draw[mms/axis] (0,-3.3) -- (0,4.6) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \fill[mms/face] (1,0.586) rectangle (1.4142,3);
+  \draw[mms/guide] (0,3) -- (1.75,3);
+  \draw[mms/guide] (0,0.586) -- (1.75,0.586);
+  \node[left] at (0,3) {$3$};
+  \node[left] at (0,0.586) {$2-\sqrt2$};
+  \draw[mms/guide] (1,-1) -- (1,3);
+  \draw[mms/guide] (1.4142,0) -- (1.4142,3.414);
+  \draw[mms/tick] plot[domain=0.6:1.65,samples=60] (\x,{\x*\x-2/\x});
+  \draw[mms/tick] plot[domain=0.55:1.65,samples=60] (\x,{\x*\x+2/\x});
+  \draw[mms/curve] plot[domain=1:1.4142,samples=40] (\x,{\x*\x-2/\x});
+  \draw[mms/curve2] plot[domain=1:1.4142,samples=40] (\x,{\x*\x+2/\x});
+  \node[right] at (1.65,1.510) {$y=u\left(x\right)$};
+  \node[right] at (1.65,4.15) {$y=v\left(x\right)$};
+  \node[mms/point] at (1,-1) {}; \node[mms/point] at (1.4142,0.586) {};
+  \node[mms/point] at (1,3) {}; \node[mms/point] at (1.4142,3.414) {};
+  \node[below left] at (1,0) {$1$};
+  \node[below right] at (1.4142,0) {$\sqrt2$};
+\end{tikzpicture}}
+
+% MMS2 第3题：x>0 时 -a=h(x)，h(x)=x^2+1/x．
+% h'(x)=2x-1/x^2，极小值点 x0=∛4/2≈0.7937，h(x0)=3∛2/2≈1.8899；
+% h(x)=4.5 时 x≈0.2247 或 x=2（绘制范围）；y=-a 取 -a=3 为例，x^3-3x+1=0 的正根 x≈0.3473，x≈1.5321．
+\newcommand{\FigHwxvibC}{%
+\begin{tikzpicture}[x=2cm,y=0.9cm]
+  \draw[mms/axis] (-0.15,0) -- (2.4,0) node[below] {$x$};
+  \draw[mms/axis] (0,-0.4) -- (0,5.1) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[mms/curve] plot[domain=0.2247:2,samples=120] (\x,{\x*\x+1/\x}) node[right] {$y=h\left(x\right)$};
+  \draw[mms/guide] (0,1.8899) -- (2.2,1.8899);
+  \node[left] at (0,1.8899) {$\dfrac{3\sqrt[3]2}2$};
+  \draw[mms/curve2,dashed] (0,3) -- (2.2,3) node[right] {$y=-a$};
+  \draw[mms/guide] (0.7937,0) -- (0.7937,1.8899);
+  \node[mms/point] at (0.7937,1.8899) {};
+  \node[mms/point] at (0.3473,3) {}; \node[mms/point] at (1.5321,3) {};
+  \node[below] at (0.7937,0) {$\dfrac{\sqrt[3]4}2$};
+\end{tikzpicture}}
+
+% MMS2 第4题：奇函数 f(x)，x>0 时 f(x)=log_2 x，x<0 时 f(x)=-log_2(-x)，f(0)=0．
+% f(x)=1 的解：x=2 与 x=-1/2；log_2 0.18≈-2.474，log_2 4.2≈2.070．
+% f(a)>1 的解集 (-1/2,0)∪(2,+∞) 在 x 轴上加粗标出．
+\newcommand{\FigHwxvibD}{%
+\begin{tikzpicture}[x=0.75cm,y=0.8cm]
+  \draw[mms/axis] (-4.5,0) -- (4.7,0) node[below] {$x$};
+  \draw[mms/axis] (0,-2.8) -- (0,2.9) node[left] {$y$};
+  \node[below right] at (0,0) {$O$};
+  \draw[mms/curve] plot[domain=0.18:4.2,samples=100] (\x,{ln(\x)/ln(2)}) node[right] {$y=f\left(x\right)$};
+  \draw[mms/curve] plot[domain=-4.2:-0.18,samples=100] (\x,{-ln(-\x)/ln(2)});
+  \node[mms/point] at (0,0) {};
+  \draw[mms/guide] (-4.3,1) -- (4.4,1) node[above,mmsInk] {$y=1$};
+  \draw[mms/guide] (2,0) -- (2,1);
+  \draw[mms/guide] (-0.5,0) -- (-0.5,1);
+  \node[mms/point] at (2,1) {}; \node[mms/point] at (-0.5,1) {};
+  \draw[mms/segment2] (-0.5,0) -- (0,0);
+  \draw[mms/segment2] (2,0) -- (4.4,0);
+  \node[mms/open point] at (-0.5,0) {}; \node[mms/open point] at (0,0) {}; \node[mms/open point] at (2,0) {};
+  \node[below] at (2,0) {$2$};
+  \node[below left] at (-0.5,0) {$-\frac12$};
+\end{tikzpicture}}
+
+% MMS2 第5题：f(x)<0 当且仅当 e^{x-1}<a(x-1)；直线 y=a(x-1) 过定点 (1,0)．
+% 整数点：(2,e)≈(2,2.718)，(3,e^2)≈(3,7.389)；
+% 边界直线 y=e(x-1)（过 (2,e)）与 y=(e^2/2)(x-1)（过 (3,e^2)），e^2/2≈3.6945．
+% 绘制范围：e^{x-1} 在 x=3.3 处约为 9.974；e(x-1) 在 x=3.4 处约为 6.524；(e^2/2)(x-1) 在 x=3.6 处约为 9.606．
+\newcommand{\FigHwxvibE}{%
+\begin{tikzpicture}[x=1.15cm,y=0.48cm]
+  \draw[mms/axis] (-0.6,0) -- (4,0) node[below] {$x$};
+  \draw[mms/axis] (0,-0.8) -- (0,10.8) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[mms/curve] plot[domain=-0.5:3.3,samples=100] (\x,{exp(\x-1)}) node[above] {$y=\mathrm e^{x-1}$};
+  \draw[mms/guide] (1,0) -- (3.4,6.524) node[right,mmsInk] {$y=\mathrm e\left(x-1\right)$};
+  \draw[mms/curve2,dashed] (1,0) -- (3.6,9.606) node[right] {$y=\frac{\mathrm e^2}2\left(x-1\right)$};
+  \draw[mms/guide] (2,0) -- (2,2.718);
+  \draw[mms/guide] (3,0) -- (3,7.389);
+  \node[mms/point] at (1,0) {};
+  \node[mms/point] at (2,2.718) {}; \node[below right] at (2,2.718) {$\left(2,\mathrm e\right)$};
+  \node[mms/point] at (3,7.389) {}; \node[above left] at (3,7.389) {$\left(3,\mathrm e^2\right)$};
+  \node[below] at (1,0) {$1$};
+  \node[below] at (2,0) {$2$};
+  \node[below] at (3,0) {$3$};
+\end{tikzpicture}}
+

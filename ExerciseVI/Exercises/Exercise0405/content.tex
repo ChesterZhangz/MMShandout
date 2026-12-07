@@ -1,0 +1,89 @@
+\unit{0405}
+
+\begin{exercise}[2024届复兴中学高三3月月考·T6]
+年产 $Q$ 件产品的总成本为 $C\left(Q\right)=\dfrac3{10}Q^2+3000$ 元，$Q$ 是正整数．平均成本最低时，年产量为\blank{$100$} 件，平均成本为每件\blank{$60$} 元．
+\label{task:0405-1}
+\end{exercise}
+\begin{solution}
+先在正实数范围内研究平均成本 $c\left(Q\right)=\dfrac3{10}Q+\dfrac{3000}{Q}$．因 $c'\left(Q\right)=\dfrac3{10}-\dfrac{3000}{Q^2}$，在 $Q=100$ 的两侧由负变正．
+
+$100$ 是正整数，代入可得平均成本为每件 $60$ 元．
+\end{solution}
+
+\begin{exercise}[2024届交大附中高三上期中·T21（1）（2）]
+设 $f\left(x\right)=x-\ln\left(1+x\right)$．证明对每个正整数 $n$ 都有 $\ln\left(1+\dfrac{1}{n}\right)<\dfrac{1}{n}$，并判断曲线 $y=\ln\left(1+x\right)$ 在 $\left[0,1\right]$ 上与两端点连线的相对位置．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+定义域为 $x>-1$，$f'\left(x\right)=\dfrac{x}{1+x}$．$f\left(0\right)=0$，而 $f$ 在 $\left(0,+\infty\right)$ 上严格递增，代入 $x=\dfrac{1}{n}$ 得所证不等式．
+
+令 $u\left(x\right)=\ln\left(1+x\right)$，则 $u''\left(x\right)=-\dfrac{1}{\left(1+x\right)^2}<0$．图像在弦 $y=x\ln2$ 的上方，只有在两个端点处与弦重合．
+\end{solution}
+
+\begin{exercise}[2021届建平中学高三冲刺模拟卷3·T19]
+某产品每千件售价 $50$ 万元，产量为 $x$ 千件，产品均能售完．年固定成本为 $250$ 万元，另有变动成本．$0\leq x<80$ 时变动成本为 $\dfrac13x^2+10x$ 万元，$x\geq80$ 时为 $51x+\dfrac{10000}{x}-1450$ 万元．写出年利润函数，并求利润最大时的产量．
+\answerspace{11}
+\label{task:0405-3}
+\end{exercise}
+\begin{solution}
+利润等于销售收入减固定成本和变动成本．在 $\left[0,80\right)$ 上，$L\left(x\right)=-\dfrac13x^2+40x-250$，由 $L'\left(x\right)=40-\dfrac23x$ 可知在 $x=60$ 时利润最大，为 $950$ 万元．
+
+在 $\left[80,+\infty\right)$ 上，$L\left(x\right)=1200-x-\dfrac{10000}{x}$．导数 $-1+\dfrac{10000}{x^2}$ 在 $100$ 两侧由正变负，此段最大利润为 $1000$ 万元．
+
+比较两段，全年利润最大时的产量为 $100$ 千件．
+\end{solution}
+
+\begin{exercise}[2025届湖南师大附中高三月考一·T13]
+定义在实数轴上的奇函数 $f$ 在 $x\ne0$ 时可导，$f\left(1\right)=0$，且每当 $x>0$ 都有 $f'\left(-x\right)>2f\left(x\right)$．解不等式 $f\left(x\right)>0$．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+由奇性可得 $f'\left(-x\right)=f'\left(x\right)$．令 $g\left(x\right)=e^{-2x}f\left(x\right)$，则 $g'\left(x\right)=e^{-2x}\left(f'\left(x\right)-2f\left(x\right)\right)>0$ 对 $x>0$ 成立．
+
+由 $g\left(1\right)=0$ 知 $f$ 在 $\left(0,1\right)$ 上为负、在 $\left(1,+\infty\right)$ 上为正．奇性给出负半轴上的符号，且 $f\left(0\right)=0$．故解集为 $\left(-1,0\right)\cup\left(1,+\infty\right)$．
+\end{solution}
+
+\begin{exercise}[2023届南洋模范高三三模·T21（2）]
+函数 $g$ 在 $\left(1,+\infty\right)$ 上可导，且 $g'\left(x\right)=\left(x-1\right)^2h\left(x\right)$，其中 $h\left(x\right)>0$ 对每个 $x>1$ 成立．取 $1<x_1<x_2$，令 $\alpha=mx_1+\left(1-m\right)x_2$、$\beta=\left(1-m\right)x_1+mx_2$，并要求 $\alpha>1$、$\beta>1$．若 $|g\left(\alpha\right)-g\left(\beta\right)|<|g\left(x_1\right)-g\left(x_2\right)|$，求实数 $m$ 的取值范围．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+由于 $g'\left(x\right)>0$ 对 $x>1$ 成立，函数 $g$ 在 $\left(1,+\infty\right)$ 上严格递增．
+
+若 $0<m<1$，则 $\alpha$、$\beta$ 都在 $\left(x_1,x_2\right)$ 内．二者对应的函数值都在 $\left(g\left(x_1\right),g\left(x_2\right)\right)$ 内，因此满足所给严格不等式．
+
+若 $m\leq0$，则 $\beta\leq x_1<x_2\leq\alpha$．若 $m\geq1$，则 $\alpha\leq x_1<x_2\leq\beta$．在这两种情况下，凡 $\alpha$、$\beta$ 位于定义域，均有 $|g\left(\alpha\right)-g\left(\beta\right)|\geq g\left(x_2\right)-g\left(x_1\right)$，不合题意．
+
+故 $m\in\left(0,1\right)$．
+\end{solution}
+
+\begin{exercise}[2024届建平中学高三上期中·T12]
+$f$ 在实数轴上可导，$f\left(0\right)=1$，且 $f'\left(x\right)\geq\dfrac{1}{f\left(x\right)}>0$ 对每个 $x\geq0$ 成立．求 $f\left(2023\right)$ 的全部可能值．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+由题意 $f\left(x\right)>0$，所以 $\left(f\left(x\right)^2-2x\right)'=2f\left(x\right)f'\left(x\right)-2\geq0$，推出 $f\left(2023\right)\geq\sqrt{4047}$．
+
+反过来，任给 $y\geq\sqrt{4047}$，令 $c=\dfrac{y^2-1}{2023}\geq2$．在 $x\geq0$ 取 $f\left(x\right)=\sqrt{1+cx}$，在 $x<0$ 取 $f\left(x\right)=1+\dfrac{cx}{2}$．
+
+在 $x=0$ 处，两段的函数值相同，左导数和右导数也相等．对 $x\geq0$ 有 $f'\left(x\right)-\dfrac{1}{f\left(x\right)}=\dfrac{c-2}{2f\left(x\right)}\geq0$，且 $f\left(2023\right)=y$．故范围为 $\left[\sqrt{4047},+\infty\right)$．
+\end{solution}
+
+\begin{exercise}[2020届成都七中高三入学考·T21（1）（2）]
+\begin{parts}
+\item 证明当 $x>0$ 时，$e^x>1+x+\dfrac{x^2}{2}$．\answerspace{7}
+\item 设 $0<u<v$ 且 $u+v\leq2$，证明 $\dfrac{e^u}{u}>\dfrac{e^v}{v}$．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 令 $A\left(x\right)=e^x-1-x-\dfrac{x^2}{2}$．因 $A''\left(x\right)=e^x-1>0$ 且 $A'\left(0\right)=A\left(0\right)=0$，先得 $A'\left(x\right)>0$，再得 $A\left(x\right)>0$．
+
+\item 令 $t=\dfrac{v}{u}>1$．由 $u\left(1+t\right)\leq2$ 知 $v-u\leq\dfrac{2\left(t-1\right)}{t+1}$．
+
+设 $B\left(t\right)=\ln t-\dfrac{2\left(t-1\right)}{t+1}$，有 $B\left(1\right)=0$ 且 $B'\left(t\right)=\dfrac{\left(t-1\right)^2}{t\left(t+1\right)^2}>0$．故 $\ln\left(\dfrac{v}{u}\right)>v-u$，取指数并整理即得结论．
+
+\end{parts}
+\end{solution}
+
+\answertable

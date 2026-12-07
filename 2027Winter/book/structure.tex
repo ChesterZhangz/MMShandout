@@ -1,0 +1,17 @@
+% Modules of this semester. Module 1 is shared; modules 2 and 3 differ by
+% class, because MMS1 and MMS2 follow different courses after lesson 3.
+\declarechapter{1}{计数原理、概率与统计}{COUNTING, PROBABILITY AND STATISTICS}
+  {}
+\ifclass{MMS1}{%
+\declarechapter{2}{数学语言与极限}{LANGUAGE OF PROOF AND LIMITS}
+  {}
+\declarechapter{3}{迭代、逼近与离散结构}{ITERATION, APPROXIMATION AND DISCRETE STRUCTURES}
+  {}
+}{%
+\declarechapter{2}{数学思想方法}{MATHEMATICAL THINKING METHODS}
+  {}
+\declarechapter{3}{上海卷特色题型}{QUESTION TYPES OF THE SHANGHAI PAPER}
+  {}
+}
+% The figure and the essay of each module page.
+\input{book/module-pages}

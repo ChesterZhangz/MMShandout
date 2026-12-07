@@ -1,0 +1,20 @@
+% ExerciseVI 秋季专题训练：配色、封面文字与封面图案，及书的结构、图．
+\MMSSetup{palette=exercise-vi, class=MMS1 · MMS2, term=2026年秋季, series=专题训练,
+  book title=秋季专题训练, english title=TOPICAL PRACTICE,
+  kind=专题训练, edge=2026年秋季\enspace 专题训练, mark=EXERCISE VI,
+  numeral=VI, field=grid, year=2026}
+% 封面图案：椭圆（半轴 36 与 24）、其上一点的两条焦半径与该点的切线．
+\renewcommand{\coveremblem}{%
+  \begin{scope}[shift={(152,124)}]
+    \draw[mmsMain,opacity=.32,line width=.4pt,-{Stealth[length=1.6mm,width=1.1mm]}] (-44,0)--(43,0);
+    \draw[mmsMain,opacity=.24,line width=.4pt,-{Stealth[length=1.6mm,width=1.1mm]}] (0,-34)--(0,36);
+    \draw[mmsMain,line width=.85pt] (0,0) ellipse [x radius=36,y radius=24];
+    \coordinate (emP) at ({36*cos(58)},{24*sin(58)});
+    \coordinate (emF) at ({sqrt(720)},0);
+    \coordinate (emG) at ({-sqrt(720)},0);
+    \draw[mmsMain,opacity=.65,line width=.4pt] (emF)--(emP)--(emG);
+    \draw[mmsAccent,line width=.8pt] ($(emP)+({-26*cos(32)},{(52/3)*sin(32)})$)--($(emP)+({20*cos(32)},{-(40/3)*sin(32)})$);
+    \foreach \pt in {emF,emG,emP}{\fill[mmsMain] (\pt) circle[radius=.9];}
+  \end{scope}}
+\input{book/structure}
+\input{book/figures}

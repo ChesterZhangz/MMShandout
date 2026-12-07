@@ -1,0 +1,275 @@
+{
+  "schema_version": 2,
+  "source": "Exercises/Exercise17/figures.tex",
+  "source_sha256": "267f0a66f47e3f84bf02fb43c69764f8f2ac97c60b5c58543e44ac78866d7277",
+  "labels_in_print_order": [
+    "fig:ev17:ex-ratio",
+    "fig:ev17:ex-symmetric",
+    "fig:ev15:ellipse",
+    "fig:ev15:hyperbola",
+    "fig:ev15:ellipse-directrix",
+    "fig:ev15:hyperbola-directrix",
+    "fig:ev15:focal-chord"
+  ],
+  "coordinate_unit": "TikZ cm before the per-figure scale",
+  "layout": {
+    "macros": {
+      "EVFigXVExamples": {
+        "placement": "examples",
+        "labels": [
+          "fig:ev17:ex-ratio",
+          "fig:ev17:ex-symmetric"
+        ],
+        "scales": [
+          0.58,
+          0.8
+        ],
+        "canvas_widths_cm": [
+          4.205,
+          3.92
+        ],
+        "canvas_heights_cm": [
+          3.434,
+          3.44
+        ]
+      },
+      "EVFigXVEllipse": {
+        "placement": "task",
+        "labels": [
+          "fig:ev15:ellipse"
+        ],
+        "canvas_width_cm": 4.28,
+        "canvas_height_cm": 2.84
+      },
+      "EVFigXVHyperbola": {
+        "placement": "task",
+        "labels": [
+          "fig:ev15:hyperbola"
+        ],
+        "canvas_width_cm": 4.033,
+        "canvas_height_cm": 3.033
+      },
+      "EVFigXVEllipseDirectrix": {
+        "placement": "task",
+        "labels": [
+          "fig:ev15:ellipse-directrix"
+        ],
+        "canvas_width_cm": null,
+        "canvas_height_cm": null
+      },
+      "EVFigXVHyperbolaDirectrix": {
+        "placement": "task",
+        "labels": [
+          "fig:ev15:hyperbola-directrix"
+        ],
+        "canvas_width_cm": null,
+        "canvas_height_cm": null
+      },
+      "EVFigXVFocalChord": {
+        "placement": "task",
+        "labels": [
+          "fig:ev15:focal-chord"
+        ],
+        "canvas_width_cm": null,
+        "canvas_height_cm": null
+      }
+    },
+    "numeric_coordinates_or_equations_printed": false,
+    "font_or_picture_downscaling": false
+  },
+  "figures": {
+    "ellipse_directrix": {
+      "label": "fig:ev15:ellipse-directrix",
+      "caption": "椭圆的焦点与准线",
+      "center": [
+        0,
+        0
+      ],
+      "a": 1.3,
+      "b": 1.04,
+      "e": 0.6,
+      "c": 0.78,
+      "focus_F": [
+        0.78,
+        0
+      ],
+      "directrix_l": "x=2.166666666666667",
+      "directrix_exact": "x=a/e=13/6",
+      "P": [
+        0.4446261863233695,
+        0.9772803256173447
+      ],
+      "P_exact": "(13/10*cos70deg,26/25*sin70deg)",
+      "P_on_ellipse_residual": -1.1102230246251565e-16,
+      "H": [
+        2.166666666666667,
+        0.9772803256173447
+      ],
+      "H_is_foot": "PH horizontal, l vertical",
+      "PF": 1.0332242882059783,
+      "PH": 1.7220404803432974,
+      "PF_minus_e_PH": 0.0,
+      "right_angle_mark_at": "H",
+      "bbox": [
+        [
+          -1.6,
+          -1.7
+        ],
+        [
+          2.6,
+          1.7
+        ]
+      ]
+    },
+    "hyperbola_directrix": {
+      "label": "fig:ev15:hyperbola-directrix",
+      "caption": "双曲线的焦点与准线",
+      "center": [
+        0,
+        0
+      ],
+      "a": 0.6,
+      "b": 0.897997772825746,
+      "e": 1.8,
+      "c": 1.08,
+      "focus_F": [
+        1.08,
+        0
+      ],
+      "directrix_l": "x=0.3333333333333333",
+      "directrix_exact": "x=a/e=1/3",
+      "branches": "(±a cosh t, b sinh t), -1.25<=t<=1.25, both branches drawn with continuation arrows",
+      "P": [
+        0.7531014033785658,
+        0.6812064747538108
+      ],
+      "P_parameter_t": 0.7,
+      "P_on_hyperbola_residual": -1.1102230246251565e-16,
+      "H": [
+        0.3333333333333333,
+        0.6812064747538108
+      ],
+      "H_is_foot": "PH horizontal, l vertical",
+      "PF": 0.7555825260814185,
+      "PH": 0.4197680700452325,
+      "PF_minus_e_PH": 0.0,
+      "directrix_between_center_and_focus": true,
+      "bbox": [
+        [
+          -2.1,
+          -1.7
+        ],
+        [
+          2.1,
+          1.7
+        ]
+      ]
+    },
+    "focal_chord": {
+      "label": "fig:ev15:focal-chord",
+      "caption": "焦点弦与方向角",
+      "center": [
+        0,
+        0
+      ],
+      "a": 1.4,
+      "b": 1.1,
+      "c": 0.8660254037844384,
+      "e": 0.6185895741317418,
+      "focus_F": [
+        0.8660254037844384,
+        0
+      ],
+      "theta_degrees": 60,
+      "AF": 0.6601154475094019,
+      "BF": 1.2513090940984968,
+      "AF_formula": "b^2/(a(1+e cos theta))",
+      "BF_formula": "b^2/(a(1-e cos theta))",
+      "A": [
+        1.1960831275391395,
+        0.5716767469736751
+      ],
+      "B": [
+        0.24037085673518988,
+        -1.0836654634757907
+      ],
+      "A_on_ellipse_residual": 0.0,
+      "B_on_ellipse_residual": -2.220446049250313e-16,
+      "A_F_B_collinear_cross": -1.6653345369377348e-16,
+      "reciprocal_sum": 2.3140495867768593,
+      "two_a_over_b_squared": 2.314049586776859,
+      "angle_mark": "arc radius 0.22 from the dashed ray along +x to FA; label theta at radius 0.4, 30deg",
+      "bbox": [
+        [
+          -1.7,
+          -1.7
+        ],
+        [
+          2.5,
+          1.7
+        ]
+      ]
+    },
+    "verification": "All residuals below 1e-12 (computed with Python math from the same formulas as the pgfmath source).",
+    "ellipse": {
+      "label": "fig:ev15:ellipse",
+      "a": 2.0,
+      "b": 1.25,
+      "c": 1.561249,
+      "P": [
+        0.9389,
+        1.1037
+      ],
+      "PF1+PF2": 4.0
+    },
+    "hyperbola": {
+      "label": "fig:ev15:hyperbola",
+      "a": 0.85,
+      "b": 1.0,
+      "c": 1.31244,
+      "P": [
+        1.1005,
+        0.8223
+      ],
+      "PF1-PF2": 1.7
+    },
+    "ex_ratio": {
+      "label": "fig:ev17:ex-ratio",
+      "ellipse": "x^2/9+y^2/5=1",
+      "F": [
+        2,
+        0
+      ],
+      "A": [
+        0.75,
+        2.1651
+      ],
+      "B": [
+        2.625,
+        -1.0825
+      ],
+      "AF": 2.5,
+      "FB": 1.25,
+      "slope": -1.7321
+    },
+    "ex_symmetric": {
+      "label": "fig:ev17:ex-symmetric",
+      "ellipse": "x^2/4+y^2/3=1",
+      "chord": "x=0.3y-1",
+      "A": [
+        -0.4967,
+        1.6778
+      ],
+      "B": [
+        1.3769,
+        1.2562
+      ],
+      "B'": [
+        -1.3769,
+        -1.2562
+      ],
+      "F1A_parallel_F2B": true,
+      "area_equals_yA_minus_yB'": true
+    }
+  }
+}

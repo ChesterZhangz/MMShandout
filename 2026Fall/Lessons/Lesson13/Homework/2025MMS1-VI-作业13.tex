@@ -1,0 +1,349 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第13课《韦达定理：非对称结构、三点共线与数列综合》（MMS1）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-3, class=MMS1, series=课后作业, number=作业 13, title=韦达定理：非对称结构、三点共线与数列综合, short title=非对称韦达与三点共线}
+\input{figures-hw13}
+\begin{document}
+\maketitle
+
+\section{对称结构与非对称结构}
+
+% 题源ID：HW13-MMS1-P01；类别：改编；
+% 精确路径：素材/2022一模/133-2022嘉定一模.pdf；题号：T20（2）；原PDF页码：3；
+% 范围：仅取原第（2）问，将原第（1）问求得的椭圆方程 x^2/9+y^2/5=1 写入题干，删去 A、B 两顶点及第（3）问；求点 P 坐标的解答题改为填空题；答案与原卷参考答案一致；对应讲义板块：对称结构与非对称结构．
+\difficulty{2}
+\begin{exercise}[2021嘉定一模·T20（2）]
+已知椭圆 $\Gamma\colon\dfrac{x^2}9+\dfrac{y^2}5=1$ 的右焦点为 $F$，过点 $F$ 的直线 $l$ 与 $\Gamma$ 交于 $P$、$Q$ 两点，点 $P$ 在 $x$ 轴的上方．若 $\overrightarrow{PF}+2\overrightarrow{QF}=\vec 0$，则点 $P$ 的坐标为\blank[7em]{$\left(\dfrac34,\dfrac{5\sqrt3}4\right)$}．
+\end{exercise}
+\begin{solution}
+由 $c^2=9-5=4$，得 $F\left(2,0\right)$．
+
+若 $l$ 为 $x$ 轴，则 $P$ 在 $x$ 轴上，不合题意．
+
+设 $l\colon x=my+2$，$P\left(x_1,y_1\right)$，$Q\left(x_2,y_2\right)$，其中 $y_1>0$．
+
+\centerfigure{\FigHwxiiiaA}{直线 $l$ 与椭圆 $\Gamma$ 的交点 $P$、$Q$}
+
+将 $l$ 的方程代入 $5x^2+9y^2=45$，消去 $x$，得
+$$
+\left(5m^2+9\right)y^2+20my-25=0 .
+$$
+
+由韦达定理，
+$$
+y_1+y_2=-\frac{20m}{5m^2+9},\qquad y_1y_2=-\frac{25}{5m^2+9} .
+$$
+
+由 $\overrightarrow{PF}=2\overrightarrow{FQ}$，比较纵坐标，得 $-y_1=2y_2$，即 $y_1=-2y_2$．
+
+这是两根的非对称关系，以 $\mu=\dfrac{y_1}{y_2}=-2$ 配凑对称式，得
+$$
+\frac{\left(y_1+y_2\right)^2}{y_1y_2}=\mu+\frac1\mu+2=-\frac12 .
+$$
+
+代入韦达定理，左边等于 $-\dfrac{16m^2}{5m^2+9}$，由 $-\dfrac{16m^2}{5m^2+9}=-\dfrac12$，得 $m^2=\dfrac13$．
+
+由 $y_1=-2y_2$，得 $y_1+y_2=\dfrac{y_1}2>0$，所以 $-\dfrac{20m}{5m^2+9}>0$，即 $m<0$，从而 $m=-\dfrac{\sqrt3}3$．
+
+由 $y_1=2\left(y_1+y_2\right)$，得 $y_1=-\dfrac{40m}{5m^2+9}=\dfrac{5\sqrt3}4$，从而 $x_1=my_1+2=\dfrac34$．
+
+因此，点 $P$ 的坐标为 $\left(\dfrac34,\dfrac{5\sqrt3}4\right)$．
+\end{solution}
+
+% 题源ID：HW13-MMS1-P02；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学普陀区一模卷--20251216.pdf；题号：T20（3）；原PDF页码：6；
+% 范围：仅取原第（3）问，代入该问条件 a=4、t=-1，直线方程 kx-y+m=0 写为斜截式 y=kx+m，补明 O 为坐标原点；原题“C 为 OA 上的一点”与向量条件 OA=AC 矛盾（C 在线段 OA 的延长线上），改为“点 C 在射线 OA 上”；“直线 BC 与椭圆交于点 D”补明为另一个交点；“求 λ 的值以及 △ADB 的面积 S”拆为两小问；原卷无参考答案，答案独立求解；对应讲义板块：对称结构与非对称结构．
+\difficulty{3}
+\begin{exercise}[2025普陀一模·T20（3）]
+已知椭圆 $\Gamma\colon\dfrac{x^2}{16}+\dfrac{y^2}4=1$，$O$ 为坐标原点，直线 $l\colon y=kx+m$ 与 $\Gamma$ 交于 $A$、$B$ 两点，直线 $OA$ 与 $OB$ 的斜率之积为 $-\dfrac14$．点 $C$ 在射线 $OA$ 上，且 $\overrightarrow{OA}=\overrightarrow{AC}$，直线 $BC$ 与 $\Gamma$ 的另一个交点为 $D$，且 $\overrightarrow{BD}=\lambda\overrightarrow{DC}$（$\lambda>0$）．
+  \begin{parts}
+\item 求 $\lambda$ 的值；\answerspace{12}
+\item 求 $\triangle ADB$ 的面积 $S$．\answerspace{15}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$，由直线 $OA$、$OB$ 的斜率存在，得 $x_1x_2\neq0$．
+
+由斜率之积为 $-\dfrac14$，得 $\dfrac{y_1y_2}{x_1x_2}=-\dfrac14$，即 $x_1x_2+4y_1y_2=0$．
+
+由 $\overrightarrow{OA}=\overrightarrow{AC}$，得 $C\left(2x_1,2y_1\right)$．
+
+由 $\overrightarrow{BD}=\lambda\overrightarrow{DC}$ 及定比分点坐标公式，得点 $D$ 的坐标为
+$$
+\left(\frac{x_2+2\lambda x_1}{1+\lambda},\frac{y_2+2\lambda y_1}{1+\lambda}\right) .
+$$
+
+\centerfigure{\FigHwxiiiaB}{$\lambda=\dfrac23$ 时的点 $A$、$B$、$C$、$D$}
+
+由点 $D$ 在 $\Gamma$ 上，得
+$$
+\left(x_2+2\lambda x_1\right)^2+4\left(y_2+2\lambda y_1\right)^2=16\left(1+\lambda\right)^2 .
+$$
+
+由 $x_1^2+4y_1^2=16$、$x_2^2+4y_2^2=16$ 及 $x_1x_2+4y_1y_2=0$，左边展开为
+$$
+\left(x_2^2+4y_2^2\right)+4\lambda\left(x_1x_2+4y_1y_2\right)+4\lambda^2\left(x_1^2+4y_1^2\right)=16+64\lambda^2 .
+$$
+
+于是 $16+64\lambda^2=16\left(1+\lambda\right)^2$，即 $3\lambda^2-2\lambda=0$．
+
+因此，由 $\lambda>0$，得 $\lambda=\dfrac23$．
+
+\item 将 $y=kx+m$ 代入 $x^2+4y^2=16$，消去 $y$，得
+$$
+\left(1+4k^2\right)x^2+8kmx+4m^2-16=0 .
+$$
+
+由韦达定理，
+$$
+x_1+x_2=-\frac{8km}{1+4k^2},\qquad x_1x_2=\frac{4m^2-16}{1+4k^2} .
+$$
+
+由 $y_1=kx_1+m$、$y_2=kx_2+m$，得
+$$
+y_1y_2=k^2x_1x_2+km\left(x_1+x_2\right)+m^2=\frac{m^2-16k^2}{1+4k^2} .
+$$
+
+代入（a）中的 $x_1x_2+4y_1y_2=0$，得 $8m^2-64k^2-16=0$，即 $m^2=8k^2+2$．
+
+此时判别式满足
+$$
+\Delta=16\left(16k^2+4-m^2\right)=16\left(8k^2+2\right)>0 ,
+$$
+
+所以满足条件的直线存在．
+
+直线 $l$ 与 $y$ 轴交于点 $\left(0,m\right)$，以此点与 $O$ 的连线为公共底边分割 $\triangle OAB$，得
+$$
+\begin{aligned}
+S_{\triangle OAB}&=\frac12\left\lvert m\right\rvert\cdot\left\lvert x_1-x_2\right\rvert=\frac12\left\lvert m\right\rvert\cdot\frac{\sqrt\Delta}{1+4k^2}\\
+&=\frac12\cdot\sqrt2\sqrt{4k^2+1}\cdot\frac{4\sqrt2\sqrt{4k^2+1}}{1+4k^2}=4 .
+\end{aligned}
+$$
+
+$A$ 为线段 $OC$ 的中点，$\triangle ABO$ 与 $\triangle ABC$ 有公共顶点 $B$，底边 $AO$、$AC$ 在同一直线上且长度相等，所以 $S_{\triangle ABC}=S_{\triangle ABO}=4$．
+
+由（a），$\overrightarrow{BD}=\dfrac23\overrightarrow{DC}$，所以 $D$ 在线段 $BC$ 上，且 $\left\lvert BD\right\rvert=\dfrac25\left\lvert BC\right\rvert$．
+
+$\triangle ADB$ 与 $\triangle ACB$ 有公共顶点 $A$，底边 $BD$、$BC$ 在同一直线上，所以 $S=\dfrac25S_{\triangle ABC}$．
+
+因此，$\triangle ADB$ 的面积 $S=\dfrac85$．
+\end{parts}
+\end{solution}
+
+\section{定点与定值}
+
+% 题源ID：HW13-MMS1-P03；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学黄浦区一模卷20251203.pdf；题号：T20（3）；原PDF页码：6；
+% 范围：仅取原第（3）问，将原第（1）问求得的双曲线方程 x^2-y^2=1 写入题干，保留直线 l1 与公共点 P 的条件，删去原题图与第（2）问，问句改为“判断……”的指令；原卷无参考答案，答案独立求解；对应讲义板块：定点与定值．
+\difficulty{3}
+\begin{exercise}[2025黄浦一模·T20（3）]
+已知双曲线 $\Gamma\colon x^2-y^2=1$，$O$ 为坐标原点，直线 $l_1\colon y=\sqrt2x+t$（$t<0$）与 $\Gamma$ 有且只有一个公共点 $P$．设动直线 $l_2$ 平行于 $OP$，与 $\Gamma$ 交于点 $A$、$B$，与 $l_1$ 交于点 $K$．判断是否存在常数 $\lambda$，使得 $\left\lvert KA\right\rvert\cdot\left\lvert KB\right\rvert=\lambda\left\lvert KP\right\rvert^2$ 总成立．若存在，求出 $\lambda$ 的值；若不存在，说明理由．\answerspace{29}
+\end{exercise}
+\begin{solution}
+将 $y=\sqrt2x+t$ 代入 $x^2-y^2=1$，消去 $y$，得
+$$
+x^2+2\sqrt2tx+t^2+1=0 .
+$$
+
+$l_1$ 与 $\Gamma$ 只有一个公共点，所以该方程的判别式
+$$
+\Delta=8t^2-4\left(t^2+1\right)=0 .
+$$
+
+由 $t<0$，得 $t=-1$．
+
+此时二重根 $x=-\sqrt2t=\sqrt2$，所以切点 $P\left(\sqrt2,1\right)$，直线 $OP$ 的斜率为 $\dfrac{\sqrt2}2$．
+
+设 $l_2\colon y=\dfrac{\sqrt2}2x+n$，由 $\sqrt2x-1=\dfrac{\sqrt2}2x+n$，得点 $K$ 的横坐标 $x_K=\sqrt2\left(n+1\right)$．
+
+\centerfigure{\FigHwxiiiaC}{直线 $l_1$、$l_2$ 与双曲线 $\Gamma$}
+
+将 $l_2$ 的方程代入 $x^2-y^2=1$，消去 $y$，得
+$$
+x^2-2\sqrt2nx-2n^2-2=0 .
+$$
+
+该方程的判别式 $\Delta=16n^2+8>0$，所以 $l_2$ 与 $\Gamma$ 总有两个交点．
+
+设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$，由韦达定理，
+$$
+x_1+x_2=2\sqrt2n,\qquad x_1x_2=-2n^2-2 .
+$$
+
+$A$、$B$、$K$ 在斜率为 $\dfrac{\sqrt2}2$ 的直线 $l_2$ 上，由两点间距离公式，
+$$
+\left\lvert KA\right\rvert=\sqrt{1+\frac12}\,\left\lvert x_1-x_K\right\rvert,\qquad\left\lvert KB\right\rvert=\sqrt{1+\frac12}\,\left\lvert x_2-x_K\right\rvert .
+$$
+
+两式相乘，代入韦达定理及 $x_K=\sqrt2\left(n+1\right)$，得
+$$
+\begin{aligned}
+\left\lvert KA\right\rvert\cdot\left\lvert KB\right\rvert&=\frac32\left\lvert x_1x_2-x_K\left(x_1+x_2\right)+x_K^2\right\rvert\\
+&=\frac32\left\lvert-2n^2-2-4n\left(n+1\right)+2\left(n+1\right)^2\right\rvert=6n^2 .
+\end{aligned}
+$$
+
+$K$、$P$ 在斜率为 $\sqrt2$ 的直线 $l_1$ 上，由两点间距离公式，得 $\left\lvert KP\right\rvert^2=\left(1+2\right)\left(x_K-\sqrt2\right)^2=6n^2$．
+
+所以对一切 $n$，$\left\lvert KA\right\rvert\cdot\left\lvert KB\right\rvert=\left\lvert KP\right\rvert^2$；当 $n\neq0$ 时 $\left\lvert KP\right\rvert^2>0$，满足要求的常数只能为 $1$．
+
+因此，存在常数 $\lambda=1$，使得 $\left\lvert KA\right\rvert\cdot\left\lvert KB\right\rvert=\lambda\left\lvert KP\right\rvert^2$ 总成立．
+\end{solution}
+
+\section{面积与范围}
+
+% 题源ID：HW13-MMS1-P04；类别：原题；
+% 精确路径：高中数学试卷/高三上学期/月考/上海市曹杨第二中学2024-2025学年高三上学期9月月考数学试题（含解析）/精品解析：上海市曹杨第二中学2024-2025学年高三上学期9月月考数学试题（原卷版）.docx；题号：T15；原PDF页码：—；
+% 范围：保留原题条件与四个选项，直线“l”写为数学符号，仅统一符号与排版；答案与解析版答案 D 一致；对应讲义板块：面积与范围．
+\difficulty{3}
+\begin{exercise}[2024曹杨第二中学高三月考·T15]
+设直线 $l$ 与抛物线 $y^2=4x$ 相交于 $A$、$B$ 两点，与圆 $\left(x-5\right)^2+y^2=r^2$（$r>0$）相切于点 $M$，且 $M$ 为线段 $AB$ 的中点．若这样的直线 $l$ 恰有 $4$ 条，则 $r$ 的取值范围是\choice{$\mathrm D$}
+\begin{choices}(4)
+\task $\left(1,3\right)$
+\task $\left(1,4\right)$
+\task $\left(2,3\right)$
+\task $\left(2,4\right)$
+\end{choices}
+\end{exercise}
+\begin{solution}
+记圆心 $C\left(5,0\right)$，弦 $AB$ 的中点 $M\left(x_0,y_0\right)$．
+
+与 $x$ 轴平行的直线与抛物线只有一个公共点，所以 $l$ 不与 $x$ 轴平行．
+
+当 $l$ 垂直于 $x$ 轴时，$l$ 为 $x=5+r$ 或 $x=5-r$，切点在 $x$ 轴上，由抛物线关于 $x$ 轴对称，切点为弦 $AB$ 的中点．
+
+这样的 $l$ 与抛物线有两个交点当且仅当其横坐标为正，所以 $0<r<5$ 时恰有 $2$ 条．
+
+当 $l$ 不垂直于 $x$ 轴时，设 $l\colon x=my+n$（$m\neq0$），代入 $y^2=4x$，消去 $x$，得
+$$
+y^2-4my-4n=0 .
+$$
+
+由韦达定理，$y_A+y_B=4m$，所以 $y_0=2m$，$x_0=my_0+n=2m^2+n$．
+
+$l$ 的方向向量为 $\left(m,1\right)$，由 $CM\perp l$，得 $m\left(x_0-5\right)+y_0=0$，即 $m\left(x_0-3\right)=0$，所以 $x_0=3$，$n=3-2m^2$．
+
+\centerfigure{\FigHwxiiiaD}{$r=3$ 时的抛物线、圆与直线 $l$}
+
+方程 $y^2-4my-4n=0$ 有两个不等实根当且仅当
+$$
+\Delta=16m^2+16n=16\left(3-m^2\right)>0 .
+$$
+
+由此得 $m^2<3$，结合 $m\neq0$ 及 $y_0=2m$，得 $0<y_0^2<12$．
+
+于是 $r^2=\left\lvert CM\right\rvert^2=\left(3-5\right)^2+y_0^2=4+y_0^2\in\left(4,16\right)$．
+
+反之，对 $2<r<4$，取 $y_0=\pm\sqrt{r^2-4}$、$m=\dfrac{y_0}2$、$n=3-2m^2$，得到两条满足条件的直线；$r$ 不在 $\left(2,4\right)$ 内时，不存在这样的不垂直于 $x$ 轴的直线．
+
+所以直线 $l$ 恰有 $4$ 条当且仅当 $2<r<4$．
+
+因此，答案为 $\mathrm D$．
+\end{solution}
+
+% 题源ID：HW13-MMS1-P05；类别：原题；
+% 精确路径：素材/2021一模/111-2021徐汇一模.pdf；题号：T12；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；答案与原卷参考答案 ±√2 一致；对应讲义板块：面积与范围．
+\difficulty{3}
+\begin{exercise}[2020徐汇一模·T12]
+已知双曲线 $\Gamma\colon\dfrac{x^2}4-\dfrac{y^2}5=1$ 的左、右焦点分别为 $F_1$、$F_2$，直线 $l$ 与 $\Gamma$ 的左、右支分别交于 $P$、$Q$（$P$、$Q$ 均在 $x$ 轴上方）．若直线 $PF_1$、$QF_2$ 的斜率均为 $k$，且四边形 $PQF_2F_1$ 的面积为 $20\sqrt6$，则 $k=$\blank[7em]{$\pm\sqrt2$}．
+\end{exercise}
+\begin{solution}
+由 $c^2=4+5=9$，得 $F_1\left(-3,0\right)$，$F_2\left(3,0\right)$．
+
+设 $P$ 关于原点的对称点为 $P'$，由 $\Gamma$ 关于原点对称，得 $P'$ 在 $\Gamma$ 的右支上且在 $x$ 轴下方．
+
+直线 $PF_1$ 与 $P'F_2$ 关于原点对称，斜率相等，所以 $P'$、$F_2$、$Q$ 在过 $F_2$、斜率为 $k$ 的直线上．
+
+由 $P$ 不在 $x$ 轴上，得 $k\neq0$，设该直线为 $x=my+3$（$m=\dfrac1k$），$P'\left(x_1,y_1\right)$，$Q\left(x_2,y_2\right)$，$y_1<0<y_2$，则 $P\left(-x_1,-y_1\right)$．
+
+\centerfigure{\FigHwxiiiaE}{直线 $PF_1$、$QF_2$ 与双曲线的两支}
+
+由 $PF_1\parallel QF_2$，$\triangle F_1QP$ 与 $\triangle F_1F_2P$ 有公共底边 $PF_1$，且 $Q$、$F_2$ 到直线 $PF_1$ 的距离相等，所以两者面积相等．
+
+以对角线 $F_1Q$ 分割四边形 $PQF_2F_1$，并以 $S_{\triangle F_1F_2P}$ 代替 $S_{\triangle F_1QP}$，得
+$$
+S_{PQF_2F_1}=S_{\triangle F_1F_2Q}+S_{\triangle F_1F_2P}=\frac12\cdot6\cdot y_2+\frac12\cdot6\cdot\left(-y_1\right)=3\left\lvert y_1-y_2\right\rvert .
+$$
+
+将 $x=my+3$ 代入 $5x^2-4y^2=20$，消去 $x$，得
+$$
+\left(5m^2-4\right)y^2+30my+25=0 .
+$$
+
+由 $y_1y_2=\dfrac{25}{5m^2-4}<0$，得 $5m^2<4$．
+
+该方程的判别式 $\Delta=900m^2-100\left(5m^2-4\right)=400\left(m^2+1\right)$，所以
+$$
+\left\lvert y_1-y_2\right\rvert=\frac{\sqrt\Delta}{\left\lvert5m^2-4\right\rvert}=\frac{20\sqrt{m^2+1}}{4-5m^2} .
+$$
+
+由 $\dfrac{60\sqrt{m^2+1}}{4-5m^2}=20\sqrt6$，得 $9\left(m^2+1\right)=6\left(4-5m^2\right)^2$，整理得
+$$
+\left(2m^2-1\right)\left(25m^2-29\right)=0 .
+$$
+
+结合 $5m^2<4$，得 $m^2=\dfrac12$，即 $k^2=2$．
+
+反之，当 $k=\pm\sqrt2$ 时，直线的斜率的绝对值大于渐近线的斜率 $\dfrac{\sqrt5}2$，过 $F_2$ 的该直线与右支交于 $x$ 轴两侧的两点．
+
+取上方的交点为 $Q$、下方交点关于原点的对称点为 $P$，满足全部条件．
+
+因此，$k=\pm\sqrt2$．
+\end{solution}
+
+% 题源ID：HW13-MMS1-P06；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学松江区一模卷20251204.pdf；题号：T20（3）；原PDF页码：5；
+% 范围：仅取原第（3）问；原第（3）问针对由第（1）问确定的离心率为 1/2 的椭圆，所求比值在相似变换下不变，取 a=2 写出椭圆方程 x^2/4+y^2/3=1，删去 |AF| 最大值、|BF| 最小值的条件及第（2）问；原卷无参考答案，答案独立求解；对应讲义板块：面积与范围．
+\difficulty{3}
+\begin{exercise}[2025松江一模·T20（3）]
+已知椭圆 $\Gamma\colon\dfrac{x^2}4+\dfrac{y^2}3=1$ 的左焦点为 $F$，过点 $F$ 的直线交 $\Gamma$ 于 $A$、$B$ 两点，线段 $AB$ 的中点为 $G$，$AB$ 的垂直平分线与 $x$ 轴和 $y$ 轴分别交于 $D$、$E$ 两点，$O$ 是坐标原点．记 $\triangle GFD$ 的面积为 $S_1$，$\triangle OED$ 的面积为 $S_2$，求 $\dfrac{2S_1S_2}{S_1^2+S_2^2}$ 的取值范围．\answerspace{25}
+\end{exercise}
+\begin{solution}
+由 $c^2=4-3=1$，得 $F\left(-1,0\right)$．
+
+当 $AB$ 为 $x$ 轴时，其垂直平分线为 $y$ 轴，与 $y$ 轴不交于一点，点 $E$ 不存在．
+
+当 $AB$ 垂直于 $x$ 轴时，其垂直平分线为 $x$ 轴，与 $x$ 轴不交于一点，点 $D$ 不存在．
+
+所以 $AB$ 的斜率 $k$ 存在且不为零，设 $AB\colon y=k\left(x+1\right)$．
+
+代入 $3x^2+4y^2=12$，消去 $y$，得
+$$
+\left(3+4k^2\right)x^2+8k^2x+4k^2-12=0 .
+$$
+
+$F$ 在椭圆内部，所以该方程的判别式 $\Delta>0$．
+
+由韦达定理，$x_A+x_B=-\dfrac{8k^2}{3+4k^2}$．
+
+由中点坐标公式及 $y_G=k\left(x_G+1\right)$，得 $G\left(-\dfrac{4k^2}{3+4k^2},\dfrac{3k}{3+4k^2}\right)$．
+
+$AB$ 的垂直平分线为 $y-y_G=-\dfrac1k\left(x-x_G\right)$．
+
+令 $y=0$，得 $x_D=x_G+ky_G=-\dfrac{k^2}{3+4k^2}$．
+
+令 $x=0$，得 $y_E=y_G+\dfrac{x_G}k=-\dfrac k{3+4k^2}$．
+
+\centerfigure{\FigHwxiiiaF}{$k=1$ 时的弦 $AB$、中点 $G$ 与垂直平分线}
+
+$F$、$D$ 在 $x$ 轴上，$\left\lvert FD\right\rvert=x_D+1=\dfrac{3\left(1+k^2\right)}{3+4k^2}$，由三角形面积公式，
+$$
+S_1=\frac12\left\lvert FD\right\rvert\cdot\left\lvert y_G\right\rvert=\frac{9\left\lvert k\right\rvert\left(1+k^2\right)}{2\left(3+4k^2\right)^2},\qquad S_2=\frac12\left\lvert x_D\right\rvert\cdot\left\lvert y_E\right\rvert=\frac{\left\lvert k\right\rvert^3}{2\left(3+4k^2\right)^2} .
+$$
+
+记 $r=\dfrac{S_1}{S_2}=9+\dfrac9{k^2}$，当 $k^2$ 取遍 $\left(0,+\infty\right)$ 时，$r$ 取遍 $\left(9,+\infty\right)$．
+
+分子、分母同除以 $S_2^2$，得 $\dfrac{2S_1S_2}{S_1^2+S_2^2}=\dfrac2{r+\frac1r}$．
+
+函数 $y=r+\dfrac1r$ 在 $\left(1,+\infty\right)$ 上严格增，所以 $r\in\left(9,+\infty\right)$ 时，$r+\dfrac1r$ 取遍 $\left(\dfrac{82}9,+\infty\right)$．
+
+因此，$\dfrac{2S_1S_2}{S_1^2+S_2^2}$ 的取值范围是 $\left(0,\dfrac9{41}\right)$．
+\end{solution}
+
+\end{document}

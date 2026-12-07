@@ -1,0 +1,35 @@
+% !FRR editorial-standard: 2026-07
+% \ref{ex:20}节：三垂线定理、射影面积公式与展开；数据见 figures-geometry.json．
+% 斜投影与第0章相同（空间图 x→(.9cm,0)，y→(.6cm,.6cm)，z→(0,.9cm)；二面角图 x→(.5cm,.3cm)，y→(.9cm,0)，z→(0,.9cm)）；坐标为精确三维坐标（四位小数，已含放大系数），由TikZ投影．
+% 首页一行示范图（\EVFig…Examples）放在示范之前；其余每幅图一个宏，由 \EVTaskFigure 放在引用它的题目中．
+
+\NewDocumentCommand{\EVFigXXVUnfold}{}{%
+      \centerfigure[fig:ev20:unfold]{%
+        \begin{tikzpicture}[x={(0.9cm,0cm)},y={(0.6cm,0.6cm)},z={(0cm,0.9cm)}]
+          \path[use as bounding box] (canvas cs:x=-1.255cm,y=-0.7555cm) rectangle (canvas cs:x=1.255cm,y=1.4627cm);
+          \path[fill=mmsSoft,fill opacity=.7] (-1.15,0,0)--(1.15,0,0)--(-0.2875,-1.0925,0)--cycle;
+          \path[fill=mmsAccent!12,fill opacity=.6] (-1.15,0,0)--(1.15,0,0)--(0.115,1.2624,0)--cycle;
+          \path[fill=mmsSoft,fill opacity=.45] (-1.15,0,0)--(1.15,0,0)--(0.115,0.6325,1.0925)--cycle;
+          \path[draw=mmsMain,line width=.8pt] (-1.15,0,0)--(1.15,0,0)--(-0.2875,-1.0925,0)--cycle;
+          \draw[draw=mmsMain,line width=.8pt] (-1.15,0,0)--(0.115,0.6325,1.0925);
+          \draw[draw=mmsMain,line width=.8pt] (1.15,0,0)--(0.115,0.6325,1.0925);
+          \draw[mms/guide] (-1.15,0,0)--(0.115,1.2624,0);
+          \draw[mms/guide] (1.15,0,0)--(0.115,1.2624,0);
+          \draw[draw=mmsAccent,line width=.9pt] (-0.2875,-1.0925,0)--(0.115,1.2624,0);
+          \draw[draw=mmsMuted,line width=.55pt] (-0.1008,0,0)--(0.115,0.6325,1.0925);
+          \fill[fill=mmsInk] (-1.15,0,0) circle[radius=.8pt];
+          \fill[fill=mmsInk] (1.15,0,0) circle[radius=.8pt];
+          \fill[fill=mmsInk] (-0.2875,-1.0925,0) circle[radius=.8pt];
+          \fill[fill=mmsInk] (0.115,0.6325,1.0925) circle[radius=.8pt];
+          \fill[fill=mmsInk] (0.115,1.2624,0) circle[radius=.8pt];
+          \fill[fill=mmsInk] (-0.1008,0,0) circle[radius=.8pt];
+          \node[left] at (-1.15,0,0) {$A$};
+          \node[right] at (1.15,0,0) {$B$};
+          \node[below] at (-0.2875,-1.0925,0) {$C$};
+          \node[above] at (0.115,0.6325,1.0925) {$D$};
+          \node[above right] at (0.115,1.2624,0) {$D'$};
+          \node[below right] at (-0.1008,0,0) {$X_0$};
+        \end{tikzpicture}%
+      }{展开与最短路径}%
+}
+

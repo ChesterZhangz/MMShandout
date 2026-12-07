@@ -1,0 +1,766 @@
+% 第六课 三角函数：图像、方程与最值（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md，验算见 checks/verify_mms2.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{恒等变换与给值求值}
+
+\term{同角三角函数的基本关系}为 $\sin^2\alpha+\cos^2\alpha=1$，$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}$（$\cos\alpha\neq0$）．
+
+\begin{conclusion}[恒等变换公式]\label{c6b:id}
+\begin{points}
+\item 诱导公式：对 $k\in\Z$，$\sin\left(k\pi+\alpha\right)=\left(-1\right)^k\sin\alpha$，$\cos\left(k\pi+\alpha\right)=\left(-1\right)^k\cos\alpha$；$\sin\left(\dfrac\pi2-\alpha\right)=\cos\alpha$，$\cos\left(\dfrac\pi2-\alpha\right)=\sin\alpha$．
+\item 两角和与差：$\sin\left(\alpha\pm\beta\right)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$，$\cos\left(\alpha\pm\beta\right)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$．
+\item 二倍角与降幂：$\sin2\alpha=2\sin\alpha\cos\alpha$，$\cos2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha$；$\cos^2\alpha=\dfrac{1+\cos2\alpha}2$，$\sin^2\alpha=\dfrac{1-\cos2\alpha}2$．
+\item \term{辅助角公式}：$a$、$b$ 不同时为零时，$a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin\left(x+\varphi\right)$，其中 $\cos\varphi=\dfrac a{\sqrt{a^2+b^2}}$，$\sin\varphi=\dfrac b{\sqrt{a^2+b^2}}$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[给值求值]\label{c6b:val}
+已知 $\sin u$（或 $\cos u$）的值及 $u$ 的范围，求 $\sin\left(u+\beta\right)$ 等（$\beta$ 为特殊角）：将所求角写成已知角与特殊角的和或差；由 $u$ 的范围确定 $\cos u$（或 $\sin u$）的符号，用同角关系求出其值；用两角和与差的公式计算．
+\end{conclusion}
+
+\begin{derivation}
+在和角公式中取 $\beta=\alpha$，得二倍角公式，由此得降幂公式．
+
+设 $R=\sqrt{a^2+b^2}$，点 $\left(\dfrac aR,\dfrac bR\right)$ 在单位圆上，故存在角 $\varphi$ 使 $\cos\varphi=\dfrac aR$，$\sin\varphi=\dfrac bR$．
+
+由两角和的正弦公式，
+$$
+a\sin x+b\cos x=R\left(\sin x\cos\varphi+\cos x\sin\varphi\right)=R\sin\left(x+\varphi\right) .
+$$
+\end{derivation}
+
+\begin{explanation}
+含 $\sin^2x$、$\cos^2x$、$\sin x\cos x$ 的二次式，先用降幂公式与二倍角公式化为 $\sin2x$、$\cos2x$ 的一次式，再用辅助角公式化为 $A\sin\left(\omega x+\varphi\right)+B$ 的形式．
+
+仅由 $\tan\varphi=\dfrac ba$ 确定 $\varphi$ 会丢失象限（$a<0$ 时相差 $\pi$），须由 $\cos\varphi$、$\sin\varphi$ 的符号共同确定．
+
+给值求值中，自变量增加 $h$ 时相位增加 $\omega h$，所求角与已知角之差即 $\omega h$（例~2 中 $x_0$ 增加 $1$，相位增加 $\dfrac\pi4$）；先算出这个差，再选用和角或差角公式．
+\end{explanation}
+
+\begin{attention}
+$u$ 的范围须由自变量的范围求出；范围不足以确定 $\cos u$ 的符号时，须分两种情形（例~2 若不限制 $x_0$ 的范围，所求值有 $\dfrac{7\sqrt6}5$、$\dfrac{\sqrt6}5$ 两个）．
+\end{attention}
+
+\importance{2}
+% 题源ID：L06-MMS2-E01；类别：规范化整理；精确路径：素材/2023二模/10-2023徐汇二模.pdf；题号：T18（1）；范围：只取第（1）问，保留向量定义与全部条件．
+\begin{example}[2023徐汇二模·T18（1）][44mm]
+已知向量 $\vec m=\left(2\sqrt3\cos\dfrac x2,-2\sin\dfrac x2\right)$，$\vec n=\left(\cos\dfrac x2,\cos\dfrac x2\right)$，函数 $y=f\left(x\right)=\vec m\cdot\vec n$．设 $\theta\in\left[-\dfrac\pi2,\dfrac\pi2\right]$，且 $f\left(\theta\right)=\sqrt3+1$，求 $\theta$ 的值．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\cos^2\frac x2$、$\sin\frac x2\cos\frac x2$ 都是 $\frac x2$ 的二次齐次式}{降幂后用辅助角公式化为 $f\left(x\right)=\sqrt3+2\cos\left(x+\frac\pi6\right)$（解法一）；或除以 $\cos^2\frac\theta2$ 弦化切，得 $\tan\frac\theta2$ 的二次方程（解法二）．}
+
+\map{\goal{在相位区间 $\left[-\frac\pi3,\frac{2\pi}3\right]$ 上解 $\cos u=\frac12$}\from{}按余弦函数的单调区间分段\so$u=-\frac\pi3$ 或 $\frac\pi3$（左端点也是解）}
+\end{thinkmap}
+
+\begin{solution}
+由数量积的坐标运算，$f\left(x\right)=2\sqrt3\cos^2\dfrac x2-2\sin\dfrac x2\cos\dfrac x2$．
+
+\method{解法一（辅助角公式）}由降幂公式与二倍角公式，$f\left(x\right)=\sqrt3\left(1+\cos x\right)-\sin x$．
+
+由两角和的余弦公式，
+$$
+\sqrt3\cos x-\sin x=2\left(\cos x\cos\frac\pi6-\sin x\sin\frac\pi6\right)=2\cos\left(x+\frac\pi6\right) ,
+$$
+故 $f\left(x\right)=\sqrt3+2\cos\left(x+\dfrac\pi6\right)$．
+
+由 $f\left(\theta\right)=\sqrt3+1$，得 $\cos\left(\theta+\dfrac\pi6\right)=\dfrac12$．
+
+$\theta\in\left[-\dfrac\pi2,\dfrac\pi2\right]$ 时，$\theta+\dfrac\pi6\in\left[-\dfrac\pi3,\dfrac{2\pi}3\right]$．
+
+余弦函数在 $\left[-\dfrac\pi3,0\right]$ 上递增，在 $\left[0,\dfrac{2\pi}3\right]$ 上递减，在两段上分别只在 $-\dfrac\pi3$、$\dfrac\pi3$ 处取值 $\dfrac12$．
+
+所以 $\theta+\dfrac\pi6=-\dfrac\pi3$ 或 $\dfrac\pi3$．
+
+\result{故 $\theta=-\dfrac\pi2$ 或 $\theta=\dfrac\pi6$．}
+
+\centerfigure{\FigXuhuiPhase}{相位区间 $\left[-\tfrac\pi3,\tfrac{2\pi}3\right]$ 上 $\cos u=\tfrac12$ 的解为 $\pm\tfrac\pi3$，含左端点}
+
+\method{解法二（弦化切）}$\dfrac\theta2\in\left[-\dfrac\pi4,\dfrac\pi4\right]$，$\cos\dfrac\theta2>0$．
+
+记 $u=\tan\dfrac\theta2\in\left[-1,1\right]$，将 $\sqrt3+1$ 写成 $\left(\sqrt3+1\right)\left(\sin^2\dfrac\theta2+\cos^2\dfrac\theta2\right)$，等式两边同除以 $\cos^2\dfrac\theta2$，得
+$$
+2\sqrt3-2u=\left(\sqrt3+1\right)\left(u^2+1\right) ,\quad\text{即}\quad\left(\sqrt3+1\right)u^2+2u+1-\sqrt3=0 .
+$$
+
+解得 $u=\dfrac{-1\pm\sqrt3}{\sqrt3+1}$，即 $u=2-\sqrt3$ 或 $u=-1$．
+
+由 $\tan\dfrac\pi{12}=2-\sqrt3$，$\tan\left(-\dfrac\pi4\right)=-1$，及正切函数在 $\left[-\dfrac\pi4,\dfrac\pi4\right]$ 上严格递增，得 $\dfrac\theta2=\dfrac\pi{12}$ 或 $-\dfrac\pi4$．
+
+\result{故 $\theta=\dfrac\pi6$ 或 $\theta=-\dfrac\pi2$．}
+\end{solution}
+
+\begin{remark}
+$\theta=-\dfrac\pi2$ 是闭区间的端点，对应相位 $-\dfrac\pi3$，同样满足方程．
+
+解法一先化为一个三角函数，再在相位区间上按单调区间逐段找出全部解；解法二将关于正弦、余弦的齐次式化为关于 $\tan\dfrac\theta2$ 的二次方程，适用于不便合并的情形，须先确认 $\cos\dfrac\theta2\neq0$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L06-MMS2-E02；类别：原题；精确路径：素材/2022一模/122-2022崇明一模.pdf；题号：T18；范围：保留原题两问．
+\begin{example}[2022崇明一模·T18][70mm]
+已知函数 $f\left(x\right)=6\cos^2\omega x+\sqrt3\sin2\omega x-3$（$\omega>0$）的最小正周期为 $8$．
+\begin{parts}
+\item 求 $\omega$ 的值及函数 $f\left(x\right)$ 的单调减区间；
+\item 若 $f\left(x_0\right)=\dfrac{8\sqrt3}5$，且 $x_0\in\left(-\dfrac{10}3,\dfrac23\right)$，求 $f\left(x_0+1\right)$ 的值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（2）特征：$x_0+1$ 的相位比 $x_0$ 的相位多 $\frac\pi4$，而 $\sin u=\frac45$ 不对应特殊角}{不解出 $x_0$，给值求值：$f\left(x_0+1\right)=2\sqrt3\sin\left(u+\frac\pi4\right)$，由 $u\in\left(-\frac\pi2,\frac\pi2\right)$ 定 $\cos u=\frac35$，再用两角和的正弦公式．}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由降幂公式，$6\cos^2\omega x=3+3\cos2\omega x$，故 $f\left(x\right)=3\cos2\omega x+\sqrt3\sin2\omega x$．
+
+由辅助角公式，$R=\sqrt{3+9}=2\sqrt3$，$\cos\varphi=\dfrac{\sqrt3}{2\sqrt3}=\dfrac12$，$\sin\varphi=\dfrac3{2\sqrt3}=\dfrac{\sqrt3}2$，取 $\varphi=\dfrac\pi3$，得 $f\left(x\right)=2\sqrt3\sin\left(2\omega x+\dfrac\pi3\right)$．
+
+由 $T=\dfrac{2\pi}{2\omega}=8$，得 $\omega=\dfrac\pi8$，$f\left(x\right)=2\sqrt3\sin\left(\dfrac\pi4x+\dfrac\pi3\right)$．
+
+令 $\dfrac\pi2+2k\pi\leq\dfrac\pi4x+\dfrac\pi3\leq\dfrac{3\pi}2+2k\pi$，得 $8k+\dfrac23\leq x\leq8k+\dfrac{14}3$．
+
+\result{所以 $\omega=\dfrac\pi8$，$f\left(x\right)$ 的单调减区间为 $\left[8k+\dfrac23,8k+\dfrac{14}3\right]$，$k\in\Z$．}
+\item 记 $u=\dfrac\pi4x_0+\dfrac\pi3$．
+
+由 $x_0\in\left(-\dfrac{10}3,\dfrac23\right)$，得 $u\in\left(-\dfrac\pi2,\dfrac\pi2\right)$．
+
+由 $2\sqrt3\sin u=\dfrac{8\sqrt3}5$，得 $\sin u=\dfrac45$；$\cos u>0$，由同角关系，$\cos u=\dfrac35$．
+
+$x_0+1$ 对应的相位为 $u+\dfrac\pi4$，由结论~\ref{c6b:val} 及两角和的正弦公式，
+$$
+f\left(x_0+1\right)=2\sqrt3\sin\left(u+\frac\pi4\right)=2\sqrt3\left(\frac45\cdot\frac{\sqrt2}2+\frac35\cdot\frac{\sqrt2}2\right)=\frac{7\sqrt6}5 .
+$$
+
+\result{所以 $f\left(x_0+1\right)=\dfrac{7\sqrt6}5$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+所求角 $u+\dfrac\pi4$ 是已知角 $u$ 与特殊角 $\dfrac\pi4$ 之和，求值时先由 $u$ 的范围确定 $\cos u$ 的符号．
+
+若不限制 $x_0$ 的范围，$\cos u=\pm\dfrac35$，$f\left(x_0+1\right)$ 可能为 $\dfrac{7\sqrt6}5$ 或 $\dfrac{\sqrt6}5$．
+\end{remark}
+
+\section{正弦型函数的图像与性质}
+
+设 $f\left(x\right)=A\sin\left(\omega x+\varphi\right)$，$A>0$，$\omega>0$．令 $u=\omega x+\varphi$（称为\term{相位}），则 $f\left(x\right)=A\sin u$，最小正周期 $T=\dfrac{2\pi}\omega$．
+
+\begin{conclusion}[正弦型函数的性质]\label{c6b:prop}
+设 $k\in\Z$．
+\begin{points}
+\item 最大值点（$f=A$）：$u=\dfrac\pi2+2k\pi$；最小值点（$f=-A$）：$u=-\dfrac\pi2+2k\pi$．定义域为 $\R$ 时，极大值点、极小值点分别是最大值点、最小值点．
+\item 零点与\term{对称中心} $\left(x,0\right)$：$u=k\pi$；\term{对称轴}：$u=\dfrac\pi2+k\pi$．$y=A\cos\left(\omega x+\varphi\right)$ 的对称轴对应 $u=k\pi$，对称中心对应 $u=\dfrac\pi2+k\pi$．
+\item 单调递增区间：$-\dfrac\pi2+2k\pi\leq u\leq\dfrac\pi2+2k\pi$；单调递减区间：$\dfrac\pi2+2k\pi\leq u\leq\dfrac{3\pi}2+2k\pi$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[对称性与等值点]\label{c6b:sym}
+\begin{points}
+\item 相邻两条对称轴、相邻两个对称中心之间的距离均为 $\dfrac T2$，对称轴与相邻对称中心之间的距离为 $\dfrac T4$．
+\item 设 $0<\left\lvert c\right\rvert<A$．方程 $f\left(x\right)=c$ 的相邻两根关于其间的对称轴对称；任意三个相邻的根中，第 $1$ 个与第 $3$ 个相距 $T$；$c>0$ 时较短的间距位于最大值点两侧，$c<0$ 时位于最小值点两侧．
+\end{points}
+\end{conclusion}
+
+\figurepair{\FigSineProps}{对称轴与对称中心相距 $\tfrac T4$，两对称轴相距 $\tfrac T2$}{\FigEqualValues}{相邻交点关于其间的对称轴对称，$P_1P_3=2\pi$}
+
+\begin{derivation}
+设 $\alpha=\arcsin\dfrac cA\in\left(-\dfrac\pi2,\dfrac\pi2\right)$，则 $\sin u=\dfrac cA$ 的解 $\alpha+2k\pi$ 与 $\pi-\alpha+2k\pi$ 从小到大交替排列：$\alpha$ 与 $\pi-\alpha$ 关于 $\dfrac\pi2$ 对称，$\pi-\alpha$ 与 $2\pi+\alpha$ 关于 $\dfrac{3\pi}2$ 对称，相邻两解的间距交替为 $\pi-2\alpha$ 与 $\pi+2\alpha$．
+\end{derivation}
+
+\begin{explanation}
+五点法表格中相邻两列的 $x$ 相差 $\dfrac T4$，由任意两列即可求出 $\omega$（例~3 中 $\dfrac{5\pi}{12}-\dfrac\pi6=\dfrac\pi4=\dfrac T4$）．
+
+由图像或性质确定解析式时，$A$ 由最大值确定，$\omega$ 由周期确定（相邻最大值点与最小值点相距 $\dfrac T2$）；$\varphi$ 宜由最大值点或最小值点代入确定，再按 $\varphi$ 的范围选取 $k$．
+
+由零点代入确定 $\varphi$ 时，须再判断该零点处函数递增还是递减，否则 $\varphi$ 相差 $\pi$．
+
+“$f\left(x\right)\leq f\left(x_0\right)$ 对一切 $x$ 成立”即 $f\left(x_0\right)$ 等于最大值，由此列出 $\omega$、$\varphi$ 满足的等式（例~13）．
+\end{explanation}
+
+\begin{attention}
+由对称轴求 $\varphi$ 时，正弦型与余弦型的对称轴对应的相位不同；求值域时须写出相位区间，并检查区间端点．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS2-E03；类别：规范化整理；精确路径：素材/2024二模/03-2024长宁二模.pdf；题号：T17；范围：保留原题两问与表格，“请在答题卷上将上表▲处的数据补充完整”改为“补全表中▲处的数据”．
+\begin{example}[2024长宁二模·T17][72mm]
+某同学用“五点法”画函数 $f\left(x\right)=\sin\left(\omega x+\varphi\right)$（$\omega>0$）在某一个周期内的图像时，列表并填入了部分数据，如下表：
+\begin{datatable}{cccccc}
+$\omega x+\varphi$ & $0$ & $\dfrac\pi2$ & $\pi$ & $\dfrac{3\pi}2$ & $2\pi$\\
+\midrule
+$x$ & $\blacktriangle$ & $\dfrac\pi6$ & $\dfrac{5\pi}{12}$ & $\dfrac{2\pi}3$ & $\dfrac{11\pi}{12}$\\
+$\sin\left(\omega x+\varphi\right)$ & $0$ & $1$ & $\blacktriangle$ & $-1$ & $0$\\
+\end{datatable}
+\begin{parts}
+\item 补全表中 $\blacktriangle$ 处的数据，并直接写出函数 $y=f\left(x\right)$ 的解析式；
+\item 设 $\omega=1$，$\varphi=0$，$g\left(x\right)=f^2\left(x\right)+f\left(x\right)f\left(\dfrac\pi2-x\right)$，$x\in\left[0,\dfrac\pi2\right]$，求函数 $g\left(x\right)$ 的值域．
+\end{parts}
+\end{example}
+
+\begin{solution}
+\begin{parts}
+\item 相位每增加 $\dfrac\pi2$，$x$ 增加 $\dfrac{5\pi}{12}-\dfrac\pi6=\dfrac\pi4$，故 $\dfrac T4=\dfrac\pi4$，$T=\pi$，$\omega=\dfrac{2\pi}T=2$．
+
+由 $2\cdot\dfrac\pi6+\varphi=\dfrac\pi2$，得 $\varphi=\dfrac\pi6$，$f\left(x\right)=\sin\left(2x+\dfrac\pi6\right)$．
+
+由 $2x+\dfrac\pi6=0$，第一行空缺的 $x=-\dfrac\pi{12}$；相位为 $\pi$ 时 $\sin\pi=0$．
+
+\result{所以表中空缺的数据依次为 $-\dfrac\pi{12}$、$0$，$f\left(x\right)=\sin\left(2x+\dfrac\pi6\right)$．}
+\item $f\left(x\right)=\sin x$，由诱导公式，$f\left(\dfrac\pi2-x\right)=\cos x$，$g\left(x\right)=\sin^2x+\sin x\cos x$．
+
+\method{解法一（辅助角公式）}由降幂公式、二倍角公式与辅助角公式，
+$$
+g\left(x\right)=\frac{1-\cos2x}2+\frac{\sin2x}2=\frac12+\frac{\sqrt2}2\sin\left(2x-\frac\pi4\right) .
+$$
+
+$x\in\left[0,\dfrac\pi2\right]$ 时，$2x-\dfrac\pi4\in\left[-\dfrac\pi4,\dfrac{3\pi}4\right]$，正弦函数在 $\left[-\dfrac\pi4,\dfrac\pi2\right]$ 上递增，在 $\left[\dfrac\pi2,\dfrac{3\pi}4\right]$ 上递减，最小值为 $\sin\left(-\dfrac\pi4\right)=-\dfrac{\sqrt2}2$（$x=0$），最大值为 $1$（$x=\dfrac{3\pi}8$）．
+
+$g$ 在闭区间上连续，取遍最小值与最大值之间的一切值．
+
+\result{所以 $g\left(x\right)$ 的值域为 $\left[0,\dfrac{1+\sqrt2}2\right]$．}
+
+\method{解法二（导数法）}$g'\left(x\right)=2\sin x\cos x+\cos^2x-\sin^2x=\sin2x+\cos2x=\sqrt2\sin\left(2x+\dfrac\pi4\right)$．
+
+$x\in\left[0,\dfrac\pi2\right]$ 时 $2x+\dfrac\pi4\in\left[\dfrac\pi4,\dfrac{5\pi}4\right]$，$g'\left(x\right)>0$ 当且仅当 $0\leq x<\dfrac{3\pi}8$．
+
+由导数的符号与函数单调性的关系，$g$ 在 $\left[0,\dfrac{3\pi}8\right]$ 上递增，在 $\left[\dfrac{3\pi}8,\dfrac\pi2\right]$ 上递减．
+
+$g\left(0\right)=0$，$g\left(\dfrac{3\pi}8\right)=\dfrac{1+\sqrt2}2$，$g\left(\dfrac\pi2\right)=1$．
+
+\result{所以 $g\left(x\right)$ 的值域为 $\left[0,\dfrac{1+\sqrt2}2\right]$．}
+
+\centerfigure{\FigChangningRange}{$g$ 在 $\left[0,\tfrac{3\pi}8\right]$ 上递增，在 $\left[\tfrac{3\pi}8,\tfrac\pi2\right]$ 上递减，值域为 $\left[0,\tfrac{1+\sqrt2}2\right]$}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一化为一个正弦型函数，是本类问题的通法；解法二不合并，须计算极值点与端点处的函数值．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E04；类别：原题；精确路径：素材/2023一模/140-2023虹口一模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2023虹口一模·T10][36mm]
+设函数 $f\left(x\right)=\cos\left(\omega x+\varphi\right)$（其中 $\omega>0$，$\left\lvert\varphi\right\rvert<\dfrac\pi2$），若函数 $y=f\left(x\right)$ 图像的对称轴 $x=\dfrac\pi6$ 与其对称中心的最小距离为 $\dfrac\pi8$，则 $f\left(x\right)=$\blank{$\cos\left(4x+\dfrac\pi3\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：对称轴与对称中心的最小距离为 $\frac\pi8$}{对称轴与相邻对称中心相距 $\frac T4$，得 $\omega=4$；余弦型函数的对称轴对应相位 $k\pi$，由 $x=\frac\pi6$ 列式，再用 $\left\lvert\varphi\right\rvert<\frac\pi2$ 定 $k$；对称中心的位置未知，不能用于列式．}
+\end{thinkmap}
+
+\begin{solution}
+由\mbox{结论~\ref{c6b:sym}（1）}，对称轴与相邻对称中心的距离为 $\dfrac T4$，故 $\dfrac T4=\dfrac\pi8$，$T=\dfrac\pi2$，$\omega=\dfrac{2\pi}T=4$．
+
+由\mbox{结论~\ref{c6b:prop}（2）}，余弦型函数的对称轴对应相位 $k\pi$，由 $4\cdot\dfrac\pi6+\varphi=k\pi$，得 $\varphi=k\pi-\dfrac{2\pi}3$（$k\in\Z$）．
+
+由 $\left\lvert\varphi\right\rvert<\dfrac\pi2$，只能 $k=1$，$\varphi=\dfrac\pi3$．
+
+检验：$x=\dfrac\pi6$ 时相位为 $\pi$，$f$ 取最小值 $-1$，直线 $x=\dfrac\pi6$ 是对称轴．
+
+\result{所以 $f\left(x\right)=\cos\left(4x+\dfrac\pi3\right)$．}
+\end{solution}
+
+\begin{remark}
+余弦型函数的对称轴对应相位 $k\pi$，与正弦型函数不同；由 $\left\lvert\varphi\right\rvert<\dfrac\pi2$ 选取 $k$ 后，代回检验对称轴．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E05；类别：原题；精确路径：素材/2021一模/108-2021虹口一模.pdf；题号：T15；范围：保留原题与四个选项（选项在原卷第2页）．
+\begin{example}[2021虹口一模·T15][40mm]
+已知函数 $f\left(x\right)=A\sin\left(\omega x+\varphi\right)$（$A>0$，$\omega>0$）的图像与直线 $y=b$（$0<b<A$）的三个相邻交点的横坐标依次是 $1$、$2$、$4$，下列区间是函数 $f\left(x\right)$ 单调递增区间的是\choice{$\mathrm D$}
+\begin{choices}
+\task $\left[0,3\right]$
+\task $\left[\dfrac32,3\right]$
+\task $\left[3,6\right]$
+\task $\left[3,\dfrac92\right]$
+\end{choices}
+\end{example}
+
+\begin{solution}
+由\mbox{结论~\ref{c6b:sym}（2）}，第 $1$ 个与第 $3$ 个交点相距一个周期，$T=4-1=3$，$\omega=\dfrac{2\pi}3$．
+
+横坐标为 $1$、$2$ 的交点关于其间的对称轴 $x=\dfrac32$ 对称，横坐标为 $2$、$4$ 的交点关于对称轴 $x=3$ 对称．
+
+\method{解法一（确定最值点）}若 $x=\dfrac32$ 为最小值点，则 $f\left(x\right)=-A\cos\left[\dfrac{2\pi}3\left(x-\dfrac32\right)\right]$，$f\left(1\right)=-A\cos\dfrac\pi3=-\dfrac A2<0$，与 $b>0$ 矛盾．
+
+所以 $x=\dfrac32$ 为最大值点，$x=3$ 为相邻的最小值点．
+
+$f$ 由最小值点递增到相邻的最大值点，单调递增区间为 $\left[3k,3k+\dfrac32\right]$（$k\in\Z$），$k=1$ 时为 $\left[3,\dfrac92\right]$．
+
+\result{故选 $\mathrm D$．}
+
+\centerfigure{\FigHongkouPoints}{$x=\tfrac32$ 为最大值点，$x=3$ 为最小值点，$f$ 在 $\left[3,\tfrac92\right]$ 上递增}
+
+\method{解法二（排除法）}单调区间位于相邻两条对称轴之间，长度不超过 $\dfrac T2=\dfrac32$，故 $\left[0,3\right]$、$\left[3,6\right]$ 不是单调区间．
+
+$b>0$，由\mbox{结论~\ref{c6b:sym}（2）}，较短的间距（$1$ 与 $2$ 之间）位于最大值点两侧，$x=\dfrac32$ 为最大值点，$f$ 在 $\left[\dfrac32,3\right]$ 上递减，在 $\left[3,\dfrac92\right]$ 上递增．
+
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+解法一写出函数表达式，判断最值点的性质；解法二只用对称轴的间距与“较短间距位于最大值点两侧”，排除错误选项更简捷．
+\end{remark}
+
+\importance{1}
+% 题源ID：L06-MMS2-E06；类别：原题；精确路径：素材/2022一模/133-2022嘉定一模.pdf；题号：T15；范围：保留原题与四个选项．
+\begin{example}[2022嘉定一模·T15][40mm]
+已知函数 $f\left(x\right)=2\sin x\left(\sin x+\sqrt3\cos x\right)-1$ 的定义域为 $\left[m,n\right]$（$m<n$），值域为 $\left[-2,1\right]$，则 $n-m$ 的值不可能为\choice{$\mathrm D$}
+\begin{choices}
+\task $\dfrac{5\pi}{12}$
+\task $\dfrac\pi2$
+\task $\dfrac{7\pi}{12}$
+\task $\dfrac{3\pi}4$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：值域上界 $1$ 小于最大值 $2$，下界 $-2$ 等于最小值}{$\left[m,n\right]$ 须含于 $\sin u\leq\frac12$ 的一段，长度至多 $\frac{2\pi}3$；又须含该段中的最小值点及一个使 $f=1$ 的端点，长度至少 $\frac\pi3$．}
+\end{thinkmap}
+
+\begin{solution}
+由降幂公式与二倍角公式，$f\left(x\right)=2\sin^2x+2\sqrt3\sin x\cos x-1=\sqrt3\sin2x-\cos2x$，由辅助角公式，$f\left(x\right)=2\sin\left(2x-\dfrac\pi6\right)$．
+
+值域为 $\left[-2,1\right]$，即 $\left[m,n\right]$ 上处处 $f\left(x\right)\leq1$，且 $-2$ 与 $1$ 都能取得．
+
+令 $u=2x-\dfrac\pi6$，满足 $\sin u\leq\dfrac12$ 的 $u$ 组成区间 $\left[\dfrac{5\pi}6+2k\pi,\dfrac{13\pi}6+2k\pi\right]$，故 $\left[m,n\right]$ 含于某个 $\left[\dfrac\pi2+k\pi,\dfrac{7\pi}6+k\pi\right]$，$n-m\leq\dfrac{2\pi}3$．
+
+在该区间上 $f$ 只在两端取值 $1$，只在 $x=\dfrac{5\pi}6+k\pi$ 处取值 $-2$，$\left[m,n\right]$ 须含有一个端点与该最小值点，故 $n-m\geq\dfrac{5\pi}6-\dfrac\pi2=\dfrac\pi3$．
+
+\centerfigure{\FigJiadingRange}{$\left[\tfrac\pi2,\tfrac{7\pi}6\right]$ 上 $f\leq1$，两端取 $1$，$x=\tfrac{5\pi}6$ 处取 $-2$}
+
+反之，对 $\ell\in\left[\dfrac\pi3,\dfrac{2\pi}3\right]$，取 $m=\dfrac\pi2$，$n=\dfrac\pi2+\ell$，则 $\left[m,n\right]$ 含 $\dfrac\pi2$ 与 $\dfrac{5\pi}6$，且含于 $\left[\dfrac\pi2,\dfrac{7\pi}6\right]$，值域为 $\left[-2,1\right]$．
+
+所以 $n-m$ 的取值集合为 $\left[\dfrac\pi3,\dfrac{2\pi}3\right]$．
+
+\result{由 $\dfrac{3\pi}4>\dfrac{2\pi}3$，故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+值域的上界 $1$ 小于最大值 $2$，定义域须含于 $f\leq1$ 的一段区间内，由此得到 $n-m$ 的上界；下界由“须同时取到 $1$ 与 $-2$”得到．
+\end{remark}
+
+\section{图像变换与奇偶性}
+
+\begin{conclusion}[图像变换与奇偶性]\label{c6b:trans}
+\begin{points}
+\item 每次变换都作用于自变量 $x$ 本身：平移以 $x\pm h$ 代换 $x$，伸缩以 $\omega x$ 代换 $x$．
+\item 由 $y=\sin x$ 得到 $y=\sin\left(\omega x+\varphi\right)$（$\varphi>0$）：先平移后伸缩，平移量为 $\varphi$；先伸缩后平移，平移量为 $\dfrac\varphi\omega$．
+\item 对 $f\left(x\right)=A\sin\left(\omega x+\varphi\right)$（$A\omega\neq0$），$f$ 为偶函数当且仅当 $\varphi=\dfrac\pi2+k\pi$，为奇函数当且仅当 $\varphi=k\pi$（$k\in\Z$）．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigTransform}{$y=\sin\left(2x+\tfrac\pi3\right)$ 的图像由 $y=\sin2x$ 的图像向左平移 $\tfrac\pi6$ 得到}
+
+\begin{derivation}
+由 $\sin\left(\omega x+\varphi\right)=\sin\omega\left(x+\dfrac\varphi\omega\right)$，先伸缩后平移时平移量为 $\dfrac\varphi\omega$．
+
+由两角和与差的正弦公式，$f\left(x\right)-f\left(-x\right)=2A\cos\varphi\sin\omega x$，$f\left(x\right)+f\left(-x\right)=2A\sin\varphi\cos\omega x$，由此得（3）．
+\end{derivation}
+
+\begin{attention}
+定义域含 $0$ 的奇函数满足 $f\left(0\right)=0$，这是必要条件：函数已化为 $A\sin\left(\omega x+\varphi\right)$ 时，$f\left(0\right)=0$ 即 $\varphi=k\pi$，与结论（3）一致；未化简的式子由 $f\left(0\right)=0$ 求得的参数须代回验证（例~9 解法一）．
+
+逆向还原（已知变换后的函数求原函数）时，变换的顺序与方向同时反转，伸缩与平移的先后不同，平移量也不同（例~7）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS2-E07；类别：原创；精确路径：—；题号：—；范围：自编；由变换后的函数逆推原函数，并比较“先伸缩后平移”与“先平移后伸缩”所得函数．
+\begin{example}[][70mm]
+将函数 $y=f\left(x\right)$ 的图像上各点的横坐标缩短为原来的 $\dfrac12$（纵坐标不变），再将所得图像向右平移 $\dfrac\pi4$ 个单位，得到函数 $y=\sin\left(2x-\dfrac\pi3\right)$ 的图像．
+\begin{parts}
+\item 求 $f\left(x\right)$ 的表达式；
+\item 将 $y=f\left(x\right)$ 的图像先向右平移 $\dfrac\pi4$ 个单位，再将所得图像上各点的横坐标缩短为原来的 $\dfrac12$（纵坐标不变），得到函数 $y=g\left(x\right)$ 的图像．求 $g\left(x\right)$ 的表达式，并判断 $g\left(x\right)$ 与 $\sin\left(2x-\dfrac\pi3\right)$ 是否为同一个函数．
+\end{parts}
+\end{example}
+
+\begin{solution}
+\begin{parts}
+\item \method{解法一（换元法）}横坐标缩短为原来的 $\dfrac12$，以 $2x$ 代换 $x$，得 $y=f\left(2x\right)$；再向右平移 $\dfrac\pi4$，以 $x-\dfrac\pi4$ 代换 $x$，得 $y=f\left(2x-\dfrac\pi2\right)$．
+
+于是 $f\left(2x-\dfrac\pi2\right)=\sin\left(2x-\dfrac\pi3\right)$ 对一切实数 $x$ 成立．
+
+令 $s=2x-\dfrac\pi2$，$s$ 取遍全体实数，且 $2x-\dfrac\pi3=s+\dfrac\pi6$，于是 $f\left(s\right)=\sin\left(s+\dfrac\pi6\right)$．
+
+\result{所以 $f\left(x\right)=\sin\left(x+\dfrac\pi6\right)$．}
+
+\method{解法二（逆向变换）}按相反的顺序还原：将 $y=\sin\left(2x-\dfrac\pi3\right)$ 的图像向左平移 $\dfrac\pi4$，以 $x+\dfrac\pi4$ 代换 $x$，得 $y=\sin\left(2x+\dfrac\pi6\right)$；再将横坐标伸长为原来的 $2$ 倍，以 $\dfrac x2$ 代换 $x$．
+
+\result{所以 $f\left(x\right)=\sin\left(x+\dfrac\pi6\right)$．}
+\item 向右平移 $\dfrac\pi4$，以 $x-\dfrac\pi4$ 代换 $x$，得 $y=\sin\left(x-\dfrac\pi{12}\right)$；再将横坐标缩短为原来的 $\dfrac12$，以 $2x$ 代换 $x$，得
+$$
+g\left(x\right)=\sin\left(2x-\frac\pi{12}\right) .
+$$
+
+取 $x=\dfrac\pi6$，$\sin\left(2\cdot\dfrac\pi6-\dfrac\pi3\right)=0$，$g\left(\dfrac\pi6\right)=\sin\dfrac\pi4=\dfrac{\sqrt2}2$，两个函数在 $x=\dfrac\pi6$ 处的函数值不同．
+
+\result{所以 $g\left(x\right)=\sin\left(2x-\dfrac\pi{12}\right)$，它与 $\sin\left(2x-\dfrac\pi3\right)$ 不是同一个函数．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+先伸缩后向右平移 $\dfrac\pi4$，相位减少 $2\cdot\dfrac\pi4=\dfrac\pi2$；先向右平移 $\dfrac\pi4$ 后伸缩，相位只减少 $\dfrac\pi4$．
+
+解法一将变换后的函数写成 $f$ 的复合形式再换元，不易出错；解法二逆向还原时，变换的顺序与方向都须反转．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E08；类别：原题；精确路径：素材/2023二模/08-2023ğĈĈÖĥŝÄ£.pdf（2023黄浦二模）；题号：T9；范围：保留原题．
+\begin{example}[2023黄浦二模·T9][40mm]
+若函数 $y=f\left(x\right)$ 的图像可由函数 $y=3\sin2x-\sqrt3\cos2x$ 的图像向右平移 $\varphi$（$0<\varphi<\pi$）个单位所得到，且函数 $y=f\left(x\right)$ 在区间 $\left[0,\dfrac\pi2\right]$ 上是严格减函数，则 $\varphi=$\blank{$\dfrac{2\pi}3$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：区间 $\left[0,\frac\pi2\right]$ 的长度等于 $f$ 的单调递减区间的长度 $\frac\pi2$}{严格递减时 $\left[0,\frac\pi2\right]$ 恰为一个完整的递减区间，左端点对应相位 $\frac\pi2+2k\pi$（解法一），或由 $h$ 的递减区间右移 $\varphi$ 得到（解法二）；求导后仍须写出相位区间．}
+\end{thinkmap}
+
+\begin{solution}
+由辅助角公式，$3\sin2x-\sqrt3\cos2x=2\sqrt3\sin\left(2x-\dfrac\pi6\right)$，记为 $h\left(x\right)$．
+
+向右平移 $\varphi$，以 $x-\varphi$ 代换 $x$，得 $f\left(x\right)=2\sqrt3\sin\left(2x-2\varphi-\dfrac\pi6\right)$．
+
+\method{解法一（整体代换）}$x\in\left[0,\dfrac\pi2\right]$ 时，相位 $u=2x-2\varphi-\dfrac\pi6\in\left[-2\varphi-\dfrac\pi6,\pi-2\varphi-\dfrac\pi6\right]$，区间长为 $\pi$．
+
+$f$ 严格递减，当且仅当该区间含于某个 $\left[\dfrac\pi2+2k\pi,\dfrac{3\pi}2+2k\pi\right]$；两区间长度相等，故二者重合，$-2\varphi-\dfrac\pi6=\dfrac\pi2+2k\pi$，$\varphi=-\dfrac\pi3-k\pi$．
+
+由 $0<\varphi<\pi$，只能 $k=-1$，$\varphi=\dfrac{2\pi}3$．
+
+\method{解法二（图像平移）}$h\left(x\right)$ 的单调递减区间为 $\left[\dfrac\pi3+k\pi,\dfrac{5\pi}6+k\pi\right]$，长为 $\dfrac\pi2$；向右平移 $\varphi$ 后，$f$ 的单调递减区间为 $\left[\dfrac\pi3+k\pi+\varphi,\dfrac{5\pi}6+k\pi+\varphi\right]$．
+
+$\left[0,\dfrac\pi2\right]$ 的长也为 $\dfrac\pi2$，故它是其中一个递减区间，$\dfrac\pi3+k\pi+\varphi=0$．
+
+由 $0<\varphi<\pi$，只能 $k=-1$，$\varphi=\dfrac{2\pi}3$．
+
+\centerfigure{\FigHuangpuShift}{$h$ 的递减区间 $\left[-\tfrac{2\pi}3,-\tfrac\pi6\right]$ 向右平移 $\tfrac{2\pi}3$ 后为 $\left[0,\tfrac\pi2\right]$}
+
+检验：$f\left(x\right)=2\sqrt3\sin\left(2x-\dfrac{3\pi}2\right)=2\sqrt3\cos2x$，在 $\left[0,\dfrac\pi2\right]$ 上严格递减．
+
+\result{所以 $\varphi=\dfrac{2\pi}3$．}
+\end{solution}
+
+\begin{remark}
+区间 $\left[0,\dfrac\pi2\right]$ 的长度等于半个周期，严格递减时它只能是一个完整的递减区间．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E09；类别：规范化整理；精确路径：素材/2025二模/15-2025静安二模.pdf；题号：T17（2）；范围：只取第（2）问，保留向量定义与全部条件．
+\begin{example}[2025静安二模·T17（2）][50mm]
+已知向量 $\vec a=\left(\cos\left(x+\dfrac\pi6\right),\sin\left(x+\dfrac\pi6\right)\right)$，$\vec b=\left(\cos\left(x+\dfrac\pi6\right),-\sin\left(x+\dfrac\pi6\right)\right)$，记 $f\left(x\right)=\vec a\cdot\vec b$．若函数 $y=f\left(x+\theta\right)$（其中常数 $\theta\in\left(0,\dfrac\pi2\right)$）为奇函数，求 $\theta$ 的值．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$g\left(x\right)=f\left(x+\theta\right)$ 是定义在 $\R$ 上的奇函数}{先必要后充分：$g\left(0\right)=0$ 给出 $\theta$ 的候选值，再代回验证；或化为正弦型，奇函数当且仅当相位常数为 $k\pi$．}
+
+\map{\goal{必要}\from$g\left(0\right)=\cos\left(2\theta+\frac\pi3\right)=0$\so$\theta=\frac\pi{12}+\frac{k\pi}2$\so$\theta=\frac\pi{12}$}
+
+\map{\goal{充分}\from$g\left(x\right)=\cos\left(2x+\frac\pi2\right)=-\sin2x$ 为奇函数}
+\end{thinkmap}
+
+\begin{solution}
+由数量积的坐标运算与二倍角公式，$f\left(x\right)=\cos^2\left(x+\dfrac\pi6\right)-\sin^2\left(x+\dfrac\pi6\right)=\cos\left(2x+\dfrac\pi3\right)$，故 $g\left(x\right)=f\left(x+\theta\right)=\cos\left(2x+2\theta+\dfrac\pi3\right)$．
+
+\method{解法一（先必要后充分）}$g$ 为定义在 $\R$ 上的奇函数，由奇函数的定义，$g\left(0\right)=0$，即 $\cos\left(2\theta+\dfrac\pi3\right)=0$，$2\theta+\dfrac\pi3=\dfrac\pi2+k\pi$，$\theta=\dfrac\pi{12}+\dfrac{k\pi}2$（$k\in\Z$）．
+
+由 $\theta\in\left(0,\dfrac\pi2\right)$，只能 $k=0$，$\theta=\dfrac\pi{12}$．
+
+检验：由诱导公式，$g\left(x\right)=\cos\left(2x+\dfrac\pi2\right)=-\sin2x$，是奇函数．
+
+\method{解法二（奇偶性的充要条件）}由诱导公式，$g\left(x\right)=\sin\left(2x+2\theta+\dfrac{5\pi}6\right)$．
+
+由\mbox{结论~\ref{c6b:trans}（3）}，$g$ 为奇函数当且仅当 $2\theta+\dfrac{5\pi}6=k\pi$，$\theta=\dfrac{k\pi}2-\dfrac{5\pi}{12}$．
+
+由 $\theta\in\left(0,\dfrac\pi2\right)$，只能 $k=1$，$\theta=\dfrac\pi{12}$．
+
+\result{所以 $\theta=\dfrac\pi{12}$．}
+\end{solution}
+
+\begin{remark}
+解法一由 $g\left(0\right)=0$ 只得到必要条件，须代回检验；解法二化为正弦型函数后用奇偶性的充要条件，不需要检验．
+\end{remark}
+
+\importance{1}
+% 题源ID：L06-MMS2-E10；类别：原题；精确路径：素材/2022二模/1440-浦东新区高三二模（2022.06）.pdf；题号：T15；范围：保留原题与四个选项．
+\begin{example}[2022浦东二模·T15][40mm]
+将函数 $f\left(x\right)=\sin2x$ 的图像向左平移 $\dfrac\pi4$ 个单位后，得到函数 $g\left(x\right)$ 的图像，设 $A$、$B$、$C$ 为以上两个函数图像不共线的三个交点，则 $\triangle ABC$ 的面积不可能为\choice{$\mathrm D$}
+\begin{choices}
+\task $2\sqrt2\pi$
+\task $\sqrt2\pi$
+\task $\dfrac{\sqrt2}2\pi$
+\task $\dfrac{\sqrt2}4\pi$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：两图像的交点 $P_k$ 交替位于直线 $y=\frac{\sqrt2}2$ 与 $y=-\frac{\sqrt2}2$ 上}{三个交点不共线，两个在同一条直线上作底，长 $m\pi$（$m\in\N^*$），高为两直线间的距离 $\sqrt2$，面积 $\frac{\sqrt2}2m\pi$．}
+\end{thinkmap}
+
+\begin{solution}
+以 $x+\dfrac\pi4$ 代换 $x$，由诱导公式，$g\left(x\right)=\sin\left(2x+\dfrac\pi2\right)=\cos2x$．
+
+由 $\sin2x=\cos2x$，若 $\cos2x=0$，则 $\sin2x=\pm1\neq0$，故 $\cos2x\neq0$，方程化为 $\tan2x=1$，$x=\dfrac\pi8+\dfrac{k\pi}2$（$k\in\Z$）．
+
+交点为 $P_k\left(\dfrac\pi8+\dfrac{k\pi}2,\left(-1\right)^k\dfrac{\sqrt2}2\right)$，交替位于直线 $y=\dfrac{\sqrt2}2$ 与 $y=-\dfrac{\sqrt2}2$ 上．
+
+三个交点不共线，故不全在同一条直线 $y=\pm\dfrac{\sqrt2}2$ 上，其中两个在一条直线上，第三个在另一条直线上．
+
+同一条直线上两交点的下标同奇偶，距离为 $m\pi$（$m\in\N^*$）；两直线间的距离为 $\sqrt2$．
+
+所以面积
+$$
+S=\frac12\cdot m\pi\cdot\sqrt2=\frac{\sqrt2}2m\pi .
+$$
+
+\centerfigure{\FigPudongTriangle}{$\triangle P_0P_1P_2$ 的底为 $\pi$，高为 $\sqrt2$，面积为 $\tfrac{\sqrt2}2\pi$}
+
+$m=4,2,1$ 时分别得 $2\sqrt2\pi$、$\sqrt2\pi$、$\dfrac{\sqrt2}2\pi$；$\dfrac{\sqrt2}4\pi$ 对应 $m=\dfrac12$，不可能．
+
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\section{整体代换：由相位区间确定参数}
+
+若 $x$ 取遍区间 $I$，则相位 $u=\omega x+\varphi$ 取遍区间 $J$；$\omega>0$ 时 $J$ 的端点开闭与 $I$ 相同．
+
+\begin{conclusion}[整体代换]\label{c6b:phase}
+\begin{points}
+\item 方法步骤：写出 $x\in I$ 时相位的区间 $J$；在 $u$ 轴上列出 $\sin u$ 的零点 $k\pi$、最大值点 $\dfrac\pi2+2k\pi$、最小值点 $-\dfrac\pi2+2k\pi$；按题意确定 $J$ 必须含有与不得含有的特殊点，列出关于 $J$ 端点的不等式；解出参数，并与 $\omega>0$ 及其他条件取交集．
+\item 若 $I=\left[0,m\right]$，则 $J=\left[\varphi,\omega m+\varphi\right]$．$\sin u$ 在 $J$ 上恰有 $n$ 个零点，当且仅当 $J$ 含有 $\varphi$ 右侧（含 $\varphi$）的第 $n$ 个零点而不含第 $n+1$ 个零点．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigPhaseWindow}{右端点落在第 $3$ 个零点（含）与第 $4$ 个零点（不含）之间时恰有 $3$ 个零点}
+
+\begin{explanation}
+已知在区间 $I$ 上单调求 $\omega$：$J$ 的长度 $\omega\left\lvert I\right\rvert$ 不超过半个周期 $\pi$，先得 $\omega$ 的上界；$I$ 含 $0$ 时 $J$ 含 $\varphi$，$J$ 所在的单调区间唯一确定，不必对 $k$ 讨论（例~11 中 $J$ 含 $\dfrac\pi6$，只能含于 $\left[-\dfrac\pi2,\dfrac\pi2\right]$）．
+
+零点个数与极值点个数同时限制时，分别列出 $J$ 右端点的范围，再取交集；范围端点处 $J$ 的端点恰为零点或极值点，须单独判断（例~12 中 $\omega=\dfrac53$）．
+
+$\varphi$ 由“$f\left(x\right)\leq f\left(x_0\right)$”给出时，先得 $\omega$ 与 $k$ 的关系（例~13 中 $\omega=6k+\dfrac12$），再由区间条件比较相位区间的长度确定 $k$．
+\end{explanation}
+
+\begin{attention}
+令参数取所得范围的端点，检查 $J$ 的端点是否落在特殊点上：闭端点上的零点、最值点计入，开端点上的不计入；单调性问题中 $J$ 的端点可以与单调区间的端点重合．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS2-E11；类别：原题；精确路径：素材/2025一模/04-2025长宁一模.pdf；题号：T15；范围：保留原题与四个选项．
+\begin{example}[2025长宁一模·T15][36mm]
+已知函数 $y=\sin\left(\omega x+\dfrac\pi6\right)$（$\omega>0$）在区间 $\left(-\dfrac\pi2,\dfrac\pi3\right)$ 上单调递增，则 $\omega$ 的取值范围是\choice{$\mathrm A$}
+\begin{choices}
+\task $\left(0,1\right]$
+\task $\left(0,1\right)$
+\task $\left(1,\dfrac43\right]$
+\task $\left(0,\dfrac65\right]$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：相位区间 $J=\left(\frac\pi6-\frac{\omega\pi}2,\frac\pi6+\frac{\omega\pi}3\right)$ 含 $\frac\pi6$}{含 $\frac\pi6$ 的递增区间只有 $\left[-\frac\pi2,\frac\pi2\right]$，单调递增即 $J\subseteq\left[-\frac\pi2,\frac\pi2\right]$；选择题也可代入选项端点检验．}
+\end{thinkmap}
+
+\begin{solution}
+相位区间为 $J=\left(\dfrac\pi6-\dfrac{\omega\pi}2,\dfrac\pi6+\dfrac{\omega\pi}3\right)$，它含有 $\dfrac\pi6$．
+
+\method{解法一（区间包含）}函数在区间上单调递增，当且仅当 $J$ 含于某个 $\left[-\dfrac\pi2+2k\pi,\dfrac\pi2+2k\pi\right]$；含有 $\dfrac\pi6$ 的这类区间只有 $\left[-\dfrac\pi2,\dfrac\pi2\right]$．
+
+故
+$$
+\frac\pi6-\frac{\omega\pi}2\geq-\frac\pi2\quad\text{且}\quad\frac\pi6+\frac{\omega\pi}3\leq\frac\pi2 ,
+$$
+即 $\omega\leq\dfrac43$ 且 $\omega\leq1$．
+
+\result{又 $\omega>0$，所以 $\omega\in\left(0,1\right]$，选 $\mathrm A$．}
+
+\method{解法二（特殊值检验）}$\omega=1$ 时 $J=\left(-\dfrac\pi3,\dfrac\pi2\right)\subseteq\left[-\dfrac\pi2,\dfrac\pi2\right]$，函数单调递增，排除不含 $1$ 的 B．
+
+$\omega=\dfrac43$ 时 $J$ 的右端点为 $\dfrac\pi6+\dfrac{4\pi}9=\dfrac{11\pi}{18}>\dfrac\pi2$，$J$ 含最大值点 $\dfrac\pi2$，函数不单调，排除 C；$\omega=\dfrac65$ 时右端点为 $\dfrac{17\pi}{30}>\dfrac\pi2$，排除 D．
+
+\result{故选 $\mathrm A$．}
+
+\centerfigure{\FigChangningMono}{$\omega=1$ 时相位区间含于 $\left[-\tfrac\pi2,\tfrac\pi2\right]$；$\omega=\tfrac65$ 时越过 $\tfrac\pi2$}
+\end{solution}
+
+\begin{remark}
+$\omega=1$ 时 $J=\left(-\dfrac\pi3,\dfrac\pi2\right)$ 的右端点与递增区间的端点重合，开区间上仍单调递增，$\omega=1$ 可取．
+
+解法一求出完整范围；解法二选取选项区间的端点检验，适用于选择题．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E12；类别：规范化整理；精确路径：素材/2025一模/12-2025崇明一模.pdf；题号：T11；范围：原句“函数 y=f(x) 在区间 [0,2π] 上有且仅有 3 个零点和 1 个极小值点”写明为 f（定义域为 R）的零点与极小值点中分别恰有 3 个、1 个属于 [0,2π]，与原卷答案 [17/12,5/3) 的计数方式一致；其余条件不变．
+\begin{example}[2025崇明一模·T11][40mm]
+已知 $f\left(x\right)=A\sin\left(\omega x+\dfrac\pi6\right)$（$A>0$，$\omega>0$，$x\in\R$）．若函数 $y=f\left(x\right)$ 的零点中恰有 $3$ 个属于区间 $\left[0,2\pi\right]$，极小值点中恰有 $1$ 个属于区间 $\left[0,2\pi\right]$，则 $\omega$ 的取值范围是\blank{$\left[\dfrac{17}{12},\dfrac53\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：相位区间 $\left[\frac\pi6,2\pi\omega+\frac\pi6\right]$ 的左端点固定}{零点与极小值点的个数只由右端点 $R=2\pi\omega+\frac\pi6$ 决定；在 $x$ 轴上逐个求零点，位置随 $\omega$ 变化，不便计数．}
+
+\map{\goal{右端点 $R$ 的位置}\from\need{$3\pi\leq R<4\pi$（恰有 $3$ 个零点）\\$\frac{3\pi}2\leq R<\frac{7\pi}2$（恰有 $1$ 个极小值点）}}
+\end{thinkmap}
+
+\begin{solution}
+$x\in\left[0,2\pi\right]$ 时，相位 $u=\omega x+\dfrac\pi6\in\left[\dfrac\pi6,2\pi\omega+\dfrac\pi6\right]$，左端点固定．
+
+零点对应 $u=k\pi$．
+
+$\dfrac\pi6$ 右侧的零点依次为 $\pi,2\pi,3\pi,4\pi,\cdots$，由\mbox{结论~\ref{c6b:phase}（2）}，恰有 $3$ 个零点，当且仅当
+$$
+3\pi\leq2\pi\omega+\frac\pi6<4\pi .
+$$
+
+$A>0$，$f$ 的极小值点即最小值点，对应 $u=\dfrac{3\pi}2+2k\pi$，$\dfrac\pi6$ 右侧依次为 $\dfrac{3\pi}2,\dfrac{7\pi}2,\cdots$，恰有 $1$ 个极小值点，当且仅当
+$$
+\frac{3\pi}2\leq2\pi\omega+\frac\pi6<\frac{7\pi}2 .
+$$
+
+两者同时成立，当且仅当 $3\pi\leq2\pi\omega+\dfrac\pi6<\dfrac{7\pi}2$．
+
+\result{所以 $\omega$ 的取值范围是 $\left[\dfrac{17}{12},\dfrac53\right)$．}
+
+\centerfigure{\FigChongmingWindow}{右端点位于 $\left[3\pi,\tfrac{7\pi}2\right)$ 时恰含 $3$ 个零点、$1$ 个最小值点（图中 $\omega=1.5$）}
+\end{solution}
+
+\begin{remark}
+$\omega=\dfrac{17}{12}$ 时第 $3$ 个零点 $x=2\pi$ 属于闭区间，可取；$\omega=\dfrac53$ 时 $x=2\pi$ 处相位为 $\dfrac{7\pi}2$，$x=2\pi$ 是 $f$ 的极小值点且属于 $\left[0,2\pi\right]$，区间内的极小值点有 $2$ 个，应排除．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E13；类别：规范化整理；精确路径：素材/2025二模/06-2025普陀二模.pdf；题号：T18（2）；范围：只取第（2）问，保留全部条件．
+\begin{example}[2025普陀二模·T18（2）][60mm]
+设 $\omega>0$，函数 $y=f\left(x\right)$ 的表达式为 $f\left(x\right)=\cos\left(\omega x-\dfrac\pi6\right)$．若对任意的 $x_0\in\R$，皆有 $f\left(x_0\right)\leq f\left(\dfrac\pi3\right)$ 成立，且该函数在区间 $\left(\dfrac\pi6,\dfrac\pi2\right)$ 上不存在最小值，求函数 $y=f\left(x\right)$ 在 $x\in\left(\dfrac{4\pi}3,\dfrac{17\pi}6\right)$ 上的单调区间．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f\left(x_0\right)\leq f\left(\frac\pi3\right)$ 对任意 $x_0$ 成立}{$f\left(\frac\pi3\right)=1$，$\omega=6k+\frac12$（$k\geq0$）；$k$ 有无穷多个取值，不能逐个检验；$x\in\left(\frac\pi6,\frac\pi2\right)$ 时相位区间长 $2k\pi+\frac\pi6$，与 $2\pi$ 比较．}
+
+\map{\casesplit{ $k$ 的取值}{\when{$k\geq1$}{长度大于 $2\pi$，含最小值点}\\\when{$k=0$}{$\omega=\frac12$，相位取遍 $\left(-\frac\pi{12},\frac\pi{12}\right)$，无最小值}}}
+\end{thinkmap}
+
+\begin{solution}
+$f$ 的最大值为 $1$，条件“$f\left(x_0\right)\leq f\left(\dfrac\pi3\right)$ 对任意 $x_0$ 成立”等价于 $f\left(\dfrac\pi3\right)=1$，即 $\dfrac{\omega\pi}3-\dfrac\pi6=2k\pi$，$\omega=6k+\dfrac12$（$k\in\Z$）．
+
+由 $\omega>0$，$k\geq0$．
+
+$x\in\left(\dfrac\pi6,\dfrac\pi2\right)$ 时，相位 $\omega x-\dfrac\pi6$ 取遍长为 $\dfrac{\omega\pi}3=2k\pi+\dfrac\pi6$ 的开区间．
+
+\begin{branches}
+\item[$k\geq1$ 时：]该长度大于 $2\pi$，区间内含有某个 $\pi+2j\pi$，$f$ 取得最小值 $-1$，与条件矛盾；
+\item[$k=0$ 时：]$\omega=\dfrac12$，相位取遍 $\left(-\dfrac\pi{12},\dfrac\pi{12}\right)$，$f$ 的值取遍 $\left(\cos\dfrac\pi{12},1\right]$，不存在最小值，符合条件．
+\end{branches}
+所以 $f\left(x\right)=\cos\left(\dfrac x2-\dfrac\pi6\right)$．
+
+$x\in\left(\dfrac{4\pi}3,\dfrac{17\pi}6\right)$ 时，相位 $\dfrac x2-\dfrac\pi6\in\left(\dfrac\pi2,\dfrac{5\pi}4\right)$．
+
+余弦函数在 $\left(\dfrac\pi2,\pi\right]$ 上递减，在 $\left[\pi,\dfrac{5\pi}4\right)$ 上递增，相位为 $\pi$ 时 $x=\dfrac{7\pi}3$．
+
+\centerfigure{\FigPutuoMono}{$\left(\tfrac{4\pi}3,\tfrac{17\pi}6\right)$ 上 $f$ 在 $x=\tfrac{7\pi}3$ 处取最小值 $-1$，先减后增}
+
+\result{所以 $f$ 的单调递减区间为 $\left(\dfrac{4\pi}3,\dfrac{7\pi}3\right]$，单调递增区间为 $\left[\dfrac{7\pi}3,\dfrac{17\pi}6\right)$．}
+\end{solution}
+
+\section{换元求最值}
+
+函数可写成某个三角式 $t$ 的简单函数时，以 $t$ 换元，在 $t$ 的取值集合上求最值．
+
+\begin{conclusion}[换元求最值]\label{c6b:sub}
+\begin{points}
+\item 方法步骤：选取 $t$，将函数写成 $g\left(t\right)$；由 $x$ 的取值范围求出 $t$ 的取值集合 $D$；求 $g$ 在 $D$ 上的最值；求出取得最值的 $t$ 所对应的 $x$．
+\item 二次型：$y=a\sin^2x+b\cos x+c$、$y=a\cos2x+b\cos x+c$ 等，以 $t=\cos x$ 换元化为二次函数．
+\item $\sin x+\cos x$ 型：令 $t=\sin x+\cos x=\sqrt2\sin\left(x+\dfrac\pi4\right)$，则 $\sin x\cos x=\dfrac{t^2-1}2$．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+二次型须先统一为同一个三角函数：$\cos2x=2\cos^2x-1$，$\sin^2x=1-\cos^2x$（例~14 中 $f\left(x\right)=2\cos^2x-2\cos x-1$）；最值由对称轴与 $D$ 的位置决定，含参数时按对称轴在 $D$ 的左侧、内部、右侧分类．
+
+$\sin x\cos x=\dfrac{t^2-1}2$ 由 $t^2=1+2\sin x\cos x$ 得到；$\dfrac1{\sin x}+\dfrac1{\cos x}$ 通分后为 $\dfrac{\sin x+\cos x}{\sin x\cos x}$，也用这一换元（例~15）．
+\end{explanation}
+
+\begin{attention}
+$D$ 须由 $x$ 的区间实际求出，如 $x\in\left[0,\dfrac\pi2\right]$ 时 $\cos x\in\left[0,1\right]$；取等的 $t$ 须属于 $D$．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS2-E14；类别：原题；精确路径：素材/2025一模/10-2025静安一模.pdf；题号：T18；范围：保留原题两问．
+\begin{example}[2025静安一模·T18][80mm]
+已知向量 $\vec a=\left(\cos\dfrac{3x}2,\sin\dfrac{3x}2\right)$，$\vec b=\left(\cos\dfrac x2,-\sin\dfrac x2\right)$，且 $x\in\left[0,\dfrac\pi2\right]$．
+\begin{parts}
+\item 求 $\vec a\cdot\vec b$ 及 $\left\lvert\vec a+\vec b\right\rvert$；
+\item 记 $f\left(x\right)=\vec a\cdot\vec b-\left\lvert\vec a+\vec b\right\rvert$，求函数 $y=f\left(x\right)$ 的最小值．
+\end{parts}
+\end{example}
+
+\begin{solution}
+\begin{parts}
+\item \method{解法一（坐标法）}由数量积的坐标运算与两角和的余弦公式，$\vec a\cdot\vec b=\cos\dfrac{3x}2\cos\dfrac x2-\sin\dfrac{3x}2\sin\dfrac x2=\cos2x$．
+
+又 $\left\lvert\vec a\right\rvert=\left\lvert\vec b\right\rvert=1$，由二倍角公式，$\left\lvert\vec a+\vec b\right\rvert^2=1+2\cos2x+1=4\cos^2x$．
+
+$x\in\left[0,\dfrac\pi2\right]$ 时 $\cos x\geq0$，故 $\left\lvert\vec a+\vec b\right\rvert=2\cos x$．
+
+\result{所以 $\vec a\cdot\vec b=\cos2x$，$\left\lvert\vec a+\vec b\right\rvert=2\cos x$．}
+
+\method{解法二（几何法）}$\vec a$、$\vec b$ 是单位向量，与 $x$ 轴正方向所成的角分别为 $\dfrac{3x}2$ 与 $-\dfrac x2$，二者的夹角为 $2x\in\left[0,\pi\right]$，故 $\vec a\cdot\vec b=\cos2x$．
+
+以 $\vec a$、$\vec b$ 为邻边的平行四边形是菱形，$\vec a+\vec b$ 是对角线，平分夹角 $2x$，故 $\left\lvert\vec a+\vec b\right\rvert=2\cos x$．
+
+\result{所以 $\vec a\cdot\vec b=\cos2x$，$\left\lvert\vec a+\vec b\right\rvert=2\cos x$．}
+
+\centerfigure{\FigUnitRhombus}{$x=\tfrac\pi6$：菱形的邻边夹角为 $2x$，对角线 $\left\lvert\vec a+\vec b\right\rvert=2\cos x$}
+\item 由二倍角公式，$f\left(x\right)=\cos2x-2\cos x=2\cos^2x-2\cos x-1$．
+
+令 $t=\cos x$，$x\in\left[0,\dfrac\pi2\right]$ 时 $t\in\left[0,1\right]$，
+$$
+f\left(x\right)=2t^2-2t-1=2\left(t-\frac12\right)^2-\frac32 .
+$$
+$\dfrac12\in\left[0,1\right]$，当且仅当 $\cos x=\dfrac12$，即 $x=\dfrac\pi3$ 时，$f\left(x\right)$ 取得最小值．
+
+\result{所以 $f\left(x\right)$ 的最小值为 $-\dfrac32$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$\sqrt{4\cos^2x}=2\left\lvert\cos x\right\rvert$，由 $x$ 的范围才能去掉绝对值．
+
+第（1）问解法二同时说明 $\left\lvert\vec a+\vec b\right\rvert$ 的几何意义：菱形的对角线平分顶角．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E15；类别：原题；精确路径：素材/2024二模/02-2024嘉定二模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2024嘉定二模·T10][36mm]
+已知 $f\left(x\right)=\dfrac2{\sin x}+\dfrac2{\cos x}$，$x\in\left(0,\dfrac\pi2\right)$，则函数 $y=f\left(x\right)$ 的最小值为\blank{$4\sqrt2$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\sin x+\cos x$ 与 $\sin x\cos x$ 同时出现}{令 $t=\sin x+\cos x\in\left(1,\sqrt2\right]$，$\sin x\cos x=\frac{t^2-1}2$，$f=\frac4{t-\frac1t}$ 为 $t$ 的单调函数（解法一）；两次放缩须检验等号在同一个 $x$ 处成立（解法二）．}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（换元法）}由\mbox{结论~\ref{c6b:sub}（3）}，$t=\sqrt2\sin\left(x+\dfrac\pi4\right)$；$x\in\left(0,\dfrac\pi2\right)$ 时 $x+\dfrac\pi4\in\left(\dfrac\pi4,\dfrac{3\pi}4\right)$，故 $t\in\left(1,\sqrt2\right]$．
+
+由 $\sin x\cos x=\dfrac{t^2-1}2$，
+$$
+f\left(x\right)=\frac{2\left(\sin x+\cos x\right)}{\sin x\cos x}=\frac{4t}{t^2-1}=\frac4{t-\frac1t} .
+$$
+
+由一次函数与反比例函数的单调性，$t-\dfrac1t$ 在 $\left(1,\sqrt2\right]$ 上严格递增且为正，最大值为 $\sqrt2-\dfrac{\sqrt2}2=\dfrac{\sqrt2}2$，所以 $f\left(x\right)\geq4\sqrt2$，当且仅当 $t=\sqrt2$，即 $x=\dfrac\pi4$ 时取等号．
+
+\result{所以最小值为 $4\sqrt2$．}
+
+\method{解法二（基本不等式）}$x\in\left(0,\dfrac\pi2\right)$ 时 $\sin x>0$，$\cos x>0$．
+
+由基本不等式，
+$$
+f\left(x\right)\geq2\sqrt{\frac4{\sin x\cos x}}=\frac{4\sqrt2}{\sqrt{\sin2x}}\geq4\sqrt2 ,
+$$
+第一个等号当且仅当 $\sin x=\cos x$，第二个等号当且仅当 $\sin2x=1$，二者在 $x=\dfrac\pi4$ 时同时成立．
+
+\result{所以最小值为 $4\sqrt2$．}
+\end{solution}
+
+\begin{remark}
+解法二两步放缩，须检验两个等号在同一个 $x$ 处成立，否则只得到下界而非最小值．
+\end{remark}

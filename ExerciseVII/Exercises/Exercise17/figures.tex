@@ -1,0 +1,85 @@
+% !FRR editorial-standard: 2026-07
+% \ref{ex:17}节：首页示范图（焦点弦定比、平行焦半径的对称）、椭圆与双曲线的标准方程、焦点与准线、焦点弦；数据见 figures-geometry.json．
+% 平面图：精确坐标，图中不标数值；首页一行示范图（\EVFig…Examples）放在示范之前，其余每幅图一个宏，由 \EVTaskFigure 放在引用它的题目中．
+
+% 2026-11-11 首页示范图改为第三轮示范：例1（焦点弦定比与焦半径）、例2（平行焦半径经中心对称拼成焦点弦）．数据见 figures-geometry.json 的 ex_ratio、ex_symmetric．
+% 每幅图一个宏，由 \EVSideFigure 放在它所属的文字旁边（2026-12-06）．
+\NewDocumentCommand{\EVFigXVExRatio}{}{%
+  %
+      \centerfigure[fig:ev17:ex-ratio]{%
+        \begin{tikzpicture}[scale=.58]
+          \path[use as bounding box] (-3.5,-2.8) rectangle (3.75,3.12);
+          \draw[draw=mmsMuted,line width=.5pt] (-3.4,0)--(3.6,0);
+          \draw[draw=mmsMain,line width=.85pt] (0,0) ellipse[x radius=3,y radius=2.2361];
+          \draw[mms/guide] (0.7500,2.1651)--(0.75,0);
+          \draw[mms/guide] (2.6250,-1.0825)--(2.625,0);
+          \draw[draw=mmsAccent,line width=.9pt] (0.7500,2.1651)--(2,0)--(2.6250,-1.0825);
+          \fill[fill=mmsInk] (0.7500,2.1651) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (2.6250,-1.0825) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (2,0) circle[radius=1.1pt];
+          \node[above] at (0.7500,2.1651) {$A$};
+          \node[below right] at (2.6250,-1.0825) {$B$};
+          \node[above right] at (2,0) {$F$};
+        \end{tikzpicture}%
+      }{焦半径化为横坐标的一次式}%
+}
+
+\NewDocumentCommand{\EVFigXVExSymmetric}{}{%
+  %
+      \centerfigure[fig:ev17:ex-symmetric]{%
+        \begin{tikzpicture}[scale=.8]
+          \path[use as bounding box] (-2.45,-2.05) rectangle (2.45,2.25);
+          \path[mms/set2] (-1,0)--(1,0)--(1.3769,1.2562)--(-0.4967,1.6778)--cycle;
+          \draw[draw=mmsMuted,line width=.5pt] (-2.35,0)--(2.35,0);
+          \draw[draw=mmsMain,line width=.85pt] (0,0) ellipse[x radius=2,y radius=1.7321];
+          \draw[mms/guide] (1.3769,1.2562)--(-1.3769,-1.2562);
+          \draw[draw=mmsAccent,line width=.9pt] (-0.4967,1.6778)--(-1.3769,-1.2562);
+          \fill[fill=mmsInk] (-0.4967,1.6778) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (1.3769,1.2562) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (-1.3769,-1.2562) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (-1,0) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (1,0) circle[radius=1.1pt];
+          \fill[fill=mmsInk] (0,0) circle[radius=1.1pt];
+          \node[above] at (-0.4967,1.6778) {$A$};
+          \node[above right] at (1.3769,1.2562) {$B$};
+          \node[below left] at (-1.3769,-1.2562) {$B'$};
+          \node[below left] at (-1,0) {$F_1$};
+          \node[below right] at (1,0) {$F_2$};
+          \node[below] at (0,0) {$O$};
+        \end{tikzpicture}%
+      }{对称后两条焦半径拼成焦点弦}%
+}
+
+\NewDocumentCommand{\EVFigXVFocalChord}{}{%
+\centerfigure[fig:ev17:focal-chord]{%
+        \begin{tikzpicture}[scale=.85]
+          \path[use as bounding box] (-1.7,-1.7) rectangle (2.5,1.7);
+          \pgfmathsetmacro{\EVChordC}{sqrt(1.4*1.4-1.1*1.1)}
+          \pgfmathsetmacro{\EVChordE}{\EVChordC/1.4}
+          \pgfmathsetmacro{\EVChordA}{1.1*1.1/1.4/(1+\EVChordE*cos(60))}
+          \pgfmathsetmacro{\EVChordB}{1.1*1.1/1.4/(1-\EVChordE*cos(60))}
+          \pgfmathsetmacro{\EVChordAX}{\EVChordC+\EVChordA*cos(60)}
+          \pgfmathsetmacro{\EVChordAY}{\EVChordA*sin(60)}
+          \pgfmathsetmacro{\EVChordBX}{\EVChordC-\EVChordB*cos(60)}
+          \pgfmathsetmacro{\EVChordBY}{-\EVChordB*sin(60)}
+          \pgfmathsetmacro{\EVChordRayX}{\EVChordC+1.1}
+          \pgfmathsetmacro{\EVChordArcX}{\EVChordC+.22}
+          \pgfmathsetmacro{\EVChordLabelX}{\EVChordC+.4*cos(30)}
+          \coordinate (F) at (\EVChordC,0);
+          \coordinate (A) at (\EVChordAX,\EVChordAY);
+          \coordinate (B) at (\EVChordBX,\EVChordBY);
+          \draw[draw=mmsMain,line width=.85pt]
+            (0,0) ellipse[x radius=1.4cm,y radius=1.1cm];
+          \draw[draw=mmsMuted,line width=.65pt,dashed] (F)--(\EVChordRayX,0);
+          \draw[draw=mmsAccent,line width=.8pt] (B)--(A);
+          \draw[draw=mmsMuted,line width=.6pt] (\EVChordArcX,0) arc[start angle=0,end angle=60,radius=.22];
+          \fill[fill=mmsMain] (F) circle[radius=1.1pt];
+          \fill[fill=mmsMain] (A) circle[radius=1.1pt];
+          \fill[fill=mmsMain] (B) circle[radius=1.1pt];
+          \node[below right] at (F) {$F$};
+          \node[above right] at (A) {$A$};
+          \node[below left] at (B) {$B$};
+          \node at (\EVChordLabelX,.2) {$\theta$};
+        \end{tikzpicture}%
+      }{焦点弦与方向角}
+}

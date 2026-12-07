@@ -1,0 +1,1149 @@
+% 第十课图形（两个班共用）。斜二测：x 轴取 (-0.42cm,-0.32cm)（指向观察者），y 轴水平，z 轴竖直；
+% 各点坐标均由题设数据算出（单位一致），被遮挡的棱画虚线；\aux{...} 中的辅助线、辅助点只在教师版出现。
+
+% 线面平行性质定理：α 为 z=0，b：x=1.1，β 过 b 与 a（a：x=0.35，z=1.2，与 b 同向）。
+\newcommand{\FigParProperty}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.56]
+\coordinate (a1) at (2.2,-0.3,0);
+\coordinate (a2) at (2.2,3.6,0);
+\coordinate (a3) at (-0.9,3.6,0);
+\coordinate (a4) at (-0.9,-0.3,0);
+\coordinate (b1) at (1.1,0.2,0);
+\coordinate (b2) at (1.1,3.1,0);
+\coordinate (c1) at (0.1,3.1,1.6);
+\coordinate (c2) at (0.1,0.2,1.6);
+\coordinate (p1) at (0.35,0.45,1.2);
+\coordinate (p2) at (0.35,2.85,1.2);
+\fill[mms/face] (a1)--(a2)--(a3)--(a4)--cycle;
+\fill[mms/face] (b1)--(b2)--(c1)--(c2)--cycle;
+\draw[mms/curve] (b1)--(b2) (p1)--(p2);
+\draw[mms/line] (a1)--(a2) (a2)--(a3) (a3)--(a4) (a4)--(a1) (b1)--(c2) (b2)--(c1) (c1)--(c2);
+\node[above right] at (a1) {$\alpha$};
+\node[above right] at (c2) {$\beta$};
+\node[left] at (p1) {$a$};
+\node[below right] at (b2) {$b$};
+\end{tikzpicture}}
+
+% 面面垂直性质定理：β 为 z=0，α 为 x=0.6，交线 m：x=0.6，z=0；l 过 O(0.6,1.6,0) 竖直。
+\newcommand{\FigPerpProperty}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.56]
+\coordinate (a1) at (2.2,-0.2,0);
+\coordinate (a2) at (2.2,3.4,0);
+\coordinate (a3) at (-1,3.4,0);
+\coordinate (a4) at (-1,-0.2,0);
+\coordinate (m1) at (0.6,-0.2,0);
+\coordinate (m2) at (0.6,3.4,0);
+\coordinate (u2) at (0.6,3.4,2);
+\coordinate (u1) at (0.6,-0.2,2);
+\coordinate (O) at (0.6,1.6,0);
+\coordinate (T) at (0.6,1.6,1.7);
+\fill[mms/face] (a1)--(a2)--(a3)--(a4)--cycle;
+\fill[mms/face] (m1)--(m2)--(u2)--(u1)--cycle;
+\draw[mms/curve] (m1)--(m2) (O)--(T);
+\draw[mms/mark] ($(O)+(0,0.25,0)$)--($(O)+(0,0.25,0.25)$)--($(O)+(0,0,0.25)$);
+\draw[mms/line] (a1)--(a2) (a2)--(a3) (a3)--(a4) (a4)--(a1) (m2)--(u2) (u2)--(u1) (u1)--(m1);
+\node[mms/point] at (O) {};
+\node[above right] at (a1) {$\beta$};
+\node[below right] at (u1) {$\alpha$};
+\node[right] at (m2) {$m$};
+\node[right] at (T) {$l$};
+\node[below] at (O) {$O$};
+\end{tikzpicture}}
+
+% 三垂线定理：α 为 z=0，O(0.9,1,0)，P(0.9,1,2.2)，A(1.6,2.6,0)；a 过 A 且方向 (1.6,-0.7,0)⊥OA。
+\newcommand{\FigThreePerp}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.62]
+\coordinate (a1) at (2.4,-0.3,0);
+\coordinate (a2) at (2.4,3.8,0);
+\coordinate (a3) at (-0.9,3.8,0);
+\coordinate (a4) at (-0.9,-0.3,0);
+\coordinate (O) at (0.9,1,0);
+\coordinate (P) at (0.9,1,2.2);
+\coordinate (A) at (1.6,2.6,0);
+\coordinate (s1) at (0.775,2.961,0);
+\coordinate (s2) at (2.333,2.279,0);
+\fill[mms/face] (a1)--(a2)--(a3)--(a4)--cycle;
+\draw[mms/curve] (s1)--(s2);
+\draw[mms/line] (a1)--(a2) (a2)--(a3) (a3)--(a4) (a4)--(a1) (P)--(O) (O)--(A) (P)--(A);
+\draw[mms/mark] ($(O)!.22cm!(P)$)--($(O)!.22cm!(P)+(O)!.22cm!(A)-(O)$)--($(O)!.22cm!(A)$);
+\draw[mms/mark] ($(A)!.22cm!(O)$)--($(A)!.22cm!(O)+(A)!.22cm!(s2)-(A)$)--($(A)!.22cm!(s2)$);
+\node[mms/point] at (P) {};
+\node[mms/point] at (O) {};
+\node[mms/point] at (A) {};
+\node[above right] at (a1) {$\alpha$};
+\node[above] at (P) {$P$};
+\node[below left] at (O) {$O$};
+\node[below right] at (A) {$A$};
+\node[right] at (s1) {$a$};
+\end{tikzpicture}}
+
+% 2024崇明一模 T15：棱长 2 的正方体，内部点 M(1.2,1.3,1.1)；辅助线 l∥AA1、k∥B1C1 均过 M。
+\newcommand{\FigCubeM}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.66]
+\coordinate (A) at (2,0,0);
+\coordinate (B) at (2,2,0);
+\coordinate (C) at (0,2,0);
+\coordinate (D) at (0,0,0);
+\coordinate (A1) at (2,0,2);
+\coordinate (B1) at (2,2,2);
+\coordinate (C1) at (0,2,2);
+\coordinate (D1) at (0,0,2);
+\coordinate (M) at (1.2,1.3,1.1);
+\coordinate (l1) at (1.2,1.3,0.25);
+\coordinate (l2) at (1.2,1.3,1.85);
+\coordinate (k1) at (1.9,1.3,1.1);
+\coordinate (k2) at (0.25,1.3,1.1);
+\draw[mms/hidden] (C)--(D) (A)--(D) (D)--(D1);
+\draw[mms/line] (A)--(B) (B)--(C) (A1)--(B1) (B1)--(C1) (C1)--(D1) (A1)--(D1) (B)--(B1) (A)--(A1) (C)--(C1);
+\aux{\draw[mms/aux] (l1)--(l2) (k1)--(k2);
+\node[above] at (l2) {$l$};
+\node[right] at (k2) {$k$};}
+\node[mms/point] at (M) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[left] at (A1) {$A_1$};
+\node[right] at (B1) {$B_1$};
+\node[right] at (C1) {$C_1$};
+\node[above] at (D1) {$D_1$};
+\node[below right] at (M) {$M$};
+\end{tikzpicture}}
+
+% 棱长 2 的正方体。
+\newcommand{\FigCube}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.72]
+\coordinate (A) at (2,0,0);
+\coordinate (B) at (2,2,0);
+\coordinate (C) at (0,2,0);
+\coordinate (D) at (0,0,0);
+\coordinate (A1) at (2,0,2);
+\coordinate (B1) at (2,2,2);
+\coordinate (C1) at (0,2,2);
+\coordinate (D1) at (0,0,2);
+\draw[mms/hidden] (C)--(D) (A)--(D) (D)--(D1);
+\draw[mms/line] (A)--(B) (B)--(C) (A1)--(B1) (B1)--(C1) (C1)--(D1) (A1)--(D1) (B)--(B1) (A)--(A1) (C)--(C1);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[left] at (A1) {$A_1$};
+\node[right] at (B1) {$B_1$};
+\node[right] at (C1) {$C_1$};
+\node[above] at (D1) {$D_1$};
+\end{tikzpicture}}
+
+% 2024海淀一模 T17：等腰梯形 AD∥BC，AD=AB=CD=1，BC=2（底面内 B(0,0)，C(2,0)，A(1/2,√3/2)，D(3/2,√3/2)，整体绕 z 轴转 50°）；按第（2）问取 PA⊥底面，PA=1；M、N 为 BP、PC 中点。
+\newcommand{\FigHaidian}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.75]
+\coordinate (A) at (-0.342,0.94,0);
+\coordinate (B) at (0,0,0);
+\coordinate (C) at (1.286,1.532,0);
+\coordinate (D) at (0.301,1.706,0);
+\coordinate (P) at (-0.342,0.94,1);
+\coordinate (M) at (-0.171,0.47,0.5);
+\coordinate (N) at (0.472,1.236,0.5);
+\draw[mms/hidden] (A)--(B) (A)--(D) (A)--(P) (A)--(M);
+\draw[mms/line] (B)--(C) (C)--(D) (B)--(P) (C)--(P) (D)--(P);
+\aux{\draw[mms/aux] (M)--(N) (D)--(N);
+\node[mms/point] at (N) {};
+\node[right] at (N) {$N$};}
+\node[mms/point] at (M) {};
+\node[above left] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[left] at (M) {$M$};
+\end{tikzpicture}}
+
+% 2022杨浦一模 T15：棱长 2 的正方体，M(2,0,0.9)∈AA1，N(0,2,1.5)∈CC1；M′ 为 M 在侧面 BCC1B1 内的射影。
+\newcommand{\FigCubeMN}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.8]
+\coordinate (A) at (2,0,0);
+\coordinate (B) at (2,2,0);
+\coordinate (C) at (0,2,0);
+\coordinate (D) at (0,0,0);
+\coordinate (A1) at (2,0,2);
+\coordinate (B1) at (2,2,2);
+\coordinate (C1) at (0,2,2);
+\coordinate (D1) at (0,0,2);
+\coordinate (M) at (2,0,0.9);
+\coordinate (N) at (0,2,1.5);
+\coordinate (Mp) at (2,2,0.9);
+\draw[mms/hidden] (C)--(D) (A)--(D) (D)--(D1) (B)--(D) (D)--(C1) (M)--(N);
+\draw[mms/line] (A)--(B) (B)--(C) (A1)--(B1) (B1)--(C1) (C1)--(D1) (A1)--(D1) (B)--(B1) (A)--(A1) (C)--(C1) (B)--(C1);
+\aux{\draw[mms/aux] (M)--(Mp) (Mp)--(N) (B1)--(C);
+\node[mms/point] at (Mp) {};
+\node[below left] at (Mp) {$M'$};}
+\node[mms/point] at (M) {};
+\node[mms/point] at (N) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[left] at (A1) {$A_1$};
+\node[above left] at (B1) {$B_1$};
+\node[right] at (C1) {$C_1$};
+\node[above] at (D1) {$D_1$};
+\node[left] at (M) {$M$};
+\node[right] at (N) {$N$};
+\end{tikzpicture}}
+
+% 改编自2021全国甲卷理 T19：直三棱柱，B(0,0,0)，A(0,-1,0)（AB=1），C(-2,0,0)（BC=2），BB1=2；E、F 为 AC、CC1 中点，D 取 A1B1 上 0.6 处；G 为 BC 中点。
+\newcommand{\FigPrismBF}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.25]
+\coordinate (B) at (0,0,0);
+\coordinate (A) at (0,-1,0);
+\coordinate (C) at (-2,0,0);
+\coordinate (B1) at (0,0,2);
+\coordinate (A1) at (0,-1,2);
+\coordinate (C1) at (-2,0,2);
+\coordinate (E) at (-1,-0.5,0);
+\coordinate (F) at (-2,0,1);
+\coordinate (D) at (0,-0.4,2);
+\coordinate (G) at (-1,0,0);
+\draw[mms/hidden] (A)--(C) (D)--(E);
+\draw[mms/line] (A)--(B) (B)--(C) (A1)--(B1) (B1)--(C1) (A1)--(C1) (B)--(B1) (A)--(A1) (C)--(C1) (B)--(F);
+\aux{\draw[mms/aux] (E)--(G) (B1)--(G);
+\node[mms/point] at (G) {};
+\node[below right] at (G) {$G$};}
+\node[mms/point] at (E) {};
+\node[mms/point] at (F) {};
+\node[mms/point] at (D) {};
+\node[left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (A1) {$A_1$};
+\node[above] at (B1) {$B_1$};
+\node[right] at (C1) {$C_1$};
+\node[above left] at (E) {$E$};
+\node[right] at (F) {$F$};
+\node[above] at (D) {$D$};
+\end{tikzpicture}}
+
+% 改编自2022新高考Ⅱ卷 T20：A(0,0,0)，B(0,4,0)，C(4,0,0)（AB⊥AC），O(1,2,0)（OA=OB），P(1,2,3)；E 取 PB 上 0.4 处；D=BO∩AC=(2,0,0)。
+\newcommand{\FigPyrO}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.55]
+\coordinate (A) at (0,0,0);
+\coordinate (B) at (0,4,0);
+\coordinate (C) at (4,0,0);
+\coordinate (O) at (1,2,0);
+\coordinate (P) at (1,2,3);
+\coordinate (E) at (0.6,2.8,1.8);
+\coordinate (D) at (2,0,0);
+\draw[mms/hidden] (A)--(B) (A)--(C) (A)--(P) (P)--(O) (O)--(E);
+\draw[mms/line] (B)--(C) (B)--(P) (C)--(P);
+\aux{\draw[mms/aux] (B)--(D) (P)--(D);
+\node[mms/point] at (D) {};
+\node[below] at (D) {$D$};}
+\node[mms/point] at (O) {};
+\node[mms/point] at (E) {};
+\node[left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[above] at (P) {$P$};
+\node[below] at (O) {$O$};
+\node[right] at (E) {$E$};
+\end{tikzpicture}}
+
+% 2024房山一模 T15：棱长 2 的正方体，P 取 AC1 上 0.45 处；O 为底面中心。
+\newcommand{\FigCubeP}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.9]
+\coordinate (A) at (2,0,0);
+\coordinate (B) at (2,2,0);
+\coordinate (C) at (0,2,0);
+\coordinate (D) at (0,0,0);
+\coordinate (A1) at (2,0,2);
+\coordinate (B1) at (2,2,2);
+\coordinate (C1) at (0,2,2);
+\coordinate (D1) at (0,0,2);
+\coordinate (P) at (1.1,0.9,0.9);
+\coordinate (O) at (1,1,0);
+\draw[mms/hidden] (C)--(D) (A)--(D) (D)--(D1) (A)--(C1) (A1)--(P) (D)--(P) (A1)--(D);
+\draw[mms/line] (A)--(B) (B)--(C) (A1)--(B1) (B1)--(C1) (C1)--(D1) (A1)--(D1) (B)--(B1) (A)--(A1) (C)--(C1);
+\aux{\draw[mms/aux] (B)--(D) (A)--(C) (A1)--(O);
+\node[mms/point] at (O) {};
+\node[below] at (O) {$O$};}
+\node[mms/point] at (P) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[left] at (A1) {$A_1$};
+\node[right] at (B1) {$B_1$};
+\node[right] at (C1) {$C_1$};
+\node[above] at (D1) {$D_1$};
+\node[below right] at (P) {$P$};
+\end{tikzpicture}}
+
+% 改编自2023全国乙卷理 T19：B(0,0,0)，BC=2(cos255°,sin255°,0)，BA=√2(-sin255°,cos255°,0)（AB⊥BC），P=BC/2-BA/2+(0,0,√6/2)（PB=PC=√3，AD=√5·DO）；D、E、O、F 为 BP、AP、BC、AC 中点。
+\newcommand{\FigYi}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.6]
+\coordinate (B) at (0,0,0);
+\coordinate (C) at (-0.518,-1.932,0);
+\coordinate (A) at (1.366,-0.366,0);
+\coordinate (P) at (-0.942,-0.783,1.225);
+\coordinate (D) at (-0.471,-0.391,0.612);
+\coordinate (E) at (0.212,-0.574,0.612);
+\coordinate (O) at (-0.259,-0.966,0);
+\coordinate (F) at (0.424,-1.149,0);
+\draw[mms/hidden] (B)--(C) (D)--(O) (A)--(O) (B)--(F);
+\draw[mms/line] (A)--(B) (A)--(C) (A)--(P) (B)--(P) (C)--(P) (A)--(D) (E)--(F);
+\aux{\draw[mms/aux] (B)--(E);}
+\node[mms/point] at (D) {};
+\node[mms/point] at (E) {};
+\node[mms/point] at (O) {};
+\node[mms/point] at (F) {};
+\node[below] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[left] at (C) {$C$};
+\node[above] at (P) {$P$};
+\node[right] at (D) {$D$};
+\node[above left] at (E) {$E$};
+\node[above left] at (O) {$O$};
+\node[below left] at (F) {$F$};
+\end{tikzpicture}}
+
+% 2025松江一模 T18：等边三角形 ACD 边长 2，A(0,0,0)，D(0,2,0)，C(√3,1,0)；AB⊥平面 ACD，AB=1，DE=2 与 AB 同向；F、H 为 CD、CE 中点。
+\newcommand{\FigSongjiang}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.95]
+\coordinate (A) at (0,0,0);
+\coordinate (D) at (0,2,0);
+\coordinate (C) at (1.732,1,0);
+\coordinate (B) at (0,0,1);
+\coordinate (E) at (0,2,2);
+\coordinate (F) at (0.866,1.5,0);
+\coordinate (H) at (0.866,1.5,1);
+\draw[mms/hidden] (A)--(D) (A)--(F);
+\draw[mms/line] (A)--(B) (B)--(E) (D)--(E) (A)--(C) (B)--(C) (C)--(E) (C)--(D);
+\aux{\draw[mms/aux] (F)--(H) (B)--(H);
+\node[mms/point] at (H) {};
+\node[right] at (H) {$H$};}
+\node[mms/point] at (F) {};
+\node[left] at (A) {$A$};
+\node[above left] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node[below right] at (F) {$F$};
+\end{tikzpicture}}
+
+% 2024房山一模 T16：矩形 ABCD，AB=4，AD=2；平面 ADE⊥底面，△ADE 为正三角形，EF=2，EF∥AB。
+\newcommand{\FigFangshan}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.62]
+\coordinate (A) at (2,0,0);
+\coordinate (B) at (2,4,0);
+\coordinate (C) at (0,4,0);
+\coordinate (D) at (0,0,0);
+\coordinate (E) at (1,0,1.732);
+\coordinate (F) at (1,2,1.732);
+\draw[mms/hidden] (C)--(D) (A)--(D) (D)--(E);
+\draw[mms/line] (A)--(B) (B)--(C) (A)--(E) (B)--(F) (E)--(F) (C)--(F);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node[above] at (F) {$F$};
+\end{tikzpicture}}
+
+% 2023长宁二模 T18：AB⊥BC，AD∥BC，AB=AD=1，BC=2；顶点 P 取 (0.2,1.3,1.5)；E、F 为 BC、BP 中点。
+\newcommand{\FigChangningTrap}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.25]
+\coordinate (C) at (0,0,0);
+\coordinate (B) at (0,2,0);
+\coordinate (A) at (1,2,0);
+\coordinate (D) at (1,1,0);
+\coordinate (P) at (0.2,1.3,1.5);
+\coordinate (E) at (0,1,0);
+\coordinate (F) at (0.1,1.65,0.75);
+\draw[mms/hidden] (B)--(C) (A)--(E) (E)--(F);
+\draw[mms/line] (A)--(B) (C)--(D) (A)--(D) (A)--(P) (B)--(P) (C)--(P) (D)--(P) (A)--(F);
+\node[mms/point] at (E) {};
+\node[mms/point] at (F) {};
+\node[below right] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[left] at (C) {$C$};
+\node[below left] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[below] at (E) {$E$};
+\node[right] at (F) {$F$};
+\end{tikzpicture}}
+
+% 2025金山一模 T18：∠BAD=∠CDA=90°，PA⊥底面，PA=AD=DC=1，AB=2，Q 为 PB 中点，K 为 AB 中点。
+\newcommand{\FigJinshan}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.3]
+\coordinate (A) at (0,0,0);
+\coordinate (B) at (0,2,0);
+\coordinate (D) at (1,0,0);
+\coordinate (C) at (1,1,0);
+\coordinate (P) at (0,0,1);
+\coordinate (Q) at (0,1,0.5);
+\coordinate (K) at (0,1,0);
+\draw[mms/hidden] (A)--(B) (A)--(D) (A)--(P) (C)--(Q);
+\draw[mms/line] (B)--(C) (C)--(D) (B)--(P) (C)--(P) (D)--(P);
+\aux{\draw[mms/aux] (C)--(K) (K)--(Q);
+\node[mms/point] at (K) {};
+\node[above right] at (K) {$K$};}
+\node[mms/point] at (Q) {};
+\node[left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[below left] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[above right] at (Q) {$Q$};
+\end{tikzpicture}}
+
+% 2025嘉定二模 T17：A(0,0,0)，B(0,√3,0)，C(-1,√3,0)（AB⊥BC，AC=2），PA⊥底面，PA=2；D 取 (-2,0,0)（AD∥BC）。
+\newcommand{\FigJiading}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.0]
+\coordinate (A) at (0,0,0);
+\coordinate (B) at (0,1.732,0);
+\coordinate (C) at (-1,1.732,0);
+\coordinate (D) at (-2,0,0);
+\coordinate (P) at (0,0,2);
+\draw[mms/hidden] (C)--(D) (A)--(D) (D)--(P);
+\draw[mms/line] (A)--(B) (B)--(C) (A)--(P) (B)--(P) (C)--(P);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% 2023浦东一模 T18：AB=2，∠ACB=90°，∠ABC=30°，O 为 AB 中点（OA=OB=OC=1），PO⊥底面（取 PO=1.3），E 为 OC 中点；底面绕 O 转至 OC 与 y 轴成 10°。
+\newcommand{\FigPudongTet}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.5]
+\coordinate (O) at (0,0,0);
+\coordinate (C) at (-0.174,0.985,0);
+\coordinate (A) at (0.766,0.643,0);
+\coordinate (B) at (-0.766,-0.643,0);
+\coordinate (P) at (0,0,1.3);
+\coordinate (E) at (-0.087,0.492,0);
+\draw[mms/hidden] (B)--(C) (P)--(O) (O)--(C) (A)--(E);
+\draw[mms/line] (A)--(B) (A)--(C) (A)--(P) (B)--(P) (C)--(P);
+\node[mms/point] at (O) {};
+\node[mms/point] at (E) {};
+\node[below left] at (A) {$A$};
+\node[above left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above] at (P) {$P$};
+\node[left] at (O) {$O$};
+\node[below] at (E) {$E$};
+\end{tikzpicture}}
+
+% 2025青浦一模 T18：∠ACB=90°，AB=6，AC=2√6，BC=2√3；D 为 C 在 AB 上的垂足（AD=4），E 满足 CE=2EB；P 在 D 正上方（取 PD=3）。
+\newcommand{\FigQingpu}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.5]
+\coordinate (A) at (0,0,0);
+\coordinate (B) at (0,6,0);
+\coordinate (C) at (2.828,4,0);
+\coordinate (P) at (0,4,3);
+\coordinate (D) at (0,4,0);
+\coordinate (E) at (0.943,5.333,0);
+\draw[mms/hidden] (A)--(B) (P)--(D) (D)--(E);
+\draw[mms/line] (B)--(C) (A)--(C) (A)--(P) (B)--(P) (C)--(P);
+\aux{\draw[mms/aux] (C)--(D);}
+\node[mms/point] at (D) {};
+\node[mms/point] at (E) {};
+\node[left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[above] at (P) {$P$};
+\node[above right] at (D) {$D$};
+\node[below right] at (E) {$E$};
+\end{tikzpicture}}
+
+% 2025长宁一模 T18：底面正方形边长 √2，O 为中心，A1O⊥底面，OA1=1（AA1=√2）。
+\newcommand{\FigChangningPrism}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.3]
+\coordinate (A) at (1.414,0,0);
+\coordinate (B) at (1.414,1.414,0);
+\coordinate (C) at (0,1.414,0);
+\coordinate (D) at (0,0,0);
+\coordinate (O) at (0.707,0.707,0);
+\coordinate (A1) at (0.707,0.707,1);
+\coordinate (B1) at (0.707,2.121,1);
+\coordinate (C1) at (-0.707,2.121,1);
+\coordinate (D1) at (-0.707,0.707,1);
+\draw[mms/hidden] (C)--(D) (A)--(D) (D)--(D1) (A1)--(O) (A)--(C) (B)--(D);
+\draw[mms/line] (A)--(B) (B)--(C) (A1)--(B1) (B1)--(C1) (C1)--(D1) (A1)--(D1) (B)--(B1) (A)--(A1) (C)--(C1);
+\aux{\draw[mms/aux] (A1)--(C);}
+\node[mms/point] at (O) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[above left] at (A1) {$A_1$};
+\node[right] at (B1) {$B_1$};
+\node[right] at (C1) {$C_1$};
+\node[above] at (D1) {$D_1$};
+\node[below] at (O) {$O$};
+\end{tikzpicture}}
+
+% 改编自2024浦东二模 T18：AD=4，BC=2，AB=CD=3，平面 PAD⊥底面，PA=PD=2√3（PO=2√2），E 取 PD 上 0.6 处。
+\newcommand{\FigPudongTrap}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.62]
+\coordinate (A) at (0,-2,0);
+\coordinate (D) at (0,2,0);
+\coordinate (B) at (2.828,-1,0);
+\coordinate (C) at (2.828,1,0);
+\coordinate (P) at (0,0,2.828);
+\coordinate (O) at (0,0,0);
+\coordinate (E) at (0,1.2,1.131);
+\draw[mms/hidden] (A)--(D) (E)--(C);
+\draw[mms/line] (A)--(B) (B)--(C) (C)--(D) (A)--(P) (B)--(P) (C)--(P) (D)--(P);
+\aux{\draw[mms/aux] (P)--(O);
+\node[mms/point] at (O) {};
+\node[above right] at (O) {$O$};}
+\node[mms/point] at (E) {};
+\node[left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[right] at (E) {$E$};
+\end{tikzpicture}}
+
+% 改编自2023全国甲卷理 T18：C(0,0,0)，CA 沿 -y，AC=2.4；CB 沿 -x（背离观察者），BC=1.6；A1C⊥底面，A1C=3.2（AA1=4）；
+% C1=C+AA1=(0,2.4,3.2)，B1=(-1.6,2.4,3.2)；H 为 A1 在 CC1 上的垂足，H=(0,1.536,2.048)．面 ACC1A1、BCC1B1 与顶面可见，棱 AB 被遮挡．
+\newcommand{\FigPrismDist}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.6]
+\coordinate (C) at (0,0,0);
+\coordinate (A) at (0,-2.4,0);
+\coordinate (B) at (-1.6,0,0);
+\coordinate (A1) at (0,0,3.2);
+\coordinate (C1) at (0,2.4,3.2);
+\coordinate (B1) at (-1.6,2.4,3.2);
+\coordinate (H) at (0,1.536,2.048);
+\draw[mms/hidden] (A)--(B);
+\draw[mms/line] (A)--(C) (C)--(B) (A)--(A1) (C)--(C1) (B)--(B1) (A1)--(C1) (C1)--(B1) (A1)--(B1) (A1)--(C);
+\aux{\draw[mms/aux] (A1)--(H);
+\draw[mms/mark] ($(H)!.2cm!(C)$)--($(H)!.2cm!(C)+(H)!.2cm!(A1)-(H)$)--($(H)!.2cm!(A1)$);
+\node[mms/point] at (H) {};
+\node[right] at (H) {$H$};}
+\node[left] at (A) {$A$};
+\node[below] at (C) {$C$};
+\node[right] at (B) {$B$};
+\node[above left] at (A1) {$A_1$};
+\node[above] at (C1) {$C_1$};
+\node[right] at (B1) {$B_1$};
+\end{tikzpicture}}
+
+% 改编自2012浙江理 T10：左为矩形 ABCD（AB=2，BC=1）；右为折起后的三棱锥 P-BCD：B(2,0,0)，C(2,1,0)，D(0,1,0)，
+% A 在 BD 上的垂足 E=(0.4,0.8,0)，AE=2/√5，P=E+AE·(cos65°·w+sin65°·k)，w 为由 E 指向 A 的单位向量，k 为竖直单位向量，P=(0.231,0.462,0.811)；面 PBC、PCD 可见，棱 BD 被遮挡．
+\newcommand{\FigFoldRect}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.9]
+\coordinate (B) at (2,0,0);
+\coordinate (C) at (2,1,0);
+\coordinate (D) at (0,1,0);
+\coordinate (P) at (0.231,0.462,0.811);
+\coordinate (E) at (0.4,0.8,0);
+\begin{scope}[x={(1cm,0cm)},y={(0cm,1cm)},shift={(-2.75cm,-0.55cm)},scale=0.55]
+\draw[mms/line] (0,0)--(2,0)--(2,1)--(0,1)--cycle;
+\draw[mms/hidden] (2,0)--(0,1);
+\node[below left] at (0,0) {$A$}; \node[below right] at (2,0) {$B$};
+\node[above right] at (2,1) {$C$}; \node[above left] at (0,1) {$D$};
+\end{scope}
+\draw[mms/hidden] (B)--(D);
+\draw[mms/line] (B)--(C) (C)--(D) (P)--(B) (P)--(C) (P)--(D);
+\aux{\draw[mms/aux] (P)--(E);
+\node[mms/point] at (E) {};
+\node[below] at (E) {$E$};}
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% 原创：一般位置的四面体 A(0.1,0.9,2.1)，B(1.6,0,0)，C(1.3,2.6,0)，D(-1,1,0)；只有面 ABC 可见，棱 AD、BD、CD 被遮挡．
+\newcommand{\FigTetraOrtho}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.25]
+\coordinate (A) at (0.1,0.9,2.1);
+\coordinate (B) at (1.6,0,0);
+\coordinate (C) at (1.3,2.6,0);
+\coordinate (D) at (-1,1,0);
+\draw[mms/hidden] (A)--(D) (B)--(D) (C)--(D);
+\draw[mms/line] (A)--(B) (A)--(C) (B)--(C);
+\node[above] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\end{tikzpicture}}
+
+% 原创：PA⊥底面，矩形 ABCD 中 AD=2，AB=a（图中取 a=0.9），PA=1.6；Q 取 BQ=0.6．A(0,0,0)，B(0.9,0,0)，C(0.9,2,0)，D(0,2,0)，P(0,0,1.6)，Q(0.9,0.6,0)；
+% 面 PBC、PCD 可见，棱 PA、AB、AD 与线段 QD 被遮挡．
+\newcommand{\FigRectPyrQ}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.35]
+\coordinate (A) at (0,0,0);
+\coordinate (B) at (0.9,0,0);
+\coordinate (C) at (0.9,2,0);
+\coordinate (D) at (0,2,0);
+\coordinate (P) at (0,0,1.6);
+\coordinate (Q) at (0.9,0.6,0);
+\draw[mms/hidden] (A)--(B) (A)--(D) (A)--(P) (Q)--(D);
+\draw[mms/line] (B)--(C) (C)--(D) (P)--(B) (P)--(C) (P)--(D) (P)--(Q);
+\aux{\draw[mms/aux] (A)--(Q);}
+\node[mms/point] at (Q) {};
+\node[left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[below] at (Q) {$Q$};
+\end{tikzpicture}}
+
+% 改编自2025北京 T17：A(0,0,0)，C(0,2.4,0)，B(-1.6,0,0)（AB⊥AC），D(1,1.2,0)（DA=DC），P(0.3,0.9,2)；
+% E=(B+C)/2=(-0.8,1.2,0)，F、G 为 PD、PE 的中点：F(0.65,1.05,1)，G(-0.25,1.05,1)；面 PCD、PDA 可见，棱 AB、BC、PB 被遮挡．
+\newcommand{\FigFGQuad}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.4]
+\coordinate (A) at (0,0,0);
+\coordinate (B) at (-1.6,0,0);
+\coordinate (C) at (0,2.4,0);
+\coordinate (D) at (1,1.2,0);
+\coordinate (P) at (0.3,0.9,2);
+\coordinate (E) at (-0.8,1.2,0);
+\coordinate (F) at (0.65,1.05,1);
+\coordinate (G) at (-0.25,1.05,1);
+\draw[mms/hidden] (A)--(B) (B)--(C) (P)--(B) (P)--(E) (F)--(G);
+\draw[mms/line] (A)--(D) (D)--(C) (P)--(A) (P)--(C) (P)--(D);
+\aux{\draw[mms/aux] (D)--(E) (A)--(E);}
+\node[mms/point] at (E) {};
+\node[mms/point] at (F) {};
+\node[mms/point] at (G) {};
+\node[left] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[above] at (E) {$E$};
+\node[above left] at (F) {$F$};
+\node[right] at (G) {$G$};
+\end{tikzpicture}}
+
+% 改编自2022浙江 T19：C(0,0,0)，D(0,3,0)，B(2,0,0)，A(2,5,0)（AB=5，DC=3，∠BAD=45°，BC=2）；CF⊥DC，CF=2，BF=2 即 ∠BCF=60°：
+% F(1,0,√3)，E=F+(0,1,0)（EF=1，∠CDE=45°）；N(1,0,0) 为 BC 中点．
+\newcommand{\FigTwoTrap}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.95]
+\coordinate (C) at (0,0,0);
+\coordinate (D) at (0,3,0);
+\coordinate (B) at (2,0,0);
+\coordinate (A) at (2,5,0);
+\coordinate (F) at (1,0,1.732);
+\coordinate (E) at (1,1,1.732);
+\coordinate (N) at (1,0,0);
+\fill[mms/face] (C)--(D)--(E)--(F)--cycle;
+\draw[mms/line] (A)--(B) (B)--(C) (C)--(D) (D)--(A) (D)--(E) (E)--(F) (F)--(C) (F)--(N);
+\node[mms/point] at (N) {};
+\node[below right] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node[above left] at (F) {$F$};
+\node[left] at (N) {$N$};
+\end{tikzpicture}}
+
+% 改编自2023新高考Ⅱ卷 T20：DB=DC=2，BD⊥CD；D(1.5,1,0)，B=D+2(-0.8,-0.6,0)=(-0.1,-0.2,0)，C=D+2(-0.6,0.8,0)=(0.3,2.6,0)；
+% E=(0.1,1.2,0)，A=E+(0,0,√2)（DA=AB=AC=2）；面 ABD、ACD 可见，棱 BC 被遮挡．
+\newcommand{\FigTetraDBC}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.25]
+\coordinate (D) at (1.5,1,0);
+\coordinate (B) at (-0.1,-0.2,0);
+\coordinate (C) at (0.3,2.6,0);
+\coordinate (E) at (0.1,1.2,0);
+\coordinate (A) at (0.1,1.2,1.414);
+\draw[mms/hidden] (B)--(C);
+\draw[mms/line] (A)--(B) (A)--(C) (A)--(D) (B)--(D) (C)--(D);
+\aux{\draw[mms/aux] (A)--(E) (D)--(E);}
+\node[mms/point] at (E) {};
+\node[above] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above right] at (E) {$E$};
+\end{tikzpicture}}
+
+% ======================================================================
+% 以下为解析中的图（只在教师版的解析中出现）。平面图横纵单位一致。
+% ======================================================================
+
+% MMS1 例2（3）：底面等腰梯形，B(0,0)，C(2,0)，A(1/2,√3/2)，D(3/2,√3/2)；
+% BA·CA 的方向：(-1/2,-√3/2)·(3/2,-√3/2)=-3/4+3/4=0，AB⊥AC，∠ABC=60°。
+\newcommand{\FigHaidianBase}{%
+\begin{tikzpicture}[scale=1.2]
+\coordinate (B) at (0,0);
+\coordinate (C) at (2,0);
+\coordinate (A) at (0.5,0.866);
+\coordinate (D) at (1.5,0.866);
+\draw[mms/line] (A)--(B)--(C)--(D)--cycle;
+\draw[mms/curve2] (A)--(C);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.8mm] {right angle=B--A--C};
+\pic[draw=mmsMuted,line width=.4pt,angle radius=3mm,"$60^\circ$",angle eccentricity=1.9,font=\scriptsize] {angle=C--B--A};
+\node[above left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\end{tikzpicture}}
+
+% MMS1 例3：底面 ABC，A(0,0)，B(4,0)，C(0,3)（AB⊥AC）；AB 的垂直平分线 m：x=2，H(2,0)；
+% 取 O(2,1.2)，直线 BO：(4-2t,1.2t)，t=2 时与 AC 交于 D(0,2.4)，O 为 BD 的中点。
+\newcommand{\FigPyrOBase}{%
+\begin{tikzpicture}[scale=.56]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (0,3);
+\coordinate (H) at (2,0);
+\coordinate (O) at (2,1.2);
+\coordinate (D) at (0,2.4);
+\draw[mms/line] (A)--(B)--(C)--cycle;
+\draw[mms/aux] (2,-0.45)--(2,2.6) node[above] {$m$};
+\draw[mms/curve2] (B)--(D);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=B--A--C};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=B--H--O};
+\node[mms/point] at (O) {};
+\node[mms/point] at (D) {};
+\node[mms/point] at (H) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above left] at (C) {$C$};
+\node[below left] at (H) {$H$};
+\node[above right] at (O) {$O$};
+\node[left] at (D) {$D$};
+\end{tikzpicture}}
+
+% MMS1 例4（2）：平面 ACC1A1 内，C(0,0)，A(-2.4,0)，A1(0,3.2)，C1(2.4,3.2)（AC=2.4，A1C=3.2，CC1=4）；
+% A1 在 CC1 上的垂足 H=2.56·(0.6,0.8)=(1.536,2.048)，A1H=2.4·3.2/4=1.92。
+\newcommand{\FigPrismTri}{%
+\begin{tikzpicture}[scale=.45]
+\coordinate (C) at (0,0);
+\coordinate (A) at (-2.4,0);
+\coordinate (A1) at (0,3.2);
+\coordinate (C1) at (2.4,3.2);
+\coordinate (H) at (1.536,2.048);
+\draw[mms/line] (A)--(C)--(C1)--(A1)--cycle;
+\draw[mms/line] (A1)--(C);
+\draw[mms/curve2] (A1)--(H);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=A1--H--C};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=C--A1--C1};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=A--C--A1};
+\node[mms/point] at (H) {};
+\node[below] at (C) {$C$};
+\node[below left] at (A) {$A$};
+\node[above left] at (A1) {$A_1$};
+\node[above right] at (C1) {$C_1$};
+\node[right] at (H) {$H$};
+\end{tikzpicture}}
+
+% MMS1 例5：对角面 AA1C1C（正方体棱长 1），A(0,0)，C(√2,0)，C1(√2,1)，A1(0,1)，O(√2/2,0)；
+% A1O 与 AC1 交于 P：A1+s(O-A1)=t·C1，得 t=1/3，P(0.4714,0.3333)，AP:PC1=1:2。
+\newcommand{\FigCubePSection}{%
+\begin{tikzpicture}[scale=1.45]
+\coordinate (A) at (0,0);
+\coordinate (C) at (1.414,0);
+\coordinate (C1) at (1.414,1);
+\coordinate (A1) at (0,1);
+\coordinate (O) at (0.707,0);
+\coordinate (P) at (0.4714,0.3333);
+\draw[mms/line] (A)--(C)--(C1)--(A1)--cycle;
+\draw[mms/line] (A)--(C1);
+\draw[mms/curve2] (A1)--(O);
+\node[mms/point] at (O) {};
+\node[mms/point] at (P) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (C) {$C$};
+\node[above right] at (C1) {$C_1$};
+\node[above left] at (A1) {$A_1$};
+\node[below] at (O) {$O$};
+\node[below right] at (P) {$P$};
+\end{tikzpicture}}
+
+% MMS1 例6：侧面 BCC1B1（边长 2），B(0,0)，C(2,0)，C1(2,2)，B1(0,2)；
+% 过 M'(0,1.2) 且平行于 B1C 的直线交 BC 于 (1.2,0)，与 CC1 无公共点。
+\newcommand{\FigSquareMN}{%
+\begin{tikzpicture}[scale=.8]
+\coordinate (B) at (0,0);
+\coordinate (C) at (2,0);
+\coordinate (C1) at (2,2);
+\coordinate (B1) at (0,2);
+\coordinate (Mp) at (0,1.2);
+\coordinate (K) at (1,1);
+\draw[mms/line] (B)--(C)--(C1)--(B1)--cycle;
+\draw[mms/line] (B)--(C1);
+\draw[mms/curve2] (B1)--(C);
+\draw[mms/aux] (Mp)--(1.2,0);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.6mm] {right angle=C--K--C1};
+\node[mms/point] at (Mp) {};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[above right] at (C1) {$C_1$};
+\node[above left] at (B1) {$B_1$};
+\node[left] at (Mp) {$M'$};
+\end{tikzpicture}}
+
+% MMS1 例7：底面俯视图，A(0,0)，D(2,0)，B(0,-0.75)，C(2,-0.75)（取 a=0.75）；
+% 以 AD 为直径的圆：圆心 (1,0)，半径 1，与 BC 交于 x=1±√(1-0.5625)：Q1(0.3386,-0.75)，Q2(1.6614,-0.75)。
+\newcommand{\FigRectCircle}{%
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,0);
+\coordinate (D) at (2,0);
+\coordinate (B) at (0,-0.75);
+\coordinate (C) at (2,-0.75);
+\coordinate (Q1) at (0.3386,-0.75);
+\coordinate (Q2) at (1.6614,-0.75);
+\draw[mms/line] (A)--(B)--(C)--(D)--cycle;
+\draw[mms/aux] (2,0) arc[start angle=0,end angle=-180,radius=1];
+\draw[mms/curve2] (A)--(Q1)--(D);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=A--Q1--D};
+\node[mms/point] at (Q1) {};
+\node[mms/point] at (Q2) {};
+\node[above left] at (A) {$A$};
+\node[above right] at (D) {$D$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below] at (Q1) {$Q_1$};
+\node[below] at (Q2) {$Q_2$};
+\end{tikzpicture}}
+
+% MMS1 例8 解法二：侧面 BCC1B1（边长 2），B(0,0)，C(2,0)，C1(2,2)，B1(0,2)，F(2,1)，G(1,0)；
+% B1G：(s,2-2s)，BF：(2t,t)，交点 K(0.8,0.4)，KG·KF=(0.2,-0.4)·(1.2,0.6)=0。
+\newcommand{\FigSquareBF}{%
+\begin{tikzpicture}[scale=.8]
+\coordinate (B) at (0,0);
+\coordinate (C) at (2,0);
+\coordinate (C1) at (2,2);
+\coordinate (B1) at (0,2);
+\coordinate (F) at (2,1);
+\coordinate (G) at (1,0);
+\coordinate (K) at (0.8,0.4);
+\draw[mms/line] (B)--(C)--(C1)--(B1)--cycle;
+\draw[mms/line] (B)--(F);
+\draw[mms/curve2] (B1)--(G);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=G--K--F};
+\node[mms/point] at (F) {};
+\node[mms/point] at (G) {};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[above right] at (C1) {$C_1$};
+\node[above left] at (B1) {$B_1$};
+\node[right] at (F) {$F$};
+\node[below] at (G) {$G$};
+\node[above left] at (K) {$K$};
+\end{tikzpicture}}
+
+% MMS1 例10（1）：矩形 ABCD，A(0,0)，B(2,0)，C(2,1)，D(0,1)；A、C 在 BD 上的垂足
+% E=B+(4/5)(-2,1)=(0.4,0.8)，F=B+(1/5)(-2,1)=(1.6,0.2)，BE=4/√5，BF=1/√5。
+\newcommand{\FigFoldFeet}{%
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (2,1);
+\coordinate (D) at (0,1);
+\coordinate (E) at (0.4,0.8);
+\coordinate (F) at (1.6,0.2);
+\draw[mms/line] (A)--(B)--(C)--(D)--cycle;
+\draw[mms/line] (B)--(D);
+\draw[mms/curve2] (A)--(E) (C)--(F);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=A--E--B};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=C--F--D};
+\node[mms/point] at (E) {};
+\node[mms/point] at (F) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node[below] at (F) {$F$};
+\end{tikzpicture}}
+
+% MMS1 例11：棱长 2 的正方体（坐标同 \FigCube）。左图：AC⊥平面 BB1D1D，E 取 BD1 上 0.4 处，F 取 BD 上 0.6 处；
+% 右图：平面 ACD1 与平面 A1BC1，E 取 AC 上 0.4 处，F 取 CD1 上 0.5 处。底面、面 ADD1A1、面 CDD1C1 被遮挡。
+\newcommand{\FigCubeACperp}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.6]
+\coordinate (A) at (2,0,0);
+\coordinate (B) at (2,2,0);
+\coordinate (C) at (0,2,0);
+\coordinate (D) at (0,0,0);
+\coordinate (A1) at (2,0,2);
+\coordinate (B1) at (2,2,2);
+\coordinate (C1) at (0,2,2);
+\coordinate (D1) at (0,0,2);
+\coordinate (E) at (1.2,1.2,0.8);
+\coordinate (F) at (0.8,0.8,0);
+\fill[mms/face] (B)--(B1)--(D1)--(D)--cycle;
+\draw[mms/hidden] (C)--(D) (A)--(D) (D)--(D1) (B)--(D) (B)--(D1) (E)--(F);
+\draw[mms/aux] (A)--(C);
+\draw[mms/line] (A)--(B) (B)--(C) (A1)--(B1) (B1)--(C1) (C1)--(D1) (A1)--(D1) (B)--(B1) (A)--(A1) (C)--(C1) (B1)--(D1);
+\node[mms/point] at (E) {};
+\node[mms/point] at (F) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[left] at (A1) {$A_1$};
+\node[right] at (B1) {$B_1$};
+\node[right] at (C1) {$C_1$};
+\node[above] at (D1) {$D_1$};
+\node[above] at (E) {$E$};
+\node[below] at (F) {$F$};
+\end{tikzpicture}}
+\newcommand{\FigCubeParPlanes}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.6]
+\coordinate (A) at (2,0,0);
+\coordinate (B) at (2,2,0);
+\coordinate (C) at (0,2,0);
+\coordinate (D) at (0,0,0);
+\coordinate (A1) at (2,0,2);
+\coordinate (B1) at (2,2,2);
+\coordinate (C1) at (0,2,2);
+\coordinate (D1) at (0,0,2);
+\coordinate (E) at (1.2,0.8,0);
+\coordinate (F) at (0,1,1);
+\fill[mms/face] (A)--(C)--(D1)--cycle;
+\fill[mms/face] (A1)--(B)--(C1)--cycle;
+\draw[mms/hidden] (C)--(D) (A)--(D) (D)--(D1) (A)--(C) (C)--(D1) (A)--(D1) (E)--(F);
+\draw[mms/line] (A)--(B) (B)--(C) (A1)--(B1) (B1)--(C1) (C1)--(D1) (A1)--(D1) (B)--(B1) (A)--(A1) (C)--(C1);
+\draw[mms/curve2] (A1)--(B) (B)--(C1) (C1)--(A1);
+\node[mms/point] at (E) {};
+\node[mms/point] at (F) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[left] at (A1) {$A_1$};
+\node[right] at (B1) {$B_1$};
+\node[right] at (C1) {$C_1$};
+\node[above] at (D1) {$D_1$};
+\node[below] at (E) {$E$};
+\node[left] at (F) {$F$};
+\end{tikzpicture}}
+
+% MMS1 例12 解法二：底面 Rt△ABC，B(0,0)，C(2,0)，A(0,√2)；O(1,0)，F(1,√2/2)；
+% AO：(s,√2-√2s)，BF：(t,√2t/2)，交点 G(2/3,√2/3)=(0.6667,0.4714)，GA·GF=0。
+\newcommand{\FigYiBase}{%
+\begin{tikzpicture}[scale=1.1]
+\coordinate (B) at (0,0);
+\coordinate (C) at (2,0);
+\coordinate (A) at (0,1.414);
+\coordinate (O) at (1,0);
+\coordinate (F) at (1,0.707);
+\coordinate (G) at (0.6667,0.4714);
+\draw[mms/line] (A)--(B)--(C)--cycle;
+\draw[mms/line] (A)--(O);
+\draw[mms/curve2] (B)--(F);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=C--B--A};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=A--G--F};
+\node[mms/point] at (O) {};
+\node[mms/point] at (F) {};
+\node[above left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below] at (O) {$O$};
+\node[above right] at (F) {$F$};
+\node[left] at (G) {$G$};
+\end{tikzpicture}}
+
+% MMS2 例1 解法二：坐标同 \FigSongjiang（AB=1）；以 F(0.866,1.5,0) 为原点，x 轴沿 FA，y 轴沿 FD，z 轴平行于 AB；
+% x 轴画至 F+1.25(A-F)=(-0.2165,-0.375,0)，y 轴画至 F+1.6(D-F)=(-0.5196,2.3,0)，z 轴画至 (0.866,1.5,1.7)。
+\newcommand{\FigSongjiangAxes}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.78]
+\coordinate (A) at (0,0,0);
+\coordinate (D) at (0,2,0);
+\coordinate (C) at (1.732,1,0);
+\coordinate (B) at (0,0,1);
+\coordinate (E) at (0,2,2);
+\coordinate (F) at (0.866,1.5,0);
+\draw[mms/hidden] (A)--(D) (F)--(A);
+\draw[mms/line] (A)--(B) (B)--(E) (D)--(E) (A)--(C) (B)--(C) (C)--(E) (C)--(D);
+\draw[mms/vector] (A)--(-0.2165,-0.375,0) node[left] {$x$};
+\draw[mms/vector] (D)--(-0.5196,2.3,0) node[above] {$y$};
+\draw[mms/vector] (F)--(0.866,1.5,1.7) node[above] {$z$};
+\node[mms/point] at (F) {};
+\node[below] at (A) {$A$};
+\node[above left] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node[below right] at (F) {$F$};
+\end{tikzpicture}}
+
+% MMS2 例2：底面四边形 ABCD，A(0,0)，C(2.4,0)，B(0,-1.6)（AB⊥AC），D(1.2,1)（DA=DC）；
+% E 为 BC 中点 (1.2,-0.8)，AC 的中点 M(1.2,0)；DE 为 x=1.2，DE⊥AC，DE∥AB。
+\newcommand{\FigFGBase}{%
+\begin{tikzpicture}[scale=.8]
+\coordinate (A) at (0,0);
+\coordinate (C) at (2.4,0);
+\coordinate (B) at (0,-1.6);
+\coordinate (D) at (1.2,1);
+\coordinate (E) at (1.2,-0.8);
+\coordinate (M) at (1.2,0);
+\draw[mms/line] (A)--(B)--(C)--(D)--cycle;
+\draw[mms/aux] (A)--(C) (A)--(E);
+\draw[mms/curve2] (D)--(E);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.5mm] {right angle=B--A--C};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.5mm] {right angle=C--M--D};
+\node[mms/point] at (E) {};
+\node[left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above] at (D) {$D$};
+\node[below right] at (E) {$E$};
+\end{tikzpicture}}
+
+% MMS2 例4：底面直角梯形，B(0,0)，C(2,0)，A(0,1)，D(1,1)，E(1,0)；EC=AD=1 且同向，AECD 为平行四边形。
+\newcommand{\FigChangningBase}{%
+\begin{tikzpicture}[scale=.9]
+\coordinate (B) at (0,0);
+\coordinate (C) at (2,0);
+\coordinate (A) at (0,1);
+\coordinate (D) at (1,1);
+\coordinate (E) at (1,0);
+\draw[mms/line] (A)--(B)--(C)--(D)--cycle;
+\draw[mms/curve2] (A)--(E);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.5mm] {right angle=C--B--A};
+\node[mms/point] at (E) {};
+\node[above left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[below] at (E) {$E$};
+\end{tikzpicture}}
+
+% MMS2 例7：两个直角梯形的平面图。左：B(0,0)，A(5,0)，D(3,2)，C(0,2)，G(3,0)，AG=DG=2；
+% 右：C(0,0)，D(3,0)，E(1,2)，F(0,2)，H(1,0)，DH=EH=2。
+\newcommand{\FigTwoTrapB}{%
+\begin{tikzpicture}[scale=.4]
+\coordinate (B) at (0,0);
+\coordinate (A) at (5,0);
+\coordinate (D) at (3,2);
+\coordinate (C) at (0,2);
+\coordinate (G) at (3,0);
+\draw[mms/line] (A)--(B)--(C)--(D)--cycle;
+\draw[mms/aux] (D)--(G);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=A--G--D};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=A--B--C};
+\node[below left] at (B) {$B$};
+\node[below right] at (A) {$A$};
+\node[above right] at (D) {$D$};
+\node[above left] at (C) {$C$};
+\node[below] at (G) {$G$};
+\end{tikzpicture}}
+\newcommand{\FigTwoTrapC}{%
+\begin{tikzpicture}[scale=.4]
+\coordinate (C) at (0,0);
+\coordinate (D) at (3,0);
+\coordinate (E) at (1,2);
+\coordinate (F) at (0,2);
+\coordinate (H) at (1,0);
+\draw[mms/line] (C)--(D)--(E)--(F)--cycle;
+\draw[mms/aux] (E)--(H);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=D--H--E};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=D--C--F};
+\node[below left] at (C) {$C$};
+\node[below right] at (D) {$D$};
+\node[above right] at (E) {$E$};
+\node[above left] at (F) {$F$};
+\node[below] at (H) {$H$};
+\end{tikzpicture}}
+
+% MMS2 例8：底面 Rt△ABC，C(0,0)，A(1,0)，B(0,√3)（AB=2，∠ABC=30°）；O(1/2,√3/2)，E(1/4,√3/4)；
+% EA·EO=(3/4,-√3/4)·(1/4,√3/4)=0，OA=OC=AC=1。
+\newcommand{\FigPudongBase}{%
+\begin{tikzpicture}[scale=1.1]
+\coordinate (C) at (0,0);
+\coordinate (A) at (1,0);
+\coordinate (B) at (0,1.732);
+\coordinate (O) at (0.5,0.866);
+\coordinate (E) at (0.25,0.433);
+\draw[mms/line] (A)--(B)--(C)--cycle;
+\draw[mms/line] (O)--(C);
+\draw[mms/curve2] (A)--(E);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=A--C--B};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=A--E--O};
+\node[mms/point] at (O) {};
+\node[mms/point] at (E) {};
+\node[below right] at (A) {$A$};
+\node[above] at (B) {$B$};
+\node[below left] at (C) {$C$};
+\node[right] at (O) {$O$};
+\node[left] at (E) {$E$};
+\end{tikzpicture}}
+
+% MMS2 例10：底面 Rt△ABC，A(0,0)，B(6,0)，C(4,2√2)（AD=4，CD=√(AD·DB)=2√2）；D(4,0)；
+% E=C+(2/3)(B-C)=(16/3,2√2/3)≈(5.333,0.943)，DE∥AC。
+\newcommand{\FigQingpuBase}{%
+\begin{tikzpicture}[scale=.42]
+\coordinate (A) at (0,0);
+\coordinate (B) at (6,0);
+\coordinate (C) at (4,2.828);
+\coordinate (D) at (4,0);
+\coordinate (E) at (5.333,0.943);
+\draw[mms/line] (A)--(B)--(C)--cycle;
+\draw[mms/aux] (C)--(D);
+\draw[mms/curve2] (D)--(E);
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=A--D--C};
+\pic[draw=mmsAccent,line width=.6pt,angle radius=1.4mm] {right angle=A--C--B};
+\node[mms/point] at (D) {};
+\node[mms/point] at (E) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[right] at (E) {$E$};
+\end{tikzpicture}}
+
+% MMS2 例11：坐标同 \FigChangningPrism；以 O 为原点，x 轴沿 OC 画至 O+1.5(C-O)=(-0.3535,1.7675,0)，
+% y 轴沿 OD 画至 O+1.5(D-O)=(-0.3535,-0.3535,0)，z 轴沿 OA1 画至 (0.707,0.707,1.6)。
+\newcommand{\FigChangningAxes}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.85]
+\coordinate (A) at (1.414,0,0);
+\coordinate (B) at (1.414,1.414,0);
+\coordinate (C) at (0,1.414,0);
+\coordinate (D) at (0,0,0);
+\coordinate (O) at (0.707,0.707,0);
+\coordinate (A1) at (0.707,0.707,1);
+\coordinate (B1) at (0.707,2.121,1);
+\coordinate (C1) at (-0.707,2.121,1);
+\coordinate (D1) at (-0.707,0.707,1);
+\draw[mms/hidden] (C)--(D) (A)--(D) (D)--(D1) (A)--(C) (B)--(D) (A1)--(C) (A1)--(O);
+\draw[mms/line] (A)--(B) (B)--(C) (A1)--(B1) (B1)--(C1) (C1)--(D1) (A1)--(D1) (B)--(B1) (A)--(A1) (C)--(C1);
+\draw[mms/vector] (C)--(-0.3535,1.7675,0) node[right] {$x$};
+\draw[mms/vector] (D)--(-0.3535,-0.3535,0) node[left] {$y$};
+\draw[mms/vector] (A1)--(0.707,0.707,1.6) node[above] {$z$};
+\node[mms/point] at (O) {};
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above left] at (A1) {$A_1$};
+\node[right] at (B1) {$B_1$};
+\node[right] at (C1) {$C_1$};
+\node[above] at (D1) {$D_1$};
+\node[below] at (O) {$O$};
+\end{tikzpicture}}
+
+% MMS2 例12 解法二：坐标同 \FigPudongTrap；E、F 为 PD、PA 的中点：E(0,1,1.414)，F(0,-1,1.414)；
+% FE=(0,2,0)=BC，BCEF 为平行四边形；EF 在被遮挡的面 PAD 内，BF、CE 在棱锥内部。
+\newcommand{\FigPudongTrapF}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.46]
+\coordinate (A) at (0,-2,0);
+\coordinate (D) at (0,2,0);
+\coordinate (B) at (2.828,-1,0);
+\coordinate (C) at (2.828,1,0);
+\coordinate (P) at (0,0,2.828);
+\coordinate (E) at (0,1,1.414);
+\coordinate (F) at (0,-1,1.414);
+\fill[mms/face] (B)--(C)--(E)--(F)--cycle;
+\draw[mms/hidden] (A)--(D) (E)--(C) (E)--(F) (B)--(F);
+\draw[mms/line] (A)--(B) (B)--(C) (C)--(D) (A)--(P) (B)--(P) (C)--(P) (D)--(P);
+\node[mms/point] at (E) {};
+\node[mms/point] at (F) {};
+\node[left] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[right] at (E) {$E$};
+\node[left] at (F) {$F$};
+\end{tikzpicture}}

@@ -1,0 +1,177 @@
+% 第四课图形（MMS1）。坐标由所注方程算出，横纵单位一致（斜二测立体图除外）。
+% 命令名加前缀 A，以免与 MMS2 的图形冲突。
+
+% 例2（教师版解析）：斜二测，x={(-0.55cm,-0.42cm)}，y={(1.3cm,0cm)}，z={(0cm,1.3cm)}。
+% 浅色平行四边形为平面 xOz 中 |x|≤1.6、|z|≤1.4 的部分；(±1,0,0)、(0,0,±1) 在其内，(0,-1,0) 不在其内；
+% x 轴负半轴只画到 x=-1.15，以免与标注重叠。
+\newcommand{\FigAPlaneXOZ}{%
+\begin{tikzpicture}[x={(-0.55cm,-0.42cm)},y={(1.3cm,0cm)},z={(0cm,1.3cm)}]
+\fill[mmsSoft] (1.6,0,-1.4)--(1.6,0,1.4)--(-1.6,0,1.4)--(-1.6,0,-1.4)--cycle;
+\draw[mms/axis] (-1.15,0,0)--(2.2,0,0) node[below left] {$x$};
+\draw[mms/axis] (0,-1.7,0)--(0,1.6,0) node[right] {$y$};
+\draw[mms/axis] (0,0,-1.7)--(0,0,1.8) node[above] {$z$};
+\node[mms/point] at (1,0,0) {}; \node[left,yshift=2pt] at (1,0,0) {$\left(1,0,0\right)$};
+\node[mms/point] at (-1,0,0) {}; \node[above right] at (-1,0,0) {$\left(-1,0,0\right)$};
+\node[mms/point] at (0,0,1) {}; \node[right] at (0,0,1) {$\left(0,0,1\right)$};
+\node[mms/point] at (0,0,-1) {}; \node[right] at (0,0,-1) {$\left(0,0,-1\right)$};
+\node[mms/point,fill=mmsAccent,draw=mmsAccent] at (0,-1,0) {}; \node[above] at (0,-1,0) {$\left(0,-1,0\right)$};
+\node[below right] at (0,0,0) {$O$};
+\end{tikzpicture}}
+
+% 例4（教师版解析）：k=0 为原点；k≠0 时圆心 (k,k^2)、半径 2√|k|：
+% |k|=1,2,3,4,5 的半径为 2、2.828、3.464、4、4.472；圆 ±4 的最高点 y=20，圆 ±5 的最低点 y=25-2√5≈20.528。
+% 直线 y=81/4=20.25 从两组圆之间穿过；画到 x∈[-10,10]。
+\newcommand{\FigACircleGaps}{%
+\begin{tikzpicture}[x=.15cm,y=.15cm]
+\draw[mms/axis] (-10.5,0)--(10.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-2)--(0,31) node[above] {$y$};
+\foreach \k/\r in {1/2,2/2.8284,3/3.4641,4/4,5/4.4721} {
+  \draw[mms/curve] (\k,\k*\k) circle[radius=\r];
+  \draw[mms/curve] (-\k,\k*\k) circle[radius=\r];
+}
+\draw[mms/aux] (-10.3,20.25)--(10.3,20.25) node[right] {$y=\frac{81}4$};
+\node[mms/point] at (0,0) {}; \node[below left] at (0,0) {$O$};
+\node[right] at (9.6,25) {$k=5$};
+\node[right] at (8.2,16) {$k=4$};
+\end{tikzpicture}}
+
+% 例5（教师版解析）左图：C 项反例 f(x)=-x^2，g(x)=x^2（x∈R），画出 x∈[-1.8,1.8]；
+% 浅色区域为 A_f（y≥-x^2，含 A_g），向下无界。
+\newcommand{\FigALowestUnion}{%
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\fill[mmsSoft] plot[domain=-1.8:1.8,samples=60] (\x,{-\x*\x})--(1.8,3.5)--(-1.8,3.5)--cycle;
+\draw[mms/axis] (-2.4,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-3.6)--(0,3.9) node[above] {$y$};
+\draw[mms/curve,domain=-1.8:1.8,samples=60] plot (\x,{-\x*\x});
+\draw[mms/curve2,domain=-1.8:1.8,samples=60] plot (\x,{\x*\x});
+\node[right] at (1.8,-3.24) {$y=-x^2$};
+\node[right] at (1.8,3.24) {$y=x^2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例5（教师版解析）右图：B 项反例 f(x)=x（0<x≤3），g(x)=x（2≤x≤3）；
+% 浅色区域为 A_f∩A_g=A_g={(x,y)|2≤x≤3,y≥x}，最低点 (2,2)；(0,0) 不在 f 的图像上。
+\newcommand{\FigALowestCap}{%
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\fill[mmsSoft] (2,2)--(3,3)--(3,4.3)--(2,4.3)--cycle;
+\draw[mms/axis] (-.4,0)--(4,0) node[right] {$x$};
+\draw[mms/axis] (0,-.4)--(0,4.7) node[above] {$y$};
+\draw[mms/curve2] (0,0)--(3,3);
+\draw[mms/curve] (2,2)--(3,3) node[right] {$y=x$};
+\draw[mms/guide] (2,0)--(2,2); \draw[mms/guide] (3,0)--(3,3);
+\node[mms/open point] at (0,0) {};
+\node[mms/point] at (2,2) {}; \node[left] at (2,2) {$\left(2,2\right)$};
+\node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例6（教师版解析）：单位圆，半径 1.5cm。外圈实线弧为 D：u∈[7π/5,19π/10]=[252°,342°]，
+% 端点 (cos252°,sin252°)≈(-0.309,-0.951)、(cos342°,sin342°)≈(0.951,-0.309)；
+% 内圈（半径 0.82）虚线弧为 C：u∈[6π/5,17π/10]=[216°,306°]，端点纵坐标 -0.588、-0.809，都低于 -1/2；
+% 直线 y=-1/2 与单位圆交于 210°、330°：(∓0.866,-0.5)；u=3π/2 处 sin u=-1。
+\newcommand{\FigASinArc}{%
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+\draw[mms/axis] (-1.35,0)--(1.45,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.3) node[above] {$y$};
+\draw[mms/guide] (0,0) circle[radius=1];
+\draw[mms/curve,line width=1.4pt] (252:1) arc[start angle=252,end angle=342,radius=1];
+\draw[mms/curve2] (216:.82) arc[start angle=216,end angle=306,radius=.82];
+\draw[mms/aux] (1.3,-.5)--(-1.3,-.5) node[left] {$y=-\frac12$};
+\node[mms/point] at (252:1) {}; \node[below left] at (252:1) {$\frac{7\pi}5$};
+\node[mms/point] at (342:1) {}; \node[right] at (342:1) {$\frac{19\pi}{10}$};
+\node[mms/point] at (270:1) {};
+\node[mms/point] at (-.866,-.5) {}; \node[mms/point] at (.866,-.5) {};
+\node[above right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例8 题图：7×5 个单位正方形，左下顶点为原点，单位长 0.5cm。
+% P1(0,4)、P2(3,2)、P3(4,2)、P4(6,5)；“▲”点 A1(0,3)、A2(4,4)、A3(1,0)、A4(7,1)，重心 G(3,2)=P2。
+% 教师版辅助线：过 P1、G 的直线 y=4-2x/3，画在 x∈[-0.3,6.3]（y 从 4.2 到 -0.2）。
+\newcommand{\FigAGridCentroid}{%
+\begin{tikzpicture}[x=.5cm,y=.5cm]
+\draw[mms/line,line width=.5pt,step=.5cm] (0,0) grid (7,5);
+\foreach \p in {(0,3),(4,4),(1,0),(7,1)}
+  \fill[mmsInk] \p ++(90:.26) -- ++(-120:.45) -- ++(0:.45) -- cycle;
+\foreach \p in {(0,4),(3,2),(4,2),(6,5)} \node[mms/point] at \p {};
+\node[left] at (0,4) {$P_1$};
+\node[below left] at (3,2) {$P_2$};
+\node[below right] at (4,2) {$P_3$};
+\node[above] at (6,5) {$P_4$};
+\aux{%
+\draw[mms/aux] (-.3,4.2)--(6.3,-.2);
+\node[above right] at (3,2) {$G$};
+}%
+\end{tikzpicture}}
+
+% 例7（教师版解析）：a=√2，A(1+√2,0)≈(2.414,0)。左支 y=2/(x-1)-√2（1.38≤x≤2.414），
+% 右支 y=√2-2/(x-1)（2.414≤x≤7.2）；渐近线 x=1，y=√2≈1.414。
+% P(4,√2-2/3)≈(4,0.748)，Q=A+(-0.748,1.586)≈(1.667,1.586)，且 2/(1.667-1)-√2=1.586，Q 在左支上。
+% 直角符号的三个顶点由 AP、AQ 方向的单位向量乘 0.25 得到。
+\newcommand{\FigARotateGraph}{%
+\begin{tikzpicture}[x=.9cm,y=.9cm]
+\draw[mms/axis] (-.3,0)--(7.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,4.6) node[above] {$y$};
+\draw[mms/aux] (1,-.2)--(1,4.4) node[above] {$x=1$};
+\draw[mms/aux] (0,1.4142)--(7.3,1.4142) node[right] {$y=\sqrt2$};
+\draw[mms/curve,domain=1.38:2.4142,samples=80] plot (\x,{2/(\x-1)-1.4142});
+\draw[mms/curve,domain=2.4142:7.2,samples=80] plot (\x,{1.4142-2/(\x-1)});
+\draw[mms/line] (2.4142,0)--(4,.7475); \draw[mms/line] (2.4142,0)--(1.6667,1.5858);
+\draw[mmsMuted,line width=.4pt] (2.6403,.1066)--(2.5337,.3327)--(2.3076,.2261);
+\node[mms/point] at (2.4142,0) {}; \node[below] at (2.4142,0) {$A$};
+\node[mms/point] at (4,.7475) {}; \node[below right] at (4,.7475) {$P$};
+\node[mms/point] at (1.6667,1.5858) {}; \node[right] at (1.6667,1.5858) {$Q$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例9 题图：Γ：x^2-y^2=1，右支 (√(1+y^2),y)，左支 (-√(1+y^2),y)，y∈[-2.5,2.5]；
+% Ω 为右支上 y≥-1 与左支上 y≤-1 的部分（实线），其余部分为细线；端点 (±√2,-1) 属于 Ω。
+% 教师版辅助线：t=0 时 l 为 x=√2，P(√2,1)，Q(√2,-1)；t=2√2 时 m 为 y=(x-√2)/(2√2)，
+% 过 M(-√2,-1) 与 N(5√2/7,-1/7)≈(1.010,-0.143)（N 只画点，不加标注），在 x=-2.4、2.6 处 y≈-1.349、0.419。
+\newcommand{\FigAOmega}{%
+\begin{tikzpicture}[x=.7cm,y=.7cm]
+\draw[mms/axis] (-3.1,0)--(3.3,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.8)--(0,2.9) node[above] {$y$};
+\draw[mms/guide,domain=-2.5:-1,samples=40,variable=\t] plot ({sqrt(1+\t*\t)},\t);
+\draw[mms/guide,domain=-1:2.5,samples=60,variable=\t] plot ({-sqrt(1+\t*\t)},\t);
+\draw[mms/curve,domain=-1:2.5,samples=60,variable=\t] plot ({sqrt(1+\t*\t)},\t);
+\draw[mms/curve,domain=-2.5:-1,samples=40,variable=\t] plot ({-sqrt(1+\t*\t)},\t);
+\node[mms/point] at (1.4142,-1) {}; \node[mms/point] at (-1.4142,-1) {};
+\aux{%
+\draw[mms/aux] (1.4142,-1.6)--(1.4142,1.6);
+\draw[mms/aux] (-2.4,-1.3485)--(2.6,.4192);
+\node[mms/point] at (1.4142,1) {}; \node[above left] at (1.4142,1) {$P$};
+\node[below left] at (1.4142,-1) {$Q$};
+\node[below right] at (-1.4142,-1) {$M$};
+\node[mms/point] at (1.0102,-.1429) {};
+}%
+\node[mms/point] at (1.4142,0) {}; \node[below right] at (1.4142,0) {$F_2$};
+\node[below left] at (0,0) {$O$};
+\node[right] at (2.6926,2.5) {$\Omega$};
+\end{tikzpicture}}
+
+% 例10（2）（教师版解析）左图：k=-1，y=e^x-1（x∈[-2.5,1.2]，y(1.2)≈2.320，y(-2.5)≈-0.918）
+% 与 y=x 仅在 O 处相切（e^x≥x+1）。
+\newcommand{\FigAExpTangent}{%
+\begin{tikzpicture}[x=.7cm,y=.7cm]
+\draw[mms/axis] (-2.8,0)--(2.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.6)--(0,2.7) node[above] {$y$};
+\draw[mms/aux] (-2.5,-2.5)--(2.3,2.3) node[right] {$y=x$};
+\draw[mms/curve,domain=-2.5:1.2,samples=80] plot (\x,{exp(\x)-1});
+\node[left] at (-2.5,-.92) {$y=\mathrm e^x-1$};
+\node[mms/point] at (0,0) {}; \node[below right] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例10（2）（教师版解析）右图：k=-2，y=e^x-2（x∈[-2.5,1.45]，y(1.45)≈2.263）
+% 与 y=x 交于 x_1≈-1.8414、x_2≈1.1462（e^x-2=x 的两根），在 (x_1,x_2) 上位于 y=x 下方；y(-2.5)≈-1.918。
+\newcommand{\FigAExpCross}{%
+\begin{tikzpicture}[x=.7cm,y=.7cm]
+\draw[mms/axis] (-2.8,0)--(2.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.6)--(0,2.7) node[above] {$y$};
+\draw[mms/aux] (-2.5,-2.5)--(2.3,2.3) node[right] {$y=x$};
+\draw[mms/curve,domain=-2.5:1.45,samples=80] plot (\x,{exp(\x)-2});
+\node[mms/point] at (-1.8414,-1.8414) {}; \node[mms/point] at (1.1462,1.1462) {};
+\draw[mms/guide] (-1.8414,-1.8414)--(-1.8414,0); \draw[mms/guide] (1.1462,1.1462)--(1.1462,0);
+\node[above] at (-1.8414,0) {$x_1$}; \node[below] at (1.1462,0) {$x_2$};
+\node[left] at (-2.5,-1.918) {$y=\mathrm e^x-2$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}

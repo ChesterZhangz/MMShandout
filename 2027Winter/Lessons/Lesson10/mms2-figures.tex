@@ -1,0 +1,160 @@
+% 第十课图形（MMS2）。坐标由所注方程算出，横纵单位一致（斜二测立体图除外）。
+% 命令名加前缀 B，以免与 MMS1 的图形冲突。
+
+% 例1（教师版解析）：浅色区域为 1<y<x（画出 x≤4.4，y≤3 的部分）。
+% A 项 x>y^2 在曲线 y=√x 上方不成立；B 项 xy>x+y 即 (x-1)(y-1)>1，在曲线 Γ：y=1+1/(x-1) 下方不成立，
+% D 项在 Γ 上方不成立；Γ 与 y=x 交于 (2,2)。反例点 P_1(3,2)（否定 A、D）、P_2(2,1.2)（否定 B，√2≈1.414>1.2）。
+\newcommand{\FigBSpringRegion}{%
+\begin{tikzpicture}[x=.72cm,y=.72cm]
+\fill[mmsSoft] (1,1)--(3,3)--(4.4,3)--(4.4,1)--cycle;
+\draw[mms/axis] (-.3,0)--(4.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,3.4) node[above] {$y$};
+\draw[mms/aux] (0,0)--(3.3,3.3) node[above] {$y=x$};
+\draw[mms/aux] (0,1)--(4.4,1);
+\draw[mms/curve,domain=1:4.4,samples=60] plot (\x,{sqrt(\x)}) node[right] {$y=\sqrt x$};
+\draw[mms/curve2,domain=1.5:4.4,samples=60] plot (\x,{1+1/(\x-1)});
+\node[left] at (1.5,3) {$\Gamma$};
+\node[mms/point] at (3,2) {}; \node[above] at (3,2) {$P_1$};
+\node[mms/point] at (2,1.2) {}; \node[right] at (2,1.2) {$P_2$};
+\node[left] at (0,1) {$1$}; \node[below] at (1,0) {$1$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例2 题图：斜二测，x={(-0.42cm,-0.32cm)}，y={(1cm,0cm)}，z={(0cm,1cm)}，scale=1.45。棱长取 1：
+% A(0,0,0)，B(1,0,0)，C(1,1,0)，D(0,1,0)，A_1(0,0,1)，B_1(1,0,1)，C_1(1,1,1)，D_1(0,1,1)。
+% 视线方向 (1,0.42,0.32)：平面 x=1、y=1、z=1 上的三个面可见，以 A 为端点的三条棱 AB、AD、AA_1 被遮挡（虚线），
+% 体对角线 AC_1 在正方体内部（虚线）；坐标轴在正方体外的部分为实线。
+\newcommand{\FigBCubeEdges}{%
+\draw[mms/hidden] (0,0,0)--(1,0,0); \draw[mms/hidden] (0,0,0)--(0,1,0); \draw[mms/hidden] (0,0,0)--(0,0,1);
+\draw[mms/axis] (1,0,0)--(1.75,0,0) node[below left] {$x$};
+\draw[mms/axis] (0,1,0)--(0,1.65,0) node[right] {$y$};
+\draw[mms/axis] (0,0,1)--(0,0,1.7) node[above] {$z$};
+\draw[mms/line] (1,0,0)--(1,1,0)--(0,1,0)--(0,1,1)--(0,0,1)--(1,0,1)--cycle;
+\draw[mms/line] (1,1,0)--(1,1,1)--(0,1,1); \draw[mms/line] (1,1,1)--(1,0,1);
+\draw[mms/hidden] (0,0,0)--(1,1,1);
+\node[below right] at (0,0,0) {$A$}; \node[left] at (1,0,0) {$B$};
+\node[below] at (1,1,0) {$C$}; \node[below right] at (0,1,0) {$D$};
+\node[above right] at (0,0,1) {$A_1$}; \node[left] at (1,0,1) {$B_1$};
+\node[above left,inner sep=1.5pt] at (1,1,1) {$C_1$}; \node[above right] at (0,1,1) {$D_1$};
+}
+\newcommand{\FigBCube}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.45]
+\FigBCubeEdges
+\end{tikzpicture}}
+
+% 例2（教师版解析）：点 C 绕 AC_1 旋转一周的轨迹是平面 x+y+z=2 与球面 x^2+y^2+z^2=2 的交线，
+% 圆心 M(2/3,2/3,2/3)，半径 √6/3；参数方程
+%   (x,y,z)=(2/3+cos t/3-sin t/√3, 2/3+cos t/3+sin t/√3, 2/3-2cos t/3)，
+% t=0、120°、240° 依次为 C(1,1,0)、D_1(0,1,1)、B_1(1,0,1)。圆上各点都在正方体外（三个顶点除外），
+% 沿视线方向 (1,0.42,0.32) 逐点检验均不被正方体遮挡，故整条轨迹画实线。△CB_1D_1 为截面，三边在可见面上。
+\newcommand{\FigBCubeOrbit}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.5]
+\FigBCubeEdges
+\draw[mms/curve2] (1,1,0)--(1,0,1)--(0,1,1)--cycle;
+\draw[mms/curve,domain=0:360,samples=120,variable=\t] plot
+  ({2/3+cos(\t)/3-sin(\t)/sqrt(3)},{2/3+cos(\t)/3+sin(\t)/sqrt(3)},{2/3-2*cos(\t)/3});
+\node[mms/point] at (2/3,2/3,2/3) {}; \node[right] at (2/3,2/3,2/3) {$M$};
+\foreach \p in {(1,1,0),(1,0,1),(0,1,1)} \node[mms/point] at \p {};
+\end{tikzpicture}}
+
+% 例5 题图：y=-x+sin(πx)，x∈[-1.15,1.15]。零点 0、±0.7365；极大值点 x=arccos(1/π)/π≈0.3969，
+% 极大值≈0.5511；f(±1)=∓1，f(1.15)≈-1.604。
+\newcommand{\FigBTianjinGraph}{%
+\begin{tikzpicture}[x=1.15cm,y=1.15cm]
+\draw[mms/axis] (-1.45,0)--(1.55,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.75)--(0,1.85) node[above] {$y$};
+\draw[mms/curve,domain=-1.15:1.15,samples=120] plot (\x,{-\x+sin(pi*\x r)});
+\draw[mmsMuted,line width=.4pt] (1,.06)--(1,-.06); \node[above] at (1,0) {$1$};
+\draw[mmsMuted,line width=.4pt] (-1,.06)--(-1,-.06); \node[below] at (-1,0) {$-1$};
+\draw[mmsMuted,line width=.4pt] (.06,1)--(-.06,1); \node[left] at (0,1) {$1$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例7（教师版解析）：y=|sin 2x|（主色）与 y=cos x（辅色），x∈[0,2π]。
+% 解集为 (π/6,11π/6) 去掉 π/2、3π/2；π/6≈0.524，11π/6≈5.760，π/2≈1.571，3π/2≈4.712。
+% 横轴上粗线为解集，空心点为不属于解集的点；整数 1～5 属于解集，0、6 不属于。
+% 端点标注放在横轴上方曲线以下的空白处：x∈(0.56,0.8) 与 x∈(5.37,5.72) 内两条曲线的纵坐标都大于 0.65。
+\newcommand{\FigBJiadingGraph}{%
+\begin{tikzpicture}[x=.9cm,y=.9cm]
+\draw[mms/axis] (-.3,0)--(6.75,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.2)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=0:6.2832,samples=240] plot (\x,{abs(sin(2*\x r))});
+\draw[mms/curve2,domain=0:6.2832,samples=120] plot (\x,{cos(\x r)});
+\draw[mms/segment] (.5236,0)--(5.7596,0);
+\foreach \x in {.5236,1.5708,4.7124,5.7596} \node[mms/open point] at (\x,0) {};
+\foreach \x in {1,2,3,4,5,6} {\draw[mmsMuted,line width=.4pt] (\x,.06)--(\x,-.06); \node[below] at (\x,-.05) {$\x$};}
+\node[anchor=south west,font=\footnotesize,inner sep=1pt] at (.56,.05) {$\frac\pi6$};
+\node[anchor=south east,font=\footnotesize,inner sep=1pt] at (5.72,.05) {$\frac{11\pi}6$};
+\node[left] at (0,1) {$1$}; \node[left] at (0,-1) {$-1$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例11（教师版解析）左图：m=0，x<1 时 y=x（右端点 (1,1) 空心），x≥1 时 y=x^2（(1,1) 实心）；值域为 R。
+\newcommand{\FigBMinhangZero}{%
+\begin{tikzpicture}[x=.52cm,y=.52cm]
+\draw[mms/axis] (-2.4,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.4)--(0,4.5) node[above] {$y$};
+\draw[mms/curve2] (-2.2,-2.2)--(1,1);
+\draw[mms/curve,domain=1:2.05,samples=40] plot (\x,{\x*\x});
+\node[mms/open point,draw=mmsAccent] at (1,1) {};
+\node[mms/closed point] at (1,1) {};
+\draw[mms/guide] (1,0)--(1,1)--(0,1);
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例11（教师版解析）右图：m=-1/4，x<1 时 y=1.5x-0.75（右端点 (1,0.75) 空心），x≥1 时 y=x^2；
+% 值域为 (-∞,3/4)∪[1,+∞)，y 轴上粗线 [3/4,1) 中的值取不到。
+\newcommand{\FigBMinhangGap}{%
+\begin{tikzpicture}[x=.52cm,y=.52cm]
+\draw[mms/axis] (-2.4,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.4)--(0,4.5) node[above] {$y$};
+\draw[mms/curve2] (-1.1,-2.4)--(1,.75);
+\draw[mms/curve,domain=1:2.05,samples=40] plot (\x,{\x*\x});
+\node[mms/open point,draw=mmsAccent] at (1,.75) {};
+\node[mms/closed point] at (1,1) {};
+\draw[mms/guide] (1,0)--(1,1)--(0,1); \draw[mms/guide] (1,.75)--(0,.75);
+\draw[mmsAccent,line width=2pt] (0,.75)--(0,1);
+\node[below] at (1,0) {$1$}; \node[anchor=south east,inner sep=1pt] at (-.05,1) {$1$}; \node[anchor=north east,inner sep=1pt,font=\footnotesize] at (-.05,.75) {$\frac34$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例13（教师版解析）：双曲线 x^2-y^2/4=1（主色），渐近线 y=±2x（虚线），P(1,1)。
+% 四条直线：x=1（与双曲线只交于顶点 (1,0)）；y=2x-1 与 y=-2x+3（平行于渐近线，分别交于 (5/4,3/2)、(13/12,5/6)）；
+% y=(5/2)x-3/2（切点 T(5/3,8/3)）。画出 -2.3≤x≤2.6，-3≤y≤3.4。
+\newcommand{\FigBHyperbolaLines}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\draw[mms/axis] (-2.4,0)--(2.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-3.1)--(0,3.7) node[above] {$y$};
+\draw[mms/aux] (-1.5,-3)--(1.7,3.4); \draw[mms/aux] (-1.7,3.4)--(1.5,-3);
+\draw[mms/curve,domain=-3:3.4,samples=80,variable=\t] plot ({sqrt(1+\t*\t/4)},\t);
+\draw[mms/curve,domain=-3:3.4,samples=80,variable=\t] plot ({-sqrt(1+\t*\t/4)},\t);
+\draw[mms/curve2] (1,-3)--(1,3.4) node[above] {$x=1$};
+\draw[mms/line] (-1,-3)--(2.2,3.4);
+\draw[mms/line] (.2,2.6)--(2.6,-2.2);
+\draw[mms/line] (.2,-1)--(1.95,3.375);
+\node[mms/point] at (1,1) {}; \node[left] at (1,1.05) {$P$};
+\node[mms/point] at (5/3,8/3) {}; \node[right] at (5/3,8/3) {$T$};
+\node[mms/point] at (1,0) {};
+\node[mms/point] at (1.25,1.5) {}; \node[mms/point] at (13/12,5/6) {};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例15（教师版解析）：a 的数轴。上行 B=∅ 时 -1<a<2（两端空心）；中行 B≠∅ 时 a=-1 或 2≤a≤18/7（实心）；
+% 下行为并集 [-1,18/7]，18/7≈2.571。
+\newcommand{\FigBEmptyUnion}{%
+\begin{tikzpicture}[x=1.1cm,y=.8cm]
+\draw[mms/axis] (-2,0)--(3.4,0) node[right] {$a$};
+\foreach \x/\l in {-1/-1,2/2,2.5714/\frac{18}7} \draw[mmsMuted,line width=.4pt] (\x,.07)--(\x,-.07) node[below,text=mmsInk] {$\l$};
+\draw[mms/segment2] (-1,1.3)--(2,1.3);
+\node[mms/open point,draw=mmsAccent] at (-1,1.3) {}; \node[mms/open point,draw=mmsAccent] at (2,1.3) {};
+\node[left] at (-1.3,1.3) {$B=\varnothing$};
+\node[mms/closed point] at (-1,.7) {};
+\draw[mms/segment] (2,.7)--(2.5714,.7);
+\node[mms/closed point] at (2,.7) {}; \node[mms/closed point] at (2.5714,.7) {};
+\node[left] at (-1.3,.7) {$B\neq\varnothing$};
+\draw[mms/segment] (-1,0)--(2.5714,0);
+\node[mms/closed point] at (-1,0) {}; \node[mms/closed point] at (2.5714,0) {};
+\foreach \x in {-1,2} \draw[mms/guide] (\x,1.45)--(\x,0);
+\draw[mms/guide] (2.5714,.85)--(2.5714,0);
+\end{tikzpicture}}

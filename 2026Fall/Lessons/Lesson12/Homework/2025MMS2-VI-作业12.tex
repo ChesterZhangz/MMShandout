@@ -1,0 +1,234 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第12课《空间思维与解析几何》（MMS2）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-3, class=MMS2, series=课后作业, number=作业 12, title=空间思维与解析几何, short title=空间思维与解析几何}
+\input{figures-hw12}
+\begin{document}
+\maketitle
+
+\section{圆锥曲线的空间来源与立体图形中的动点轨迹}
+
+% 题源ID：HW12-MMS2-P01；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学宝山区一模卷20251210.pdf；题号：T15；原PDF页码：3；
+% 范围：选择题改为填空题，删去四个选项（10√3、10√5、20√3、20√5）与三幅题图，空后补写单位“米”，其余条件与设问不变；原卷无参考答案，答案独立求解（20√5，对应原选项 D）；对应讲义板块：圆锥曲线的空间来源．
+\difficulty{1}
+\begin{exercise}[2025宝山一模·T15]
+双曲线型自然冷却通风塔的外形是由双曲线的一部分绕其虚轴所在的直线旋转一周所形成的曲面．已知它的下口直径为 $20\sqrt{10}$ 米，上口直径为 $20\sqrt2$ 米，最小直径为 $20$ 米，高为 $80$ 米，则此双曲线的焦距为\blank[7em]{$20\sqrt5$} 米．
+\end{exercise}
+\begin{solution}
+在通风塔的一个轴截面内，以最小直径所在圆的圆心为原点、旋转轴（双曲线的虚轴所在直线）为 $y$ 轴建立平面直角坐标系，设双曲线的方程为 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）．
+
+高度为 $y$ 的水平截面是圆，半径为 $\left\lvert x\right\rvert=a\sqrt{1+\dfrac{y^2}{b^2}}$，$y=0$ 时最小，所以 $a=10$．
+
+设上口、下口所在平面分别为 $y=y_1$、$y=y_2$，由 $a^2\left(1+\dfrac{y_1^2}{b^2}\right)=\left(10\sqrt2\right)^2$，得 $\left\lvert y_1\right\rvert=b$．
+
+由 $a^2\left(1+\dfrac{y_2^2}{b^2}\right)=\left(10\sqrt{10}\right)^2$，得 $\left\lvert y_2\right\rvert=3b$．
+
+最小直径所在的截面属于塔身，位于上口与下口之间，所以 $y_1=b$，$y_2=-3b$．
+
+由塔高 $y_1-y_2=4b=80$，得 $b=20$．
+
+\centerfigure{\FigHwxiibA}{通风塔的轴截面与双曲线}
+
+于是 $c=\sqrt{a^2+b^2}=10\sqrt5$．
+
+因此，此双曲线的焦距为 $2c=20\sqrt5$ 米．
+\end{solution}
+
+% 题源ID：HW12-MMS2-P02；类别：原题；
+% 精确路径：素材/2023二模/07-2023虹口二模.pdf；题号：T10；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；原卷答案 48π，与独立求解一致；对应讲义板块：立体图形中的动点轨迹．
+\difficulty{2}
+\begin{exercise}[2023虹口二模·T10]
+已知 $A$、$B$ 是球 $O$ 的球面上两点，$\angle AOB=60^\circ$，$P$ 为该球面上的动点．若三棱锥 $P$-$OAB$ 体积的最大值为 $6$，则球 $O$ 的表面积为\blank[7em]{$48\pi$}．
+\end{exercise}
+\begin{solution}
+设球 $O$ 的半径为 $R$，则 $OA=OB=R$，$S_{\triangle OAB}=\dfrac12R^2\sin60^\circ=\dfrac{\sqrt3}4R^2$．
+
+平面 $OAB$ 经过球心 $O$，设 $P$ 到平面 $OAB$ 的距离为 $h$，由垂线段不长于斜线段，$h\leq\left\lvert PO\right\rvert=R$．
+
+等号在 $OP\perp$ 平面 $OAB$ 时成立，这样的点 $P$ 在球面上存在．
+
+\centerfigure{\FigHwxiibB}{球 $O$ 与三棱锥 $P$-$OAB$}
+
+所以三棱锥 $P$-$OAB$ 体积的最大值为
+$$
+\frac13\cdot\frac{\sqrt3}4R^2\cdot R=\frac{\sqrt3}{12}R^3 .
+$$
+
+由 $\dfrac{\sqrt3}{12}R^3=6$，得 $R^3=24\sqrt3=\left(2\sqrt3\right)^3$，所以 $R=2\sqrt3$．
+
+因此，球 $O$ 的表面积为 $4\pi R^2=48\pi$．
+\end{solution}
+
+\section{方程与曲线}
+
+% 题源ID：HW12-MMS2-P03；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学奉贤区一模卷20251211.pdf；题号：T15；原PDF页码：3；
+% 范围：补写“λ∈R”；选项 B 中“曲线是椭圆”写为“曲线 C 是椭圆”，其余条件、设问与选项不变；原卷无参考答案，答案独立求解；对应讲义板块：方程与曲线．
+\difficulty{1}
+\begin{exercise}[2025奉贤一模·T15]
+曲线 $C$ 的方程为 $Ax^2-By^2=\lambda^2$（$A$、$B$ 不同时为 $0$，$\lambda\in\R$），则下列说法正确的是\choice{$\mathrm C$}
+\begin{choices}(1)
+\task 曲线 $C$ 不可能是直线
+\task 当 $A>0$，$B<0$ 时，曲线 $C$ 是椭圆
+\task 若曲线 $C$ 是双曲线，则双曲线的渐近线与 $\lambda$ 无关
+\task 曲线 $C$ 是抛物线
+\end{choices}
+\end{exercise}
+\begin{solution}
+A：取 $A=1$，$B=0$，$\lambda=0$，方程为 $x^2=0$，即 $x=0$，曲线 $C$ 是直线，A 错误．
+
+B：取 $A=1$，$B=-1$，$\lambda=0$，方程为 $x^2+y^2=0$，曲线 $C$ 只含原点一个点，不是椭圆，B 错误．
+
+C：按 $\lambda$ 是否为 $0$ 与 $A$、$B$ 的符号分类．
+
+当 $\lambda=0$ 时，方程为 $Ax^2=By^2$，表示一个点、一条直线或两条直线．
+
+当 $\lambda\neq0$，且 $A$、$B$ 中有一个为 $0$ 时，方程表示两条平行直线或无轨迹．
+
+当 $\lambda\neq0$ 且 $AB<0$ 时，方程表示椭圆、圆或无轨迹．
+
+所以曲线 $C$ 是双曲线时，$\lambda\neq0$，$AB>0$，方程化为 $\dfrac{x^2}{\lambda^2/A}-\dfrac{y^2}{\lambda^2/B}=1$．
+
+当 $A$、$B>0$ 时，渐近线为 $y=\pm\sqrt{\dfrac AB}\,x$．
+
+当 $A$、$B<0$ 时，方程为 $\dfrac{y^2}{\lambda^2/\left(-B\right)}-\dfrac{x^2}{\lambda^2/\left(-A\right)}=1$，渐近线仍为 $y=\pm\sqrt{\dfrac AB}\,x$．
+
+所以渐近线与 $\lambda$ 无关，C 正确．
+
+D：以 $-x$ 代 $x$、以 $-y$ 代 $y$，方程都不变，曲线 $C$ 关于 $x$ 轴和 $y$ 轴都对称，而抛物线只有一条对称轴，D 错误．
+
+因此，答案为 $\mathrm C$．
+\end{solution}
+
+% 题源ID：HW12-MMS2-P04；类别：规范化整理；
+% 精确路径：素材/2022二模/1437-青浦区高三二模（2022.06）.pdf；题号：T14；原PDF页码：2；
+% 范围：选择题改为填空题，删去四个选项（0、1、2、3），其余条件与设问不变；原卷无参考答案，答案独立求解（2，对应原选项 C）；对应讲义板块：方程与曲线．
+\difficulty{2}
+\begin{exercise}[2022青浦二模·T14]
+定义曲线 $\Gamma:\dfrac{a^2}{x^2}+\dfrac{b^2}{y^2}=1$ 为椭圆 $C:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>b>0$）的“倒曲线”，给出以下三个结论：① 曲线 $\Gamma$ 有对称轴；② 曲线 $\Gamma$ 有对称中心；③ 曲线 $\Gamma$ 与椭圆 $C$ 有公共点．其中正确结论的个数为\blank[7em]{$2$}．
+\end{exercise}
+\begin{solution}
+点 $\left(\sqrt2a,\sqrt2b\right)$ 满足 $\Gamma$ 的方程，所以 $\Gamma$ 上有点（下图取 $a=2$，$b=1$）．
+
+\centerfigure{\FigHwxiibC}{倒曲线 $\Gamma$ 与椭圆 $C$（取 $a=2$，$b=1$）}
+
+①：以 $-x$ 代 $x$，方程不变，$\Gamma$ 关于 $y$ 轴对称，① 正确．
+
+②：同时以 $-x$ 代 $x$、以 $-y$ 代 $y$，方程不变，$\Gamma$ 关于原点对称，② 正确．
+
+③：$\Gamma$ 上的点满足 $x\neq0$，$y\neq0$，由 $\dfrac{a^2}{x^2}=1-\dfrac{b^2}{y^2}<1$，得 $x^2>a^2$．
+
+椭圆 $C$ 上的点满足 $\dfrac{x^2}{a^2}\leq1$，即 $x^2\leq a^2$．
+
+所以 $\Gamma$ 与 $C$ 没有公共点，③ 错误．
+
+因此，正确结论的个数为 $2$．
+\end{solution}
+
+% 题源ID：HW12-MMS2-P05；类别：规范化整理；
+% 精确路径：素材/2025二模/09-2025奉贤二模.pdf；题号：T20；原PDF页码：5；
+% 范围：仅取第（1）（2）问，删去第（3）问与原题图；原PDF中两处“y≥0”的不等号字形缺失，按题图与原卷解答写为“y≥0”“y>0”，补写“b>0”；第（2）问“曲线Γ上找一个点Q，使得|TQ|达到最小”写为“求曲线Γ上使|TQ|取得最小值的点Q的坐标”；原卷答案与独立求解一致；对应讲义板块：方程与曲线．
+\difficulty{2}
+\begin{exercise}[2025奉贤二模·T20（1）（2）]
+曲线 $\Gamma$ 由 $\dfrac{x^2}4+\dfrac{y^2}{b^2}=1$（$y\geq0$）与 $\dfrac{y^2}{b^2}-\dfrac{x^2}4=1$（$y>0$）组合而成，其中 $b>0$．
+  \begin{parts}
+\item 若 $\dfrac{x^2}4+\dfrac{y^2}{b^2}=1$（$y\geq0$）过点 $\left(-1,\dfrac32\right)$，求 $\dfrac{y^2}{b^2}-\dfrac{x^2}4=1$（$y>0$）的渐近线方程；\answerspace{5}
+\item 设 $b=\sqrt2$，$T\left(0,t\right)$，$t\in\left[-\dfrac{\sqrt2}2,3\sqrt2\right]$，求曲线 $\Gamma$ 上使 $\left\lvert TQ\right\rvert$ 取得最小值的点 $Q$ 的坐标．\answerspace{24}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 将 $\left(-1,\dfrac32\right)$ 代入 $\dfrac{x^2}4+\dfrac{y^2}{b^2}=1$，得 $\dfrac14+\dfrac9{4b^2}=1$，所以 $b^2=3$．
+
+双曲线 $\dfrac{y^2}3-\dfrac{x^2}4=1$ 的渐近线方程为 $\dfrac{y^2}3-\dfrac{x^2}4=0$．
+
+因此，所求渐近线方程为 $y=\pm\dfrac{\sqrt3}2x$．
+
+\item $b=\sqrt2$ 时，曲线 $\Gamma$ 由两部分组成：椭圆部分 $x^2=4-2y^2$（$0\leq y\leq\sqrt2$），双曲线部分 $x^2=2y^2-4$（$y\geq\sqrt2$），两部分的公共点为 $\left(0,\sqrt2\right)$．
+
+设 $Q\left(x,y\right)$，分两部分求 $\left\lvert TQ\right\rvert^2$ 的最小值（下图中 $T_1$、$T_2$ 分别对应 $t=2$、$t=-\dfrac{\sqrt2}2$）．
+
+\centerfigure{\FigHwxiibD}{曲线 $\Gamma$ 与两个以 $T_1$、$T_2$ 为圆心的最小距离圆}
+
+在椭圆部分上，由 $x^2=4-2y^2$，得
+$$
+\left\lvert TQ\right\rvert^2=4-2y^2+\left(y-t\right)^2=-y^2-2ty+t^2+4 ,
+$$
+
+它是 $y$ 的开口向下的二次函数，在 $\left[0,\sqrt2\right]$ 上的最小值在端点处取得．
+
+$y=0$ 时值为 $t^2+4$，$y=\sqrt2$ 时值为 $\left(t-\sqrt2\right)^2$，两者之差为
+$$
+\left(t^2+4\right)-\left(t-\sqrt2\right)^2=2+2\sqrt2t\geq0 ,
+$$
+
+等号当且仅当 $t=-\dfrac{\sqrt2}2$ 时成立．
+
+所以椭圆部分上 $\left\lvert TQ\right\rvert^2$ 的最小值为 $\left(t-\sqrt2\right)^2$，在 $Q\left(0,\sqrt2\right)$ 处取得．
+
+当 $t=-\dfrac{\sqrt2}2$ 时，该最小值在 $Q\left(\pm2,0\right)$ 处也取得．
+
+在双曲线部分上，由 $x^2=2y^2-4$，得
+$$
+\left\lvert TQ\right\rvert^2=2y^2-4+\left(y-t\right)^2=3y^2-2ty+t^2-4 ,
+$$
+
+它是 $y$ 的开口向上的二次函数，图像的对称轴为 $y=\dfrac t3$．
+
+由 $t\leq3\sqrt2$，得 $\dfrac t3\leq\sqrt2$，函数在 $\left[\sqrt2,+\infty\right)$ 上严格增，最小值为 $y=\sqrt2$ 时的 $\left(t-\sqrt2\right)^2$，在 $Q\left(0,\sqrt2\right)$ 处取得．
+
+两部分的最小值相等，都为 $\left(t-\sqrt2\right)^2$．
+
+因此，当 $t=-\dfrac{\sqrt2}2$ 时，所求点 $Q$ 为 $\left(0,\sqrt2\right)$、$\left(2,0\right)$ 或 $\left(-2,0\right)$；当 $-\dfrac{\sqrt2}2<t\leq3\sqrt2$ 时，所求点 $Q$ 为 $\left(0,\sqrt2\right)$．
+\end{parts}
+\end{solution}
+
+\section{空间与平面的转化}
+
+% 题源ID：HW12-MMS2-P06；类别：规范化整理；
+% 精确路径：素材/2023一模/143-2023普陀一模.pdf；题号：T19；原PDF页码：3；
+% 范围：删去原题图，以文字写明“桥面水平，两根主梁所在平面都与桥面垂直，主梁的端点都在桥面大圆上”“CD 为另一根主梁上的立柱，C 在主梁上，D 在桥面小圆上”“B 在地面上”；删图后“CD 为其中的一根立柱”若取在经过 A 的主梁上则第（1）问不成立，故按原题图限定为另一根主梁上的立柱；原卷答案（2）18 米，与独立求解一致；对应讲义板块：空间与平面的转化．
+\difficulty{2}
+\begin{exercise}[2022普陀一模·T19]
+“复兴”桥为人行天桥，其主体结构是由两根等长的半圆形主梁和四根竖直的立柱吊起的一块圆环状的桥面．桥面水平，桥面大圆与小圆的圆心都是 $O$．两根主梁所在的平面都与桥面垂直且互相垂直，主梁的端点都在桥面大圆上，两根主梁在桥面上方相交于点 $S$，$S$ 在桥面上的射影为 $O$．立柱连接主梁和桥面小圆，地面有 $4$ 条可以通往桥面的上行步道．设 $A$ 为一根主梁与桥面大圆的连接点，$CD$ 为另一根主梁上的一根立柱，$C$ 在主梁上，$D$ 在桥面小圆上．
+  \begin{parts}
+\item 求证：$CD\parallel$ 平面 $SOA$；\answerspace{8}
+\item 设 $AB$ 为经过 $A$ 的一条步道，$B$ 在地面上，$AB$ 的长度为 $12$ 米且与地面所成角的大小为 $30^\circ$．桥面小圆与大圆的半径之比为 $4:5$，当桥面大圆半径为 $20$ 米时，求点 $C$ 到地面的距离．\answerspace{11}
+\end{parts}
+\end{exercise}
+\begin{solution}
+设经过 $A$ 的主梁所在平面为 $\pi_1$，另一根主梁所在平面为 $\pi_2$，则 $S$、$O$、$A\in\pi_1$，平面 $SOA$ 即 $\pi_1$．
+
+$\pi_1$、$\pi_2$ 都垂直于桥面，它们的交线经过 $S$ 且垂直于桥面，由过一点垂直于一个平面的直线唯一，这条交线与直线 $SO$ 重合．
+
+$C\in\pi_2$，$CD\perp$ 桥面，由平面与平面垂直的性质，$CD\subset\pi_2$，$D\in\pi_2$．
+
+\centerfigure{\FigHwxiibE}{天桥的主梁、立柱与步道}
+
+\begin{parts}
+\item $SO\perp$ 桥面，$CD\perp$ 桥面，由垂直于同一个平面的两条直线平行，$CD\parallel SO$．
+
+若 $D\in\pi_1$，则 $D$ 在 $\pi_1$ 与 $\pi_2$ 的交线 $SO$ 上，又 $D$ 在桥面内，得 $D=O$，与 $D$ 在桥面小圆上矛盾，所以 $D\notin\pi_1$，$CD\not\subset$ 平面 $SOA$．
+
+又 $SO\subset$ 平面 $SOA$，由直线与平面平行的判定定理，$CD\parallel$ 平面 $SOA$．
+
+\item 在平面 $\pi_2$ 内，主梁是半圆，两个端点在桥面大圆上，又都在 $\pi_2$ 与桥面的交线上．
+
+这条交线经过 $O$，所以两个端点是大圆的一条直径的两端，这根主梁是以 $O$ 为圆心、$20$ 米为半径的半圆，$OC=20$．
+
+桥面小圆的半径为 $20\times\dfrac45=16$，所以 $OD=16$．
+
+$CD\perp$ 桥面，所以 $CD\perp OD$，由勾股定理，$CD=\sqrt{OC^2-OD^2}=12$．
+
+桥面与地面都水平，相互平行，步道 $AB$ 与地面所成的角为 $30^\circ$，所以 $A$ 到地面的距离为 $AB\sin30^\circ=6$，桥面到地面的距离为 $6$ 米．
+
+因此，点 $C$ 到地面的距离为 $12+6=18$ 米．
+\end{parts}
+\end{solution}
+
+\end{document}

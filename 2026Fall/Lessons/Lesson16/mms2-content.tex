@@ -1,0 +1,785 @@
+% 第十六课 参数类型问题（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见 Lessons/Lesson16/SOURCES.md，验算见 checks/verify_mms2.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+
+\maketitle
+
+\section{分离参数}
+
+将含参数 $a$ 的条件同解变形为 $a$ 与只含自变量的式子比较大小的形式，称为\term{分离参数}．
+
+\begin{conclusion}[分离参数]\label{l16b:sep}
+两边乘除含 $x$ 的式子 $\varphi\left(x\right)$ 时，按 $\varphi\left(x\right)$ 的符号将 $D$ 分段：$\varphi\left(x\right)>0$ 时不等号方向不变，$\varphi\left(x\right)<0$ 时改变，$\varphi\left(x\right)=0$ 的点单独检验．分离后恒成立、有解与最值（含最值取不到的端点判定）的对应关系见第一课结论《恒成立与存在性的最值转化》．
+\end{conclusion}
+
+\begin{explanation}
+参数只出现一次，或只出现在一次因式中时，优先分离：例~1 中 $a$ 在左段只出现在一次项、在右段只出现在二次项，两段都可分离；例~3 中 $t$ 只出现在 $t\left(x^2-2\right)$ 中．
+
+分离后的函数常经换元化为二次函数或 $t+\dfrac ct$ 型函数求最值：例~1 右段令 $s=\dfrac1x$，例~2 令 $t=x+2$．
+
+换元后须写出新变量的范围，再由单调性判断最值能否取到．
+\end{explanation}
+
+\begin{attention}
+分段函数恒成立时，各段分别分离，结果取交集；除以负数时不等号改变方向（例~1 左段除以 $x<0$）．
+
+所乘除的式子在区间内变号时，其零点须单独检验（例~3 中 $x=\sqrt2$）．
+
+严格不等号与可取到的最值组合时，参数范围的端点取不到：例~2 中 $k=\dfrac23$ 时，$x=4$ 处两队报价相等．
+\end{attention}
+
+\importance{3}
+% 题源ID：L16-MMS2-E01；类别：原题；精确路径：素材/2024二模/14-2024ğĈĈÖĥŝÄ£.pdf（卷头：黄浦区 2024 届高三二模）；题号：T15；范围：保留原题与选项，仅统一符号和排版；答案与原卷 D 一致．
+\begin{example}[2024黄浦二模·T15][40mm]
+设函数 $f\left(x\right)=\begin{cases}-x^2+ax+20,&-4\leq x\leq0,\\ax^2-2x+3,&0<x\leq4,\end{cases}$ 若 $f\left(x\right)>0$ 恒成立，则实数 $a$ 的取值范围是\choice{$\mathrm D$}
+\begin{choices}(4)
+\task $\left(1,+\infty\right)$
+\task $\left(0,\dfrac13\right)$
+\task $\left(\dfrac5{16},1\right)$
+\task $\left(\dfrac13,1\right)$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：分段函数恒正，$a$ 在左段只出现在一次项中、在右段只出现在二次项中}{两段分别恒正再取交集；分离参数时按 $x$ 的符号确定不等号的方向（解法一）；也可左段看端点、右段看对称轴 $x=\dfrac1a$ 分类（解法二）．}
+
+\map{\casesplit{$x$ 的符号}{\when{$x\in\left[-4,0\right)$}{$a<\min\left(x-\frac{20}x\right)=1$}\\\when{$x\in\left(0,4\right]$}{$a>\max\frac{2x-3}{x^2}=\frac13$（令 $s=\frac1x$）}}\so$\frac13<a<1$}
+\end{thinkmap}
+
+\begin{solution}
+$x=0$ 时 $f\left(0\right)=20>0$，对任意 $a$ 成立．
+
+\method{解法一（分离参数）}按 $x$ 的符号分段：
+\begin{branches}
+\item[$x\in\left[-4,0\right)$ 时：]$-x^2+ax+20>0\iff ax>x^2-20$，两边除以负数 $x$，得 $a<x-\dfrac{20}x=h_1\left(x\right)$．
+
+$y=x$ 与 $y=-\dfrac{20}x$ 在 $\left(-\infty,0\right)$ 上都严格增，故 $h_1\left(x\right)$ 在 $\left[-4,0\right)$ 上严格增，最小值 $h_1\left(-4\right)=1$．
+
+由第一课结论《恒成立与存在性的最值转化》，$a<1$．
+\item[{$x\in\left(0,4\right]$ 时：}]$ax^2-2x+3>0\iff a>\dfrac{2x-3}{x^2}=h_2\left(x\right)$．
+
+令 $s=\dfrac1x\in\left[\dfrac14,+\infty\right)$，$h_2=-3s^2+2s=-3\left(s-\dfrac13\right)^2+\dfrac13$，最大值 $\dfrac13$ 在 $s=\dfrac13$，即 $x=3$ 处取到．
+
+故 $a>\dfrac13$．
+\end{branches}
+
+\result{所以 $\dfrac13<a<1$，选 $\mathrm D$．}
+
+\method{解法二（分类讨论）}按二次函数的开口与对称轴分类：
+\begin{branches}
+\item[{$x\in\left[-4,0\right]$ 时：}]$y=-x^2+ax+20$ 开口向下，最小值在端点处取得，条件为 $f\left(-4\right)=4-4a>0$，即 $a<1$．
+\item[{$x\in\left(0,4\right]$ 时：}]$a\leq0$ 时 $f\left(4\right)=16a-5<0$，不合题意；$a>0$ 时对称轴 $x=\dfrac1a$．
+
+若 $\dfrac1a\leq4$，即 $a\geq\dfrac14$，最小值 $f\left(\dfrac1a\right)=3-\dfrac1a>0$，得 $a>\dfrac13$；若 $0<a<\dfrac14$，$f\left(x\right)$ 在 $\left(0,4\right]$ 上严格减，$f\left(4\right)=16a-5>0$ 得 $a>\dfrac5{16}$，与 $a<\dfrac14$ 矛盾．
+\end{branches}
+
+\result{所以 $\dfrac13<a<1$，选 $\mathrm D$．}
+
+\figurepair{\FigLxviHone}{$h_1\left(x\right)$ 的最小值 $1$ 在 $x=-4$ 处取到}{\FigLxviHtwo}{$h_2\left(x\right)$ 的最大值 $\tfrac13$ 在 $x=3$ 处取到}
+\end{solution}
+
+\begin{remark}
+解法一须按 $x$ 的符号决定不等号方向；最值可取到而不等号严格，两端都是开端点．
+
+选项 C 的 $\dfrac5{16}$ 来自只检验端点 $x=4$ 而忽略对称轴在区间内的情形．
+\end{remark}
+
+\importance{2}
+% 题源ID：L16-MMS2-E02；类别：原题；精确路径：素材/2025一模/08-2025宝山一模.pdf；题号：T11；范围：保留原题，仅统一符号和排版；答案与原卷 (0,2/3) 一致．
+\begin{example}[2025宝山一模·T11][45mm]
+某物流公司为了扩大业务量，计划改造一间高为 $6$ 米，底面积为 $24$ 平方米，且背面靠墙的长方体形状的仓库．因仓库的背面靠墙，无须建造费用．设仓库前面墙体的长为 $x$ 米（$4\leq x\leq6$）．现有甲、乙两支工程队参加竞标，甲队的报价方案为：仓库前面新建墙体每平方米 $400$ 元，左右两面新建墙体每平方米 $300$ 元，屋顶和地面以及其他共计 $28800$ 元；乙队给出的整体报价为 $\left(1+\dfrac2x\right)\times6k\times10^4$ 元（$k>0$）．不考虑其他因素，若乙队要确保竞标成功，则实数 $k$ 的取值范围是\blank{$\left(0,\dfrac23\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{目标：$y_2<y_1$ 对 $x\in\left[4,6\right]$ 恒成立}\from\paths{\ok{分离参数}：$k$ 的系数 $\frac{60000\left(x+2\right)}x>0$\from$k<\min h\left(x\right)$\\[2pt]\no{作差后求最值}{分子含 $k$，须讨论对称轴}}}
+
+\map{\goal{$h\left(x\right)=\frac{\left(x+6\right)^2}{25\left(x+2\right)}$ 的最小值}\from$h=\frac1{25}\left(t+\frac{16}t+8\right)$，$t=x+2\in\left[6,8\right]$\from$t+\frac{16}t$ 在 $\left[4,+\infty\right)$ 上严格增}
+\end{thinkmap}
+
+\begin{solution}
+仓库的进深为 $\dfrac{24}x$ 米．
+
+甲队报价
+$$
+y_1=400\times6x+2\times300\times6\times\frac{24}x+28800=2400\left(x+\frac{36}x+12\right)=\frac{2400\left(x+6\right)^2}x .
+$$
+乙队报价 $y_2=\dfrac{60000k\left(x+2\right)}x$．
+
+确保竞标成功，即对一切 $x\in\left[4,6\right]$，$y_2<y_1$，分离参数得
+$$
+k<\frac{\left(x+6\right)^2}{25\left(x+2\right)}=h\left(x\right) .
+$$
+
+令 $t=x+2\in\left[6,8\right]$，$h=\dfrac1{25}\left(t+\dfrac{16}t+8\right)$．
+
+由函数 $y=t+\dfrac{16}t$ 在 $\left[4,+\infty\right)$ 上严格增，$h$ 的最小值为 $\dfrac1{25}\left(6+\dfrac83+8\right)=\dfrac23$，在 $x=4$ 处取到．
+
+由第一课结论《恒成立与存在性的最值转化》，$k<\dfrac23$．
+
+\result{又 $k>0$，所以 $k$ 的取值范围是 $\left(0,\dfrac23\right)$．}
+\end{solution}
+
+\begin{remark}
+“确保竞标成功”是对一切可能的 $x$ 乙队报价都更低，属于恒成立问题．
+
+$k=\dfrac23$ 时 $x=4$ 处两队报价相等，竞标不能确保成功，端点取不到．
+\end{remark}
+
+\importance{2}
+% 题源ID：L16-MMS2-E03；类别：规范化整理；精确路径：素材/2021二模/077-2021虹口二模.pdf；题号：T18（2）；范围：取原第（2）问，删去仅用于第（1）问的函数 g(x)，其余不变；答案由 checks/verify_mms2.py 独立验算．
+\begin{example}[2021虹口二模·T18（2）][60mm]
+设 $a>0$ 且 $a\neq1$，$t\in\R$，已知函数 $f\left(x\right)=\log_a\left(x+1\right)$．若函数 $F\left(x\right)=a^{f\left(x\right)}+tx^2-2t+1$ 在区间 $\left(-1,2\right]$ 上有零点，求 $t$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$a^{f\left(x\right)}=x+1$，$F\left(x\right)=t\left(x^2-2\right)+x+2$ 中 $t$ 只出现在一个因式里}{分离参数，$t$ 属于 $g\left(x\right)=-\dfrac{x+2}{x^2-2}$ 的值域，$x=\sqrt2$ 单独检验（解法一）；也可按 $F\left(-1\right)$、$F\left(2\right)$ 的符号用零点存在定理分类（解法二）．}
+
+\map{\goal{$g\left(x\right)=-\frac{x+2}{x^2-2}$ 的值域}\from$g=-\frac1v$，$v=u+\frac2u-4$\from\need{$u=x+2\in\left(1,4\right]$，$u\neq2+\sqrt2$\\$v$ 在 $\left(1,\sqrt2\right]$ 上减，在 $\left[\sqrt2,4\right]$ 上增}}
+\end{thinkmap}
+
+\begin{solution}
+由对数恒等式，$x>-1$ 时 $a^{f\left(x\right)}=x+1$，故 $F\left(x\right)=tx^2+x+2-2t=t\left(x^2-2\right)+x+2$，$x\in\left(-1,2\right]$．
+
+\method{解法一（分离参数）}$x=\sqrt2$ 时 $F\left(\sqrt2\right)=\sqrt2+2\neq0$．
+
+$x\neq\sqrt2$ 时，$F\left(x\right)=0\iff t=-\dfrac{x+2}{x^2-2}=g\left(x\right)$．
+
+令 $u=x+2\in\left(1,4\right]$，$u\neq2+\sqrt2$，则 $x^2-2=u^2-4u+2$，
+$$
+g=-\frac u{u^2-4u+2}=-\frac1{u+\frac2u-4} .
+$$
+记 $v=u+\dfrac2u-4$．
+
+由函数 $y=u+\dfrac2u$ 的单调性，$v$ 在 $\left(1,\sqrt2\right]$ 上严格减，取值范围为 $\left[2\sqrt2-4,-1\right)$；在 $\left[\sqrt2,4\right]$ 上严格增，取值范围为 $\left[2\sqrt2-4,\dfrac12\right]$；$v=0$ 当且仅当 $u=2+\sqrt2$，此时 $x=\sqrt2$，已排除．
+
+故 $v\in\left[2\sqrt2-4,0\right)$ 时，$g=-\dfrac1v\in\left[\dfrac{2+\sqrt2}4,+\infty\right)$；$v\in\left(0,\dfrac12\right]$ 时，$g\in\left(-\infty,-2\right]$．
+
+$g\left(x\right)$ 的值域为 $\left(-\infty,-2\right]\cup\left[\dfrac{2+\sqrt2}4,+\infty\right)$，由第一课结论《恒成立与存在性的最值转化》，$t$ 的取值范围即 $g\left(x\right)$ 的值域．
+
+\result{所以 $t$ 的取值范围是 $\left(-\infty,-2\right]\cup\left[\dfrac{2+\sqrt2}4,+\infty\right)$．}
+
+\centerfigure{\FigLxviHongkou}{水平直线 $y=t$ 与 $y=g\left(x\right)$ 有公共点当且仅当 $t\leq-2$ 或 $t\geq\tfrac{2+\sqrt2}4$}
+
+\method{解法二（零点存在定理）}按端点函数值分类．
+
+$F\left(-1\right)=1-t$，$F\left(2\right)=2t+4$．
+\begin{branches}
+\item[$t<-2$ 或 $t>1$ 时：]$\left(1-t\right)\left(2t+4\right)<0$，由零点存在定理，$F\left(x\right)$ 在 $\left(-1,2\right)$ 内有零点．
+\item[$t=-2$ 或 $t=1$ 时：]$t=-2$ 时 $F\left(2\right)=0$；$t=1$ 时 $F\left(x\right)=x\left(x+1\right)$，$F\left(0\right)=0$．
+
+均符合．
+\item[$-2<t<1$ 时：]$F\left(-1\right)>0$，$F\left(2\right)>0$．
+
+$t\leq0$ 时，$F\left(x\right)$ 的图像为直线或开口向下的抛物线，在 $\left[-1,2\right]$ 上的最小值在端点处取得，无零点；$0<t<1$ 时，须对称轴 $x=-\dfrac1{2t}\in\left(-1,2\right)$ 且判别式 $1-8t+8t^2\geq0$，得 $\dfrac{2+\sqrt2}4\leq t<1$．
+\end{branches}
+
+\result{所以 $t$ 的取值范围是 $\left(-\infty,-2\right]\cup\left[\dfrac{2+\sqrt2}4,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一中 $x^2-2$ 在区间内变号，$x=\sqrt2$ 须单独检验，$g\left(x\right)$ 的图像被 $x=\sqrt2$ 分为两支；解法二按端点函数值的符号、开口方向与对称轴分类，类别较多．
+
+参数只出现在一次因式 $t\left(x^2-2\right)$ 中时，分离参数较简便．
+\end{remark}
+
+\section{变更主元}
+
+在含有多个字母的条件中，选定一个字母作为自变量，将其余字母视为常数，称为\term{变更主元}．
+
+\begin{conclusion}[变更主元]\label{l16b:main}
+\begin{points}
+\item 条件对参数 $a\in\left[p,q\right]$ 恒成立时，以 $a$ 为主元，记所论式子为 $g\left(a\right)$．若 $g\left(a\right)$ 是一次函数或开口向下的二次函数，则 $g\left(a\right)\geq0$ 对一切 $a\in\left[p,q\right]$ 成立 $\iff g\left(p\right)\geq0$ 且 $g\left(q\right)\geq0$．
+\item 存在 $a\in\left[p,q\right]$ 使 $g\left(a\right)\geq0\iff g\left(a\right)$ 在 $\left[p,q\right]$ 上的最大值不小于 $0$；开口向下的二次函数的最大值在对称轴处或端点处取得．
+\item 条件中参数的取值范围已知、要求对其每一个值成立时，以该参数为主元．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+一次函数在闭区间上单调，最小值在端点处取得；开口向下的二次函数在闭区间上的图像在两端点连线的上方，最小值也在端点处取得．
+\end{derivation}
+
+\begin{attention}
+结论~\ref{l16b:main}（1）仅对一次函数与开口向下的二次函数成立；$g\left(a\right)$ 开口向上时，端点处非负不能推出区间内非负，须另求顶点处的值．
+
+参数以 $a$ 与 $a^2$ 两项出现时（例~4），以 $x$ 为主元不能分离，改以 $a$ 为主元；“存在”型须先比较对称轴与区间的位置，再确定最大值．
+\end{attention}
+
+\importance{2}
+% 题源ID：L16-MMS2-E04；类别：原创；精确路径：—；题号：—；范围：同一不等式对参数恒成立与存在参数两种条件的对比，主元函数为开口向下的二次函数．
+\begin{example}[][80mm]
+已知关于 $x$ 的不等式 $x^2+ax-2a^2\geq1$，其中 $a$ 为参数．
+\begin{parts}
+\item 若该不等式对任意 $a\in\left[-1,1\right]$ 都成立，求 $x$ 的取值范围；
+\item 若存在 $a\in\left[-1,1\right]$，使该不等式成立，求 $x$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）\goal{对 $a\in\left[-1,1\right]$ 恒成立}\from\paths{\ok{以 $a$ 为主元}：$g\left(a\right)$ 开口向下\from\need{$g\left(-1\right)\geq0$\\$g\left(1\right)\geq0$}\\[2pt]\no{以 $x$ 为主元分离 $a$}{$a$ 以 $a$ 与 $-2a^2$ 两项出现}}}
+
+\map{（2）$\max\limits_{\left[-1,1\right]}g\left(a\right)\geq0$\so\casesplit{对称轴 $a=\frac x4$ 与 $\left[-1,1\right]$ 的位置}{\when{$-4\leq x\leq4$}{$g\left(\frac x4\right)=\frac98x^2-1\geq0$}\\\when{$x>4$}{$g\left(1\right)>0$，成立}\\\when{$x<-4$}{$g\left(-1\right)>0$，成立}}}
+\end{thinkmap}
+
+\begin{solution}
+以 $a$ 为主元，记 $g\left(a\right)=-2a^2+xa+x^2-1$，$a\in\left[-1,1\right]$．
+
+$g\left(a\right)$ 的图像开口向下，对称轴为 $a=\dfrac x4$．
+\begin{parts}
+\item 由\mbox{结论~\ref{l16b:main}（1）}，条件等价于
+$$
+g\left(1\right)=x^2+x-3\geq0\quad\text{且}\quad g\left(-1\right)=x^2-x-3\geq0 .
+$$
+由 $g\left(1\right)\geq0$ 得 $x\leq\dfrac{-1-\sqrt{13}}2$ 或 $x\geq\dfrac{-1+\sqrt{13}}2$，由 $g\left(-1\right)\geq0$ 得 $x\leq\dfrac{1-\sqrt{13}}2$ 或 $x\geq\dfrac{1+\sqrt{13}}2$．
+
+\result{取交集，$x$ 的取值范围是 $\left(-\infty,\dfrac{-1-\sqrt{13}}2\right]\cup\left[\dfrac{1+\sqrt{13}}2,+\infty\right)$．}
+\item 由\mbox{结论~\ref{l16b:main}（2）}，条件为 $g\left(a\right)$ 在 $\left[-1,1\right]$ 上的最大值不小于 $0$．
+\begin{branches}
+\item[$-4\leq x\leq4$ 时：]对称轴 $\dfrac x4\in\left[-1,1\right]$，最大值 $g\left(\dfrac x4\right)=\dfrac98x^2-1\geq0$，得 $\left\lvert x\right\rvert\geq\dfrac{2\sqrt2}3$．
+\item[$x>4$ 时：]最大值 $g\left(1\right)=x^2+x-3>0$，成立．
+\item[$x<-4$ 时：]最大值 $g\left(-1\right)=x^2-x-3>0$，成立．
+\end{branches}
+
+\result{所以 $x$ 的取值范围是 $\left(-\infty,-\dfrac{2\sqrt2}3\right]\cup\left[\dfrac{2\sqrt2}3,+\infty\right)$．}
+
+\centerfigure{\FigLxviConcave}{$x=1.2$：两端点处 $g\left(a\right)<0$，对称轴处 $g\left(a\right)>0$，满足第（2）问而不满足第（1）问}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+同一个开口向下的主元函数，“恒成立”只检验两个端点，“存在”须比较对称轴与区间的位置．
+
+若以 $x$ 为主元，参数 $a$ 以 $a$ 与 $-2a^2$ 两项出现，不能分离．
+\end{remark}
+
+\importance{3}
+% 题源ID：L16-MMS2-E05；类别：规范化整理；精确路径：素材/2021一模/109-2021普陀一模.pdf；题号：T21（2）；范围：取原第（2）问，删去第（1）（3）问；“满足此条件的任意实数 x 及 m 的值，使得……恒成立”改述为“对满足此条件的任意实数 m 及任意 x∈(-∞,m]，……恒成立”；答案由 checks/verify_mms2.py 独立验算．
+\begin{example}[2021普陀一模·T21（2）][80mm]
+已知函数 $f\left(x\right)=\begin{cases}2^x,&x\leq0,\\\log_2x,&x>0.\end{cases}$ 设 $k$、$m$ 均为实数．若当 $x\in\left(-\infty,m\right]$ 时，$f\left(x\right)$ 的最大值为 $1$，且对满足此条件的任意实数 $m$ 及任意 $x\in\left(-\infty,m\right]$，关于 $x$ 的不等式 $f\left(x\right)\leq m^2-\left(k-2\right)m+3k-10$ 恒成立，求 $k$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件含两层“任意”：先由“$f\left(x\right)$ 在 $\left(-\infty,m\right]$ 上的最大值为 $1$”确定 $m$ 的范围，再要求不等式对这些 $m$ 及一切 $x\leq m$ 成立．
+\xtry 对每个 $m$，比较 $f\left(x\right)$ 与右边的式子．
+\xstuck $x$、$m$、$k$ 三个字母同时出现，右边又是 $m$ 的二次式，难以同时处理．
+\xturn 逐层化简：对 $x$ 的恒成立化为“最大值 $1$ 不大于右边”，消去 $x$；此后以 $m$ 为主元，$k$ 视为参数．
+\xpath \map{$m\in\left[0,2\right]$\so$\varphi\left(m\right)\geq0$ 恒成立\so\paths{\ok{分离参数：$k\geq8-\left(u+\frac4u\right)$，$u=3-m$（解法一）}\\\ok{按对称轴 $m=\frac{k-2}2$ 的位置分类（解法二）}}}
+\xcheck 基本不等式的等号在 $u=2$（$m=1$）处取得，右边的最大值 $4$ 可以取到，故 $k\geq4$；解法二三类结果之并同为 $\left[4,+\infty\right)$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+先求 $m$ 的范围．
+
+由指数函数、对数函数的单调性，$f\left(x\right)$ 在 $\left(-\infty,0\right]$ 上严格增，$f\left(0\right)=1$；在 $\left(0,+\infty\right)$ 上严格增，$f\left(2\right)=1$．
+
+\begin{branches}
+\item[$m<0$ 时：]最大值 $2^m<1$．
+\item[$0\leq m\leq2$ 时：]$f\left(x\right)$ 在 $\left(-\infty,0\right]$ 上的最大值为 $1$，在 $\left(0,m\right]$ 上 $f\left(x\right)\leq\log_2m\leq1$，最大值为 $1$．
+\item[$m>2$ 时：]$f\left(m\right)=\log_2m>1$．
+\end{branches}
+
+故 $m\in\left[0,2\right]$．
+
+\centerfigure{\FigLxviPutuo}{$f\left(x\right)$ 在 $\left(-\infty,m\right]$ 上的最大值为 $1$ 当且仅当 $0\leq m\leq2$}
+
+不等式对 $x\in\left(-\infty,m\right]$ 恒成立，等价于最大值 $1\leq m^2-\left(k-2\right)m+3k-10$．
+
+故条件为：对一切 $m\in\left[0,2\right]$，
+$$
+\varphi\left(m\right)=m^2-\left(k-2\right)m+3k-11\geq0 .
+$$
+
+\method{解法一（分离参数）}以 $m$ 为主元，分离 $k$．
+
+$\varphi\left(m\right)\geq0\iff k\left(3-m\right)\geq11-2m-m^2$，$3-m>0$，得
+$$
+k\geq\frac{11-2m-m^2}{3-m} .
+$$
+令 $u=3-m\in\left[1,3\right]$，右边 $=\dfrac{-u^2+8u-4}u=8-\left(u+\dfrac4u\right)$．
+
+由基本不等式，$u+\dfrac4u\geq4$，等号当且仅当 $u=2$（$m=1$），故右边的最大值为 $4$，$k\geq4$．
+
+\result{所以 $k$ 的取值范围是 $\left[4,+\infty\right)$．}
+
+\method{解法二（分类讨论）}以 $m$ 为主元的二次函数，按对称轴 $m=\dfrac{k-2}2$ 的位置分类：
+\begin{branches}
+\item[$k\leq2$ 时：]$\dfrac{k-2}2\leq0$，最小值 $\varphi\left(0\right)=3k-11\geq0$，得 $k\geq\dfrac{11}3$，矛盾．
+\item[$2<k<6$ 时：]$0<\dfrac{k-2}2<2$，最小值 $\varphi\left(\dfrac{k-2}2\right)=3k-11-\dfrac{\left(k-2\right)^2}4\geq0$，即 $k^2-16k+48\leq0$，$4\leq k\leq12$，得 $4\leq k<6$．
+\item[$k\geq6$ 时：]$\dfrac{k-2}2\geq2$，最小值 $\varphi\left(2\right)=k-3\geq0$，成立．
+\end{branches}
+
+\result{所以 $k$ 的取值范围是 $\left[4,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+题设中 $m$ 的范围由第一个条件确定，不等式须对其中每一个 $m$ 成立，故以 $m$ 为主元．
+
+$k$ 在 $\varphi\left(m\right)$ 中是一次的，分离 $k$ 后化为求一个函数的最大值；解法二须分三类，每类结果与前提取交集．
+\end{remark}
+
+\section{分类讨论与必要性探路}
+
+\begin{conclusion}[分类讨论]\label{l16b:case}
+\begin{points}
+\item 分类的依据：一次项、二次项系数的符号；对称轴、分段点与给定区间的位置；参数与函数值区间的端点、中点的大小关系；参数所在式子的符号．
+\item 各类的前提合起来须是参数的全部取值；每类的结果与该类的前提取交集，再取并集．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[必要性探路]\label{l16b:nec}
+条件须对区间内一切 $x$ 成立时，先取区间端点、对称轴或分段点处的值，得到参数的\term{必要条件}；再在所得范围内证明条件对一切 $x$ 成立．
+\end{conclusion}
+
+\begin{explanation}
+开口向上的二次函数在闭区间上的最大值在端点处取得，故“$\leq0$ 恒成立”由两个端点处的值决定，必要条件同时是充分条件．
+
+函数 $y=\left\lvert g\left(x\right)-a\right\rvert$ 在闭区间上的最大值，等于 $a$ 到 $g\left(x\right)$ 的值域两端点距离的较大者，两距离以两端点的中点为分界．
+\end{explanation}
+
+\begin{attention}
+端点处的必要条件只在“开口向上、求 $\leq0$ 恒成立”时自动充分（例~7）；开口向下或求 $\geq0$ 恒成立时，端点处的值不能控制区间内部，须证明充分性．
+
+求含参二次函数在区间上的最值时，须先按对称轴与区间的位置分类；不分类而令顶点处的值等于已知最值，会混入对称轴不在区间内的参数（例~8 中的 $a=-\sqrt6$）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L16-MMS2-E06；类别：原创；精确路径：—；题号：—；范围：自编（2026-11-09 去重替换原 2023学年上海中学高三期中·T9）；含绝对值的函数在闭区间上的最大值 M(a)，按 a 与函数值区间端点、中点的关系分类，再求 M(a) 的最小值．
+\begin{example}[][80mm]
+已知 $a\in\R$，函数 $f\left(x\right)=\left\lvert x^2-2x-a\right\rvert$，$x\in\left[0,3\right]$．记 $f\left(x\right)$ 的最大值为 $M\left(a\right)$．求 $M\left(a\right)$ 的表达式，并求 $M\left(a\right)$ 的最小值及取得最小值时 $a$ 的值．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f\left(x\right)=\left\lvert g\left(x\right)-a\right\rvert$，$g\left(x\right)=x^2-2x$ 的值域易求}{换元 $u=g\left(x\right)\in\left[-1,3\right]$，$f$ 是数轴上 $u$ 到 $a$ 的距离，最大值在 $u=-1$ 或 $u=3$ 处取得．}
+
+\map{\goal{$M\left(a\right)=\max\left\{\left\lvert a+1\right\rvert,\left\lvert a-3\right\rvert\right\}$}\from\casesplit{ $a$ 与 $-1$、$3$ 的中点 $1$ 的位置}{\when{$a\leq1$}{离 $3$ 更远，$M\left(a\right)=3-a$}\\\when{$a>1$}{离 $-1$ 更远，$M\left(a\right)=a+1$}}}
+
+\map{\goal{求 $M\left(a\right)$ 的最小值}\from\paths{\ok{由分段表达式的单调性}：$a=1$ 时最小\\[2pt]\ok{绝对值三角不等式}：$2M\left(a\right)\geq\left\lvert a+1\right\rvert+\left\lvert3-a\right\rvert\geq4$\\\no{按 $x$ 去绝对值}{$x^2-2x-a$ 的零点随 $a$ 变化，分类过多}}}
+\end{thinkmap}
+
+\begin{solution}
+记 $u=g\left(x\right)=x^2-2x=\left(x-1\right)^2-1$．
+
+由二次函数的单调性，$g\left(x\right)$ 在 $\left[0,1\right]$ 上严格减，在 $\left[1,3\right]$ 上严格增，$g\left(1\right)=-1$，$g\left(3\right)=3$，$g\left(0\right)=0$，故 $x$ 取遍 $\left[0,3\right]$ 时 $u$ 取遍 $\left[-1,3\right]$．
+
+$f\left(x\right)=\left\lvert u-a\right\rvert$ 是数轴上 $u$ 与 $a$ 两点的距离．
+
+对 $u\in\left[-1,3\right]$，$u$ 位于 $-1$ 与 $3$ 之间，故 $\left\lvert u-a\right\rvert\leq\max\left\{\left\lvert-1-a\right\rvert,\left\lvert3-a\right\rvert\right\}$，且 $u=-1$、$u=3$ 都能取到．
+
+所以
+$$
+M\left(a\right)=\max\left\{\left\lvert a+1\right\rvert,\left\lvert a-3\right\rvert\right\} .
+$$
+
+\method{解法一（分类讨论）}按 $a$ 与 $-1$、$3$ 的中点 $1$ 的大小分类：
+\begin{branches}
+\item[$a\leq1$ 时：]$a$ 到 $3$ 的距离不小于到 $-1$ 的距离，即 $\left\lvert a-3\right\rvert-\left\lvert a+1\right\rvert\geq0$，$M\left(a\right)=3-a$；
+\item[$a>1$ 时：]$a$ 到 $-1$ 的距离大于到 $3$ 的距离，$M\left(a\right)=a+1$．
+\end{branches}
+
+于是 $M\left(a\right)=\begin{cases}3-a,&a\leq1,\\a+1,&a>1.\end{cases}$
+
+$M\left(a\right)$ 在 $\left(-\infty,1\right]$ 上严格减，在 $\left(1,+\infty\right)$ 上严格增，且 $a>1$ 时 $M\left(a\right)>2=M\left(1\right)$．
+
+\result{所以 $M\left(a\right)=\begin{cases}3-a,&a\leq1,\\a+1,&a>1,\end{cases}$ 最小值为 $2$，此时 $a=1$．}
+
+\centerfigure{\FigLxviBMaxDist}{$M\left(a\right)$ 的图像是 $y=\left\lvert a+1\right\rvert$ 与 $y=\left\lvert a-3\right\rvert$ 上方的折线，最低点为 $\left(1,2\right)$}
+
+\method{解法二（绝对值不等式）}由 $M\left(a\right)$ 的表达式，$M\left(a\right)\geq\left\lvert a+1\right\rvert$，$M\left(a\right)\geq\left\lvert3-a\right\rvert$．
+
+由绝对值三角不等式，
+$$
+2M\left(a\right)\geq\left\lvert a+1\right\rvert+\left\lvert3-a\right\rvert\geq\left\lvert\left(a+1\right)+\left(3-a\right)\right\rvert=4 ,
+$$
+故 $M\left(a\right)\geq2$．
+
+等号成立须 $\left\lvert a+1\right\rvert=\left\lvert3-a\right\rvert=2$，即 $a=1$；$a=1$ 时 $M\left(1\right)=2$．
+
+\result{所以 $M\left(a\right)$ 的最小值为 $2$，此时 $a=1$．}
+\end{solution}
+
+\begin{remark}
+最大值只在 $u$ 取值区间的两端产生，分界点为两端点的中点 $1$；若按 $x$ 去绝对值，须讨论 $x^2-2x-a$ 在 $\left[0,3\right]$ 上的零点个数，类别多而不改变结论．
+
+解法二不写分段表达式，由两个距离之和为定值 $4$ 得到下界，适用于只求 $M\left(a\right)$ 的最小值的情形．
+\end{remark}
+
+\importance{2}
+% 题源ID：L16-MMS2-E07；类别：规范化整理；精确路径：素材/2021一模/117-2021松江一模.pdf；题号：T18（2）；范围：取原第（2）问，删去第（1）问；答案 [17/10,+∞) 由 checks/verify_mms2.py 独立验算．
+\begin{example}[2021松江一模·T18（2）][60mm]
+已知函数 $f\left(x\right)=\sqrt3\sin x\cos x+\cos^2x+1$．若对任意的 $x\in\R$，$f^2\left(x\right)-k\cdot f\left(x\right)-2\leq0$ 恒成立，求实数 $k$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{目标：$t^2-kt-2\leq0$ 对 $t=f\left(x\right)\in\left[\frac12,\frac52\right]$ 成立}\from\paths{\ok{必要性探路（解法一）}\\\ok{分离参数：$k\geq t-\frac2t$（解法二）}}}
+
+\map{必要：$\varphi\left(\frac12\right)\leq0$，$\varphi\left(\frac52\right)\leq0$\so$k\geq\frac{17}{10}$}
+
+\map{充分：$\varphi\left(t\right)$ 的图像开口向上\so{}闭区间上的最大值在端点处取得\so{}两端点非正即可}
+\end{thinkmap}
+
+\begin{solution}
+由二倍角公式与辅助角公式，
+$$
+f\left(x\right)=\frac{\sqrt3}2\sin2x+\frac{1+\cos2x}2+1=\sin\left(2x+\frac\pi6\right)+\frac32 ,
+$$
+值域为 $\left[\dfrac12,\dfrac52\right]$．
+
+令 $t=f\left(x\right)$，条件等价于：对一切 $t\in\left[\dfrac12,\dfrac52\right]$，$\varphi\left(t\right)=t^2-kt-2\leq0$．
+
+\method{解法一（必要性探路）}必要性：$\varphi\left(\dfrac12\right)=-\dfrac74-\dfrac k2\leq0$，$\varphi\left(\dfrac52\right)=\dfrac{17}4-\dfrac{5k}2\leq0$，得 $k\geq\dfrac{17}{10}$．
+
+充分性：$\varphi\left(t\right)$ 的图像开口向上，在 $\left[\dfrac12,\dfrac52\right]$ 上的最大值在端点处取得．
+
+$k\geq\dfrac{17}{10}$ 时两端点处的值都不大于 $0$，故 $\varphi\left(t\right)\leq0$ 对一切 $t$ 成立．
+
+\result{所以 $k$ 的取值范围是 $\left[\dfrac{17}{10},+\infty\right)$．}
+
+\centerfigure{\FigLxviConvexEnds}{$k=\tfrac{17}{10}$：开口向上的抛物线在区间上不高于两端点的连线}
+
+\method{解法二（分离参数）}$t>0$，$\varphi\left(t\right)\leq0\iff k\geq t-\dfrac2t$．
+
+$y=t-\dfrac2t$ 在 $\left(0,+\infty\right)$ 上严格增，最大值在 $t=\dfrac52$ 处取到，为 $\dfrac{17}{10}$．
+
+\result{所以 $k$ 的取值范围是 $\left[\dfrac{17}{10},+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一取两个端点得必要条件，开口向上保证必要条件也是充分条件；若 $\varphi\left(t\right)$ 开口向下，端点处的值不能控制区间内部，须另行讨论．
+\end{remark}
+
+\importance{1}
+% 题源ID：L16-MMS2-E08；类别：规范化整理；精确路径：素材/2025一模/04-2025长宁一模.pdf；题号：T21（2）；范围：保留题设中双曲余弦、双曲正弦的定义，取原第（2）问；答案 a=√6 由 checks/verify_mms2.py 独立验算．
+\begin{example}[2025长宁一模·T21（2）][55mm]
+双曲余弦函数 $\cosh x=\dfrac{\mathrm e^x+\mathrm e^{-x}}2$，双曲正弦函数 $\sinh x=\dfrac{\mathrm e^x-\mathrm e^{-x}}2$．若函数 $y=\cosh2x-a\sinh x$ 在 $\left[0,+\infty\right)$ 上的最小值是 $\dfrac14$，求 $a$ 的值．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\cosh2x=1+2\sinh^2x$}{以 $t=\sinh x$ 换元，$t\in\left[0,+\infty\right)$，化为二次函数 $y=2t^2-at+1$ 在 $\left[0,+\infty\right)$ 上的最小值．}
+
+\map{\casesplit{对称轴 $t=\frac a4$ 与 $0$ 的位置}{\when{$a\leq0$}{最小值为 $1\neq\frac14$}\\\when{$a>0$}{$1-\frac{a^2}8=\frac14$\so$a=\sqrt6$}}}
+\end{thinkmap}
+
+\begin{solution}
+由定义，$\sinh^2x=\dfrac{\mathrm e^{2x}-2+\mathrm e^{-2x}}4$，故 $\cosh2x=1+2\sinh^2x$．
+
+令 $t=\sinh x$．
+
+$y=\mathrm e^x$ 严格增，$y=\mathrm e^{-x}$ 严格减，故 $\sinh x$ 在 $\left[0,+\infty\right)$ 上严格增，$x$ 取遍 $\left[0,+\infty\right)$ 时 $t$ 取遍 $\left[0,+\infty\right)$．
+
+函数化为
+$$
+y=2t^2-at+1,\qquad t\geq0 ,
+$$
+对称轴 $t=\dfrac a4$．
+
+\begin{branches}
+\item[$a\leq0$ 时：]$y$ 在 $\left[0,+\infty\right)$ 上严格增，最小值为 $1\neq\dfrac14$．
+\item[$a>0$ 时：]最小值为 $1-\dfrac{a^2}8=\dfrac14$，$a^2=6$，由 $a>0$ 得 $a=\sqrt6$．
+\end{branches}
+
+\result{所以 $a=\sqrt6$．}
+\end{solution}
+
+\begin{remark}
+换元后须求出新变量 $t$ 的取值范围；分类依据为对称轴 $t=\dfrac a4$ 与区间 $\left[0,+\infty\right)$ 的位置．
+
+不分类而以顶点处的值等于 $\dfrac14$ 列方程，会得到 $a=\pm\sqrt6$，其中 $a=-\sqrt6$ 时对称轴不在区间内，须舍去．
+\end{remark}
+
+\section{参数的几何意义}
+
+\begin{conclusion}[参数的几何意义]\label{l16b:geo}
+\begin{points}
+\item 参数 $k$ 变化时，$y-y_0=k\left(x-x_0\right)$ 绕定点 $\left(x_0,y_0\right)$ 转动；参数 $b$ 变化时，$x+y=b$ 平行移动．
+\item 方程的实根个数与图像公共点个数的对应见第二课结论《一元二次方程根的分布》（4）；$f\left(x\right)<g\left(x\right)$ 有解 $\iff$ 存在 $x$ 使 $y=f\left(x\right)$ 的图像在 $y=g\left(x\right)$ 的图像下方．
+\item 直线运动时，公共点的个数只在\term{临界位置}改变：相切，经过曲线的端点、顶点或分段点．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+方程 $F\left(x\right)=a\varphi\left(x\right)$ 可分离为 $a=\dfrac{F\left(x\right)}{\varphi\left(x\right)}$ 后用水平直线截图像，也可比较两个图像的位置．
+
+分离后的函数是一次函数或二次函数时（例~10、例~11），分离较简；直线过定点、曲线由几段组成时（例~9），转动直线并逐段求临界位置较简．
+
+斜率的临界值由“直线经过特殊点”或“相切（判别式为零）”确定；方程中某个 $x$ 对一切参数都是解时（例~10 中 $x=-1$），先将它取出，再讨论其余的解．
+\end{explanation}
+
+\begin{attention}
+相切时须检验切点在所论区间内：判别式为零的每个解都要回代求切点，例~9 选项 D 中的 $-6$ 即切点不在 $x\geq0$ 内的解．
+
+分离参数时须单独检验 $\varphi\left(x\right)=0$ 的点．
+\end{attention}
+
+\importance{3}
+% 题源ID：L16-MMS2-E09；类别：规范化整理；精确路径：素材/2023一模/138-2023松江一模.pdf；题号：T16；范围：原卷第二段的条件“x≥0”中不等号字形缺失，据第一段“x<0”补写；选项不变，答案 A 由 checks/verify_mms2.py 独立验算．
+\begin{example}[2023松江一模·T16][40mm]
+已知函数 $f\left(x\right)=\begin{cases}\left\lvert x+2\right\rvert,&x<0,\\x^2-4x+2,&x\geq0,\end{cases}$，$g\left(x\right)=kx+1$，若函数 $y=f\left(x\right)-g\left(x\right)$ 的图像经过四个象限，则实数 $k$ 的取值范围为\choice{$\mathrm A$}
+\begin{choices}(4)
+\task $\left(-2,\dfrac12\right)$
+\task $\left(-6,\dfrac12\right)$
+\task $\left(-2,+\infty\right)$
+\task $\left(-\infty,-6\right)\cup\left(\dfrac12,+\infty\right)$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $h\left(x\right)=f\left(x\right)-g\left(x\right)$，$h\left(0\right)=1>0$；图像经过四个象限，即 $h$ 在 $x<0$、$x>0$ 两侧都既取正值又取负值．
+\xtry 两侧分别写出 $h\left(x\right)<0$，按 $k$ 的取值逐一解不等式．
+\xstuck 左侧含绝对值，又以 $x=-2$ 为界分段，与 $k$ 的分类交织，情形繁多．
+\xturn 两侧都有正值（$x\to0$ 与 $x\to+\infty$），只须判断负值；$h\left(x\right)<0$ 即图像在过定点 $P\left(0,1\right)$ 的直线下方，直线绕 $P$ 转动，临界位置为相切与经过折线顶点．
+\xpath \map{\need{$x>0$：$x^2-\left(4+k\right)x+1<0$ 有正数解\so$k>-2$（相切于 $\left(1,-1\right)$）\\[3pt]$x<0$：$h\left(-2\right)=2k-1<0$\so$k<\frac12$（经过顶点 $\left(-2,0\right)$）}}
+\xcheck $k\geq\dfrac12$ 时 $x<0$ 一侧 $h\left(x\right)\geq0$，无负值；两侧取交集得 $-2<k<\dfrac12$，选 A．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $h\left(x\right)=f\left(x\right)-g\left(x\right)$，$h\left(0\right)=1>0$．
+
+图像经过四个象限，当且仅当 $h\left(x\right)$ 在 $\left(-\infty,0\right)$ 上与 $\left(0,+\infty\right)$ 上都既取正值又取负值．
+
+$h\left(x\right)<0$ 即 $y=f\left(x\right)$ 的图像在直线 $l$：$y=kx+1$ 下方，$l$ 过定点 $P\left(0,1\right)$．
+\begin{branches}
+\item[$x>0$ 时：]$x\to+\infty$ 时 $h\left(x\right)\to+\infty$，有正值．
+
+有负值 $\iff x^2-\left(4+k\right)x+1<0$ 有正数解．
+
+该方程的两根之积为 $1>0$，由判别式与韦达定理，有正数解当且仅当 $\left(4+k\right)^2-4>0$ 且 $4+k>0$，即 $k>-2$．
+
+$k=-2$ 时 $l$ 与抛物线段相切于 $\left(1,-1\right)$．
+\item[$x<0$ 时：]$x\to0$ 时 $h\left(x\right)\to1$，有正值．
+
+若 $k<\dfrac12$，$h\left(-2\right)=2k-1<0$，有负值．
+
+若 $k\geq\dfrac12$：$-2\leq x<0$ 时 $h\left(x\right)=\left(1-k\right)x+1$ 是一次函数，$h\left(-2\right)=2k-1\geq0$，$h\left(0\right)=1>0$，故 $h\left(x\right)\geq0$；$x<-2$ 时 $h\left(x\right)=-\left(1+k\right)x-3>2\left(1+k\right)-3\geq0$．
+
+无负值．
+
+临界直线 $k=\dfrac12$ 经过折线的顶点 $\left(-2,0\right)$．
+\end{branches}
+
+\result{所以 $-2<k<\dfrac12$，选 $\mathrm A$．}
+
+\centerfigure{\FigLxviFourQuad}{直线绕 $P\left(0,1\right)$ 转动：$k=-2$ 时与抛物线段相切于 $\left(1,-1\right)$，$k=\tfrac12$ 时经过折线的顶点 $\left(-2,0\right)$}
+\end{solution}
+
+\begin{remark}
+两个临界位置分别是相切与经过分段图像的顶点．
+
+选项 D 中的 $-6$ 来自方程 $\left(4+k\right)^2=4$ 的另一根，此时切点横坐标为 $-1$，不在 $x\geq0$ 的范围内．
+\end{remark}
+
+\importance{2}
+% 题源ID：L16-MMS2-E10；类别：原题；精确路径：素材/函数专题补充/2023学年延安中学高三期中原卷.pdf；题号：T11；范围：保留原题，仅统一符号和排版；原卷无参考答案，答案 (-2,2] 由 checks/verify_mms2.py 独立验算．
+\begin{example}[2023学年延安中学高三期中·T11][40mm]
+已知关于 $x$ 的方程 $x^2=a\left\lvert x+1\right\rvert+1$ 恰有 $2$ 个实数解，则实常数 $a$ 的取值范围是\blank{$\left(-2,2\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$x=-1$ 时两边都等于 $1$，对任意 $a$ 都是解}{条件化为 $x\neq-1$ 的解恰有 $1$ 个；分离参数 $a=\dfrac{x^2-1}{\left\lvert x+1\right\rvert}$，按 $x$ 与 $-1$ 的大小去绝对值，由水平直线 $y=a$ 与两段图像的公共点个数确定 $a$．}
+\end{thinkmap}
+
+\begin{solution}
+$x=-1$ 时两边都等于 $1$，故 $x=-1$ 对任意 $a$ 都是解．
+
+以下讨论 $x\neq-1$ 的解，须恰有 $1$ 个．
+
+\method{解法一（分离参数）}$x\neq-1$ 时，$a=\dfrac{x^2-1}{\left\lvert x+1\right\rvert}$．
+\begin{branches}
+\item[$x>-1$ 时：]$a=x-1$，严格增，取遍 $\left(-2,+\infty\right)$，每个值取一次．
+\item[$x<-1$ 时：]$a=1-x$，严格减，取遍 $\left(2,+\infty\right)$，每个值取一次．
+\end{branches}
+
+故 $x\neq-1$ 的解的个数：$a\leq-2$ 时为 $0$，$-2<a\leq2$ 时为 $1$，$a>2$ 时为 $2$．
+
+\result{所以 $a\in\left(-2,2\right]$．}
+
+\method{解法二（数形结合）}方程化为 $x^2-1=a\left\lvert x+1\right\rvert$，右边的图像是从点 $\left(-1,0\right)$ 出发的两条射线．
+
+\begin{branches}
+\item[$x>-1$ 时：]$x^2-1-a\left(x+1\right)=\left(x+1\right)\left(x-1-a\right)=0$，另一解 $x=a+1>-1\iff a>-2$．
+\item[$x<-1$ 时：]$x^2-1+a\left(x+1\right)=\left(x+1\right)\left(x-1+a\right)=0$，另一解 $x=1-a<-1\iff a>2$．
+\end{branches}
+
+\result{恰有 $2$ 个解 $\iff$ 两条射线中恰有一条与抛物线另有公共点 $\iff-2<a\leq2$．}
+
+\figurepair{\FigLxviYanSep}{$-2<a\leq2$ 时 $y=a$ 与图像恰有一个公共点}{\FigLxviYanRay}{$a=1$：另一个公共点为 $\left(2,3\right)$}
+\end{solution}
+
+\begin{remark}
+分离参数时 $x=-1$ 使分母为零，须先单独检验；两种解法都得到临界值 $-2$、$2$，分别对应 $a=x-1$ 与 $a=1-x$ 两支在 $x=-1$ 处取不到的端点．
+\end{remark}
+
+\importance{2}
+% 题源ID：L16-MMS2-E11；类别：原题；精确路径：素材/2022一模/134-2022黄浦一模.pdf；题号：T11；范围：保留原题，仅统一符号和排版；答案与原卷 [-5/4,5/4] 一致．
+\begin{example}[2022黄浦一模·T11][40mm]
+设 $b\in\R$，若曲线 $y^2=-\left\lvert x\right\rvert+1$ 与直线 $y=-x+b$ 有公共点，则 $b$ 的取值范围是\blank{$\left[-\dfrac54,\dfrac54\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$b=x+y$，曲线由两段抛物线弧组成，且关于原点对称}{公共点存在等价于 $b$ 属于 $x+y$ 在曲线上的取值范围：以 $y$ 为主元，按 $x$ 的符号分两段求二次函数的值域（解法一）；或平移直线，求与弧相切的临界位置（解法二）．}
+\end{thinkmap}
+
+\begin{solution}
+曲线上的点满足 $\left\lvert x\right\rvert=1-y^2$，$-1\leq y\leq1$．
+
+公共点存在 $\iff b$ 属于 $x+y$ 在曲线上的取值范围．
+
+\method{解法一（分离参数）}以 $y$ 为主元，分离 $b$：
+\begin{branches}
+\item[$x\geq0$ 时：]$x=1-y^2$，$b=x+y=-\left(y-\dfrac12\right)^2+\dfrac54$，$y\in\left[-1,1\right]$，取遍 $\left[-1,\dfrac54\right]$．
+\item[$x\leq0$ 时：]$x=y^2-1$，$b=y^2+y-1=\left(y+\dfrac12\right)^2-\dfrac54$，取遍 $\left[-\dfrac54,1\right]$．
+\end{branches}
+
+\result{所以 $b$ 的取值范围是 $\left[-\dfrac54,\dfrac54\right]$．}
+
+\method{解法二（数形结合）}以 $\left(-x,-y\right)$ 代替 $\left(x,y\right)$，曲线方程不变，曲线关于原点对称．
+
+直线 $x+y=b$ 与右侧弧 $x=1-y^2$ 联立得 $y^2-y+b-1=0$，判别式为零时 $b=\dfrac54$，切点 $\left(\dfrac34,\dfrac12\right)$ 在弧上．
+
+由对称性，$b=-\dfrac54$ 时直线与左侧弧相切．
+
+曲线是封闭曲线，直线在两条切线之间平移时与曲线有公共点．
+
+\result{故 $-\dfrac54\leq b\leq\dfrac54$．}
+
+\centerfigure{\FigLxviTangentStrip}{直线 $x+y=b$ 在两条切线之间时与曲线有公共点}
+\end{solution}
+
+\begin{remark}
+$b$ 是平行直线族 $x+y=b$ 的参数，所求范围是 $x+y$ 在曲线上的值域．
+\end{remark}
+
+\section{概率中的参数}
+
+\begin{conclusion}[概率中的参数]\label{l16b:prob}
+比较两个方案时，将概率或期望写成参数的函数后作差，因式分解或分组，由参数的范围判断差的符号；差的零点是决策的\term{临界值}．
+\end{conclusion}
+
+\begin{explanation}
+比较概率还可利用事件的包含关系：若 $A\subseteq B$，则 $P\left(A\right)\leq P\left(B\right)$，$B$ 中有不属于 $A$ 且概率为正的部分时不等号严格．
+\end{explanation}
+
+\begin{attention}
+差含多个参数时，按 $p_ip_j\left(1-p_k\right)$ 分组，每组在 $p_i\in\left(0,1\right)$ 时为正（例~12）；差是 $p$ 的二次函数时，先求它在 $\left(0,1\right)$ 内的零点，再按 $p$ 与零点的大小分三种情形作答，零点处两方案相同（例~13）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L16-MMS2-E12；类别：规范化整理；精确路径：素材/2025一模/07-2025徐汇一模.pdf；题号：T19；范围：题干指令“试比较……”改为“比较……”，其余不变；答案由 checks/verify_mms2.py 独立验算．
+\begin{example}[2025徐汇一模·T19][90mm]
+某企业招聘员工，指定“英语听说”“信息技术”“逻辑推理”作为三门考试课程．有两种考试方案：
+
+方案一：参加三门课程的考试，至少有两门及格为通过；
+
+方案二：在三门课程中，随机选取两门，并参加这两门课程的考试，两门都及格为通过．
+
+假设某应聘者参加三门指定课程考试及格的概率分别是 $p_1$、$p_2$、$p_3$（$p_i\in\left(0,1\right)$，$i=1,2,3$），且三门课程考试是否及格相互之间没有影响．
+\begin{parts}
+\item 分别求该应聘者选方案一考试通过的概率 $T_1$ 和选方案二考试通过的概率 $T_2$；
+\item 比较该应聘者在上述两种方案下考试通过的概率的大小，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（2）特征：$T_2$ 是三个 $P\left(A_iA_j\right)$ 的平均数，$T_1$ 含“至少两门及格”的全部情形}{作差后按“恰有两门及格”的三项整理，各项为正（解法一）；或由事件的包含关系，每个 $P\left(A_iA_j\right)$ 都小于 $T_1$（解法二）．}
+\end{thinkmap}
+
+\begin{solution}
+记 $A_i$ 为“第 $i$ 门及格”（$i=1,2,3$），$A_1$、$A_2$、$A_3$ 相互独立．
+\begin{parts}
+\item 方案一通过的事件是“恰有两门及格”的三种情形与“三门都及格”之并，各事件两两互斥．
+
+由概率的加法公式与独立事件的乘法公式，
+$$
+T_1=p_1p_2\left(1-p_3\right)+p_1p_3\left(1-p_2\right)+p_2p_3\left(1-p_1\right)+p_1p_2p_3=p_1p_2+p_1p_3+p_2p_3-2p_1p_2p_3 .
+$$
+
+方案二中三种选法等可能，各为 $\dfrac13$．
+
+由全概率公式，
+$$
+T_2=\frac13\left(p_1p_2+p_1p_3+p_2p_3\right) .
+$$
+
+\result{所以 $T_1=p_1p_2+p_1p_3+p_2p_3-2p_1p_2p_3$，$T_2=\dfrac13\left(p_1p_2+p_1p_3+p_2p_3\right)$．}
+\item \method{解法一（作差法）}
+$$
+T_1-T_2=\frac23\left(p_1p_2+p_1p_3+p_2p_3\right)-2p_1p_2p_3=\frac23\left[p_1p_2\left(1-p_3\right)+p_1p_3\left(1-p_2\right)+p_2p_3\left(1-p_1\right)\right] .
+$$
+由 $p_i\in\left(0,1\right)$，括号内三项都为正，故 $T_1>T_2$．
+
+\result{所以选方案一通过的概率较大．}
+
+\method{解法二（事件的包含关系）}对任意两门课程 $i$、$j$，记另一门为 $k$．
+
+事件 $A_iA_j$ 包含于“至少两门及格”；“第 $k$ 门及格，且 $i$、$j$ 中恰有一门及格”也包含于“至少两门及格”，与 $A_iA_j$ 互斥，且概率为正．
+
+故 $P\left(A_iA_j\right)<T_1$．
+
+$T_2$ 是三个 $P\left(A_iA_j\right)$ 的平均数，所以 $T_2<T_1$．
+
+\result{所以选方案一通过的概率较大．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+含三个参数的比较，作差后按 $p_ip_j\left(1-p_k\right)$ 分组即可判断符号；解法二不计算差，由 $T_2$ 是三个较小概率的平均数得到结论．
+\end{remark}
+
+\importance{2}
+% 题源ID：L16-MMS2-E13；类别：改编；精确路径：素材/函数专题补充/2023学年进才中学高三上月考原卷.pdf；题号：T19；范围：保留情境与计分规则，新增项目的完成概率由 1/3 改为参数 p，原第（1）问（方案一的分布）改为方案二得分的分布，原第（2）问改为按 p 讨论选择；答案由 checks/verify_mms2.py 独立验算．
+\begin{example}[2023学年进才中学高三月考·T19][90mm]
+某学校举行趣味运动比赛，每位运动员需参加 $3$ 个项目．传统项目完成得 $30$ 分，未完成得 $0$ 分；对于新增项目，两个新增项目都未完成得 $0$ 分，只完成 $1$ 个得 $40$ 分，完成 $2$ 个得 $90$ 分．有两种参赛方案：
+
+方案一：只参加 $3$ 个传统项目；
+
+方案二：参加 $1$ 个传统项目和 $2$ 个新增项目．
+
+某运动员完成每个传统项目的概率均为 $\dfrac12$，完成每个新增项目的概率均为 $p$（$0<p<1$），且各项目是否完成相互独立．
+\begin{parts}
+\item 若该运动员选择方案二，记得分为 $Y$，求 $Y$ 的分布与期望 $E\left[Y\right]$；
+\item 以得分的期望为依据，讨论该运动员应选择哪种方案．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）$E\left[Y\right]-E\left[X\right]=10\left(p^2+8p-3\right)$ 在 $\left(0,1\right)$ 上严格增，零点为 $p_0=\sqrt{19}-4$}
+
+\map{\casesplit{$p$ 与 $p_0$ 的大小}{\when{$0<p<p_0$}{选方案一}\\\when{$p=p_0$}{两方案均可}\\\when{$p_0<p<1$}{选方案二}}}
+\end{thinkmap}
+
+\begin{solution}
+记方案二中传统项目得分为 $T$，新增项目得分为 $N$，则 $Y=T+N$，且 $T$ 与 $N$ 相互独立．
+
+$T$ 取 $0$、$30$，概率各为 $\dfrac12$；由独立重复试验，$N$ 取 $0$、$40$、$90$ 的概率分别为 $\left(1-p\right)^2$、$2p\left(1-p\right)$、$p^2$．
+\begin{parts}
+\item 由相互独立事件的概率乘法公式，$Y$ 的分布为
+$$
+\begin{pmatrix}0&30&40&70&90&120\\\dfrac{\left(1-p\right)^2}2&\dfrac{\left(1-p\right)^2}2&p\left(1-p\right)&p\left(1-p\right)&\dfrac{p^2}2&\dfrac{p^2}2\end{pmatrix} .
+$$
+
+\result{由期望的性质，$E\left[Y\right]=E\left[T\right]+E\left[N\right]=15+80p\left(1-p\right)+90p^2=10p^2+80p+15$．}
+\item 方案一的得分 $X=30Z$，$Z\sim B\left(3,\dfrac12\right)$，$E\left[X\right]=30\times\dfrac32=45$．
+
+$$
+E\left[Y\right]-E\left[X\right]=10\left(p^2+8p-3\right) ,
+$$
+在 $\left(0,1\right)$ 内的零点为 $p_0=\sqrt{19}-4\approx0.359$，且 $p\in\left(0,1\right)$ 时 $p^2+8p-3$ 严格增．
+
+\begin{branches}
+\item[$0<p<\sqrt{19}-4$ 时：]$E\left[Y\right]<E\left[X\right]$，应选方案一；
+\item[$p=\sqrt{19}-4$ 时：]两方案期望相等，均可；
+\item[$\sqrt{19}-4<p<1$ 时：]应选方案二．
+\end{branches}
+
+\result{所以 $0<p<\sqrt{19}-4$ 时选方案一，$\sqrt{19}-4<p<1$ 时选方案二，$p=\sqrt{19}-4$ 时两方案均可．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+期望之差是参数 $p$ 的二次函数，在 $\left(0,1\right)$ 上单调，唯一零点即决策的临界值．
+
+原题取 $p=\dfrac13<\sqrt{19}-4$，结论为选方案一．
+\end{remark}

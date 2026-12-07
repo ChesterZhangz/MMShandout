@@ -1,0 +1,424 @@
+% !FRR editorial-standard: 2026-07
+% ExerciseVIII 第三套（第三课等差数列与等比数列之后，3月20日交，限时80分钟）：专题第3、5、9、13题（数列），间隔复习第20题（第二课）．
+% 题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{03}
+
+\section{填空题}
+\sectionnote{本大题共有11题，满分49分，第1—6题每题4分，第7—11题每题5分．}
+
+% 题源ID：EVIII-S03-T01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/06-2023静安二模.pdf（第1页，答案第5页）；题号：T1；范围：仅统一符号与排版．教学功能：由交集中的元素确定参数，并检验元素的互异性．
+\begin{exercise}[2023静安二模·T1]
+若集合 $A=\left\{2,\log_2a\right\}$，$B=\left\{a,b\right\}$，且 $A\cap B=\left\{0\right\}$，则 $A\cup B=$\blank[5em]{$\left\{0,1,2\right\}$}．
+\end{exercise}
+\begin{approach}
+由元素的所属关系列方程，求出参数后回代检验集合中元素的互异性与交集条件（秋季第一课\enspace 集合的元素与区间运算）．
+\end{approach}
+\begin{solution}
+由 $0\in A$，得 $\log_2a=0$，$a=1$；由 $0\in B=\left\{1,b\right\}$，得 $b=0$．此时 $A=\left\{0,2\right\}$，$B=\left\{0,1\right\}$，$A\cap B=\left\{0\right\}$，符合题意，所以 $A\cup B=\left\{0,1,2\right\}$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/15-2025静安二模.pdf（第1页，答案第5页）；题号：T2；范围：仅统一符号与排版．教学功能：分式不等式化为整式不等式．
+\begin{exercise}[2025静安二模·T2]
+不等式 $\dfrac{2x-1}{x+2}<0$ 的解集为\blank[5em]{$\left(-2,\dfrac12\right)$}．
+\end{exercise}
+\begin{approach}
+分式不等式等价于分子、分母乘积的不等式，分母不为零（秋季第二课\enspace 一元二次不等式与分式不等式）．
+\end{approach}
+\begin{solution}
+$\dfrac{2x-1}{x+2}<0\Leftrightarrow\left(2x-1\right)\left(x+2\right)<0\Leftrightarrow-2<x<\dfrac12$，解集为 $\left(-2,\dfrac12\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T03；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/06-2023静安二模.pdf（第1页，答案第5页）；题号：T2（本卷作第3题）；范围：仅统一符号与排版．教学功能：用首项与公比表示等比数列的项，由等差中项列方程．
+\begin{exercise}[2023静安二模·T2]
+已知 $\left\{a_n\right\}$ 是公比为 $q$ 的等比数列，且 $a_2$、$a_4$、$a_6$ 成等差数列，则 $q^2=$\blank[3em]{$1$}．
+\end{exercise}
+\begin{solution}
+由 $2a_4=a_2+a_6$，得 $2a_1q^3=a_1q+a_1q^5$．因为 $a_1\neq0$，$q\neq0$，所以 $q^4-2q^2+1=0$，即 $\left(q^2-1\right)^2=0$，$q^2=1$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T04；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/152-2023静安一模.pdf（第1页，答案第5页）；题号：T2（本卷作第4题）；范围：仅统一符号与排版．教学功能：复数的除法与复数的几何意义．
+\begin{exercise}[2023静安一模·T2]
+已知复数 $z=\dfrac{-1+2a\mathrm i}{a-\mathrm i}$（$\mathrm i$ 为虚数单位）在复平面内对应的点位于第二象限，则实数 $a$ 的取值范围是\blank[6em]{$\left(\dfrac{\sqrt2}2,+\infty\right)$}．
+\end{exercise}
+\begin{approach}
+先化为 $x+y\mathrm i$ 的形式，再由对应点 $\left(x,y\right)$ 的位置列不等式组（秋季第七课\enspace 复数的几何意义）．
+\end{approach}
+\begin{solution}
+$z=\dfrac{\left(-1+2a\mathrm i\right)\left(a+\mathrm i\right)}{a^2+1}=\dfrac{-3a+\left(2a^2-1\right)\mathrm i}{a^2+1}$．对应的点在第二象限，当且仅当 $-3a<0$ 且 $2a^2-1>0$，解得 $a>\dfrac{\sqrt2}2$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T05；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/169-2024静安一模.pdf（第1页，答案第5页）；题号：T5；范围：仅统一符号与排版．教学功能：校考补充题型（编写计划第五节第3部分），无穷等比数列各项和公式及公比的条件．
+\begin{exercise}[2024静安一模·T5]
+计算：$\sum\limits_{i=1}^{+\infty}\left(\dfrac23\right)^i=$\blank[3em]{$2$}．
+\end{exercise}
+\begin{solution}
+这是首项 $a_1=\dfrac23$、公比 $q=\dfrac23$ 的无穷等比数列的各项和．由 $0<q<1$，得各项和为 $\dfrac{a_1}{1-q}=2$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T06；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/164-2024普陀一模.pdf（第1页，答案第5页）；题号：T5（本卷作第6题）；范围：仅统一符号与排版．教学功能：由二项展开式的通项写出指定项的系数．
+\begin{exercise}[2024普陀一模·T5]
+设 $\left(1-2x\right)^n=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4+\cdots+a_nx^n$，若 $a_0+a_4=17$，则 $n=$\blank[3em]{$4$}．
+\end{exercise}
+\begin{approach}
+由通项 $T_{r+1}=\mathrm C_n^r\left(-2x\right)^r$ 写出 $x^4$ 的系数（寒假第一课\enspace 二项展开式的通项）．
+\end{approach}
+\begin{solution}
+$a_0=1$，$a_4=\mathrm C_n^4\left(-2\right)^4=16\mathrm C_n^4$．由 $1+16\mathrm C_n^4=17$，得 $\mathrm C_n^4=1$，又 $n\geq4$，所以 $n=4$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/12-2023普陀二模.pdf（第1页，答案第5页）；题号：T7；范围：仅统一单位与排版．教学功能：熔铸前后体积不变，由体积求半径与表面积．
+\begin{exercise}[2023普陀二模·T7]
+现有一个底面半径为 $2\,\mathrm{cm}$、高为 $9\,\mathrm{cm}$ 的圆柱形铁料，若将其熔铸成一个球形实心工件，则该工件的表面积为\blank[3em]{$36\pi$}$\mathrm{cm}^2$（损耗忽略不计）．
+\end{exercise}
+\begin{solution}
+圆柱的体积为 $\pi\cdot2^2\cdot9=36\pi$．设球的半径为 $R$，由 $\dfrac43\pi R^3=36\pi$，得 $R^3=27$，$R=3$，表面积为 $4\pi R^2=36\pi\,\mathrm{cm}^2$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T08；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/15-2025静安二模.pdf（第1页，答案第5页）；题号：T7（本卷作第8题）；范围：“不放回的”改为“不放回地”，其余不变．教学功能：不放回摸球中的条件概率，用缩小的样本空间计算．
+\begin{exercise}[2025静安二模·T7]
+设一个罐子中有大小与质地相同的黑、白、红三个球，不放回地每次摸一个球，设第一次没有摸到黑球是事件 $A$，第二次没有摸到黑球是事件 $B$，则 $P\left(B\mid A\right)$ 的值为\blank[3em]{$\dfrac12$}．
+\end{exercise}
+\begin{approach}
+条件概率可在事件 $A$ 所含的结果中计数，也可按 $A$ 发生后剩余的球直接计算（寒假第二课\enspace 条件概率与全概率公式）．
+\end{approach}
+\begin{solution}
+依次摸出两个球的结果共 $3\times2=6$ 种，且等可能．事件 $A$ 即第一次摸到白球或红球，含 $2\times2=4$ 种结果；事件 $AB$ 即前两次摸到白球与红球，含 $2$ 种结果．所以 $P\left(B\mid A\right)=\dfrac{n\left(AB\right)}{n\left(A\right)}=\dfrac24=\dfrac12$．
+
+也可在事件 $A$ 发生后考虑：罐中剩下黑球与另一个球，第二次没有摸到黑球的概率为 $\dfrac12$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/06-2025普陀二模.pdf（第1页，答案第5页）；题号：T4（本卷作第9题）；范围：仅统一符号与排版；原卷答案页作 9/2，与题面 S_5/a_10 不符（9/2 是 S_9/a_10 的值），本卷按题面验算为 3/2，见 SOURCES.md．教学功能：由对任意 n 成立的项的关系确定首项与公差的关系，再用求和公式．
+\begin{exercise}[2025普陀二模·T4]
+设 $n\in\N^*$，$S_n$ 是等差数列 $\left\{a_n\right\}$ 的前 $n$ 项和，若 $a_{3n}=3a_n\neq0$，则 $\dfrac{S_5}{a_{10}}$ 的值为\blank[3em]{$\dfrac32$}．
+\end{exercise}
+\begin{solution}
+设公差为 $d$．由 $a_{3n}=3a_n$，得 $a_1+\left(3n-1\right)d=3a_1+3\left(n-1\right)d$，即 $a_1=d$，所以 $a_n=nd$，且 $d\neq0$．于是 $S_5=5a_3=15d$，$a_{10}=10d$，$\dfrac{S_5}{a_{10}}=\dfrac32$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/07-2024普陀二模.pdf（第1页，答案第5页）；题号：T9（本卷作第10题）；范围：仅统一向量记号与排版．教学功能：投影向量与数量积，模的等式化为数量积．
+\begin{exercise}[2024普陀二模·T9]
+若向量 $\overrightarrow{a}$ 在向量 $\overrightarrow{b}$ 上的投影为 $\dfrac13\overrightarrow{b}$，且 $\left\lvert3\overrightarrow{a}-\overrightarrow{b}\right\rvert=\left\lvert\overrightarrow{a}+\overrightarrow{b}\right\rvert$，则 $\cos\left\langle\overrightarrow{a},\overrightarrow{b}\right\rangle=$\blank[3em]{$\dfrac{\sqrt3}3$}．
+\end{exercise}
+\begin{approach}
+投影向量的系数为 $\dfrac{\overrightarrow{a}\cdot\overrightarrow{b}}{\left\lvert\overrightarrow{b}\right\rvert^2}$，模的等式两边平方后化为数量积（秋季第七课\enspace 平面向量的线性表示与数量积）．
+\end{approach}
+\begin{solution}
+$\overrightarrow{a}$ 在 $\overrightarrow{b}$ 上的投影为 $\dfrac{\overrightarrow{a}\cdot\overrightarrow{b}}{\left\lvert\overrightarrow{b}\right\rvert^2}\overrightarrow{b}=\dfrac13\overrightarrow{b}$，故 $\overrightarrow{a}\cdot\overrightarrow{b}=\dfrac13\left\lvert\overrightarrow{b}\right\rvert^2$．由 $\left\lvert3\overrightarrow{a}-\overrightarrow{b}\right\rvert^2=\left\lvert\overrightarrow{a}+\overrightarrow{b}\right\rvert^2$，得 $8\left\lvert\overrightarrow{a}\right\rvert^2=8\overrightarrow{a}\cdot\overrightarrow{b}$，所以 $\left\lvert\overrightarrow{a}\right\rvert^2=\dfrac13\left\lvert\overrightarrow{b}\right\rvert^2$．因此
+$$
+\cos\left\langle\overrightarrow{a},\overrightarrow{b}\right\rangle=\dfrac{\overrightarrow{a}\cdot\overrightarrow{b}}{\left\lvert\overrightarrow{a}\right\rvert\left\lvert\overrightarrow{b}\right\rvert}=\dfrac{\frac13\left\lvert\overrightarrow{b}\right\rvert^2}{\frac{\sqrt3}3\left\lvert\overrightarrow{b}\right\rvert^2}=\dfrac{\sqrt3}3 .
+$$
+\end{solution}
+
+% 题源ID：EVIII-S03-T11；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/10-2025静安一模.pdf（第1页，答案第5页）；题号：T10（本卷作第11题）；范围：原图按原卷重绘（楼、两层的视线与仰角、塔与距离 d）；“如右图所示”改为“如图”．教学功能：两个直角三角形的公共边，由仰角的正切表示高度差．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，标出 A、B 两层的水平线、仰角与楼塔距离 d．
+\begin{exercise}[2025静安一模·T10][0pt][{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round]
+  \coordinate (A) at (0,.5); \coordinate (B) at (0,1.12); \coordinate (T) at (3.7,3.35);
+  \draw[mmsInk,line width=.6pt] (0,0)--(0,1.6) (-.25,1.6)--(0,1.6);
+  \foreach \y in {.12,.36,.62,.86,1.12,1.38}{\draw[mmsInk,line width=.35pt] (-.13,\y) rectangle (0,\y+.11);}
+  \draw[mmsInk,line width=1.1pt] (3.7,0)--(T);
+  \draw[mmsInk,line width=.5pt,fill=white] (3.7,2.55) circle[radius=.09];
+  \draw[mmsMuted,line width=.4pt,dash pattern=on 1mm off .8mm] (0,0)--(3.7,0);
+  \draw[mmsInk,line width=.45pt] (A)--(.85,.5) (B)--(.85,1.12);
+  \draw[mmsMuted,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(T) (B)--(T);
+  \draw[mmsMuted,line width=.4pt] (.55,.5) arc[start angle=0,end angle=37.6,radius=.55];
+  \draw[mmsMuted,line width=.4pt] (.55,1.12) arc[start angle=0,end angle=31.1,radius=.55];
+  \node[mmsInk] at (.72,.66) {$\alpha$};
+  \node[mmsInk] at (.72,1.28) {$\beta$};
+  \node[left,inner sep=1.5pt] at (-.13,.555) {$A$};
+  \node[left,inner sep=1.5pt] at (-.13,1.175) {$B$};
+  \node[below,inner sep=2pt] at (1.85,0) {$d$};
+\end{tikzpicture}}]
+  如图，小明和小宁家都住在东方明珠塔附近的同一幢楼上，小明家在 $A$ 层，小宁家位于小明家正上方的 $B$ 层，已知 $AB=a$．小明在家测得东方明珠塔尖的仰角为 $\alpha$，小宁在家测得东方明珠塔尖的仰角为 $\beta$，则他俩所住的这幢楼与东方明珠塔之间的距离 $d=$\blank[6em]{$\dfrac a{\tan\alpha-\tan\beta}$}．
+\end{exercise}
+\begin{solution}
+设塔尖比 $A$ 层高 $h$，则 $h=d\tan\alpha$，塔尖比 $B$ 层高 $h-a=d\tan\beta$．两式相减，得 $a=d\left(\tan\alpha-\tan\beta\right)$，所以 $d=\dfrac a{\tan\alpha-\tan\beta}$，也可写成 $\dfrac{a\cos\alpha\cos\beta}{\sin\left(\alpha-\beta\right)}$．
+\end{solution}
+
+\section{选择题}
+\sectionnote{本大题共有3题，满分13分，第13、14题每题4分，第15题5分．}
+\setexercisenumber{13}
+
+% 题源ID：EVIII-S03-T13；类别：原创；精确路径：—；题号：—；范围：自编判断题，四个结论分别对应等差、等比数列判定中的常见错误（前n项和含常数项、项为零、对数的定义域）．教学功能：用定义判定等差、等比数列，检验首项与各项不为零的条件．
+\begin{exercise}
+设 $\left\{a_n\right\}$ 是无穷数列，$S_n$ 是它的前 $n$ 项和，则下列结论中正确的是\choice{$\mathrm B$}
+\begin{choices}(1)
+  \task 若 $S_n=n^2+1$（$n\in\N^*$），则 $\left\{a_n\right\}$ 是等差数列
+  \task 若 $\left\{a_n\right\}$ 是等差数列，则 $\left\{2^{a_n}\right\}$ 是等比数列
+  \task 若 $a_{n+1}^2=a_na_{n+2}$ 对任意 $n\in\N^*$ 成立，则 $\left\{a_n\right\}$ 是等比数列
+  \task 若 $\left\{a_n\right\}$ 是等比数列，则 $\left\{\lg a_n\right\}$ 是等差数列
+\end{choices}
+\end{exercise}
+\begin{approach}
+判定等比数列须保证各项不为零，判定等差数列须检验首项是否满足 $n\geq2$ 时的通项；否定一个结论只需一个反例（秋季第一课\enspace 量词命题与命题的否定；寒假 MMS2 第十课\enspace 判断题的反例构造）．
+\end{approach}
+\begin{solution}
+A：$a_1=S_1=2$，当 $n\geq2$ 时 $a_n=S_n-S_{n-1}=2n-1$，$a_2-a_1=1$，$a_3-a_2=2$，不是等差数列，错误．
+
+B：设 $\left\{a_n\right\}$ 的公差为 $d$，则 $2^{a_n}>0$，且 $\dfrac{2^{a_{n+1}}}{2^{a_n}}=2^{a_{n+1}-a_n}=2^d$ 为常数，$\left\{2^{a_n}\right\}$ 是公比为 $2^d$ 的等比数列，正确．
+
+C：各项均为 $0$ 的数列满足 $a_{n+1}^2=a_na_{n+2}$，但不是等比数列，错误．D：等比数列 $a_n=\left(-1\right)^n$ 的各项为负数或 $1$，$\lg a_1$ 无意义，错误．选 $\mathrm B$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T14；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/07-2024普陀二模.pdf（第2页，答案第5页）；题号：T13（本卷作第14题）；范围：仅统一符号与排版．教学功能：样本空间的样本点须完整、互不重复，并与“一次取出”的无序性一致．
+\begin{exercise}[2024普陀二模·T13]
+从放有两个红球、一个白球的袋子中一次任意取出两个球，两个红球分别记为 $A$、$B$，白球记为 $C$，则它的一个样本空间可以是\choice{$\mathrm B$}
+\begin{choices}(2)
+  \task $\left\{AB,BC\right\}$
+  \task $\left\{AB,AC,BC\right\}$
+  \task $\left\{AB,BA,BC,CB\right\}$
+  \task $\left\{AB,BA,AC,CA,CB\right\}$
+\end{choices}
+\end{exercise}
+\begin{approach}
+写样本空间时检查样本点是否完整、是否重复，有序与无序由试验方式决定（寒假第二课\enspace 古典概型与事件的关系）．
+\end{approach}
+\begin{solution}
+一次取出两个球，结果与顺序无关，所有可能结果为取出 $A$ 与 $B$、$A$ 与 $C$、$B$ 与 $C$，样本空间为 $\left\{AB,AC,BC\right\}$．选项 A 缺少 $AC$；选项 C、D 按顺序区分 $AB$ 与 $BA$，与一次取出不符，且分别缺少 $AC$、$BC$ 对应的结果．选 $\mathrm B$．
+\end{solution}
+
+% 题源ID：EVIII-S03-T15；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/164-2024普陀一模.pdf（第1—2页，答案第5页）；题号：T13（本卷作第15题）；范围：原图按原卷重绘；“如图所示”改为“（如图）”；其余不变．教学功能：由图形条件确定椭圆，判断切线条数、两曲线上点的最大距离与直线和曲线的公共点．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意椭圆与圆在短轴端点处相切．
+\begin{exercise}[2024普陀一模·T13][0pt][{%
+\begin{tikzpicture}[x=.5cm,y=.5cm,font=\footnotesize,line cap=round]
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.5mm]}] (-3.3,0)--(3.5,0) node[right,inner sep=1pt] {$x$};
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.5mm]}] (0,-2.6)--(0,2.8) node[above,inner sep=1pt] {$y$};
+  \draw[mmsInk,line width=.55pt] (0,0) ellipse[x radius=2.828,y radius=2];
+  \draw[mmsInk,line width=.55pt] (0,0) circle[radius=2];
+  \node[below left,inner sep=1.5pt] at (0,0) {$O$};
+\end{tikzpicture}}]
+  若椭圆 $\Gamma$ 的两个顶点和焦点都在圆 $O:x^2+y^2=4$ 上（如图），则下列结论正确的是\choice{$\mathrm C$}
+  \begin{choices}(1)
+    \task 椭圆 $\Gamma$ 的方程是 $\dfrac{x^2}4+\dfrac{y^2}2=1$
+    \task 过椭圆 $\Gamma$ 上的点作圆 $O$ 的切线，一定有两条
+    \task 圆 $O$ 上的点与椭圆 $\Gamma$ 上的点的距离的最大值是 $2\left(\sqrt2+1\right)$
+    \task 直线 $x+y+2\sqrt2=0$ 与椭圆 $\Gamma$ 有交点，与圆 $O$ 无交点
+  \end{choices}
+\end{exercise}
+\begin{approach}
+圆外一点与圆上点距离的最值，转化为该点到圆心的距离加、减半径（秋季第十五课\enspace 圆的性质）．
+\end{approach}
+\begin{solution}
+由图，焦点 $\left(\pm2,0\right)$ 与短轴端点 $\left(0,\pm2\right)$ 在圆 $O$ 上，$c=b=2$，$a^2=b^2+c^2=8$，$\Gamma:\dfrac{x^2}8+\dfrac{y^2}4=1$，选项 A 错误．点 $\left(0,2\right)$ 在椭圆上也在圆上，过该点作圆 $O$ 的切线只有一条，选项 B 错误．
+
+设 $P$ 在 $\Gamma$ 上，$Q$ 在圆 $O$ 上，则 $\left\lvert PQ\right\rvert\leq\left\lvert PO\right\rvert+\left\lvert OQ\right\rvert\leq2\sqrt2+2$，当 $P\left(2\sqrt2,0\right)$，$Q\left(-2,0\right)$ 时取等号，最大值为 $2\left(\sqrt2+1\right)$，选项 C 正确．
+
+原点到直线 $x+y+2\sqrt2=0$ 的距离为 $\dfrac{2\sqrt2}{\sqrt2}=2$，直线与圆 $O$ 相切，有一个公共点，选项 D 错误．
+
+综上，选 $\mathrm C$．
+\end{solution}
+
+\section{解答题}
+\sectionnote{本大题共有4题，满分60分，第17—19题每题14分，第20题18分；解答下列各题必须写出必要的步骤．}
+\setexercisenumber{17}
+
+% 题源ID：EVIII-S03-T17；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/03-2025奉贤一模.pdf（第3页，答案第5页）；题号：T18（本卷作第17题）；范围：两幅频率分布直方图按原卷重绘；分值由6、8分改为4、4、6分；原第（2）问的条件移入题干；新增第（3）问“判断事件A与B是否独立”；其余不变．教学功能：由频率分布直方图求参数与平均值，分层抽样分配样本，用 P(AB)=P(A)P(B) 判断独立性．
+\begin{exercise}[2025奉贤一模·T18]
+\partmarks{4,4,6}
+某芯片代工厂生产甲、乙两种型号的芯片，为了解芯片的某项指标，从这两种芯片中各抽取 $100$ 件进行检测，获得该项指标的频率分布直方图（如图）．
+
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；两幅频率分布直方图给出本题的全部数据，读图是解题任务．
+\centerfigure{%
+  \begin{tikzpicture}[x=.8mm,y=.9mm,font=\scriptsize,line cap=round]
+    % 甲型芯片：纵轴 1 个单位为 0.001．
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (0,0)--(0,30) node[right,inner sep=1.5pt] {频率/组距};
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (0,0)--(78,0) node[right,inner sep=1pt] {指标};
+    \draw[mmsMuted,line width=.4pt] (3,0) .. controls (4,1.2) and (5,-1.2) .. (6,0);
+    \foreach \y/\t in {2/0.002,5/0.005,20/x,23/0.023,25/0.025}{
+      \node[left,inner sep=1.2pt,font=\tiny] at (0,\y) {$\t$};}
+    \draw[mmsRule,line width=.35pt,dash pattern=on .8mm off .6mm] (0,2)--(10,2) (0,5)--(20,5) (0,20)--(60,20) (0,23)--(30,23) (0,25)--(40,25);
+    \foreach \a/\h in {10/2,20/5,30/23,40/25,50/25,60/20}{
+      \draw[mmsInk,line width=.5pt] (\a,0) rectangle (\a+10,\h);}
+    \foreach \v [count=\i from 1] in {40,50,60,70,80,90,100}{
+      \node[below,inner sep=1.2pt] at (\i*10,0) {$\v$};}
+    \node[below,inner sep=1.2pt] at (0,0) {$0$};
+    \node[font=\footnotesize] at (39,-7.5) {甲型芯片};
+    % 乙型芯片．
+    \begin{scope}[xshift=84mm]
+      \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (0,0)--(0,37) node[right,inner sep=1.5pt] {频率/组距};
+      \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (0,0)--(70,0) node[right,inner sep=1pt] {指标};
+      \draw[mmsMuted,line width=.4pt] (3,0) .. controls (4,1.2) and (5,-1.2) .. (6,0);
+      \foreach \y/\t in {2/0.002,10/0.010,26/0.026,30/0.030,32/0.032}{
+        \node[left,inner sep=1.2pt,font=\tiny] at (0,\y) {$\t$};}
+      \draw[mmsRule,line width=.35pt,dash pattern=on .8mm off .6mm] (0,2)--(10,2) (0,10)--(50,10) (0,26)--(20,26) (0,30)--(40,30) (0,32)--(30,32);
+      \foreach \a/\h in {10/2,20/26,30/32,40/30,50/10}{
+        \draw[mmsInk,line width=.5pt] (\a,0) rectangle (\a+10,\h);}
+      \foreach \v [count=\i from 1] in {20,30,40,50,60,70}{
+        \node[below,inner sep=1.2pt] at (\i*10,0) {$\v$};}
+      \node[below,inner sep=1.2pt] at (0,0) {$0$};
+      \node[font=\footnotesize] at (35,-7.5) {乙型芯片};
+    \end{scope}
+  \end{tikzpicture}}{甲、乙两种芯片指标的频率分布直方图}
+
+假设数据在组内均匀分布，以样本估计总体，以事件发生的频率作为相应事件发生的概率．已知甲型芯片指标在 $\left[80,100\right)$ 内为航天级芯片，乙型芯片指标在 $\left[60,70\right)$ 内为航天级芯片．现分别采用分层抽样的方式，从甲型芯片指标在 $\left[70,90\right)$ 内取 $2$ 件，乙型芯片指标在 $\left[50,70\right)$ 内取 $4$ 件，再从这 $6$ 件中任取 $2$ 件．
+
+\begin{parts}
+\item 求频率分布直方图中 $x$ 的值，并估计乙型芯片该项指标的平均值（同一组中的数据用该组区间的中点值为代表）；\answerspace{6}
+\item 求取出的 $2$ 件中至少有一件为航天级芯片的概率；\answerspace{6}
+\item 记事件 $A$ 为“取出的 $2$ 件中至少有一件为航天级芯片”，事件 $B$ 为“取出的 $2$ 件芯片型号相同”，判断事件 $A$ 与 $B$ 是否独立，并说明理由．\answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问由频率之和为 $1$ 求参数，用组中值估计平均值；第（2）问按各层频率之比分配样本（寒假第三课\enspace 平均数、方差与分层抽样）；第（3）问按定义比较 $P\left(AB\right)$ 与 $P\left(A\right)P\left(B\right)$，两事件“在同一试验中”不能作为判断独立的依据（寒假第二课\enspace 古典概型与事件的关系）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 由各组频率之和为 $1$，得 $\left(0.002+0.005+0.023+0.025+0.025+x\right)\times10=1$，$x=0.02$．\score{2}
+
+  乙型芯片该项指标的平均值约为 $25\times0.02+35\times0.26+45\times0.32+55\times0.30+65\times0.10=47$．\score{2}
+  \item 甲型芯片指标在 $\left[70,80\right)$、$\left[80,90\right)$ 内的频率都是 $0.25$，取出的 $2$ 件中两组各 $1$ 件，其中 $\left[80,90\right)$ 内的 $1$ 件为航天级；乙型芯片指标在 $\left[50,60\right)$、$\left[60,70\right)$ 内的频率之比为 $0.30:0.10=3:1$，取出的 $4$ 件中两组分别为 $3$ 件、$1$ 件，其中 $\left[60,70\right)$ 内的 $1$ 件为航天级．所以 $6$ 件中恰有 $2$ 件航天级芯片．\score{2}
+
+  从 $6$ 件中任取 $2$ 件共 $\mathrm C_6^2=15$ 种等可能的结果，所求概率为 $1-\dfrac{\mathrm C_4^2}{15}=\dfrac35$．\score{2}
+  \item 由第（2）问，$P\left(A\right)=\dfrac35$．$2$ 件型号相同的取法有 $\mathrm C_2^2+\mathrm C_4^2=7$ 种，$P\left(B\right)=\dfrac7{15}$．\score{2}
+
+  $AB$ 表示“$2$ 件型号相同且至少有一件为航天级”：$2$ 件都是甲型时 $1$ 种，$2$ 件都是乙型且含乙型航天级芯片时 $3$ 种，共 $4$ 种，$P\left(AB\right)=\dfrac4{15}$．\score{2}
+
+  $P\left(A\right)P\left(B\right)=\dfrac35\cdot\dfrac7{15}=\dfrac7{25}\neq\dfrac4{15}=P\left(AB\right)$，所以事件 $A$ 与 $B$ 不独立．\score{2}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S03-T18；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/12-2023普陀二模.pdf（第2页，答案第5页）；题号：T17（本卷作第18题）；范围：原图按原卷重绘；第（2）问由“求三棱锥 C-ABC₁ 的体积”改为“求二面角 C₁-AB-C 的大小”（按上海卷第18题的度量设问，答案用反三角函数表示）；教师版解答另配辅助图．教学功能：由勾股定理的逆定理与侧棱垂直底面证线面垂直、线线垂直；由线面角求侧棱长，用三垂线定理作二面角的平面角．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，虚线示意三棱锥 C-ABC₁ 的各棱．
+\begin{exercise}[2023普陀二模·T17][0pt][{%
+\begin{tikzpicture}[x=1.45cm,y=1.45cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.2,.57); \coordinate (C) at (.82,.58);
+  \coordinate (A1) at (0,1.48); \coordinate (B1) at (2.2,2.05); \coordinate (C1) at (.82,2.06);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(C)--(B) (C)--(C1) (A)--(C1)--(B);
+  \draw[mmsInk,line width=.6pt] (A)--(B)--(B1)--(A1)--cycle (A1)--(C1)--(B1);
+  \foreach \p/\q in {A/below left,B/below right,C/above left,A1/left,B1/right,C1/above}{
+    \fill[mmsInk] (\p) circle[radius=.22mm];}
+  \node[below left,inner sep=1.2pt] at (A) {$A$};
+  \node[below right,inner sep=1.2pt] at (B) {$B$};
+  \node[left,inner sep=2pt] at ($(C)+(0,.06)$) {$C$};
+  \node[left,inner sep=1.5pt] at (A1) {$A_1$};
+  \node[right,inner sep=1.5pt] at (B1) {$B_1$};
+  \node[above,inner sep=1.5pt] at (C1) {$C_1$};
+\end{tikzpicture}}]
+\partmarks{6,8}
+如图，在直三棱柱 $ABC-A_1B_1C_1$ 中，$AC=4$，$BC=3$，$AB=5$．
+
+\begin{parts}
+\item 求证：$AC\perp BC_1$；\answerspace{12}
+\item 设 $AC_1$ 与底面 $ABC$ 所成角的大小为 $60^\circ$，求二面角 $C_1-AB-C$ 的大小．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问先证 $AC\perp$ 平面 $BCC_1B_1$，再由线面垂直得线线垂直（秋季第十课\enspace 线面垂直与三垂线定理）；第（2）问由线面角求出侧棱长，再由三垂线定理作出二面角的平面角，也可用两个平面的法向量求二面角（秋季第十一课\enspace 二面角：平面角的作法与向量求法）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 在 $\triangle ABC$ 中，$AC^2+BC^2=16+9=25=AB^2$，所以 $\angle ACB=90^\circ$，$AC\perp BC$．\score{2}
+
+  因为 $CC_1\perp$ 平面 $ABC$，$AC\subset$ 平面 $ABC$，所以 $CC_1\perp AC$．\score{2}
+
+  又 $BC\cap CC_1=C$，所以 $AC\perp$ 平面 $BCC_1B_1$；因为 $BC_1\subset$ 平面 $BCC_1B_1$，所以 $AC\perp BC_1$．\score{2}
+  \item 因为 $CC_1\perp$ 平面 $ABC$，所以 $\angle C_1AC$ 是 $AC_1$ 与底面 $ABC$ 所成的角，$\angle C_1AC=60^\circ$，$CC_1=AC\tan60^\circ=4\sqrt3$．\score{2}
+
+  如下图，在平面 $ABC$ 内作 $CH\perp AB$，垂足为 $H$，连接 $C_1H$．因为 $CC_1\perp AB$，$CH\cap CC_1=C$，所以 $AB\perp$ 平面 $CC_1H$，$C_1H\perp AB$．\score{2}
+
+  所以 $\angle C_1HC$ 是二面角 $C_1-AB-C$ 的平面角．\score{1}
+
+  在 $\mathrm{Rt}\triangle ABC$ 中，$CH=\dfrac{AC\cdot BC}{AB}=\dfrac{12}5$．\score{1}
+
+  在 $\mathrm{Rt}\triangle C_1CH$ 中，$\tan\angle C_1HC=\dfrac{CC_1}{CH}=4\sqrt3\div\dfrac{12}5=\dfrac{5\sqrt3}3$，\score{1}
+
+  所以二面角 $C_1-AB-C$ 的大小为 $\arctan\dfrac{5\sqrt3}3$．\score{1}
+
+  也可以 $C$ 为原点，$CA$、$CB$、$CC_1$ 所在直线为 $x$ 轴、$y$ 轴、$z$ 轴建立空间直角坐标系，平面 $ABC_1$ 的一个法向量为 $\left(3\sqrt3,4\sqrt3,3\right)$，平面 $ABC$ 的一个法向量为 $\left(0,0,1\right)$，二面角为锐角，其余弦为 $\dfrac3{2\sqrt{21}}=\dfrac{\sqrt{21}}{14}$，与上面的结果一致．
+\end{parts}
+\centerfigure{%
+  \begin{tikzpicture}[x=1.45cm,y=1.45cm,font=\footnotesize,line cap=round,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.2,.57); \coordinate (C) at (.82,.58);
+    \coordinate (A1) at (0,1.48); \coordinate (B1) at (2.2,2.05); \coordinate (C1) at (.82,2.06);
+    \coordinate (H) at ($(A)!.64!(B)$);
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(C)--(B) (C)--(C1) (A)--(C1)--(B);
+    \draw[mmsInk,line width=.6pt] (A)--(B)--(B1)--(A1)--cycle (A1)--(C1)--(B1);
+    \draw[mmsAccent,line width=.55pt,dash pattern=on 1mm off .8mm] (C)--(H)--(C1);
+    \foreach \p in {A,B,C,A1,B1,C1,H}{\fill[mmsInk] (\p) circle[radius=.22mm];}
+    \node[below left,inner sep=1.2pt] at (A) {$A$};
+    \node[below right,inner sep=1.2pt] at (B) {$B$};
+    \node[left,inner sep=2pt] at ($(C)+(0,.06)$) {$C$};
+    \node[below,inner sep=1.5pt] at (H) {$H$};
+    \node[left,inner sep=1.5pt] at (A1) {$A_1$};
+    \node[right,inner sep=1.5pt] at (B1) {$B_1$};
+    \node[above,inner sep=1.5pt] at (C1) {$C_1$};
+  \end{tikzpicture}}{辅助线}
+\end{solution}
+
+% 题源ID：EVIII-S03-T19；类别：原创；精确路径：—；题号：—；范围：自编．f(x)=ln x−a(x−1)/(x+1)：第（1）问 a=2 时导数为完全平方式，由单调性与零点解不等式；第（2）问导数分子为二次函数，按判别式与根的分布讨论极值点的存在，a=2 为临界值．教学功能：用导数判断单调性解不等式；极值点存在等价于导函数变号．
+\begin{exercise}
+\partmarks{6,8}
+已知函数 $f\left(x\right)=\ln x-\dfrac{a\left(x-1\right)}{x+1}$，其中 $a$ 为实数．
+
+\begin{parts}
+\item 当 $a=2$ 时，求不等式 $f\left(x\right)>0$ 的解集；\answerspace{12}
+\item 若函数 $y=f\left(x\right)$ 存在极值点，求 $a$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问由导数非负且只在一点为零得严格单调，再与零点 $f\left(1\right)=0$ 比较（秋季第十七课\enspace 单调性）；第（2）问极值点存在当且仅当导函数在定义域内变号，化为二次函数在 $\left(0,+\infty\right)$ 上有两个不等实根，用判别式与韦达定理讨论（秋季第二课\enspace 一元二次方程根的分布；秋季第十七课\enspace 极值与最值）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 函数的定义域为 $\left(0,+\infty\right)$．当 $a=2$ 时，$f\left(x\right)=\ln x-\dfrac{2\left(x-1\right)}{x+1}$，
+$$
+  f'\left(x\right)=\dfrac1x-\dfrac4{\left(x+1\right)^2}=\dfrac{\left(x-1\right)^2}{x\left(x+1\right)^2} .
+$$
+\score{2}
+
+  当 $x>0$ 且 $x\neq1$ 时 $f'\left(x\right)>0$，所以 $y=f\left(x\right)$ 在 $\left(0,+\infty\right)$ 上是严格增函数．\score{2}
+
+  又 $f\left(1\right)=0$，所以 $f\left(x\right)>0\Leftrightarrow f\left(x\right)>f\left(1\right)\Leftrightarrow x>1$，不等式的解集为 $\left(1,+\infty\right)$．\score{2}
+  \item $f'\left(x\right)=\dfrac1x-\dfrac{2a}{\left(x+1\right)^2}=\dfrac{x^2+2\left(1-a\right)x+1}{x\left(x+1\right)^2}$，$x>0$．记 $g\left(x\right)=x^2+2\left(1-a\right)x+1$，$f'\left(x\right)$ 与 $g\left(x\right)$ 同号．\score{2}
+
+  当 $a\leq1$ 时，对 $x>0$，$g\left(x\right)\geq x^2+1>0$；当 $1<a\leq2$ 时，$g\left(x\right)$ 的判别式 $\Delta=4\left(1-a\right)^2-4=4a\left(a-2\right)\leq0$，$g\left(x\right)\geq0$，且至多在一点取零．这两种情形下 $f'\left(x\right)$ 在 $\left(0,+\infty\right)$ 上不变号，$y=f\left(x\right)$ 严格增，没有极值点．\score{3}
+
+  当 $a>2$ 时，$\Delta>0$，$g\left(x\right)=0$ 有两个不等实根 $x_1<x_2$，且 $x_1x_2=1>0$，$x_1+x_2=2\left(a-1\right)>0$，所以 $0<x_1<x_2$．\score{1}
+
+  $f'\left(x\right)$ 在 $\left(0,x_1\right)$ 上为正，在 $\left(x_1,x_2\right)$ 上为负，在 $\left(x_2,+\infty\right)$ 上为正，$x_1$、$x_2$ 分别是 $y=f\left(x\right)$ 的极大值点与极小值点．\score{1}
+
+  综上，$a$ 的取值范围是 $\left(2,+\infty\right)$．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S03-T20；类别：原创；精确路径：—；题号：—；范围：自编．抛物线 y²=4x 的焦点弦：第（1）问由 x_Ax_B=1 求弦长，第（2）问由面积求直线方程，第（3）问“点 N 在以 AB 为直径的圆内”化为数量积对参数 t 恒负．教学功能：第二课“圆锥曲线的参数范围”的间隔复习，设而不求与恒成立．
+\begin{exercise}
+\partmarks{4,6,8}
+已知抛物线 $\Gamma:y^2=4x$ 的焦点为 $F$，过 $F$ 的直线 $l$ 与 $\Gamma$ 交于 $A$、$B$ 两点，$O$ 为坐标原点．
+
+\begin{parts}
+\item 若点 $A$ 的横坐标为 $3$，求 $\left\lvert AB\right\rvert$；\answerspace{8}
+\item 若 $\triangle AOB$ 的面积为 $2\sqrt2$，求直线 $l$ 的方程；\answerspace{12}
+\item 设 $n$ 为实数，点 $N\left(n,0\right)$．若对任意这样的直线 $l$，点 $N$ 都在以线段 $AB$ 为直径的圆内，求 $n$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+过焦点的直线设为 $x=ty+1$，用韦达定理表示 $\overrightarrow{NA}\cdot\overrightarrow{NB}$，不求交点坐标（秋季第九课\enspace 设而不求与向量条件）；对 $t$ 恒成立的条件将 $t^2$ 作为主元，化为一次函数在 $\left[0,+\infty\right)$ 上恒负（秋季第十六课\enspace 参数类型问题）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item $F\left(1,0\right)$．直线 $l$ 与 $\Gamma$ 有两个交点，不与 $x$ 轴重合，设 $l:x=ty+1$，代入 $y^2=4x$，得 $y^2-4ty-4=0$，所以 $y_Ay_B=-4$，$x_Ax_B=\dfrac{\left(y_Ay_B\right)^2}{16}=1$．\score{2}
+
+  由 $x_A=3$，得 $x_B=\dfrac13$．\score{1}
+
+  由抛物线的定义，$\left\lvert AB\right\rvert=\left\lvert AF\right\rvert+\left\lvert BF\right\rvert=\left(x_A+1\right)+\left(x_B+1\right)=\dfrac{16}3$．\score{1}
+  \item 设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$．由第（1）问的方程，$\Delta=16t^2+16>0$，$y_1+y_2=4t$，$y_1y_2=-4$．\score{2}
+
+  $S_{\triangle AOB}=\dfrac12\left\lvert OF\right\rvert\cdot\left\lvert y_1-y_2\right\rvert=\dfrac12\sqrt{\left(y_1+y_2\right)^2-4y_1y_2}=2\sqrt{t^2+1}$．\score{2}
+
+  由 $2\sqrt{t^2+1}=2\sqrt2$，得 $t=\pm1$，直线 $l$ 的方程为 $x-y-1=0$ 或 $x+y-1=0$．\score{2}
+  \item 点 $N$ 在以 $AB$ 为直径的圆内，当且仅当 $\angle ANB$ 为钝角或平角，即 $\overrightarrow{NA}\cdot\overrightarrow{NB}<0$．\score{1}
+
+  $x_1x_2=1$，$x_1+x_2=t\left(y_1+y_2\right)+2=4t^2+2$，所以
+$$
+  \overrightarrow{NA}\cdot\overrightarrow{NB}=x_1x_2-n\left(x_1+x_2\right)+n^2+y_1y_2=n^2-2n-3-4nt^2 .
+$$
+\score{4}
+
+  题设等价于：对任意 $t\in\R$，$n^2-2n-3-4nt^2<0$．记 $u=t^2$，$h\left(u\right)=-4nu+n^2-2n-3$，则 $h\left(u\right)<0$ 对任意 $u\geq0$ 成立，当且仅当 $-4n\leq0$ 且 $h\left(0\right)=n^2-2n-3<0$．\score{2}
+
+  解得 $0\leq n<3$，所以 $n$ 的取值范围是 $\left[0,3\right)$．\score{1}
+\end{parts}
+\end{solution}
+
+\answertable

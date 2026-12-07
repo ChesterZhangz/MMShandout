@@ -1,0 +1,1096 @@
+% 第三课 函数综合题的转化与证明（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见 Lessons/Lesson03/SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{单调性、奇偶性与抽象不等式}
+
+设区间 $I$ 包含于 $f\left(x\right)$ 的定义域．若对 $I$ 中任意 $x_1<x_2$，都有 $f\left(x_1\right)<f\left(x_2\right)$，则称 $f\left(x\right)$ 在 $I$ 上是\term{严格增函数}；若都有 $f\left(x_1\right)\leq f\left(x_2\right)$，则称 $f\left(x\right)$ 在 $I$ 上是\term{增函数}．减函数、严格减函数的定义类似．
+
+\begin{conclusion}[严格单调函数与复合函数]\label{c:strict}
+\begin{points}
+\item 设 $f\left(x\right)$ 在区间 $I$ 上是严格增函数，$x_1,x_2\in I$，则 $f\left(x_1\right)<f\left(x_2\right)\Longleftrightarrow x_1<x_2$，$f\left(x_1\right)=f\left(x_2\right)\Longleftrightarrow x_1=x_2$；严格减函数的第一个等价式中不等号反向．
+\item 设 $u=g\left(x\right)$ 在区间 $I$ 上严格单调，$g\left(I\right)$ 包含于区间 $J$，$y=f\left(u\right)$ 在 $J$ 上严格单调，则 $y=f\left(g\left(x\right)\right)$ 在 $I$ 上严格单调；内、外两层单调性相同时严格递增，相反时严格递减．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[奇偶性与单调性]\label{c:parity}
+\begin{points}
+\item 奇函数 $f\left(x\right)$ 在 $x=0$ 处有定义时，$f\left(0\right)=0$；偶函数满足 $f\left(x\right)=f\left(\left\lvert x\right\rvert\right)$．
+\item 若奇函数 $f\left(x\right)$ 在 $\left[0,b\right]$ 上严格递增（严格递减），则 $f\left(x\right)$ 在 $\left[-b,b\right]$ 上严格递增（严格递减）．
+\item 若偶函数 $f\left(x\right)$ 在 $\left[0,b\right]$ 上严格递增，则对 $x_1,x_2\in\left[-b,b\right]$，$f\left(x_1\right)<f\left(x_2\right)\Longleftrightarrow\left\lvert x_1\right\rvert<\left\lvert x_2\right\rvert$，$f\left(x_1\right)\leq f\left(x_2\right)\Longleftrightarrow\left\lvert x_1\right\rvert\leq\left\lvert x_2\right\rvert$；严格递减时右边的不等号反向．
+\end{points}
+以上 $\left[0,b\right]$、$\left[-b,b\right]$ 可分别以 $\left[0,+\infty\right)$、$\R$ 代替．
+\end{conclusion}
+
+\begin{conclusion}[解抽象不等式]\label{c:abs}
+不等式两边是同一函数的函数值时：写出各自变量的定义域条件；由奇偶性将不等式化为 $f\left(u\right)<f\left(v\right)$（偶函数化为 $f\left(\left\lvert u\right\rvert\right)<f\left(\left\lvert v\right\rvert\right)$）；由严格单调性化为 $u$、$v$ 的大小关系；与定义域条件取交集．
+\end{conclusion}
+
+\begin{derivation}
+\begin{points}
+\item \mbox{结论~\ref{c:parity}（2）}：任取 $-b\leq x_1<x_2\leq0$，则 $0\leq-x_2<-x_1\leq b$，$f\left(-x_2\right)<f\left(-x_1\right)$，即 $f\left(x_1\right)<f\left(x_2\right)$；又 $x_1<0<x_2$ 时 $f\left(x_1\right)<f\left(0\right)<f\left(x_2\right)$．
+\item \mbox{结论~\ref{c:parity}（3）}：由 $f\left(x\right)=f\left(\left\lvert x\right\rvert\right)$，$f\left(x_1\right)<f\left(x_2\right)$ 即 $f\left(\left\lvert x_1\right\rvert\right)<f\left(\left\lvert x_2\right\rvert\right)$，其中 $\left\lvert x_1\right\rvert,\left\lvert x_2\right\rvert\in\left[0,b\right]$，由\mbox{结论~\ref{c:strict}（1）}得等价式．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+题设为 $f\left(u\right)+f\left(v\right)=0$ 或 $f\left(u\right)+f\left(v\right)<0$ 时，先判断 $f\left(x\right)$ 的奇偶性：$f\left(x\right)$ 为奇函数时化为 $f\left(u\right)=f\left(-v\right)$ 或 $f\left(u\right)<f\left(-v\right)$，再由严格单调性去掉函数符号．
+
+如 $f\left(x\right)=x^3+2023x$ 是严格增的奇函数，$f\left(u\right)+f\left(v\right)=0\Longleftrightarrow u+v=0$．
+
+题设为差商不等式 $\dfrac{f\left(x_1\right)-f\left(x_2\right)}{x_1-x_2}>\varphi\left(x_1,x_2\right)$ 时，将右边写成某个函数 $g\left(x\right)$ 的差商，如 $2\left(x_1+x_2\right)=\dfrac{2x_1^2-2x_2^2}{x_1-x_2}$，则 $H\left(x\right)=f\left(x\right)-g\left(x\right)$ 严格递增，所求不等式化为 $H\left(x\right)$ 的函数值比较．
+
+差商不等式本身不能说明 $f\left(x\right)$ 的单调性．
+\end{explanation}
+
+\begin{attention}
+$f\left(x\right)$ 仅为增函数时，由 $f\left(x_1\right)=f\left(x_2\right)$ 不能推出 $x_1=x_2$，由 $f\left(x_1\right)\leq f\left(x_2\right)$ 不能推出 $x_1\leq x_2$．
+
+去掉函数符号前，$u$、$v$ 须属于同一单调区间；使用复合函数的单调性，须检查 $g\left(I\right)$ 包含于外层函数的同一个单调区间．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS1-E01；类别：原题；精确路径：素材/函数专题补充/2023学年控江中学高三上期中原卷.pdf；题号：T12；范围：保留原题，仅统一符号和排版．
+\begin{example}[2023学年控江中学高三期中·T12][40mm]
+已知 $f\left(x\right)=x^3+2023x$．若实数 $a,b\in\left(0,+\infty\right)$，且 $f\left(\dfrac12-3a\right)+f\left(\dfrac12-b\right)=0$，则 $\dfrac{a^2+b^2+a}{ab}$ 的最小值为\blank{$5$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f\left(x\right)=x^3+2023x$ 为奇函数且严格增，条件是两个函数值之和为 $0$}{由奇偶性化为 $f\left(\frac12-3a\right)=f\left(b-\frac12\right)$，由严格单调性去掉 $f$（结论~\ref{c:abs}），得 $3a+b=1$；代入解析式因式分解也可，但须证二次因式为正，计算与证单调性相同．}
+
+\map{\goal{$3a+b=1$ 下的最小值}\from\paths{\ok{“1”的代换}\so$\frac{4a}b+\frac ba+1$，基本不等式（解法一）\\[2pt]\ok{消元 $b=1-3a$}\so{}二次方程有解，判别式（解法二）\\[2pt]\no{只对 $\frac ab+\frac ba$ 用基本不等式}{$\frac1b$ 项未化为齐次式}}}
+\end{thinkmap}
+
+\begin{solution}
+$f\left(x\right)$ 的定义域为 $\R$，$f\left(-x\right)=-x^3-2023x=-f\left(x\right)$，由奇函数的定义，$f\left(x\right)$ 是奇函数．
+
+任取 $x_1<x_2$，
+$$
+f\left(x_2\right)-f\left(x_1\right)=\left(x_2-x_1\right)\left(x_1^2+x_1x_2+x_2^2+2023\right),
+$$
+其中 $x_1^2+x_1x_2+x_2^2=\left(x_1+\dfrac{x_2}2\right)^2+\dfrac34x_2^2\geq0$，故 $f\left(x_2\right)>f\left(x_1\right)$，$f\left(x\right)$ 是 $\R$ 上的严格增函数．
+
+由奇函数的定义，条件化为 $f\left(\dfrac12-3a\right)=-f\left(\dfrac12-b\right)=f\left(b-\dfrac12\right)$．
+
+由\mbox{结论~\ref{c:strict}（1）}，
+$$
+\frac12-3a=b-\frac12,\qquad\text{即}\quad 3a+b=1 .
+$$
+
+\method{解法一（“1”的代换）}由 $3a+b=1$，$\dfrac1b=\dfrac{3a+b}b=\dfrac{3a}b+1$，于是
+$$
+\frac{a^2+b^2+a}{ab}=\frac ab+\frac ba+\frac1b=\frac{4a}b+\frac ba+1 .
+$$
+
+由基本不等式（$a,b>0$），$\dfrac{4a}b+\dfrac ba\geq2\sqrt{\dfrac{4a}b\cdot\dfrac ba}=4$，当且仅当 $\dfrac{4a}b=\dfrac ba$，即 $b=2a$ 时取等号．
+
+与 $3a+b=1$ 联立，得 $a=\dfrac15$，$b=\dfrac25$，等号可以取到．
+
+\result{所以所求最小值为 $5$．}
+
+\method{解法二（消元与判别式）}由 $b=1-3a>0$，得 $0<a<\dfrac13$．
+
+记目标式的值为 $k$，则 $k>0$．
+
+\mbox{以 $b=1-3a$ 代入}，
+$$
+k=\frac{a^2+\left(1-3a\right)^2+a}{a\left(1-3a\right)}=\frac{10a^2-5a+1}{a-3a^2},
+$$
+去分母并整理，得关于 $a$ 的方程
+$$
+\left(10+3k\right)a^2-\left(5+k\right)a+1=0 .
+$$
+
+$k$ 是目标式的值，当且仅当该方程在 $\left(0,\dfrac13\right)$ 内有解．
+
+方程有实数解，须判别式
+$$
+\left(5+k\right)^2-4\left(10+3k\right)=\left(k-5\right)\left(k+3\right)\geq0,
+$$
+由 $k>0$ 得 $k\geq5$．
+
+$k=5$ 时方程为 $25a^2-10a+1=0$，解得 $a=\dfrac15\in\left(0,\dfrac13\right)$，$5$ 是目标式的值．
+
+\result{所以所求最小值为 $5$．}
+\end{solution}
+
+\begin{remark}
+由奇偶性只能将函数值之和化为函数值相等；由函数值相等推出自变量相等，依据是严格单调性．
+
+解法一利用一次约束将 $\dfrac1b$ 化为齐次式，再用基本不等式，须检验取等条件；解法二消元后化为二次方程有解，适用于目标式为分式的一般情形，判别式只给出必要条件，须检验根属于 $\left(0,\dfrac13\right)$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L03-MMS1-E02；类别：原题；精确路径：素材/函数专题补充/2024届七宝中学高三期末原卷.pdf（卷头：七宝中学 2023-2024 学年高三数学期末考试卷）；题号：T15；范围：保留原题与四个选项，仅统一符号和排版．
+\begin{example}[2023学年七宝中学高三期末·T15][42mm]
+已知 $f\left(x\right)$ 是定义在 $\R$ 上的偶函数．若对任意 $x_1,x_2\in\left[0,+\infty\right)$ 且 $x_1\neq x_2$，都有 $\dfrac{f\left(x_1\right)-f\left(x_2\right)}{x_1-x_2}>2\left(x_1+x_2\right)$，且 $f\left(2\right)=8$，则满足 $f\left(m^2+m\right)\leq2\left(m^2+m\right)^2$ 的实数 $m$ 的取值范围为\choice{$\mathrm A$}
+\begin{choices}
+\task $\left[-2,1\right]$
+\task $\left[0,1\right]$
+\task $\left[0,2\right]$
+\task $\left[-2,2\right]$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件是 $\left[0,+\infty\right)$ 上的差商不等式，右边为 $2\left(x_1+x_2\right)$；所解不等式的右边 $2\left(m^2+m\right)^2$ 不是 $f$ 的函数值．
+\xtry 由 $x_1+x_2>0$ 得差商为正，$f\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格增，再由单调性去掉 $f$．
+\xstuck 右边 $2\left(m^2+m\right)^2$ 不能写成 $f$ 的函数值，单调性无处使用；差商大于 $2\left(x_1+x_2\right)$ 的信息只用了“大于 $0$”．
+\xturn $2\left(x_1+x_2\right)=\dfrac{2x_1^2-2x_2^2}{x_1-x_2}$ 是 $2x^2$ 的差商，且 $f\left(2\right)=8=2\times2^2$，不等式两边都是同一自变量处 $f$ 与 $2x^2$ 的值，移项构造 $H\left(x\right)=f\left(x\right)-2x^2$．
+\xpath \map{$H\left(m^2+m\right)\leq0=H\left(2\right)$\from\need{$H\left(x\right)$ 为偶函数\from$f\left(x\right)$ 为偶函数\\$H\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格增\from{}差商为正}\so$\left\lvert m^2+m\right\rvert\leq2$}
+\xcheck 选择题可代入区分选项的端点值（解法二）：$m=2$ 时由题设差商得 $f\left(6\right)>72$，$2$ 不属于解集．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+令 $H\left(x\right)=f\left(x\right)-2x^2$．
+
+由 $2\left(x_1+x_2\right)=\dfrac{2x_1^2-2x_2^2}{x_1-x_2}$，题设化为：对任意 $x_1,x_2\in\left[0,+\infty\right)$ 且 $x_1\neq x_2$，
+$$
+\frac{H\left(x_1\right)-H\left(x_2\right)}{x_1-x_2}>0 .
+$$
+
+任取 $0\leq x_2<x_1$，分母为正，故 $H\left(x_1\right)>H\left(x_2\right)$，$H\left(x\right)$ 在 $\left[0,+\infty\right)$ 上是严格增函数．
+
+$H\left(x\right)$ 的定义域 $\R$ 关于原点对称，$H\left(-x\right)=f\left(-x\right)-2\left(-x\right)^2=f\left(x\right)-2x^2=H\left(x\right)$，由偶函数的定义，$H\left(x\right)$ 是偶函数．
+
+又 $H\left(2\right)=8-8=0$．
+
+\method{解法一（构造函数）}原不等式即 $H\left(m^2+m\right)\leq0=H\left(2\right)$．
+
+由\mbox{结论~\ref{c:parity}（3）}，它等价于
+$$
+\left\lvert m^2+m\right\rvert\leq2,\qquad\text{即}\quad -2\leq m^2+m\leq2 .
+$$
+
+$m^2+m+2=\left(m+\dfrac12\right)^2+\dfrac74>0$ 恒成立；$m^2+m-2=\left(m+2\right)\left(m-1\right)\leq0$，得 $-2\leq m\leq1$．
+
+\result{故选 A．}
+
+\centerfigure{\FigQiBaoBand}{$-2\leq m^2+m\leq2$ 的解为 $\left[-2,1\right]$}
+
+\method{解法二（特殊值排除）}取 $m=-2$，则 $m^2+m=2$，不等式化为 $f\left(2\right)\leq8$，成立，$-2$ 属于解集，排除 $\mathrm B$、$\mathrm C$．
+
+取 $m=2$，则 $m^2+m=6$，不等式化为 $f\left(6\right)\leq72$．
+
+在题设中取 $x_1=6$，$x_2=2$，得 $\dfrac{f\left(6\right)-8}4>16$，即 $f\left(6\right)>72$，$2$ 不属于解集，排除 $\mathrm D$．
+
+\result{故选 A．}
+\end{solution}
+
+\begin{remark}
+解法一求出完整的解集；解法二适用于选择题，选取能区分选项的端点值，以题设的差商不等式判断．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS1-E03；类别：规范化整理；精确路径：素材/2021二模/082-2021长宁二模.pdf；题号：T10；范围：原题“在 (-∞,0] 上单调递减”改为“严格减函数”（若取非严格义，答案随 f 改变，见 checks/verify_mms1.py）；其余条件与设问保留．
+\begin{example}[2021长宁二模·T10][40mm]
+定义域为 $\R$ 的奇函数 $y=f\left(x\right)$ 在 $\left(-\infty,0\right]$ 上是严格减函数．设 $g\left(x\right)=xf\left(x\right)$，若对于任意 $x\in\left[1,2\right]$，都有 $g\left(2+x\right)\leq g\left(ax\right)$，则实数 $a$ 的取值范围为\blank{$\left[-2,2\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$g\left(x\right)=xf\left(x\right)$ 是 $y=x$ 与奇函数 $f\left(x\right)$ 之积，$f\left(x\right)$ 严格减}{$g\left(x\right)$ 为偶函数；$x>0$ 时 $f\left(x\right)<0$，$g\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格减；由结论~\ref{c:parity}（3），$g\left(2+x\right)\leq g\left(ax\right)$ 化为 $\left\lvert2+x\right\rvert\geq\left\lvert ax\right\rvert$，不必按 $ax$ 的符号分别讨论．}
+
+\map{\goal{$\left\lvert a\right\rvert x\leq x+2$ 对 $x\in\left[1,2\right]$ 成立}\from\paths{\ok{分离参数：$\left\lvert a\right\rvert\leq\min\left(1+\frac2x\right)$（解法一）}\\[2pt]\ok{一次函数 $\left(\left\lvert a\right\rvert-1\right)x-2$ 在端点处非正（解法二）}\\[2pt]\no{按 $a$ 的正负分类}{两类关于 $a=0$ 对称，$\left\lvert a\right\rvert$ 已将其合并}}}
+\end{thinkmap}
+
+\begin{solution}
+由\mbox{结论~\ref{c:parity}（2）}，奇函数 $f\left(x\right)$ 在 $\R$ 上是严格减函数；由\mbox{结论~\ref{c:parity}（1）}，$f\left(0\right)=0$．
+
+所以 $x>0$ 时 $f\left(x\right)<0$．
+
+$g\left(x\right)$ 的定义域为 $\R$，$g\left(-x\right)=\left(-x\right)f\left(-x\right)=xf\left(x\right)=g\left(x\right)$，由偶函数的定义，$g\left(x\right)$ 是偶函数．
+
+任取 $0\leq x_1<x_2$，由 $f\left(x\right)$ 严格递减，$f\left(x_2\right)<f\left(x_1\right)\leq0$，于是
+$$
+g\left(x_2\right)=x_2f\left(x_2\right)<x_2f\left(x_1\right)\leq x_1f\left(x_1\right)=g\left(x_1\right),
+$$
+其中第一个不等号用到 $x_2>0$，第二个不等号用到 $f\left(x_1\right)\leq0$ 且 $x_2>x_1$．
+
+所以 $g\left(x\right)$ 在 $\left[0,+\infty\right)$ 上是严格减函数．
+
+由\mbox{结论~\ref{c:parity}（3）}（严格递减的情形），$g\left(2+x\right)\leq g\left(ax\right)\Longleftrightarrow\left\lvert2+x\right\rvert\geq\left\lvert ax\right\rvert$．
+
+$x\in\left[1,2\right]$ 时，题设化为：对任意 $x\in\left[1,2\right]$，
+$$
+\left\lvert a\right\rvert x\leq x+2 .
+$$
+
+\method{解法一（分离参数）}$x>0$，不等式化为 $\left\lvert a\right\rvert\leq1+\dfrac2x$．
+
+$1+\dfrac2x$ 在 $\left[1,2\right]$ 上严格递减，最小值为 $2$（$x=2$ 时取得）．
+
+所以 $\left\lvert a\right\rvert\leq2$．
+
+\result{故 $a$ 的取值范围为 $\left[-2,2\right]$．}
+
+\method{解法二（一次函数的端点）}记 $\varphi\left(x\right)=\left(\left\lvert a\right\rvert-1\right)x-2$，题设即 $\varphi\left(x\right)\leq0$ 对 $x\in\left[1,2\right]$ 成立．
+
+$\varphi\left(x\right)$ 是一次函数或常数函数，在 $\left[1,2\right]$ 上的最大值在端点处取得，所以题设等价于
+$$
+\varphi\left(1\right)=\left\lvert a\right\rvert-3\leq0,\qquad\varphi\left(2\right)=2\left\lvert a\right\rvert-4\leq0,
+$$
+得 $\left\lvert a\right\rvert\leq2$．
+
+\result{故 $a$ 的取值范围为 $\left[-2,2\right]$．}
+
+\centerfigure{\FigLineBelow}{$\left\lvert a\right\rvert=2$ 时，$y=2x$ 在 $\left[1,2\right]$ 上位于 $y=x+2$ 下方；$\left\lvert a\right\rvert=3$ 时不满足}
+\end{solution}
+
+\begin{remark}
+解法一须求 $1+\dfrac2x$ 的最小值；解法二利用一次函数在闭区间上的最值在端点处取得，比较两个端点值．
+
+若 $f\left(x\right)$ 在 $\left(-\infty,0\right]$ 上仅为减函数，所求范围不能确定：取 $\left\lvert x\right\rvert\leq5$ 时 $f\left(x\right)=0$，$x>5$ 时 $f\left(x\right)=-x+5$，$x<-5$ 时 $f\left(x\right)=-x-5$，它是奇函数且在 $\left(-\infty,0\right]$ 上为减函数，而 $x\in\left[1,2\right]$ 时 $g\left(2+x\right)=0$，所求范围为 $\left[-\dfrac52,\dfrac52\right]$．
+
+由函数值的大小推出自变量的大小，须用严格单调性．
+\end{remark}
+
+\section{对称中心与函数值求和}
+
+若对定义域内任意 $x$，都有 $2m-x$ 属于定义域，且 $f\left(x\right)+f\left(2m-x\right)=2n$，则称点 $\left(m,n\right)$ 为 $f\left(x\right)$ 的图像的\term{对称中心}．
+
+\begin{conclusion}[对称中心]\label{c:center}
+\begin{points}
+\item 对定义域内一切 $x$，$f\left(a+x\right)+f\left(b-x\right)=2c$ 当且仅当 $f\left(x\right)$ 的图像关于点 $\left(\dfrac{a+b}2,c\right)$ 对称．
+\item $f\left(x\right)$ 的图像关于点 $\left(m,n\right)$ 对称，当且仅当 $g\left(x\right)=f\left(x+m\right)-n$ 为奇函数．
+\item 若 $f\left(x\right)$ 的图像关于点 $\left(m,n\right)$ 对称，则 $x_1+x_2=2m\Rightarrow f\left(x_1\right)+f\left(x_2\right)=2n$；若 $f\left(x\right)$ 还是严格单调函数，则 $f\left(x_1\right)+f\left(x_2\right)=2n\Longleftrightarrow x_1+x_2=2m$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigCenterCubic}{$y=x^3-3x^2+3$ 关于点 $\left(1,1\right)$ 对称：$x_A+x_B=2$ 时 $y_A+y_B=2$}
+
+\begin{derivation}
+\begin{points}
+\item 设 $x\in D$ 时 $a+b-x\in D$．
+
+在 $f\left(a+x\right)+f\left(b-x\right)=2c$ 中取 $x=x_0-a$，得 $f\left(a+b-x_0\right)=2c-f\left(x_0\right)$，即图像上的点 $\left(x_0,y_0\right)$ 关于点 $\left(\dfrac{a+b}2,c\right)$ 的对称点 $\left(a+b-x_0,2c-y_0\right)$ 也在图像上；反之亦然．
+\item $y=f\left(x+m\right)-n$ 的图像由 $y=f\left(x\right)$ 的图像平移得到，点 $\left(x_0,y_0\right)$ 对应点 $\left(x_0-m,y_0-n\right)$，点 $\left(m,n\right)$ 对应原点．
+
+$g\left(x\right)$ 为奇函数，即 ${f\left(m+x\right)-n=-\left[f\left(m-x\right)-n\right]}$，也即 $f\left(m+x\right)+f\left(m-x\right)=2n$．
+\item 若 $f\left(x\right)$ 严格单调且 $f\left(x_1\right)+f\left(x_2\right)=2n$，则 $f\left(x_2\right)=2n-f\left(x_1\right)=f\left(2m-x_1\right)$，由\mbox{结论~\ref{c:strict}（1）}得 $x_2=2m-x_1$．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+函数值求和：由对称中心写出 $f\left(x\right)+f\left(2m-x\right)=2n$，将求和的各项按自变量之和为 $2m$ 两两配对．
+
+求对称中心：设对称中心为 $\left(m,n\right)$，令 $f\left(m+x\right)+f\left(m-x\right)=2n$ 对一切 $x$ 成立，比较系数或取特殊值确定 $m$、$n$，再验证充分性．
+
+常见函数的对称中心可先写出再验证：$y=\dfrac k{a^x+1}$（$a>0$，$a\neq1$）关于点 $\left(0,\dfrac k2\right)$ 对称；$y=x+A\sin x$ 关于点 $\left(k\pi,k\pi\right)$（$k\in\Z$）对称；三次函数 $y=ax^3+bx^2+cx+d$ 的对称中心的横坐标为 $-\dfrac b{3a}$，纵坐标为该处的函数值．
+\end{explanation}
+
+\begin{attention}
+求“所有”对称中心须证明唯一性．
+
+由函数值之和推出自变量之和，须 $f\left(x\right)$ 严格单调；$f\left(x\right)$ 不单调时，方程 $f\left(x\right)=c$ 可能有多个解．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS1-E04；类别：规范化整理；精确路径：素材/2022一模/127-2022长宁一模.pdf；题号：T20；范围：第（1）问“减函数”改为“严格减函数”；第（2）问“求出该对称中心的坐标”改为“求出所有对称中心的坐标”；第（3）问原文“对任意 x1∈[1,n]，都存在 x2∈[1,3/2] 及实数 m”未说明 m 是否随 x1 变化（若可变化则对一切 n 成立），按原答案 2 改写为“存在 m，对任意 x1，存在 x2”，并补充 n>1．
+\begin{example}[2022长宁一模·T20][95mm]
+已知函数 $f\left(x\right)=\dfrac1{2^x+1}$（$x\in\R$）．
+\begin{parts}
+\item 求证：函数 $f\left(x\right)$ 是 $\R$ 上的严格减函数；
+\item 已知函数 $f\left(x\right)$ 的图像存在对称中心 $\left(a,b\right)$ 的充要条件是 $g\left(x\right)=f\left(x+a\right)-b$ 的图像关于原点中心对称．判断函数 $f\left(x\right)$ 的图像是否存在对称中心；若存在，求出所有对称中心的坐标；若不存在，说明理由；
+\item 设 $n>1$．若存在实数 $m$，使得对任意 $x_1\in\left[1,n\right]$，都存在 $x_2\in\left[1,\dfrac32\right]$，满足 $f\left(1-mx_1\right)+f\left(x_1x_2\right)=1$，求 $n$ 的最大值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）\goal{判断中心是否存在}\from\paths{\ok{待定系数（解法一）}\from$f\left(a+x\right)+f\left(a-x\right)=2b$ 恒成立\\[2pt]\ok{求一个中心再证唯一（解法二）}\from$f\left(x\right)+f\left(-x\right)=1$\\[2pt]\no{由图像判断}{不能证明唯一}}}
+
+\map{\goal{解法一}\from\need{$x=0$\so$b=f\left(a\right)$\\去分母\so$u\left(u-1\right)\left(t-1\right)^2=0$（$u=2^a$，$t=2^x>0$）\so$u=1$}}
+
+\map{\goal{解法二：唯一性}\from{}另有中心 $\left(a,b\right)$\so$f\left(t+2a\right)=f\left(t\right)+2b-1$\so\need{$0<f\left(x\right)<1$\so$b=\frac12$\\$f\left(x\right)$ 严格减\so$a=0$}}
+
+\begin{explore}
+\xobs （3）等式右边的 $1$ 是对称中心纵坐标 $\frac12$ 的 $2$ 倍；量词的次序为“存在 $m$，任意 $x_1$，存在 $x_2$”．
+\xtry 代入解析式，由等式解出 $x_2$．
+\xstuck 通分后得到含 $2^{1-mx_1}$、$2^{x_1x_2}$ 的等式，重复第（2）问的计算，$x_2$ 与 $x_1$、$m$ 的关系不易读出．
+\xturn 由第（1）（2）问，$f\left(x\right)$ 严格减且图像关于 $\left(0,\frac12\right)$ 对称，由结论~\ref{c:center}（3），$f\left(u\right)+f\left(v\right)=1\iff u+v=0$，等式化为 $x_2=m-\frac1{x_1}$．
+\xpath $m$ 先取定，$x_1$ 取遍 $\left[1,n\right]$：\map{$m-\frac1{x_1}\in\left[1,\frac32\right]$\so$\left[m-1,m-\frac1n\right]\subseteq\left[1,\frac32\right]$\so$2\leq m\leq\frac32+\frac1n$}
+\xcheck 这样的 $m$ 存在当且仅当 $n\leq2$；$n=2$ 时取 $m=2$ 验证；若 $m$ 可随 $x_1$ 变化，条件对一切 $n$ 成立，最大值不存在．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 令 $u=2^x+1$．
+
+由指数函数的单调性，$u$ 在 $\R$ 上严格递增，取值集合为 $\left(1,+\infty\right)$；由反比例函数的单调性，$y=\dfrac1u$ 在 $\left(0,+\infty\right)$ 上严格递减，且 $\left(1,+\infty\right)\subseteq\left(0,+\infty\right)$．
+
+\result{由\mbox{结论~\ref{c:strict}（2）}，$f\left(x\right)$ 是 $\R$ 上的严格减函数．}
+\item \method{解法一（待定系数）}设 $\left(a,b\right)$ 是对称中心．
+
+由题设的充要条件，$g\left(x\right)$ 为奇函数，即对任意 $x\in\R$，${f\left(a+x\right)+f\left(a-x\right)=2b}$．
+
+取 $x=0$，得 $b=f\left(a\right)$．
+
+记 $u=2^a>0$，$t=2^x>0$，则 $f\left(a+x\right)=\dfrac1{ut+1}$，$f\left(a-x\right)=\dfrac t{u+t}$，条件化为：对任意 $t>0$，
+$$
+\frac1{ut+1}+\frac t{u+t}=\frac2{u+1} .
+$$
+
+去分母并整理，得 $u\left(u-1\right)\left(t-1\right)^2=0$ 对任意 $t>0$ 成立．
+
+取 $t=2$，由 $u>0$ 得 $u=1$，即 $a=0$，$b=f\left(0\right)=\dfrac12$．
+
+反之，$f\left(x\right)+f\left(-x\right)=\dfrac1{2^x+1}+\dfrac{2^x}{1+2^x}=1$，由\mbox{结论~\ref{c:center}（1）}，点 $\left(0,\dfrac12\right)$ 是对称中心．
+
+\result{所以 $f\left(x\right)$ 的图像存在对称中心，且对称中心只有 $\left(0,\dfrac12\right)$．}
+
+\method{解法二（反证法）}由 $f\left(x\right)+f\left(-x\right)=1$ 及\mbox{结论~\ref{c:center}（1）}，点 $\left(0,\dfrac12\right)$ 是对称中心．
+
+设点 $\left(a,b\right)$ 也是对称中心，则对任意 $x$，$f\left(x\right)+f\left(2a-x\right)=2b$．
+
+与 $f\left(x\right)+f\left(-x\right)=1$ 相减，\mbox{以 $t$ 代替 $-x$，得}
+$$
+f\left(t+2a\right)=f\left(t\right)+\left(2b-1\right)\qquad\left(t\in\R\right) .
+$$
+
+反复应用上式，对正整数 $k$，$f\left(t+2ka\right)=f\left(t\right)+k\left(2b-1\right)$．
+
+$f\left(x\right)$ 的函数值都属于 $\left(0,1\right)$，所以 $k\left\lvert2b-1\right\rvert<1$ 对一切正整数 $k$ 成立，得 $b=\dfrac12$．
+
+于是 $f\left(t+2a\right)=f\left(t\right)$．
+
+由第（1）问与\mbox{结论~\ref{c:strict}（1）}，$t+2a=t$，$a=0$．
+
+\result{所以对称中心只有 $\left(0,\dfrac12\right)$．}
+
+\centerfigure{\FigLogisticCenter}{$f\left(x\right)+f\left(-x\right)=1$：图像关于点 $M\left(0,\frac12\right)$ 对称}
+\item 由第（1）（2）问及\mbox{结论~\ref{c:center}（3）}，对任意实数 $u$、$v$，$f\left(u\right)+f\left(v\right)=1\Longleftrightarrow u+v=0$．
+
+所以
+$$
+f\left(1-mx_1\right)+f\left(x_1x_2\right)=1\Longleftrightarrow1-mx_1+x_1x_2=0\Longleftrightarrow x_2=m-\frac1{x_1}.
+$$
+
+题设化为：存在 $m$，使得对任意 $x_1\in\left[1,n\right]$，都有 $m-\dfrac1{x_1}\in\left[1,\dfrac32\right]$．
+
+函数 $y=m-\dfrac1{x_1}$ 在 $\left[1,n\right]$ 上严格递增，值域为 $\left[m-1,m-\dfrac1n\right]$．
+
+所以题设等价于存在 $m$ 满足 $m-1\geq1$ 且 $m-\dfrac1n\leq\dfrac32$，即
+$$
+2\leq m\leq\frac32+\frac1n .
+$$
+
+这样的 $m$ 存在当且仅当 $2\leq\dfrac32+\dfrac1n$，即 $n\leq2$．
+
+$n=2$ 时取 $m=2$，$x_2=2-\dfrac1{x_1}\in\left[1,\dfrac32\right]$ 对任意 $x_1\in\left[1,2\right]$ 成立．
+
+\result{所以 $n$ 的最大值为 $2$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（2）问解法一由恒等式确定系数；解法二由两个对称中心得到 $f\left(t+2a\right)=f\left(t\right)+\left(2b-1\right)$，再由函数值有界与严格单调排除第二个对称中心，不需要化简分式恒等式．
+
+第（3）问中 $m$ 须在 $x_1$ 之前取定；若允许 $m$ 随 $x_1$ 变化，取 $x_2=1$、$m=1+\dfrac1{x_1}$ 即满足等式，条件对一切 $n$ 成立，最大值不存在．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS1-E05；类别：规范化整理；精确路径：素材/2023二模/03-2023嘉定二模.pdf；题号：T21（1）（3）；范围：取原第（1）（3）问，删去原第（2）问（三角形内角的范围问题见第六课），保留原题条件；“反之是否成立？并请说明理由”改为判断逆命题“若 T100=100π，则 S100=100π”是否成立并说明理由（题干不用问号）．
+\begin{example}[2023嘉定二模·T21（1）（3）][80mm]
+已知 $f\left(x\right)=x+2\sin x$，等差数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$，记 $T_n=f\left(a_1\right)+f\left(a_2\right)+\cdots+f\left(a_n\right)$．
+\begin{parts}
+\item 求证：函数 $y=f\left(x\right)$ 的图像关于点 $\left(\pi,\pi\right)$ 中心对称；
+\item 若 $S_{100}=100\pi$，求证：$T_{100}=100\pi$；判断命题“若 $T_{100}=100\pi$，则 $S_{100}=100\pi$”是否为真命题，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）\goal{目标 $T_{100}=100\pi$}\from\paths{\ok{倒序相加配对}\from\need{$a_k+a_{101-k}=2\pi$\from$S_{100}=100\pi$\\图像关于 $\left(\pi,\pi\right)$ 对称}\\[2pt]\no{求 $a_n$ 后逐项求和}{首项与公差不确定}}}
+
+\begin{explore}
+\xobs 逆命题由函数值之和 $T_{100}$ 推自变量之和 $S_{100}$，方向与上面的配对相反．
+\xtry 仿照正向证明，由 $T_{100}=100\pi$ 推出 $a_k+a_{101-k}=2\pi$．
+\xstuck 已知的只是 $100$ 个函数值的总和，推不出每一对函数值之和为 $2\pi$；即使某一对之和为 $2\pi$，$f\left(x\right)=x+2\sin x$ 不单调，结论~\ref{c:center}（3）的等价关系也不成立．
+\xturn 推不出时考虑构造反例；最简单的等差数列是常数列 $a_n=t_0$，须 $f\left(t_0\right)=\pi$ 且 $t_0\neq\pi$，即直线 $y=\pi$ 与图像有点 $\left(\pi,\pi\right)$ 以外的交点．
+\xpath 由 $f\left(\frac\pi3\right)<\pi<f\left(\frac\pi2\right)$ 及零点存在定理，在 $\left(\frac\pi3,\frac\pi2\right)$ 内取 $t_0$．
+\xcheck $T_{100}=100f\left(t_0\right)=100\pi$，而 $S_{100}=100t_0<50\pi$，逆命题为假．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item \method{解法一（定义式）}$f\left(x\right)$ 的定义域为 $\R$．
+
+由诱导公式，$\sin\left(\pi+x\right)=-\sin x$，$\sin\left(\pi-x\right)=\sin x$，所以
+$$
+f\left(\pi+x\right)+f\left(\pi-x\right)=2\pi+2\sin\left(\pi+x\right)+2\sin\left(\pi-x\right)=2\pi .
+$$
+
+\result{由\mbox{结论~\ref{c:center}（1）}，$f\left(x\right)$ 的图像关于点 $\left(\pi,\pi\right)$ 中心对称．}
+
+\method{解法二（平移为奇函数）}令 $g\left(x\right)=f\left(x+\pi\right)-\pi=x+2\sin\left(x+\pi\right)=x-2\sin x$．
+
+$g\left(x\right)$ 的定义域为 $\R$，$g\left(-x\right)=-x+2\sin x=-g\left(x\right)$，$g\left(x\right)$ 是奇函数．
+
+\result{由\mbox{结论~\ref{c:center}（2）}，$f\left(x\right)$ 的图像关于点 $\left(\pi,\pi\right)$ 中心对称．}
+\item 由等差数列的前 $n$ 项和公式，$S_{100}=50\left(a_1+a_{100}\right)=100\pi$，得 $a_1+a_{100}=2\pi$．
+
+由等差数列的性质（下标之和相等的两项之和相等），$a_k+a_{101-k}=a_1+a_{100}=2\pi$（$k=1,2,\ldots,100$）．
+
+由第（1）问及\mbox{结论~\ref{c:center}（3）}，$f\left(a_k\right)+f\left(a_{101-k}\right)=2\pi$．
+
+所以
+$$
+2T_{100}=\sum_{k=1}^{100}\left[f\left(a_k\right)+f\left(a_{101-k}\right)\right]=200\pi,
+$$
+即 $T_{100}=100\pi$．
+
+命题“若 $T_{100}=100\pi$，则 $S_{100}=100\pi$”是假命题，反例构造如下．
+
+令 $h\left(t\right)=f\left(t\right)-\pi$，$h\left(t\right)$ 的图像在 $\left[\dfrac\pi3,\dfrac\pi2\right]$ 上是连续曲线，且 $h\left(\dfrac\pi3\right)=\sqrt3-\dfrac{2\pi}3<0$（$\sqrt3<1.8<2<\dfrac{2\pi}3$），$h\left(\dfrac\pi2\right)=2-\dfrac\pi2>0$．
+
+由零点存在定理（第五课），存在 $t_0\in\left(\dfrac\pi3,\dfrac\pi2\right)$，使 $f\left(t_0\right)=\pi$．
+
+取 $a_n=t_0$（公差为 $0$ 的等差数列），则 $T_{100}=100f\left(t_0\right)=100\pi$，而 $S_{100}=100t_0<50\pi$，$S_{100}\neq100\pi$．
+
+\result{所以 $T_{100}=100\pi$，而命题“若 $T_{100}=100\pi$，则 $S_{100}=100\pi$”是假命题．}
+
+\centerfigure{\FigSinCenter}{$y=x+2\sin x$ 与直线 $y=\pi$ 有三个交点}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+配对求和的依据有两个：等差数列中 $a_k+a_{101-k}$ 为定值，$f\left(x\right)$ 的图像关于点 $\left(\pi,\pi\right)$ 对称．
+
+第（2）问中的命题为假命题，原因是 $f\left(x\right)$ 不是单调函数：方程 $f\left(x\right)=\pi$ 有三个解，\mbox{结论~\ref{c:center}（3）}中的等价关系不再成立．
+
+第（1）问解法二将对称中心平移到原点后判断奇偶性，含三角函数时计算量较小．
+\end{remark}
+
+\section{分段函数的单调性与最值}
+
+若存在 $x_0\in D$，使 $f\left(x_0\right)=m$，且对任意 $x\in D$ 都有 $f\left(x\right)\geq m$，则称 $m$ 为 $f\left(x\right)$ 在 $D$ 上的\term{最小值}；最大值的定义类似．
+
+\begin{conclusion}[分段函数的值域与最小值]\label{c:piecemin}
+设 $f\left(x\right)$ 在 $D_1$、$D_2$ 上的值域 $A_1$、$A_2$ 分别是以实数 $m_1$、$m_2$ 为左端点的区间，则 $f\left(x\right)$ 在 $D_1\cup D_2$ 上的值域为 $A_1\cup A_2$．$f\left(x\right)$ 存在最小值，当且仅当 $m_1$、$m_2$ 中较小的一个属于相应的区间（$m_1=m_2$ 时，至少属于其中一个区间），此时最小值为 $\min\left\{m_1,m_2\right\}$．
+\end{conclusion}
+
+\begin{conclusion}[分段函数的单调性]\label{c:piecemono}
+\begin{points}
+\item 设 $f\left(x\right)$ 在 $\left[a,b\right)$、$\left[b,c\right)$ 上的解析式分别为 $f_1\left(x\right)$、$f_2\left(x\right)$，且 $f_1\left(x\right)$ 在 $\left[a,b\right]$ 上的图像是连续曲线．$f\left(x\right)$ 在 $\left[a,c\right)$ 上严格递增，当且仅当 $f_1\left(x\right)$、$f_2\left(x\right)$ 在相应区间上严格递增，且 $f_1\left(b\right)\leq f_2\left(b\right)$．严格递减的情形类似．
+\item 含参分段函数：求各段的单调性与值域，写明端点值能否取到；单调性另比较分段点两侧的函数值；最值、值域由各段结果比较或取并集；按参数分类．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c:piecemono}（1）}：由定义，$f\left(x\right)$ 在 $\left[a,c\right)$ 上严格递增，当且仅当两段各自严格递增，且对任意 $x_1\in\left[a,b\right)$、$x_2\in\left[b,c\right)$ 都有 $f\left(x_1\right)<f\left(x_2\right)$．
+
+当 $f_1\left(b\right)\leq f_2\left(b\right)$ 时，$f\left(x_1\right)<f_1\left(b\right)\leq f_2\left(b\right)\leq f\left(x_2\right)$．
+
+当 $f_1\left(b\right)>f_2\left(b\right)$ 时，由 $f_1\left(x\right)$ 的图像在 $x=b$ 处连续，存在 $x_1\in\left[a,b\right)$ 使 $f_1\left(x_1\right)>f_2\left(b\right)$，条件不成立．
+\end{derivation}
+
+\begin{explanation}
+分段函数的值域为 $\R$：若一段的值域已是 $\R$，条件成立；否则两段的值域须分别向下、向上无界，设为 $\left(-\infty,p\right)$（或 $\left(-\infty,p\right]$）与 $\left[q,+\infty\right)$，则并集为 $\R$ 当且仅当 $q\leq p$；右段为 $\left(q,+\infty\right)$ 而左段为 $\left(-\infty,p\right)$ 时，须 $q<p$．
+\end{explanation}
+
+\begin{attention}
+最小值必须是函数值：$y=-x+1$（$x<1$）的函数值都大于 $0$，且可以小于任意给定的正数，但 $0$ 不是函数值，该函数没有最小值．
+
+$f_1\left(b\right)$ 不是左段的函数值，所以\mbox{结论~\ref{c:piecemono}（1）}中允许取等号．
+
+分段点的归属与参数的临界值须逐一代回检验．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS1-E06；类别：原创；精确路径：—；题号：—；范围：分式与一次式拼接的严格递增参数，段内条件与分段点两侧比较．
+\begin{example}[][100mm]
+设 $a\in\R$，函数
+$$
+f\left(x\right)=\begin{cases}x+\dfrac ax,&1\leq x<2,\\[2pt] ax+1,&x\geq2.\end{cases}
+$$
+若 $f\left(x\right)$ 在 $\left[1,+\infty\right)$ 上是严格增函数，求 $a$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{目标：$f\left(x\right)$ 在 $\left[1,+\infty\right)$ 上严格增}\from\need{右段严格增\from$a>0$\\[2pt]左段严格增\from\paths{\ok{定义作差：$x_1x_2-a>0$}\so$a\leq1$\\\ok{对勾函数：$\sqrt a\leq1$（点评）}}\\[2pt]分段点处不下降\from$2+\frac a2\leq2a+1$（结论~\ref{c:piecemono}（1））}}
+\end{thinkmap}
+
+\begin{solution}
+右段 $y=ax+1$ 在 $\left[2,+\infty\right)$ 上严格递增，当且仅当 $a>0$．
+
+左段：任取 $1\leq x_1<x_2<2$，
+$$
+f\left(x_2\right)-f\left(x_1\right)=\left(x_2-x_1\right)+a\left(\frac1{x_2}-\frac1{x_1}\right)=\frac{\left(x_2-x_1\right)\left(x_1x_2-a\right)}{x_1x_2}.
+$$
+
+由 $x_1\geq1$、$x_2>1$ 得 $x_1x_2>1$．
+\begin{branches}
+\item[$0<a\leq1$ 时：]$x_1x_2-a>0$，左段严格递增，且 $y=x+\dfrac ax$ 在 $\left[1,2\right]$ 上严格递增．
+\item[$a>1$ 时：]取 $x_1=1$，$x_2=\dfrac{1+\min\left\{a,2\right\}}2$，则 $1<x_2<\min\left\{a,2\right\}$，$x_1x_2-a=x_2-a<0$，$f\left(x_2\right)<f\left(x_1\right)$，左段不是严格增函数．
+\end{branches}
+所以段内条件为 $0<a\leq1$．
+
+分段点两侧：左段 $y=x+\dfrac ax$ 在 $\left[1,2\right]$ 上的图像是连续曲线且严格递增，由\mbox{结论~\ref{c:piecemono}（1）}，条件等价于
+$$
+2+\frac a2\leq2a+1,\qquad\text{即}\quad a\geq\frac23 .
+$$
+
+\result{综上，$a$ 的取值范围为 $\left[\dfrac23,1\right]$．}
+
+\figurepair{\FigPieceIncA}{$a=\frac23$：两段在 $x=2$ 处衔接，严格递增}{\FigPieceIncB}{$a=\frac13$：两段各自递增，在 $x=2$ 处下降}
+\end{solution}
+
+\begin{remark}
+$a>1$ 使左段本身不单调，$a<\dfrac23$ 使分段点处函数值下降，两个端点的成因不同．
+
+$a=\dfrac23$ 时左段的函数值小于 $\dfrac73$，右段从 $\dfrac73$ 开始取值，严格递增仍成立．
+
+左段的单调性也可由对勾函数的单调性得到：$a>0$ 时 $y=x+\dfrac ax$ 在 $\left[\sqrt a,+\infty\right)$ 上严格递增，须 $\sqrt a\leq1$．
+\end{remark}
+
+\importance{1}
+% 题源ID：L03-MMS1-E07；类别：规范化整理；精确路径：素材/2021二模/079-2021ğĈĈÖĥŝÄ£.pdf（2021黄浦二模）；题号：T12；范围：保留原题；原 PDF 第一分支的“≥”未显示，由第二分支 x<0 与原答案确定．
+\begin{example}[2021黄浦二模·T12][48mm]
+已知 $a\in\R$，函数
+$$
+f\left(x\right)=\begin{cases}\left\lvert x+a\right\rvert+\left\lvert x-2\right\rvert,&x\geq0,\\[2pt] x^2-ax+\dfrac12a+1,&x<0\end{cases}
+$$
+的最小值为 $2a$，则由满足条件的 $a$ 的值组成的集合是\blank{$\left\{-3-\sqrt{13}\right\}$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：右段是两个绝对值之和}{由绝对值三角不等式，右段最小值为 $\left\lvert a+2\right\rvert$（$x=2$ 处取得），不必按 $-a$ 与 $2$ 的大小去绝对值．}
+
+\map{\goal{最小值为 $2a$}\from\paths{\ok{先求左段最值，按 $a$ 分类后比较（解法一）}\\\ok{按最小值点 $x_0$ 所在的段分类（解法二）}}}
+
+\map{\casesplit{左段对称轴 $x=\frac a2$ 与 $0$ 的位置}{\when{$a\geq0$}{$q$ 严格减，$\frac a2+1$ 取不到，右段 $\geq a+2$，无最小值}\\\when{$a<0$}{$q\left(\frac a2\right)=2a<\left\lvert a+2\right\rvert$\so$a=-3-\sqrt{13}$}}}
+\end{thinkmap}
+
+\begin{solution}
+$x\geq0$ 时，由绝对值三角不等式，$\left\lvert x+a\right\rvert+\left\lvert x-2\right\rvert\geq\left\lvert\left(x+a\right)-\left(x-2\right)\right\rvert=\left\lvert a+2\right\rvert$，当且仅当 $\left(x+a\right)\left(x-2\right)\leq0$ 时取等号；$x=2$ 满足此条件，所以右段的最小值为 $\left\lvert a+2\right\rvert$．
+
+$x<0$ 时，记 $q\left(x\right)=x^2-ax+\dfrac a2+1=\left(x-\dfrac a2\right)^2+1+\dfrac a2-\dfrac{a^2}4$．
+
+\method{解法一（各段最值比较）}按 $a$ 的符号求各段的最值．
+\begin{branches}
+\item[$a\geq0$ 时：]$q\left(x\right)$ 的对称轴 $x=\dfrac a2\geq0$，由二次函数的单调性，$q\left(x\right)$ 在 $\left(-\infty,0\right)$ 上严格递减，函数值都大于 $q\left(0\right)=\dfrac a2+1$，且 $\dfrac a2+1$ 取不到．
+
+又 $\left\lvert a+2\right\rvert=a+2>\dfrac a2+1$．
+
+对任意 $x_0\in\R$：若 $x_0\geq0$，则 $f\left(x_0\right)\geq a+2>a+\dfrac54=f\left(-\dfrac12\right)$；若 $x_0<0$，则 $\dfrac{x_0}2\in\left(x_0,0\right)$，$f\left(\dfrac{x_0}2\right)<f\left(x_0\right)$．
+
+所以 $f\left(x\right)$ 没有最小值．
+\item[$a<0$ 时：]$\dfrac a2<0$，左段在 $x=\dfrac a2$ 处取得最小值 $1+\dfrac a2-\dfrac{a^2}4$，$f\left(x\right)$ 的最小值为
+$$
+\min\left\{\left\lvert a+2\right\rvert,1+\frac a2-\frac{a^2}4\right\} .
+$$
+
+由 $2a<0\leq\left\lvert a+2\right\rvert$，最小值等于 $2a$ 当且仅当
+$$
+1+\frac a2-\frac{a^2}4=2a,\qquad\text{即}\quad a^2+6a-4=0,
+$$
+解得 $a=-3\pm\sqrt{13}$．
+
+由 $a<0$ 得 $a=-3-\sqrt{13}$．
+\end{branches}
+
+\result{所以所求集合为 $\left\{-3-\sqrt{13}\right\}$．}
+
+\method{解法二（最小值点分类）}设最小值 $2a$ 在 $x_0$ 处取得，按 $x_0$ 所在的段分类．
+\begin{branches}
+\item[$x_0\geq0$ 时：]$2a$ 等于右段的最小值 $\left\lvert a+2\right\rvert$，于是 $a\geq0$，$a+2=2a$，$a=2$．
+
+此时
+$$
+f\left(-\frac12\right)=\frac14+1+1+1=\frac{13}4<4=2a ,
+$$
+与 $2a$ 是最小值矛盾．
+\item[$x_0<0$ 时：]$q\left(x_0\right)$ 是 $q\left(x\right)$ 在 $\left(-\infty,0\right)$ 上的最小值．
+
+开口向上的抛物线在开区间 $\left(-\infty,0\right)$ 上取得最小值，当且仅当对称轴 $x=\dfrac a2<0$，且最小值点为 $x_0=\dfrac a2$．
+
+于是 $a<0$，且
+$$
+q\left(\frac a2\right)=1+\frac a2-\frac{a^2}4=2a,
+$$
+得 $a=-3-\sqrt{13}$．
+\end{branches}
+
+此时 $2a<0\leq\left\lvert a+2\right\rvert$，右段的函数值都大于 $2a$，$2a$ 是 $f\left(x\right)$ 的最小值．
+
+\result{所以所求集合为 $\left\{-3-\sqrt{13}\right\}$．}
+
+\figurepair{\FigMinAttained}{$a=-3-\sqrt{13}$：最小值 $2a$ 在 $x=\frac a2$ 处取得}{\FigMinMissing}{$a=\frac23$：函数值大于 $\frac43=2a$，最小值不存在}
+\end{solution}
+
+\begin{remark}
+$a=\dfrac23$ 时 $\dfrac a2+1=\dfrac43=2a$：函数值无限接近 $2a$，但 $2a$ 不是函数值，最小值不存在．
+
+解法一先求各段的最值再比较，适用于各段最值易求的情形；解法二从最小值点的位置出发，先确定 $a$ 的候选值，再检验另一段的函数值不小于 $2a$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS1-E08；类别：规范化整理；精确路径：素材/2024一模/161-2024青浦一模.pdf；题号：T10；范围：保留原题；原 PDF 第一分支的“≥”未显示，由第二分支 x<0 与原答案确定．
+\begin{example}[2024青浦一模·T10][44mm]
+已知函数
+$$
+y=\begin{cases}x^2-2x+2,&x\geq0,\\[2pt] x+\dfrac ax+3a,&x<0\end{cases}
+$$
+的值域为 $\R$，则实数 $a$ 的取值范围为\blank{$\left(-\infty,0\right)\cup\left[1,+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：右段的值域 $\left[1,+\infty\right)$ 与 $a$ 无关}{值域为 $\R$ 当且仅当左段的值域包含 $\left(-\infty,1\right)$；左段 $x+\frac ax+3a$ 在 $x<0$ 上的单调性由 $a$ 的符号决定．}
+
+\map{\casesplit{ $a$ 的符号}{\when{$a<0$}{左段严格增，值域为 $\R$}\\\when{$a=0$}{左段值域为 $\left(-\infty,0\right)$，取不到 $\left[0,1\right)$}\\\when{$a>0$}{左段值域为 $\left(-\infty,3a-2\sqrt a\right]$，须 $3a-2\sqrt a\geq1$}}}
+\end{thinkmap}
+
+\begin{solution}
+$x\geq0$ 时，$y=\left(x-1\right)^2+1$，值域为 $\left[1,+\infty\right)$．
+
+由结论~\ref{c:piecemin}，值域为 $\R$ 当且仅当左段的值域包含 $\left(-\infty,1\right)$．
+
+\method{解法一（方程有负根）}对实数 $y$，左段取到 $y$ 当且仅当方程 $x+\dfrac ax+3a=y$ 有负根，即
+$$
+x^2+\left(3a-y\right)x+a=0
+$$
+有负根（$a\neq0$ 时 $0$ 不是此方程的根；$a=0$ 另行讨论）．
+\begin{branches}
+\item[$a<0$ 时：]由韦达定理，两根之积为 $a<0$，方程对每个 $y$ 都有一正一负两根，左段的值域为 $\R$，满足题意．
+\item[$a=0$ 时：]左段为 $y=x$（$x<0$），值域为 $\left(-\infty,0\right)$，取不到 $\left[0,1\right)$ 中的数，不满足题意．
+\item[$a>0$ 时：]两根之积为 $a>0$，方程有负根当且仅当判别式 $\left(3a-y\right)^2-4a\geq0$ 且两根之和 $y-3a<0$，即 $3a-y\geq2\sqrt a$，$y\leq3a-2\sqrt a$．
+
+左段的值域为 $\left(-\infty,3a-2\sqrt a\right]$．
+
+须 $3a-2\sqrt a\geq1$，即 $\left(3\sqrt a+1\right)\left(\sqrt a-1\right)\geq0$，得 $a\geq1$．
+\end{branches}
+
+\result{所以 $a$ 的取值范围为 $\left(-\infty,0\right)\cup\left[1,+\infty\right)$．}
+
+\method{解法二（单调性与最值）}
+\begin{branches}
+\item[$a<0$ 时：]$y=x$ 与 $y=\dfrac ax$ 在 $\left(-\infty,0\right)$ 上都严格递增，左段严格递增；$x\to-\infty$ 时 $y\to-\infty$，$x\to0^-$ 时 $y\to+\infty$，左段的图像是连续曲线，值域为 $\R$，满足题意．
+\item[$a=0$ 时：]与解法一相同，不满足题意．
+\item[$a>0$ 时：]由基本不等式，$x<0$ 时 $x+\dfrac ax=-\left[\left(-x\right)+\dfrac a{-x}\right]\leq-2\sqrt a$，当且仅当 $x=-\sqrt a$ 时取等号．
+
+左段在 $\left(-\infty,-\sqrt a\right]$ 上的图像是连续曲线，且 $x\to-\infty$ 时 $y\to-\infty$，所以左段的值域为 $\left(-\infty,3a-2\sqrt a\right]$．
+
+与解法一相同，得 $a\geq1$．
+\end{branches}
+
+\result{所以 $a$ 的取值范围为 $\left(-\infty,0\right)\cup\left[1,+\infty\right)$．}
+
+\figurepair{\FigRangeNeg}{$a=-1$：左段严格递增，值域为 $\R$}{\FigRangePos}{$a=1$：左段最大值为 $1$，与右段衔接}
+\end{solution}
+
+\begin{remark}
+解法一将“取到 $y$”化为方程有负根，用韦达定理同时处理 $a$ 的各种符号；解法二由单调性与基本不等式求左段的值域，图像直观，$a<0$ 时须说明左段既无上界也无下界．
+\end{remark}
+
+\section{由函数关系式推出性质}
+
+函数由对定义域内一切自变量成立的关系式给出时，关系式中的自变量可以取定义域内的任意值．
+
+\begin{conclusion}[由关系式推出性质]\label{c:relation}
+\begin{points}
+\item \term{赋值}：取特殊自变量（如 $x=0$、$x=-1$、$y=-x$），求特殊函数值．
+\item \term{代换与递推}：以 $-x$、$x+2$ 等代换 $x$，得到新关系式；或沿 $x$，$x+2$，$x+4$，$\cdots$ 逐项递推．
+\item \term{构造辅助函数}：将关系式化为辅助函数的周期性、单调性等性质．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+赋值的选法：取使某一项的系数为零的值，如 $xf\left(x+2\right)=\left(x+2\right)f\left(x\right)+2$ 中取 $x=0$ 得 $f\left(0\right)=-1$；取使互为相反数的自变量同时出现的值，以便使用奇偶性，如同一关系式中取 $x=-1$，得到 $f\left(1\right)$ 与 $f\left(-1\right)$ 的关系．
+
+构造辅助函数时，将常数项按两边的系数拆开，使两边化为同一结构：上式中 $2=\left(x+2\right)-x$，两边加 $x$ 得 $x\left[f\left(x+2\right)+1\right]=\left(x+2\right)\left[f\left(x\right)+1\right]$．
+
+正面证明困难时用反证法，可结合零点存在定理．
+\end{explanation}
+
+\begin{attention}
+代入的值须属于定义域；两边同除以含 $x$ 的式子前，须排除使其为零的 $x$（上式除以 $x\left(x+2\right)$ 时须 $x\neq0$，$x\neq-2$）．
+
+“增函数”只要求 $x_1<x_2$ 时 $f\left(x_1\right)\leq f\left(x_2\right)$，与严格增函数区分．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS1-E09；类别：原题；精确路径：素材/2024一模/154-2024松江一模.pdf；题号：T11；范围：保留原题．
+\begin{example}[2024松江一模·T11][50mm]
+若函数 $y=f\left(x\right)$ 是定义在 $\R$ 上的不恒为零的偶函数，且对任意实数 $x$ 都有 $xf\left(x+2\right)=\left(x+2\right)f\left(x\right)+2$，则 $f\left(2023\right)=$\blank{$-1$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：关系式对一切实数成立，$f\left(x\right)$ 为偶函数，所求 $f\left(2023\right)$ 的自变量为奇数}{取 $x=-1$，使 $f\left(1\right)$、$f\left(-1\right)$ 同时出现，由偶函数的定义得 $f\left(1\right)=-1$；再沿 $1,3,5,\cdots$ 以步长 $2$ 递推（解法一），或两边加 $x$，构造 $g\left(x\right)=\frac{f\left(x\right)+1}x$，关系式化为 $g\left(x+2\right)=g\left(x\right)$（解法二）．}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（赋值与递推）}取 $x=-1$，得 $-f\left(1\right)=f\left(-1\right)+2$．
+
+由偶函数的定义，$f\left(-1\right)=f\left(1\right)$，所以 $f\left(1\right)=-1$．
+
+对正奇数 $k$，取 $x=k$，得 $kf\left(k+2\right)=\left(k+2\right)f\left(k\right)+2$．
+
+若 $f\left(k\right)=-1$，则 $kf\left(k+2\right)=-\left(k+2\right)+2=-k$，$f\left(k+2\right)=-1$．
+
+由 $f\left(1\right)=-1$，依次取 $k=1,3,5,\ldots,2021$，得 $f\left(3\right)=f\left(5\right)=\cdots=f\left(2023\right)=-1$．
+
+\result{所以 $f\left(2023\right)=-1$．}
+
+\method{解法二（构造辅助函数）}关系式两边加 $x$，得 $x\left[f\left(x+2\right)+1\right]=\left(x+2\right)\left[f\left(x\right)+1\right]$．
+
+当 $x\neq0$ 且 $x\neq-2$ 时，两边除以 $x\left(x+2\right)$，得
+$$
+\frac{f\left(x+2\right)+1}{x+2}=\frac{f\left(x\right)+1}x .
+$$
+
+记 $g\left(x\right)=\dfrac{f\left(x\right)+1}x$（$x\neq0$），则 $g\left(x+2\right)=g\left(x\right)$ 对 $x\neq0,-2$ 成立．
+
+取 $x=-1$，得 $g\left(1\right)=g\left(-1\right)$；由偶函数的定义，$g\left(-1\right)=-\left[f\left(1\right)+1\right]=-g\left(1\right)$，所以 $g\left(1\right)=0$．
+
+依次取 $x=1,3,\ldots,2021$，得 $g\left(2023\right)=g\left(1\right)=0$．
+
+函数 $f\left(x\right)=-1$（$x\in\R$）是满足全部条件的一个函数．
+
+\result{所以 $f\left(2023\right)=2023g\left(2023\right)-1=-1$．}
+\end{solution}
+
+\begin{remark}
+辅助函数 $g\left(x\right)=\dfrac{f\left(x\right)+1}x$ 沿步长 $2$ 保持不变，由此 $f\left(n\right)=-1$ 对一切正奇数 $n$ 成立，不必逐项递推．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS1-E10；类别：规范化整理；精确路径：素材/2024二模/05-2024虹口二模.pdf；题号：T21（1）（3）；范围：取原第（1）（3）问，删去原第（2）问（含 a sin 2x 的参数问题需用导数）；保留原题条件．
+\begin{example}[2024虹口二模·T21（1）（3）][150mm]
+若函数 $y=f\left(x\right)$ 满足：对任意 $x_1,x_2\in\R$，$x_1+x_2\neq0$，都有 $\dfrac{f\left(x_1\right)+f\left(x_2\right)}{x_1+x_2}>0$，则称函数 $y=f\left(x\right)$ 具有性质 $P$．
+\begin{parts}
+\item 设 $f\left(x\right)=\mathrm e^x$，$g\left(x\right)=x^3+x$，分别判断 $y=f\left(x\right)$ 与 $y=g\left(x\right)$ 是否具有性质 $P$，并说明理由；
+\item 已知函数 $y=f\left(x\right)$ 具有性质 $P$，且图像是一条连续曲线．若 $y=f\left(x\right)$ 在 $\R$ 上是严格增函数，求证：$y=f\left(x\right)$ 是奇函数．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）所证为 $f\left(a\right)+f\left(-a\right)=0$ 对任意 $a$ 成立；性质 $P$ 给出 $f\left(x_1\right)+f\left(x_2\right)$ 与 $x_1+x_2$ 同号，但要求 $x_1+x_2\neq0$．
+\xtry 在性质 $P$ 中取 $x_1=a$，$x_2=-a$．
+\xstuck 此时 $x_1+x_2=0$，性质 $P$ 不适用；严格增只比较函数在两点的值的大小，不涉及 $f\left(a\right)+f\left(-a\right)$．
+\xturn 固定 $x_1=a$，令 $x_2=x$ 在 $-a$ 的两侧变化：$h\left(x\right)=f\left(a\right)+f\left(x\right)$ 在 $x<-a$ 时为负，在 $x>-a$ 时为正；$h\left(x\right)$ 的图像连续，$h\left(-a\right)$ 只能为 $0$．
+\xpath 反证：$h\left(-a\right)>0$ 时，由零点存在定理，$h\left(x\right)$ 在 $\left(-a-1,-a\right)$ 内有零点，与该区间内 $h\left(x\right)<0$ 矛盾；$h\left(-a\right)<0$ 时在 $\left(-a,-a+1\right)$ 内得到同样的矛盾．
+\xcheck 证明没有用到严格增的条件；连续的条件不能去掉，反例见点评．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 取 $x_1=1$，$x_2=-2$，则 $x_1+x_2=-1\neq0$，$\dfrac{f\left(1\right)+f\left(-2\right)}{-1}=-\left(\mathrm e+\mathrm e^{-2}\right)<0$，所以 $y=f\left(x\right)$ 不具有性质~$P$．
+
+对 $x_1+x_2\neq0$，
+$$
+\frac{g\left(x_1\right)+g\left(x_2\right)}{x_1+x_2}=\frac{\left(x_1+x_2\right)\left(x_1^2-x_1x_2+x_2^2\right)+\left(x_1+x_2\right)}{x_1+x_2}=\left(x_1-\frac{x_2}2\right)^2+\frac34x_2^2+1>0,
+$$
+所以 $y=g\left(x\right)$ 具有性质 $P$．
+
+\result{综上，$y=f\left(x\right)$ 不具有性质 $P$，$y=g\left(x\right)$ 具有性质 $P$．}
+\item 任取实数 $a$，令 $h\left(x\right)=f\left(a\right)+f\left(x\right)$，则 $h\left(x\right)$ 的图像是连续曲线．
+
+由性质 $P$（取 $x_1=a$，$x_2=x$），$x>-a$ 时 $h\left(x\right)>0$，$x<-a$ 时 $h\left(x\right)<0$．
+
+用反证法．
+\begin{branches}
+\item[$h\left(-a\right)>0$ 时：]$h\left(-a-1\right)<0<h\left(-a\right)$，由零点存在定理（第五课），存在 $\xi\in\left(-a-1,-a\right)$，使 $h\left(\xi\right)=0$；但 $\xi<-a$，应有 $h\left(\xi\right)<0$，矛盾．
+\item[$h\left(-a\right)<0$ 时：]$h\left(-a\right)<0<h\left(-a+1\right)$，由零点存在定理，存在 $\eta\in\left(-a,-a+1\right)$，使 $h\left(\eta\right)=0$；但 $\eta>-a$，应有 $h\left(\eta\right)>0$，矛盾．
+\end{branches}
+
+所以 $h\left(-a\right)=0$，即 $f\left(-a\right)=-f\left(a\right)$．
+
+$a$ 是任意实数，定义域 $\R$ 关于原点对称．
+
+\result{由奇函数的定义，$y=f\left(x\right)$ 是奇函数．}
+
+\figurepair{\FigPropertyP}{$h\left(x\right)$ 在 $x=-a$ 左侧为负，右侧为正}{\FigPropertyPJump}{图像不连续时 $f\left(0\right)=\frac12\neq0$}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+证明只用到性质 $P$ 与图像连续，严格递增的条件没有用到．
+
+连续的条件不能去掉：函数
+$$
+f\left(x\right)=\begin{cases}x+1,&x>0,\\ \dfrac12,&x=0,\\ x-1,&x<0\end{cases}
+$$
+是严格增函数（见右图）．
+
+$x_1$、$x_2$ 均不为零时，$f\left(x_1\right)+f\left(x_2\right)$ 与 $x_1+x_2$ 同号（两数异号时二者相等）；$x_1=0$ 时，$f\left(0\right)+f\left(x_2\right)$ 为 $x_2+\dfrac32$（$x_2>0$）或 $x_2-\dfrac12$（$x_2<0$），与 $x_2$ 同号．
+
+所以 $f\left(x\right)$ 具有性质 $P$，但 $f\left(0\right)\neq0$，不是奇函数．
+\end{remark}
+
+\importance{1}
+% 题源ID：L03-MMS1-E11；类别：规范化整理；精确路径：素材/2025一模/10-2025静安一模.pdf；题号：T21；范围：保留原题三问；原 PDF 条件①②中的“≥”未显示，由第（1）（2）问确定；“我们就称”改为“就称”．
+\begin{example}[2025静安一模·T21][150mm]
+如果函数 $y=f\left(x\right)$ 满足以下两个条件，就称函数 $y=f\left(x\right)$ 为 $U$ 型函数：
+\begin{statements}
+\item 对任意的 $x\in\left[0,1\right]$，有 $f\left(x\right)\geq1$，且 $f\left(1\right)=3$；
+\item 对于任意的 $x,y\in\left[0,1\right]$，若 $x+y\leq1$，则 $f\left(x+y\right)\geq f\left(x\right)+f\left(y\right)-1$．
+\end{statements}
+求证：
+\begin{parts}
+\item $y=3^x$ 是 $U$ 型函数；
+\item $U$ 型函数 $y=f\left(x\right)$ 在 $\left[0,1\right]$ 上为增函数；
+\item 对于 $U$ 型函数 $y=f\left(x\right)$，有 $f\left(\dfrac1{3^n}\right)\leq\dfrac2{3^n}+1$（$n$ 为正整数）．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）\goal{要比较 $f\left(x_1\right)$、$f\left(x_2\right)$（$x_1<x_2$）}\from\paths{\ok{条件②}\from\need{$x_2=x_1+\left(x_2-x_1\right)\leq1$\\$f\left(x_2-x_1\right)\geq1$（条件①）}\\[2pt]\no{作差}{抽象函数}}}
+
+\begin{explore}
+\xobs （3）所证是 $f\left(\frac1{3^n}\right)$ 的上界，右边 $\frac2{3^n}+1$ 中的 $\frac2{3^n}$ 随 $n$ 每增加 $1$ 缩小为 $\frac13$；条件②给出和的函数值的下界，即 $f\left(x\right)$、$f\left(y\right)$ 的上界．
+\xtry 由第（2）问的单调性估计．
+\xstuck 只得 $f\left(\frac1{3^n}\right)\leq f\left(1\right)=3$，上界不随 $n$ 减小．
+\xturn 相邻两项 $\frac1{3^n}$ 与 $\frac1{3^{n-1}}$ 相差 $3$ 倍，连用两次条件②，以 $f\left(3x\right)$ 控制 $f\left(x\right)$．
+\xpath \map{$f\left(3x\right)\geq f\left(2x\right)+f\left(x\right)-1\geq3f\left(x\right)-2$\so$b_n\leq\frac13b_{n-1}$（$b_n=f\left(\frac1{3^n}\right)-1$，$b_0=2$）}
+\xcheck $f\left(x\right)=2x+1$ 是 $U$ 型函数，且使所证不等式取等号，上界不能改进．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由指数函数 $y=3^x$ 的单调性，$x\in\left[0,1\right]$ 时 $3^x\geq3^0=1$，且 $3^1=3$，条件①成立．
+
+对 $x,y\in\left[0,1\right]$，
+$$
+3^{x+y}-\left(3^x+3^y-1\right)=\left(3^x-1\right)\left(3^y-1\right)\geq0,
+$$
+条件②成立．
+
+\result{所以 $y=3^x$ 是 $U$ 型函数．}
+\item 任取 $0\leq x_1<x_2\leq1$，则 $x_2-x_1\in\left(0,1\right]$，且 $x_1+\left(x_2-x_1\right)=x_2\leq1$．
+
+由条件②与条件①，
+$$
+f\left(x_2\right)=f\left(x_1+\left(x_2-x_1\right)\right)\geq f\left(x_1\right)+f\left(x_2-x_1\right)-1\geq f\left(x_1\right)+1-1=f\left(x_1\right).
+$$
+\result{由增函数的定义，$f\left(x\right)$ 在 $\left[0,1\right]$ 上为增函数．}
+\item
+\begin{steps}
+\item 建立 $f\left(x\right)$ 与 $f\left(3x\right)$ 的关系．
+
+对 $x\in\left[0,\dfrac13\right]$，由条件②（$x+x\leq1$），$f\left(2x\right)\geq2f\left(x\right)-1$；再由条件②（$2x+x\leq1$），
+$$
+f\left(3x\right)=f\left(2x+x\right)\geq f\left(2x\right)+f\left(x\right)-1\geq3f\left(x\right)-2,
+$$
+即 $f\left(x\right)\leq\dfrac{f\left(3x\right)+2}3$．
+\item 递推．
+
+记 $b_n=f\left(\dfrac1{3^n}\right)-1$（$n\in\N$），取 $x=\dfrac1{3^n}$（$n\geq1$），得 $b_n\leq\dfrac13b_{n-1}$．
+\item 由 $b_0=f\left(1\right)-1=2$ 及数学归纳法，$b_n\leq\dfrac2{3^n}$．
+\end{steps}
+
+\result{所以 $f\left(\dfrac1{3^n}\right)\leq\dfrac2{3^n}+1$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（2）问中增函数指“$x_1<x_2$ 时 $f\left(x_1\right)\leq f\left(x_2\right)$”，条件只能推出非严格的不等式；$f\left(x\right)=2x+1$ 是 $U$ 型函数，且第（3）问的不等式对它取等号．
+\end{remark}
+
+\section{存在性问题与充分条件}
+
+\begin{conclusion}[存在性问题与充分条件]\label{c:exist}
+\begin{points}
+\item 求使对象存在的参数范围：由条件推出参数须满足的条件（必要性）；对其中每一个参数构造具体对象，逐条验证全部条件（充分性）．
+\item 证明 $q\Rightarrow p$，且 $p$ 为“存在……，使得对任意……”型命题时，由 $q$ 的条件给出具体对象，再对任意自变量验证．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+函数只要求每个自变量对应唯一的值，不要求图像连续或有统一的解析式，构造时可以逐点规定函数值．
+
+必要性先找无法避开的点：“$f\left(x_0\right)$ 为 $x_0$ 或 $x_0^2$”中，$x_0=0$、$1$ 时两种选择的值相同，$f\left(0\right)=0$，$f\left(1\right)=1$ 必然成立，故 $a\neq0$，$a\neq1$；其余的 $a$ 可由逐点选择避开．
+
+新定义的条件为“对任意 $x_1$，存在另一点 $x_2$，使两处的值满足某等式”时，先化为某个辅助函数在两点处取等值；辅助函数严格单调时条件不成立．
+\end{explanation}
+
+\begin{attention}
+构造逐点或分段规定的函数后，须对每一段与每个分段点分别验证全部条件．
+
+严格单调与非严格单调的条件不同，反例常出现在函数值相等的区间上．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS1-E12；类别：原题；精确路径：素材/函数专题补充/2020年上海秋季高考原卷.pdf；题号：T11；范围：保留原题．
+\begin{example}[2020上海高考·T11][60mm]
+已知 $a\in\R$，若存在定义域为 $\R$ 的函数 $f\left(x\right)$ 同时满足下列两个条件：
+\begin{statements}
+\item 对任意 $x_0\in\R$，$f\left(x_0\right)$ 的值为 $x_0$ 或 $x_0^2$；
+\item 关于 $x$ 的方程 $f\left(x\right)=a$ 无实数解，
+\end{statements}
+则 $a$ 的取值范围是\blank{$\left(-\infty,0\right)\cup\left(0,1\right)\cup\left(1,+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 每个 $x_0$ 处的函数值在 $x_0$、$x_0^2$ 中选取，各点的选取互不影响；所求为能使某种选法避开值 $a$ 的全部 $a$．
+\xtry 取统一的解析式：$f\left(x\right)=x$ 取遍全体实数；$f\left(x\right)=x^2$ 只避开负数，得 $a<0$ 符合．
+\xstuck $a\geq0$ 时两个解析式都取到 $a$，统一的解析式不能给出全部的 $a$，也说明不了哪些 $a$ 不符合．
+\xturn 逐点选取：值 $a$ 只可能在 $x_0=a$（选 $x_0$）或 $x_0^2=a$（选 $x_0^2$）处出现；只要 $x_0$ 与 $x_0^2$ 不相等，该点就可选另一个值避开 $a$．
+\xpath 必要性：$x_0^2=x_0$ 时 $x_0=0$ 或 $1$，必有 $f\left(0\right)=0$，$f\left(1\right)=1$，故 $a\neq0$ 且 $a\neq1$；充分性：令 $f\left(a\right)=a^2$，其余 $f\left(x\right)=x$．
+\xcheck $x\neq a$ 时 $f\left(x\right)=x\neq a$，$f\left(a\right)=a^2\neq a$，方程 $f\left(x\right)=a$ 无实数解．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+必要性．
+
+$x_0^2=x_0$ 的解为 $0$、$1$．
+
+由条件①，任何满足条件的函数都有 $f\left(0\right)=0$，$f\left(1\right)=1$，方程 $f\left(x\right)=0$、$f\left(x\right)=1$ 都有解，由条件②得 $a\neq0$ 且 $a\neq1$．
+
+充分性．
+
+设 $a\notin\left\{0,1\right\}$，令 $f\left(a\right)=a^2$，且 $x\neq a$ 时 $f\left(x\right)=x$．
+
+$f\left(x\right)$ 的定义域为 $\R$，每个函数值都是 $x$ 或 $x^2$，条件①成立．
+
+$x\neq a$ 时 $f\left(x\right)=x\neq a$；$x=a$ 时 $f\left(a\right)=a^2\neq a$（$a\neq0,1$）．
+
+所以方程 $f\left(x\right)=a$ 无实数解，条件②成立．
+
+\centerfigure{\FigTwoChoices}{$a=-\frac35$ 时的构造：$f\left(a\right)=a^2$，其余 $f\left(x\right)=x$，直线 $y=a$ 与图像无公共点}
+
+\result{所以 $a$ 的取值范围是 $\left(-\infty,0\right)\cup\left(0,1\right)\cup\left(1,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+完整解答包括两部分：由条件推出不能避开的值（必要性），对其余每个 $a$ 给出具体函数（充分性）．
+
+若条件①改为“$f\left(x_0\right)$ 的值为 $x_0$ 或 $x_0^3$”，不能避开的点为 $0$、$\pm1$，$a$ 的取值范围为 $\left(-\infty,-1\right)\cup\left(-1,0\right)\cup\left(0,1\right)\cup\left(1,+\infty\right)$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS1-E13；类别：原题；精确路径：素材/2022二模/1441-金山区高三二模（2022.06）.pdf；题号：T16；范围：保留原题与四个选项．
+\begin{example}[2022金山二模·T16][50mm]
+对于定义在 $D$ 上的函数 $y=f\left(x\right)$，若同时满足：
+\begin{points}
+\item 对任意的 $x\in D$，均有 $f\left(-x\right)+f\left(x\right)=0$；
+\item 对任意的 $x_1\in D$，存在 $x_2\in D$，且 $x_2\neq-x_1$，使得 $f\left(x_1\right)-x_1=x_2-f\left(x_2\right)$ 成立，
+\end{points}
+则称函数 $y=f\left(x\right)$ 为“等均”函数．下列函数中：
+\begin{statements}
+\item $f\left(x\right)=x$；
+\item $f\left(x\right)=\left\lvert\dfrac{x-1}{x+1}\right\rvert$；
+\item $f\left(x\right)=\dfrac2x$；
+\item $f\left(x\right)=\sin x$．
+\end{statements}
+“等均”函数的个数是\choice{$\mathrm B$}
+\begin{choices}
+\task $1$
+\task $2$
+\task $3$
+\task $4$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件（1）为奇函数；条件（2）的等式 $f\left(x_1\right)-x_1=x_2-f\left(x_2\right)$ 两边是同一表达式 $t-f\left(t\right)$ 在 $x_1$、$x_2$ 处的值，符号相反，且要求 $x_2\neq-x_1$．
+\xtry 逐个代入，对每个 $x_1$ 解关于 $x_2$ 的方程．
+\xstuck ①③可解（③化为二次方程），④化为 $x_2-\sin x_2=\sin x_1-x_1$，不能求出 $x_2$，也无法判断是否有异于 $-x_1$ 的解．
+\xturn 记 $\varphi\left(t\right)=t-f\left(t\right)$，$f\left(x\right)$ 为奇函数时 $\varphi\left(t\right)$ 也是奇函数，条件（2）化为 $\varphi\left(x_2\right)=\varphi\left(-x_1\right)$ 有异于 $-x_1$ 的解；$\varphi\left(t\right)$ 严格单调时此条件不成立．
+\xpath ②的定义域不关于原点对称；①的 $\varphi\left(t\right)=0$；③由韦达定理得另一根 $\frac2{x_1}$；④的 $\varphi\left(t\right)=t-\sin t$ 严格增．
+\xcheck 条件（2）的几何意义：过图像上任意一点的斜率为 $1$ 的直线与图像另有公共点（解法二），可对③④的判断作对照．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（构造奇函数）}记 $\varphi\left(t\right)=t-f\left(t\right)$．
+
+条件（2）即方程 $\varphi\left(x_2\right)=-\varphi\left(x_1\right)$ 有异于 $-x_1$ 的解；$f\left(x\right)$ 满足条件（1）时 $\varphi\left(t\right)$ 也是奇函数，问题化为方程 $\varphi\left(x_2\right)=\varphi\left(-x_1\right)$ 在 $D$ 上是否有异于 $-x_1$ 的解．
+\begin{statements}
+\item $\varphi\left(t\right)=0$，等式对任意 $x_2$ 成立；$x_1\neq0$ 时取 $x_2=x_1$，$x_1=0$ 时取 $x_2=1$，均有 $x_2\neq-x_1$．①是“等均”函数．
+\item 定义域 $\left\{x\mid x\neq-1\right\}$ 不关于原点对称（$1$ 属于定义域，$-1$ 不属于），条件（1）不成立．
+\item $\varphi\left(t\right)=t-\dfrac2t$，$\varphi\left(t\right)=c$ 即 $t^2-ct-2=0$．
+
+由韦达定理，两根之积为 $-2$，其中一根为 $-x_1$，另一根为 $\dfrac2{x_1}$，且 $\dfrac2{x_1}\neq-x_1$（否则 $x_1^2=-2$）．③是“等均”函数．
+\item $\varphi\left(t\right)=t-\sin t$．
+
+对 $t_1<t_2$，由和差化积公式及 $u>0$ 时 $\sin u<u$，
+$$
+\left\lvert\sin t_2-\sin t_1\right\rvert=2\left\lvert\cos\frac{t_1+t_2}2\right\rvert\left\lvert\sin\frac{t_2-t_1}2\right\rvert<t_2-t_1,
+$$
+所以 $\varphi\left(t_2\right)>\varphi\left(t_1\right)$，$\varphi\left(t\right)$ 是严格增函数．
+
+由\mbox{结论~\ref{c:strict}（1）}，$\varphi\left(x_2\right)=\varphi\left(-x_1\right)$ 只有解 $x_2=-x_1$，条件（2）不成立．
+\end{statements}
+“等均”函数为①③，共 $2$ 个．
+
+\result{故选 B．}
+
+\method{解法二（斜率为 $1$ 的直线）}条件（2）即 $f\left(x_1\right)+f\left(x_2\right)=x_1+x_2$．
+
+当 $f\left(x\right)$ 为奇函数时，条件化为 $f\left(x_2\right)-f\left(-x_1\right)=x_2-\left(-x_1\right)$（$x_2\neq-x_1$），即点 $P'\left(-x_1,f\left(-x_1\right)\right)$ 与 $Q\left(x_2,f\left(x_2\right)\right)$ 连线的斜率为 $1$．
+
+$P'$ 取遍图像上的点，故条件（2）等价于：过图像上任意一点的斜率为 $1$ 的直线都与图像另有公共点．
+\begin{statements}
+\item 图像是直线 $y=x$，满足．
+\item 不满足条件（1）．
+\item 直线 $y=x+c$ 与 $y=\dfrac2x$ 联立得 $x^2+cx-2=0$，判别式 $c^2+8>0$，总有两个公共点，满足．
+\item 直线 $y=x+c$ 与 $y=\sin x$ 的公共点满足 $x-\sin x=-c$，由解法一，$x-\sin x$ 严格递增，只有一个公共点，不满足．
+\end{statements}
+
+\result{故选 B．}
+
+\figurepair{\FigSlopeOneHyper}{③：斜率为 $1$ 的直线与图像有两个公共点}{\FigSlopeOneSine}{④：斜率为 $1$ 的直线与图像只有一个公共点}
+\end{solution}
+
+\begin{remark}
+解法一将条件（2）化为奇函数 $\varphi\left(t\right)$ 的等值问题，逐个讨论；解法二给出条件（2）的几何意义，判断③④时更直观．
+
+判断④不满足条件，须证明 $x-\sin x$ 严格递增．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS1-E14；类别：规范化整理；精确路径：素材/函数专题补充/2020年上海秋季高考原卷.pdf；题号：T16；范围：q1、q2 中“单调递减”“单调递增”改为“是 R 上的严格减函数”“是 R 上的严格增函数”（取非严格义时 q2 不是 p 的充分条件，见点评）；其余条件、设问与四个选项保留．
+\begin{example}[2020上海高考·T16][50mm]
+已知命题 $p$：存在 $a\in\R$ 且 $a\neq0$，使得对任意的 $x\in\R$，有 $f\left(x+a\right)<f\left(x\right)+f\left(a\right)$ 成立；命题 $q_1$：$f\left(x\right)$ 是 $\R$ 上的严格减函数，且 $f\left(x\right)>0$ 对于任意的 $x\in\R$ 恒成立；命题 $q_2$：$f\left(x\right)$ 是 $\R$ 上的严格增函数，且存在 $x_0<0$，使得 $f\left(x_0\right)=0$．则下列说法正确的是\choice{$\mathrm A$}
+\begin{choices}(2)
+\task $q_1$、$q_2$ 都是 $p$ 的充分条件
+\task 只有 $q_1$ 是 $p$ 的充分条件
+\task 只有 $q_2$ 是 $p$ 的充分条件
+\task $q_1$、$q_2$ 都不是 $p$ 的充分条件
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $p$ 为“存在 $a\neq0$，使得对任意 $x$”型命题；证明 $q_i\Rightarrow p$，须由 $q_i$ 的条件给出一个具体的 $a$，再对任意 $x$ 验证不等式（结论~\ref{c:exist}（2））．
+\xtry 对 $q_1$、$q_2$ 都取 $a=1$．
+\xstuck $q_1$ 下 $f\left(x+1\right)<f\left(x\right)<f\left(x\right)+f\left(1\right)$ 成立；$q_2$ 下 $f\left(x+1\right)>f\left(x\right)$，增量 $f\left(x+1\right)-f\left(x\right)$ 与 $f\left(1\right)$ 的大小无从比较．
+\xturn $q_2$ 中给出具体函数值的只有 $f\left(x_0\right)=0$（$x_0<0$）；取 $a=x_0$，右边化为 $f\left(x\right)$，左边 $f\left(x+x_0\right)$ 的自变量更小．
+\xpath \map{$f\left(x+x_0\right)<f\left(x\right)=f\left(x\right)+f\left(x_0\right)$\from\need{$x+x_0<x$\\$f\left(x\right)$ 严格增}}
+\xcheck 严格单调保证不等号严格成立；$q_2$ 中只要求增函数时有反例（点评）．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $q_1$ 成立，取 $a=1$．
+
+对任意 $x\in\R$，$x+1>x$，由严格减函数的定义，$f\left(x+1\right)<f\left(x\right)$．
+
+又 $f\left(1\right)>0$，所以 $f\left(x+1\right)<f\left(x\right)<f\left(x\right)+f\left(1\right)$，$p$ 成立．
+
+所以 $q_1$ 是 $p$ 的充分条件．
+
+设 $q_2$ 成立，取 $a=x_0$，则 $a\neq0$．
+
+对任意 $x\in\R$，$x+x_0<x$，由严格增函数的定义，$f\left(x+x_0\right)<f\left(x\right)=f\left(x\right)+f\left(x_0\right)$，$p$ 成立．
+
+所以 $q_2$ 是 $p$ 的充分条件．
+
+\result{故选 A．}
+\end{solution}
+
+\begin{remark}
+若 $q_2$ 中只要求 $f\left(x\right)$ 为增函数，$q_2$ 不是 $p$ 的充分条件：取 $x\leq0$ 时 $f\left(x\right)=0$，$x>0$ 时 $f\left(x\right)=x$，则 $f\left(-1\right)=0$；但 $a<0$ 时取 $x=-5$，$f\left(x+a\right)=0=f\left(x\right)+f\left(a\right)$，$a>0$ 时取 $x=0$，$f\left(x+a\right)=a=f\left(x\right)+f\left(a\right)$，$p$ 不成立．
+
+严格单调性保证了 $f\left(x+a\right)<f\left(x\right)$ 中的严格不等号．
+\end{remark}

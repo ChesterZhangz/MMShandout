@@ -1,0 +1,261 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业 01：计数原理与排列组合（对应 2027Winter 第一课前四个板块）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{01}
+\label{m2:ex:01}
+
+对应寒假讲义第一课的前四个板块：两个计数原理、排列与组合、相邻与不相邻、分组与分配．选填部分巩固必选元素、位置限制、分类计数与对应关系的计数；解答题训练按差值或因数分类计数、按最大元素的位置建立递推关系，以及用计数结果估计概率．
+
+% 题源ID：EVII-M2-01-P01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/05-2024虹口二模.pdf（第1页）；题号：T6；范围：保留原题，仅统一符号和排版．教学功能：插空法（讲义板块三）．
+\difficulty{1}
+\begin{exercise}[2024虹口二模·T6]
+$3$ 个男孩和 $3$ 个女孩站成一排做游戏，$3$ 个女孩不相邻的站法种数为\blank[3em]{$144$}．
+\end{exercise}
+\begin{solution}
+先排 $3$ 个男孩，有 $\mathrm P_3^3=6$ 种，形成 $4$ 个空位（含两端）．
+
+$3$ 个女孩插入其中 $3$ 个不同的空位，有 $\mathrm P_4^3=24$ 种，任意两个女孩之间至少有一个男孩．由分步乘法计数原理，共有 $6\times24=144$ 种．
+\end{solution}
+\begin{remark}
+插空时先排没有限制的元素，空位个数含两端；也可用间接法检验：女孩两两不相邻的排法占全部 $\mathrm P_6^6=720$ 种排法的 $\dfrac15$．
+\end{remark}
+
+% 题源ID：EVII-M2-01-P02；类别：规范化整理；精确路径：MMSHandout/2027Winter/references/2026全国二卷.pdf（第1页；https://gaokao-math.pages.dev/ ，非官方排版）；题号：T6；范围：“把甲、乙、丙、丁等8位员工分为”改为“将……分为”，条件、设问与选项不变．教学功能：特殊元素与有区别的组的分配（讲义板块四）．
+\difficulty{2}
+\begin{exercise}[2026全国二卷·T6]
+将甲、乙、丙、丁等 $8$ 位员工分为 $A$、$B$ 两个技术攻关组，要求每组 $4$ 人，其中甲、乙同组，丙、丁不同组，则分组方案共有\choice{$\mathrm C$}
+\begin{choices}(4)
+  \task $10$ 种
+  \task $12$ 种
+  \task $16$ 种
+  \task $24$ 种
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm C$．甲、乙所在的组为 $A$ 或 $B$，有 $2$ 种；丙、丁不同组，其中恰有一人与甲、乙同组，有 $2$ 种；甲、乙所在的组还差 $1$ 人，从其余 $4$ 位员工中选，有 $4$ 种；其余 $4$ 人组成另一组，唯一确定．
+
+由分步乘法计数原理，共有 $2\times2\times4=16$ 种．选项 $\mathrm A$、$\mathrm B$、$\mathrm D$ 均不等于 $16$，都错误．
+\end{solution}
+\begin{remark}
+两组人数相同，但有 $A$、$B$ 之分，不除以 $\mathrm P_2^2$；若误认为两组没有区别，得 $8$ 种．
+\end{remark}
+
+% 题源ID：EVII-M2-01-P07；类别：规范化整理；精确路径：MMSHandout/2027Winter/references/2026上海春考（回忆版）.pdf（第1页，答案第5页；已回看答案图像且一致）；题号：T7；范围：将原题“在5个人中选3个人去演讲”中的数字与符号统一排版，题意不变．教学功能：必选元素与组合．
+\difficulty{1}
+\begin{exercise}[2026上海春考（回忆版）·T7]
+在 $5$ 个人中选 $3$ 个人去演讲，若甲一定去，则共有\blank[3em]{$6$}种选法．
+\end{exercise}
+\begin{solution}
+甲确定入选，其余 $4$ 人中选 $2$ 人，有 $\mathrm C_4^2=6$ 种．
+\end{solution}
+
+% 题源ID：EVII-M2-01-P08；类别：原题；精确路径：MMSHandout/2027Winter/references/2025上海高考.pdf（第1页）；题号：T9；范围：仅统一符号和标点．教学功能：位置限制与分步计数．
+\difficulty{2}
+\begin{exercise}[2025上海高考·T9]
+有 $4$ 名家长和 $2$ 名儿童去郊游爬山．若 $6$ 个人要排成一队列，要求队列的首和尾均是家长，则不同的排列方式共有\blank[3em]{$288$}种．
+\end{exercise}
+\begin{solution}
+首、尾从 $4$ 名家长中依次选出两人，有 $\mathrm P_4^2=12$ 种；其余 $4$ 人排在中间，有 $4!=24$ 种．由分步乘法计数原理，共有 $12\times24=288$ 种．
+\end{solution}
+
+% 题源ID：EVII-M2-01-P09；类别：原题；精确路径：MMSHandout/2027Winter/references/2023新高考Ⅰ卷.pdf（第1页）；题号：T13；范围：仅统一符号和排版．教学功能：分类加法与组合．
+\difficulty{2}
+\begin{exercise}[2023新高考一卷·T13]
+某学校开设了 $4$ 门体育类选修课和 $4$ 门艺术类选修课，学生需从这 $8$ 门课中选修 $2$ 门或 $3$ 门课，并且每类选修课至少选修 $1$ 门，则不同的选课方案共有\blank[3em]{$64$}种（用数字作答）．
+\end{exercise}
+\begin{solution}
+按选修的门数分类：
+\begin{branches}
+  \item[选 $2$ 门时：] 两类各选 $1$ 门，有 $4\times4=16$ 种；
+  \item[选 $3$ 门时：] 一类选 $2$ 门，另一类选 $1$ 门，有 $2\mathrm C_4^2\mathrm C_4^1=48$ 种．
+\end{branches}
+两类方案不重叠，由分类加法计数原理，共有 $16+48=64$ 种．
+\end{solution}
+
+% 题源ID：EVII-M2-01-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/12-2025杨浦二模.pdf（第2页，答案第5页；已回看题面与答案图像且一致）；题号：T14；范围：保留原题与选项，仅统一符号和排版．教学功能：各人独立选择时的分步乘法计数．
+\difficulty{1}
+\begin{exercise}[2025杨浦二模·T14]
+$3$ 名同学报名参加社团活动，有 $4$ 个社团可以报名，这些社团招收人数不限，但每位同学只能报名其中 $1$ 个社团，则这 $3$ 位同学可能的报名结果共有（\blank[2em]{$\mathrm C$}）种．
+\begin{choices}(4)
+  \task $6$
+  \task $24$
+  \task $64$
+  \task $81$
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm C$．按 $3$ 名同学依次选择，每人均有 $4$ 种选择，且前一人的选择不影响后一人的选择数．由分步乘法计数原理，共有 $4\times4\times4=64$ 种报名结果，其他三个选项均不等于此数．
+\end{solution}
+
+% 题源ID：EVII-M2-01-P03；类别：原题；精确路径：https://gaokao-math.pages.dev/普通高考/2011/2011江苏.pdf（附加题，非官方排版）；题号：T23；范围：保留原题两问，仅统一符号和排版．教学功能：按差值分类计数，结果按 n 除以 3 的余数分类（讲义板块一）．
+\difficulty{2}
+\begin{exercise}[2011江苏·T23]
+设整数 $n\geq4$，$P\left(a,b\right)$ 是平面直角坐标系 $xOy$ 中的点，其中 $a,b\in\left\{1,2,3,\cdots,n\right\}$，$a>b$．
+
+\begin{parts}
+  \item
+  记 $A_n$ 为满足 $a-b=3$ 的点 $P$ 的个数，求 $A_n$．
+  \answerspace{6}
+
+  \item
+  记 $B_n$ 为满足 $\dfrac13\left(a-b\right)$ 是整数的点 $P$ 的个数，求 $B_n$．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 满足 $a-b=3$ 的点由 $b$ 唯一确定，$b$ 满足 $1\leq b$ 且 $b+3\leq n$，有 $n-3$ 个值，所以 $A_n=n-3$．
+  \item $\dfrac13\left(a-b\right)$ 是整数且 $a>b$，当且仅当 $a-b=3j$，$j\in\N^*$，且 $3j\leq n-1$．
+
+  对每个这样的 $j$，同第（1）问，$b$ 满足 $1\leq b\leq n-3j$，有 $n-3j$ 个点．记 $m$ 为满足 $3m\leq n-1$ 的最大整数，由分类加法计数原理，
+  $$
+    B_n=\displaystyle\sum_{j=1}^m\left(n-3j\right)=mn-\dfrac{3m\left(m+1\right)}2 .
+  $$
+
+  按 $n$ 除以 $3$ 的余数分类：
+  \begin{branches}
+    \item[$n=3k$（$k\geq2$）时：] $m=k-1$，$B_n=\dfrac{3k\left(k-1\right)}2=\dfrac{n\left(n-3\right)}6$；
+    \item[$n=3k+1$ 时：] $m=k$，$B_n=\dfrac{k\left(3k-1\right)}2=\dfrac{\left(n-1\right)\left(n-2\right)}6$；
+    \item[$n=3k+2$ 时：] $m=k$，$B_n=\dfrac{k\left(3k+1\right)}2=\dfrac{\left(n-1\right)\left(n-2\right)}6$．
+  \end{branches}
+  所以 $3\mid n$ 时 $B_n=\dfrac{n\left(n-3\right)}6$，$n$ 不是 $3$ 的倍数时 $B_n=\dfrac{\left(n-1\right)\left(n-2\right)}6$．
+\end{parts}
+\end{solution}
+\begin{remark}
+按差值 $a-b$ 分类，每一类都化为第（1）问的计数；差值的最大可能取值随 $n$ 除以 $3$ 的余数变化，所以结果须分类写出．
+\end{remark}
+
+% 题源ID：EVII-M2-01-P04；类别：规范化整理；精确路径：https://gaokao-math.pages.dev/普通高考/2015/2015江苏.pdf（附加题，非官方排版）；题号：T23；范围：第（2）问“写出 f(n) 的表达式，并用数学归纳法证明”改为“写出 f(n) 的表达式，并证明”（允许直接计数证明），其余不变．教学功能：按第一个分量分类计数并避免重复（讲义板块一）．
+\difficulty{2}
+\begin{exercise}[2015江苏·T23]
+已知集合 $X=\left\{1,2,3\right\}$，$Y_n=\left\{1,2,3,\cdots,n\right\}$（$n\in\N^*$），设
+$$
+  S_n=\left\{\left(a,b\right)\mid a\text{ 整除 }b\text{ 或 }b\text{ 整除 }a,\ a\in X,\ b\in Y_n\right\} .
+$$
+令 $f\left(n\right)$ 表示集合 $S_n$ 所含元素的个数．
+
+\begin{parts}
+  \item
+  写出 $f\left(6\right)$ 的值．
+  \answerspace{6}
+
+  \item
+  当 $n\geq6$ 时，写出 $f\left(n\right)$ 的表达式，并证明．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 按 $a$ 分类：
+  \begin{branches}
+    \item[$a=1$ 时：] $b$ 可取 $1,2,\cdots,6$，共 $6$ 个；
+    \item[$a=2$ 时：] $b\in\left\{1,2,4,6\right\}$，共 $4$ 个；
+    \item[$a=3$ 时：] $b\in\left\{1,3,6\right\}$，共 $3$ 个．
+  \end{branches}
+  所以 $f\left(6\right)=6+4+3=13$．
+  \item 设 $n\geq6$，记 $\left[x\right]$ 为不超过 $x$ 的最大整数．按 $a$ 分类：
+  \begin{branches}
+    \item[$a=1$ 时：] $1$ 整除每个 $b$，有 $n$ 个元素；
+    \item[$a=2$ 时：] $\left(2,b\right)\in S_n$ 当且仅当 $b=1$ 或 $b$ 为偶数，共 $\left[\dfrac n2\right]+1$ 个；
+    \item[$a=3$ 时：] $\left(3,b\right)\in S_n$ 当且仅当 $b=1$ 或 $3\mid b$，共 $\left[\dfrac n3\right]+1$ 个．
+  \end{branches}
+  不同的 $a$ 对应不同的元素，由分类加法计数原理，$f\left(n\right)=n+2+\left[\dfrac n2\right]+\left[\dfrac n3\right]$．按 $n=6t+r$（$t\in\N^*$，$r=0,1,\cdots,5$）写出，得
+  $$
+    f\left(n\right)=
+    \begin{cases}
+    n+2+\dfrac n2+\dfrac n3, & n=6t,\\[2mm]
+    n+2+\dfrac{n-1}2+\dfrac{n-1}3, & n=6t+1,\\[2mm]
+    n+2+\dfrac n2+\dfrac{n-2}3, & n=6t+2,\\[2mm]
+    n+2+\dfrac{n-1}2+\dfrac n3, & n=6t+3,\\[2mm]
+    n+2+\dfrac n2+\dfrac{n-1}3, & n=6t+4,\\[2mm]
+    n+2+\dfrac{n-1}2+\dfrac{n-2}3, & n=6t+5.
+    \end{cases}
+  $$
+\end{parts}
+\end{solution}
+\begin{remark}
+$a=2$、$b=2$ 时两个整除关系同时成立，只计一次；按 $a$ 分类后各类互不重叠．原题要求用数学归纳法证明，按 $n$ 增加 $6$ 时 $f\left(n\right)$ 增加 $11$ 进行归纳同样可行．
+\end{remark}
+
+% 题源ID：EVII-M2-01-P05；类别：原题；精确路径：https://gaokao-math.pages.dev/普通高考/2018/2018江苏.pdf（附加题，非官方排版）；题号：T23；范围：保留原题两问与示例，仅统一符号和排版．教学功能：按最大元素的位置分类，由小情形建立递推（讲义板块二）．
+\difficulty{2}
+\begin{exercise}[2018江苏·T23]
+设 $n\in\N^*$，对 $1,2,\cdots,n$ 的一个排列 $i_1i_2\cdots i_n$，如果当 $s<t$ 时，有 $i_s>i_t$，则称 $\left(i_s,i_t\right)$ 是排列 $i_1i_2\cdots i_n$ 的一个逆序，排列 $i_1i_2\cdots i_n$ 的所有逆序的总个数称为其逆序数．例如：对 $1,2,3$ 的一个排列 $231$，只有两个逆序 $\left(2,1\right)$、$\left(3,1\right)$，则排列 $231$ 的逆序数为 $2$．记 $f_n\left(k\right)$ 为 $1,2,\cdots,n$ 的所有排列中逆序数为 $k$ 的全部排列的个数．
+
+\begin{parts}
+  \item
+  求 $f_3\left(2\right)$、$f_4\left(2\right)$ 的值．
+  \answerspace{8}
+
+  \item
+  求 $f_n\left(2\right)$（$n\geq5$）的表达式（用 $n$ 表示）．
+  \answerspace{11}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $1,2,3$ 的排列中，逆序数为 $2$ 的是 $231$、$312$，所以 $f_3\left(2\right)=2$．
+
+  $1,2,3,4$ 的排列由 $1,2,3$ 的排列插入 $4$ 得到．$4$ 后面分别有 $0$、$1$、$2$、$3$ 个数时，$4$ 与其后的数构成的逆序依次为 $0$、$1$、$2$、$3$ 个，其余数之间的逆序不变．
+
+  所以 $f_4\left(2\right)=f_3\left(2\right)+f_3\left(1\right)+f_3\left(0\right)=2+2+1=5$，其中 $f_3\left(1\right)=2$（$132$、$213$），$f_3\left(0\right)=1$（$123$）．
+  \item 与第（1）问相同，$1,2,\cdots,n$ 的排列由 $1,2,\cdots,n-1$ 的排列插入 $n$ 得到，$n$ 后面有 $j$ 个数时新增 $j$ 个逆序（$j=0,1,\cdots,n-1$）．
+
+  逆序数为 $0$ 的排列只有 $12\cdots n$，$f_n\left(0\right)=1$；逆序数为 $1$ 的排列恰由交换 $12\cdots n$ 中一对相邻的数得到，$f_n\left(1\right)=n-1$．
+
+  所以 $n\geq4$ 时，$f_n\left(2\right)=f_{n-1}\left(2\right)+f_{n-1}\left(1\right)+f_{n-1}\left(0\right)=f_{n-1}\left(2\right)+n-1$．
+
+  由 $f_3\left(2\right)=2$，得 $n\geq5$ 时
+  $$
+    f_n\left(2\right)=2+\displaystyle\sum_{k=4}^n\left(k-1\right)=2+\dfrac{\left(n-1\right)n}2-3=\dfrac{n^2-n-2}2 .
+  $$
+\end{parts}
+\end{solution}
+\begin{remark}
+最大的数 $n$ 只与其后的数构成逆序，按 $n$ 的位置分类得到 $f_n$ 与 $f_{n-1}$ 的关系；公式在 $n=3,4$ 时也成立，可与第（1）问对照检验．
+\end{remark}
+
+% 题源ID：EVII-M2-01-P06；类别：原题；精确路径：https://gaokao-math.pages.dev/普通高考/2009/2009江苏.pdf（附加题，非官方排版）；题号：T23；范围：保留原题两问，仅统一符号和排版．教学功能：按 a 分类计数有序数组，并用计数估计概率的下界（讲义板块一的迁移）．
+\difficulty{3}
+\begin{exercise}[2009江苏·T23]
+对于正整数 $n\geq2$，用 $T_n$ 表示关于 $x$ 的一元二次方程 $x^2+2ax+b=0$ 有实数根的有序数组 $\left(a,b\right)$ 的组数，其中 $a,b\in\left\{1,2,\cdots,n\right\}$（$a$ 和 $b$ 可以相等）；对于随机选取的 $a,b\in\left\{1,2,\cdots,n\right\}$（$a$ 和 $b$ 可以相等），记 $P_n$ 为关于 $x$ 的一元二次方程 $x^2+2ax+b=0$ 有实数根的概率．
+
+\begin{parts}
+  \item
+  求 $T_{n^2}$ 和 $P_{n^2}$．
+  \answerspace{11}
+
+  \item
+  求证：对任意正整数 $n\geq2$，有 $P_n>1-\dfrac1{\sqrt n}$．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 方程有实数根当且仅当 $4a^2-4b\geq0$，即 $b\leq a^2$．
+
+  在 $a,b\in\left\{1,2,\cdots,n^2\right\}$ 中按 $a$ 分类：
+  \begin{branches}
+    \item[$a\leq n-1$ 时：] $a^2<n^2$，$b$ 有 $a^2$ 种取法；
+    \item[$a\geq n$ 时：] $a^2\geq n^2$，$b$ 有 $n^2$ 种取法，这样的 $a$ 有 $n^2-n+1$ 个．
+  \end{branches}
+  所以
+  $$
+    T_{n^2}=\displaystyle\sum_{a=1}^{n-1}a^2+\left(n^2-n+1\right)n^2=\dfrac{\left(n-1\right)n\left(2n-1\right)}6+n^4-n^3+n^2=\dfrac{6n^4-4n^3+3n^2+n}6 .
+  $$
+
+  有序数组 $\left(a,b\right)$ 共 $n^4$ 组，等可能，所以 $P_{n^2}=\dfrac{T_{n^2}}{n^4}=1-\dfrac2{3n}+\dfrac1{2n^2}+\dfrac1{6n^3}$．
+  \item $a,b\in\left\{1,2,\cdots,n\right\}$ 时，对每个 $a$，$b$ 的取法数为 $a^2$ 与 $n$ 中的较小者，所以方程没有实数根的数组个数为
+  $$
+    n^2-T_n=\displaystyle\sum_{a\geq1,\ a^2<n}\left(n-a^2\right) .
+  $$
+
+  满足 $a^2<n$ 的正整数 $a$ 都小于 $\sqrt n$，个数小于 $\sqrt n$；每一项 $n-a^2<n$．$n\geq2$ 时 $a=1$ 满足条件，和式非空，所以 $n^2-T_n<\sqrt n\cdot n$．
+
+  所以 $1-P_n=\dfrac{n^2-T_n}{n^2}<\dfrac{n\sqrt n}{n^2}=\dfrac1{\sqrt n}$，即 $P_n>1-\dfrac1{\sqrt n}$．
+\end{parts}
+\end{solution}
+\begin{remark}
+按 $a$ 分类时，每类中 $b$ 的个数是 $a^2$ 与上限中的较小者；第（2）问不必求出 $T_n$，只估计没有实数根的数组个数，项数与每一项都有上界．
+\end{remark}
+
+\answertable

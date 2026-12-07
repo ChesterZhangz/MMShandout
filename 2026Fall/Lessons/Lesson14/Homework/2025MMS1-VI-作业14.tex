@@ -1,0 +1,256 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第14课《解析几何中的设点法》（MMS1）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-3, class=MMS1, series=课后作业, number=作业 14, title=解析几何中的设点法, short title=设点法}
+\input{figures-hw14}
+\begin{document}
+\maketitle
+
+\section{曲线上点的设法}
+
+% 题源ID：HW14-MMS1-P01；类别：规范化整理；
+% 精确路径：素材/2025二模/12-2025杨浦二模.pdf；题号：T11；原PDF页码：1；
+% 范围：删去椭圆规实物图，将图中“滑块 B 位于 A、C 之间”写入题干，删去“如图”；其余条件与设问不变；原卷答案 21，与独立求解一致；对应讲义板块：曲线上点的设法（参数设法）．
+\difficulty{2}
+\begin{exercise}[2025杨浦二模·T11]
+阿基米德椭圆规由基座、带孔的横杆、两条互相垂直的空槽及两个可动滑块 $A$、$B$ 组成，横杆的一端 $C$ 上装有铅笔，滑块 $B$ 位于 $A$、$C$ 之间．假设两条空槽和横杆都足够长，将滑块 $A$、$B$ 固定在横杆上，令滑块 $A$ 在其中一条空槽上滑动，滑块 $B$ 在另一条空槽上滑动，铅笔 $C$ 随之运动就能画出椭圆．当 $A$、$B$ 之间的距离为 $14$ 厘米时，若需要画出一个离心率为 $\dfrac45$ 的椭圆，则 $B$、$C$ 之间的距离为\blank[7em]{$21$} 厘米．
+\end{exercise}
+\begin{solution}
+以两条空槽所在直线为坐标轴建立平面直角坐标系，使滑块 $A$ 在 $x$ 轴上滑动，滑块 $B$ 在 $y$ 轴上滑动．
+
+设 $\left\lvert BC\right\rvert=d$（$d>0$）．
+
+由 $\left\lvert AB\right\rvert=14$，设 $A\left(14\cos\theta,0\right)$、$B\left(0,14\sin\theta\right)$，$\theta\in\left[0,2\pi\right)$；滑块滑动时，$\theta$ 取遍该区间．
+
+点 $B$ 在 $A$、$C$ 之间，且 $\left\lvert AC\right\rvert=14+d$，所以 $\overrightarrow{AC}=\dfrac{14+d}{14}\overrightarrow{AB}$，得 $C\left(-d\cos\theta,\left(14+d\right)\sin\theta\right)$．
+
+\centerfigure{\FigHwxivaA}{点 $A$、$B$、$C$ 与点 $C$ 的轨迹椭圆}
+
+由椭圆的参数设法，点 $C$ 的轨迹为椭圆
+$$
+\frac{x^2}{d^2}+\frac{y^2}{\left(14+d\right)^2}=1 .
+$$
+
+该椭圆的长半轴长为 $14+d$，短半轴长为 $d$．
+
+由离心率 $e=\dfrac45$，得
+$$
+\frac{d^2}{\left(14+d\right)^2}=1-e^2=\frac9{25} .
+$$
+
+由 $d>0$，得 $\dfrac{d}{14+d}=\dfrac35$，解得 $d=21$．
+
+因此，$B$、$C$ 之间的距离为 $21$ 厘米．
+\end{solution}
+
+% 题源ID：HW14-MMS1-P02；类别：原题；
+% 精确路径：素材/2024一模/154-2024松江一模.pdf；题号：T16；原PDF页码：2；
+% 范围：保留原题与选项，仅统一符号与排版；原卷答案 C，与独立求解一致；对应讲义板块：曲线上点的设法（换元后化为一个变量的函数）．
+\difficulty{2}
+\begin{exercise}[2023松江一模·T16]
+关于曲线 $M:x^{\frac12}+y^{\frac12}=1$，有下述两个结论：①曲线 $M$ 上的点到坐标原点的距离的最小值是 $\dfrac{\sqrt2}2$；②曲线 $M$ 与坐标轴围成的图形的面积不大于 $\dfrac12$．则下列说法正确的是\choice{$\mathrm C$}
+\begin{choices}(4)
+\task ①②都正确
+\task ①正确②错误
+\task ①错误②正确
+\task ①②都错误
+\end{choices}
+\end{exercise}
+\begin{solution}
+设曲线 $M$ 上的点为 $P\left(u^2,v^2\right)$，其中 $u=\sqrt x\geq0$，$v=\sqrt y\geq0$，且 $u+v=1$．
+
+\centerfigure{\FigHwxivaB}{曲线 $\sqrt x+\sqrt y=1$ 与直线 $x+y=1$}
+
+对于①，令 $t=uv$，由基本不等式，$0\leq t\leq\left(\dfrac{u+v}2\right)^2=\dfrac14$．
+
+由 $u^2+v^2=\left(u+v\right)^2-2uv=1-2t$，得
+$$
+\left\lvert OP\right\rvert^2=u^4+v^4=\left(u^2+v^2\right)^2-2u^2v^2=\left(1-2t\right)^2-2t^2=2\left(t-1\right)^2-1 .
+$$
+
+该式在 $\left[0,\dfrac14\right]$ 上单调递减，当 $t=\dfrac14$，即 $u=v=\dfrac12$ 时，$\left\lvert OP\right\rvert^2$ 取得最小值 $\dfrac18$．
+
+所以曲线 $M$ 上的点到原点的距离的最小值为 $\dfrac{\sqrt2}4$，①错误．
+
+对于②，曲线 $M$ 与坐标轴围成的图形为 $\left\{\left(x,y\right)\mid x\geq0,\ y\geq0,\ \sqrt x+\sqrt y\leq1\right\}$．
+
+对其中任一点，$x+y\leq\left(\sqrt x+\sqrt y\right)^2\leq1$，所以该图形包含于由 $x\geq0$、$y\geq0$、$x+y\leq1$ 确定的三角形区域．
+
+所以该图形的面积不大于这个三角形的面积 $\dfrac12$，②正确．
+
+因此，答案为 $\mathrm C$．
+\end{solution}
+
+\section{已知一个交点求另一个交点与点差法}
+
+% 题源ID：HW14-MMS1-P03；类别：规范化整理；
+% 精确路径：素材/2022二模/1439-嘉定区高三二模（2022.06）.pdf；题号：T11；原PDF页码：1；
+% 范围：原题椭圆以参数方程 x=a cosθ、y=b sinθ（a>0，b>0）给出，改写为等价的标准方程（a>b>0，焦点在 x 轴上），设问“普通方程”相应改为“标准方程”；其余条件不变；原卷答案 x²/12+y²/8=1，与独立求解一致；对应讲义板块：已知一个交点求另一个交点．
+\difficulty{2}
+\begin{exercise}[2022嘉定二模·T11]
+已知椭圆 $\Gamma:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>b>0$）的焦点分别为 $F_1\left(-2,0\right)$、$F_2\left(2,0\right)$，点 $A$ 为椭圆 $\Gamma$ 的上顶点，直线 $AF_2$ 与椭圆 $\Gamma$ 的另一个交点为 $B$．若 $\left\lvert BF_1\right\rvert=3\left\lvert BF_2\right\rvert$，则椭圆 $\Gamma$ 的标准方程为\blank[7em]{$\dfrac{x^2}{12}+\dfrac{y^2}8=1$}．
+\end{exercise}
+\begin{solution}
+由焦点坐标，$a^2=b^2+4$；上顶点为 $A\left(0,b\right)$，$\left\lvert AF_2\right\rvert=\sqrt{b^2+4}=a$．
+
+点 $F_2$ 在椭圆内部，$B$ 与 $A$ 位于 $F_2$ 的两侧，设 $\overrightarrow{F_2B}=\lambda\overrightarrow{AF_2}$（$\lambda>0$），则 $B\left(2+2\lambda,-\lambda b\right)$．
+
+\centerfigure{\FigHwxivaC}{椭圆 $\Gamma$ 与点 $A$、$B$、$F_1$、$F_2$（取 $\lambda=\dfrac12$）}
+
+将 $B$ 的坐标代入椭圆方程，得 $\dfrac{4\left(1+\lambda\right)^2}{a^2}+\lambda^2-1=0$．
+
+提取公因式 $1+\lambda$，得
+$$
+\left(1+\lambda\right)\left[\frac{4\left(1+\lambda\right)}{a^2}+\lambda-1\right]=0 .
+$$
+
+根 $\lambda=-1$ 对应点 $A$，约去因式 $1+\lambda$，得 $\lambda=\dfrac{a^2-4}{a^2+4}=\dfrac{b^2}{a^2+4}$．
+
+由椭圆的定义，$\left\lvert BF_1\right\rvert+\left\lvert BF_2\right\rvert=2a$；结合 $\left\lvert BF_1\right\rvert=3\left\lvert BF_2\right\rvert$，得 $\left\lvert BF_2\right\rvert=\dfrac a2$．
+
+又 $\left\lvert BF_2\right\rvert=\lambda\left\lvert AF_2\right\rvert=\lambda a$，所以 $\lambda=\dfrac12$．
+
+由 $\dfrac{b^2}{a^2+4}=\dfrac12$，得 $2b^2=a^2+4=b^2+8$，所以 $b^2=8$，$a^2=12$．
+
+因此，椭圆 $\Gamma$ 的标准方程为 $\dfrac{x^2}{12}+\dfrac{y^2}8=1$．
+\end{solution}
+
+% 题源ID：HW14-MMS1-P04；类别：原题；
+% 精确路径：素材/2021二模/076-2021崇明二模.pdf；题号：T12；原PDF页码：1；
+% 范围：保留原题，仅统一符号与排版；原卷答案 4，与独立求解一致；对应讲义板块：点差法（兼用切点弦）．
+\difficulty{3}
+\begin{exercise}[2021崇明二模·T12]
+在平面直角坐标系 $xOy$ 中，过点 $P\left(-3,a\right)$ 作圆 $x^2+y^2-2x=0$ 的两条切线，切点分别为 $M\left(x_1,y_1\right)$、$N\left(x_2,y_2\right)$．若 $\left(x_2-x_1\right)\left(x_2+x_1\right)+\left(y_2-y_1\right)\left(y_2+y_1-2\right)=0$，则实数 $a$ 的值等于\blank[7em]{$4$}．
+\end{exercise}
+\begin{solution}
+圆的方程为 $\left(x-1\right)^2+y^2=1$，圆心为 $C\left(1,0\right)$，半径为 $1$．
+
+点 $M$、$N$ 在圆上，所以 $x_1^2+y_1^2-2x_1=0$，$x_2^2+y_2^2-2x_2=0$．
+
+两式相减，得
+$$
+\left(x_2-x_1\right)\left(x_2+x_1\right)+\left(y_2-y_1\right)\left(y_2+y_1\right)-2\left(x_2-x_1\right)=0 .
+$$
+
+与已知等式相减，得 $x_2-x_1=y_2-y_1$．
+
+若 $x_1=x_2$，则 $y_1=y_2$，$M$ 与 $N$ 重合，矛盾；所以 $x_1\neq x_2$，直线 $MN$ 的斜率为 $1$．
+
+圆在点 $M$ 处的切线垂直于半径 $CM$，方程为 $\left(x_1-1\right)\left(x-x_1\right)+y_1\left(y-y_1\right)=0$．
+
+由 $\left(x_1-1\right)^2+y_1^2=1$，该方程可化为 $\left(x_1-1\right)\left(x-1\right)+y_1y=1$；圆在点 $N$ 处的切线方程为 $\left(x_2-1\right)\left(x-1\right)+y_2y=1$．
+
+点 $P\left(-3,a\right)$ 在两条切线上，所以 $-4\left(x_1-1\right)+ay_1=1$，$-4\left(x_2-1\right)+ay_2=1$．
+
+所以点 $M$、$N$ 都在直线 $-4\left(x-1\right)+ay=1$ 上，该直线为切点弦 $MN$ 所在的直线，即 $4x-ay-3=0$．
+
+\centerfigure{\FigHwxivaD}{点 $P$、圆与切点弦 $MN$}
+
+当 $a=0$ 时，直线 $MN$ 为 $x=\dfrac34$，垂直于 $x$ 轴，与斜率为 $1$ 矛盾．
+
+当 $a\neq0$ 时，直线 $MN$ 的斜率为 $\dfrac4a$，由 $\dfrac4a=1$，得 $a=4$．
+
+此时 $\left\lvert PC\right\rvert^2=16+16=32>1$，点 $P$ 在圆外，两条切线存在．
+
+因此，$a=4$．
+\end{solution}
+
+% 题源ID：HW14-MMS1-P05；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学杨浦区一模卷20251210.pdf；题号：T20；原PDF页码：5；
+% 范围：仅取第（3）问，将该问条件 a=2 代入，直接给出椭圆 x²/4+y²/2=1；删去原题图与第（1）（2）问；原卷无参考答案，答案独立求解；对应讲义板块：已知一个交点求另一个交点．
+\difficulty{3}
+\begin{exercise}[2025杨浦一模·T20（3）]
+已知椭圆 $C:\dfrac{x^2}4+\dfrac{y^2}2=1$，过点 $M\left(0,m\right)$ 的直线交 $x$ 轴于点 $N$，交椭圆 $C$ 于 $A$、$P$ 两点（点 $P$ 在第一象限），过点 $P$ 作 $x$ 轴的垂线交椭圆 $C$ 于另一点 $Q$，延长 $QM$ 交椭圆 $C$ 于点 $B$．若点 $M$ 是线段 $PN$ 的中点，且 $\overrightarrow{QM}=2\overrightarrow{MB}$，求直线 $AB$ 的斜率．\answerspace{23}
+\end{exercise}
+\begin{solution}
+设 $P\left(x_0,y_0\right)$，其中 $x_0>0$，$y_0>0$，$\dfrac{x_0^2}4+\dfrac{y_0^2}2=1$．
+
+点 $N$ 在 $x$ 轴上，点 $M$ 在 $y$ 轴上且为 $PN$ 的中点，所以 $N\left(-x_0,0\right)$，$M\left(0,\dfrac{y_0}2\right)$．
+
+由椭圆关于 $x$ 轴对称，$Q\left(x_0,-y_0\right)$．
+
+\centerfigure{\FigHwxivaE}{椭圆 $C$ 与点 $M$、$N$、$P$、$Q$、$A$、$B$}
+
+由 $\overrightarrow{QM}=2\overrightarrow{MB}$，得 $\overrightarrow{OB}=\dfrac{3\overrightarrow{OM}-\overrightarrow{OQ}}2$，即 $B\left(-\dfrac{x_0}2,\dfrac{5y_0}4\right)$．
+
+点 $B$ 在椭圆上，所以 $\dfrac{x_0^2}{16}+\dfrac{25y_0^2}{32}=1$．
+
+与 $\dfrac{x_0^2}4+\dfrac{y_0^2}2=1$ 联立，解得 $x_0^2=\dfrac{12}7$，$y_0^2=\dfrac87$．
+
+点 $A$ 是直线 $PM$ 与椭圆的另一个交点．
+
+设 $\overrightarrow{MA}=\lambda\overrightarrow{PM}$，则 $A\left(-\lambda x_0,\dfrac{\left(1-\lambda\right)y_0}2\right)$．
+
+将 $A$ 的坐标代入椭圆方程，并以 $\dfrac{x_0^2}4=1-\dfrac{y_0^2}2$ 代换，整理得
+$$
+\left(\lambda+1\right)\left[\left(\lambda-1\right)-\frac{y_0^2}8\left(3\lambda-1\right)\right]=0 .
+$$
+
+根 $\lambda=-1$ 对应点 $P$，约去因式 $\lambda+1$，得 $\lambda=\dfrac{8-y_0^2}{8-3y_0^2}$．
+
+以 $y_0^2=\dfrac87$ 代入，得 $\lambda=\dfrac32$，所以 $A\left(-\dfrac{3x_0}2,-\dfrac{y_0}4\right)$．
+
+由 $A$、$B$ 的坐标，$B$ 与 $A$ 的纵坐标之差为 $\dfrac{3y_0}2$，横坐标之差为 $x_0$，所以 $k_{AB}=\dfrac{3y_0}{2x_0}$．
+
+由 $x_0>0$、$y_0>0$ 及 $\dfrac{y_0^2}{x_0^2}=\dfrac23$，得 $\dfrac{y_0}{x_0}=\sqrt{\dfrac23}$，所以 $k_{AB}=\dfrac32\sqrt{\dfrac23}=\dfrac{\sqrt6}2$．
+
+因此，直线 $AB$ 的斜率为 $\dfrac{\sqrt6}2$．
+\end{solution}
+
+% 题源ID：HW14-MMS1-P06；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学虹口区一模卷20251202.pdf；题号：T20；原PDF页码：6；
+% 范围：仅取第（3）问，保留椭圆 x²/2+y²=1 及公共题干中 P、Q 的条件；删去第（1）（2）问；原卷无参考答案，答案独立求解；对应讲义板块：点差法．
+\difficulty{3}
+\begin{exercise}[2025虹口一模·T20（3）]
+已知椭圆 $\Gamma:\dfrac{x^2}2+y^2=1$，点 $P$ 是 $\Gamma$ 的长轴上的动点，点 $Q$ 为 $\Gamma$ 上的动点，且异于点 $P$．当点 $P$ 与椭圆 $\Gamma$ 的左、右顶点均不重合时，记直线 $PQ$ 与椭圆 $\Gamma$ 的另一个交点为 $S$，过点 $P$ 作直线 $l$ 与椭圆 $\Gamma$ 交于 $C$、$D$ 两点，设 $M$ 和 $N$ 分别为弦 $QS$ 和弦 $CD$ 的中点．若 $P$、$Q$、$M$、$N$ 为四个相异的点，$\left\lvert\overrightarrow{PM}+\overrightarrow{PN}\right\rvert=\left\lvert\overrightarrow{MN}\right\rvert$，且直线 $MN$ 恒过定点 $\left(-\dfrac13,0\right)$，求点 $P$ 的坐标．\answerspace{28}
+\end{exercise}
+\begin{solution}
+设 $P\left(p,0\right)$，$-\sqrt2<p<\sqrt2$．
+
+由 $\overrightarrow{MN}=\overrightarrow{PN}-\overrightarrow{PM}$，条件可写为 $\left\lvert\overrightarrow{PM}+\overrightarrow{PN}\right\rvert=\left\lvert\overrightarrow{PN}-\overrightarrow{PM}\right\rvert$；两边平方，得 $\overrightarrow{PM}\cdot\overrightarrow{PN}=0$．
+
+$M$、$N$ 均异于 $P$，且分别在直线 $QS$、$CD$ 上，所以 $QS\perp CD$．
+
+若直线 $QS$ 垂直于 $x$ 轴，由椭圆关于 $x$ 轴对称，弦 $QS$ 的中点为 $P$，与 $M\neq P$ 矛盾．
+
+若直线 $QS$ 为 $x$ 轴，则直线 $CD$ 垂直于 $x$ 轴，$N=P$，矛盾．
+
+同样的推理适用于直线 $CD$，所以设直线 $QS$ 的斜率为 $k$（$k\neq0$），直线 $CD$ 的斜率为 $-\dfrac1k$．
+
+\centerfigure{\FigHwxivaF}{弦 $QS$、$CD$ 与中点 $M$、$N$}
+
+设 $Q\left(x_1,y_1\right)$、$S\left(x_2,y_2\right)$，$x_1\neq x_2$，$M\left(x_M,y_M\right)$．
+
+由 $\dfrac{x_1^2}2+y_1^2=1$，$\dfrac{x_2^2}2+y_2^2=1$，两式相减并除以 $x_1-x_2$，由点差法得 $x_M+2ky_M=0$．
+
+又 $M$ 在直线 $QS$ 上，所以 $y_M=k\left(x_M-p\right)$．
+
+联立解得 $M$ 的坐标；以 $-\dfrac1k$ 代换 $k$，得 $N$ 的坐标：
+$$
+M\left(\frac{2k^2p}{1+2k^2},\frac{-kp}{1+2k^2}\right),\qquad
+N\left(\frac{2p}{k^2+2},\frac{kp}{k^2+2}\right) .
+$$
+
+若 $p=0$，则 $M=N=O$，与四点相异矛盾，所以 $p\neq0$．
+
+记 $T\left(\dfrac{2p}3,0\right)$，则
+$$
+\overrightarrow{TM}=\left(\frac{2p\left(k^2-1\right)}{3\left(1+2k^2\right)},\frac{-kp}{1+2k^2}\right),\qquad
+\overrightarrow{TN}=\left(\frac{2p\left(1-k^2\right)}{3\left(k^2+2\right)},\frac{kp}{k^2+2}\right) .
+$$
+
+从而 $\overrightarrow{TM}=-\dfrac{k^2+2}{1+2k^2}\overrightarrow{TN}$，$M$、$N$、$T$ 三点共线，直线 $MN$ 恒过点 $T$．
+
+若 $\dfrac{2p}3\neq-\dfrac13$，则直线 $MN$ 经过 $x$ 轴上的两个不同点，只能是 $x$ 轴，与 $y_M\neq0$ 矛盾．
+
+所以 $\dfrac{2p}3=-\dfrac13$，即 $p=-\dfrac12$．
+
+反之，当 $p=-\dfrac12$ 时，取 $k=2$，得 $M\left(-\dfrac49,\dfrac19\right)$、$N\left(-\dfrac16,-\dfrac16\right)$，$P$、$Q$、$M$、$N$ 四点相异，且每一组满足条件的弦对应的直线 $MN$ 都经过 $\left(-\dfrac13,0\right)$．
+
+因此，点 $P$ 的坐标为 $\left(-\dfrac12,0\right)$．
+\end{solution}
+
+\end{document}

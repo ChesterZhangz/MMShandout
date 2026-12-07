@@ -1,0 +1,116 @@
+% !FRR editorial-standard: 2026-07
+% \ref{ex:19}节（2026-12-05 改写为“无穷远点、调和点列与极点极线”）：首页一行三图（平行直线交于无穷远点、调和点列、极线的调和性），
+% 第4题一图（椭圆的内接四边形与极线）．数据见 figures-geometry.json；坐标由所注方程算出，图中不标数值．
+% 图三：椭圆 x^2/4+y^2=1，P(3.2,0.6)，极线 0.8x+0.6y=1；过 P、方向 (-1,-0.32) 的直线交椭圆于
+%   M(1.9585,0.2027)（t=1.2415）、N(-1.1884,-0.8043)（t=4.3884），交极线于 Q(1.2645,-0.0194)（t=1.9355）；
+%   2/1.9355=1.0333=1/1.2415+1/4.3884，P、Q 调和分割 M、N．
+% 图四：椭圆 x^2/4+y^2=1 上 A、B、C、D 的离心角为 35°、95°、150°、275°；P=AB∩CD(-3.2898,1.7226)，
+%   Q=AD∩BC(2.9651,1.9962)，R=AC∩BD(-0.0937,0.5358)；Q、R 都满足 P 的极线方程 -0.82245x+1.7226y=1．
+
+% 每幅图一个宏，由 \EVSideFigure 放在它所属的文字旁边（2026-12-06）．
+\NewDocumentCommand{\EVFigXIXInfinity}{}{%
+  %
+      \centerfigure[fig:ev19:infinity]{%
+        \begin{tikzpicture}[scale=.8]
+          \path[use as bounding box] (-1.6,-1.2) rectangle (2.6,1.6);
+          \draw[draw=mmsMain,line width=.85pt] (-1.4,-1)--(1.6,0.5);
+          \draw[draw=mmsMain,line width=.85pt] (-1.4,-0.2)--(1.6,1.3);
+          \draw[mms/guide] (1.6,0.5)--(2.2,0.8) (1.6,1.3)--(2.2,1.6);
+          \draw[draw=mmsAccent,line width=.7pt,-{Stealth[length=1.6mm]}] (0.6,-0.75)--(1.6,-0.25);
+          \node[below right] at (1.1,-0.45) {$\left(u,v\right)$};
+          \node[right] at (2.15,1.2) {$\infty_{\left(u,v\right)}$};
+        \end{tikzpicture}%
+      }{平行直线相交于无穷远点}%
+}
+
+\NewDocumentCommand{\EVFigXIXHarmonic}{}{%
+  %
+      \centerfigure[fig:ev19:harmonic]{%
+        \begin{tikzpicture}[scale=.62]
+          \path[use as bounding box] (-3.6,-0.9) rectangle (3.6,0.9);
+          \draw[draw=mmsMuted,line width=.6pt] (-3.5,0)--(3.5,0);
+          \foreach \x/\l in {-3/D,0/A,1/C,3/B} {\fill[fill=mmsInk] (\x,0) circle[radius=1.3pt]; \node[above] at (\x,0.05) {$\l$};}
+          \draw[draw=mmsMain,line width=1.3pt] (0,0)--(3,0);
+        \end{tikzpicture}%
+      }{调和点列（$\lambda=\frac12$）}%
+}
+
+\NewDocumentCommand{\EVFigXIXPolarHarmonic}{}{%
+      \centerfigure[fig:ev19:polar-harmonic]{%
+        \begin{tikzpicture}[scale=.72]
+          \path[use as bounding box] (-2.3,-1.6) rectangle (3.6,1.6);
+          \draw[draw=mmsMain,line width=.85pt] (2.0,0.0)--(1.9924,0.0872)--(1.9696,0.1736)--(1.9319,0.2588)--(1.8794,0.342)--(1.8126,0.4226)--(1.7321,0.5)--(1.6383,0.5736)--(1.5321,0.6428)--(1.4142,0.7071)--(1.2856,0.766)--(1.1472,0.8192)--(1.0,0.866)--(0.8452,0.9063)--(0.684,0.9397)--(0.5176,0.9659)--(0.3473,0.9848)--(0.1743,0.9962)--(0.0,1.0)--(-0.1743,0.9962)--(-0.3473,0.9848)--(-0.5176,0.9659)--(-0.684,0.9397)--(-0.8452,0.9063)--(-1.0,0.866)--(-1.1472,0.8192)--(-1.2856,0.766)--(-1.4142,0.7071)--(-1.5321,0.6428)--(-1.6383,0.5736)--(-1.7321,0.5)--(-1.8126,0.4226)--(-1.8794,0.342)--(-1.9319,0.2588)--(-1.9696,0.1736)--(-1.9924,0.0872)--(-2.0,0.0)--(-1.9924,-0.0872)--(-1.9696,-0.1736)--(-1.9319,-0.2588)--(-1.8794,-0.342)--(-1.8126,-0.4226)--(-1.7321,-0.5)--(-1.6383,-0.5736)--(-1.5321,-0.6428)--(-1.4142,-0.7071)--(-1.2856,-0.766)--(-1.1472,-0.8192)--(-1.0,-0.866)--(-0.8452,-0.9063)--(-0.684,-0.9397)--(-0.5176,-0.9659)--(-0.3473,-0.9848)--(-0.1743,-0.9962)--(-0.0,-1.0)--(0.1743,-0.9962)--(0.3473,-0.9848)--(0.5176,-0.9659)--(0.684,-0.9397)--(0.8452,-0.9063)--(1.0,-0.866)--(1.1472,-0.8192)--(1.2856,-0.766)--(1.4142,-0.7071)--(1.5321,-0.6428)--(1.6383,-0.5736)--(1.7321,-0.5)--(1.8126,-0.4226)--(1.8794,-0.342)--(1.9319,-0.2588)--(1.9696,-0.1736)--(1.9924,-0.0872)--(2.0,-0.0);
+          \draw[draw=mmsAccent,line width=.8pt] (0.2,1.4)--(2.3,-1.4);
+          \draw[draw=mmsInk,line width=.6pt] (3.2,0.6)--(-1.5,-0.904);
+          \foreach \x/\y/\l/\p in {3.2/0.6/P/above,1.9585/0.2027/M/above left,1.2645/-0.0194/Q/below,-1.1884/-0.8043/N/below left,0/0/O/above}
+            {\fill[fill=mmsInk] (\x,\y) circle[radius=1.2pt]; \node[\p] at (\x,\y) {$\l$};}
+        \end{tikzpicture}%
+      }{$P$、$Q$ 调和分割 $M$、$N$}%
+}
+
+% 第4题(a)：O 为原点，p=(1,0)，q=(cos70°,sin70°)，μ=0.35；g 过 A(2.6,0)、B(0.684,1.8794)，交 l3 于 C(2.0009,0.5877)、
+% l4 于 D(4.1996,-1.569)；g' 过 A'(3.6,0)、B'(0.9919,2.7251)，交 l3 于 C'(2.81,0.8254)、l4 于 D'(5.6038,-2.0937)。
+\NewDocumentCommand{\EVFigXIXPencil}{}{%
+\centerfigure[fig:ev19:pencil]{%
+  \begin{tikzpicture}[scale=.6]
+    \path[use as bounding box] (-0.5,-3.75) rectangle (6.4,3.3);
+    \foreach \dx/\dy/\l/\k in {1/0/l_1/6.2,0.342/0.9397/l_2/3.3,1.2053/0.5637/l_3/4.1,0.7947/-0.5637/l_4/6.2}
+      {\draw[draw=mmsMain,line width=.75pt] (0,0)--({\k*\dx/sqrt(\dx*\dx+\dy*\dy)},{\k*\dy/sqrt(\dx*\dx+\dy*\dy)}) node[anchor=west,inner sep=1pt] {$\l$};}
+    \draw[draw=mmsInk,line width=.6pt] (0.153,2.4)--(4.445,-1.81) node[below] {$g$};
+    \draw[draw=mmsAccent,line width=.6pt] (0.679,3.052)--(5.85,-2.32) node[below] {$g'$};
+    \foreach \x/\y/\n/\pos in {0/0/O/left,2.6/0/A/below left,0.684/1.8794/B/left,2.0009/0.5877/C/left,4.1996/-1.569/D/left,3.6/0/A'/above right,0.9919/2.7251/B'/left,2.81/0.8254/C'/below right,5.6038/-2.0937/D'/above right}
+      {\fill[fill=mmsInk] (\x,\y) circle[radius=1.15pt]; \node[\pos,inner sep=1.5pt] at (\x,\y) {$\n$};}
+  \end{tikzpicture}%
+}{调和线束}%
+}
+
+% 第4题(c)：单位圆，A(cos115°,sin115°)，C(cos5°,sin5°)，A、C 处切线交于 T(0.8717,1.5099)；
+% 过 T、方向角 232° 的直线交圆于 B(0.4061,0.9138)、D(-0.7885,-0.6151)；AB·CD=AD·BC=1.5893。
+\NewDocumentCommand{\EVFigXIXHarmonicQuad}{}{%
+\centerfigure[fig:ev19:harmonic-quad]{%
+  \begin{tikzpicture}[scale=1.05]
+    \path[use as bounding box] (-1.3,-1.2) rectangle (1.4,1.8);
+    \draw[draw=mmsMain,line width=.85pt] (0,0) circle[radius=1];
+    \draw[draw=mmsInk,line width=.6pt] (-0.4226,0.9063)--(0.4061,0.9138)--(0.9962,0.0872)--(-0.7885,-0.6151)--cycle;
+    \draw[draw=mmsAccent,line width=.6pt] (-0.4226,0.9063)--(0.8717,1.5099)--(0.9962,0.0872);
+    \draw[mms/guide] (0.8717,1.5099)--(-0.7885,-0.6151);
+    \foreach \x/\y/\n/\pos in {-0.4226/0.9063/A/above left,0.4061/0.9138/B/left,0.9962/0.0872/C/right,-0.7885/-0.6151/D/below left,0.8717/1.5099/T/above}
+      {\fill[fill=mmsInk] (\x,\y) circle[radius=1.15pt]; \node[\pos,inner sep=1.5pt] at (\x,\y) {$\n$};}
+  \end{tikzpicture}%
+}{调和四边形}%
+}
+
+\NewDocumentCommand{\EVFigXIXQuadrilateral}{}{%
+\centerfigure[fig:ev19:quadrilateral]{%
+  \begin{tikzpicture}[scale=.58]
+    \path[use as bounding box] (-3.7,-1.4) rectangle (3.4,2.4);
+    \draw[draw=mmsMain,line width=.85pt] (2.0,0.0)--(1.9924,0.0872)--(1.9696,0.1736)--(1.9319,0.2588)--(1.8794,0.342)--(1.8126,0.4226)--(1.7321,0.5)--(1.6383,0.5736)--(1.5321,0.6428)--(1.4142,0.7071)--(1.2856,0.766)--(1.1472,0.8192)--(1.0,0.866)--(0.8452,0.9063)--(0.684,0.9397)--(0.5176,0.9659)--(0.3473,0.9848)--(0.1743,0.9962)--(0.0,1.0)--(-0.1743,0.9962)--(-0.3473,0.9848)--(-0.5176,0.9659)--(-0.684,0.9397)--(-0.8452,0.9063)--(-1.0,0.866)--(-1.1472,0.8192)--(-1.2856,0.766)--(-1.4142,0.7071)--(-1.5321,0.6428)--(-1.6383,0.5736)--(-1.7321,0.5)--(-1.8126,0.4226)--(-1.8794,0.342)--(-1.9319,0.2588)--(-1.9696,0.1736)--(-1.9924,0.0872)--(-2.0,0.0)--(-1.9924,-0.0872)--(-1.9696,-0.1736)--(-1.9319,-0.2588)--(-1.8794,-0.342)--(-1.8126,-0.4226)--(-1.7321,-0.5)--(-1.6383,-0.5736)--(-1.5321,-0.6428)--(-1.4142,-0.7071)--(-1.2856,-0.766)--(-1.1472,-0.8192)--(-1.0,-0.866)--(-0.8452,-0.9063)--(-0.684,-0.9397)--(-0.5176,-0.9659)--(-0.3473,-0.9848)--(-0.1743,-0.9962)--(-0.0,-1.0)--(0.1743,-0.9962)--(0.3473,-0.9848)--(0.5176,-0.9659)--(0.684,-0.9397)--(0.8452,-0.9063)--(1.0,-0.866)--(1.1472,-0.8192)--(1.2856,-0.766)--(1.4142,-0.7071)--(1.5321,-0.6428)--(1.6383,-0.5736)--(1.7321,-0.5)--(1.8126,-0.4226)--(1.8794,-0.342)--(1.9319,-0.2588)--(1.9696,-0.1736)--(1.9924,-0.0872)--(2.0,-0.0);
+    \draw[draw=mmsInk,line width=.55pt] (-3.2898,1.7226)--(1.6383,0.5736);
+    \draw[draw=mmsInk,line width=.55pt] (-3.2898,1.7226)--(0.1743,-0.9962);
+    \draw[draw=mmsInk,line width=.55pt] (2.9651,1.9962)--(-1.7321,0.5);
+    \draw[draw=mmsInk,line width=.55pt] (2.9651,1.9962)--(0.1743,-0.9962);
+    \draw[mms/guide] (1.6383,0.5736)--(-1.7321,0.5) (-0.1743,0.9962)--(0.1743,-0.9962);
+    \draw[draw=mmsAccent,line width=.85pt] (-1.2,0.0076)--(3.3,2.1561);
+    \foreach \x/\y/\l/\p in {1.6383/0.5736/A/below right,-0.1743/0.9962/B/above,-1.7321/0.5/C/below left,0.1743/-0.9962/D/below,-3.2898/1.7226/P/left,2.9651/1.9962/Q/above,-0.0937/0.5358/R/below right}
+      {\fill[fill=mmsInk] (\x,\y) circle[radius=1.2pt]; \node[\p] at (\x,\y) {$\l$};}
+  \end{tikzpicture}%
+}{内接四边形与 $P$ 的极线}%
+}
+
+% 例1：直线上的坐标与调和点列．
+\NewDocumentCommand{\EVFigXIXExCoordinate}{}{%
+\centerfigure[fig:ev19:ex-coordinate]{%
+  \begin{tikzpicture}
+    \path[use as bounding box] (-0.75,-0.6) rectangle (3.95,0.55);
+    \draw[mms/axis] (-0.7,0)--(3.85,0) node[below left,inner sep=1pt,font=\scriptsize] {$l$};
+    \fill[fill=mmsInk] (0,0) circle[radius=1.6pt]; \node[above,font=\scriptsize,text=mmsInk] at (0,0.03) {$C$};
+    \node[below,font=\scriptsize] at (0,-0.03) {$0$};
+    \fill[fill=mmsMain] (1.05,0) circle[radius=1.6pt]; \node[above,font=\scriptsize,text=mmsMain] at (1.05,0.03) {$A$};
+    \node[below,font=\scriptsize] at (1.05,-0.03) {$1$};
+    \fill[fill=mmsMain] (3.15,0) circle[radius=1.6pt]; \node[above,font=\scriptsize,text=mmsMain] at (3.15,0.03) {$B$};
+    \node[below,font=\scriptsize] at (3.15,-0.03) {$3$};
+    \fill[fill=mmsAccent] (1.575,0) circle[radius=1.6pt]; \node[above,font=\scriptsize,text=mmsAccent] at (1.575,0.03) {$D$};
+    \node[below,font=\scriptsize] at (1.575,-0.03) {$\frac32$};
+  \end{tikzpicture}%
+}{$c=0$ 时 $\frac2d=\frac1a+\frac1b$}%
+}

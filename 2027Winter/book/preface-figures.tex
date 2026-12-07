@@ -1,0 +1,156 @@
+% 各课前言的配图（2026-12-05）。由 book/lesson.tex 读入，命令名 \PrefaceFig<课次英文>。
+% 坐标均由所注数据算出；颜色只用 mmsMain、mmsAccent、mmsMuted、mmsSoft（随各课配色变化）。
+
+% 第一课：杨辉三角第 0—5 行，第 r 行第 k 个数位于 (0.5(2k-r), -0.52r)。
+% 强调 C_5^2=10 及其肩上的 C_4^1=4、C_4^2=6。
+\newcommand{\PrefaceFigOne}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \r/\row in {0/{1},1/{1,1},2/{1,2,1},3/{1,3,3,1},4/{1,4,6,4,1},5/{1,5,10,10,5,1}}{
+  \foreach \v [count=\k from 0] in \row
+    \node[font=\small,text=mmsInk] (n\r\k) at ({.5*(2*\k-\r)},{-.52*\r}) {$\v$};
+}
+\foreach \a/\b in {n41/n52,n42/n52} \draw[mmsAccent,line width=.7pt,-{Stealth[length=1.4mm]}] (\a) -- (\b);
+\node[draw=mmsMain,line width=.8pt,circle,inner sep=1pt,minimum size=5.4mm] at (n52) {};
+\node[font=\footnotesize,text=mmsMuted,anchor=east] at (-2.95,0) {$n=0$};
+\node[font=\footnotesize,text=mmsMuted,anchor=east] at (-2.95,-2.6) {$n=5$};
+\end{tikzpicture}}
+
+% 第二课：全概率公式的树状图。根 (0,0)，B1 (1.7,.75)，B2 (1.7,-.75)，各分出 A、Ā。
+\newcommand{\PrefaceFigTwo}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\footnotesize}]
+\node[circle,fill=mmsInk,inner sep=1.3pt] (O) at (0,0) {};
+\node (B1) at (1.8,.8) {$B_1$}; \node (B2) at (1.8,-.8) {$B_2$};
+\node[text=mmsMain] (A1) at (3.6,1.2) {$A$}; \node[text=mmsMuted] (N1) at (3.6,.4) {$\overline A$};
+\node[text=mmsMain] (A2) at (3.6,-.4) {$A$}; \node[text=mmsMuted] (N2) at (3.6,-1.2) {$\overline A$};
+\draw[mmsInk,line width=.6pt] (O)--(B1) node[midway,above left=-1pt] {$P\!\left(B_1\right)$};
+\draw[mmsInk,line width=.6pt] (O)--(B2) node[midway,below left=-1pt] {$P\!\left(B_2\right)$};
+\draw[mmsMain,line width=1pt] (B1)--(A1) node[midway,above=1pt] {$P\!\left(A\,|\,B_1\right)$};
+\draw[mmsMuted,line width=.5pt] (B1)--(N1);
+\draw[mmsMain,line width=1pt] (B2)--(A2) node[midway,above=1pt] {$P\!\left(A\,|\,B_2\right)$};
+\draw[mmsMuted,line width=.5pt] (B2)--(N2);
+\end{tikzpicture}}
+
+% 第三课：8 个样本点 x=1..8，y=1.3,1.7,2.6,3.2,3.9,4.3,5.3,5.6；最小二乘 b=0.64167，a=0.6；
+% 拟合值 1.2417,1.8833,2.525,3.1667,3.8083,4.45,5.0917,5.7333；样本中心 (4.5,3.4875)。
+% 横轴每单位 .62cm，纵轴每单位 .5cm。
+\newcommand{\PrefaceFigThree}{%
+\begin{tikzpicture}[x=.62cm,y=.5cm]
+\draw[mms/axis] (-.2,0)--(9.2,0) node[right,font=\footnotesize] {$x$};
+\draw[mms/axis] (0,-.2)--(0,6.6) node[above,font=\footnotesize] {$y$};
+\draw[mmsMain,line width=.9pt] (.3,.7925)--(8.8,6.2467);
+\foreach \x/\y/\f in {1/1.3/1.2417,2/1.7/1.8833,3/2.6/2.525,4/3.2/3.1667,5/3.9/3.8083,6/4.3/4.45,7/5.3/5.0917,8/5.6/5.7333}{
+  \draw[mmsAccent,line width=1.1pt] (\x,\y)--(\x,\f);
+  \node[mms/point] at (\x,\y) {};}
+\node[circle,draw=mmsMain,fill=white,line width=.8pt,inner sep=0pt,minimum size=4.6pt] at (4.5,3.4875) {};
+\draw[mms/guide] (4.5,0)--(4.5,3.4875) (0,3.4875)--(4.5,3.4875);
+\node[below,font=\footnotesize] at (4.5,0) {$\bar x$};
+\node[left,font=\footnotesize] at (0,3.4875) {$\bar y$};
+\node[below left,font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 第四课：两组对应。D={x1,x2,x3}，E={y1,y2,y3}；左图 x_i→y_i，右图 x_i→y_2。
+\newcommand{\PrefaceFigFourPanel}[1]{%
+\begin{scope}[xshift=#1]
+\draw[mmsMuted,line width=.5pt] (0,0) ellipse (.42 and 1.05);
+\draw[mmsMuted,line width=.5pt] (1.9,0) ellipse (.42 and 1.05);
+\node[font=\footnotesize,text=mmsMuted] at (0,-1.32) {$D$};
+\node[font=\footnotesize,text=mmsMuted] at (1.9,-1.32) {$E$};
+\foreach \i/\y in {1/.6,2/0,3/-.6}{
+  \node[mms/point] (x\i) at (0,\y) {}; \node[circle,fill=mmsAccent,inner sep=0pt,minimum size=3.2pt] (y\i) at (1.9,\y) {};}
+\end{scope}}
+\newcommand{\PrefaceFigFour}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\PrefaceFigFourPanel{0cm}
+\foreach \i in {1,2,3} \draw[mmsMain,line width=.7pt,-{Stealth[length=1.5mm]},shorten >=2pt,shorten <=2pt] (x\i)--(y\i);
+\node[font=\footnotesize] at (.95,1.45) {$\forall x\in D,\ \exists y\in E$};
+\PrefaceFigFourPanel{3.3cm}
+\foreach \i in {1,2,3} \draw[mmsMain,line width=.7pt,-{Stealth[length=1.5mm]},shorten >=2pt,shorten <=2pt] (x\i)--(y2);
+\node[font=\footnotesize] at (4.25,1.45) {$\exists y\in E,\ \forall x\in D$};
+\end{tikzpicture}}
+
+% 第六课：f(x)=0.25x^2+0.6，x0=1.6，f(x0)=1.24；ε=0.35，带 [0.89,1.59]；δ=0.35，窗口 [1.25,1.95]，
+% f(1.25)=0.990625，f(1.95)=1.550625，都在带内。每单位 1.75cm。
+\newcommand{\PrefaceFigSix}{%
+\begin{tikzpicture}[x=1.75cm,y=1.75cm]
+\fill[mmsSoft] (0,.89) rectangle (2.75,1.59);
+\fill[mmsAccent!18] (1.25,0) rectangle (1.95,1.85);
+\draw[mms/axis] (-.1,0)--(2.85,0) node[right,font=\footnotesize] {$x$};
+\draw[mms/axis] (0,-.1)--(0,2.05) node[above,font=\footnotesize] {$y$};
+\draw[mms/guide] (0,.89)--(2.75,.89) (0,1.59)--(2.75,1.59);
+\draw[mms/guide] (1.25,0)--(1.25,1.85) (1.95,0)--(1.95,1.85);
+\draw[mms/curve,domain=.2:2.6,samples=40] plot (\x,{.25*\x*\x+.6});
+\draw[mmsMain,line width=2pt,domain=1.25:1.95,samples=20] plot (\x,{.25*\x*\x+.6});
+\draw[mms/guide] (1.6,0)--(1.6,1.24)--(0,1.24);
+\node[mms/point] at (1.6,1.24) {};
+\node[below,font=\footnotesize] at (1.6,0) {$x_0$};
+\node[left,font=\footnotesize] at (0,1.24) {$f\!\left(x_0\right)$};
+\draw[mmsMuted,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]},line width=.45pt] (2.62,.89)--(2.62,1.24) node[midway,right,font=\footnotesize] {$\varepsilon$};
+\draw[mmsMuted,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]},line width=.45pt] (1.6,1.73)--(1.95,1.73) node[midway,above,font=\footnotesize] {$\delta$};
+\node[below left,font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 第七课：f(x)=-0.1x^3+0.45x^2+0.1x+0.5，A(0.4,0.6056)，B(3.4,2.1116)，割线斜率 0.502；
+% f'(x)=-0.3x^2+0.9x+0.1=0.502 的根 0.54606、2.45394，取 ξ=2.45394，f(ξ)=1.97749。每单位 1.05cm。
+\newcommand{\PrefaceFigSeven}{%
+\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+\draw[mms/axis] (-.15,0)--(4.1,0) node[right,font=\footnotesize] {$x$};
+\draw[mms/axis] (0,-.15)--(0,2.75) node[above,font=\footnotesize] {$y$};
+\draw[mms/curve,domain=.15:3.75,samples=60] plot (\x,{-.1*\x*\x*\x+.45*\x*\x+.1*\x+.5});
+\draw[mmsInk,line width=.6pt] (.4,.6056)--(3.4,2.1116);
+\draw[mmsAccent,line width=.9pt] (1.55394,1.52569)--(3.35394,2.42929);
+\node[mms/point] at (.4,.6056) {}; \node[mms/point] at (3.4,2.1116) {};
+\node[circle,fill=mmsAccent,inner sep=0pt,minimum size=3.4pt] at (2.45394,1.97749) {};
+\node[above left,font=\footnotesize] at (.4,.6056) {$A$};
+\node[below right,font=\footnotesize] at (3.4,2.1116) {$B$};
+\draw[mms/guide] (2.45394,0)--(2.45394,1.97749);
+\node[below,font=\footnotesize] at (2.45394,0) {$\xi$};
+\draw[mms/guide] (.4,0)--(.4,.6056) (3.4,0)--(3.4,2.1116);
+\node[below,font=\footnotesize] at (.4,0) {$a$}; \node[below,font=\footnotesize] at (3.4,0) {$b$};
+\node[below left,font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 第八课：f(x)=√(2+x)，x1=0，x2=1.41421，x3=1.84776，x4=1.96157，x5=1.99037；不动点 2。每单位 1.4cm。
+\newcommand{\PrefaceFigEight}{%
+\begin{tikzpicture}[x=1.4cm,y=1.4cm]
+\draw[mms/axis] (-.15,0)--(2.75,0) node[right,font=\footnotesize] {$x$};
+\draw[mms/axis] (0,-.15)--(0,2.45) node[above,font=\footnotesize] {$y$};
+\draw[mmsMuted,line width=.6pt] (0,0)--(2.4,2.4) node[above,font=\footnotesize] {$y=x$};
+\draw[mms/curve,domain=0:2.6,samples=50] plot (\x,{sqrt(2+\x)});
+\draw[mmsAccent,line width=.7pt] (0,0)--(0,1.41421)--(1.41421,1.41421)--(1.41421,1.84776)--(1.84776,1.84776)--(1.84776,1.96157)--(1.96157,1.96157)--(1.96157,1.99037)--(1.99037,1.99037);
+\foreach \x in {1.41421,1.84776} \draw[mms/guide] (\x,0)--(\x,\x);
+\node[below,font=\footnotesize] at (0,0) {$x_1$};
+\node[below,font=\footnotesize] at (1.41421,0) {$x_2$};
+\node[below,font=\footnotesize] at (1.84776,0) {$x_3$};
+\node[circle,draw=mmsMain,fill=white,line width=.8pt,inner sep=0pt,minimum size=4.4pt] at (2,2) {};
+\node[right,font=\footnotesize] at (2.05,1.9) {$\left(2,2\right)$};
+\end{tikzpicture}}
+
+% 第九课：T_4(x)=8x^4-8x^2+1，[-1,1]；交错点 cos(kπ/4)=1,.70711,0,-.70711,-1，值 1,-1,1,-1,1。
+% 横轴每单位 2cm，纵轴每单位 .95cm。
+\newcommand{\PrefaceFigNine}{%
+\begin{tikzpicture}[x=2cm,y=.95cm]
+\fill[mmsSoft] (-1,-1) rectangle (1,1);
+\draw[mms/axis] (-1.25,0)--(1.3,0) node[right,font=\footnotesize] {$x$};
+\draw[mms/axis] (0,-1.35)--(0,1.5) node[above,font=\footnotesize] {$y$};
+\draw[mms/guide] (-1,1)--(1,1) (-1,-1)--(1,-1) (-1,-1)--(-1,1) (1,-1)--(1,1);
+\draw[mms/curve,domain=-1:1,samples=120] plot (\x,{8*\x*\x*\x*\x-8*\x*\x+1});
+\foreach \x/\y in {1/1,.70711/-1,0/1,-.70711/-1,-1/1}
+  \node[circle,fill=mmsAccent,inner sep=0pt,minimum size=3.6pt] at (\x,\y) {};
+\node[below right,font=\footnotesize] at (1,0) {$1$};
+\node[below left,font=\footnotesize] at (-1,0) {$-1$};
+\node[left,font=\footnotesize] at (-1,1) {$1$};
+\node[left,font=\footnotesize] at (-1,-1) {$-1$};
+\end{tikzpicture}}
+
+% 第十课：6×6 方格表，(i,j)（i,j=0..5，左下为 (0,0)）在 i+j 为偶数时着深色；
+% 去掉 (0,0) 与 (5,5)（都为深色），余深色 16 格、浅色 18 格；示意一块骨牌覆盖 (2,3)、(3,3)。每格 .48cm。
+\newcommand{\PrefaceFigTen}{%
+\begin{tikzpicture}[x=.48cm,y=.48cm]
+\foreach \i in {0,...,5} \foreach \j in {0,...,5}{
+  \pgfmathtruncatemacro{\cpar}{mod(\i+\j,2)}
+  \ifnum\cpar=0 \fill[mmsMain!55] (\i,\j) rectangle ++(1,1);\else\fill[mmsSoft] (\i,\j) rectangle ++(1,1);\fi}
+\fill[white] (0,0) rectangle (1,1); \fill[white] (5,5) rectangle (6,6);
+\draw[mmsMuted,line width=.4pt] (0,0) grid (6,6);
+\foreach \a/\b in {0/0,5/5} {\draw[mmsAccent,line width=.8pt] (\a+.18,\b+.18)--(\a+.82,\b+.82) (\a+.18,\b+.82)--(\a+.82,\b+.18);}
+\draw[mmsAccent,line width=1.3pt,rounded corners=1.5pt] (2.1,3.1) rectangle (3.9,3.9);
+\end{tikzpicture}}

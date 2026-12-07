@@ -1,0 +1,33 @@
+% !FRR editorial-standard: 2026-07
+% 作者完整证明集中于全册最后；原理论label保持，标题返跳原定理．
+\begin{theoremproof}{thm:ev01:square}
+任取 $t\in\R$．由公理~\ref{ax:ev01:order}：若 $t>0$，则 $t^2>0$；若 $t<0$，则 $-t>0$，从而由公理~\ref{ax:ev01:arithmetic}，$t^2=\left(-t\right)^2>0$；若 $t=0$，则 $t^2=0$．
+
+  因此 $t^2\geq0$，且 $t^2=0$ 当且仅当 $t=0$．
+\end{theoremproof}
+
+\begin{theoremproof}{thm:ev01:division}
+设 $d>0$，记 $r=\dfrac1d$．由 $dr=1$ 知 $r\neq0$．由定理~\ref{thm:ev01:square}，$r^2>0$；再由公理~\ref{ax:ev01:arithmetic}、\ref{ax:ev01:order}，有 $r=\left(dr\right)r=dr^2>0$．
+
+  若 $a>b$，则 $a-b>0$，故 $\dfrac a d-\dfrac b d=\left(a-b\right)r>0$．
+
+  若 $a=b$，则 $\dfrac a d=\dfrac b d$．
+\end{theoremproof}
+
+\begin{theoremproof}{thm:ev01:absolute}
+任取 $c\in\R$．由定义~\ref{def:ev01:absolute}，若 $c\geq0$，则 $\left\lvert c\right\rvert=c\geq0$；若 $c<0$，则 $\left\lvert c\right\rvert=-c>0>c$．故两种情形下均有 $\left\lvert c\right\rvert\geq c$ 及 $\left\lvert c\right\rvert\geq0$．
+\end{theoremproof}
+
+\begin{theoremproof}{thm:ev01:square-order}
+设 $u,v\geq0$．若 $u\leq v$，则 $v-u\geq0$、$v+u\geq0$，故 $v^2-u^2=\left(v-u\right)\left(v+u\right)\geq0$．
+
+反之，设 $u^2\leq v^2$．若 $u>v$，则 $u-v>0$、$u+v>0$，故 $u^2-v^2=\left(u-v\right)\left(u+v\right)>0$，与条件矛盾．所以 $u\leq v$．
+
+特别地，若 $u^2=v^2$，则 $u^2\leq v^2$ 且 $v^2\leq u^2$，由上一段得 $u\leq v$ 且 $v\leq u$，故 $u=v$．这也证明了非负平方根的唯一性．
+\end{theoremproof}
+
+\begin{theoremproof}{thm:ev01:sqrt-product}
+设 $u,v\geq0$，令 $s=\sqrt u\sqrt v$、$t=\sqrt{uv}$．由算术平方根的定义，$s,t\geq0$，且 $s^2=uv=t^2$．
+
+由定理~\ref{thm:ev01:square-order} 对非负数平方相等的结论，$s=t$，即 $\sqrt u\sqrt v=\sqrt{uv}$．
+\end{theoremproof}

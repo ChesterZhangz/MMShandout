@@ -1,0 +1,875 @@
+% 第九课 切比雪夫多项式：三角与多项式之间（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms1.md，验算见 checks/verify_mms1.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 题干之后的【方法】（approach）只在教师版显示。
+
+\maketitle
+
+\begin{preface}{\PrefaceFigNine}{$T_4\!\left(x\right)$ 在 $\cos\frac{k\pi}4$（$k=0,1,2,3,4$）处交替取 $1$ 与 $-1$}
+由和角公式，$\cos n\theta$ 可以表示为 $\cos\theta$ 的 $n$ 次多项式，即 $\cos n\theta=T_n\!\left(\cos\theta\right)$．由此，三角问题可以转化为多项式问题（求根、韦达定理），多项式问题也可以通过代换 $x=\cos\theta$ 转化为三角问题．$T_n\!\left(x\right)$ 在 $\left[-1,1\right]$ 上的 $n+1$ 个点处交替取得 $1$ 与 $-1$，这一性质决定了它在多项式逼近问题中的最优性．
+
+这类多项式以俄国数学家切比雪夫的名字命名，他在 1854 年研究机械连杆的设计时提出了最佳逼近问题．本课依次讨论切比雪夫多项式的定义、结构与图像、由多项式求三角值、区间外的表示与双曲函数、极值性质与最佳逼近．
+\end{preface}
+
+\section{定义、结构与图像}
+
+\importance{3}
+% 题源ID：L09-MMS1-E01；类别：改编；精确路径：课程LaTeX/上海高考数学合集/原卷/2021年普通高等学校招生全国统一考试 上海数学试卷.pdf（第2页）；题号：T14；范围：原题为四选一的图像选择题（参考答案 B），删去四个图像选项，改为求曲线与坐标轴的全部公共点、作出图像并说明理由；参数方程与参数范围不变，解析中给出精确图像．
+\begin{example}[2021上海高考·T14改编][100mm]\label{e9:param}
+已知曲线 $\Gamma$ 的参数方程为 $\begin{cases}x=3t-4t^3,\\y=2t\sqrt{1-t^2},\end{cases}$ $t\in\left[-1,1\right]$．求 $\Gamma$ 与两条坐标轴的全部公共点，作出 $\Gamma$ 的图像，并说明理由．
+\end{example}
+
+\begin{approach}
+令 $t=\sin\theta$，$\theta\in\left[-\dfrac\pi2,\dfrac\pi2\right]$（使 $\sqrt{1-t^2}=\cos\theta$），由 $\sin3\theta=3\sin\theta-4\sin^3\theta$ 化为 $x=\sin3\theta$，$y=\sin2\theta$；由关于原点对称、与坐标轴的公共点（$\theta=0,\pm\dfrac\pi3,\pm\dfrac\pi2$）及 $\dfrac\pi6$、$\dfrac\pi4$、$\dfrac\pi3$ 处的分段单调性作图．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$3t-4t^3$ 与三倍角公式 $\sin3\theta=3\sin\theta-4\sin^3\theta$ 同形，$2t\sqrt{1-t^2}$ 与二倍角公式同形，$t\in\left[-1,1\right]$}{令 $t=\sin\theta$，$\theta\in\left[-\frac\pi2,\frac\pi2\right]$，化为 $x=\sin3\theta$，$y=\sin2\theta$；再由范围、对称性、与坐标轴的公共点及分段单调性作图．}
+\end{thinkmap}
+
+\begin{solution}
+令 $t=\sin\theta$，$\theta\in\left[-\dfrac\pi2,\dfrac\pi2\right]$．
+
+正弦函数在这一区间上严格增，值域为 $\left[-1,1\right]$，故 $t$ 与 $\theta$ 一一对应．
+
+此时 $\cos\theta\geq0$，$\sqrt{1-t^2}=\cos\theta$．
+
+将 $\sin\left(2\theta+\theta\right)$ 按和角公式展开，再用二倍角公式，得
+$$
+x=3\sin\theta-4\sin^3\theta=\sin3\theta,\qquad y=2\sin\theta\cos\theta=\sin2\theta .
+$$
+
+范围与对称性．
+
+$\left\lvert x\right\rvert\leq1$，$\left\lvert y\right\rvert\leq1$，$\Gamma$ 在正方形 $\left\{\left(x,y\right)\mid\left\lvert x\right\rvert\leq1,\ \left\lvert y\right\rvert\leq1\right\}$ 内．
+
+以 $-t$ 代换 $t$ 时，$x$、$y$ 都变为相反数，故 $\Gamma$ 关于原点对称．
+
+与坐标轴的公共点．
+
+$y=0$ 当且仅当 $\sin2\theta=0$，即 $\theta\in\left\{-\dfrac\pi2,0,\dfrac\pi2\right\}$，对应点 $\left(1,0\right)$、$O\left(0,0\right)$、$\left(-1,0\right)$．
+
+$x=0$ 当且仅当 $\sin3\theta=0$，即 $\theta\in\left\{-\dfrac\pi3,0,\dfrac\pi3\right\}$，对应点 $\left(0,-\dfrac{\sqrt3}2\right)$、$O$、$\left(0,\dfrac{\sqrt3}2\right)$．
+
+\result{所以 $\Gamma$ 与坐标轴的全部公共点为 $\left(\pm1,0\right)$、$\left(0,\pm\dfrac{\sqrt3}2\right)$ 与原点 $O$；$\Gamma$ 只在 $\theta=0$ 时经过原点．}
+
+$\theta\in\left[0,\dfrac\pi2\right]$ 的部分．
+
+由正弦函数的单调性，$x=\sin3\theta$ 在 $\left[0,\dfrac\pi6\right]$ 上严格增，在 $\left[\dfrac\pi6,\dfrac\pi2\right]$ 上严格减；$y=\sin2\theta$ 在 $\left[0,\dfrac\pi4\right]$ 上严格增，在 $\left[\dfrac\pi4,\dfrac\pi2\right]$ 上严格减．
+
+$\theta$ 由 $0$ 增至 $\dfrac\pi2$ 时：
+\begin{branches}
+\item[{$\theta\in\left[0,\dfrac\pi6\right]$ 时：}]$x$、$y$ 都增大，点由 $O$ 移至 $A\left(1,\dfrac{\sqrt3}2\right)$；
+\item[{$\theta\in\left[\dfrac\pi6,\dfrac\pi4\right]$ 时：}]$x$ 减小，$y$ 增大，点移至最高点 $B\left(\dfrac{\sqrt2}2,1\right)$；
+\item[{$\theta\in\left[\dfrac\pi4,\dfrac\pi3\right]$ 时：}]$x$、$y$ 都减小，点移至 $C\left(0,\dfrac{\sqrt3}2\right)$；
+\item[{$\theta\in\left[\dfrac\pi3,\dfrac\pi2\right]$ 时：}]$x$ 由 $0$ 减至 $-1$，$y$ 由 $\dfrac{\sqrt3}2$ 减至 $0$，点移至 $D\left(-1,0\right)$．
+\end{branches}
+
+$\theta\in\left(0,\dfrac\pi3\right)$ 时 $x>0$，$y>0$，这一段在第一象限；$\theta\in\left(\dfrac\pi3,\dfrac\pi2\right)$ 时 $x<0$，$y>0$，这一段在第二象限．
+
+由导数，$\theta=0$ 时 $\left(x'\left(\theta\right),y'\left(\theta\right)\right)=\left(3,2\right)$，$\Gamma$ 在原点处切线的斜率为 $\dfrac23$．
+
+由对称性，$\theta\in\left[-\dfrac\pi2,0\right]$ 的部分由 $E\left(1,0\right)$ 依次经过 $\left(0,-\dfrac{\sqrt3}2\right)$、$\left(-\dfrac{\sqrt2}2,-1\right)$、$\left(-1,-\dfrac{\sqrt3}2\right)$ 到达 $O$，在第四、第三象限．\result{$\Gamma$ 的图像如图．}
+
+\centerfigure{\FigALissajous}{$x=\sin3\theta$，$y=\sin2\theta$（$-\tfrac\pi2\leq\theta\leq\tfrac\pi2$）：$\Gamma$ 关于原点对称，由 $E\left(1,0\right)$ 经原点到 $D\left(-1,0\right)$}
+\end{solution}
+
+\begin{remark}
+$\theta$ 的范围决定 $\sqrt{1-t^2}$ 的化简：取 $\theta\in\left[-\dfrac\pi2,\dfrac\pi2\right]$ 使 $\cos\theta\geq0$．
+
+若令 $t=\cos\theta$（$\theta\in\left[0,\pi\right]$），则 $x=3\cos\theta-4\cos^3\theta=-\cos3\theta$，$y=\sin2\theta$，得到同一图像．
+\end{remark}
+
+例~\ref{e9:param} 中，二倍角和三倍角联系了多项式与曲线．若角的倍数继续增大，能否用前两项写出下一项？取角 $\left(n+1\right)\theta$ 与 $\theta$，分别展开两角和与差的余弦，再将两式相加．对任意实数 $\theta$ 与 $n\in\N$，$\cos\left(n+2\right)\theta=$\blank[12em]{$2\cos\theta\cos\left(n+1\right)\theta-\cos n\theta$}．由这一关系，$\cos n\theta$ 可以表示为 $\cos\theta$ 的多项式．
+
+\begin{conclusion}[切比雪夫多项式]\label{c9:def}
+\begin{points}
+\item 令 $T_0\left(x\right)=1$，$T_1\left(x\right)=x$，$T_{n+2}\left(x\right)=2xT_{n+1}\left(x\right)-T_n\left(x\right)$（$n\in\N$），称 $T_n\left(x\right)$ 为\term{切比雪夫多项式}．$T_2\left(x\right)=2x^2-1$，$T_3\left(x\right)=4x^3-3x$，$T_4\left(x\right)=8x^4-8x^2+1$，$T_5\left(x\right)=16x^5-20x^3+5x$．
+\item 对 $n\in\N^*$，$T_n\left(x\right)$ 是 $n$ 次整系数多项式，首项系数为 $2^{n-1}$；$T_n\left(-x\right)=\left(-1\right)^nT_n\left(x\right)$．
+\item 对任意实数 $\theta$，$T_n\left(\cos\theta\right)=\cos n\theta$．
+\item 对任意实数 $x$ 与 $m,n\in\N$，$T_m\left(T_n\left(x\right)\right)=T_{mn}\left(x\right)$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[第二类切比雪夫多项式与正弦]\label{c9:U}
+令 $U_0\left(x\right)=1$，$U_1\left(x\right)=2x$，$U_{n+2}\left(x\right)=2xU_{n+1}\left(x\right)-U_n\left(x\right)$（$n\in\N$），则 $U_n\left(x\right)$ 是首项系数为 $2^n$ 的 $n$ 次多项式，且对任意实数 $\theta$，$\sin\left(n+1\right)\theta=\sin\theta\cdot U_n\left(\cos\theta\right)$．$n$ 为正奇数时，$\sin n\theta=\left(-1\right)^{\frac{n-1}2}T_n\left(\sin\theta\right)$；特别地，$\sin3\theta=3\sin\theta-4\sin^3\theta$．
+\end{conclusion}
+
+\begin{conclusion}[{$\left[-1,1\right]$ 上的零点与交错点}]\label{c9:graph}
+设 $n\in\N^*$．每个 $x\in\left[-1,1\right]$ 可唯一地写成 $x=\cos\theta$，$\theta\in\left[0,\pi\right]$．
+\begin{points}
+\item 对任意 $x\in\left[-1,1\right]$，$\left\lvert T_n\left(x\right)\right\rvert\leq1$．
+\item $T_n\left(x\right)$ 的全部零点为 $\cos\dfrac{\left(2k-1\right)\pi}{2n}$（$k=1,2,\cdots,n$），它们两两不同，且都属于 $\left(-1,1\right)$．
+\item 在 $\left[-1,1\right]$ 上，$\left\lvert T_n\left(x\right)\right\rvert=1$ 当且仅当 $x=\eta_k=\cos\dfrac{k\pi}n$（$k=0,1,\cdots,n$），且 $T_n\left(\eta_k\right)=\left(-1\right)^k$．称 $1=\eta_0>\eta_1>\cdots>\eta_n=-1$ 为 $T_n$ 的\term{交错点}．
+\end{points}
+\end{conclusion}
+
+\figurepair{\FigAThree}{$T_3$ 在交错点 $1,\tfrac12,-\tfrac12,-1$ 处依次取 $1,-1,1,-1$}{\FigAFour}{$T_4$ 在交错点 $\cos\tfrac{k\pi}4$（$k=0,1,\cdots,4$）处交替取 $\pm1$}
+
+\begin{derivation}
+\mbox{结论~\ref{c9:def}（2）（3）}对 $n$ 用数学归纳法，每一步同时考虑相邻两项．
+
+由递推关系，$T_{n+2}$ 的首项由 $2xT_{n+1}$ 的首项决定；由 $\cos\left(n+2\right)\theta=2\cos\theta\cos\left(n+1\right)\theta-\cos n\theta$，$T_n\left(\cos\theta\right)$ 与 $\cos n\theta$ 满足同一递推关系与同一初始值．
+
+\mbox{结论~\ref{c9:def}（4）}：对 $x=\cos\theta\in\left[-1,1\right]$，$T_m\left(T_n\left(\cos\theta\right)\right)=T_m\left(\cos n\theta\right)=\cos mn\theta=T_{mn}\left(\cos\theta\right)$．
+
+于是多项式 $T_m\left(T_n\left(x\right)\right)-T_{mn}\left(x\right)$ 在 $\left[-1,1\right]$ 上有无穷多个零点．
+
+由因式定理，非零多项式的零点个数不超过它的次数，故它是零多项式，等式对一切实数 $x$ 成立．
+
+结论~\ref{c9:U}：由 $\sin\left(n+2\right)\theta+\sin n\theta=2\cos\theta\sin\left(n+1\right)\theta$，与 $T_n$ 相同地归纳．
+
+$n$ 为奇数时，由诱导公式，$T_n\left(\sin\theta\right)=T_n\left(\cos\left(\dfrac\pi2-\theta\right)\right)=\cos\left(\dfrac{n\pi}2-n\theta\right)=\left(-1\right)^{\frac{n-1}2}\sin n\theta$．
+
+结论~\ref{c9:graph}：$T_n\left(\cos\theta\right)=\cos n\theta$，$n\theta\in\left[0,n\pi\right]$．
+
+$\cos n\theta=0$ 当且仅当 $n\theta=\dfrac{\left(2k-1\right)\pi}2$；$\cos n\theta=\pm1$ 当且仅当 $n\theta=k\pi$．
+
+余弦函数在 $\left[0,\pi\right]$ 上严格减，不同的 $\theta$ 对应不同的 $x$，故 $T_n\left(x\right)$ 有 $n$ 个不同的零点；$T_n\left(x\right)$ 是 $n$ 次多项式，没有其他零点．
+\end{derivation}
+
+\begin{explanation}
+多项式的变量在 $\left[-1,1\right]$ 内时，令 $x=\cos\theta$，$\theta\in\left[0,\pi\right]$，将 $T_n\left(x\right)=c$ 化为 $\cos n\theta=c$；在 $\left[0,\pi\right]$ 内求出 $n$ 个不同的 $\theta$ 后，对应的 $n$ 个余弦值是方程的全部实根（$n$ 次方程至多有 $n$ 个实根），不必再讨论区间外．
+
+含 $3t-4t^3$ 与 $\sqrt{1-t^2}$ 时（例~\ref{e9:param}），令 $t=\sin\theta$，$\theta\in\left[-\dfrac\pi2,\dfrac\pi2\right]$：$3t-4t^3$ 化为 $\sin3\theta$，且 $\sqrt{1-t^2}=\cos\theta$ 不带绝对值；令 $t=\cos\theta$，$\theta\in\left[0,\pi\right]$ 也可以，此时 $3t-4t^3=-\cos3\theta$．
+
+整数点处的值满足 $a_{k+1}=2ca_k-a_{k-1}$ 时（例~\ref{e9:feq}），与 $T_k\left(c\right)$ 比较须核对初始值 $a_0=1$：例~\ref{e9:feq} 中 $f\left(0\right)=2$，应以 $\dfrac{f\left(k\right)}2$ 与 $T_k\left(\dfrac12\right)$ 比较．
+
+$\left\lvert c\right\rvert\leq1$ 时 $T_k\left(c\right)=\cos k\theta$（$c=\cos\theta$），$\dfrac\theta\pi$ 为有理数时它是周期数列；$\left\lvert c\right\rvert>1$ 时由结论~\ref{c9:out}，$\left\lvert T_k\left(c\right)\right\rvert$ 随 $k$ 增大而趋于无穷，不是周期数列．
+\end{explanation}
+
+\begin{attention}
+$x=\cos\theta$ 须限定 $\theta\in\left[0,\pi\right]$（$\theta$ 取遍 $\R$ 时，同一个 $x$ 对应无穷多个 $\theta$，按 $\theta$ 计数解的个数会重复）．
+
+$\sqrt{1-t^2}=\left\lvert\cos\theta\right\rvert$，去掉绝对值须由 $\theta$ 的范围确定 $\cos\theta$ 的符号；$t=\sin\theta$ 配 $\theta\in\left[0,\pi\right]$ 时 $\cos\theta$ 变号，且 $t$ 取不到负值．
+
+$\left\lvert x\right\rvert>1$ 时不存在实数 $\theta$ 使 $x=\cos\theta$，此时用结论~\ref{c9:out}的表示．
+\end{attention}
+
+\importance{3}
+% 题源ID：L09-MMS1-E02；类别：规范化整理；精确路径：2027Winter/references/2022新高考Ⅱ卷.pdf（第1页，非官方排版，取自 https://gaokao-math.pages.dev/普通高考/2022/ ，题面已对照渲染页核对）；题号：T8；范围：保留原题条件、四个选项与答案 A，仅统一符号和排版；原在第十课旧稿（函数方程，已取消）中，划归本课接替去重条目 Q20．
+\begin{example}[2022新高考Ⅱ卷·T8][35mm]\label{e9:feq}
+已知函数 $f\left(x\right)$ 的定义域为 $\R$，且 $f\left(x+y\right)+f\left(x-y\right)=f\left(x\right)f\left(y\right)$，$f\left(1\right)=1$，则 $\displaystyle\sum_{k=1}^{22}f\left(k\right)=$\choice{$\mathrm A$}
+\begin{choices}(4)
+\task $-3$
+\task $-2$
+\task $0$
+\task $1$
+\end{choices}
+\end{example}
+
+\begin{approach}
+取 $x=1$，$y=0$ 得 $f\left(0\right)=2$，取 $y=1$ 得 $f\left(x+1\right)=f\left(x\right)-f\left(x-1\right)$；解法一：由 $f\left(x+3\right)=-f\left(x\right)$ 得周期 $6$；解法二：$\frac{f\left(k\right)}2$ 与 $T_k\left(\frac12\right)$ 的递推关系与初始值相同，$f\left(k\right)=2\cos\frac{k\pi}3$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$f\left(x+y\right)+f\left(x-y\right)=f\left(x\right)f\left(y\right)$ 与 $2\cos\left(x+y\right)+2\cos\left(x-y\right)=2\cos x\cdot2\cos y$ 同形}{取 $y=1$ 得二阶递推关系 $f\left(k+1\right)=f\left(k\right)-f\left(k-1\right)$；$\frac{f\left(k\right)}2$ 满足 $T_k\left(\frac12\right)$ 的递推关系，$f\left(k\right)=2\cos\frac{k\pi}3$，周期为 $6$．}
+\end{thinkmap}
+
+\begin{solution}
+取 $x=1$，$y=0$，得 $2f\left(1\right)=f\left(1\right)f\left(0\right)$．
+
+由 $f\left(1\right)=1\neq0$，$f\left(0\right)=2$．
+
+取 $y=1$，得 $f\left(x+1\right)+f\left(x-1\right)=f\left(x\right)$，即 $f\left(x+1\right)=f\left(x\right)-f\left(x-1\right)$．
+
+\method{解法一（递推求周期）}由递推关系，$f\left(x+2\right)=f\left(x+1\right)-f\left(x\right)=-f\left(x-1\right)$，即 $f\left(x+3\right)=-f\left(x\right)$，故 $f\left(x+6\right)=f\left(x\right)$．
+
+由 $f\left(0\right)=2$，$f\left(1\right)=1$ 依次得
+$$
+f\left(2\right)=-1,\quad f\left(3\right)=-2,\quad f\left(4\right)=-1,\quad f\left(5\right)=1,\quad f\left(6\right)=2 .
+$$
+
+$f\left(1\right)+f\left(2\right)+\cdots+f\left(6\right)=0$，$22=3\times6+4$，故
+$$
+\sum_{k=1}^{22}f\left(k\right)=f\left(1\right)+f\left(2\right)+f\left(3\right)+f\left(4\right)=1-1-2-1=-3 .
+$$
+\result{所以所求的和为 $-3$，选 A．}
+
+\method{解法二（切比雪夫多项式）}对 $k\in\N$，记 $g_k=\dfrac{f\left(k\right)}2$，则 $g_0=1$，$g_1=\dfrac12$，且由递推关系，$g_{k+1}=2\cdot\dfrac12\cdot g_k-g_{k-1}$．
+
+由\mbox{结论~\ref{c9:def}（1）}，$T_k\left(\dfrac12\right)$ 满足同一递推关系与同一初始值，由数学归纳法，$g_k=T_k\left(\dfrac12\right)$．
+
+由\mbox{结论~\ref{c9:def}（3）}，$T_k\left(\cos\dfrac\pi3\right)=\cos\dfrac{k\pi}3$，即 $f\left(k\right)=2\cos\dfrac{k\pi}3$，周期为 $6$，函数值与解法一相同．
+
+\result{所以所求的和为 $-3$，选 A．}
+
+满足条件的函数存在：$f\left(x\right)=2\cos\dfrac{\pi x}3$ 满足 $f\left(1\right)=1$，且由和差化积公式，$f\left(x+y\right)+f\left(x-y\right)=4\cos\dfrac{\pi x}3\cos\dfrac{\pi y}3=f\left(x\right)f\left(y\right)$．
+\end{solution}
+
+\begin{remark}
+一般地，$f\left(1\right)=2\cos\theta$ 时，同样的论证得 $f\left(k\right)=2\cos k\theta$（$k\in\N$）；$\left\lvert f\left(1\right)\right\rvert>2$ 时，由\mbox{结论~\ref{c9:out}（1）}，$f\left(k\right)=t^k+t^{-k}$，其中 $t+\dfrac1t=f\left(1\right)$．
+
+取 $y=x$ 得 $f\left(2x\right)=f\left(x\right)^2-2$，即 $\dfrac{f\left(2x\right)}2=T_2\left(\dfrac{f\left(x\right)}2\right)$：$x^2-2$ 与 $2x^2-1$ 的迭代对应 $\theta\mapsto2\theta$，由\mbox{结论~\ref{c9:def}（4）}，迭代 $m$ 次得 $T_{2^m}$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS1-E03；类别：规范化整理；精确路径：2027Winter/references/2018全国Ⅰ卷（理）.pdf（第1页，非官方排版，取自 https://gaokao-math.pages.dev/普通高考/2018/2018全国1理(河南,河北,山西,江西,湖北,湖南,广东,安徽,福建,山东).pdf ，题面已对照渲染页核对）；题号：T16；范围：保留原题，仅统一符号和排版．
+\begin{example}[2018全国Ⅰ卷理·T16][35mm]\label{e9:minsin}
+已知函数 $f\left(x\right)=2\sin x+\sin2x$，则 $f\left(x\right)$ 的最小值是\blank{$-\dfrac{3\sqrt3}2$}．
+\end{example}
+
+\begin{approach}
+解法一：$f'\left(x\right)=2\cos x+2\cos2x$ 只含 $\cos kx$，化为 $2\left(2\cos x-1\right)\left(\cos x+1\right)$ 定号；解法二：$f\left(x\right)=2\sin x\left(1+\cos x\right)$，平方后将 $\left(1-c\right)\left(1+c\right)^3$ 配成 $\frac13\left(3-3c\right)\left(1+c\right)^3$，四个因式之和为定值 $6$，用基本不等式．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$\sin x$ 与 $\sin2x$ 同时出现，周期为 $2\pi$；由结论~\ref{c9:U}，$\sin2x=\sin x\cdot U_1\left(\cos x\right)$}{$f'\left(x\right)=2T_1\left(\cos x\right)+2T_2\left(\cos x\right)$ 是 $\cos x$ 的二次式，因式分解后确定单调区间；或写成 $f\left(x\right)=2\sin x\left(1+\cos x\right)$，平方后化为 $\cos x$ 的多项式，用基本不等式．}
+\end{thinkmap}
+
+\begin{solution}
+$f\left(x\right)$ 的周期为 $2\pi$，只须在 $\left[0,2\pi\right]$ 上求最小值．
+
+\method{解法一（导数）}由二倍角公式，
+$$
+f'\left(x\right)=2\cos x+2\cos2x=2\left(2\cos^2x+\cos x-1\right)=2\left(2\cos x-1\right)\left(\cos x+1\right) .
+$$
+
+$\cos x+1\geq0$，且只在 $x=\pi$ 处为 $0$，故在 $\left[0,2\pi\right]$ 上 $f'\left(x\right)$ 与 $2\cos x-1$ 同号（$x=\pi$ 除外）．
+
+所以 $f\left(x\right)$ 在 $\left[0,\dfrac\pi3\right]$ 上严格增，在 $\left[\dfrac\pi3,\dfrac{5\pi}3\right]$ 上严格减，在 $\left[\dfrac{5\pi}3,2\pi\right]$ 上严格增．
+
+最小值为 $f\left(0\right)=0$ 与 $f\left(\dfrac{5\pi}3\right)=2\cdot\left(-\dfrac{\sqrt3}2\right)+\left(-\dfrac{\sqrt3}2\right)=-\dfrac{3\sqrt3}2$ 中较小的一个．
+
+\result{所以 $f\left(x\right)$ 的最小值是 $-\dfrac{3\sqrt3}2$．}
+
+\method{解法二（基本不等式）}记 $c=\cos x$，由二倍角公式，$f\left(x\right)=2\sin x\left(1+c\right)$，
+$$
+f\left(x\right)^2=4\left(1-c^2\right)\left(1+c\right)^2=\frac43\left(3-3c\right)\left(1+c\right)\left(1+c\right)\left(1+c\right) .
+$$
+
+四个因式都非负，由基本不等式，
+$$
+f\left(x\right)^2\leq\frac43\left(\frac{\left(3-3c\right)+3\left(1+c\right)}4\right)^4=\frac43\cdot\frac{81}{16}=\frac{27}4 ,
+$$
+故 $f\left(x\right)\geq-\dfrac{3\sqrt3}2$，等号当且仅当 $3-3c=1+c$ 且 $\sin x<0$，即 $\cos x=\dfrac12$，$\sin x=-\dfrac{\sqrt3}2$．
+
+$x=\dfrac{5\pi}3$ 时等号成立．\result{所以 $f\left(x\right)$ 的最小值是 $-\dfrac{3\sqrt3}2$．}
+\end{solution}
+
+\begin{remark}
+只含 $\sin kx$ 的三角多项式等于 $\sin x$ 乘 $\cos x$ 的多项式（结论~\ref{c9:U}），只含 $\cos kx$ 的三角多项式等于 $\cos x$ 的多项式（\mbox{结论~\ref{c9:def}（3）}）．
+
+本题的导数 $2\cos x+2\cos2x$ 只含 $\cos kx$，化为 $\cos x$ 的多项式后由因式的符号确定单调区间．
+\end{remark}
+
+
+\section{由多项式求三角值}
+
+若一组角都满足同一个三角方程，如 $\cos n\theta=\cos\alpha$ 或 $\cos m\theta=\cos l\theta$，则由\mbox{结论~\ref{c9:def}（3）}，这些角的余弦都是同一个多项式方程的根．
+
+\begin{conclusion}[由三角方程得到多项式方程]\label{c9:roots}
+\begin{points}
+\item 设 $n\in\N^*$，$\alpha\in\left(0,\pi\right)$，则方程 $T_n\left(x\right)=\cos\alpha$ 的 $n$ 个根为 $\cos\dfrac{\alpha+2k\pi}n$（$k=0,1,\cdots,n-1$），它们两两不同．
+\item（\term{韦达定理}）若 $ax^3+bx^2+cx+d=a\left(x-x_1\right)\left(x-x_2\right)\left(x-x_3\right)$（$a\neq0$），则 $x_1+x_2+x_3=-\dfrac ba$，$x_1x_2+x_2x_3+x_3x_1=\dfrac ca$，$x_1x_2x_3=-\dfrac da$．
+\item 若 $\sin\theta\neq0$，则对 $n\in\N^*$，$\cos\theta\cos2\theta\cdots\cos2^{n-1}\theta=\dfrac{\sin2^n\theta}{2^n\sin\theta}$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+（1）记 $\beta_k=\dfrac{\alpha+2k\pi}n\in\left(0,2\pi\right)$．
+
+由\mbox{结论~\ref{c9:def}（3）}，$T_n\left(\cos\beta_k\right)=\cos\left(\alpha+2k\pi\right)=\cos\alpha$．
+
+若 $j\neq k$ 且 $\cos\beta_j=\cos\beta_k$，则 $\beta_j+\beta_k=2\pi$，即 $\alpha=\left(n-j-k\right)\pi$，与 $\alpha\in\left(0,\pi\right)$ 矛盾．
+
+$n$ 次方程有 $n$ 个不同的根，故 $T_n\left(x\right)-\cos\alpha=2^{n-1}\prod\limits_{k=0}^{n-1}\left(x-\cos\beta_k\right)$．
+
+（2）展开右边，比较两边同次项的系数．
+
+（3）由二倍角公式 $2\sin\varphi\cos\varphi=\sin2\varphi$ 连用 $n$ 次，$2^n\sin\theta\cos\theta\cos2\theta\cdots\cos2^{n-1}\theta=\sin2^n\theta$．
+\end{derivation}
+
+\begin{explanation}
+三角方程的选法：$3\alpha$ 为特殊角时用 $\cos3\theta=\cos3\alpha$，即 $T_3\left(x\right)=\cos3\alpha$（例~\ref{e9:cos20}：$3\times20^\circ=60^\circ$）；角为 $\dfrac{2k\pi}{2m+1}$ 时用 $\cos\left(m+1\right)\theta=\cos m\theta$，即 $T_{m+1}\left(x\right)=T_m\left(x\right)$，除去根 $x=1$ 后恰为 $m$ 次方程（例~\ref{e9:sept}：$m=3$）．
+
+两种方法的取舍：所求为角依次加倍的余弦之积时，乘以最小角的正弦后连用二倍角公式，不必构造方程；所求为和、倒数和、平方和或不成倍角的积时，须由方程与韦达定理求出．
+\end{explanation}
+
+\begin{attention}
+例~\ref{e9:sept} 若由 $\cos7\theta=1$ 得 $T_7\left(x\right)-1=\left(x-1\right)\left(8x^3+4x^2-4x-1\right)^2=0$，$\cos\dfrac{2k\pi}7$ 与 $\cos\dfrac{2\left(7-k\right)\pi}7$ 相同，都是二重根，对七次方程用韦达定理会将每个值计算两次．
+
+比较余弦值是否相同时，先将角化到 $\left[0,\pi\right]$ 中（$\cos\left(2\pi-\beta\right)=\cos\beta$）；只有所给余弦值两两不同且个数等于方程的次数，才是方程的全部根，韦达定理才能使用．
+\end{attention}
+
+\importance{3}
+% 题源ID：L09-MMS1-E04；类别：原创；精确路径：—；题号：—；范围：cos20°cos40°cos80° 的两种求法（二倍角连用、由 T_3(x)=1/2 构造三次方程），并由韦达定理求倒数和．
+\begin{example}[][60mm]\label{e9:cos20}
+\begin{parts}
+\item 求 $\cos20^\circ\cos40^\circ\cos80^\circ$ 的值；
+\item 求 $\dfrac1{\cos40^\circ}+\dfrac1{\cos80^\circ}-\dfrac1{\cos20^\circ}$ 的值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+解法一：乘 $\sin20^\circ$ 后连用二倍角公式；解法二：$\cos20^\circ$、$\cos140^\circ$、$\cos260^\circ$ 是 $8x^3-6x-1=0$ 的三个根；（2）由 $\cos140^\circ=-\cos40^\circ$，$\cos260^\circ=-\cos80^\circ$，所求式等于三个根的倒数和的相反数．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$20^\circ$、$40^\circ$、$80^\circ$ 依次加倍；$3\times20^\circ=60^\circ$ 是特殊角}{角依次加倍：乘 $\sin20^\circ$ 后连用二倍角公式；三倍角为特殊角：$\cos20^\circ$ 是 $T_3\left(x\right)=\frac12$ 的根，积与倒数和都由韦达定理求出．}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item \method{解法一（二倍角公式）}$\sin20^\circ\neq0$．
+
+由\mbox{结论~\ref{c9:roots}（3）}（$\theta=20^\circ$，$n=3$）及 $\sin160^\circ=\sin20^\circ$，
+$$
+\cos20^\circ\cos40^\circ\cos80^\circ=\frac{\sin160^\circ}{8\sin20^\circ}=\frac18 .
+$$
+
+\result{所以 $\cos20^\circ\cos40^\circ\cos80^\circ=\dfrac18$．}
+
+\method{解法二（韦达定理）}$3\times20^\circ=60^\circ$，$3\times140^\circ=60^\circ+360^\circ$，$3\times260^\circ=60^\circ+720^\circ$．
+
+由\mbox{结论~\ref{c9:roots}（1）}（$n=3$，$\alpha=60^\circ$），方程 $T_3\left(x\right)=\cos60^\circ$，即
+$$
+8x^3-6x-1=0
+$$
+的三个根为 $\cos20^\circ$、$\cos140^\circ$、$\cos260^\circ$．
+
+由韦达定理，$\cos20^\circ\cos140^\circ\cos260^\circ=\dfrac18$．\result{由诱导公式，$\cos140^\circ=-\cos40^\circ$，$\cos260^\circ=-\cos80^\circ$，所以 $\cos20^\circ\cos40^\circ\cos80^\circ=\dfrac18$．}
+\item 记解法二中方程的三个根为 $x_1$、$x_2$、$x_3$．
+
+由韦达定理，$x_1x_2+x_2x_3+x_3x_1=-\dfrac68=-\dfrac34$，$x_1x_2x_3=\dfrac18$，故
+$$
+\frac1{x_1}+\frac1{x_2}+\frac1{x_3}=\frac{x_1x_2+x_2x_3+x_3x_1}{x_1x_2x_3}=-6 ,
+$$
+即 $\dfrac1{\cos20^\circ}-\dfrac1{\cos40^\circ}-\dfrac1{\cos80^\circ}=-6$．\result{所以所求的值为 $6$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一只适用于角依次加倍的余弦之积；解法二将三个余弦值化为一个三次方程的根，和、积、倒数和、平方和等对称式都可由韦达定理求出，例如 $\cos20^\circ-\cos40^\circ-\cos80^\circ=0$，$\cos^220^\circ+\cos^240^\circ+\cos^280^\circ=\dfrac32$．
+
+构造方程时，三个角须满足同一个方程 $\cos3\theta=\dfrac12$，且对应的余弦值两两不同．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS1-E05；类别：原创；精确路径：—；题号：—；范围：由 cos4θ=cos3θ 得 T_4(x)=T_3(x)，除去根 1 得三次方程 8x^3+4x^2-4x-1=0；韦达定理与积化和差两种方法求和与积．
+\begin{example}[][70mm]\label{e9:sept}
+\begin{parts}
+\item 证明：$\cos\dfrac{2\pi}7$、$\cos\dfrac{4\pi}7$、$\cos\dfrac{6\pi}7$ 是方程 $8x^3+4x^2-4x-1=0$ 的三个根；
+\item 求 $\cos\dfrac{2\pi}7+\cos\dfrac{4\pi}7+\cos\dfrac{6\pi}7$ 与 $\cos\dfrac\pi7\cos\dfrac{2\pi}7\cos\dfrac{3\pi}7$ 的值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+由 $7\theta=2k\pi$ 得 $\cos4\theta=\cos3\theta$，化为 $T_4\left(x\right)=T_3\left(x\right)$，除去因式 $x-1$（对应 $\theta=0$）；第（2）问解法一：韦达定理；解法二：乘 $2\sin\frac\pi7$ 后积化和差，裂项相消．
+\end{approach}
+
+\begin{thinkmap}
+\map{（1）\goal{要证 $c_k=\cos\frac{2k\pi}7$ 是三个根}\from\paths{\ok{$\theta_k=\frac{2k\pi}7$ 满足 $\cos4\theta_k=\cos3\theta_k$}\so$T_4\left(c_k\right)=T_3\left(c_k\right)$\\[2pt]\no{逐个代入验证}{$\cos\frac{2k\pi}7$ 没有可代入计算的根式}}}
+
+\map{\goal{三个根已求全}\from\need{$T_4-T_3=\left(x-1\right)\left(8x^3+4x^2-4x-1\right)$，$c_k\neq1$\\$c_1$、$c_2$、$c_3$ 两两不同\from$0<\theta_1<\theta_2<\theta_3<\pi$}}
+
+\map{（2）\goal{目标：和与积}\from\paths{\ok{解法一：韦达定理}（三个余弦是同一方程的根）\\\ok{解法二：积化和差}（乘 $2\sin\frac\pi7$ 后裂项相消）}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 记 $\theta_k=\dfrac{2k\pi}7$，$c_k=\cos\theta_k$（$k=1,2,3$）．
+
+由 $7\theta_k=2k\pi$，得 $4\theta_k=2k\pi-3\theta_k$，$\cos4\theta_k=\cos3\theta_k$．
+
+由\mbox{结论~\ref{c9:def}（3）}，$T_4\left(c_k\right)=T_3\left(c_k\right)$，即 $c_k$ 是方程
+$$
+8x^4-4x^3-8x^2+3x+1=\left(x-1\right)\left(8x^3+4x^2-4x-1\right)=0
+$$
+的根．
+
+$\theta_k\in\left(0,\pi\right)$，$c_k\neq1$，故 $c_k$ 是方程 $8x^3+4x^2-4x-1=0$ 的根．
+
+又 $0<\theta_1<\theta_2<\theta_3<\pi$，由余弦函数在 $\left[0,\pi\right]$ 上严格减，$c_1$、$c_2$、$c_3$ 两两不同．\result{三次方程至多有三个根，所以 $c_1$、$c_2$、$c_3$ 是它的三个根．}
+\item \method{解法一（韦达定理）}由韦达定理，$c_1+c_2+c_3=-\dfrac48=-\dfrac12$，$c_1c_2c_3=\dfrac18$．
+
+由诱导公式，$\cos\dfrac{4\pi}7=-\cos\dfrac{3\pi}7$，$\cos\dfrac{6\pi}7=-\cos\dfrac\pi7$，所以 $\cos\dfrac\pi7\cos\dfrac{2\pi}7\cos\dfrac{3\pi}7=c_1c_2c_3=\dfrac18$．
+
+\result{故所求的和为 $-\dfrac12$，积为 $\dfrac18$．}
+
+\method{解法二（积化和差）}由积化和差公式，$2\sin\dfrac\pi7\cos\dfrac{2k\pi}7=\sin\dfrac{\left(2k+1\right)\pi}7-\sin\dfrac{\left(2k-1\right)\pi}7$．
+
+对 $k=1,2,3$ 求和，右边相消，得
+$$
+2\sin\frac\pi7\,\left(c_1+c_2+c_3\right)=\sin\pi-\sin\frac\pi7=-\sin\frac\pi7 ,
+$$
+故 $c_1+c_2+c_3=-\dfrac12$．
+
+由\mbox{结论~\ref{c9:roots}（3）}（$\theta=\dfrac\pi7$，$n=3$），$\cos\dfrac\pi7\cos\dfrac{2\pi}7\cos\dfrac{4\pi}7=\dfrac{\sin\frac{8\pi}7}{8\sin\frac\pi7}=-\dfrac18$．
+
+又 $\cos\dfrac{3\pi}7=-\cos\dfrac{4\pi}7$，所以 $\cos\dfrac\pi7\cos\dfrac{2\pi}7\cos\dfrac{3\pi}7=\dfrac18$．
+
+\result{故所求的和为 $-\dfrac12$，积为 $\dfrac18$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一由同一个方程同时得到和、积以及 $c_1c_2+c_2c_3+c_3c_1=-\dfrac12$；解法二只适用于和与角依次加倍的积．
+\end{remark}
+
+\section{区间外的切比雪夫多项式与双曲函数}
+
+$\left\lvert x\right\rvert>1$ 时不存在实数 $\theta$ 使 $x=\cos\theta$．以 $x=\dfrac12\left(t+\dfrac1t\right)$ 代替 $x=\cos\theta$，$t^n+t^{-n}$ 与 $2\cos n\theta$ 满足同一递推关系．
+
+\begin{conclusion}[区间外的表示]\label{c9:out}
+\begin{points}
+\item 设 $t\neq0$，$x=\dfrac12\left(t+\dfrac1t\right)$，则对任意 $n\in\N$，$t^n+t^{-n}=2T_n\left(x\right)$，$t^{n+1}-t^{-\left(n+1\right)}=\left(t-\dfrac1t\right)U_n\left(x\right)$．
+\item 当 $\left\lvert x\right\rvert\geq1$ 时，$T_n\left(x\right)=\dfrac12\left[\left(x+\sqrt{x^2-1}\right)^n+\left(x-\sqrt{x^2-1}\right)^n\right]$；当 $x>1$，$n\in\N^*$ 时，$T_n\left(x\right)>1$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[双曲函数]\label{c9:hyp}
+\term{双曲余弦函数} $\cosh x=\dfrac{\mathrm e^x+\mathrm e^{-x}}2$ 与\term{双曲正弦函数} $\sinh x=\dfrac{\mathrm e^x-\mathrm e^{-x}}2$（$x\in\R$）满足 $\cosh^2x-\sinh^2x=1$，$\cosh nx=T_n\left(\cosh x\right)$，$\sinh\left(n+1\right)x=\sinh x\cdot U_n\left(\cosh x\right)$；特别地，$\cosh2x=2\cosh^2x-1=1+2\sinh^2x$．$\cosh x$ 是偶函数，在 $\left[0,+\infty\right)$ 上严格增，最小值为 $1$；$\sinh x$ 是奇函数，在 $\R$ 上严格增，值域为 $\R$．
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c9:out}（1）}：记 $s_n=t^n+t^{-n}$，则 $s_{n+2}+s_n=\left(t+\dfrac1t\right)s_{n+1}=2xs_{n+1}$，且 $s_0=2$，$s_1=2x$．
+
+$\dfrac{s_n}2$ 与 $T_n\left(x\right)$ 满足同一递推关系与同一初始值，由数学归纳法，二者相等．
+
+$t^{n+1}-t^{-\left(n+1\right)}$ 的情形相同，初始值为 $t-\dfrac1t$ 与 $t^2-\dfrac1{t^2}=\left(t-\dfrac1t\right)\cdot2x$．
+
+\mbox{结论~\ref{c9:out}（2）}：$\left\lvert x\right\rvert\geq1$ 时，$t=x+\sqrt{x^2-1}$ 是非零实数，且 $\dfrac1t=x-\sqrt{x^2-1}$，代入（1）．
+
+$x>1$ 时 $t>1$，$t^n\neq t^{-n}$，由基本不等式，$t^n+t^{-n}>2$．
+
+结论~\ref{c9:hyp}：在\mbox{结论~\ref{c9:out}（1）}中取 $t=\mathrm e^x$，则 $\dfrac12\left(t+\dfrac1t\right)=\cosh x$，$\dfrac12\left(t^n+t^{-n}\right)=\cosh nx$，$\dfrac12\left(t-\dfrac1t\right)=\sinh x$．
+
+单调性：$0\leq x_1<x_2$ 时，$\cosh x_2-\cosh x_1=\dfrac12\left(\mathrm e^{x_2}-\mathrm e^{x_1}\right)\left(1-\mathrm e^{-x_1-x_2}\right)>0$；$y=\mathrm e^x$ 与 $y=-\mathrm e^{-x}$ 都严格增，故 $\sinh x$ 严格增．
+\end{derivation}
+
+\begin{explanation}
+已知 $t+\dfrac1t$ 求 $t^n+t^{-n}$ 时（例~\ref{e9:recur}（1）），由 $s_{k+2}=\left(t+\dfrac1t\right)s_{k+1}-s_k$ 逐项递推，不必解出 $t$；$n$ 较大时递推比展开 $T_n$ 的计算量小．
+
+证明 $x\geq1$ 时关于 $T_n\left(x\right)$ 的不等式（例~\ref{e9:recur}（2）），令 $t=s^2$，则 $x-1=\dfrac12\left(s-\dfrac1s\right)^2$，$T_n\left(x\right)-1=\dfrac12\left(s^n-\dfrac1{s^n}\right)^2$，开方后化为关于 $s$ 的不等式．
+
+含 $\mathrm e^x$ 与 $\mathrm e^{-x}$ 时（例~\ref{e9:cosh}）取 $t=\mathrm e^x$，用 $\cosh2x=1+2\sinh^2x$、$\cosh x=1+2\sinh^2\dfrac x2$ 降次；比较双曲函数与三角函数时，常用 $\sinh v\geq v\geq\left\lvert\sin v\right\rvert$（$v\geq0$）．
+\end{explanation}
+
+\begin{attention}
+$\left\lvert x\right\rvert<1$ 时不存在实数 $t$ 满足 $t+\dfrac1t=2x$（由基本不等式，$\left\lvert t+\dfrac1t\right\rvert\geq2$），区间内外分别用 $x=\cos\theta$ 与 $x=\dfrac12\left(t+\dfrac1t\right)$．
+
+双曲函数与三角函数的恒等式符号不同：$\cosh^2x-\sinh^2x=1$，$\cosh2x=1+2\sinh^2x$；$\cos^2x+\sin^2x=1$，$\cos2x=1-2\sin^2x$．
+
+由 $t+\dfrac1t=2x$ 解出互为倒数的两个 $t$，$t^n+t^{-n}$ 与所取的值无关，$t^n-t^{-n}$ 的符号与所取的值有关．
+
+例~\ref{e9:cosh}（1）换元 $s=\sinh x$ 后须在 $s\geq0$ 上求 $2s^2-as+1$ 的最小值；忽略 $s$ 的范围，由顶点值 $1-\dfrac{a^2}8=\dfrac14$ 会误得 $a=\pm\sqrt6$（$a=-\sqrt6$ 时顶点 $s=-\dfrac{\sqrt6}4$ 不在范围内，最小值为 $1$）．
+\end{attention}
+
+\importance{2}
+% 题源ID：L09-MMS1-E06；类别：原创；精确路径：—；题号：—；范围：t+1/t=3 时由递推关系或 T_5 求 t^5+t^{-5}；以 x=(s^2+s^{-2})/2 证明 x≥1 时 T_n(x)≥1+n^2(x-1)．
+\begin{example}[][115mm]\label{e9:recur}
+设 $n\in\N^*$．
+\begin{parts}
+\item 若实数 $t$ 满足 $t+\dfrac1t=3$，求 $t^5+t^{-5}$ 的值；
+\item 证明：当 $x\geq1$ 时，$T_n\left(x\right)\geq1+n^2\left(x-1\right)$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）$t^k+t^{-k}=2T_k\left(\frac32\right)$，由 $s_{k+2}=3s_{k+1}-s_k$ 递推或代入 $T_5$；（2）令 $x=\dfrac12\left(s^2+\dfrac1{s^2}\right)$，使 $x-1$ 与 $T_n\left(x\right)-1$ 都是平方式，开方后化为 $s^n-s^{-n}\geq n\left(s-s^{-1}\right)$，因式分解后用 $s^k+s^{-k}\geq2$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）右边 $1+n^2\left(x-1\right)$ 是 $x$ 的一次式；$x\geq1$ 时不存在 $\theta$ 使 $x=\cos\theta$，由结论~\ref{c9:out}，可写成 $x=\frac12\left(t+\frac1t\right)$．
+\xtry 对 $n$ 用数学归纳法，由 $T_{n+1}\left(x\right)=2xT_n\left(x\right)-T_{n-1}\left(x\right)$ 传递下界．
+\xstuck 递推关系中 $T_{n-1}\left(x\right)$ 的系数为负，$T_n$ 与 $T_{n-1}$ 的下界相加得不到 $T_{n+1}$ 的下界．
+\xturn 两边减去 $1$ 后都是平方式：令 $t=s^2$，则 $x-1=\frac12\left(s-\frac1s\right)^2$，$T_n\left(x\right)-1=\frac12\left(s^n-\frac1{s^n}\right)^2$，开方后化为 $s^n-s^{-n}\geq n\left(s-s^{-1}\right)$．
+\xpath \map{$s^n-s^{-n}\geq n\left(s-s^{-1}\right)$\from\need{因式分解：$\left(s-s^{-1}\right)\left(s^{n-1}+s^{n-3}+\cdots+s^{1-n}\right)$\\$s^k+s^{-k}\geq2$（基本不等式）}}
+\xcheck $x=1$ 时等号成立；$n\geq2$，$x>1$ 时 $s>1$，不等号严格成立．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 取 $x=\dfrac12\left(t+\dfrac1t\right)=\dfrac32$，由\mbox{结论~\ref{c9:out}（1）}，$t^5+t^{-5}=2T_5\left(\dfrac32\right)$．
+
+\method{解法一（递推关系）}记 $s_k=t^k+t^{-k}$，则 $s_{k+2}=3s_{k+1}-s_k$，$s_0=2$，$s_1=3$．
+
+依次得 $s_2=7$，$s_3=18$，$s_4=47$，$s_5=123$．
+
+\result{所以 $t^5+t^{-5}=123$．}
+
+\method{解法二（代入求值）}由\mbox{结论~\ref{c9:def}（1）}，
+$$
+2T_5\left(\frac32\right)=2\left(16\cdot\frac{243}{32}-20\cdot\frac{27}8+5\cdot\frac32\right)=243-135+15=123 .
+$$
+
+\result{所以 $t^5+t^{-5}=123$．}
+\item
+\begin{branches}
+\item[$x=1$ 时：]$T_n\left(1\right)=\cos0=1$，等号成立．
+\item[$x>1$ 时：]由\mbox{结论~\ref{c9:out}（2）}，取 $t=x+\sqrt{x^2-1}>1$，$x=\dfrac12\left(t+\dfrac1t\right)$．
+
+令 $s=\sqrt t>1$，则
+$$
+x-1=\frac12\left(s-\frac1s\right)^2,\qquad T_n\left(x\right)-1=\frac12\left(t^n+t^{-n}-2\right)=\frac12\left(s^n-\frac1{s^n}\right)^2 .
+$$
+
+$s-\dfrac1s>0$，$s^n-\dfrac1{s^n}>0$，故只需证明 $s^n-\dfrac1{s^n}\geq n\left(s-\dfrac1s\right)$．
+
+由因式分解，
+$$
+s^n-\frac1{s^n}=\left(s-\frac1s\right)\left(s^{n-1}+s^{n-3}+\cdots+s^{-\left(n-3\right)}+s^{-\left(n-1\right)}\right) ,
+$$
+右边括号中共 $n$ 项，指数关于 $0$ 对称．
+
+由基本不等式，$s^k+s^{-k}\geq2$；$n$ 为奇数时中间一项为 $s^0=1$．
+
+所以括号中的和不小于 $n$，结论成立．
+
+$n\geq2$ 时，$s>1$ 使 $s^{n-1}+s^{-\left(n-1\right)}>2$，不等号严格成立，故等号当且仅当 $x=1$ 时成立．
+\end{branches}
+
+\result{所以当 $x\geq1$ 时，$T_n\left(x\right)\geq1+n^2\left(x-1\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问中 $t=\dfrac{3\pm\sqrt5}2$ 互为倒数，$t^5+t^{-5}$ 与所取的值无关．
+
+由 $T_{n+2}'\left(x\right)=2T_{n+1}\left(x\right)+2xT_{n+1}'\left(x\right)-T_n'\left(x\right)$ 及 $T_k\left(1\right)=1$，归纳得 $T_n'\left(1\right)=n^2$，故第（2）问的右边是曲线 $y=T_n\left(x\right)$ 在点 $\left(1,1\right)$ 处的切线．
+\end{remark}
+
+\importance{1}
+% 题源ID：L09-MMS1-E07；类别：规范化整理；精确路径：素材/2025一模/04-2025长宁一模.pdf（题面第4页，参考答案第5页）；题号：T21（2）（3）；范围：删去原第（1）问（cosh x 的单调增区间，已写入结论 c9:hyp），原第（2）（3）问依次编为（1）（2）；原卷第（3）问不等号字形缺失，据参考答案 m≤1 补写为“≥”；其余不变．
+\begin{example}[2025长宁一模·T21（2）（3）][100mm]\label{e9:cosh}
+双曲余弦函数 $\cosh x=\dfrac{\mathrm e^x+\mathrm e^{-x}}2$，双曲正弦函数 $\sinh x=\dfrac{\mathrm e^x-\mathrm e^{-x}}2$．
+\begin{parts}
+\item 若函数 $y=\cosh2x-a\sinh x$ 在 $\left[0,+\infty\right)$ 上的最小值是 $\dfrac14$，求实数 $a$ 的值；
+\item 对任意 $x\in\R$，$\cosh x\geq\cos x+mx^2$ 恒成立，求实数 $m$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）由 $\cosh2x=1+2\sinh^2x$，换元 $s=\sinh x\geq0$，按对称轴 $\frac a4$ 与 $0$ 的位置分类；（2）$h\left(x\right)=\cosh x-\cos x-mx^2$ 满足 $h\left(0\right)=h'\left(0\right)=0$，由 $h''\left(0\right)=2-2m\geq0$ 得必要条件 $m\leq1$；充分性由 $\cosh x=1+2\sinh^2\frac x2$ 与 $\sinh v\geq v\geq\left\lvert\sin v\right\rvert$（$v\geq0$）得 $h''\left(x\right)\geq0$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{（1）特征：$\cosh2x=1+2\sinh^2x$，$\sinh x$ 在 $\left[0,+\infty\right)$ 上严格增且取遍 $\left[0,+\infty\right)$}{换元 $s=\sinh x$，化为 $2s^2-as+1$（$s\geq0$）的最小值，按对称轴 $\frac a4$ 与 $0$ 的位置分类．}
+
+\begin{explore}
+\xobs （2）$h\left(x\right)=\cosh x-\cos x-mx^2$ 是偶函数，$h\left(0\right)=h'\left(0\right)=0$，只须讨论 $x\geq0$．
+\xtry 分离参数：$m\leq\frac{\cosh x-\cos x}{x^2}$（$x>0$），求右边的下确界．
+\xstuck 右边在 $x\to0$ 时趋近于 $1$ 而取不到；判断其单调性须对分式求导，导数的符号难以确定．
+\xturn $h\left(0\right)=h'\left(0\right)=0$，$h\left(x\right)\geq0$ 在 $0$ 附近是否成立由 $h''\left(0\right)=2-2m$ 的符号决定：先由 $h''\left(0\right)\geq0$ 得必要条件 $m\leq1$，再证明充分性．
+\xpath \map{\goal{$m\leq1$}\from\need{必要：$m>1$ 时 $h''\left(x\right)<0$（$0\leq x<x_1$）\so$h\left(x_1\right)<0$\\[3pt]充分：$m\leq1$ 时 $h''\left(x\right)\geq2-2m\geq0$\from$\sinh\frac x2\geq\frac x2\geq\left\lvert\sin\frac x2\right\rvert$}}
+\xcheck $m=1$ 时 $h''\left(x\right)\geq0$ 仍成立，端点 $m=1$ 可以取到．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由结论~\ref{c9:hyp}，$y=1+2\sinh^2x-a\sinh x$．
+
+令 $s=\sinh x$，$\sinh x$ 在 $\left[0,+\infty\right)$ 上严格增，$\sinh0=0$，值域为 $\R$，故 $x\in\left[0,+\infty\right)$ 时 $s$ 取遍 $\left[0,+\infty\right)$．
+
+于是
+$$
+y=g\left(s\right)=2s^2-as+1=2\left(s-\frac a4\right)^2+1-\frac{a^2}8,\qquad s\geq0 .
+$$
+
+\begin{branches}
+\item[$a\leq0$ 时：]$g\left(s\right)$ 在 $\left[0,+\infty\right)$ 上严格增，最小值 $g\left(0\right)=1\neq\dfrac14$，不合题意．
+\item[$a>0$ 时：]$\dfrac a4>0$，最小值 $g\left(\dfrac a4\right)=1-\dfrac{a^2}8=\dfrac14$，$a^2=6$，$a=\sqrt6$．
+\end{branches}
+
+\result{所以 $a=\sqrt6$．}
+\item 令 $h\left(x\right)=\cosh x-\cos x-mx^2$．
+
+$h\left(x\right)$ 是偶函数，$h\left(0\right)=0$，题设等价于 $h\left(x\right)\geq0$ 对一切 $x\geq0$ 成立．
+
+求导得
+$$
+h'\left(x\right)=\sinh x+\sin x-2mx,\qquad h''\left(x\right)=\cosh x+\cos x-2m ,
+$$
+$h'\left(0\right)=0$，$h''\left(0\right)=2-2m$．
+
+必要性．
+
+设 $m>1$，则 $2m-1>1$．
+
+由 $\cosh x$ 在 $\left[0,+\infty\right)$ 上连续、严格增，$\cosh0=1$ 且 $\cosh x\geq\dfrac{\mathrm e^x}2$ 无上界，存在 $x_1>0$ 使 $\cosh x_1=2m-1$．
+
+$0\leq x<x_1$ 时，$h''\left(x\right)<\left(2m-1\right)+1-2m=0$．
+
+由导数的符号与函数单调性的关系，$h'\left(x\right)$ 在 $\left[0,x_1\right]$ 上严格减，$h'\left(x\right)<h'\left(0\right)=0$（$0<x\leq x_1$），于是 $h\left(x\right)$ 在 $\left[0,x_1\right]$ 上严格减，$h\left(x_1\right)<h\left(0\right)=0$，与题设矛盾．
+
+所以 $m\leq1$．
+
+充分性．
+
+设 $m\leq1$．
+
+由二倍角公式及结论~\ref{c9:hyp}，$\cos x=1-2\sin^2\dfrac x2$，$\cosh x=1+2\sinh^2\dfrac x2$，故
+$$
+h''\left(x\right)=2-2m+2\left(\sinh^2\frac x2-\sin^2\frac x2\right) .
+$$
+
+$v\geq0$ 时，记 $k\left(v\right)=\sinh v-v$，$k'\left(v\right)=\cosh v-1\geq0$，$k\left(0\right)=0$，故 $\sinh v\geq v\geq\left\lvert\sin v\right\rvert$．
+
+取 $v=\dfrac x2$（$x\geq0$），得 $h''\left(x\right)\geq2-2m\geq0$．
+
+于是 $h'\left(x\right)$ 在 $\left[0,+\infty\right)$ 上单调递增，$h'\left(x\right)\geq h'\left(0\right)=0$；$h\left(x\right)$ 在 $\left[0,+\infty\right)$ 上单调递增，$h\left(x\right)\geq h\left(0\right)=0$．
+
+\result{所以 $m$ 的取值范围是 $\left(-\infty,1\right]$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$\cosh2x$ 与 $\cos2x$ 都由 $T_2$ 给出．
+
+第（2）问中 $h\left(0\right)=h'\left(0\right)=0$，不等式在 $x=0$ 附近成立要求 $h''\left(0\right)=2-2m\geq0$，这是必要性的来源．
+\end{remark}
+
+\section{极值性质与最佳逼近}
+
+设 $p\left(x\right)$ 是多项式，记 $M\left(p\right)=\max\limits_{-1\leq x\leq1}\left\lvert p\left(x\right)\right\rvert$，称为 $p\left(x\right)$ 在 $\left[-1,1\right]$ 上的\term{最大偏差}．由结论~\ref{c9:graph}，$T_n$ 在 $n+1$ 个交错点处交替取得最大偏差 $1$．
+
+\begin{conclusion}[交错点与最小偏差]\label{c9:alt}
+\begin{points}
+\item 次数不超过 $m$ 的多项式若有 $m+1$ 个不同的零点，则它是\term{零多项式}（各项系数都为 $0$）．
+\item 设多项式 $q\left(x\right)$ 与实数 $b_0>b_1>\cdots>b_n$ 满足 $q\left(b_{k-1}\right)q\left(b_k\right)<0$（$k=1,2,\cdots,n$），则 $q\left(x\right)$ 在 $\left(b_n,b_0\right)$ 内至少有 $n$ 个不同的零点．
+\item 设 $n\in\N^*$，$p\left(x\right)$ 是首项系数为 $1$ 的 $n$ 次多项式，则 $M\left(p\right)\geq2^{1-n}$；$p\left(x\right)=2^{1-n}T_n\left(x\right)$ 时，$M\left(p\right)=2^{1-n}$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+（1）由因式定理，非零多项式的零点个数不超过它的次数．
+
+（2）对每个 $k$，$q\left(x\right)$ 在 $\left[b_k,b_{k-1}\right]$ 上连续且两端异号，由零点存在定理，$\left(b_k,b_{k-1}\right)$ 内有零点；这 $n$ 个开区间两两不交．
+
+（3）假设 $M\left(p\right)<2^{1-n}$．
+
+令 $q\left(x\right)=2^{1-n}T_n\left(x\right)-p\left(x\right)$，两者的首项都是 $x^n$，故 $q\left(x\right)$ 的次数不超过 $n-1$．
+
+在交错点 $\eta_k$ 处，$q\left(\eta_k\right)=2^{1-n}\left(-1\right)^k-p\left(\eta_k\right)$；由 $\left\lvert p\left(\eta_k\right)\right\rvert<2^{1-n}$，$q\left(\eta_k\right)$ 与 $\left(-1\right)^k$ 同号．
+
+由（2），$q\left(x\right)$ 至少有 $n$ 个不同的零点；由（1），$q\left(x\right)$ 是零多项式，与 $q\left(\eta_0\right)>0$ 矛盾．
+
+$p\left(x\right)=2^{1-n}T_n\left(x\right)$ 的首项系数为 $1$（\mbox{结论~\ref{c9:def}（2）}），由\mbox{结论~\ref{c9:graph}（1）（3）}，$M\left(p\right)=2^{1-n}$．
+\end{derivation}
+
+\begin{explanation}
+求首项系数为 $1$ 的多项式在闭区间上最大偏差的最小值，或由 $\left\lvert p\left(x\right)\right\rvert\leq1$（$x\in\left[-1,1\right]$）估计系数与区间外的函数值时，以 $\lambda T_n\left(x\right)$ 为比较多项式：假设结论不成立，作差所得的 $q\left(x\right)$ 在 $n+1$ 个交错点处符号交替，零点个数超过次数；等号由 $\lambda T_n\left(x\right)$ 取到．
+
+区间为 $\left[a,b\right]$ 时，以 $x=\dfrac{a+b}2+\dfrac{b-a}2u$ 化为 $u\in\left[-1,1\right]$：首项系数为 $1$ 的 $n$ 次多项式在 $\left[a,b\right]$ 上的最大偏差不小于 $2\left(\dfrac{b-a}4\right)^n$（例~\ref{e9:window} 点评：$\left[-2,2\right]$ 上三次为 $2$，由 $x^3-3x$ 取到）．
+
+次数较低时（例~\ref{e9:zj15}），将系数或所求函数值写成交错点处函数值的线性组合，再用绝对值不等式；组合系数的符号须与 $T_n$ 在各交错点处的值的符号一致，各项才能同时取等号（例~\ref{e9:extremal} 点评中的 $f\left(2\right)=3f\left(1\right)-3f\left(0\right)+f\left(-1\right)$）．
+
+值域放进定长区间的问题（例~\ref{e9:window}）是零次的情形：常数 $b$ 的最佳取法使 $g\left(x\right)+b$ 在最大值点与最小值点处交替取 $\pm\dfrac{M-m}2$（$M$、$m$ 为 $g\left(x\right)$ 的最大值与最小值），见秋季第二课结论《绝对值的最大值的最小值》，本课只引用．
+\end{explanation}
+
+\begin{attention}
+\mbox{结论~\ref{c9:alt}（3）}中“首项系数为 $1$”不能去掉：首项系数可以任意接近 $0$ 时，最大偏差没有正的下界．
+
+交错点法只给出不等式，等号须构造具体的多项式验证；求系数的最大值时，取等号的多项式未必是 $T_n$ 的倍数（例~\ref{e9:zj15}（2）由 $\left(x\pm1\right)^2-2$ 取到，对称轴在区间端点）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L09-MMS1-E08；类别：规范化整理；精确路径：2027Winter/references/2015浙江卷（理）.pdf（第2页，非官方排版，取自 https://gaokao-math.pages.dev/普通高考/2015/2015浙江理.pdf ，题面已对照渲染页核对）；题号：T18；范围：保留原题，仅统一符号和排版．
+\begin{example}[2015浙江卷理·T18][90mm]\label{e9:zj15}
+已知函数 $f\left(x\right)=x^2+ax+b$（$a,b\in\R$），记 $M\left(a,b\right)$ 是 $\left\lvert f\left(x\right)\right\rvert$ 在区间 $\left[-1,1\right]$ 上的最大值．
+\begin{parts}
+\item 证明：当 $\left\lvert a\right\rvert\geq2$ 时，$M\left(a,b\right)\geq2$；
+\item 当 $a$、$b$ 满足 $M\left(a,b\right)\leq2$ 时，求 $\left\lvert a\right\rvert+\left\lvert b\right\rvert$ 的最大值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+以端点处的函数值表示系数：$2a=f\left(1\right)-f\left(-1\right)$；$\left\lvert a\right\rvert+\left\lvert b\right\rvert=\max\left\{\left\lvert a+b\right\rvert,\left\lvert a-b\right\rvert\right\}$，$a+b=f\left(1\right)-1$，$a-b=1-f\left(-1\right)$；（2）得上界 $3$ 后构造 $a=2$，$b=-1$ 取等号．
+\end{approach}
+
+\begin{thinkmap}
+\map{（1）\goal{要证 $M\left(a,b\right)\geq2$}\from\paths{\ok{$M\left(a,b\right)\geq\frac12\left\lvert f\left(1\right)-f\left(-1\right)\right\rvert=\left\lvert a\right\rvert$}（两端点的函数值之差消去 $b$）\\[2pt]\no{由单调性求 $M\left(a,b\right)$}{须按 $a\geq2$、$a\leq-2$ 分类，再比较端点值}}}
+
+\begin{explore}
+\xobs （2）条件是函数值的界 $\left\lvert f\left(x\right)\right\rvert\leq2$，所求是系数的组合 $\left\lvert a\right\rvert+\left\lvert b\right\rvert$．
+\xtry 按对称轴 $x=-\frac a2$ 与 $\left[-1,1\right]$ 的位置分类写出 $M\left(a,b\right)$，再在 $M\left(a,b\right)\leq2$ 的区域内求 $\left\lvert a\right\rvert+\left\lvert b\right\rvert$ 的最大值．
+\xstuck $M\left(a,b\right)$ 是分段函数，$M\left(a,b\right)\leq2$ 在 $ab$ 平面内的区域由直线与抛物线弧围成，$\left\lvert a\right\rvert+\left\lvert b\right\rvert$ 还须按 $a$、$b$ 的符号分类，情形繁多．
+\xturn 将系数用交错点处的函数值表示：$\left\lvert a\right\rvert+\left\lvert b\right\rvert=\max\left\{\left\lvert a+b\right\rvert,\left\lvert a-b\right\rvert\right\}$，而 $a+b=f\left(1\right)-1$，$a-b=1-f\left(-1\right)$．
+\xpath \map{$\left\lvert a\right\rvert+\left\lvert b\right\rvert=\max\left\{\left\lvert f\left(1\right)-1\right\rvert,\left\lvert f\left(-1\right)-1\right\rvert\right\}\leq\max\left\{\left\lvert f\left(1\right)\right\rvert,\left\lvert f\left(-1\right)\right\rvert\right\}+1\leq3$}
+\xcheck 取等号须 $f\left(1\right)=-2$ 或 $f\left(-1\right)=-2$；取 $a=2$，$b=-1$，$f\left(x\right)=\left(x+1\right)^2-2$ 在 $\left[-1,1\right]$ 上的值域为 $\left[-2,2\right]$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$f\left(1\right)=1+a+b$，$f\left(-1\right)=1-a+b$，且由 $M\left(a,b\right)$ 的定义，$\left\lvert f\left(1\right)\right\rvert\leq M\left(a,b\right)$，$\left\lvert f\left(-1\right)\right\rvert\leq M\left(a,b\right)$．
+\begin{parts}
+\item $f\left(1\right)-f\left(-1\right)=2a$．
+
+由绝对值不等式，
+$$
+2\left\lvert a\right\rvert=\left\lvert f\left(1\right)-f\left(-1\right)\right\rvert\leq\left\lvert f\left(1\right)\right\rvert+\left\lvert f\left(-1\right)\right\rvert\leq2M\left(a,b\right) .
+$$
+\result{所以当 $\left\lvert a\right\rvert\geq2$ 时，$M\left(a,b\right)\geq\left\lvert a\right\rvert\geq2$．}
+\item $ab\geq0$ 时 $\left\lvert a\right\rvert+\left\lvert b\right\rvert=\left\lvert a+b\right\rvert$，$ab<0$ 时 $\left\lvert a\right\rvert+\left\lvert b\right\rvert=\left\lvert a-b\right\rvert$，故 $\left\lvert a\right\rvert+\left\lvert b\right\rvert=\max\left\{\left\lvert a+b\right\rvert,\left\lvert a-b\right\rvert\right\}$．
+
+由 $a+b=f\left(1\right)-1$，$a-b=1-f\left(-1\right)$ 及 $M\left(a,b\right)\leq2$，
+$$
+\left\lvert a+b\right\rvert\leq\left\lvert f\left(1\right)\right\rvert+1\leq3,\qquad\left\lvert a-b\right\rvert\leq\left\lvert f\left(-1\right)\right\rvert+1\leq3 ,
+$$
+故 $\left\lvert a\right\rvert+\left\lvert b\right\rvert\leq3$．
+
+取 $a=2$，$b=-1$，则 $f\left(x\right)=\left(x+1\right)^2-2$．
+
+$x\in\left[-1,1\right]$ 时 $\left(x+1\right)^2\in\left[0,4\right]$，$f\left(x\right)\in\left[-2,2\right]$，故 $M\left(2,-1\right)=2$，且 $\left\lvert a\right\rvert+\left\lvert b\right\rvert=3$．
+
+\result{所以 $\left\lvert a\right\rvert+\left\lvert b\right\rvert$ 的最大值为 $3$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+由\mbox{结论~\ref{c9:alt}（3）}（$n=2$），$M\left(a,b\right)\geq\dfrac12$，等号当且仅当 $f\left(x\right)=\dfrac12T_2\left(x\right)=x^2-\dfrac12$；（1）说明对称轴远离区间时最大偏差至少为 $\left\lvert a\right\rvert$．
+
+取等号时 $\left\lvert f\left(1\right)-1\right\rvert=3$ 或 $\left\lvert f\left(-1\right)-1\right\rvert=3$；进一步讨论可得 $\left(a,b\right)=\left(\pm2,-1\right)$，此时 $f\left(x\right)=\left(x\pm1\right)^2-2=2T_2\left(\dfrac{x\pm1}2\right)$，在 $\left[-1,1\right]$ 的两端交替取 $\pm2$．
+\end{remark}
+
+\importance{1}
+% 题源ID：L09-MMS1-E09；类别：原创；精确路径：—；题号：—；范围：一般 n 的交错点论证：|p|≤1（x∈[-1,1]）且次数不超过 n 时，x^n 项系数的绝对值不超过 2^{n-1}，|x_0|>1 时 |p(x_0)|≤|T_n(x_0)|；n=3 时 p(2) 的最大值．
+\begin{example}[][100mm]\label{e9:extremal}
+设 $n\in\N^*$，多项式 $p\left(x\right)$ 的次数不超过 $n$，且对任意 $x\in\left[-1,1\right]$，$\left\lvert p\left(x\right)\right\rvert\leq1$．
+\begin{parts}
+\item 证明：$p\left(x\right)$ 的 $x^n$ 项系数的绝对值不超过 $2^{n-1}$；
+\item 证明：对任意满足 $\left\lvert x_0\right\rvert>1$ 的实数 $x_0$，$\left\lvert p\left(x_0\right)\right\rvert\leq\left\lvert T_n\left(x_0\right)\right\rvert$；
+\item 若 $n=3$，求 $p\left(2\right)$ 的最大值．
+\end{parts}
+\end{example}
+
+\begin{approach}
+（1）除以首项系数后用\mbox{结论~\ref{c9:alt}（3）}；（2）以 $T_n$ 为比较多项式反证：$q=T_n-\lambda p$（$\lambda=\frac{T_n\left(x_0\right)}{p\left(x_0\right)}$）在 $n+1$ 个交错点处符号交替，连同 $x_0$ 共有 $n+1$ 个零点；（3）由（2）取 $x_0=2$，$p=T_3$ 时取等号．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）题设只给出 $\left[-1,1\right]$ 上的界，所求是区间外一点处的函数值；$T_n$ 满足题设，且在 $n+1$ 个交错点处交替取 $\pm1$．
+\xtry 设出 $p\left(x\right)$ 的各项系数，由 $\left\lvert p\left(x\right)\right\rvert\leq1$ 分别估计每个系数，再估计 $p\left(x_0\right)$．
+\xstuck 各系数的界不能同时取到，相加后的界偏大：$n=2$，$x_0=2$ 时由 $\left\lvert a\right\rvert\leq2$，$\left\lvert b\right\rvert\leq1$，$\left\lvert c\right\rvert\leq1$ 只得 $\left\lvert p\left(2\right)\right\rvert\leq11$，而 $T_2\left(2\right)=7$．
+\xturn 以 $T_n$ 为比较多项式，用反证法：若 $\left\lvert p\left(x_0\right)\right\rvert>\left\lvert T_n\left(x_0\right)\right\rvert$，取倍数 $\lambda$ 使 $q=T_n-\lambda p$ 在 $x_0$ 处为 $0$，再数 $q$ 的零点．
+\xpath \map{$q$ 至少有 $n+1$ 个零点\from\need{$\left(-1,1\right)$ 内 $n$ 个\from$q\left(\eta_k\right)$ 与 $\left(-1\right)^k$ 同号\from$\left\lvert\lambda\right\rvert<1$\\$x_0$\from$q\left(x_0\right)=0$，$\left\lvert x_0\right\rvert>1$}\so$q$ 为零多项式，矛盾}
+\xcheck $p=T_n$ 时等号成立；（3）取 $x_0=2$，$T_3\left(2\right)=26$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 记 $p\left(x\right)$ 的 $x^n$ 项系数为 $a_n$．
+
+$a_n=0$ 时结论成立．
+
+$a_n\neq0$ 时，$\dfrac{p\left(x\right)}{a_n}$ 是首项系数为 $1$ 的 $n$ 次多项式，由\mbox{结论~\ref{c9:alt}（3）}，
+$$
+\frac{M\left(p\right)}{\left\lvert a_n\right\rvert}=M\left(\frac p{a_n}\right)\geq2^{1-n} .
+$$
+\result{由 $M\left(p\right)\leq1$，得 $\left\lvert a_n\right\rvert\leq2^{n-1}$．}
+\item 用反证法．
+
+设存在 $\left\lvert x_0\right\rvert>1$，使 $\left\lvert p\left(x_0\right)\right\rvert>\left\lvert T_n\left(x_0\right)\right\rvert$．
+
+由\mbox{结论~\ref{c9:graph}（2）}，$T_n$ 的零点都属于 $\left(-1,1\right)$，故 $T_n\left(x_0\right)\neq0$．
+
+令
+$$
+\lambda=\frac{T_n\left(x_0\right)}{p\left(x_0\right)},\qquad q\left(x\right)=T_n\left(x\right)-\lambda p\left(x\right) ,
+$$
+则 $0<\left\lvert\lambda\right\rvert<1$，$q\left(x\right)$ 的次数不超过 $n$，且 $q\left(x_0\right)=0$．
+
+在交错点 $\eta_k$ 处，$q\left(\eta_k\right)=\left(-1\right)^k-\lambda p\left(\eta_k\right)$．
+
+由 $\left\lvert\lambda p\left(\eta_k\right)\right\rvert\leq\left\lvert\lambda\right\rvert<1$，$q\left(\eta_k\right)$ 与 $\left(-1\right)^k$ 同号．
+
+由\mbox{结论~\ref{c9:alt}（2）}，$q\left(x\right)$ 在 $\left(-1,1\right)$ 内至少有 $n$ 个不同的零点．
+
+连同 $x_0\notin\left[-1,1\right]$，$q\left(x\right)$ 至少有 $n+1$ 个不同的零点．
+
+由\mbox{结论~\ref{c9:alt}（1）}，$q\left(x\right)$ 是零多项式，$T_n\left(x\right)=\lambda p\left(x\right)$．
+
+于是 $1=T_n\left(1\right)=\lambda p\left(1\right)\leq\left\lvert\lambda\right\rvert<1$，矛盾．
+
+\result{所以 $\left\lvert p\left(x_0\right)\right\rvert\leq\left\lvert T_n\left(x_0\right)\right\rvert$．}
+\item 由（2），$p\left(2\right)\leq\left\lvert p\left(2\right)\right\rvert\leq T_3\left(2\right)=32-6=26$．
+
+取 $p\left(x\right)=T_3\left(x\right)=4x^3-3x$，由\mbox{结论~\ref{c9:graph}（1）}，它满足题设，且 $p\left(2\right)=26$．\result{所以 $p\left(2\right)$ 的最大值为 $26$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+（1）（2）都以 $T_n$ 为比较多项式，分别比较首项系数与区间外的函数值．
+
+$n=2$，$x_0=2$ 时，（2）给出：$\left[-1,1\right]$ 上 $\left\lvert ax^2+bx+c\right\rvert\leq1$ 时 $\left\lvert4a+2b+c\right\rvert\leq T_2\left(2\right)=7$；这一特例也可由交错点 $1$、$0$、$-1$ 处函数值的组合 $f\left(2\right)=3f\left(1\right)-3f\left(0\right)+f\left(-1\right)$ 得到，组合系数的符号与 $T_2$ 在这三点的值 $1,-1,1$ 的符号一致．
+\end{remark}
+
+\importance{2}
+% 题源ID：L09-MMS1-E10；类别：规范化整理；精确路径：2027Winter/references/2014浙江卷（理）.pdf（第2页，非官方排版，取自 https://gaokao-math.pages.dev/普通高考/2014/2014浙江理.pdf ，题面已对照渲染页核对）；题号：T22（2）；范围：删去原第（1）问（求 M(a)−m(a)，所需结论在解析中重新推出），保留题干中的函数与第（2）问的条件、设问，仅统一符号和排版．
+\begin{example}[2014浙江卷理·T22（2）][90mm]\label{e9:window}
+已知函数 $f\left(x\right)=x^3+3\left\lvert x-a\right\rvert$（$a\in\R$）．设 $b\in\R$，若 $\left[f\left(x\right)+b\right]^2\leq4$ 对 $x\in\left[-1,1\right]$ 恒成立，求 $3a+b$ 的取值范围．
+\end{example}
+
+\begin{approach}
+条件化为 $-2-m\left(a\right)\leq b\leq2-M\left(a\right)$，$b$ 存在当且仅当 $M\left(a\right)-m\left(a\right)\leq4$（秋季第二课结论《恒成立与最佳常数》）；按折点 $a$ 与 $-1$、$\frac13$、$1$ 的大小分类求 $M\left(a\right)$、$m\left(a\right)$（$a=\frac13$ 时 $f\left(-1\right)=f\left(1\right)$）；$a\geq1$ 时 $f\left(x\right)=2T_3\left(\frac x2\right)+3a$．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $\left[f\left(x\right)+b\right]^2\leq4$ 即 $-2\leq f\left(x\right)+b\leq2$：$f$ 在 $\left[-1,1\right]$ 上的值域须放进长度为 $4$ 的区间；所求 $3a+b$ 含两个参数．
+\xtry 对每个 $a$ 写出 $b$ 的范围，再求 $3a+b$ 的范围．
+\xstuck $b$ 的范围由 $f$ 的最大值 $M\left(a\right)$ 与最小值 $m\left(a\right)$ 决定，且 $b$ 存在还要求 $M\left(a\right)-m\left(a\right)\leq4$；$f$ 的表达式随 $x$ 与 $a$ 的大小改变，不先求出 $M\left(a\right)$、$m\left(a\right)$ 无法继续．
+\xturn 由秋季第二课结论《绝对值的最大值的最小值》（值域须放进长度为 $4$ 的区间）分两步：先按折点 $x=a$ 的位置求 $M\left(a\right)$、$m\left(a\right)$，定出可行的 $a$；再对可行的 $a$，$3a+b$ 取遍 $\left[3a-2-m\left(a\right),\,3a+2-M\left(a\right)\right]$．
+\xpath \map{\casesplit{折点 $a$ 的位置}{\when{$a\leq-1$}{$f$ 增，$M-m=8>4$，不可行}\\\when{$-1<a\leq\frac13$}{$m=a^3$，$M=f\left(1\right)=4-3a$，可行当且仅当 $a\geq0$}\\\when{$\frac13<a<1$}{$m=a^3$，$M=f\left(-1\right)=2+3a$，均可行}\\\when{$a\geq1$}{$f=2T_3\left(\frac x2\right)+3a$ 减，$M-m=4$，$b=-3a$}}}
+\xcheck 下界：$3a-2-a^3$ 在 $\left[0,1\right]$ 上增，最小值 $-2$（$a=0$，$b=-2$）；上界：各情形中 $3a+2-M\left(a\right)\leq0$；$a\in\left[0,\frac13\right]$ 时上端 $6a-2$ 取遍 $\left[-2,0\right]$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$f\left(x\right)$ 在 $\left[-1,1\right]$ 上连续，记其最大值为 $M\left(a\right)$，最小值为 $m\left(a\right)$．
+
+由题设，$\left\lvert f\left(x\right)+b\right\rvert\leq2$ 对 $x\in\left[-1,1\right]$ 恒成立．
+
+即 $-2-b\leq f\left(x\right)\leq2-b$ 对 $x\in\left[-1,1\right]$ 恒成立，由秋季第二课结论（恒成立与最佳常数），这等价于 $-2-b\leq m\left(a\right)$ 且 $M\left(a\right)\leq2-b$，即
+$$
+-2-m\left(a\right)\leq b\leq2-M\left(a\right) .
+$$
+
+这样的 $b$ 存在当且仅当 $-2-m\left(a\right)\leq2-M\left(a\right)$，即 $M\left(a\right)-m\left(a\right)\leq4$．
+
+因此对满足 $M\left(a\right)-m\left(a\right)\leq4$ 的 $a$，$3a+b$ 取遍 $\left[3a-2-m\left(a\right),\,3a+2-M\left(a\right)\right]$．
+
+求 $M\left(a\right)$ 与 $m\left(a\right)$．
+
+$x\geq a$ 时 $f\left(x\right)=x^3+3x-3a$，$f'\left(x\right)=3x^2+3>0$，$f\left(x\right)$ 严格增．
+
+$x\leq a$ 时 $f\left(x\right)=x^3-3x+3a$，$f'\left(x\right)=3x^2-3\leq0$（$\left\lvert x\right\rvert\leq1$），$f\left(x\right)$ 在 $\left[-1,1\right]\cap\left(-\infty,a\right]$ 上单调递减．
+\begin{branches}
+\item[$a\leq-1$ 时：]$f\left(x\right)$ 在 $\left[-1,1\right]$ 上严格增，$M\left(a\right)=f\left(1\right)=4-3a$，$m\left(a\right)=f\left(-1\right)=-4-3a$，$M\left(a\right)-m\left(a\right)=8>4$，不存在满足条件的 $b$．
+\item[$a\geq1$ 时：]$f\left(x\right)=x^3-3x+3a$ 在 $\left[-1,1\right]$ 上单调递减，$M\left(a\right)=f\left(-1\right)=2+3a$，$m\left(a\right)=f\left(1\right)=3a-2$，$M\left(a\right)-m\left(a\right)=4$．
+
+此时 $b=-3a$，$3a+b=0$．
+\item[$-1<a<1$ 时：]$f\left(x\right)$ 在 $\left[-1,a\right]$ 上单调递减，在 $\left[a,1\right]$ 上严格增，$m\left(a\right)=f\left(a\right)=a^3$，$M\left(a\right)=\max\left\{f\left(-1\right),f\left(1\right)\right\}=\max\left\{2+3a,4-3a\right\}$．
+
+$-1<a\leq\dfrac13$ 时，$M\left(a\right)=4-3a$，$M\left(a\right)-m\left(a\right)\leq4$ 即 $a\left(a^2+3\right)\geq0$，故 $0\leq a\leq\dfrac13$，此时 $3a+b\in\left[3a-2-a^3,\,6a-2\right]$．
+
+$\dfrac13<a<1$ 时，$M\left(a\right)=2+3a$，$4-\left(M\left(a\right)-m\left(a\right)\right)=a^3-3a+2=\left(a-1\right)^2\left(a+2\right)>0$，均满足条件，此时 $3a+b\in\left[3a-2-a^3,\,0\right]$．
+\end{branches}
+
+求 $3a+b$ 的范围．
+
+记 $h\left(a\right)=3a-2-a^3$，$h'\left(a\right)=3-3a^2>0$（$0\leq a<1$），$h\left(a\right)$ 在 $\left[0,1\right)$ 上严格增，故 $0\leq a<1$ 时 $3a+b\geq h\left(a\right)\geq h\left(0\right)=-2$．
+
+各情形中 $3a+b$ 的上端 $6a-2$（$0\leq a\leq\frac13$）与 $0$ 都不超过 $0$，故 $3a+b\leq0$．
+
+反之，任取 $s\in\left[-2,0\right]$，令 $a=\dfrac{s+2}6\in\left[0,\dfrac13\right]$，$b=3a-2=2-M\left(a\right)$，则 $b\geq-2-a^3$，条件成立，且 $3a+b=6a-2=s$．
+
+\result{所以 $3a+b$ 的取值范围是 $\left[-2,0\right]$．}
+
+\centerfigure{\FigAWindow}{$a=0$ 时值域为 $\left[0,4\right]$，$a=1$ 时值域为 $\left[1,5\right]$：长度都为 $4$，$b$ 唯一}
+\end{solution}
+
+\begin{remark}
+$a\geq1$ 时 $f\left(x\right)=x^3-3x+3a=2T_3\left(\dfrac x2\right)+3a$；$\dfrac x2\in\left[-\dfrac12,\dfrac12\right]$ 介于 $T_3$ 的交错点 $\eta_2=-\dfrac12$ 与 $\eta_1=\dfrac12$ 之间，$T_3$ 在其上由 $1$ 减至 $-1$，故值域的长度恰为 $4$．
+
+以 $x=2u$ 代换，由\mbox{结论~\ref{c9:alt}（3）}，首项系数为 $1$ 的三次多项式在 $\left[-2,2\right]$ 上的最大偏差不小于 $8\cdot2^{-2}=2$，$x^3-3x$ 取到这个最小值．
+
+$M\left(a\right)-m\left(a\right)=4$ 时（如 $a=0$ 或 $a\geq1$），$b$ 只能取 $-\dfrac{M\left(a\right)+m\left(a\right)}2$，与秋季第二课结论（绝对值的最大值的最小值）的取等条件一致．
+\end{remark}

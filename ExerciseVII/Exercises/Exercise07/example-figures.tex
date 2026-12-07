@@ -1,0 +1,46 @@
+% !FRR editorial-standard: 2026-07
+% 示范题配图（2026-12-06，用户：例题都需要精确作图）．坐标由 Python 精确计算（四位小数），函数图象为逐点折线．每幅图一个宏，由 \EVSideFigure 放在示范题干与分析的右侧．
+
+\NewDocumentCommand{\EVFigVIIExProduct}{}{%
+\centerfigure[fig:ev07:ex-product]{%
+  \begin{tikzpicture}
+    \path[use as bounding box] (-2.05,-0.85) rectangle (2.05,1.2);
+    \draw[mms/axis] (-1.95,0)--(1.95,0);
+    \fill[fill=mmsMain] (-1.4661,0) circle[radius=1.8pt]; \node[below,font=\scriptsize] at (-1.4661,-0.05) {$\frac1t$};
+    \fill[fill=mmsMain] (0,0) circle[radius=1.8pt]; \node[below,font=\scriptsize] at (0,-0.05) {$1$};
+    \fill[fill=mmsMain] (1.4661,0) circle[radius=1.8pt]; \node[below,font=\scriptsize] at (1.4661,-0.05) {$t$};
+    \draw[draw=mmsAccent,line width=.6pt,-{Stealth[length=1.3mm]}] (-1.4661,0.08) to[out=60,in=120] (-0.05,0.1);
+    \draw[draw=mmsAccent,line width=.6pt,-{Stealth[length=1.3mm]}] (1.4661,0.08) to[out=120,in=60] (0.05,0.1);
+    \node[font=\scriptsize,text=mmsAccent] at (0,0.95) {$\frac1t\cdot t=1$};
+    \node[font=\scriptsize] at (0,-0.62) {$\frac1t\cdot1=\frac1t$，$1\cdot t=t$};
+  \end{tikzpicture}%
+}{两两之积仍在 $A$ 中}%
+}
+
+\NewDocumentCommand{\EVFigVIIExPath}{}{%
+\centerfigure[fig:ev07:ex-path]{%
+  \begin{tikzpicture}
+    \path[use as bounding box] (-0.45,-0.35) rectangle (4.032,2.97);
+    \draw[mms/axis] (0,0)--(3.96,0) node[below left,inner sep=1pt] {$i$};
+    \draw[mms/axis] (0,0)--(0,2.94) node[right,inner sep=1.5pt] {$x_i$};
+    \draw[mms/tick] (0,0.3)--(-0.07,0.3) node[left,font=\scriptsize] {$1$}; \draw[mms/guide] (0,0.3)--(3.744,0.3);
+    \draw[mms/tick] (0,1.5)--(-0.07,1.5) node[left,font=\scriptsize] {$5$}; \draw[mms/guide] (0,1.5)--(3.744,1.5);
+    \draw[mms/tick] (0,2.7)--(-0.07,2.7) node[left,font=\scriptsize] {$9$}; \draw[mms/guide] (0,2.7)--(3.744,2.7);
+    \draw[mms/tick] (0.72,0)--(0.72,-0.07) node[below,font=\scriptsize] {$1$};
+    \draw[mms/tick] (1.44,0)--(1.44,-0.07) node[below,font=\scriptsize] {$2$};
+    \draw[mms/tick] (2.16,0)--(2.16,-0.07) node[below,font=\scriptsize] {$3$};
+    \draw[mms/tick] (2.88,0)--(2.88,-0.07) node[below,font=\scriptsize] {$4$};
+    \draw[mms/tick] (3.6,0)--(3.6,-0.07) node[below,font=\scriptsize] {$5$};
+    \draw[draw=mmsMain,line width=.85pt] (0.72,0.3)--(1.44,2.7)--(2.16,0.6)--(2.88,2.4)--(3.6,1.5);
+    \node[font=\scriptsize,text=mmsAccent,right,inner sep=2pt] at (1.08,1.5) {$8$};
+    \node[font=\scriptsize,text=mmsAccent,left,inner sep=2pt] at (1.8,1.65) {$7$};
+    \node[font=\scriptsize,text=mmsAccent,right,inner sep=2pt] at (2.52,1.5) {$6$};
+    \node[font=\scriptsize,text=mmsAccent,left,inner sep=2pt] at (3.24,1.95) {$3$};
+    \fill[fill=mmsInk] (0.72,0.3) circle[radius=1.4pt];
+    \fill[fill=mmsInk] (1.44,2.7) circle[radius=1.4pt];
+    \fill[fill=mmsInk] (2.16,0.6) circle[radius=1.4pt];
+    \fill[fill=mmsInk] (2.88,2.4) circle[radius=1.4pt];
+    \fill[fill=mmsInk] (3.6,1.5) circle[radius=1.4pt];
+  \end{tikzpicture}%
+}{$8+7+6+3=24$}%
+}

@@ -1,0 +1,164 @@
+% !FRR editorial-standard: 2026-07
+% 基本定义配图；坐标关系及对称性证书见planar-geometry.json．
+% 原字号；区间四列、向量三列、函数与曲线两列．
+
+\NewDocumentCommand{\EVIntervalFigures}{}{%
+  \begin{figurerow}{4}
+  %
+    \rowfigure[fig:foundation:interval-open]{%
+      \begin{tikzpicture}[x=.94cm,y=1cm]
+        \path[use as bounding box] (-.5,-.55) rectangle (2.6,.85);
+        \draw[mms/axis] (-.35,0)--(2.45,0);
+        \draw[mms/segment] (0,0)--(2,0);
+        \node[mms/open point] at (0,0) {};
+        \node[mms/open point] at (2,0) {};
+        \node[below=2.2mm] at (0,0) {$a$};
+        \node[below=2.2mm] at (2,0) {$b$};
+        \node at (1,.45) {$\left(a,b\right)$};
+      \end{tikzpicture}%
+    }{开区间}%%
+  %
+    \rowfigure[fig:foundation:interval-closed]{%
+      \begin{tikzpicture}[x=.94cm,y=1cm]
+        \path[use as bounding box] (-.5,-.55) rectangle (2.6,.85);
+        \draw[mms/axis] (-.35,0)--(2.45,0);
+        \draw[mms/segment] (0,0)--(2,0);
+        \node[mms/closed point] at (0,0) {};
+        \node[mms/closed point] at (2,0) {};
+        \node[below=2.2mm] at (0,0) {$a$};
+        \node[below=2.2mm] at (2,0) {$b$};
+        \node at (1,.45) {$\left[a,b\right]$};
+      \end{tikzpicture}%
+    }{闭区间}%%
+  %
+    \rowfigure[fig:foundation:interval-open-closed]{%
+      \begin{tikzpicture}[x=.94cm,y=1cm]
+        \path[use as bounding box] (-.5,-.55) rectangle (2.6,.85);
+        \draw[mms/axis] (-.35,0)--(2.45,0);
+        \draw[mms/segment] (0,0)--(2,0);
+        \node[mms/open point] at (0,0) {};
+        \node[mms/closed point] at (2,0) {};
+        \node[below=2.2mm] at (0,0) {$a$};
+        \node[below=2.2mm] at (2,0) {$b$};
+        \node at (1,.45) {$\left(a,b\right]$};
+      \end{tikzpicture}%
+    }{左开右闭}%%
+  %
+    \rowfigure[fig:foundation:interval-closed-open]{%
+      \begin{tikzpicture}[x=.94cm,y=1cm]
+        \path[use as bounding box] (-.5,-.55) rectangle (2.6,.85);
+        \draw[mms/axis] (-.35,0)--(2.45,0);
+        \draw[mms/segment] (0,0)--(2,0);
+        \node[mms/closed point] at (0,0) {};
+        \node[mms/open point] at (2,0) {};
+        \node[below=2.2mm] at (0,0) {$a$};
+        \node[below=2.2mm] at (2,0) {$b$};
+        \node at (1,.45) {$\left[a,b\right)$};
+      \end{tikzpicture}%
+    }{左闭右开}%%
+  \end{figurerow}
+}
+
+\NewDocumentCommand{\EVFunctionSymmetryFigures}{}{%
+  \begin{figurerow}{2}
+  %
+    \rowfigure[fig:foundation:odd-symmetry]{%
+      \begin{tikzpicture}[x=1.03cm,y=1.03cm]
+        \path[use as bounding box] (-2.1,-1.43) rectangle (2.1,1.65);
+        \draw[mms/axis] (-1.7,0)--(1.75,0) node[right] {$x$};
+        \draw[mms/axis] (0,-1.22)--(0,1.25) node[above] {$y$};
+        \draw[draw=mmsMain,line width=.85pt]
+          (-1.5,-.97) .. controls (-1.22,-.9) and (-1.15,-.75) .. (-.8,-.65)
+          .. controls (-.45,-.55) and (-.25,-.02) .. (0,0)
+          .. controls (.25,.02) and (.45,.55) .. (.8,.65)
+          .. controls (1.15,.75) and (1.22,.9) .. (1.5,.97);
+        \draw[mms/guide] (.8,0)--(.8,.65);
+        \draw[mms/guide] (-.8,0)--(-.8,-.65);
+        \fill[mmsMain] (.8,.65) circle[radius=1.2pt];
+        \fill[mmsMain] (-.8,-.65) circle[radius=1.2pt];
+        \node[above left] at (.8,.65) {$P$};
+        \node[below right] at (-.8,-.65) {$Q$};
+        \node[below] at (.8,0) {$a$};
+        \node[above] at (-.8,0) {$-a$};
+        \node at (-1.15,.92) {$y=f\left(x\right)$};
+      \end{tikzpicture}%
+    }{关于原点对称（局部图像）}%%
+  %
+    \rowfigure[fig:foundation:even-symmetry]{%
+      \begin{tikzpicture}[x=1.03cm,y=1.03cm]
+        \path[use as bounding box] (-2.1,-1.43) rectangle (2.1,1.65);
+        \draw[mms/axis] (-1.7,0)--(1.75,0) node[right] {$x$};
+        \draw[mms/axis] (0,-1.22)--(0,1.25) node[above] {$y$};
+        \draw[draw=mmsMain,line width=.85pt]
+          (-1.5,1.02) .. controls (-1.24,.97) and (-1.24,.82) .. (-.8,.65)
+          .. controls (-.36,.48) and (-.22,.18) .. (0,.18)
+          .. controls (.22,.18) and (.36,.48) .. (.8,.65)
+          .. controls (1.24,.82) and (1.24,.97) .. (1.5,1.02);
+        \draw[mms/guide] (.8,0)--(.8,.65)--(-.8,.65)--(-.8,0);
+        \fill[mmsMain] (.8,.65) circle[radius=1.2pt];
+        \fill[mmsMain] (-.8,.65) circle[radius=1.2pt];
+        \node[above right] at (.8,.65) {$P$};
+        \node[above left] at (-.8,.65) {$Q$};
+        \node[below] at (.8,0) {$a$};
+        \node[below] at (-.8,0) {$-a$};
+        \node at (.95,-.85) {$y=f\left(x\right)$};
+      \end{tikzpicture}%
+    }{关于 $y$ 轴对称（局部图像）}%%
+  \end{figurerow}
+}
+
+\NewDocumentCommand{\EVVectorOperationFigures}{}{%
+  \begin{figurerow}{3}
+  %
+    \rowfigure[fig:foundation:vector-addition]{%
+      \begin{tikzpicture}[x=1.05cm,y=1.05cm]
+        \path[use as bounding box] (-.65,-.55) rectangle (3.05,2.15);
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (1.5,.4);
+        \coordinate (B) at (2.1,1.5);
+        \draw[mms/axis,draw=mmsMain] (O)--(A)
+          node[midway,below] {$\overrightarrow{a}$};
+        \draw[mms/axis,draw=mmsAccent] (A)--(B)
+          node[midway,right] {$\overrightarrow{b}$};
+        \draw[mms/axis,draw=mmsMain] (O)--(B)
+          node[pos=.56,above left] {$\overrightarrow{a}+\overrightarrow{b}$};
+        \node[below left] at (O) {$O$};
+        \node[below right] at (A) {$A$};
+        \node[above right] at (B) {$B$};
+      \end{tikzpicture}%
+    }{向量加法}%%
+  %
+    \rowfigure[fig:foundation:vector-subtraction]{%
+      \begin{tikzpicture}[x=1.05cm,y=1.05cm]
+        \path[use as bounding box] (-.65,-.55) rectangle (3.05,2.15);
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (1.55,.3);
+        \coordinate (B) at (.65,1.45);
+        \draw[mms/axis,draw=mmsMain] (O)--(A)
+          node[midway,below] {$\overrightarrow{a}$};
+        \draw[mms/axis,draw=mmsAccent] (A)--(B)
+          node[midway,sloped,above] {$-\overrightarrow{b}$};
+        \draw[mms/axis,draw=mmsMain] (O)--(B)
+          node[midway,left] {$\overrightarrow{a}-\overrightarrow{b}$};
+        \node[below left] at (O) {$O$};
+        \node[below right] at (A) {$A$};
+        \node[above left] at (B) {$B$};
+      \end{tikzpicture}%
+    }{向量减法}%%
+  %
+    \rowfigure[fig:foundation:vector-scaling]{%
+      \begin{tikzpicture}[x=1.05cm,y=1.05cm]
+        \path[use as bounding box] (-.65,-1.25) rectangle (3.05,1.45);
+        \draw[mms/guide] (0,-.82)--(0,.86);
+        \draw[mms/guide] (1,-.82)--(1,.86);
+        \draw[mms/axis,draw=mmsMain] (0,.65)--(1,.65)
+          node[midway,above] {$\overrightarrow{a}$};
+        \draw[mms/axis,draw=mmsMain] (0,0)--(2,0)
+          node[midway,above] {$2\overrightarrow{a}$};
+        \draw[mms/axis,draw=mmsAccent] (1,-.65)--(0,-.65)
+          node[midway,below] {$-\overrightarrow{a}$};
+      \end{tikzpicture}%
+    }{向量数乘}%%
+  \end{figurerow}
+}
+

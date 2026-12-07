@@ -1,0 +1,407 @@
+% !FRR editorial-standard: 2026-07
+% ExerciseVIII 第十一套（第十课之后，劳动节假期完成，5月3日或4日交，限时75分钟）：专题为第7题基本不等式的应用、第11题以角为自变量的最值、第19题函数模型中的含参最优化（导数）；间隔复习第15题（第五课 简单几何体）．
+% 题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{11}
+
+\section{填空题}
+\sectionnote{本大题共有11题，满分49分，第1—6题每题4分，第7—11题每题5分．}
+
+% 题源ID：EVIII-S11-T01；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/16-2025普陀一模.pdf（第1页，答案第6页）；题号：T1；范围：补集记号由 \overline A 改为规范 5.6 的 \complement_U A，其余不变．教学功能：由全集与集合确定补集．
+\begin{exercise}[2025普陀一模·T1]
+设全集 $U=\left\{-1,0,1,2,4\right\}$，若集合 $A=\left\{-1,2,4\right\}$，则 $\complement_UA=$\blank[4em]{$\left\{0,1\right\}$}．
+\end{exercise}
+\begin{solution}
+$U$ 中不属于 $A$ 的元素为 $0$、$1$，所以 $\complement_UA=\left\{0,1\right\}$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/143-2023普陀一模.pdf（第1页，答案第5页）；题号：T3；范围：仅统一符号与排版．教学功能：先求定义域，再由幂函数的大小关系解不等式．
+\begin{exercise}[2023普陀一模·T3]
+设 $y=x^{\frac12}-x^3$，则满足 $y<0$ 的 $x$ 的取值范围为\blank[5em]{$\left(1,+\infty\right)$}．
+\end{exercise}
+\begin{solution}
+函数的定义域为 $\left[0,+\infty\right)$．$x=0$ 时 $y=0$，不满足 $y<0$．$x>0$ 时，$y<0\Leftrightarrow x^{\frac12}<x^3\Leftrightarrow x^{\frac52}>1\Leftrightarrow x>1$．所以 $x$ 的取值范围为 $\left(1,+\infty\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T03；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/13-2023浦东二模.pdf（第1页，答案第5页）；题号：T8；范围：仅统一符号与排版．教学功能：由正弦定理把边的关系化为角的关系，再用二倍角公式求值．
+\begin{exercise}[2023浦东二模·T8]
+在 $\triangle ABC$ 中，角 $A$、$B$、$C$ 的对边分别记为 $a$、$b$、$c$，若 $5a\cos A=b\cos C+c\cos B$，则 $\sin2A=$\blank[4em]{$\dfrac{4\sqrt6}{25}$}．
+\end{exercise}
+\begin{approach}
+右边是边与角余弦的乘积之和，用正弦定理化为 $\sin\left(B+C\right)$，再化回边 $a$（秋季第七课\enspace 正弦定理、余弦定理与边角互化）．
+\end{approach}
+\begin{solution}
+设 $\triangle ABC$ 的外接圆半径为 $R$．由正弦定理，$b\cos C+c\cos B=2R\left(\sin B\cos C+\cos B\sin C\right)=2R\sin\left(B+C\right)=2R\sin A=a$，所以 $5a\cos A=a$，$\cos A=\dfrac15$．$A$ 为三角形的内角，$\sin A=\sqrt{1-\cos^2A}=\dfrac{2\sqrt6}5$，$\sin2A=2\sin A\cos A=\dfrac{4\sqrt6}{25}$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T04；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/02-2025浦东二模.pdf（第1页，答案第5页）；题号：T5；范围：仅统一符号与排版．教学功能：实系数一元二次方程的虚根成对共轭，两根之积等于模的平方．
+\begin{exercise}[2025浦东二模·T5]
+若关于 $x$ 的方程 $x^2-x+m=0$ 的一个虚根的模为 $2$，则实数 $m$ 的值为\blank[3em]{$4$}．
+\end{exercise}
+\begin{approach}
+实系数一元二次方程的两个虚根互为共轭，由 $z\overline z=\left\lvert z\right\rvert^2$，模的条件化为韦达定理中的两根之积（秋季第七课\enspace 复数的概念与代数运算）．
+\end{approach}
+\begin{solution}
+实系数方程有虚根时，两根 $z$、$\overline z$ 互为共轭复数．由韦达定理，$m=z\overline z=\left\lvert z\right\rvert^2=4$．此时判别式 $1-4m=-15<0$，方程确有虚根，所以 $m=4$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T05；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/14-2023ÇàĈÖĥŝÄ£.pdf（青浦区2023届高三二模，第1页，答案第5页）；题号：T8（本卷作第5题）；范围：仅统一符号与排版．教学功能：由奇函数与对称关系推出周期，再按周期分组求和．
+\begin{exercise}[2023青浦二模·T8]
+已知函数 $y=f\left(x\right)$ 是定义在 $\R$ 上的奇函数，且满足 $f\left(2+x\right)=-f\left(2-x\right)$，$f\left(1\right)=1$，则 $f\left(1\right)+f\left(2\right)+\cdots+f\left(2023\right)=$\blank[3em]{$0$}．
+\end{exercise}
+\begin{approach}
+由奇函数与关于点 $\left(2,0\right)$ 的对称推出周期 $4$，和式按周期分组（秋季第四课\enspace 周期的性质与由函数关系推出周期）．
+\end{approach}
+\begin{solution}
+$f$ 为奇函数，$f\left(2+x\right)=-f\left(2-x\right)=f\left(x-2\right)$，以 $x+2$ 代 $x$，得 $f\left(x+4\right)=f\left(x\right)$，$4$ 是 $f\left(x\right)$ 的周期．在 $f\left(2+x\right)=-f\left(2-x\right)$ 中令 $x=0$，得 $f\left(2\right)=0$；$f\left(3\right)=f\left(-1\right)=-f\left(1\right)=-1$，$f\left(4\right)=f\left(0\right)=0$．所以 $f\left(1\right)+f\left(2\right)+f\left(3\right)+f\left(4\right)=0$．$2023=4\times505+3$，所求和为 $505\times0+f\left(1\right)+f\left(2\right)+f\left(3\right)=0$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T06；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/16-2025普陀一模.pdf（第1页，答案第6页）；题号：T4；范围：仅统一符号与排版．教学功能：提出公因式化为标准二项式，再由通项确定系数．
+\begin{exercise}[2025普陀一模·T4]
+若 $\left(x+x^2\right)^5=a_0x^5+a_1x^6+a_2x^7+a_3x^8+a_4x^9+a_5x^{10}$，则 $a_3$ 的值为\blank[3em]{$10$}．
+\end{exercise}
+\begin{solution}
+$\left(x+x^2\right)^5=x^5\left(1+x\right)^5=\sum\limits_{k=0}^5\mathrm C_5^kx^{5+k}$，所以 $a_k=\mathrm C_5^k$，$a_3=\mathrm C_5^3=10$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T07；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/07-2024普陀二模.pdf（第1页，答案第5页）；题号：T5；范围：原卷 PDF 中条件的关系符号缺字，按同卷第16题同一缺字（“n≥2”）与原卷答案 2 复原为“a−2b≥0”；其余不变．教学功能：基本不等式求最值，取等条件与约束条件同时成立．
+\begin{exercise}[2024普陀二模·T5]
+若实数 $a$、$b$ 满足 $a-2b\geq0$，则 $2^a+\dfrac1{4^b}$ 的最小值为\blank[3em]{$2$}．
+\end{exercise}
+\begin{approach}
+两项之积 $2^{a-2b}$ 不是常数，先用基本不等式得到含 $a-2b$ 的下界，再用约束条件放缩；两步的取等条件须同时成立（秋季第二课\enspace 基本不等式求最值）．
+\end{approach}
+\begin{solution}
+$2^a>0$，$\dfrac1{4^b}=2^{-2b}>0$，由基本不等式，$2^a+2^{-2b}\geq2\sqrt{2^a\cdot2^{-2b}}=2\sqrt{2^{a-2b}}$．又 $a-2b\geq0$，$2^{a-2b}\geq1$，所以 $2^a+\dfrac1{4^b}\geq2$．
+
+两处等号同时成立当且仅当 $2^a=2^{-2b}$ 且 $a-2b=0$，即 $a=b=0$．所以最小值为 $2$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/143-2023普陀一模.pdf（第1页，答案第5页）；题号：T10；范围：仅统一标点与排版．教学功能：由中位数与平均数确定数据，再求标准差．
+\begin{exercise}[2023普陀一模·T10]
+某地“小康果”大丰收，现抽取 $5$ 个样本，其质量分别为 $125$、$a$、$121$、$b$、$127$（单位：克）．若该样本的中位数和平均数均为 $124$，则此样本的标准差为\blank[3em]{$2$}（用数字作答）．
+\end{exercise}
+\begin{solution}
+由平均数为 $124$，得 $125+a+121+b+127=620$，$a+b=247$．$121$、$125$、$127$ 都不等于 $124$，所以中位数 $124$ 是 $a$、$b$ 之一，另一个为 $123$．五个数据为 $121$，$123$，$124$，$125$，$127$，中位数确为 $124$．方差为 $\dfrac{9+1+0+1+9}5=4$，标准差为 $2$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/149-2023浦东一模.pdf（第1页，答案第5页）；题号：T11（本卷作第9题）；范围：仅统一符号与排版．教学功能：由偶函数确定参数，再由导数的符号求单调区间（第二阶段选填的导数题）．
+\begin{exercise}[2023浦东一模·T11]
+已知定义在 $\left(-\pi,\pi\right)$ 上的函数 $f\left(x\right)=x\cos\left(x+\varphi\right)-\cos x$（$0<\varphi<\pi$）为偶函数，则 $f\left(x\right)$ 的严格递减区间为\blank[10em]{$\left(-\pi,-\dfrac{\pi}2\right)$ 和 $\left(0,\dfrac{\pi}2\right)$}．
+\end{exercise}
+\begin{approach}
+偶函数的条件对定义域内每个 $x$ 成立，化为恒等式确定参数；单调区间由导数的符号确定，按 $x$ 与 $\cos x$ 的符号分段（秋季第十七课\enspace 单调性）．
+\end{approach}
+\begin{solution}
+$f\left(-x\right)=f\left(x\right)$ 对 $x\in\left(-\pi,\pi\right)$ 恒成立，即 $-x\cos\left(\varphi-x\right)=x\cos\left(x+\varphi\right)$，整理得
+$$
+x\left[\cos\left(x+\varphi\right)+\cos\left(x-\varphi\right)\right]=2x\cos x\cos\varphi=0
+$$
+恒成立，所以 $\cos\varphi=0$．由 $0<\varphi<\pi$，得 $\varphi=\dfrac{\pi}2$，$f\left(x\right)=-x\sin x-\cos x$．
+
+$f'\left(x\right)=-\sin x-x\cos x+\sin x=-x\cos x$．$f'\left(x\right)<0\Leftrightarrow x\cos x>0$：当 $0<x<\dfrac{\pi}2$ 时 $x>0$，$\cos x>0$；当 $-\pi<x<-\dfrac{\pi}2$ 时 $x<0$，$\cos x<0$；其余各段 $x\cos x\leq0$．所以严格递减区间为 $\left(-\pi,-\dfrac{\pi}2\right)$ 和 $\left(0,\dfrac{\pi}2\right)$（区间端点 $-\dfrac{\pi}2$、$0$、$\dfrac{\pi}2$ 也可以写入）．
+\end{solution}
+
+% 题源ID：EVIII-S11-T10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/13-2023浦东二模.pdf（第1页，答案第5页）；题号：T11（本卷作第10题）；范围：仅统一符号与排版．教学功能：建立坐标系，把数量积化为一个变量的二次函数．
+\begin{exercise}[2023浦东二模·T11]
+已知边长为 $2$ 的菱形 $ABCD$ 中，$\angle A=120^\circ$，$P$、$Q$ 是菱形内切圆上的两个动点，且 $PQ\perp BD$，则 $\overrightarrow{AP}\cdot\overrightarrow{CQ}$ 的最大值是\blank[3em]{$\dfrac14$}．
+\end{exercise}
+\begin{approach}
+图形有对称轴，以中心为原点建系，两个动点用一个参数表示，数量积化为二次函数求最值（秋季第七课\enspace 平面向量的线性表示与数量积）．
+\end{approach}
+\begin{solution}
+$\angle ABC=60^\circ$，$\triangle ABC$ 是正三角形，$AC=2$，$BD=2\sqrt3$．以菱形的中心 $O$ 为原点，$AC$ 所在直线为 $x$ 轴建立直角坐标系，则 $A\left(-1,0\right)$，$C\left(1,0\right)$，$BD$ 在 $y$ 轴上．内切圆的半径等于 $O$ 到 $AB$ 的距离 $\dfrac{OA\cdot OB}{AB}=\dfrac{\sqrt3}2$．
+
+$PQ\perp BD$，$PQ$ 平行于 $x$ 轴，$P$、$Q$ 关于 $y$ 轴对称．设 $P\left(p,v\right)$，$Q\left(-p,v\right)$，$p^2+v^2=\dfrac34$，则
+$$
+\overrightarrow{AP}\cdot\overrightarrow{CQ}=\left(p+1\right)\left(-p-1\right)+v^2=-\left(p+1\right)^2+\dfrac34-p^2=-2\left(p+\dfrac12\right)^2+\dfrac14 .
+$$
+当 $p=-\dfrac12$，$v=\pm\dfrac{\sqrt2}2$ 时取得最大值 $\dfrac14$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T11；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/14-2025浦东一模.pdf（第1页，答案第5页）；题号：T10（本卷作第11题）；范围：原图按原卷重绘；“如图”改为“（如图）”，“圆弧 P 处”写作“圆弧 DE 上的点 P 处”，补写“点 E 在边 AB 上”（原卷图示）；答案写精确值 4−2√2（原卷答案为近似值 1.172）．教学功能：以角为自变量表示两段长度，化为正弦型函数求最值．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意矩形公园、圆弧形湖岸与两条步行道．
+\begin{exercise}[2025浦东一模·T10][0pt][{%
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (O) at (0,0); \coordinate (A) at (0,1); \coordinate (B) at (2,1); \coordinate (C) at (2,2);
+  \coordinate (D) at (0,2); \coordinate (E) at (1.73205,1); \coordinate (P) at (1.28558,1.53209);
+  \coordinate (M) at (1.28558,2); \coordinate (N) at (2,1.53209);
+  \draw[mmsMuted,line width=.45pt] (A)--(O);
+  \draw[mmsInk,line width=.6pt] (A)--(B)--(C)--(D)--cycle;
+  \draw[mmsInk,line width=.6pt] plot[domain=30:90,samples=40] ({2*cos(\x)},{2*sin(\x)});
+  \draw[mmsInk,line width=.5pt] (M)--(P)--(N);
+  \foreach \p/\q in {O/left,A/left,B/right,C/right,D/left,E/below,P/below left,M/above,N/right}{
+    \fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+\end{tikzpicture}}]
+  某地要建造一个市民休闲公园长方形 $ABCD$（如图），边 $AB=2\,\mathrm{km}$，边 $AD=1\,\mathrm{km}$，其中区域 $ADE$ 开挖成一个人工湖，其他区域为绿化风景区．经测算，人工湖在公园内的边界是一段圆弧，点 $E$ 在边 $AB$ 上，且 $A$、$D$ 位于圆心 $O$ 的正北方向，$E$ 位于圆心 $O$ 的北偏东 $60^\circ$ 方向．拟定在圆弧 $DE$ 上的点 $P$ 处修建一座渔人码头，供游客湖中泛舟，并在公园的边 $DC$、$CB$ 上开设两个门 $M$、$N$，修建步行道 $PM$、$PN$ 通往渔人码头，且 $PM\perp CD$，$PN\perp CB$，则步行道 $PM$、$PN$ 长度之和的最小值是\blank[5em]{$4-2\sqrt2$}$\mathrm{km}$．
+\end{exercise}
+\begin{approach}
+以 $\angle DOP$ 为自变量表示两段步行道的长度，用辅助角公式化为正弦型函数，再由相位 $\theta+\dfrac{\pi}4$ 的范围求最值（秋季第六课\enspace 正弦型函数的图像与性质）．
+\end{approach}
+\begin{solution}
+设圆弧的半径为 $R$，$OA=t$．$OD=t+1=R$，$E$ 在 $AB$ 上且 $\angle AOE=60^\circ$，$OA=R\cos60^\circ$，即 $t=\dfrac R2$，解得 $R=2$，$t=1$．
+
+以 $O$ 为原点、正东为 $x$ 轴正方向建立坐标系，则 $CD$ 在直线 $y=2$ 上，$CB$ 在直线 $x=2$ 上．设 $\angle DOP=\theta$，$0\leq\theta\leq\dfrac{\pi}3$，则 $P\left(2\sin\theta,2\cos\theta\right)$，$PM=2-2\cos\theta$，$PN=2-2\sin\theta$，
+$$
+PM+PN=4-2\left(\sin\theta+\cos\theta\right)=4-2\sqrt2\sin\left(\theta+\dfrac{\pi}4\right) .
+$$
+$\theta+\dfrac{\pi}4\in\left[\dfrac{\pi}4,\dfrac{7\pi}{12}\right]$，当 $\theta=\dfrac{\pi}4$ 时 $\sin\left(\theta+\dfrac{\pi}4\right)=1$，$PM+PN$ 取得最小值 $4-2\sqrt2\approx1.172$（km）．
+\end{solution}
+
+\section{选择题}
+\sectionnote{本大题共有3题，满分13分，第13、14题每题4分，第15题5分．}
+\setexercisenumber{13}
+
+% 题源ID：EVIII-S11-T13；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/12-2023普陀二模.pdf（第2页，答案第5页）；题号：T13；范围：仅统一符号与排版．教学功能：逐项判断推出关系，区分充分条件与必要条件．
+\begin{exercise}[2023普陀二模·T13]
+设 $a$、$b$ 为实数，则“$a>b>0$”的一个充分非必要条件是\choice{$\mathrm A$}
+\begin{choices}(4)
+  \task $\sqrt{a-1}>\sqrt{b-1}$
+  \task $a^2>b^2$
+  \task $\dfrac1b>\dfrac1a$
+  \task $a-b>b-a$
+\end{choices}
+\end{exercise}
+\begin{solution}
+A：$\sqrt{a-1}>\sqrt{b-1}$ 成立时 $b-1\geq0$ 且 $a-1>b-1$，所以 $a>b\geq1>0$，能推出 $a>b>0$；$a=\dfrac12$，$b=\dfrac14$ 满足 $a>b>0$，但 $\sqrt{a-1}$ 无意义，所以“$a>b>0$”推不出 $\sqrt{a-1}>\sqrt{b-1}$．A 是充分非必要条件．
+
+B：$a=-2$，$b=1$ 满足 $a^2>b^2$，不满足 $a>b>0$．C：$a=-1$，$b=1$ 满足 $\dfrac1b>\dfrac1a$，不满足 $a>b$．D：$a-b>b-a\Leftrightarrow a>b$，$a=0$，$b=-1$ 时不满足 $a>b>0$．B、C、D 都不充分．选 $\mathrm A$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T14；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/16-2024奉贤二模.pdf（第2页，答案第6页）；题号：T13（本卷作第14题）；范围：仅统一符号与排版．教学功能：回归方程的斜率、样本中心与预测值的含义．
+\begin{exercise}[2024奉贤二模·T13]
+设某大学的女生体重 $y$（单位：$\mathrm{kg}$）与身高 $x$（单位：$\mathrm{cm}$）具有线性相关关系，根据一组样本数据 $\left(x_i,y_i\right)$（$i=1,2,3,\cdots,n$），用最小二乘法建立的回归方程为 $y=0.85x-85.71$，则下列结论中不正确的是\choice{$\mathrm D$}
+\begin{choices}(1)
+  \task $y$ 与 $x$ 具有正的线性相关关系
+  \task 回归直线过样本点的中心 $\left(\overline x,\overline y\right)$
+  \task 若该大学某女生身高增加 $1\,\mathrm{cm}$，则其增加的体重约为 $0.85\,\mathrm{kg}$
+  \task 若该大学某女生身高为 $170\,\mathrm{cm}$，则可知道其体重一定为 $58.79\,\mathrm{kg}$
+\end{choices}
+\end{exercise}
+\begin{approach}
+回归方程给出的是估计值：斜率是平均变化量，预测值不是确定值（寒假第三课\enspace 一元线性回归模型）．
+\end{approach}
+\begin{solution}
+回归直线的斜率 $0.85>0$，$y$ 随 $x$ 的增大而增大，A 正确．最小二乘法得到的回归直线经过样本点的中心 $\left(\overline x,\overline y\right)$，B 正确．斜率表示 $x$ 每增加 $1$ 个单位时 $y$ 的平均增加量，C 正确．$x=170$ 时 $0.85\times170-85.71=58.79$，这是体重的估计值，个体的实际体重可以与之不同，D 不正确．选 $\mathrm D$．
+\end{solution}
+
+% 题源ID：EVIII-S11-T15；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/07-2024普陀二模.pdf（第2页，答案第5页）；题号：T14（本卷作第15题）；范围：设问由“求侧面积”（四个数值选项，原卷答案 C：2√2π）改为判断四个结论（外接球、母线长、侧面积、侧面展开图），已知条件不变．教学功能：由轴截面求圆锥的基本量，外接球问题化为轴截面三角形的外接圆（第五课 简单几何体的间隔复习）．
+\begin{exercise}[2024普陀二模·T14]
+若一个圆锥的体积为 $\dfrac{2\sqrt2\pi}3$，用通过该圆锥的轴的平面截此圆锥，得到的截面三角形的顶角为直角，则下列结论中正确的是\choice{$\mathrm A$}
+\begin{choices}(2)
+  \task 该圆锥外接球的表面积为 $8\pi$
+  \task 该圆锥的母线长为 $\sqrt2$
+  \task 该圆锥的侧面积为 $2\pi$
+  \task 该圆锥的侧面展开图是半圆
+\end{choices}
+\end{exercise}
+\begin{approach}
+旋转体的外接球通过轴截面化为平面三角形的外接圆（寒假 MMS2 第七课\enspace 空间问题平面化）．
+\end{approach}
+\begin{solution}
+设底面半径为 $r$，高为 $h$，母线长为 $l$．轴截面是顶角为直角的等腰三角形，所以 $h=r$，$l=\sqrt2r$．由 $\dfrac13\pi r^2h=\dfrac{\pi r^3}3=\dfrac{2\sqrt2\pi}3$，得 $r=\sqrt2$，$h=\sqrt2$，$l=2$，B 错误．侧面积 $\pi rl=2\sqrt2\pi$，C 错误．侧面展开图是半径为 $2$、弧长为 $2\pi r=2\sqrt2\pi$ 的扇形，圆心角为 $\sqrt2\pi\neq\pi$，D 错误．
+
+外接球的球心在轴上，球的大圆是轴截面三角形的外接圆．该三角形的顶角为直角，外接圆以斜边（底面直径）为直径，所以球心为底面圆心，半径 $R=r=\sqrt2$，表面积 $4\pi R^2=8\pi$，A 正确．选 $\mathrm A$．
+\end{solution}
+
+\section{解答题}
+\sectionnote{本大题共有4题，满分60分，第17—19题每题14分，第20题18分；解答下列各题必须写出必要的步骤．}
+\setexercisenumber{17}
+
+% 题源ID：EVIII-S11-T17；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/06-2024静安二模.pdf（第3页，答案第5页）；题号：T18（本卷作第17题）；范围：按上海卷第 17 题的格式改为三问，分值由 5、10 分改为 4、4、6 分；第（1）问补问第三组的纵坐标，人数的设问不变；增加第（2）问“估计第 75 百分位数”；原第（2）问①（分层抽样人数）保留，②（“B 组中至少有 1 人被抽中”的概率）改为判断该事件与“C 组中有人被抽中”是否相互独立，合为第（3）问；直方图按原卷重绘（第三组的纵坐标 0.06 在原图中未标出，保留）；其余不变．教学功能：由频率之和求未知组并读出人数；用直方图估计百分位数；分层抽样后用 P(EF)=P(E)P(F) 判断两事件是否相互独立．
+% !FRR necessary-exercise-figure: 频率分布直方图给出本题的全部数据（第三组的高度须由频率之和求出），读图是解题任务．
+\begin{exercise}[2024静安二模·T18][0pt][{%
+\begin{tikzpicture}[x=1.55mm,y=3.1mm,font=\footnotesize,line cap=round]
+  \draw[mmsMuted,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(33,0) node[anchor=north east,yshift=-2.6mm] {身高/$\mathrm{cm}$};
+  \draw[mmsMuted,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(0,8.6) node[anchor=south] {$\dfrac{\text{频率}}{\text{组距}}$};
+  \foreach \y/\t in {7/0.07,4/0.04,2/0.02,1/0.01}{
+    \draw[mmsRule,line width=.4pt,dash pattern=on .6mm off .6mm] (0,\y)--(5,\y);
+    \node[anchor=east] at (-.3,\y) {$\t$};}
+  \draw[mmsRule,line width=.4pt,dash pattern=on .6mm off .6mm] (5,7)--(10,7) (5,4)--(20,4) (5,2)--(25,2);
+  \foreach \a/\h in {5/1,10/7,15/6,20/4,25/2}{
+    \draw[mmsInk,line width=.6pt] (\a,0) rectangle (\a+5,\h);}
+  \foreach \x/\t in {5/160,10/165,15/170,20/175,25/180,30/185}{
+    \node[anchor=north] at (\x,-.1) {$\t$};}
+  \node[anchor=north east] at (0,0) {$O$};
+\end{tikzpicture}}]
+\partmarks{4,4,6}
+某高中随机抽取 $100$ 名学生，测得他们的身高（单位：$\mathrm{cm}$），按照区间 $\left[160,165\right)$，$\left[165,170\right)$，$\left[170,175\right)$，$\left[175,180\right)$，$\left[180,185\right]$ 分组，得到样本身高的频率分布直方图（如图）．
+
+\begin{parts}
+\item 求直方图中区间 $\left[170,175\right)$ 对应的纵坐标，并求身高不低于 $170\,\mathrm{cm}$ 的学生人数；\answerspace{8}
+\item 估计这 $100$ 名学生身高的第 $75$ 百分位数；\answerspace{8}
+\item 将身高在 $\left[170,175\right)$、$\left[175,180\right)$、$\left[180,185\right]$ 区间内的学生依次记为 $A$、$B$、$C$ 三个组，用分层抽样的方法从这三个组中抽取 $6$ 人，再从这 $6$ 人中随机抽取 $2$ 人．记事件 $E$ 为“$B$ 组中至少有 $1$ 人被抽中”，事件 $F$ 为“$C$ 组中有人被抽中”，判断事件 $E$ 与 $F$ 是否相互独立，并说明理由．\answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（2）问由直方图中频率的累积确定百分位数所在的组，再在组内按线性比例计算（寒假第三课\enspace 百分位数与频率分布直方图）；第（3）问按定义比较 $P\left(EF\right)$ 与 $P\left(E\right)P\left(F\right)$ 判断独立性，“至少有 $1$ 人”用对立事件计算（寒假第二课\enspace 古典概型与事件的关系）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 设 $\left[170,175\right)$ 组的纵坐标为 $x$．各组频率之和为 $1$，$\left(0.01+0.07+x+0.04+0.02\right)\times5=1$，解得 $x=0.06$．\score{2}
+
+  身高不低于 $170\,\mathrm{cm}$ 的频率为 $\left(0.06+0.04+0.02\right)\times5=0.6$，人数为 $100\times0.6=60$．\score{2}
+  \item 各组的频率依次为 $0.05$，$0.35$，$0.30$，$0.20$，$0.10$．前三组的频率之和为 $0.70<0.75$，前四组为 $0.90\geq0.75$，所以第 $75$ 百分位数 $m$ 在 $\left[175,180\right)$ 内．\score{2}
+
+  由 $0.70+\left(m-175\right)\times0.04=0.75$，得 $m=176.25$，即第 $75$ 百分位数估计为 $176.25\,\mathrm{cm}$．\score{2}
+  \item $A$、$B$、$C$ 三组的人数分别为 $100\times0.30=30$，$100\times0.20=20$，$100\times0.10=10$，按 $3:2:1$ 的比例抽取 $6$ 人，三组分别抽取 $3$ 人、$2$ 人、$1$ 人．\score{2}
+
+  从 $6$ 人中随机抽取 $2$ 人，共有 $\mathrm C_6^2=15$ 种等可能的结果．$E$ 的对立事件是从 $A$、$C$ 两组的 $4$ 人中抽取 $2$ 人，有 $\mathrm C_4^2=6$ 种结果，$P\left(E\right)=1-\dfrac6{15}=\dfrac35$．\score{1}
+
+  $C$ 组只抽取了 $1$ 人，$F$ 有 $5$ 种结果，$P\left(F\right)=\dfrac5{15}=\dfrac13$．\score{1}
+
+  $EF$ 是 $C$ 组的人与 $B$ 组的 $1$ 人同时被抽中，有 $2$ 种结果，$P\left(EF\right)=\dfrac2{15}$．\score{1}
+
+  $P\left(E\right)P\left(F\right)=\dfrac35\times\dfrac13=\dfrac15\neq\dfrac2{15}=P\left(EF\right)$，所以事件 $E$ 与 $F$ 不相互独立．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S11-T18；类别：原创；精确路径：—；题号：—；范围：本套原创题之一．圆台的轴截面中上底直径与下底半径相等，构成平行四边形，由线线平行证线面平行；由面面垂直作出点到轴截面的距离，求三棱锥的体积．教学功能：圆台的轴截面与基本量；线面平行的判定；面面垂直的性质与体积．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；示意圆台、两底面的直径、母线与下底面圆周上的点 C．
+\begin{exercise}[][0pt][{%
+\begin{tikzpicture}[x=.98cm,y=.98cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (O) at (0,0); \coordinate (O1) at (0,1.73205);
+  \coordinate (A) at (-2,0); \coordinate (B) at (2,0); \coordinate (A1) at (-1,1.73205); \coordinate (B1) at (1,1.73205);
+  \coordinate (C) at (1,-.51962);
+  \draw[mmsInk,line width=.6pt] plot[domain=180:360,samples=72] ({2*cos(\x)},{.6*sin(\x)});
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] plot[domain=0:180,samples=72] ({2*cos(\x)},{.6*sin(\x)});
+  \draw[mmsInk,line width=.6pt] plot[domain=0:360,samples=90] ({cos(\x)},{1.73205+.3*sin(\x)});
+  \draw[mmsInk,line width=.6pt] (A)--(A1) (B)--(B1);
+  \draw[mmsInk,line width=.5pt] (A1)--(B1);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(B) (O)--(O1) (O)--(B1) (A)--(C)--(A1);
+  \foreach \p/\l/\q in {A/A/left,B/B/right,A1/A_1/above left,B1/B_1/above right,O1/O_1/above,C/C/below}{
+    \fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\l$};}
+  \fill[mmsInk] (O) circle[radius=.25mm]; \node[anchor=south east,inner sep=1pt] at (O) {$O$};
+\end{tikzpicture}}]
+\partmarks{6,8}
+已知圆台 $OO_1$ 的上、下底面圆心分别为 $O_1$、$O$，$AB$ 是下底面圆 $O$ 的直径，$A_1B_1$ 是上底面圆 $O_1$ 的直径，$AA_1$、$BB_1$ 是圆台的母线，点 $C$ 在下底面圆周上，且异于 $A$、$B$（如图）．圆台上、下底面的半径分别为 $1$、$2$，母线长为 $2$．
+
+\begin{parts}
+\item 求证：$OB_1\parallel$ 平面 $AA_1C$；\answerspace{12}
+\item 若 $BC=2$，求三棱锥 $C-AA_1B_1$ 的体积．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问在轴截面中由“一组对边平行且相等”得到平行四边形，由线线平行证线面平行（秋季第十课\enspace 线面平行的判定与性质）；第（2）问轴截面垂直于底面，在底面内作交线的垂线得到点到平面的距离（秋季第十课\enspace 面面垂直的判定与性质）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item $AA_1$、$BB_1$ 是母线，$A$、$B$、$B_1$、$A_1$ 都在圆台的轴截面内，轴截面为等腰梯形 $ABB_1A_1$，$A_1B_1\parallel AB$．$O$ 是 $AB$ 的中点，$AO=2$；又 $A_1B_1=2$，所以 $A_1B_1\parallel AO$ 且 $A_1B_1=AO$，四边形 $AOB_1A_1$ 是平行四边形．\score{3}
+
+  所以 $OB_1\parallel AA_1$．\score{1}
+
+  平面 $AA_1C$ 与下底面的交线为直线 $AC$，$C$ 异于 $B$，所以 $O\notin AC$，$O\notin$ 平面 $AA_1C$，$OB_1\not\subset$ 平面 $AA_1C$；又 $AA_1\subset$ 平面 $AA_1C$，所以 $OB_1\parallel$ 平面 $AA_1C$．\score{2}
+  \item 在轴截面 $ABB_1A_1$ 中，过 $A_1$ 作 $AB$ 的垂线，垂足到 $A$ 的距离为 $2-1=1$，所以圆台的高 $h=\sqrt{2^2-1^2}=\sqrt3$．\score{2}
+
+  在下底面内作 $CH\perp AB$，垂足为 $H$（如下图）．$OO_1\perp$ 下底面，$OO_1\subset$ 平面 $ABB_1A_1$，所以平面 $ABB_1A_1\perp$ 下底面，交线为 $AB$；又 $CH\subset$ 下底面，$CH\perp AB$，所以 $CH\perp$ 平面 $ABB_1A_1$．\score{2}
+
+  $AB$ 是直径，$\angle ACB=90^\circ$，$AC=\sqrt{AB^2-BC^2}=2\sqrt3$，$CH=\dfrac{AC\cdot BC}{AB}=\sqrt3$．\score{2}
+
+  $A_1B_1$ 在上底面内，$A$ 到直线 $A_1B_1$ 的距离等于圆台的高 $\sqrt3$，$S_{\triangle AA_1B_1}=\dfrac12\times2\times\sqrt3=\sqrt3$．所以 $V_{C-AA_1B_1}=\dfrac13S_{\triangle AA_1B_1}\cdot CH=\dfrac13\times\sqrt3\times\sqrt3=1$．\score{2}
+\end{parts}
+\centerfigure{%
+  \begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\footnotesize,line cap=round,line join=round]
+    \coordinate (O) at (0,0); \coordinate (O1) at (0,1.73205);
+    \coordinate (A) at (-2,0); \coordinate (B) at (2,0); \coordinate (A1) at (-1,1.73205); \coordinate (B1) at (1,1.73205);
+    \coordinate (C) at (1,-.51962); \coordinate (H) at (1,0);
+    \draw[mmsInk,line width=.6pt] plot[domain=180:360,samples=72] ({2*cos(\x)},{.6*sin(\x)});
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] plot[domain=0:180,samples=72] ({2*cos(\x)},{.6*sin(\x)});
+    \draw[mmsInk,line width=.6pt] plot[domain=0:360,samples=90] ({cos(\x)},{1.73205+.3*sin(\x)});
+    \draw[mmsInk,line width=.6pt] (A)--(A1) (B)--(B1);
+    \draw[mmsInk,line width=.5pt] (A1)--(B1);
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(B) (O)--(O1) (O)--(B1) (A)--(C)--(A1) (C)--(B) (C)--(B1);
+    \draw[mmsAccent,line width=.6pt] (C)--(H);
+    \foreach \p/\l/\q in {A/A/left,B/B/right,A1/A_1/above left,B1/B_1/above right,O1/O_1/above,C/C/below}{
+      \fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\l$};}
+    \fill[mmsInk] (O) circle[radius=.25mm]; \node[anchor=south east,inner sep=1pt] at (O) {$O$};
+    \fill[mmsInk] (H) circle[radius=.25mm]; \node[anchor=south west,inner sep=1pt] at (H) {$H$};
+  \end{tikzpicture}}{辅助线}
+\end{solution}
+
+% 题源ID：EVIII-S11-T19；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/153-2023黄浦一模.pdf（第3页，答案第7页）；题号：T19；范围：题干补写“点 E、F 在矩形内部（E、F 可以重合）”，第（1）问的定义域因此为 3<x≤5（原卷答案为 3<x<5）；原第（2）问“求步道的最短总长度（精确到 0.01 百米）”改为“AB=a 百米时求最短总长度”（含参数的最优化，a=8 时即原答案 8+6√3≈18.39）；原图按原卷重绘．教学功能：选取自变量并写出实际定义域；用导数求最值，按极值点是否在定义域内对参数分类．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意矩形展区与五段步道．
+\begin{exercise}[2023黄浦一模·T19][0pt][{%
+\begin{tikzpicture}[x=.46cm,y=.46cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (C) at (8,6); \coordinate (D) at (0,6);
+  \coordinate (E) at (1.7,3); \coordinate (F) at (6.3,3);
+  \draw[mmsMuted,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(B)--(C)--(D)--cycle;
+  \draw[mmsInk,line width=.7pt] (A)--(E)--(D) (E)--(F) (B)--(F)--(C);
+  \node[left,inner sep=2pt] at (0,3) {$6$};
+  \node[below,inner sep=2pt] at (4,0) {$8$};
+  \foreach \p/\q in {A/below left,B/below right,C/above right,D/above left,E/below right,F/below left}{
+    \fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+\end{tikzpicture}}]
+\partmarks{6,8}
+某展览会有四个展馆，分别位于矩形 $ABCD$ 的四个顶点 $A$、$B$、$C$、$D$ 处，现要修建如图中实线所示的步道（宽度忽略不计，长度可变）将这四个展馆连在一起，其中 $AD=6$ 百米，$AE=DE=BF=CF$，点 $E$、$F$ 在矩形内部（$E$、$F$ 可以重合）．
+
+\begin{parts}
+\item 若 $AB=8$ 百米，试从各段步道的长度与图中各角的弧度数中选择某一变量作为自变量 $x$，求步道的总长 $y$（单位：百米）关于 $x$ 的函数关系式，并写出函数的定义域；\answerspace{12}
+\item 若 $AB=a$ 百米（$a>0$），求步道总长的最小值．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+应用题先选定自变量并由实际意义写出定义域（寒假 MMS2 第八课\enspace 函数模型与最优化）；导数的零点 $t=\sqrt3$ 与参数无关，按它是否落在定义域 $\left(0,\dfrac a2\right]$ 内分类，区间端点也要比较（秋季第十七课\enspace 极值与最值；秋季第十六课\enspace 分类讨论与必要性探路）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 设 $AD$、$BC$ 的中点分别为 $M$、$N$．由 $AE=DE$，$E$ 在 $AD$ 的垂直平分线 $MN$ 上；由 $BF=CF$，$F$ 在 $BC$ 的垂直平分线上，即在 $MN$ 上．$MN\perp AD$，设 $AE=x$ 百米，在直角三角形 $AME$ 中，$AM=3$，$ME=\sqrt{x^2-9}$；在直角三角形 $BNF$ 中，$BN=3$，$BF=x$，$FN=\sqrt{x^2-9}$．\score{2}
+
+  $EF=MN-ME-FN=8-2\sqrt{x^2-9}$．\score{2}
+
+  $y=4x+8-2\sqrt{x^2-9}$．由 $E$ 在矩形内部，$ME>0$；由 $E$、$F$ 可以重合，$EF\geq0$，即 $0<\sqrt{x^2-9}\leq4$，所以定义域为 $\left(3,5\right]$．\score{2}
+
+  （若设 $\angle MAE=x$，则 $AE=\dfrac3{\cos x}$，$ME=3\tan x$，$y=\dfrac{12}{\cos x}+8-6\tan x$，定义域为 $\left(0,\arctan\dfrac43\right]$，同样给分．）
+  \item 设 $ME=t$ 百米，则 $AE=\sqrt{t^2+9}$，$EF=a-2t\geq0$，步道总长 $f\left(t\right)=4\sqrt{t^2+9}+a-2t$，$0<t\leq\dfrac a2$．\score{2}
+
+  $f'\left(t\right)=\dfrac{4t}{\sqrt{t^2+9}}-2=\dfrac{2\left(2t-\sqrt{t^2+9}\right)}{\sqrt{t^2+9}}$．$t>0$ 时，$2t-\sqrt{t^2+9}$ 与 $4t^2-\left(t^2+9\right)=3\left(t^2-3\right)$ 同号，所以 $0<t<\sqrt3$ 时 $f'\left(t\right)<0$，$t>\sqrt3$ 时 $f'\left(t\right)>0$．\score{2}
+
+  当 $\dfrac a2>\sqrt3$，即 $a>2\sqrt3$ 时，$f\left(t\right)$ 在 $\left(0,\sqrt3\right]$ 上严格减，在 $\left[\sqrt3,\dfrac a2\right]$ 上严格增，最小值为 $f\left(\sqrt3\right)=8\sqrt3+a-2\sqrt3=a+6\sqrt3$．\score{2}
+
+  当 $0<a\leq2\sqrt3$ 时，$f\left(t\right)$ 在 $\left(0,\dfrac a2\right]$ 上严格减，最小值为 $f\left(\dfrac a2\right)=4\sqrt{\dfrac{a^2}4+9}=2\sqrt{a^2+36}$，此时 $E$、$F$ 重合，步道为矩形的两条对角线．
+
+  所以，$a>2\sqrt3$ 时步道总长的最小值为 $\left(a+6\sqrt3\right)$ 百米；$0<a\leq2\sqrt3$ 时最小值为 $2\sqrt{a^2+36}$ 百米．\score{2}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S11-T20；类别：原创；精确路径：—；题号：—；范围：本套原创题之一．双曲线 x²−y²/2=1；第（2）问点差法后检验判别式（被 N(1,1) 平分的弦不存在）；第（3）问由“交于左、右两支”得 k²<2，由垂直平分线过定点得 m=2−k²，求截距范围．教学功能：待定系数求方程；中点弦与存在性检验；直线与双曲线两支的交点给出的参数范围．
+\begin{exercise}
+\partmarks{4,6,8}
+已知双曲线 $\Gamma:\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的离心率为 $\sqrt3$，且经过点 $P\left(\sqrt2,\sqrt2\right)$．
+
+\begin{parts}
+\item 求双曲线 $\Gamma$ 的方程；\answerspace{8}
+\item 判断是否存在直线 $l$，使 $l$ 与 $\Gamma$ 交于 $A$、$B$ 两点，且点 $N\left(1,1\right)$ 是线段 $AB$ 的中点．若存在，求出直线 $l$ 的方程；若不存在，说明理由；\answerspace{12}
+\item 设斜率不为 $0$ 的直线 $l$ 与 $\Gamma$ 的左、右两支分别交于 $A$、$B$ 两点，且线段 $AB$ 的垂直平分线经过点 $Q\left(0,3\right)$，求直线 $l$ 在 $y$ 轴上的截距的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（2）问用点差法求中点弦的斜率后，必须代回检验直线与曲线有公共点（秋季第九课\enspace 中点弦与点差法）；第（3）问“交于左、右两支”等价于两根异号，参数范围由此得到；中点用韦达定理表示，设而不求（秋季第九课\enspace 公共点的个数；秋季第十三课\enspace 对称结构与非对称结构）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 由 $e=\dfrac ca=\sqrt3$，得 $c^2=3a^2$，$b^2=c^2-a^2=2a^2$．\score{2}
+
+  点 $P$ 在 $\Gamma$ 上，$\dfrac2{a^2}-\dfrac2{2a^2}=1$，解得 $a^2=1$，$b^2=2$，$\Gamma$ 的方程为 $x^2-\dfrac{y^2}2=1$．\score{2}
+  \item 假设存在．设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$，则 $x_1+x_2=2$，$y_1+y_2=2$．若 $x_1=x_2$，则 $A$、$B$ 关于 $x$ 轴对称，中点在 $x$ 轴上，与 $N\left(1,1\right)$ 矛盾，所以 $x_1\neq x_2$．\score{1}
+
+  由 $2x_1^2-y_1^2=2$，$2x_2^2-y_2^2=2$，两式相减得 $2\left(x_1+x_2\right)\left(x_1-x_2\right)=\left(y_1+y_2\right)\left(y_1-y_2\right)$，所以 $l$ 的斜率 $k=\dfrac{y_1-y_2}{x_1-x_2}=\dfrac{2\left(x_1+x_2\right)}{y_1+y_2}=2$．\score{2}
+
+  $l$ 的方程为 $y-1=2\left(x-1\right)$，即 $y=2x-1$．\score{1}
+
+  代入 $2x^2-y^2=2$，得 $2x^2-4x+3=0$，判别式 $16-24=-8<0$，直线 $y=2x-1$ 与 $\Gamma$ 没有公共点．\score{1}
+
+  所以不存在满足条件的直线 $l$．\score{1}
+  \item 设 $l:y=kx+m$（$k\neq0$），$A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$．\score{1}
+
+  代入 $2x^2-y^2=2$，得 $\left(2-k^2\right)x^2-2kmx-m^2-2=0$．\score{1}
+
+  $A$、$B$ 分别在左、右两支上，当且仅当 $2-k^2\neq0$ 且 $x_1x_2=\dfrac{-\left(m^2+2\right)}{2-k^2}<0$，即 $k^2<2$；此时判别式 $4k^2m^2+4\left(2-k^2\right)\left(m^2+2\right)>0$ 成立．\score{2}
+
+  线段 $AB$ 的中点 $M\left(x_0,y_0\right)$ 满足 $x_0=\dfrac{x_1+x_2}2=\dfrac{km}{2-k^2}$，$y_0=kx_0+m=\dfrac{2m}{2-k^2}$．\score{1}
+
+  $AB$ 的垂直平分线经过 $Q\left(0,3\right)$，即 $\overrightarrow{QM}$ 与 $l$ 的方向向量 $\left(1,k\right)$ 垂直：$x_0+k\left(y_0-3\right)=0$，即 $\dfrac{km}{2-k^2}+\dfrac{2km}{2-k^2}-3k=0$．由 $k\neq0$，得 $m=2-k^2$．\score{2}
+
+  由 $0<k^2<2$，得 $0<m<2$；反之，对每个 $m\in\left(0,2\right)$，$k=\pm\sqrt{2-m}$ 满足全部条件．所以截距的取值范围是 $\left(0,2\right)$．\score{1}
+\end{parts}
+\end{solution}
+
+\answertable

@@ -1,0 +1,289 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业 05：统计图表与数字特征（对应 2027Winter 第三课前两个板块）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{05}
+\label{m2:ex:05}
+
+对应寒假讲义第三课的前两个板块：百分位数与频率分布直方图，平均数、方差与分层抽样．选填部分训练方差的计算公式与统计量对数据变化的反应；解答题训练由直方图估计百分位数、分层样本的平均数与方差、由茎叶图求百分位数并判断平均数的变化，以及分组数据的方差比较．
+
+% 题源ID：EVII-M2-05-P01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/05-2025闵行二模.pdf（第1页）；题号：T7；范围：保留原题，仅统一符号和排版．教学功能：方差的计算公式（讲义板块二）．
+\difficulty{1}
+\begin{exercise}[2025闵行二模·T7]
+已知数据 $x_1$、$x_2$、$\cdots$、$x_{100}$ 的平均数为 $2$，方差为 $5$，则 $x_1^2$、$x_2^2$、$\cdots$、$x_{100}^2$ 的平均数为\blank[3em]{$9$}．
+\end{exercise}
+\begin{solution}
+由 $s^2=\dfrac1{100}\displaystyle\sum_{i=1}^{100}x_i^2-\bar x^2$，得 $\dfrac1{100}\displaystyle\sum_{i=1}^{100}x_i^2=s^2+\bar x^2=5+4=9$．
+\end{solution}
+
+% 题源ID：EVII-M2-05-P02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/14-2025浦东一模.pdf（第2页）；题号：T15；范围：保留原题与选项，仅统一符号和排版．教学功能：中位数、众数、平均数与方差对数据删减的反应（讲义板块二）．
+\difficulty{2}
+\begin{exercise}[2025浦东一模·T15]
+对一组数据 $3$、$3$、$3$、$1$、$1$、$5$、$5$、$2$、$4$，若任意去掉其中一个数据，剩余数据的统计量一定会发生变化的为\choice{$\mathrm D$}
+\begin{choices}(4)
+  \task 中位数
+  \task 众数
+  \task 平均数
+  \task 方差
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm D$．原数据从小到大为 $1,1,2,3,3,3,4,5,5$，平均数、中位数、众数都是 $3$，方差为
+$$
+\dfrac{4+4+1+0+0+0+1+4+4}9=2 .
+$$
+\begin{labelled}
+  \item[A、C：] 去掉一个 $3$ 后，平均数仍为 $3$，中位数为 $\dfrac{3+3}2=3$，不一定变化；
+  \item[B：] 去掉一个 $1$ 后，$3$ 仍出现 $3$ 次，众数仍为 $3$，不一定变化；
+  \item[D：] 去掉数据 $v$ 后，剩余 $8$ 个数据的平均数为 $3+\dfrac{3-v}8$，离差平方和为 $18-\left(v-3\right)^2-8\left(\dfrac{3-v}8\right)^2$，方差为
+  $$
+    \dfrac{18-\left(v-3\right)^2}8-\dfrac{\left(v-3\right)^2}{64} .
+  $$
+  它等于 $2$ 当且仅当 $\left(v-3\right)^2=\dfrac{16}9$，而 $v\in\left\{1,2,3,4,5\right\}$，不可能．所以方差一定变化．
+\end{labelled}
+\end{solution}
+\begin{remark}
+去掉一个等于平均数的数据，平均数不变，但离差平方和不变而数据个数减少，方差增大；方差变化与否须按离差平方和与个数两方面判断．
+\end{remark}
+
+% 题源ID：EVII-M2-05-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/01-2025黄浦一模.pdf（第1页，答案第5页；已回看答案图像且一致）；题号：T7；范围：保留题意、数据与选项；统一符号、标点和排版．教学功能：由组距和数据范围确定组数．
+\difficulty{1}
+\begin{exercise}[2025黄浦一模·T7]
+从 $A$ 校高一年级学生中抽取 $66$ 名学生测量他们的身高，其中最大值为 $184\,\mathrm{cm}$，最小值为 $152\,\mathrm{cm}$．绘制身高频率分布直方图，若组距为 $3$，且第一组下限为 $151.5$，则组数为\blank[3em]{$11$}．
+\end{exercise}
+\begin{solution}
+分组须覆盖最大值 $184$，故组数 $k$ 满足 $151.5+3k>184$．$k>\dfrac{32.5}3$，最少取 $11$ 组；末组上限为 $184.5$，可覆盖全部样本．
+\end{solution}
+
+% 题源ID：EVII-M2-05-P08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/12-2025崇明一模.pdf（第1页，答案第5页；已回看答案图像且一致）；题号：T10；范围：保留题意、数据与选项；统一符号、标点和排版．教学功能：排序分类计算中位数．
+\difficulty{1}
+\begin{exercise}[2025崇明一模·T10]
+某校四个植树小队，在植树节这天种下柏树的棵数分别为 $10$、$x$、$10$、$8$，若这组数据的中位数和平均数相等，那么 $x=$\blank[5em]{$8\text{ 或 }12$}．
+\end{exercise}
+\begin{solution}
+平均数为 $\dfrac{28+x}4$，按 $x$ 在数据中的位置分类：
+\begin{branches}
+  \item[$x\leq8$ 时：] 中位数为 $9$，由 $\dfrac{28+x}4=9$ 得 $x=8$；
+  \item[$8\leq x\leq10$ 时：] 中位数为 $\dfrac{x+10}2$，由 $\dfrac{28+x}4=\dfrac{x+10}2$ 得 $x=8$；
+  \item[$x\geq10$ 时：] 中位数为 $10$，由 $\dfrac{28+x}4=10$ 得 $x=12$．
+\end{branches}
+故 $x=8$ 或 $12$．
+\end{solution}
+
+% 题源ID：EVII-M2-05-P09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/06-2025普陀二模.pdf（第2页，答案第5页；已回看答案图像且一致）；题号：T13；范围：保留题意、数据与选项；统一符号、标点和排版．教学功能：以中位数确定排序门槛．
+\difficulty{1}
+\begin{exercise}[2025普陀二模·T13]
+某市职业技能大赛的移动机器人比赛项目有 $19$ 位同学参赛，他们在预赛中所得的积分互不相同，只有积分前 $10$ 位的同学才能进入决赛．若该比赛项目中的某同学知道自己的积分后，要判断自己能否进入决赛，则他只需要知道这 $19$ 位同学的预赛积分的\choice{$\mathrm C$}
+\begin{choices}(4)
+  \task 平均数
+  \task 众数
+  \task 中位数
+  \task 方差
+\end{choices}
+\end{exercise}
+\begin{solution}
+选 $\mathrm C$．将 $19$ 个积分从小到大排列，中位数是第 $10$ 个积分，恰为进入决赛的最低积分；自己的积分不低于中位数即可晋级．\par 积分互不相同，众数不能提供晋级线；平均数和方差也不能确定第 $10$ 个积分．例如数据 $1,2,\cdots,19$ 与 $1,2,\cdots,9,\dfrac{21}2,11,12,\cdots,18,\dfrac{37}2$ 的平均数同为 $10$，中位数不同；后者整体平移可改变中位数而保持方差．所以 $\mathrm A$、$\mathrm B$、$\mathrm D$ 均不能作为确定晋级的依据．
+\end{solution}
+
+% 题源ID：EVII-M2-05-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/07-2025徐汇一模.pdf（第1页，答案第5页；已回看答案图像且一致）；题号：T7；范围：保留题意、数据与选项；统一符号、标点和排版，按原表重绘．教学功能：由茎叶图读出百分位数．
+\difficulty{1}
+\begin{exercise}[2025徐汇一模·T7]
+某景点对 $30$ 天内每天的游客人数（单位：万人）进行统计，得到样本的茎叶图如下，则该样本的第 $75$ 百分位数是\blank[3em]{$51$}．
+% !FRR necessary-exercise-figure: 游客人数的样本数据仅由茎叶图给出，按原卷全部30片叶重绘．
+\begin{stemleaf}{r|l}
+$1$ & $2$\enspace$5$\\
+$2$ & $0$\enspace$2$\enspace$3$\enspace$3$\\
+$3$ & $1$\enspace$2$\enspace$4$\enspace$4$\enspace$8$\enspace$9$\\
+$4$ & $5$\enspace$5$\enspace$5$\enspace$7$\enspace$7$\enspace$8$\enspace$8$\enspace$9$\\
+$5$ & $0$\enspace$0$\enspace$1$\enspace$1$\enspace$4$\enspace$7$\enspace$9$\\
+$6$ & $1$\enspace$7$\enspace$8$\\
+\end{stemleaf}
+\end{exercise}
+\begin{solution}
+样本量为 $30$，$30\times75\%=22.5$ 不是整数，故第 $75$ 百分位数为从小到大排列后的第 $23$ 个数据．前四行共有 $2+4+6+8=20$ 个数据，第 $21$ 至第 $24$ 个依次为 $50$、$50$、$51$、$51$，故所求为 $51$．
+\end{solution}
+
+% 题源ID：EVII-M2-05-P03；类别：规范化整理；精确路径：MMSHandout/2027Winter/references/2026全国二卷.pdf（第2页；https://gaokao-math.pages.dev/ ，非官方排版）；题号：T15；范围：第（2）问（i）（ii）合并为第（b）问；直方图按原图重绘；其余不变．教学功能：由频率分布直方图估计四分位数与中位数，二项分布的期望与方差（讲义板块一）．
+\difficulty{2}
+\begin{exercise}[2026全国二卷·T15]
+从某厂生产的某种电子产品中随机抽取了若干件进行试验，测试它们首次出现故障的时间（单位：天），由试验结果得到如下频率分布直方图：
+
+% !FRR necessary-exercise-figure: 各组的频率只由直方图给出，读图是第（a）（b）问的解题任务．
+\begin{center}
+  \begin{tikzpicture}[x=.075cm,y=100cm]
+    \foreach \a/\h in {10/.005,20/.010,30/.020,40/.025,50/.015,60/.015,70/.005,80/.005}
+      \draw[fill=mmsSoft,draw=mmsMain,line width=.6pt] (\a,0) rectangle (\a+10,\h);
+    \draw[mms/axis] (0,0)--(98,0) node[right] {时间/天};
+    \draw[mms/axis] (0,0)--(0,.03) node[above] {频率/组距};
+    \fill[white] (3.4,-.0012) rectangle (6.6,.0012);
+    \draw[mms/guide,solid] (3,-.0012)--(4.6,.0012) (5.4,-.0012)--(7,.0012);
+    \foreach \h/\e in {.005/10,.010/20,.015/50,.020/30,.025/40} \draw[mms/guide] (0,\h)--(\e,\h);
+    \foreach \h in {0.005,0.010,0.015,0.020,0.025} \node[left] at (0,\h) {$\h$};
+    \foreach \s in {345,355,365,375,385,395,405,415,425} \node[below,font=\small] at (\s-335,0) {$\s$};
+    \node[below left] at (0,0) {$O$};
+  \end{tikzpicture}
+\end{center}
+
+\begin{parts}
+  \item
+  估计这种电子产品首次出现故障的时间的第一四分位数及中位数（假设数据在组内均匀分布）．
+  \answerspace{8}
+
+  \item
+  设 $\hat p$ 为 $1$ 件这种电子产品首次出现故障的时间小于 $365$ 天的概率估计值．求 $\hat p$；该厂向某用户销售 $100$ 件这种电子产品，记 $X$ 为这 $100$ 件电子产品中首次出现故障的时间小于 $365$ 天的件数，假设 $X\sim B\left(100,\hat p\right)$，求 $E\left(X\right)$、$D\left(X\right)$．
+  \answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 各组的频率依次为 $0.05$、$0.10$、$0.20$、$0.25$、$0.15$、$0.15$、$0.05$、$0.05$，和为 $1$．
+
+  前两组频率之和为 $0.15<0.25$，前三组为 $0.35>0.25$，第一四分位数在 $\left[365,375\right)$ 内，估计值为 $365+\dfrac{0.25-0.15}{0.020}=370$（天）．
+
+  前三组频率之和为 $0.35<0.5$，前四组为 $0.60>0.5$，中位数在 $\left[375,385\right)$ 内，估计值为 $375+\dfrac{0.5-0.35}{0.025}=381$（天）．
+  \item 时间小于 $365$ 天的频率为 $0.05+0.10=0.15$，所以 $\hat p=0.15$．
+
+  $X\sim B\left(100,0.15\right)$，$E\left(X\right)=100\times0.15=15$，$D\left(X\right)=100\times0.15\times0.85=12.75$．
+\end{parts}
+\end{solution}
+\begin{remark}
+直方图的纵坐标是频率与组距之比，各组频率为小矩形的面积；百分位数的估计值由所在组内的线性插值得到．
+\end{remark}
+
+% 题源ID：EVII-M2-05-P04；类别：规范化整理；精确路径：https://gaokao-math.pages.dev/春季高考/2024/2024春季上海.pdf（第3页，非官方排版，附参考答案）；题号：T19；范围：第（3）问“预估果园中单果的质量”改为“估计果园中单果质量的平均数”，并补写“各箱水果的个数相同”，使参考答案的估计依据明确；其余不变．教学功能：古典概型、分层抽样与分层样本的平均数和方差（讲义板块二）．
+\difficulty{2}
+\begin{exercise}[2024上海春考·T19]
+水果分为一级果和二级果，共 $136$ 箱，其中一级果 $102$ 箱，二级果 $34$ 箱，各箱水果的个数相同．
+
+\begin{parts}
+  \item
+  随机挑选两箱水果，求恰好一级果和二级果各一箱的概率．
+  \answerspace{5}
+
+  \item
+  进行分层抽样，共抽 $8$ 箱水果，求一级果和二级果各几箱．
+  \answerspace{4}
+
+  \item
+  抽取若干箱水果，其中一级果共 $120$ 个，单果质量平均数为 $303.45$ 克，方差为 $603.46$；二级果 $48$ 个，单果质量平均数为 $240.41$ 克，方差为 $648.21$．求 $168$ 个水果的方差和平均数（精确到 $0.01$），并估计果园中单果质量的平均数．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 从 $136$ 箱中任取两箱，有 $\mathrm C_{136}^2=9180$ 种取法，等可能；一级果和二级果各一箱有 $\mathrm C_{102}^1\mathrm C_{34}^1=3468$ 种．所求概率为 $\dfrac{3468}{9180}=\dfrac{17}{45}$．
+  \item 一级果与二级果的箱数之比为 $102:34=3:1$，所以抽取一级果 $8\times\dfrac34=6$ 箱，二级果 $2$ 箱．
+  \item $168$ 个水果的平均数为 $\bar w=\dfrac{120\times303.45+48\times240.41}{168}\approx285.44$（克）．
+
+  方差为
+  $$
+    s^2=\dfrac{120}{168}\left[603.46+\left(303.45-\bar w\right)^2\right]+\dfrac{48}{168}\left[648.21+\left(240.41-\bar w\right)^2\right]\approx1427.27 .
+  $$
+
+  这 $168$ 个水果中两类果的个数之比为 $120:48$，与果园中的比例 $3:1$ 不同．各箱水果的个数相同时，果园中一级果与二级果的个数之比为 $3:1$，按此比例加权，果园中单果质量的平均数估计为 $\dfrac34\times303.45+\dfrac14\times240.41\approx287.69$（克）．
+\end{parts}
+\end{solution}
+\begin{remark}
+合并后的方差不等于两层方差的加权平均，须加上各层平均数与总平均数之差的平方项．样本中各层所占比例与总体不同时，用总体的层权重加权估计总体平均数．
+\end{remark}
+
+% 题源ID：EVII-M2-05-P05；类别：规范化整理；精确路径：https://gaokao-math.pages.dev/春季高考/2025/2025春季上海.pdf（第3页，非官方排版，附参考答案）；题号：T19；范围：保留原题三问与数据，茎叶图改排为表格；第（3）问的问句改为“判断是否存在……并说明理由”．教学功能：由茎叶图求百分位数，古典概型，数据调整对平均数的影响（讲义板块一、二）．
+\difficulty{2}
+\begin{exercise}[2025上海春考·T19]
+甲、乙是两个体育社团的小组．下面是两组组员身高的茎叶图（单位：厘米），以身高的百位数和十位数作为茎排列在中间、个位数作为叶分列在两边．
+\begin{stemleaf}{r|c|l}
+甲组 & & 乙组\\
+\hline
+& $15$ & $9$\\
+$7$\enspace$7$\enspace$5$\enspace$5$\enspace$4$ & $16$ & $0$\enspace$3$\enspace$5$\enspace$5$\enspace$6$\enspace$7$\enspace$8$\enspace$8$\\
+$8$\enspace$5$\enspace$4$\enspace$3$\enspace$2$\enspace$2$ & $17$ & $2$\\
+$3$ & $18$ & \\
+\end{stemleaf}
+
+\begin{parts}
+  \item
+  分别求甲、乙两组组员身高的第 $60$ 百分位数．
+  \answerspace{5}
+
+  \item
+  从甲、乙两组各选取一个组员，求两人身高均在 $170$ 厘米以上的概率．
+  \answerspace{4}
+
+  \item
+  为使两组人数相同，从甲组中调派一个队员到乙组．判断是否存在甲组的一个组员，将他调派至乙组后，甲、乙两组的平均身高都增大，并说明理由．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 甲组 $12$ 人的身高从小到大为 $164,165,165,167,167,172,172,173,174,175,178,183$；乙组 $10$ 人为 $159,160,163,165,165,166,167,168,168,172$．
+  \begin{labelled}
+    \item[甲组：] $12\times60\%=7.2$ 不是整数，第 $60$ 百分位数为第 $8$ 个数据 $173$ 厘米；
+    \item[乙组：] $10\times60\%=6$ 是整数，第 $60$ 百分位数为 $\dfrac{166+167}2=166.5$ 厘米．
+  \end{labelled}
+  \item 两组各选一人共有 $12\times10=120$ 种选法，等可能；甲组身高在 $170$ 厘米以上的有 $7$ 人，乙组有 $1$ 人，所求概率为 $\dfrac{7\times1}{120}=\dfrac7{120}$．
+  \item 甲组身高之和为 $2055$，平均数 $\bar x_{\text{甲}}=171.25$；乙组身高之和为 $1653$，平均数 $\bar x_{\text{乙}}=165.3$．
+
+  设调派的组员身高为 $h$．甲组平均数增大当且仅当 $\dfrac{2055-h}{11}>171.25$，即 $h<171.25$；乙组平均数增大当且仅当 $\dfrac{1653+h}{11}>165.3$，即 $h>165.3$．
+
+  甲组中身高在 $\left(165.3,171.25\right)$ 内的组员身高为 $167$ 厘米（有两人），所以存在：将甲组中一个身高 $167$ 厘米的组员调派至乙组，甲组平均身高变为 $\dfrac{1888}{11}\approx171.64$，乙组变为 $\dfrac{1820}{11}\approx165.45$，都增大．
+\end{parts}
+\end{solution}
+\begin{remark}
+去掉一个小于平均数的数据，平均数增大；加入一个大于平均数的数据，平均数增大．所以调派者的身高应严格介于两组平均数之间．
+\end{remark}
+
+% 题源ID：EVII-M2-05-P06；类别：改编；精确路径：MMSHandout/2027Winter/references/2026北京.pdf（第3页；https://gaokao-math.pages.dev/ ，非官方排版）；题号：T17；范围：第（III）问删去“（结论不要求证明）”，改为“并说明理由”；（Ⅰ）（Ⅱ）（Ⅲ）依次记为（a）（b）（c）；数据不变．教学功能：用频率估计概率，分组数据的方差在数据变换下的比较（讲义板块二的迁移）．
+\difficulty{3}
+\begin{exercise}[2026北京·T17]
+为了了解某校高三年级学生的数学学习情况，随机抽查了 $200$ 名高三年级学生某次考试的数学成绩，整理成下表：
+\begin{datatable}{cccccc}
+成绩 & $\left[81,94\right)$ & $\left[94,107\right)$ & $\left[107,120\right)$ & $\left[120,135\right)$ & $\left[135,150\right]$\\
+\midrule
+人数 & $40$ & $60$ & $60$ & $32$ & $8$\\
+\end{datatable}
+假设学生的数学成绩相互独立．用频率估计概率．
+
+\begin{parts}
+  \item
+  估计该校高三年级学生这次考试的数学成绩低于 $120$ 的概率．
+  \answerspace{3}
+
+  \item
+  从该校高三年级学生中随机抽取 $4$ 人，估计在这次考试中，$2$ 人的数学成绩不低于 $120$ 且 $2$ 人的数学成绩低于 $94$ 的概率．
+  \answerspace{5}
+
+  \item
+  为分析该校高三年级学生的数学学习情况，可采用三种方法：将样本中每名学生数学成绩所在区间的左端点值、中点值和右端点值视为该生的数学成绩．分别将这三种方法得到的三组数学成绩的方差记为 $s_{\text{左}}^2$、$s_{\text{中}}^2$ 和 $s_{\text{右}}^2$，判断 $s_{\text{左}}^2$、$s_{\text{中}}^2$ 和 $s_{\text{右}}^2$ 的大小关系，并说明理由．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 成绩低于 $120$ 的有 $40+60+60=160$ 人，所求概率估计为 $\dfrac{160}{200}=0.8$．
+  \item 一名学生成绩不低于 $120$ 的概率估计为 $\dfrac{40}{200}=0.2$，低于 $94$ 的概率估计为 $\dfrac{40}{200}=0.2$．$4$ 人中选定 $2$ 人成绩不低于 $120$，其余 $2$ 人成绩低于 $94$，有 $\mathrm C_4^2=6$ 种．
+
+  由各人成绩相互独立，所求概率估计为 $6\times0.2^2\times0.2^2=0.0096$．
+  \item $s_{\text{左}}^2<s_{\text{中}}^2<s_{\text{右}}^2$．
+
+  设某生按左端点得到的成绩为 $a$，记 $e=1$（$a\geq120$）或 $e=0$（$a<120$）．前三组组距为 $13$，后两组为 $15$，所以中点值为 $a+6.5+e$，右端点值为 $a+13+2e$．加上常数不改变方差，所以 $s_{\text{中}}^2$、$s_{\text{右}}^2$ 分别是数据 $a+e$、$a+2e$ 的方差．
+
+  对 $t\geq0$，记 $u_t=a+te$．$a$ 的平均数 $\bar a=101.1$，$e$ 的平均数 $\bar e=0.2$，$u_t$ 的平均数为 $\bar a+t\bar e$．将
+  $$
+    \left(u_t-\bar a-t\bar e\right)^2=\left(a-\bar a\right)^2+2t\left(a-\bar a\right)\left(e-\bar e\right)+t^2\left(e-\bar e\right)^2
+  $$
+  对 $200$ 名学生求平均，得
+  $$
+    s^2\left(u_t\right)=s_{\text{左}}^2+2tc+t^2s_e^2 ,
+  $$
+  其中 $s_{\text{左}}^2=209.49$，$s_e^2=0.2\times0.8=0.16$，$c$ 为 $\left(a-\bar a\right)\left(e-\bar e\right)$ 的平均数．由 $\displaystyle\sum\left(a-\bar a\right)=0$，$c$ 等于 $\left(a-\bar a\right)e$ 的平均数，即 $e=1$ 的 $40$ 名学生的 $a-\bar a$ 之和除以 $200$：
+  $$
+    c=\dfrac{\left(120-101.1\right)\times32+\left(135-101.1\right)\times8}{200}=4.38>0 .
+  $$
+
+  所以 $s^2\left(u_t\right)=209.49+8.76t+0.16t^2$ 在 $t\geq0$ 时随 $t$ 增大而增大，故 $s_{\text{左}}^2=209.49<s_{\text{中}}^2=218.41<s_{\text{右}}^2=227.65$．
+\end{parts}
+\end{solution}
+\begin{remark}
+三种方法的成绩不是同一组数据加同一个常数：后两组的组距较大，越靠右取值，高分组整体右移越多，数据更分散．方差也可以按定义计算三组数据得到同样的结论．
+\end{remark}
+
+\answertable

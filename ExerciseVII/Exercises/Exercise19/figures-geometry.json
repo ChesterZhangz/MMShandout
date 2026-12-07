@@ -1,0 +1,253 @@
+{
+  "schema_version": 2,
+  "source": "Exercises/Exercise19/figures.tex",
+  "source_sha256": "988662350c5f787f46ff22dfad219580fcabe5cb1a5faad34b3763720b429c5e",
+  "labels_in_print_order": [
+    "fig:ev19:tangent",
+    "fig:ev19:ex-bisect",
+    "fig:ev19:ex-fixed",
+    "fig:ev17:contact",
+    "fig:ev17:fixed",
+    "fig:ev17:concyclic"
+  ],
+  "coordinate_unit": "TikZ cm before the per-figure scale",
+  "layout": {
+    "macros": {
+      "EVFigXVIIExamples": {
+        "placement": "examples",
+        "columns": 3,
+        "labels": [
+          "fig:ev19:tangent",
+          "fig:ev19:ex-bisect",
+          "fig:ev19:ex-fixed"
+        ],
+        "canvas_widths_cm": [
+          3.28,
+          2.552,
+          4.128
+        ],
+        "canvas_heights_cm": [
+          2.46,
+          2.523,
+          2.451
+        ],
+        "unused_task_macros_kept": [
+          "EVFigXVIIContact",
+          "EVFigXVIIFixed",
+          "EVFigXVIIConcyclic"
+        ]
+      },
+      "EVFigXVIIContact": {
+        "placement": "task",
+        "labels": [
+          "fig:ev17:contact"
+        ],
+        "canvas_width_cm": null,
+        "canvas_height_cm": null
+      },
+      "EVFigXVIIFixed": {
+        "placement": "task",
+        "labels": [
+          "fig:ev17:fixed"
+        ],
+        "canvas_width_cm": 4.428,
+        "canvas_height_cm": 2.829
+      },
+      "EVFigXVIIConcyclic": {
+        "placement": "task",
+        "labels": [
+          "fig:ev17:concyclic"
+        ],
+        "canvas_width_cm": null,
+        "canvas_height_cm": null
+      }
+    },
+    "numeric_coordinates_or_equations_printed": false,
+    "font_or_picture_downscaling": false
+  },
+  "figures": {
+    "ellipse": {
+      "a": 1.5,
+      "b": 1.0
+    },
+    "tangent": {
+      "label": "fig:ev19:tangent",
+      "P": [
+        0.9642,
+        0.766
+      ],
+      "P_exact": "(3/2 cos50deg, sin50deg)",
+      "P_on_ellipse": -5.216000000007881e-05,
+      "segment_endpoints": [
+        [
+          0.15,
+          1.2215
+        ],
+        [
+          1.85,
+          0.2705
+        ]
+      ],
+      "endpoints_on_polar": [
+        -1.1102230246251565e-16,
+        0.0
+      ]
+    },
+    "contact": {
+      "label": "fig:ev17:contact",
+      "P": [
+        1.75,
+        1.15
+      ],
+      "S_P": 2.6836111111111105,
+      "T1": [
+        -0.1819,
+        0.9926
+      ],
+      "T2": [
+        1.4862,
+        -0.1356
+      ],
+      "T_on_ellipse": [
+        -3.963555555541731e-05,
+        7.2000000000072e-05
+      ],
+      "T_on_polar_of_P": [
+        1.2222222222080248e-05,
+        -6.666666666710341e-06
+      ],
+      "P_on_tangent_at_T": [
+        1.2222222222080248e-05,
+        -6.666666666710341e-06
+      ]
+    },
+    "concyclic": {
+      "label": "fig:ev17:concyclic",
+      "k": 0.7,
+      "m1": 0.3,
+      "m2": -0.2,
+      "points": [
+        [
+          0.7874,
+          0.8512
+        ],
+        [
+          -1.2368,
+          -0.5658
+        ],
+        [
+          0.8748,
+          -0.8123
+        ],
+        [
+          -1.1744,
+          0.6221
+        ]
+      ],
+      "points_on_ellipse": [
+        9.644444444445455e-05,
+        -1.5142222222208623e-05,
+        -4.647000000002066e-05,
+        -6.985555555449885e-06
+      ],
+      "points_on_lines": [
+        1.999999999996449e-05,
+        -4.0000000000095515e-05,
+        6.0000000000004494e-05,
+        1.999999999996449e-05
+      ],
+      "circle_center": [
+        -0.104,
+        -0.0297
+      ],
+      "radius": 1.2532,
+      "distances_minus_radius": [
+        2.7341706204442318e-05,
+        5.139138163312573e-05,
+        7.819978409262518e-07,
+        3.557242842400221e-05
+      ]
+    },
+    "verification": "Residuals from 4-decimal rounding are below 5e-4 (checked in Python).",
+    "fixed": {
+      "label": "fig:ev17:fixed",
+      "a": 2.0,
+      "b": 1.2,
+      "Q": [
+        0.7,
+        0
+      ],
+      "M": [
+        1.1179,
+        0.995
+      ],
+      "N": [
+        0.1985,
+        -1.1941
+      ]
+    },
+    "ex_bisect": {
+      "label": "fig:ev19:ex-bisect",
+      "curve": "y^2=2x (p=1)",
+      "Q": [
+        1,
+        0
+      ],
+      "P": [
+        -1,
+        0
+      ],
+      "chord": "x=ty+1, t=1/2",
+      "A": [
+        2,
+        2
+      ],
+      "B": [
+        0.5,
+        -1
+      ],
+      "B'": [
+        0.5,
+        1
+      ],
+      "y1y2": -2,
+      "k_PA": 0.6666666666666666,
+      "k_PB": -0.6666666666666666,
+      "B'_on_PA": true,
+      "parabola_samples": "(y^2/2, y) for y=-1.6..2.3 step 0.1"
+    },
+    "ex_fixed": {
+      "label": "fig:ev19:ex-fixed",
+      "curve": "x^2/4+y^2=1",
+      "B": [
+        0,
+        1
+      ],
+      "G": [
+        -1,
+        -1
+      ],
+      "chord": "y=x/2-1/2 (k=1/2, m=k-1)",
+      "M": [
+        1.8229,
+        0.4114
+      ],
+      "N": [
+        -0.8229,
+        -0.9114
+      ],
+      "k_BM+k_BN": 2.0,
+      "guide": "vertical chord x=-1 (also through G)",
+      "printed_line_endpoints": [
+        [
+          -1.65,
+          -1.325
+        ],
+        [
+          2.15,
+          0.575
+        ]
+      ]
+    }
+  }
+}

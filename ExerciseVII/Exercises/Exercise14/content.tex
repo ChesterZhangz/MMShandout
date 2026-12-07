@@ -1,0 +1,295 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 14：和角公式与切比雪夫多项式（对应 2027Winter 第九课）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{14}
+\label{ex:14}
+
+由和角公式，$\cos n\theta$ 是 $\cos\theta$ 的 $n$ 次多项式，三角问题与多项式问题可以互相转化；内容对应寒假讲义第九课，核心方法有两个，例1、例2分别示范：
+\begin{points}
+  \item 求最大偏差的最小值时，在几个点处取偏差的带符号组合，消去待定系数，得到最大偏差的下界；偏差在这些点处大小相等、符号交错时取到下界．
+  \item 判断三角函数之和是否以 $\tau$ 为周期时，用和角公式构造只含单个频率的式子，取特殊点消去其他各项，将条件分配到每一个频率上．
+\end{points}
+例题使用教材中的和角公式．
+
+% 题源ID：EVII-14-E01；类别：原创；精确路径：Exercises/Exercise14/content.tex；题号：例1；范围：用一次函数逼近根号x，在1、9/4、4三点取偏差的带符号组合消去a、b，得最大偏差不小于1/24，等号成立时三处偏差相等且符号交错，由此唯一确定a、b；教学功能：等偏差交错与最佳逼近，支撑第1、5题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.9cm}\EVFigXIVExError\end{minipage}}]
+%
+设 $a,b,M\in\R$，且对任意 $x\in\left[1,4\right]$，$\left\lvert\sqrt x-ax-b\right\rvert\leq M$．证明 $M\geq\dfrac1{24}$，并求 $M=\dfrac1{24}$ 时的全部 $a,b$．
+\end{example}
+\begin{analysis}
+令 $s=\sqrt x\in\left[1,2\right]$．连接两端点的弦为 $y=\dfrac{x+2}3$，偏差 $\sqrt x-\dfrac{x+2}3=\dfrac{\left(s-1\right)\left(2-s\right)}3$ 在两端为 $0$，在 $s=\dfrac32$（$x=\dfrac94$）处最大，为 $\dfrac1{12}$；将弦上移 $\dfrac1{24}$，三点处的偏差变为 $-\dfrac1{24}$、$\dfrac1{24}$、$-\dfrac1{24}$，大小相等、符号交错．
+
+要说明无法更小，在这三点取偏差 $e\left(x\right)=\sqrt x-ax-b$ 的组合 $c_1e\left(1\right)+c_2e\left(\dfrac94\right)+c_3e\left(4\right)$，使 $a,b$ 的系数都为 $0$：$c_1+c_2+c_3=0$，$c_1+\dfrac94c_2+4c_3=0$，取 $c_1=7$，$c_2=-12$，$c_3=5$．
+
+只给出一组 $a,b$ 并算出它的最大偏差，不能说明它最小．
+\end{analysis}
+\begin{solution}
+记 $e\left(x\right)=\sqrt x-ax-b$，则 $7e\left(1\right)-12e\left(\dfrac94\right)+5e\left(4\right)=7-18+10=-1$．由定理~\ref{thm:ev12:triangle}，
+$$
+  1\leq7\left\lvert e\left(1\right)\right\rvert+12\left\lvert e\left(\dfrac94\right)\right\rvert+5\left\lvert e\left(4\right)\right\rvert\leq24M ,
+$$
+故 $M\geq\dfrac1{24}$．
+
+若 $M=\dfrac1{24}$，则 $-7e\left(1\right)\leq\dfrac7{24}$，$12e\left(\dfrac94\right)\leq\dfrac{12}{24}$，$-5e\left(4\right)\leq\dfrac5{24}$，三式左边之和为 $1$，等于右边之和，故三式都取等号：$e\left(1\right)=e\left(4\right)=-\dfrac1{24}$．由 $1-a-b=2-4a-b$ 得 $a=\dfrac13$，再得 $b=\dfrac{17}{24}$．
+
+反之，$a=\dfrac13$，$b=\dfrac{17}{24}$ 时，$e\left(x\right)=\dfrac{\left(s-1\right)\left(2-s\right)}3-\dfrac1{24}$，而 $s\in\left[1,2\right]$ 时 $0\leq\left(s-1\right)\left(2-s\right)\leq\dfrac14$，故 $\left\lvert e\left(x\right)\right\rvert\leq\dfrac1{24}$．所以全部 $a,b$ 为 $a=\dfrac13$，$b=\dfrac{17}{24}$．
+\end{solution}
+
+% 题源ID：EVII-14-E02；类别：原创；数学来源：经典问题；精确路径：Exercises/Exercise14/content.tex；题号：例2；范围：由f(x+T)+f(x−T)−2f(x)把两个频率分开，取特殊点分别消去一项，得cosT=cos√2T=1，再由根号2的无理性得出矛盾，第六轮周期改记为τ以免与切比雪夫多项式T_n混用；第五轮将和角公式与正弦、余弦的性质改为引用教材结论（第3题再由公理证明）；教学功能：三角函数之和的周期条件分配到每个频率，支撑第2题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.7cm}\EVFigXIVExSum\end{minipage}}]
+%
+证明：不存在实数 $\tau\neq0$，使对任意实数 $x$，$f\left(x+\tau\right)=f\left(x\right)$，其中 $f\left(x\right)=\sin x+\sin\sqrt2x$．
+\end{example}
+\begin{analysis}
+由教材中的和角公式，$\sin\left(u+v\right)+\sin\left(u-v\right)=2\sin u\cos v$，对每个频率 $\omega$，
+$$
+  \sin\omega\left(x+\tau\right)+\sin\omega\left(x-\tau\right)-2\sin\omega x=2\left(\cos\omega \tau-1\right)\sin\omega x ,
+$$
+即每一项乘以只依赖于 $\tau$ 的常数．
+
+于是 $f\left(x+\tau\right)+f\left(x-\tau\right)-2f\left(x\right)$ 恒为 $0$ 化为两个系数的条件，再取使其中一项为 $0$ 的 $x$ 逐个求出．只比较 $f\left(\tau\right)=f\left(0\right)$ 等个别等式，无法将两个频率分开．
+\end{analysis}
+\begin{proof}
+假设这样的 $\tau$ 存在，则对任意 $x$，$f\left(x+\tau\right)=f\left(x\right)=f\left(x-\tau\right)$．由教材中的和角公式，
+$$
+  0=f\left(x+\tau\right)+f\left(x-\tau\right)-2f\left(x\right)=A\sin x+B\sin\sqrt2x ,
+$$
+其中 $A=2\left(\cos\tau-1\right)$，$B=2\left(\cos\sqrt2\tau-1\right)$．
+
+取 $x=\dfrac\pi{\sqrt2}$，则 $\sin\sqrt2x=\sin\pi=0$，而 $0<\dfrac\pi{\sqrt2}<\pi$，由正弦函数的性质，$\sin x>0$，故 $A=0$．再取 $x=\dfrac\pi{2\sqrt2}$，则 $\sin\sqrt2x=1$，故 $B=0$．
+
+于是 $\cos\tau=1$，由余弦函数的性质，$\tau=2k\pi$，$k\in\Z$，且 $k\neq0$．又 $B=0$，故 $\cos\sqrt2\tau=1$，$\sqrt2\tau=2l\pi$，$l\in\Z$．所以 $\sqrt2=\dfrac lk$ 是有理数，与定理~\ref{thm:ev07:sqrt-irrational}矛盾．
+\end{proof}
+% 题源ID：EVII-14-P01；类别：原题；精确路径：MMSHandout/2027Winter/references/2017浙江卷.pdf（第1页，非官方排版）；题号：T17；范围：保留原题，统一符号与排版；答案独立验算；教学功能：换元后化为一次函数绝对值在区间上的最大值，最大值在两端取到，两端偏差相等时最大偏差最小（讲义板块四）．
+\difficulty{2}
+\begin{exercise}[2017浙江卷·T17]
+\label{task:ev14:zj2017}%
+已知 $a\in\R$，函数 $f\left(x\right)=\left\lvert x+\dfrac4x-a\right\rvert+a$ 在区间 $\left[1,4\right]$ 上的最大值是 $5$，则 $a$ 的取值范围是\blank[5em]{$\left(-\infty,\dfrac92\right]$}．
+\end{exercise}
+\begin{hint}
+令 $t=x+\dfrac4x$，先求 $t$ 的取值范围；$\left\lvert t-a\right\rvert$ 在区间上的最大值在哪里取到？与例1对照，考虑两端的偏差何时相等．
+\end{hint}
+\begin{solution}
+令 $t=x+\dfrac4x$．$t$ 在 $\left[1,2\right]$ 上严格递减，在 $\left[2,4\right]$ 上严格递增，$t\left(1\right)=t\left(4\right)=5$，$t\left(2\right)=4$，所以 $x\in\left[1,4\right]$ 时 $t\in\left[4,5\right]$，且 $t=4$、$t=5$ 都能取到．
+
+$4\leq t\leq5$ 时 $t-a$ 介于 $4-a$ 与 $5-a$ 之间，故 $\left\lvert t-a\right\rvert\leq\max\left\{\left\lvert4-a\right\rvert,\left\lvert5-a\right\rvert\right\}$，所以 $f$ 在 $\left[1,4\right]$ 上的最大值为 $M=\max\left\{\left\lvert4-a\right\rvert+a,\left\lvert5-a\right\rvert+a\right\}$．
+\begin{branches}
+  \item[$a\leq4$ 时：]$M=\max\left\{4,5\right\}=5$；
+  \item[$4<a<5$ 时：]$M=\max\left\{2a-4,5\right\}$，$M=5$ 当且仅当 $a\leq\dfrac92$；
+  \item[$a\geq5$ 时：]$M=2a-4\geq6$．
+\end{branches}
+所以 $a$ 的取值范围是 $\left(-\infty,\dfrac92\right]$．
+\end{solution}
+\begin{remark}
+$a=\dfrac92$ 时 $\left\lvert t-a\right\rvert$ 在两端 $t=4$、$t=5$ 处取到相等的最大值 $\dfrac12$，这是用常数逼近一次函数时偏差交替取到最大值的最简单情形．
+\end{remark}
+
+% 题源ID：EVII-14-P03；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise14/content.tex；题号：第3题；范围：原12节第1题，删去求方程 sin x=cos 2x 全部解的第三问；第三轮将原例1（平方关系与差角余弦公式）、原例2（奇偶性）并入；第五轮改为引导式小问并把定理条目调整为三条：(a) 给出要比较的两条弦，证明平方关系与差角公式，(b) 给出代入的特殊角 0、π/2、π 与改写 sin(−β)、sin(α+β) 的方法，证明诱导公式与和角公式，(c) 给出 u=(α+β)/2、v=(α−β)/2，证明和差化积与余弦的单调性，第六轮删去公理中未被使用的条目（终边相同的角相差2kπ），原（3）（5）改为（2）（3），（1）（4）不变；教学功能：由距离公式与旋转不变的弦长推出差角公式，再推出诱导公式与和角公式，用和差化积证明余弦在[0,π]上严格递减．
+\needlines{32}
+\begin{axiom}[距离公式与单位圆上的角]\label{ax:ev14:circle}%
+  平面直角坐标系（定义~\ref{def:analytic:cartesian-plane}）中两点 $\left(x_1,y_1\right)$、$\left(x_2,y_2\right)$ 之间的距离（定义~\ref{def:vector:point-distance}）为 $\sqrt{\left(x_1-x_2\right)^2+\left(y_1-y_2\right)^2}$．记角 $\alpha$ 的终边与单位圆（定义~\ref{def:foundation:radian}）的交点为 $P\left(\alpha\right)$，由定义~\ref{def:foundation:trigonometric-values}，$P\left(\alpha\right)=\left(\cos\alpha,\sin\alpha\right)$，则
+  \begin{points}
+    \item $P\left(0\right)=\left(1,0\right)$，$P\left(\dfrac\pi2\right)=\left(0,1\right)$，$P\left(\pi\right)=\left(-1,0\right)$；
+    \item 对任意实数 $\alpha,\beta,\theta$，$P\left(\alpha+\theta\right)$、$P\left(\beta+\theta\right)$ 的距离等于 $P\left(\alpha\right)$、$P\left(\beta\right)$ 的距离；
+    \item 对任意 $\alpha\in\left(0,\pi\right)$，$\sin\alpha>0$；
+    \item 对单位圆上任意一点 $Q$，存在实数 $\alpha$ 使 $Q=P\left(\alpha\right)$．
+  \end{points}
+\end{axiom}
+\begin{theorem}[和角公式与余弦的单调性]\label{thm:ev14:sum}%
+  对任意实数 $\alpha,\beta$，下列结论成立：
+  \begin{points}
+    \item $\sin^2\alpha+\cos^2\alpha=1$，$\cos\left(\alpha-\beta\right)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$；
+    \item $\cos\left(-\alpha\right)=\cos\alpha$，$\sin\left(-\alpha\right)=-\sin\alpha$，$\cos\left(\dfrac\pi2-\alpha\right)=\sin\alpha$，$\sin\left(\dfrac\pi2-\alpha\right)=\cos\alpha$，$\cos\left(\alpha+\beta\right)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$，$\sin\left(\alpha\pm\beta\right)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$；
+    \item $\cos\alpha-\cos\beta=-2\sin\dfrac{\alpha+\beta}2\sin\dfrac{\alpha-\beta}2$，且余弦函数在 $\left[0,\pi\right]$ 上为严格减函数．
+  \end{points}
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev14:sum}%
+设 $\alpha,\beta$ 为任意实数．
+
+\begin{parts}
+  \item
+  由距离公式证明 $\sin^2\alpha+\cos^2\alpha=1$；再用距离公式分别计算 $P\left(\alpha\right)$、$P\left(\beta\right)$ 之间的距离与 $P\left(\alpha-\beta\right)$、$P\left(0\right)$ 之间的距离，由公理~\ref{ax:ev14:circle}（2）证明定理~\ref{thm:ev14:sum}中的（1）．
+  \answerspace{18}
+
+  \needlines{17}
+  \item
+  在差角公式中分别取 $\alpha=0$、$\dfrac\pi2$、$\pi$，求出 $\cos\left(-\beta\right)$、$\cos\left(\dfrac\pi2-\beta\right)$、$\cos\left(\pi-\beta\right)$；再利用 $\sin\left(-\beta\right)=\cos\left(\dfrac\pi2+\beta\right)=\cos\left(\pi-\left(\dfrac\pi2-\beta\right)\right)$ 与 $\sin\left(\alpha+\beta\right)=\cos\left(\left(\dfrac\pi2-\alpha\right)-\beta\right)$，证明定理~\ref{thm:ev14:sum}中的（2）．
+  \answerspace{20}
+
+  \needlines{12}
+  \item
+  令 $u=\dfrac{\alpha+\beta}2$，$v=\dfrac{\alpha-\beta}2$，由（2）计算 $\cos\left(u+v\right)-\cos\left(u-v\right)$，证明（3）中的等式；再设 $0\leq\beta<\alpha\leq\pi$，利用公理~\ref{ax:ev14:circle}（3）判断等式右边的符号，证明余弦函数在 $\left[0,\pi\right]$ 上为严格减函数．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $P\left(\alpha\right)$ 到原点 $\left(0,0\right)$ 的距离为 $1$；分别展开两个距离的平方，比较时利用平方关系与 $P\left(0\right)=\left(1,0\right)$．
+  \item 特殊角的坐标由公理~\ref{ax:ev14:circle}（1）给出；将 $\cos\left(\dfrac\pi2-\beta\right)=\sin\beta$ 中的 $\beta$ 分别替换为 $-\beta$ 与 $\dfrac\pi2-\beta$；和角的余弦写成 $\cos\left(\alpha-\left(-\beta\right)\right)$．
+  \item $\alpha=u+v$，$\beta=u-v$；单调性中 $0<\dfrac{\alpha+\beta}2<\pi$，$0<\dfrac{\alpha-\beta}2\leq\dfrac\pi2$．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item $P\left(\alpha\right)$ 在单位圆上，到原点的距离为 $1$，由公理~\ref{ax:ev14:circle}中的距离公式，$\cos^2\alpha+\sin^2\alpha=1$．
+
+  由公理~\ref{ax:ev14:circle}（2）（取 $\theta=-\beta$），$P\left(\alpha-\beta\right)$、$P\left(0\right)$ 之间的距离 $d_1$ 等于 $P\left(\alpha\right)$、$P\left(\beta\right)$ 之间的距离 $d_2$．由距离公式与平方关系，
+  $$
+    d_2^2=\left(\cos\alpha-\cos\beta\right)^2+\left(\sin\alpha-\sin\beta\right)^2=2-2\left(\cos\alpha\cos\beta+\sin\alpha\sin\beta\right) ;
+  $$
+  由公理~\ref{ax:ev14:circle}（1），
+  $$
+    d_1^2=\left(\cos\left(\alpha-\beta\right)-1\right)^2+\sin^2\left(\alpha-\beta\right)=2-2\cos\left(\alpha-\beta\right) .
+  $$
+  由 $d_1^2=d_2^2$ 得差角公式．
+  \item 由公理~\ref{ax:ev14:circle}（1），$\cos0=1$，$\sin0=0$，$\cos\dfrac\pi2=0$，$\sin\dfrac\pi2=1$，$\cos\pi=-1$，$\sin\pi=0$．在差角公式中依次取 $\alpha=0$、$\dfrac\pi2$、$\pi$，得
+  $$
+    \cos\left(-\beta\right)=\cos\beta\text{，}\quad\cos\left(\dfrac\pi2-\beta\right)=\sin\beta\text{，}\quad\cos\left(\pi-\beta\right)=-\cos\beta .
+  $$
+
+  在第二式中将 $\beta$ 替换为 $\dfrac\pi2-\beta$，得 $\sin\left(\dfrac\pi2-\beta\right)=\cos\beta$；将 $\beta$ 替换为 $-\beta$，并利用第三式与第二式，得
+  $$
+    \sin\left(-\beta\right)=\cos\left(\dfrac\pi2+\beta\right)=\cos\left(\pi-\left(\dfrac\pi2-\beta\right)\right)=-\cos\left(\dfrac\pi2-\beta\right)=-\sin\beta .
+  $$
+
+  由差角公式与奇偶性，$\cos\left(\alpha+\beta\right)=\cos\left(\alpha-\left(-\beta\right)\right)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$．
+
+  由差角公式与上面的诱导公式，$\sin\left(\alpha+\beta\right)=\cos\left(\left(\dfrac\pi2-\alpha\right)-\beta\right)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$．将 $\beta$ 替换为 $-\beta$，由奇偶性得 $\sin\left(\alpha-\beta\right)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$．
+  \item 由 $\alpha=u+v$，$\beta=u-v$ 及（2），
+  $$
+    \cos\alpha-\cos\beta=\cos\left(u+v\right)-\cos\left(u-v\right)=-2\sin u\sin v=-2\sin\dfrac{\alpha+\beta}2\sin\dfrac{\alpha-\beta}2 .
+  $$
+
+  设 $0\leq\beta<\alpha\leq\pi$，则 $0<\dfrac{\alpha+\beta}2<\pi$，$0<\dfrac{\alpha-\beta}2\leq\dfrac\pi2$．由公理~\ref{ax:ev14:circle}（3），两个正弦都为正，故 $\cos\alpha<\cos\beta$，余弦函数在 $\left[0,\pi\right]$ 上为严格减函数（定义~\ref{def:foundation:monotonicity}）．
+\end{parts}
+\end{proof}
+\begin{remark}
+全部公式都由差角公式推出，而差角公式只比较了两条弦的长度，没有借助图形，也没有循环．正弦的奇偶性借助 $\alpha=\pi$ 的情形得到，不必另作讨论．余弦的单调性只依赖于公理~\ref{ax:ev14:circle}（3）：上半圆上的点纵坐标为正．和角公式在例2中将三角函数之和的各个频率分开；和角与差角的余弦公式相加，在第~\ref{task:ev14:chebyshev}~题中给出切比雪夫多项式的递推．
+\end{remark}
+
+% 题源ID：EVII-14-P04；类别：原创；数学来源：经典结论（切比雪夫多项式）；精确路径：Exercises/Exercise14/content.tex；题号：第4题；范围：由多倍角表示判断哪些正整数次数使原点成为零点。原12节第2题，删去求 T2、T3、T4 的计算；第五轮改为引导式小问：(a) 先由和角公式证明余弦的三项关系，(b) 给出相邻两项合成的命题 Q(n) 并归纳证明次数与首项系数，(c) 仿照 (b) 对 cos nθ 的表示归纳；教学功能：从相邻两项的归纳证明迁移到零点判别。由递推定义的多项式，对相邻两项合成的命题归纳，证明整系数、首项系数与cos nθ的多项式表示（讲义板块一）．
+\needlines{16}
+\begin{definition}[切比雪夫多项式]\label{def:ev14:chebyshev}%
+  令 $T_0\left(x\right)=1$，$T_1\left(x\right)=x$，$T_{n+1}\left(x\right)=2xT_n\left(x\right)-T_{n-1}\left(x\right)$（$n\in\N^*$），所得的多项式 $T_n$（$n\in\N$）称为切比雪夫多项式．
+\end{definition}
+
+\begin{theorem}[切比雪夫多项式的性质]\label{thm:ev14:chebyshev}%
+  设 $n\in\N^*$，则
+  \begin{points}
+    \item $T_n$ 是整系数的 $n$ 次多项式，首项系数为 $2^{n-1}$；
+    \item 对任意实数 $\theta$，$T_n\left(\cos\theta\right)=\cos n\theta$．
+  \end{points}
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev14:chebyshev}%
+记 $T_n$（$n\in\N$）为切比雪夫多项式（定义~\ref{def:ev14:chebyshev}）．
+
+\begin{parts}
+  \item
+  由定理~\ref{thm:ev14:sum}证明：对任意实数 $\theta$ 与 $k\in\N^*$，$\cos\left(k+2\right)\theta+\cos k\theta=2\cos\theta\cos\left(k+1\right)\theta$．
+  \answerspace{7}
+
+  \needlines{11}
+  \item
+  记 $Q\left(n\right)$：$T_n$、$T_{n+1}$ 分别是整系数的 $n$ 次、$n+1$ 次多项式，首项系数分别为 $2^{n-1}$、$2^n$．用数学归纳法证明 $Q\left(n\right)$ 对一切 $n\in\N^*$ 成立，从而证明定理~\ref{thm:ev14:chebyshev}中的（1）．
+  \answerspace{11}
+
+  \needlines{14}
+  \item
+  仿照第（2）问，将相邻两项的结论合成一个命题，利用第（1）问证明定理~\ref{thm:ev14:chebyshev}中的（2）．据此求使 $T_n\left(0\right)=0$ 的全部正整数 $n$．
+  \answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 将 $\left(k+2\right)\theta$ 与 $k\theta$ 分别写成 $\left(k+1\right)\theta+\theta$ 与 $\left(k+1\right)\theta-\theta$，展开后相加．
+  \item $Q\left(1\right)$ 由 $T_1$ 与 $T_2=2xT_1-T_0$ 检验；归纳步骤中，$T_{k+2}=2xT_{k+1}-T_k$ 的首项来自 $2xT_{k+1}$，比较 $T_k$ 的次数．
+  \item 用同一个角的余弦表示多项式的自变量，比较两边的初值与递推关系．哪个角可以用来研究 $T_n\left(0\right)$？
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由定理~\ref{thm:ev14:sum}中的和角与差角的余弦公式，
+  $$
+    \cos\left(k+2\right)\theta+\cos k\theta=\cos\left(\left(k+1\right)\theta+\theta\right)+\cos\left(\left(k+1\right)\theta-\theta\right)=2\cos\theta\cos\left(k+1\right)\theta .
+  $$
+  \item 由定义，$T_2=2x\cdot x-1=2x^2-1$，故 $Q\left(1\right)$ 由 $T_1=x$，$T_2=2x^2-1$ 成立．
+
+  设 $Q\left(k\right)$ 成立．$2xT_{k+1}$ 是整系数的 $k+2$ 次多项式，首项系数为 $2^{k+1}$；$T_k$ 是整系数多项式，次数 $k<k+2$，相减不改变首项．故 $T_{k+2}=2xT_{k+1}-T_k$ 是整系数的 $k+2$ 次多项式，首项系数为 $2^{k+1}$，又 $T_{k+1}$ 满足要求，$Q\left(k+1\right)$ 成立．
+
+  由定理~\ref{thm:ev10:induction}，$Q\left(n\right)$ 对一切 $n\in\N^*$ 成立，其前一半即定理中的（1）．
+  \item 记 $R\left(n\right)$：对任意 $\theta$，$T_n\left(\cos\theta\right)=\cos n\theta$ 且 $T_{n+1}\left(\cos\theta\right)=\cos\left(n+1\right)\theta$．由定理~\ref{thm:ev14:sum}，$\cos2\theta=\cos^2\theta-\sin^2\theta=2\cos^2\theta-1=T_2\left(\cos\theta\right)$，又 $T_1\left(\cos\theta\right)=\cos\theta$，故 $R\left(1\right)$ 成立．
+
+  设 $R\left(k\right)$ 成立．由递推与第（1）问，
+  $$
+    T_{k+2}\left(\cos\theta\right)=2\cos\theta\cos\left(k+1\right)\theta-\cos k\theta=\cos\left(k+2\right)\theta ,
+  $$
+  $R\left(k+1\right)$ 成立．由定理~\ref{thm:ev10:induction}，$R\left(n\right)$ 对一切 $n\in\N^*$ 成立，即得（2）．
+
+  取 $\theta=\dfrac{\pi}{2}$，得 $T_n\left(0\right)=\cos\dfrac{n\pi}{2}$，故所求的 $n$ 恰为全部正奇数．
+\end{parts}
+\end{proof}
+\begin{remark}
+递推中 $T_{n+1}$ 由前两项决定，只知道 $T_k$ 的性质不足以推出 $T_{k+2}$，所以第（2）（3）问都将相邻两项合成一个命题再归纳．第（1）问的三项关系与切比雪夫多项式的递推形式相同，这正是定义中递推的来源．定理中的（2）说明 $\cos n\theta$ 是 $\cos\theta$ 的多项式，例如 $\cos3\theta=4\cos^3\theta-3\cos\theta$；（2）应用于第~\ref{task:ev14:minimax}~题．
+\end{remark}
+
+% 题源ID：EVII-14-P05；类别：原创；数学来源：经典问题（三次多项式在[-1,1]上的最小偏差）；精确路径：Exercises/Exercise14/content.tex；题号：第5题；范围：由原12节第4题精简：取到±1的点改由因式分解求出，不再依赖已删的特殊角一题；删去区间[0,1]的反例一问；第五轮在 (a) 中给出换元 x=cos θ 与两个因式分解式，(b) 给出组合恒等式，(c) 保留为开放的求解；教学功能：切比雪夫多项式的极值交错与最小偏差（讲义板块四）．
+\needlines{15}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev14:minimax}%
+设 $a,b,c$ 为实数，$p\left(x\right)=x^3+ax^2+bx+c$．
+
+\begin{parts}
+  \item
+  设 $x\in\left[-1,1\right]$．取 $\theta$ 使 $x=\cos\theta$（公理~\ref{ax:ev14:circle}（4）），利用定理~\ref{thm:ev14:chebyshev}证明 $\left\lvert4x^3-3x\right\rvert\leq1$；再验证 $1-\left(4x^3-3x\right)=\left(1-x\right)\left(2x+1\right)^2$，$1+\left(4x^3-3x\right)=\left(1+x\right)\left(2x-1\right)^2$，求 $\left[-1,1\right]$ 中使 $\left\lvert4x^3-3x\right\rvert=1$ 的全部 $x$．
+  \answerspace{14}
+
+  \needlines{11}
+  \item
+  证明 $p\left(1\right)-p\left(-1\right)-2p\left(\dfrac12\right)+2p\left(-\dfrac12\right)=\dfrac32$，并由此证明：存在 $x\in\left[-1,1\right]$，使 $\left\lvert p\left(x\right)\right\rvert\geq\dfrac14$．
+  \answerspace{11}
+
+  \needlines{11}
+  \item
+  求全部实数 $a,b,c$，使对任意 $x\in\left[-1,1\right]$，$\left\lvert p\left(x\right)\right\rvert\leq\dfrac14$，并证明．
+  \answerspace{13}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 点 $\left(x,\sqrt{1-x^2}\right)$ 在单位圆上；$4x^3-3x=T_3\left(x\right)$；由因式分解式，等号只在使某个因式为 $0$ 的点处成立．
+  \item 展开计算时 $a$、$c$ 的项成对抵消；再仿照例1，假设对一切 $x$ 都有 $\left\lvert p\left(x\right)\right\rvert<\dfrac14$，用定理~\ref{thm:ev12:triangle}导出矛盾．
+  \item 由第（2）问的等式，讨论四个点处同时取等号的条件，求出 $a,b,c$；充分性利用第（1）问．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 设 $x\in\left[-1,1\right]$，点 $\left(x,\sqrt{1-x^2}\right)$ 在单位圆上，由公理~\ref{ax:ev14:circle}（4），存在 $\theta$ 使 $x=\cos\theta$．由定义~\ref{def:ev14:chebyshev}，$T_2\left(x\right)=2x^2-1$，$T_3\left(x\right)=2x\left(2x^2-1\right)-x=4x^3-3x$．由定理~\ref{thm:ev14:chebyshev}，$4x^3-3x=T_3\left(\cos\theta\right)=\cos3\theta$，由定理~\ref{thm:ev14:sum}中的平方关系，$\cos^23\theta\leq1$，故 $\left\lvert4x^3-3x\right\rvert\leq1$．
+
+  展开可验证两个因式分解式．在 $\left[-1,1\right]$ 上，$4x^3-3x=1$ 当且仅当 $\left(1-x\right)\left(2x+1\right)^2=0$，即 $x=1$ 或 $-\dfrac12$；$4x^3-3x=-1$ 当且仅当 $x=-1$ 或 $\dfrac12$．
+
+  所以使 $\left\lvert4x^3-3x\right\rvert=1$ 的全部 $x$ 为 $\pm1$、$\pm\dfrac12$，且 $4x^3-3x$ 在 $1,\dfrac12,-\dfrac12,-1$ 处依次取 $1,-1,1,-1$．
+  \item $p\left(1\right)-p\left(-1\right)=2+2b$，$p\left(\dfrac12\right)-p\left(-\dfrac12\right)=\dfrac14+b$，故所给组合等于 $\left(2+2b\right)-2\left(\dfrac14+b\right)=\dfrac32$．
+
+  若对一切 $x\in\left[-1,1\right]$，$\left\lvert p\left(x\right)\right\rvert<\dfrac14$，由定理~\ref{thm:ev12:triangle}，
+  $$
+    \dfrac32\leq\left\lvert p\left(1\right)\right\rvert+\left\lvert p\left(-1\right)\right\rvert+2\left\lvert p\left(\dfrac12\right)\right\rvert+2\left\lvert p\left(-\dfrac12\right)\right\rvert<\dfrac14+\dfrac14+\dfrac12+\dfrac12=\dfrac32 ,
+  $$
+  矛盾．所以存在 $x\in\left[-1,1\right]$，使 $\left\lvert p\left(x\right)\right\rvert\geq\dfrac14$．
+  \item 只有 $a=c=0$，$b=-\dfrac34$．
+
+  若 $\left\lvert p\right\rvert\leq\dfrac14$，由定理~\ref{thm:ev01:absolute}（$s\leq\left\lvert s\right\rvert$），$p\left(1\right)\leq\dfrac14$，$-p\left(-1\right)\leq\dfrac14$，$-2p\left(\dfrac12\right)\leq\dfrac12$，$2p\left(-\dfrac12\right)\leq\dfrac12$．四式左边之和恰为 $\dfrac32$，等于右边之和，故四式都取等号：$p\left(1\right)=\dfrac14$，$p\left(-1\right)=-\dfrac14$，$p\left(\dfrac12\right)=-\dfrac14$，$p\left(-\dfrac12\right)=\dfrac14$．
+
+  由 $p\left(1\right)+p\left(-1\right)=2a+2c=0$，$p\left(\dfrac12\right)+p\left(-\dfrac12\right)=\dfrac a2+2c=0$，得 $a=c=0$；再由 $p\left(1\right)=1+b=\dfrac14$ 得 $b=-\dfrac34$．
+
+  反之，$x^3-\dfrac34x=\dfrac{4x^3-3x}4$，由第（1）问，对任意 $x\in\left[-1,1\right]$，它的绝对值不超过 $\dfrac14$．
+\end{parts}
+\end{proof}
+\begin{remark}
+四个点 $\pm1$、$\pm\dfrac12$ 正是 $T_3$ 交替取 $\pm1$ 的点（第（1）问），组合系数的符号与 $T_3$ 在这些点的符号一致，所以能同时取等号；这与例1在三点取带符号的组合是同一方法．一般地，首项系数为 $1$ 的 $n$ 次多项式在 $\left[-1,1\right]$ 上的最大绝对值不小于 $\dfrac1{2^{n-1}}$，由 $\dfrac{T_n}{2^{n-1}}$ 取到，这里不要求证明．
+\end{remark}
+
+\answertable

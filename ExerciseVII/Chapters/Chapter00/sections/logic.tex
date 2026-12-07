@@ -1,0 +1,42 @@
+% !FRR editorial-standard: 2026-07
+% 仅收录本册20节所需定义；保留范围及对应Exercise见book/foundations-scope.json．
+% 2026-11-12 第六轮：集合的表示移至命题之后、量词之前，量词与描述法所用的 x∈D 均在使用前定义．
+\begin{definition}[命题与条件]\label{def:foundation:proposition}
+  可以判断真假的陈述句称为命题．含有变量 $x$ 的陈述句，若 $x$ 在给定范围内取每个确定的值时都成为命题，则称为关于 $x$ 的条件，记为 $P\left(x\right)$．
+\end{definition}
+
+\begin{definition}[集合的表示]\label{def:foundation:sets}
+  一些确定的对象组成的整体称为集合，这些对象称为集合的元素．$x\in A$、$x\notin A$ 分别表示 $x$ 属于、不属于集合 $A$．集合中的元素不重复计入，排列次序不影响集合．不含元素的集合称为空集，记为 $\varnothing$．
+
+  将元素列在花括号内表示集合，称为列举法．设 $D$ 为集合，若 $x$ 取 $D$ 中每个元素时 $P\left(x\right)$ 都成为命题，则称 $P\left(x\right)$ 为关于 $x\in D$ 的条件；$\left\{x\in D\mid P\left(x\right)\right\}$ 表示由 $D$ 中满足 $P\left(x\right)$ 的全部元素组成的集合，称为描述法，范围明确时也写作 $\left\{x\mid P\left(x\right)\right\}$．若对每个 $x\in D$ 给出确定的对象 $t_x$（通常是含 $x$ 的式子），则 $x$ 取遍 $D$ 时全部 $t_x$ 组成的集合记为 $\left\{t_x\mid x\in D\right\}$．
+\end{definition}
+
+\begin{definition}[任意]\label{def:ev01:all}
+  对任意、对所有等短语称为全称量词，记为 $\forall$；含有全称量词的命题称为全称量词命题．$\forall x\in D,\ P\left(x\right)$ 表示 $D$ 中每个元素 $x$ 都满足条件 $P\left(x\right)$．
+\end{definition}
+
+\begin{definition}[存在]\label{def:ev01:exists}
+  存在、有一个等短语称为存在量词，记为 $\exists$；含有存在量词的命题称为存在量词命题．$\exists x\in D,\ P\left(x\right)$ 表示至少有一个 $x\in D$ 满足条件 $P\left(x\right)$．
+\end{definition}
+
+\begin{definition}[存在唯一]\label{def:foundation:unique}
+  存在唯一的 $x\in D$ 满足条件 $P\left(x\right)$，表示至少有一个这样的 $x$，且对任意满足 $P$ 的 $x_1,x_2\in D$，都有 $x_1=x_2$．
+\end{definition}
+
+\begin{definition}[推出与当且仅当]\label{def:ev01:iff}
+  设 $P,Q$ 为命题．$P\Rightarrow Q$ 表示若 $P$ 成立，则 $Q$ 成立；$P\Leftrightarrow Q$ 表示 $P\Rightarrow Q$ 且 $Q\Rightarrow P$，读作 $P$ 当且仅当 $Q$．若 $P,Q$ 是关于 $x\in D$ 的条件，$P\Rightarrow Q$ 指对任意 $x\in D$，$P\left(x\right)$ 成立时 $Q\left(x\right)$ 成立，$P\Leftrightarrow Q$ 的含义相应．
+\end{definition}
+
+\begin{definition}[命题的否定与四种命题]\label{def:foundation:negation}
+  设 $P$ 为命题．断言 $P$ 不成立的陈述也是命题，称为 $P$ 的否定，也记作非 $P$；$P$ 与它的否定恰有一个为真．命题 $\forall x\in D,\ P\left(x\right)$ 的否定是 $\exists x\in D$，$P\left(x\right)$ 不成立；命题 $\exists x\in D,\ P\left(x\right)$ 的否定是 $\forall x\in D$，$P\left(x\right)$ 不成立．
+
+  设命题 $p$ 为：若 $P$，则 $Q$．交换条件与结论所得的命题（若 $Q$，则 $P$）称为 $p$ 的逆命题；将条件与结论分别替换为各自的否定所得的命题（若非 $P$，则非 $Q$）称为 $p$ 的否命题；同时交换并否定所得的命题（若非 $Q$，则非 $P$）称为 $p$ 的逆否命题．$p$ 与它的逆否命题同真同假（教材结论）．
+\end{definition}
+
+\begin{definition}[必要条件与充分条件]\label{def:ev01:conditions}
+  若 $P\Rightarrow Q$，则称 $Q$ 是 $P$ 的必要条件，$P$ 是 $Q$ 的充分条件；若 $P\Leftrightarrow Q$，则称 $P$ 与 $Q$ 互为充要条件．
+\end{definition}
+
+\begin{definition}[反例]\label{def:ev01:counterexample}
+  对命题 $\forall x\in D,\ P\left(x\right)$，若 $x_0\in D$ 而 $P\left(x_0\right)$ 不成立，则 $x_0$ 称为该命题的反例．特别地，若 $P,Q$ 是关于 $x\in D$ 的条件，使 $P\left(x_0\right)$ 成立而 $Q\left(x_0\right)$ 不成立的 $x_0\in D$ 称为 $P\Rightarrow Q$ 的反例．
+\end{definition}

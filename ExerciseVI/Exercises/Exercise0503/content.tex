@@ -1,0 +1,165 @@
+\unit{0503}
+
+\begin{exercise}[2024年南洋模范中学高二下期末·T6]
+掷一枚质地均匀的骰子，设 $A$ 为点数在 $\left\{2,4,5\right\}$ 中的事件，$B$ 为点数在 $\left\{1,2,4,6\right\}$ 中的事件．则 $P\left(A\mid B\right)=$\blank{$\dfrac12$}．
+\end{exercise}
+\begin{solution}
+在 $B$ 发生的条件下，$1,2,4,6$ 四个点数等可能，其中 $2,4$ 使 $A$ 发生，故 $P\left(A\mid B\right)=\dfrac{2}{4}=\dfrac12$．
+\end{solution}
+
+\begin{exercise}[2024年上海中学高二下期终·T15]
+一枚质地均匀的硬币独立抛掷 $3$ 次．设 $A$ 为“至少两次正面朝上”，$B$ 为“第三次正面朝上”，则 $P\left(B\mid A\right)=$\blank{$\dfrac34$}．
+\end{exercise}
+\begin{solution}
+在 $A$ 发生的条件下，前三次的结果只有正正正、正正反、正反正、反正正，四种结果等可能．
+
+其中 $3$ 种的第三次为正面，故 $P\left(B\mid A\right)=\dfrac{3}{4}$．
+\end{solution}
+
+\begin{exercise}[2024年复兴高级中学高二下期中·T10]
+独立掷一枚质地均匀的骰子两次，所得点数依次为 $b,c$．已知至少有一次掷出 $5$ 点，则方程 $x^2+bx+c=0$ 有实数根的概率为\blank{$\dfrac7{11}$}．
+\end{exercise}
+\begin{solution}
+满足 $b=5$ 或 $c=5$ 的等可能有序数对有 $6+6-1=11$ 个．
+
+若 $b=5$，则判别式 $25-4c\geq1$，满足条件的数对有 $6$ 个．
+
+若 $c=5$ 且 $b\ne5$，则由 $b^2-20\geq0$ 得 $b=6$，另有 $1$ 个数对．
+
+所以所求概率为 $\dfrac{6+1}{11}=\dfrac7{11}$．
+\end{solution}
+
+\begin{exercise}[2023届建平中学高三三模·T8]
+同时独立掷三枚质地均匀的骰子．已知恰有一个向上的点数为 $2$，则三个向上的点数互不相同的概率为\blank{$\dfrac45$}．
+\end{exercise}
+\begin{solution}
+恰有一个点数为 $2$ 时，可先定出这个 $2$ 的位置，再分别确定其余两枚的点数．因而有 $3\times5^2$ 个等可能结果．
+
+其余两枚点数不同的结果有 $3\times5\times4$ 个．
+
+所以所求概率为 $\dfrac{3\times5\times4}{3\times5^2}=\dfrac{4}{5}$．
+\end{solution}
+
+\begin{exercise}[2024届延安中学高三上期中·T10]
+从 $1,2,\ldots,n$ 这 $n$ 个正整数中（$2\leq n\leq10$）依次等可能地不放回抽取两个数．设 $A$ 为“第一次取到质数”，$B$ 为“第二次取到的数不是质数”．若 $P\left(B\mid A\right)=\dfrac{1}{2}$，则所有满足条件的 $n$ 的和为\blank{$15$}．
+\end{exercise}
+\begin{solution}
+设 $1$ 至 $n$ 间有 $r$ 个质数．第一次取到质数后，剩余 $n-1$ 个数中有 $n-r$ 个非质数．
+
+由 $\dfrac{n-r}{n-1}=\dfrac{1}{2}$ 得 $r=\dfrac{n+1}{2}$，故 $n$ 为奇数．
+
+$n=3,5,7,9$ 时对应的 $r$ 依次为 $2,3,4,4$，满足条件的是 $3,5,7$．故所求和为 $15$．
+\end{solution}
+
+\begin{exercise}[2023届大同中学高三三模·T8]
+$A$ 罐中有 $2$ 个白球和 $1$ 个黑球，$B$ 罐中有 $3$ 个白球．每轮从两罐分别等可能地各取一球并交换到对方罐中．两轮交换后，黑球在 $A$ 罐中的概率为\blank{$\dfrac59$}．
+\end{exercise}
+\begin{solution}
+第一轮后，黑球留在 $A$ 罐的概率为 $\dfrac23$，移到 $B$ 罐的概率为 $\dfrac13$．
+
+若第一轮后在 $A$ 罐，第二轮留在 $A$ 罐的概率为 $\dfrac23$．若第一轮后在 $B$ 罐，第二轮移回 $A$ 罐的概率为 $\dfrac13$．
+
+按第一轮后黑球的位置应用全概率公式，所求概率为 $\left(\dfrac23\right)^2+\left(\dfrac13\right)^2=\dfrac59$．
+\end{solution}
+
+\begin{exercise}[2024届交大附中高三上期末·T15]
+甲箱有 $5$ 个红球、$2$ 个白球和 $3$ 个黑球，乙箱有 $4$ 个红球、$3$ 个白球和 $3$ 个黑球．先从甲箱等可能地取一球放入乙箱，再从乙箱等可能地取一球．设 $A_1,A_2,A_3$ 分别为第一次取到红、白、黑球，$B$ 为第二次取到红球．选出所有正确的命题．
+\begin{choices}(1)
+\task $P\left(B\right)=\dfrac{2}{5}$．
+\task $P\left(B\mid A_1\right)=\dfrac{5}{11}$．
+\task $B$ 与 $A_1$ 不相互独立．
+\task $A_1,A_2,A_3$ 两两互斥．
+\end{choices}
+\end{exercise}
+\begin{solution}
+甲箱转入红球时乙箱增至 $5$ 个红球，其余两种情形仍为 $4$ 个红球．乙箱转入后共有 $11$ 球，故 B 对．
+
+按是否转入红球分类，$P\left(B\right)=\dfrac{5}{10}\times\dfrac{5}{11}+\dfrac{5}{10}\times\dfrac{4}{11}=\dfrac{9}{22}$，故 A 错．
+
+由 $\dfrac{5}{11}\ne\dfrac{9}{22}$，知 $P\left(B\mid A_1\right)\ne P\left(B\right)$，C 对．
+
+一次只能抽出一种颜色的球，故 D 对．选 B、C、D．
+\end{solution}
+
+\begin{exercise}[2024年复旦附中高二下3月检测·T15]
+袋中有标号为 $1,2,3,4,5,6$ 的六个球，依次等可能地有放回抽取两次，每次取一球．设 $A$、$B$ 分别为第一次取出 $1$ 号和第二次取出 $2$ 号，$C$、$D$ 分别为所取两球标号之和等于 $8$ 和等于 $7$．选出所有正确的命题．
+\begin{choices}(2)
+\task $A$ 与 $C$ 相互独立．
+\task $A$ 与 $D$ 相互独立．
+\task $B$ 与 $C$ 相互独立．
+\task $C$ 与 $D$ 相互独立．
+\end{choices}
+\end{exercise}
+\begin{solution}
+共有 $36$ 个等可能有序结果．$C$ 含 $5$ 个结果，$D$ 含 $6$ 个结果，$P\left(A\right)=P\left(B\right)=\dfrac{1}{6}$．
+
+$A\cap C$ 为空，且 $P\left(A\right)P\left(C\right)>0$，故 A 错．
+
+$A\cap D$ 恰对应 $\left(1,6\right)$，$P\left(A\cap D\right)=\dfrac{1}{36}=P\left(A\right)P\left(D\right)$，故 B 对．
+
+$B\cap C$ 恰对应 $\left(6,2\right)$，$P\left(B\cap C\right)=\dfrac{1}{36}\ne P\left(B\right)P\left(C\right)=\dfrac{5}{216}$，故 C 错．
+
+$C$ 与 $D$ 互斥且概率均大于 $0$，故 D 错．选 B．
+\end{solution}
+
+\begin{exercise}[2024年上海中学高二下期终·T18]
+某公司将消费者分成 $A$、$B$、$C$ 三类．$A$ 类占 $30\%$，其中一年内复购的概率为 $60\%$．$B$ 类占 $40\%$，其中一年内复购的概率为 $30\%$．全体消费者一年内复购的概率为 $33\%$．
+\begin{parts}
+\item 求 $C$ 类所占比例及其中一年内复购的概率．\answerspace{7}
+\item 在一年内复购的消费者中随机选一人，求其属于 $B$ 类的概率．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item $C$ 类占 $1-0.30-0.40=0.30$．设 $C$ 类中一年内复购的概率为 $p$．
+
+按三类应用全概率公式，$0.33=0.30\times0.60+0.40\times0.30+0.30p$，得 $p=0.10$．
+
+\item 记 $R$ 为一年内复购的事件．则 $P\left(B\cap R\right)=0.40\times0.30=0.12$．
+
+所以 $P\left(B\mid R\right)=\dfrac{P\left(B\cap R\right)}{P\left(R\right)}=\dfrac{0.12}{0.33}=\dfrac{4}{11}$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024年建平中学高二下期中·T19]
+某厂每箱产品装 $20$ 件．每件产品不合格的概率均为 $p$（$0<p<1$），各件是否合格相互独立．现随机抽取一箱中的四件产品检验．
+\begin{parts}
+\item 求这四件产品中恰有两件不合格的概率 $f\left(p\right)$．\answerspace{7}
+\item 求 $f\left(p\right)$ 的最大值点．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 四件产品中恰有两件不合格有 $\dbinom42$ 种位置选法，各选法的概率都是 $p^2\left(1-p\right)^2$．
+
+所以 $f\left(p\right)=6p^2\left(1-p\right)^2$．
+
+\item 当 $0<p<1$ 时，$0<p\left(1-p\right)=\dfrac14-\left(p-\dfrac12\right)^2\leq\dfrac14$，等号仅在 $p=\dfrac12$ 时成立．
+
+因此 $f\left(p\right)$ 的最大值点为 $p=\dfrac12$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024年南洋模范中学高二下期末·T19（2）]
+$A$ 箱有 $3$ 道选择题和 $3$ 道填空题，$B$ 箱有 $4$ 道选择题和 $4$ 道填空题．甲从 $A$ 箱随机抽出两道不同的题目，将两题都放入 $B$ 箱．随后乙从 $B$ 箱随机抽题．
+\begin{parts}
+\item 求乙抽到的第一道题是选择题的概率．\answerspace{7}
+\item 已知乙抽到的第一道题是选择题，求甲抽出的两道题都是选择题的概率．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 记 $H_i$ 为甲抽出 $i$ 道选择题的事件，$C$ 为乙先抽到选择题的事件．$P\left(H_0\right)=P\left(H_2\right)=\dfrac15$，$P\left(H_1\right)=\dfrac35$．
+
+因为移题后 $B$ 箱共有 $10$ 道题且有 $4+i$ 道选择题，故 $P\left(C\mid H_i\right)=\dfrac{4+i}{10}$．
+
+全概率公式给出 $P\left(C\right)=\dfrac15\times\dfrac4{10}+\dfrac35\times\dfrac5{10}+\dfrac15\times\dfrac6{10}=\dfrac12$．
+
+\item 因 $P\left(H_2\cap C\right)=\dfrac15\times\dfrac6{10}=\dfrac3{25}$，故 $P\left(H_2\mid C\right)=\dfrac{P\left(H_2\cap C\right)}{P\left(C\right)}=\dfrac6{25}$．
+
+\end{parts}
+\end{solution}
+
+\answertable

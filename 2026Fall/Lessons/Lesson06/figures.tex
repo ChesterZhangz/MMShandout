@@ -1,0 +1,424 @@
+% 第六课图形（两个班共用）。曲线均由函数表达式直接绘制，标注点的坐标由方程算出，横纵单位相同。
+
+% ------------------------------------------------------------------ 知识梳理
+% 正弦型函数的对称性：y=sin(2x-pi/3)，T=pi。
+% 最高点 P(5pi/12,1)=(1.3090,1)，最低点 Q(11pi/12,-1)=(2.8798,-1)；
+% 零点 pi/6=0.5236，2pi/3=2.0944，7pi/6=3.6652，其中 C(2pi/3,0) 为对称中心。
+\newcommand{\FigSineProps}{%
+\begin{tikzpicture}[scale=0.82]
+\draw[mms/axis] (-0.45,0)--(4.0,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.5)--(0,1.55) node[above] {$y$};
+\draw[mms/curve,domain=-0.35:3.8,samples=140] plot (\x,{sin(deg(2*\x-pi/3))});
+\draw[mms/guide] (1.3090,-1.15)--(1.3090,1.15);
+\draw[mms/guide] (2.8798,-1.15)--(2.8798,1.15);
+\draw[mms/mark,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (1.3090,1.3)--(2.0944,1.3) node[midway,above,font=\scriptsize] {$\tfrac T4$};
+\draw[mms/mark,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (1.3090,-1.3)--(2.8798,-1.3) node[midway,below,font=\scriptsize] {$\tfrac T2$};
+\node[mms/point] at (1.3090,1) {}; \node[mms/point] at (2.8798,-1) {};
+\node[mms/point] at (0.5236,0) {}; \node[mms/point] at (2.0944,0) {}; \node[mms/point] at (3.6652,0) {};
+\node[above left,font=\scriptsize] at (1.3090,1) {$P$};
+\node[below left,font=\scriptsize] at (2.8798,-1) {$Q$};
+\node[above right,font=\scriptsize] at (2.0944,0) {$C$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 相位区间：y=sin u，J=[pi/6, 3.3pi]=[0.5236,10.3673]；零点 pi,2pi,3pi,4pi=3.1416,6.2832,9.4248,12.5664。
+\newcommand{\FigPhaseWindow}{%
+\begin{tikzpicture}[scale=0.47]
+\fill[mmsSoft] (0.5236,-1.25) rectangle (10.3673,1.25);
+\draw[mms/axis] (-0.4,0)--(13.6,0) node[right] {$u$};
+\draw[mms/axis] (0,-1.5)--(0,1.7) node[above] {$y$};
+\draw[mms/curve,domain=0:13.1,samples=220] plot (\x,{sin(deg(\x))});
+\draw[mms/mark] (0.5236,-1.25)--(0.5236,1.25);
+\draw[mms/mark] (10.3673,-1.25)--(10.3673,1.25);
+\foreach \u/\l in {3.1416/\pi,6.2832/2\pi,9.4248/3\pi,12.5664/4\pi}{%
+  \node[mms/point] at (\u,0) {}; \node[below,font=\scriptsize] at (\u,-0.05) {$\l$};}
+\node[above,font=\scriptsize] at (0.5236,1.25) {$\varphi$};
+\node[above,font=\scriptsize] at (10.3673,1.25) {$\omega m+\varphi$};
+\end{tikzpicture}}
+
+% 图像变换：y=sin 2x（最高点 (pi/4,1)=(0.7854,1)）与 y=sin(2x+pi/3)（最高点 (pi/12,1)=(0.2618,1)）。
+\newcommand{\FigTransform}{%
+\begin{tikzpicture}[scale=.85]
+\draw[mms/axis] (-1.55,0)--(2.75,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.45)--(0,1.65) node[above] {$y$};
+\draw[mms/curve2,domain=-1.45:2.6,samples=140] plot (\x,{sin(deg(2*\x))});
+\draw[mms/curve,domain=-1.45:2.6,samples=140] plot (\x,{sin(deg(2*\x+pi/3))});
+\draw[mms/guide] (0.7854,0)--(0.7854,1); \draw[mms/guide] (0.2618,0)--(0.2618,1);
+\draw[mms/mark,-{Stealth[length=1.4mm]}] (0.7854,1.25)--(0.2618,1.25) node[midway,above] {$\frac\pi6$};
+\node[mms/point] at (0.7854,1) {}; \node[mms/point] at (0.2618,1) {};
+\node[below,font=\scriptsize,text=mmsAccent] at (2.3562,-1.0) {$y=\sin2x$};
+\node[below,font=\scriptsize,text=mmsMain] at (-0.95,-1.0) {$y=\sin\left(2x+\frac\pi3\right)$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 等值点：y=sin u 与 y=1/2，交点 u=pi/6,5pi/6,13pi/6=0.5236,2.6180,6.8068；
+% 对称轴 u=pi/2=1.5708（最高点），u=3pi/2=4.7124（最低点）。
+\newcommand{\FigEqualValues}{%
+\begin{tikzpicture}[scale=0.56]
+\draw[mms/axis] (-0.5,0)--(7.9,0) node[right] {$u$};
+\draw[mms/axis] (0,-1.5)--(0,1.55) node[above] {$y$};
+\draw[mms/curve,domain=-0.4:7.6,samples=160] plot (\x,{sin(deg(\x))});
+\draw[mms/line] (-0.4,0.5)--(7.6,0.5) node[right,font=\scriptsize] {$y=c$};
+\draw[mms/guide] (1.5708,-1.2)--(1.5708,1.2); \draw[mms/guide] (4.7124,-1.2)--(4.7124,1.2);
+\foreach \u/\l in {0.5236/P_1,2.6180/P_2,6.8068/P_3}{\node[mms/point] at (\u,0.5) {}; \node[above,font=\scriptsize] at (\u,0.55) {$\l$};}
+\draw[mms/mark,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (0.5236,-1.35)--(6.8068,-1.35) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$2\pi$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% ------------------------------------------------------------------ MMS1 例题
+% 2024奉贤二模T12 题图：取 y=sin(1.5x+pi/3)。C(-2pi/9,0)=(-0.6981,0)，B(0,sqrt3/2)=(0,0.8660)，
+% A(4pi/9,0)=(1.3963,0)，M(-4pi/9,-sqrt3/2)=(-1.3963,-0.8660)，M、C、B 共线。
+\newcommand{\FigFengxianSlopes}{%
+\begin{tikzpicture}[scale=1.15]
+\draw[mms/axis] (-2.05,0)--(2.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.25)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=-1.95:2.25,samples=140] plot (\x,{sin(deg(1.5*\x+pi/3))});
+\coordinate (A) at (1.3963,0); \coordinate (B) at (0,0.8660);
+\coordinate (C) at (-0.6981,0); \coordinate (M) at (-1.3963,-0.8660);
+\draw[mms/line] (M)--(B); \draw[mms/line] (M)--(A);
+\foreach \p in {A,B,C,M} \node[mms/point] at (\p) {};
+\node[above right,font=\scriptsize] at (A) {$A$}; \node[above left,font=\scriptsize] at (B) {$B$};
+\node[above left,font=\scriptsize] at (C) {$C$}; \node[below left,font=\scriptsize] at (M) {$M$};
+\node[below right,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 2022嘉定二模T12 解析：omega=8，t=omega(x-pi/4)，y=cos t，t 取遍 (-2pi,pi)=(-6.2832,3.1416)；
+% 区间内的零点 -3pi/2,-pi/2,pi/2=-4.7124,-1.5708,1.5708。
+\newcommand{\FigJiadingWindow}{%
+\begin{tikzpicture}[scale=0.55]
+\fill[mmsSoft] (-6.2832,-1.25) rectangle (3.1416,1.25);
+\draw[mms/axis] (-7.1,0)--(4.3,0) node[right] {$t$};
+\draw[mms/axis] (0,-1.5)--(0,1.75) node[above] {$y$};
+\draw[mms/curve,domain=-6.9:3.9,samples=180] plot (\x,{cos(deg(\x))});
+\foreach \u/\l in {-4.7124/-\frac{3\pi}2,-1.5708/-\frac\pi2,1.5708/\frac\pi2}{%
+  \node[mms/point] at (\u,0) {}; \node[below,font=\scriptsize] at (\u,-0.05) {$\l$};}
+\node[mms/open point] at (-6.2832,0) {}; \node[mms/open point] at (3.1416,0) {};
+\node[above,font=\scriptsize] at (-6.2832,1.25) {$-\frac{\omega\pi}4$};
+\node[above,font=\scriptsize] at (3.1416,1.25) {$\frac{\omega\pi}8$};
+\node[above right,font=\scriptsize] at (0,1) {$x=\frac\pi4$};
+\end{tikzpicture}}
+
+% 2023杨浦二模T11 解析：y=cos u 与 y=1/2，解 ±pi/3=±1.0472，±5pi/3=±5.2360，±7pi/3=±7.3304；
+% 以 0 为中心的区间 (-5pi/3,5pi/3) 内只有 ±pi/3。
+\newcommand{\FigYangpuWindow}{%
+\begin{tikzpicture}[scale=0.42]
+\fill[mmsSoft] (-5.2360,-1.25) rectangle (5.2360,1.25);
+\draw[mms/axis] (-8.0,0)--(8.4,0) node[right] {$u$};
+\draw[mms/axis] (0,-1.5)--(0,1.75) node[above] {$y$};
+\draw[mms/curve,domain=-7.8:7.8,samples=220] plot (\x,{cos(deg(\x))});
+\draw[mms/line] (-7.8,0.5)--(7.8,0.5);
+\foreach \u in {-1.0472,1.0472} \node[mms/point] at (\u,0.5) {};
+\foreach \u in {-7.3304,-5.2360,5.2360,7.3304} \node[mms/open point] at (\u,0.5) {};
+\node[below,font=\scriptsize] at (1.0472,-0.05) {$\frac\pi3$};
+\node[below,font=\scriptsize] at (5.2360,-0.05) {$\frac{5\pi}3$};
+\node[below,font=\scriptsize] at (-5.2360,-0.05) {$-\frac{5\pi}3$};
+\draw[mms/mark,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (-1.0472,-1.45)--(1.0472,-1.45) node[midway,below,font=\scriptsize] {$\frac{2\pi}3$};
+\draw[mms/mark,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (1.0472,-1.45)--(5.2360,-1.45) node[midway,below,font=\scriptsize] {$\frac{4\pi}3$};
+\end{tikzpicture}}
+
+% 2025黄浦二模T12 解析：取 a=0.3，y=2max{0.3,|sin x|}=max{0.6,2|sin x|}，x∈[0,2pi]；直线 y=b=1.5；
+% 交点 x=arcsin0.75=0.8481，pi-0.8481=2.2935，pi+0.8481=3.9897，2pi-0.8481=5.4351。
+\newcommand{\FigHuangpuMax}{%
+\begin{tikzpicture}[scale=0.62]
+\draw[mms/axis] (-0.3,0)--(6.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.3)--(0,2.6) node[above] {$y$};
+\draw[mms/curve,domain=0:6.2832,samples=400] plot (\x,{max(0.6,2*abs(sin(deg(\x))))});
+\draw[mms/line] (-0.1,1.5)--(6.5,1.5) node[right,font=\scriptsize] {$y=b$};
+\draw[mms/guide] (0,2)--(6.2832,2);
+\foreach \u in {0.8481,2.2935,3.9897,5.4351} \node[mms/point] at (\u,1.5) {};
+\node[left,font=\scriptsize] at (0,0.6) {$2\left\lvert a\right\rvert$};
+\node[left,font=\scriptsize] at (0,2) {$2$};
+\node[below,font=\scriptsize] at (3.1416,0) {$\pi$}; \node[below,font=\scriptsize] at (6.2832,0) {$2\pi$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 2024崇明二模T15 解析：y=sin(beta-pi/6)，beta∈[0,pi]；带形 0<=y<=sqrt3/2=0.8660；
+% beta=pi/6,pi/2,2pi/3,5pi/6=0.5236,1.5708,2.0944,2.6180。
+\newcommand{\FigChongmingUnique}{%
+\begin{tikzpicture}[scale=0.95]
+\fill[mmsSoft] (0,0) rectangle (3.25,0.8660);
+\draw[mms/axis] (-0.2,0)--(3.5,0) node[right] {$\beta$};
+\draw[mms/axis] (0,-0.75)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=0:3.1416,samples=120] plot (\x,{sin(deg(\x-pi/6))});
+\draw[mms/curve2,line width=1.4pt,domain=0.5236:1.5708,samples=60] plot (\x,{sin(deg(\x-pi/6))});
+\draw[mms/guide] (1.5708,0)--(1.5708,0.8660); \draw[mms/guide] (2.6180,0)--(2.6180,0.8660);
+\foreach \u/\v in {0.5236/0,1.5708/0.8660,2.6180/0.8660} \node[mms/point] at (\u,\v) {};
+\node[below,font=\scriptsize] at (0.5236,0) {$\frac\pi6$};
+\node[below,font=\scriptsize] at (1.5708,0) {$\frac\pi2$};
+\node[below,font=\scriptsize] at (2.6180,0) {$\frac{5\pi}6$};
+\node[left,font=\scriptsize] at (0,0.8660) {$\frac{\sqrt3}2$};
+\node[left,font=\scriptsize] at (0,-0.5) {$-\frac12$};
+\end{tikzpicture}}
+
+% 2024普陀一模T10 解析：y=sin(2x+pi/4)。
+% t=1/2：A(-pi/24,1/2)=(-0.1309,0.5)，B(7pi/24,1/2)=(0.9163,0.5)，C(23pi/24,1/2)=(3.0107,0.5)，AB 间最高点 x=pi/8=0.3927。
+% t=-1/2：A(-13pi/24,-1/2)=(-1.7017,-0.5)，B(-5pi/24,-1/2)=(-0.6545,-0.5)，C(11pi/24,-1/2)=(1.4399,-0.5)，AB 间最低点 x=-3pi/8=-1.1781。
+\newcommand{\FigPutuoPlus}{%
+\begin{tikzpicture}[scale=0.95]
+\draw[mms/axis] (-0.7,0)--(3.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=-0.6:3.4,samples=140] plot (\x,{sin(deg(2*\x+pi/4))});
+\draw[mms/line] (-0.6,0.5)--(3.4,0.5);
+\draw[mms/guide] (0.3927,0)--(0.3927,1);
+\foreach \u/\l in {-0.1309/A,0.9163/B,3.0107/C} {\node[mms/point] at (\u,0.5) {}; \node[above,font=\scriptsize] at (\u,0.55) {$\l$};}
+\end{tikzpicture}}
+\newcommand{\FigPutuoMinus}{%
+\begin{tikzpicture}[scale=0.95]
+\draw[mms/axis] (-2.2,0)--(2.1,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=-2.1:1.95,samples=140] plot (\x,{sin(deg(2*\x+pi/4))});
+\draw[mms/line] (-2.1,-0.5)--(1.95,-0.5);
+\draw[mms/guide] (-1.1781,0)--(-1.1781,-1);
+\foreach \u/\l in {-1.7017/A,-0.6545/B,1.4399/C} {\node[mms/point] at (\u,-0.5) {}; \node[below,font=\scriptsize] at (\u,-0.55) {$\l$};}
+\end{tikzpicture}}
+
+% ------------------------------------------------------------------ MMS2 例题
+% 2021虹口一模T15 解析：取 A=1，f(x)=-cos(2pi x/3)，b=1/2；交点 x=1,2,4；
+% 最高点 (3/2,1)，最低点 (3,-1)，(9/2,1)；递增区间 [3,9/2]。
+\newcommand{\FigHongkouPoints}{%
+\begin{tikzpicture}[scale=0.85]
+\draw[mms/axis] (-0.35,0)--(5.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=-0.25:4.95,samples=160] plot (\x,{-cos(deg(2*pi*\x/3))});
+\draw[mms/curve2,line width=1.4pt,domain=3:4.5,samples=60] plot (\x,{-cos(deg(2*pi*\x/3))});
+\draw[mms/line] (-0.25,0.5)--(4.95,0.5) node[right,font=\scriptsize] {$y=b$};
+\draw[mms/guide] (1.5,-1.15)--(1.5,1.15); \draw[mms/guide] (3,-1.15)--(3,1.15);
+\foreach \u in {1,2,4} {\node[mms/point] at (\u,0.5) {};}
+\foreach \u in {1,2,3,4} {\node[below,font=\scriptsize] at (\u,0) {$\u$};}
+\node[above,font=\scriptsize] at (1.5,1.15) {$x=\frac32$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 2022嘉定一模T15 解析：f(x)=2sin(2x-pi/6)；在 [pi/2,7pi/6]=[1.5708,3.6652] 上 f<=1，
+% 端点函数值为 1，x=5pi/6=2.6180 处取最小值 -2。
+\newcommand{\FigJiadingRange}{%
+\begin{tikzpicture}[scale=0.7]
+\draw[mms/axis] (-0.3,0)--(4.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.4)--(0,2.5) node[above] {$y$};
+\draw[mms/curve,domain=0:4.3,samples=150] plot (\x,{2*sin(deg(2*\x-pi/6))});
+\draw[mms/curve2,line width=1.4pt,domain=1.5708:3.6652,samples=80] plot (\x,{2*sin(deg(2*\x-pi/6))});
+\draw[mms/guide] (-0.1,1)--(4.4,1); \draw[mms/guide] (-0.1,-2)--(4.4,-2);
+\foreach \u/\v in {1.5708/1,2.6180/-2,3.6652/1} \node[mms/point] at (\u,\v) {};
+\node[left,font=\scriptsize] at (0,1) {$1$}; \node[left,font=\scriptsize] at (0,-2) {$-2$};
+\node[above,font=\scriptsize] at (1.5708,1) {$\frac\pi2$};
+\node[above,font=\scriptsize] at (3.6652,1) {$\frac{7\pi}6$};
+\node[below,font=\scriptsize] at (2.6180,-2) {$\frac{5\pi}6$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 2022浦东二模T15 解析：y=sin2x 与 y=cos2x 的交点 P_k(pi/8+k pi/2,(-1)^k sqrt2/2)；
+% P_{-1}(-1.1781,-0.7071)，P_0(0.3927,0.7071)，P_1(1.9635,-0.7071)，P_2(3.5343,0.7071)。
+\newcommand{\FigPudongTriangle}{%
+\begin{tikzpicture}[scale=0.85]
+\fill[mmsSoft] (0.3927,0.7071)--(1.9635,-0.7071)--(3.5343,0.7071)--cycle;
+\draw[mms/axis] (-1.6,0)--(4.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.45) node[above] {$y$};
+\draw[mms/curve,domain=-1.5:3.95,samples=170] plot (\x,{sin(deg(2*\x))});
+\draw[mms/curve2,domain=-1.5:3.95,samples=170] plot (\x,{cos(deg(2*\x))});
+\draw[mms/line] (0.3927,0.7071)--(1.9635,-0.7071)--(3.5343,0.7071)--cycle;
+\foreach \u/\v/\l/\pos in {-1.1781/-0.7071/P_{-1}/below,0.3927/0.7071/P_0/above,1.9635/-0.7071/P_1/below,3.5343/0.7071/P_2/above}
+  {\node[mms/point] at (\u,\v) {}; \node[\pos,font=\scriptsize] at (\u,\v) {$\l$};}
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% ------------------------------------------------------------------ MMS1 解析新增图
+% 2024延安中学高三9月考·T15（MMS1 例1）：ω=π/4，y=(x-2)^2 sin(πx/4)，x∈[-0.5,4.5]，
+% 关于直线 x=2 对称；零点 0、2、4；y(±0.5 外端)=-2.3918；(0,2) 内最大值约 0.8913（x=0.6289），(2,4) 内对称。
+\newcommand{\FigEvenShift}{%
+\begin{tikzpicture}[x=0.75cm,y=0.75cm]
+\draw[mms/axis] (-0.8,0)--(5.0,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.6)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=-0.5:4.5,samples=120] plot (\x,{(\x-2)*(\x-2)*sin(45*\x)});
+\draw[mms/guide] (2,-2.5)--(2,1.3) node[above] {$x=2$};
+\foreach \u in {0,2,4} \node[mms/point] at (\u,0) {};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\node[above right,font=\scriptsize] at (4,0) {$4$};
+\end{tikzpicture}}
+
+% 2022长宁二模·T16（MMS1 例3）：f(x)=2sin(x+π/3)，x∈[-3.3,1.6]；单调递增区间 [-5π/6,π/6]=[-2.6180,0.5236]，
+% 最小值点 (-2.6180,-2)，最大值点 (0.5236,2)，对称中心 (-π/3,0)=(-1.0472,0)；
+% x_1=-π/2=-1.5708（f=-1），x_2=-π/6=-0.5236（f=1）。
+\newcommand{\FigMonoCenter}{%
+\begin{tikzpicture}[x=0.65cm,y=0.65cm]
+\draw[mms/axis] (-3.6,0)--(2.0,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.4)--(0,2.6) node[above] {$y$};
+\draw[mms/curve2,domain=-3.3:1.6,samples=100] plot (\x,{2*sin(deg(\x+pi/3))});
+\draw[mms/curve,line width=1.3pt,domain=-2.6180:0.5236,samples=60] plot (\x,{2*sin(deg(\x+pi/3))});
+\draw[mms/guide] (-1.5708,0)--(-1.5708,-1) (-0.5236,0)--(-0.5236,1);
+\node[mms/point] at (-1.0472,0) {}; \node[mms/point] at (-1.5708,-1) {}; \node[mms/point] at (-0.5236,1) {};
+\node[mms/point] at (-2.6180,-2) {}; \node[mms/point] at (0.5236,2) {};
+\node[above left,font=\scriptsize] at (-1.0472,0) {$-\frac\pi3$};
+\node[left,font=\scriptsize] at (-1.5708,-1) {$x_1$}; \node[right,font=\scriptsize] at (-0.5236,1) {$x_2$};
+\end{tikzpicture}}
+
+% 2023闵行一模·T11（MMS1 例4）：y=2sin u，相位区间 [-π/6,2π/3]=[-0.5236,2.0944]；
+% 最大值点 (π/2,2)=(1.5708,2)，左端点 (-0.5236,-1)，右端点 (2.0944,1.7321)；区间外的最小值点 (-π/2,-2)=(-1.5708,-2)。
+\newcommand{\FigMinhangWindow}{%
+\begin{tikzpicture}[x=0.65cm,y=0.65cm]
+\fill[mmsSoft] (-0.5236,-2.2) rectangle (2.0944,2.2);
+\draw[mms/axis] (-2.2,0)--(3.3,0) node[right] {$u$};
+\draw[mms/axis] (0,-2.5)--(0,2.6) node[above] {$y$};
+\draw[mms/curve,domain=-2.0:3.0,samples=100] plot (\x,{2*sin(deg(\x))});
+\draw[mms/guide] (-0.5236,0)--(-0.5236,-1) (1.5708,0)--(1.5708,2) (2.0944,0)--(2.0944,1.7321);
+\node[mms/point] at (-0.5236,-1) {}; \node[mms/point] at (1.5708,2) {}; \node[mms/point] at (2.0944,1.7321) {};
+\node[mms/point] at (-1.5708,-2) {};
+\node[above,font=\scriptsize] at (-0.65,0) {$-\frac\pi6$}; \node[below,font=\scriptsize] at (1.5708,0) {$\frac\pi2$};
+\node[below,font=\scriptsize] at (2.2,0) {$\frac{2\pi}3$};
+\node[left,font=\scriptsize] at (-0.5236,-1) {$-1$}; \node[above,font=\scriptsize] at (1.5708,2) {$2$};
+\end{tikzpicture}}
+
+% 2022浦东二模·T12（MMS1 例12）：r=2，高 x=r/sqrt(1+r^2)=0.8944，顶点 H(0,0.8944)，
+% 两侧边长 1、2，底边端点 L(-sqrt(1-x^2),0)=(-0.4472,0)，R(sqrt(r^2-x^2),0)=(1.7889,0)；HL⊥HR。
+\newcommand{\FigHeightTriangle}{%
+\begin{tikzpicture}[x=1.6cm,y=1.6cm]
+\coordinate (H) at (0,0.8944); \coordinate (L) at (-0.4472,0); \coordinate (R) at (1.7889,0); \coordinate (D) at (0,0);
+\fill[mmsSoft] (H)--(L)--(R)--cycle;
+\draw[mms/line] (H)--(L)--(R)--cycle;
+\draw[mms/aux] (H)--(D);
+\draw[mms/mark] ($(H)!0.12cm!(L)$)--($(H)!0.12cm!(L)+(H)!0.12cm!(R)-(H)$)--($(H)!0.12cm!(R)$);
+\node[left,font=\scriptsize] at ($(H)!0.5!(L)$) {$1$}; \node[above right,font=\scriptsize] at ($(H)!0.5!(R)$) {$r$};
+\node[right,font=\scriptsize] at (0,0.42) {$x$};
+\node[above] at (H) {$H$}; \node[below] at (L) {$L$}; \node[below] at (R) {$R$};
+\end{tikzpicture}}
+
+% 2021静安一模·T11（MMS1 例12）：单位圆 x^2+y^2=1；A(cos45°,sin45°)=(0.7071,0.7071)，B(cos135°,sin135°)=(-0.7071,0.7071)，
+% ∠AOB=90°；AB 的中点 M(0,0.7071)，a+b=2·(M 的纵坐标)=sqrt2，|OM|=cos45°=0.7071．
+\newcommand{\FigMmsOneJinganMid}{%
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+\draw[mms/axis] (-1.3,0)--(1.35,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.25)--(0,1.3) node[above] {$y$};
+\draw[mms/curve] (1,0) arc (0:180:1);
+\coordinate (O) at (0,0); \coordinate (A) at (0.7071,0.7071); \coordinate (B) at (-0.7071,0.7071); \coordinate (M) at (0,0.7071);
+\draw[mms/line] (O)--(A); \draw[mms/line] (O)--(B); \draw[mms/line] (A)--(B);
+\draw[mms/mark] (0.0849,0.0849)--(0,0.1697)--(-0.0849,0.0849);
+\draw[mms/aux] (A)--(0.7071,0) (B)--(-0.7071,0);
+\node[mms/point] at (A) {}; \node[mms/point] at (B) {}; \node[mms/point] at (M) {};
+\node[above right] at (A) {$A$}; \node[above left] at (B) {$B$}; \node[above left,font=\scriptsize] at (M) {$M$};
+\node[below left,font=\scriptsize] at (O) {$O$};
+\node[below,font=\scriptsize] at (0.7071,0) {$\frac{\sqrt2}2$}; \node[below,font=\scriptsize] at (-0.7071,0) {$-\frac{\sqrt2}2$};
+\end{tikzpicture}}
+
+% ------------------------------------------------------------------ MMS2 解析新增图
+% 2023徐汇二模·T18（1）（MMS2 例1）：y=cos u，相位区间 [-π/3,2π/3]=[-1.0472,2.0944]；
+% cos u=1/2 的解 u=-π/3（左端点）与 π/3=1.0472；cos(-1.5)=0.0707，cos(2.6)=-0.8569。
+\newcommand{\FigXuhuiPhase}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm]
+\fill[mmsSoft] (-1.0472,-1.0) rectangle (2.0944,1.15);
+\draw[mms/axis] (-1.8,0)--(3.0,0) node[right] {$u$};
+\draw[mms/axis] (0,-1.15)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=-1.5:2.6,samples=80] plot (\x,{cos(deg(\x))});
+\draw[mms/line] (-1.6,0.5)--(2.7,0.5) node[right,font=\scriptsize] {$y=\frac12$};
+\node[mms/point] at (-1.0472,0.5) {}; \node[mms/point] at (1.0472,0.5) {};
+\draw[mms/guide] (1.0472,0)--(1.0472,0.5);
+\node[below,font=\scriptsize] at (-1.0472,0) {$-\frac\pi3$}; \node[below,font=\scriptsize] at (1.0472,0) {$\frac\pi3$};
+\draw[mms/guide] (2.0944,0)--(2.0944,-1.0); \node[below,font=\scriptsize] at (2.0944,-1.0) {$\frac{2\pi}3$};
+\end{tikzpicture}}
+
+% 2024长宁二模·T17（2）（MMS2 例3）：g(x)=1/2+(sqrt2/2)sin(2x-π/4)，x∈[0,π/2]；
+% g(0)=0，最大值点 (3π/8,(1+sqrt2)/2)=(1.1781,1.2071)，g(π/2)=1。
+\newcommand{\FigChangningRange}{%
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+\draw[mms/axis] (-0.15,0)--(1.85,0) node[right] {$x$};
+\draw[mms/axis] (0,-0.15)--(0,1.45) node[above] {$y$};
+\draw[mms/curve,domain=0:1.5708,samples=60] plot (\x,{0.5+0.7071*sin(deg(2*\x-pi/4))});
+\draw[mms/guide] (1.1781,0)--(1.1781,1.2071)--(0,1.2071) (1.5708,0)--(1.5708,1);
+\node[mms/point] at (0,0) {}; \node[mms/point] at (1.1781,1.2071) {}; \node[mms/point] at (1.5708,1) {};
+\node[left,font=\scriptsize] at (0,1.2071) {$\frac{1+\sqrt2}2$};
+\node[below,font=\scriptsize] at (1.1781,0) {$\frac{3\pi}8$}; \node[below,font=\scriptsize] at (1.5708,0) {$\frac\pi2$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 2023黄浦二模·T9（MMS2 例8）：h(x)=2sqrt3 sin(2x-π/6)（橙色）与 f(x)=2sqrt3 cos2x（绿色）。
+% 单调区间与振幅无关，图中纵坐标除以 2sqrt3，画 y=sin(2x-π/6) 与 y=cos2x，x∈[-2.5,2.3]，横纵单位一致。
+% h 的递减区间 [-2π/3,-π/6]=[-2.0944,-0.5236]（由最大值降至最小值），
+% 平移 2π/3 后为 f 的递减区间 [0,π/2]=[0,1.5708]。
+\newcommand{\FigHuangpuShift}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm]
+\draw[mms/axis] (-2.75,0)--(2.65,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.55)--(0,1.75) node[above] {$y$};
+\draw[mms/curve2,domain=-2.5:2.3,samples=100] plot (\x,{sin(deg(2*\x-pi/6))});
+\draw[mms/curve,domain=-2.5:2.3,samples=100] plot (\x,{cos(deg(2*\x))});
+\draw[mms/segment2] (-2.0944,-1.35)--(-0.5236,-1.35);
+\draw[mms/segment] (0,-1.35)--(1.5708,-1.35);
+\draw[mms/mark,-{Stealth[length=1.4mm]}] (-2.0944,1.25)--(0,1.25) node[midway,above,font=\scriptsize] {$\frac{2\pi}3$};
+\node[mms/point] at (-2.0944,1) {}; \node[mms/point] at (0,1) {};
+\node[below,font=\scriptsize] at (-2.0944,-1.35) {$-\frac{2\pi}3$}; \node[below,font=\scriptsize] at (1.5708,-1.35) {$\frac\pi2$};
+\end{tikzpicture}}
+
+% 2025长宁一模·T15（MMS2 例11）：y=sin u，递增区间 [-π/2,π/2]=[-1.5708,1.5708]；
+% ω=1 时 J=(-π/3,π/2)=(-1.0472,1.5708)（绿）；ω=6/5 时 J=(-13π/30,17π/30)=(-1.3614,1.7802)（橙）。
+\newcommand{\FigChangningMono}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm]
+\draw[mms/axis] (-2.4,0)--(2.7,0) node[right] {$u$};
+\draw[mms/axis] (0,-1.75)--(0,1.4) node[above] {$y$};
+\draw[mms/curve2,domain=-2.2:2.4,samples=80] plot (\x,{sin(deg(\x))});
+\draw[mms/curve,line width=1.3pt,domain=-1.5708:1.5708,samples=60] plot (\x,{sin(deg(\x))});
+\draw[mms/guide] (-1.5708,-1.6)--(-1.5708,1.1) (1.5708,-1.6)--(1.5708,1.1);
+\draw[mms/segment] (-1.0472,-1.3)--(1.5708,-1.3);
+\node[mms/open point] at (-1.0472,-1.3) {}; \node[mms/open point] at (1.5708,-1.3) {};
+\draw[mms/segment2] (-1.3614,-1.6)--(1.7802,-1.6);
+\node[left,font=\scriptsize] at (-1.6,-1.3) {$\omega=1$}; \node[right,font=\scriptsize] at (1.8,-1.6) {$\omega=\frac65$};
+\node[above,font=\scriptsize] at (-1.5708,1.1) {$-\frac\pi2$}; \node[above,font=\scriptsize] at (1.5708,1.1) {$\frac\pi2$};
+\end{tikzpicture}}
+
+% 2025崇明一模·T11（MMS2 例12）：y=sin u，u∈[0,12.2]；ω=1.5 时相位区间 [π/6,19π/6]=[0.5236,9.9484]；
+% 零点 π,2π,3π=3.1416,6.2832,9.4248 在内，4π=12.5664 在外；最小值点 3π/2=4.7124 在内，7π/2=10.9956 在外；
+% 右端点的允许范围 [3π,7π/2)=[9.4248,10.9956)，在 u 轴上以橙色线段标出。
+\newcommand{\FigChongmingWindow}{%
+\begin{tikzpicture}[x=0.45cm,y=0.45cm]
+\fill[mmsSoft] (0.5236,-1.25) rectangle (9.9484,1.25);
+\draw[mms/axis] (-0.4,0)--(13.4,0) node[right] {$u$};
+\draw[mms/axis] (0,-1.6)--(0,1.7) node[above] {$y$};
+\draw[mms/curve,domain=0:13,samples=220] plot (\x,{sin(deg(\x))});
+\draw[mms/segment2] (9.4248,0)--(10.9956,0);
+\foreach \u in {3.1416,6.2832,9.4248} \node[mms/point] at (\u,0) {};
+\node[mms/open point] at (12.5664,0) {};
+\node[mms/point] at (4.7124,-1) {}; \node[mms/open point] at (10.9956,-1) {}; \node[mms/open point] at (10.9956,0) {};
+\node[above,font=\scriptsize] at (3.1416,0) {$\pi$}; \node[above,font=\scriptsize] at (9.4248,0.05) {$3\pi$};
+\node[below,font=\scriptsize] at (4.7124,-1) {$\frac{3\pi}2$}; \node[below,font=\scriptsize] at (10.9956,-1) {$\frac{7\pi}2$};
+\node[above left,font=\scriptsize] at (12.5664,0) {$4\pi$};
+\end{tikzpicture}}
+
+% 2021闵行一模·T18（2）（MMS2 例13）：y=2sin(v+π/4)，v∈[0,π]；y(0)=1.4142，最大值 (π/4,2)，y(π)=-1.4142；
+% 直线 y=sqrt3=1.7321 与图像交于 v=π/12=0.2618、5π/12=1.3090。
+\newcommand{\FigMinhangTwo}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm]
+\draw[mms/axis] (-0.3,0)--(3.6,0) node[right] {$v$};
+\draw[mms/axis] (0,-1.7)--(0,2.4) node[above] {$y$};
+\draw[mms/curve,domain=0:3.1416,samples=80] plot (\x,{2*sin(deg(\x+pi/4))});
+\draw[mms/line] (-0.1,1.7321)--(3.3,1.7321) node[right,font=\scriptsize] {$y=\sqrt3$};
+\draw[mms/guide] (0.2618,0)--(0.2618,1.7321) (1.3090,0)--(1.3090,1.7321) (3.1416,0)--(3.1416,-1.4142);
+\node[mms/point] at (0.2618,1.7321) {}; \node[mms/point] at (1.3090,1.7321) {};
+\node[below,font=\scriptsize] at (0.30,0) {$\frac\pi{12}$}; \node[below,font=\scriptsize] at (1.3090,0) {$\frac{5\pi}{12}$};
+\node[above,font=\scriptsize] at (3.1416,0) {$\pi$};
+\end{tikzpicture}}
+
+% 2025普陀二模·T18（2）（MMS2 例14）：f(x)=cos(x/2-π/6)，x∈[0,9.4]；最大值点 (π/3,1)=(1.0472,1)；
+% 区间 (4π/3,17π/6)=(4.1888,8.9012)，f(4π/3)=0，最小值点 (7π/3,-1)=(7.3304,-1)，f(17π/6)=-0.7071。
+\newcommand{\FigPutuoMono}{%
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+\draw[mms/axis] (-0.4,0)--(10.2,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.5)--(0,1.7) node[above] {$y$};
+\draw[mms/curve2,domain=0:9.4,samples=100] plot (\x,{cos(deg(\x/2-pi/6))});
+\draw[mms/curve,line width=1.3pt,domain=4.1888:8.9012,samples=60] plot (\x,{cos(deg(\x/2-pi/6))});
+\node[mms/open point] at (4.1888,0) {}; \node[mms/open point] at (8.9012,-0.7071) {};
+\node[mms/point] at (7.3304,-1) {}; \draw[mms/guide] (7.3304,0)--(7.3304,-1);
+\node[above,font=\scriptsize] at (4.1888,0) {$\frac{4\pi}3$}; \node[above,font=\scriptsize] at (7.3304,0) {$\frac{7\pi}3$};
+\node[above,font=\scriptsize] at (8.9012,0) {$\frac{17\pi}6$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 2025静安一模·T18（1）（MMS2 例15）：取 x=π/6，A=(cos π/4,sin π/4)=(0.7071,0.7071)，
+% B=(cos(-π/12),sin(-π/12))=(0.9659,-0.2588)，C=A+B=(1.6730,0.4483)，|OC|=2cos(π/6)=1.7321，∠AOB=2x=π/3。
+\newcommand{\FigUnitRhombus}{%
+\begin{tikzpicture}[x=1.4cm,y=1.4cm]
+\coordinate (O) at (0,0); \coordinate (A) at (0.7071,0.7071); \coordinate (B) at (0.9659,-0.2588); \coordinate (C) at (1.6730,0.4483);
+\draw[mms/axis] (-0.3,0)--(2.0,0) node[right] {$x$};
+\draw[mms/guide] (A)--(C)--(B);
+\draw[mms/vector] (O)--(A) node[above left,font=\scriptsize] {$\vec a$};
+\draw[mms/vector] (O)--(B) node[below,font=\scriptsize] {$\vec b$};
+\draw[mms/vector,draw=mmsAccent] (O)--(C) node[right,font=\scriptsize] {$\vec a+\vec b$};
+\draw[mms/mark] (0.2588,-0.0693) arc[start angle=-15,end angle=45,radius=0.268];
+\node[font=\scriptsize] at (0.42,0.15) {$2x$};
+\node[below left,font=\scriptsize] at (O) {$O$};
+\end{tikzpicture}}

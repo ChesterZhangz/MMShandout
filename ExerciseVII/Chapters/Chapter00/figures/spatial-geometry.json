@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "source": "Chapters/Chapter00/figures/spatial.tex",
+  "source_sha256": "b503f941e3913e8e69ea162eb7f18d1e34484d3ad17391c980c399d04b4bf986",
+  "scope": "Twelve illustrations of existing definitions in five evdiagramrow rows, with 3,3,2,2,2 native-sized cells. No new student task or theorem statement.",
+  "projection": {
+    "default_cm_per_world_unit": [
+      [
+        0.9,
+        0.6,
+        0.0
+      ],
+      [
+        0.0,
+        0.6,
+        0.9
+      ]
+    ],
+    "default_positive_view_direction": [
+      2.0,
+      -3.0,
+      2.0
+    ],
+    "dihedral_cm_per_world_unit": [
+      [
+        0.5,
+        0.9,
+        0.0
+      ],
+      [
+        0.3,
+        0.0,
+        0.9
+      ]
+    ],
+    "true_scale_angle_planes": [
+      "xz for projection pair",
+      "yz for dihedral pair"
+    ],
+    "note": "The respective angle planes project orthogonally with equal .9cm scale; right-angle marks and arcs are genuine Euclidean planar constructions."
+  },
+  "layout": {
+    "nominal_canvas_box_cm": [
+      -1.95,
+      -0.65,
+      1.95,
+      2.1
+    ],
+    "nominal_canvas_height_cm": 2.75,
+    "surface_convention": "Planar patches are translucent local representations, not opaque bounded planes. Solid pyramid edges use convex face visibility.",
+    "compact_canvas_box_cm": [
+      -1.65,
+      -0.65,
+      1.65,
+      1.7
+    ],
+    "compact_canvas_height_cm": 2.35,
+    "row_environment": "evdiagramrow",
+    "cell_command": "EVDiagramCell",
+    "columns_by_command": [
+      3,
+      3,
+      2,
+      2,
+      2
+    ],
+    "column_gap_mm": 3,
+    "font_style": "Unchanged frr/diagram small font; no scale or resizebox.",
+    "canvas_note": "Only unused canvas padding is reduced in the first two rows; all world-to-canvas projection coefficients and font sizes are retained."
+  },
+  "figures": [
+    {
+      "command": "EVSpatialIncidenceFigures",
+      "labels": [
+        "fig:foundation:coplanar-lines",
+        "fig:foundation:skew-lines",
+        "fig:foundation:intersecting-planes"
+      ],
+      "coplanar": {
+        "plane": "z=0",
+        "a": "(t,0,0)",
+        "b": "(0,t,0)",
+        "intersection": [
+          0,
+          0,
+          0
+        ],
+        "a_origin": [
+          0,
+          0,
+          0
+        ],
+        "a_direction": [
+          1,
+          0,
+          0
+        ],
+        "b_origin": [
+          0,
+          0,
+          0
+        ],
+        "b_direction": [
+          0,
+          1,
+          0
+        ],
+        "plane_normal": [
+          0,
+          0,
+          1
+        ],
+        "direction_normal_residuals": [
+          0,
+          0
+        ]
+      },
+      "skew": {
+        "a_origin": [
+          0,
+          0,
+          0
+        ],
+        "a_direction": [
+          1,
+          0,
+          0
+        ],
+        "b_origin": [
+          0,
+          0,
+          1.15
+        ],
+        "b_direction": [
+          0,
+          1,
+          0
+        ],
+        "origin_delta_dot_cross_directions": 1.15
+      },
+      "plane_intersection": {
+        "alpha_equation": "z=0",
+        "beta_equation": "y=0",
+        "alpha_normal": [
+          0,
+          0,
+          1
+        ],
+        "beta_normal": [
+          0,
+          1,
+          0
+        ],
+        "normal_cross_product": [
+          -1,
+          0,
+          0
+        ],
+        "common_line_origin": [
+          0,
+          0,
+          0
+        ],
+        "common_line_direction": [
+          1,
+          0,
+          0
+        ],
+        "displayed_common_line_endpoints": [
+          [
+            -1.2,
+            0,
+            0
+          ],
+          [
+            1.2,
+            0,
+            0
+          ]
+        ],
+        "origin_plane_residuals": [
+          0,
+          0
+        ],
+        "direction_normal_dot_products": [
+          0,
+          0
+        ],
+        "alpha_patch_vertices": [
+          [
+            -1.2,
+            -0.6,
+            0
+          ],
+          [
+            1.2,
+            -0.6,
+            0
+          ],
+          [
+            1.2,
+            0.6,
+            0
+          ],
+          [
+            -1.2,
+            0.6,
+            0
+          ]
+        ],
+        "beta_patch_vertices": [
+          [
+            -1.05,
+            0,
+            -0.45
+          ],
+          [
+            1.05,
+            0,
+            -0.45
+          ],
+          [
+            1.05,
+            0,
+            1.35
+          ],
+          [
+            -1.05,
+            0,
+            1.35
+          ]
+        ],
+        "patch_max_plane_residual": 0.0
+      }
+    },
+    {
+      "command": "EVSpatialParallelFigures",
+      "labels": [
+        "fig:foundation:parallel-lines",
+        "fig:foundation:line-plane-parallel",
+        "fig:foundation:parallel-planes"
+      ],
+      "line_plane": {
+        "plane": "z=0",
+        "line_origin": [
+          0,
+          0.1,
+          1.15
+        ],
+        "line_direction": [
+          1,
+          0,
+          0
+        ],
+        "normal_dot_direction": 0,
+        "line_height_nonzero": 1.15
+      },
+      "parallel_planes": {
+        "equations": [
+          "z=0",
+          "z=1.15"
+        ],
+        "normals_equal": true,
+        "offset_difference": 1.15
+      },
+      "coplanar_parallel_lines": {
+        "plane_equation": "z=0",
+        "plane_normal": [
+          0,
+          0,
+          1
+        ],
+        "a_origin": [
+          0,
+          -0.3,
+          0
+        ],
+        "b_origin": [
+          0,
+          0.3,
+          0
+        ],
+        "common_direction": [
+          1,
+          0,
+          0
+        ],
+        "a_displayed_endpoints": [
+          [
+            -1.05,
+            -0.3,
+            0
+          ],
+          [
+            1.35,
+            -0.3,
+            0
+          ]
+        ],
+        "b_displayed_endpoints": [
+          [
+            -1.05,
+            0.3,
+            0
+          ],
+          [
+            1.35,
+            0.3,
+            0
+          ]
+        ],
+        "origin_plane_residuals": [
+          0.0,
+          0.0
+        ],
+        "direction_cross_product": [
+          0,
+          0,
+          0
+        ],
+        "origin_displacement_cross_direction": [
+          0.0,
+          0,
+          -0.6
+        ],
+        "line_separation": 0.6
+      }
+    },
+    {
+      "command": "EVSpatialProjectionFigures",
+      "labels": [
+        "fig:foundation:perpendicular-foot",
+        "fig:foundation:line-plane-angle"
+      ],
+      "perpendicular": {
+        "plane": "z=0",
+        "line": "(0,0,t)",
+        "foot_H": [
+          0,
+          0,
+          0
+        ],
+        "P": [
+          0,
+          0,
+          1.45
+        ],
+        "right_angle_marker_vertices": [
+          [
+            0.18,
+            0,
+            0
+          ],
+          [
+            0.18,
+            0,
+            0.18
+          ],
+          [
+            0,
+            0,
+            0.18
+          ]
+        ]
+      },
+      "line_angle": {
+        "plane": "z=0",
+        "P": [
+          0.0,
+          0.0,
+          1.6
+        ],
+        "H": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "A": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "PH_dot_HA": 0.0,
+        "acute_angle_degrees": 46.8476102659946,
+        "source_arc": "(1.5+.34*cos(t),0,.34*sin(t)), 180-atan(1.6/1.5)<=t<=180 degrees",
+        "source_extensions": "(-.1,0,1.6+1.6/15), (1.7,0,-1.6*2/15); both onPA."
+      }
+    },
+    {
+      "command": "EVSpatialDihedralFigures",
+      "labels": [
+        "fig:foundation:dihedral-plane-angle",
+        "fig:foundation:perpendicular-planes"
+      ],
+      "dihedral": {
+        "edge_direction": [
+          1,
+          0,
+          0
+        ],
+        "halfplane_alpha": "(s,t,0),t>=0",
+        "halfplane_beta": "(s,t/2,sqrt(3)*t/2),t>=0",
+        "ray_OA_direction": [
+          0,
+          1,
+          0
+        ],
+        "ray_OB_direction": [
+          0,
+          0.5,
+          0.8660254037844386
+        ],
+        "edge_dot_OA": 0,
+        "edge_dot_OB": 0.0,
+        "angle_degrees": 59.99999999999999,
+        "source_uses_exact_sqrt3_expressions": true
+      },
+      "perpendicular_planes": {
+        "equations": [
+          "z=0",
+          "y=0"
+        ],
+        "normal_dot_product": 0,
+        "OA": [
+          0,
+          1.1,
+          0
+        ],
+        "OB": [
+          0,
+          0,
+          1.1
+        ],
+        "right_angle_marker_vertices": [
+          [
+            0,
+            0.2,
+            0
+          ],
+          [
+            0,
+            0.2,
+            0.2
+          ],
+          [
+            0,
+            0,
+            0.2
+          ]
+        ]
+      }
+    },
+    {
+      "command": "EVSpatialSectionFigures",
+      "labels": [
+        "fig:foundation:pyramid-faces",
+        "fig:foundation:solid-section"
+      ],
+      "pyramid_vertices": {
+        "P": [
+          0.1,
+          0.1,
+          2.0
+        ],
+        "A": [
+          -1.4,
+          -0.65,
+          0.0
+        ],
+        "B": [
+          1.4,
+          -0.65,
+          0.0
+        ],
+        "C": [
+          0.2,
+          1.0,
+          0.0
+        ]
+      },
+      "outward_face_normals_and_visibility": [
+        {
+          "face": "PAB",
+          "outward_normal": [
+            0.0,
+            -5.6,
+            2.0999999999999996
+          ],
+          "normal_dot_view": 20.999999999999996,
+          "visible": true
+        },
+        {
+          "face": "PBC",
+          "outward_normal": [
+            3.3,
+            2.3999999999999995,
+            1.2449999999999999
+          ],
+          "normal_dot_view": 1.890000000000001,
+          "visible": true
+        },
+        {
+          "face": "PCA",
+          "outward_normal": [
+            -3.3,
+            3.2,
+            1.2750000000000001
+          ],
+          "normal_dot_view": -13.65,
+          "visible": false
+        },
+        {
+          "face": "ABC",
+          "outward_normal": [
+            -0.0,
+            -0.0,
+            -4.619999999999999
+          ],
+          "normal_dot_view": -9.239999999999998,
+          "visible": false
+        }
+      ],
+      "hidden_edge": "AC",
+      "section_ratios_from_P": {
+        "U": 0.35,
+        "V": 0.6,
+        "W": 0.75
+      },
+      "section_vertices": {
+        "U": [
+          -0.42499999999999993,
+          -0.16249999999999995,
+          1.3
+        ],
+        "V": [
+          0.8799999999999999,
+          -0.35,
+          0.8
+        ],
+        "W": [
+          0.17500000000000002,
+          0.775,
+          0.5
+        ]
+      },
+      "section_plane": {
+        "normal": [
+          0.61875,
+          0.7439999999999998,
+          1.3359374999999998
+        ],
+        "offset": -1.3528499999999999,
+        "section_vertex_residuals": {
+          "U": 0.0,
+          "V": 0.0,
+          "W": 0.0
+        },
+        "P_side": 1.4552999999999996,
+        "base_vertex_sides": {
+          "A": -2.7026999999999997,
+          "B": -0.9701999999999997,
+          "C": -0.4851000000000001
+        }
+      },
+      "all_edge_intersections": [
+        {
+          "edge": "PA",
+          "ratio_from_first_endpoint": 0.3499999999999999,
+          "point": [
+            -0.42499999999999993,
+            -0.16249999999999995,
+            1.3000000000000003
+          ]
+        },
+        {
+          "edge": "PB",
+          "ratio_from_first_endpoint": 0.6,
+          "point": [
+            0.8799999999999999,
+            -0.35,
+            0.8
+          ]
+        },
+        {
+          "edge": "PC",
+          "ratio_from_first_endpoint": 0.7499999999999999,
+          "point": [
+            0.175,
+            0.7749999999999999,
+            0.5000000000000002
+          ]
+        }
+      ],
+      "plane_patch_vertices": [
+        [
+          -0.67265,
+          -0.25999999999999995,
+          1.469
+        ],
+        [
+          0.9716499999999996,
+          -0.49624999999999997,
+          0.8390000000000001
+        ],
+        [
+          1.7276499999999997,
+          0.6849999999999999,
+          -0.16899999999999982
+        ],
+        [
+          0.08335000000000004,
+          0.92125,
+          0.4610000000000001
+        ]
+      ],
+      "patch_max_plane_residual": 0.0,
+      "visible_section_edges": [
+        "UV",
+        "VW"
+      ],
+      "hidden_section_edge": "WU",
+      "not_the_Exercise19_midpoint_model": true,
+      "base_label": {
+        "text": "底面",
+        "world_position": [
+          0.32222222222222224,
+          -0.15,
+          0
+        ],
+        "canvas_cm": [
+          0.20000000000000004,
+          -0.09
+        ],
+        "base_ABC_barycentric_weights": [
+          0.25505050505050514,
+          0.4419191919191919,
+          0.30303030303030304
+        ],
+        "canvas_vertical_clearance_from_projected_AB_cm": 0.30000000000000004,
+        "note": "Text is centered at an interior base point, with no below anchor. The current rendered glyphs do not touch AB or dashed AC."
+      }
+    }
+  ],
+  "verification": {
+    "status": "PASS_NUMERIC_CONSTRUCTION_AND_REVISED_PROBE",
+    "tolerance": 1e-12,
+    "checks": [
+      "Coplanar lines have an actual common point and directions in z=0.",
+      "Skew lines have nonzero displacement scalar triple product.",
+      "Intersecting planes have independent normals and share exactly the x-axis.",
+      "Coplanar parallel lines are distinct, share a direction, and lie in z=0.",
+      "Line-plane parallelism has zero normal-dot-direction and nonzero plane offset.",
+      "Parallel planes have equal normals and distinct offsets.",
+      "Projection foot and right-angle marker lie in actual xz perpendicular directions.",
+      "Projection xz and dihedral yz angle planes project orthogonally at equal scale .9cm.",
+      "Dihedral rays are in the specified halfplanes, perpendicular to the edge, and make 60 degrees.",
+      "Perpendicular-plane normals and angle rays have zero dot products.",
+      "Convex visibility makes only AC hidden; PAB and PBC are visible faces.",
+      "Section U,V,W and the extended patch are coplanar.",
+      "Cut plane intersects exactly PA,PB,PC; all ratios are strict interior and non-midpoint.",
+      "Section edge visibility agrees with its carrying pyramid faces.",
+      "Base label is inside the closed base triangle and .30cm above AB at its center.",
+      "All 12 labels occur once in command order; all old labels are retained.",
+      "All five rows use evdiagramrow with 3,3,2,2,2 cells and no geometric or font scaling.",
+      "Revised native-size probe compiles with no warning, box issue, missing character, or error."
+    ],
+    "standalone_build": "/tmp/exercisevii-spatial-probe/probe.pdf",
+    "standalone_pages": 1,
+    "probe_sha256": "eff2273a7264b57d099f6043eb9ecbe4f655b4d77f7c9d151d0bad0f3f51803b",
+    "probe_source": "/tmp/exercisevii-spatial-probe/probe.tex",
+    "probe_uses_current_project_adapter": true,
+    "final_log": "Revised final pass has no Warning/Overfull/Underfull/Missing character/Error.",
+    "visual_review": {
+      "render": "/tmp/exercisevii-spatial-probe/revised-page-1.png",
+      "dpi": 180,
+      "observed": true,
+      "revision_scope": "New 3/3/2/2/2 row interface and all 12 current panels.",
+      "findings": "No text clipping or graph-caption separation. New parallel-line labels are outside the plane patch edge. Base label is clear of AB and dashed AC. Complex angle and section labels retain the native font size.",
+      "boundary": "This checks a standalone figure page; full-book placement, numbering and definition cross-references remain the integrating parent task."
+    },
+    "assertions_passed": 18
+  },
+  "revisions": [
+    {
+      "date": "2026-11-12",
+      "change": "Captions only: fig:foundation:coplanar-lines 共面直线 -> 相交直线 (matches the definition sentence it illustrates); fig:foundation:intersecting-planes 相交平面的交线 -> 相交平面 (交线 is now named in the axiom that follows). Geometry unchanged."
+    }
+  ]
+}

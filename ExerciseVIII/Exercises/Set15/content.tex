@@ -1,0 +1,459 @@
+% !FRR editorial-standard: 2026-07
+% ExerciseVIII 第十五套（第十三课概率之后，5月29日交，限时70分钟，第三阶段第一套）：按 planning/stage3-plan.md 第四节逐题分配的题型．
+% 题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{15}
+
+\section{填空题}
+\sectionnote{本大题共有11题，满分49分，第1—6题每题4分，第7—11题每题5分．}
+
+% 题源ID：EVIII-S15-T01；类别：改编；精确路径：/Users/chesterzhang/Desktop/Viquard/MMS课程/高中数学试卷/高三下学期/一二三模/上海市建平中学2023届高三三模数学试题（含解析）/上海市建平中学2023届高三三模数学试题（解析版）.docx（第1页，答案同页）；题号：T1；范围：原题 N={1,a}、M⊇N（答案 0 或 2，不涉及空集）改为 N={x|ax=1}，须讨论 a=0 时 N=∅；集合 M 与关系 M⊇N 不变．方案编号 A1．教学功能：子集关系求参数，空集是任何集合的子集．
+\begin{exercise}[2023建平中学三模·T1]
+设集合 $M=\left\{0,1,2\right\}$，$N=\left\{x\mid ax=1\right\}$．若 $M\supseteq N$，则实数 $a$ 的取值组成的集合为\blank[6em]{$\left\{0,\dfrac12,1\right\}$}．
+\end{exercise}
+\begin{approach}
+由子集关系求参数时，先考虑子集为空集的情形，$a=0$ 时 $N=\varnothing$ 也满足条件（秋季第一课\enspace 子集关系与空集）．
+\end{approach}
+\begin{solution}
+当 $a=0$ 时，方程 $0\cdot x=1$ 无解，$N=\varnothing$，满足 $M\supseteq N$．
+
+当 $a\neq0$ 时，$N=\left\{\dfrac1a\right\}$，由 $\dfrac1a\in M$ 且 $\dfrac1a\neq0$，得 $\dfrac1a=1$ 或 $\dfrac1a=2$，即 $a=1$ 或 $a=\dfrac12$．所以 $a$ 的取值组成的集合为 $\left\{0,\dfrac12,1\right\}$．
+\end{solution}
+
+% 题源ID：EVIII-S15-T02；类别：原创；精确路径：—；题号：—；范围：自编．2021—2025 届区一模、二模与本机名校三模中未找到“一元二次不等式对一切实数恒成立、须讨论首项系数为 0”的题．方案编号 B2．教学功能：二次项系数含参时先讨论系数为 0，再用开口与判别式．
+\begin{exercise}
+若关于 $x$ 的不等式 $\left(m+1\right)x^2-2\left(m+1\right)x+3>0$ 对一切实数 $x$ 恒成立，则实数 $m$ 的取值范围是\blank[5em]{$\left[-1,2\right)$}．
+\end{exercise}
+\begin{approach}
+二次项系数含参数时，先讨论系数为 $0$ 的情形；系数不为 $0$ 时，对一切实数恒成立等价于开口向上且 $\Delta<0$（秋季第二课\enspace 恒成立问题）．
+\end{approach}
+\begin{solution}
+当 $m=-1$ 时，不等式为 $3>0$，对一切实数 $x$ 成立．
+
+当 $m\neq-1$ 时，须 $m+1>0$，且 $\Delta=4\left(m+1\right)^2-12\left(m+1\right)=4\left(m+1\right)\left(m-2\right)<0$，解得 $-1<m<2$．
+
+综上，$m$ 的取值范围是 $\left[-1,2\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S15-T03；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/03-2023嘉定二模.pdf（第1页，答案第5页）；题号：T8（本卷作第3题）；范围：原题给出通项 a_n=2（n=1）、2^{−n}（n≥2），求 lim S_n（原答案 5/2）；改为由同一数列的前 n 项和 S_n=5/2−1/2^n 求通项（方向相反，数据不变）．方案编号 F1．教学功能：a_n=S_n−S_{n−1} 只对 n≥2 成立，首项由 a₁=S₁ 单独求出并检验．
+\begin{exercise}[2023嘉定二模·T8]
+已知数列 $\left\{a_n\right\}$ 的前 $n$ 项和 $S_n=\dfrac52-\dfrac1{2^n}$（$n\in\N^*$），则 $a_n=$\blank[7em]{$\begin{cases}2, & n=1\\ \dfrac1{2^n}, & n\geq2\end{cases}$}．
+\end{exercise}
+\begin{approach}
+$a_n=S_n-S_{n-1}$ 只在 $n\geq2$ 时成立，首项由 $a_1=S_1$ 单独求出；首项不满足 $n\geq2$ 时的表达式，通项写成分段形式（寒假 MMS2 第六课\enspace 分类的来源与结果的合并）．
+\end{approach}
+\begin{solution}
+$a_1=S_1=\dfrac52-\dfrac12=2$．当 $n\geq2$ 时，$a_n=S_n-S_{n-1}=\dfrac1{2^{n-1}}-\dfrac1{2^n}=\dfrac1{2^n}$．
+
+$a_1=2$ 不满足 $a_n=\dfrac1{2^n}$（$n=1$ 时为 $\dfrac12$），所以 $a_n=\begin{cases}2, & n=1\\ \dfrac1{2^n}, & n\geq2\end{cases}$．
+\end{solution}
+
+% 题源ID：EVIII-S15-T04；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/12-2025崇明一模.pdf（第1页，答案第5页）；题号：T7（本卷作第4题）；范围：向量记号统一为带箭头；“如果”“的值为”不变．方案编号 E1．教学功能：向量平行的坐标条件．
+\begin{exercise}[2025崇明一模·T7]
+已知 $\overrightarrow a=\left(1,2\right)$，$\overrightarrow b=\left(2,k\right)$，如果 $\overrightarrow a\parallel\overrightarrow b$，则实数 $k$ 的值为\blank[3em]{$4$}．
+\end{exercise}
+\begin{solution}
+$\overrightarrow a\parallel\overrightarrow b\Leftrightarrow1\cdot k-2\cdot2=0$，得 $k=4$．
+\end{solution}
+
+% 题源ID：EVIII-S15-T05；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2022二模/1435-虹口区高三二模（2022.06）.pdf（第1页，答案第5页）；题号：T3（本卷作第5题）；范围：函数 f(x)=sin x+cos x 不变；定义域由 R 改为 [0,π]，设问由“最小正周期”（原答案 2π）改为“值域”．方案编号 D1．教学功能：先化为正弦型函数，再由相位的范围求值域；最大值在区间内部取得，最小值在端点取得．
+\begin{exercise}[2022虹口二模·T3]
+函数 $f\left(x\right)=\sin x+\cos x$，$x\in\left[0,\pi\right]$ 的值域为\blank[5em]{$\left[-1,\sqrt2\right]$}．
+\end{exercise}
+\begin{approach}
+将 $x+\dfrac{\pi}4$ 看作整体，在单位圆上读出 $\sin t$ 在 $\left[\dfrac{\pi}4,\dfrac{5\pi}4\right]$ 上的范围；只比较两个端点处的函数值 $1$ 与 $-1$ 会漏掉内部的最大值 $\sqrt2$（秋季第六课\enspace 换元求最值）．
+\end{approach}
+\begin{solution}
+$f\left(x\right)=\sqrt2\sin\left(x+\dfrac{\pi}4\right)$．由 $x\in\left[0,\pi\right]$，得 $x+\dfrac{\pi}4\in\left[\dfrac{\pi}4,\dfrac{5\pi}4\right]$，$\sin\left(x+\dfrac{\pi}4\right)\in\left[-\dfrac{\sqrt2}2,1\right]$（$x=\dfrac{\pi}4$ 时取 $1$，$x=\pi$ 时取 $-\dfrac{\sqrt2}2$），所以值域为 $\left[-1,\sqrt2\right]$．
+\end{solution}
+
+% 题源ID：EVIII-S15-T06；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/05-2023奉贤二模.pdf（第1页，答案第6页）；题号：T5（本卷作第6题）；范围：仅统一符号与排版（编写计划第五节第3部分为本套预留）．方案编号 J1．教学功能：正态曲线的对称性．
+\begin{exercise}[2023奉贤二模·T5]
+某校高中三年级 $1600$ 名学生参加了区第一次高考模拟统一考试，已知数学考试成绩 $X$ 服从正态分布 $N\left(100,\sigma^2\right)$（试卷满分为 $150$ 分），统计结果显示，数学考试成绩在 $80$ 分到 $120$ 分之间的人数约为总人数的 $\dfrac34$，则此次统考中成绩不低于 $120$ 分的学生人数约为\blank[3em]{$200$}人．
+\end{exercise}
+\begin{approach}
+区间关于均值对称时，两侧尾部的概率相等（寒假第二课\enspace 二项分布、超几何分布与正态分布）．
+\end{approach}
+\begin{solution}
+正态曲线关于直线 $x=100$ 对称，$80$ 与 $120$ 关于 $100$ 对称，所以 $P\left(X\geq120\right)=\dfrac12\left(1-\dfrac34\right)=\dfrac18$，所求人数约为 $1600\times\dfrac18=200$．
+\end{solution}
+
+% 题源ID：EVIII-S15-T07；类别：原题；精确路径：/Users/chesterzhang/Desktop/Viquard/MMS课程/高中数学试卷/高三下学期/一二三模/上海市四校（复兴高级中学、松江二中、奉贤中学、金山中学）2024届高三下学期3月联考数学试卷（含解析）/上海市四校（复兴高级中学、松江二中、奉贤中学、金山中学）2024届高三下学期3月联考数学试卷（解析版）.docx（第4页，答案同页）；题号：T9（本卷作第7题）；范围：仅统一符号与排版．学校全称：复兴高级中学、松江二中、奉贤中学、金山中学．方案编号 G3．教学功能：过圆内一点的最短弦垂直于该点与圆心的连线，由弦长求半径．
+\begin{exercise}[2024复兴等四校联考·T9]
+已知点 $M\left(3,1\right)$ 在圆 $C:\left(x-1\right)^2+\left(y+1\right)^2=r^2$（$r>0$）内，过点 $M$ 的直线被圆 $C$ 截得的弦长的最小值为 $8$，则 $r=$\blank[3em]{$2\sqrt6$}．
+\end{exercise}
+\begin{approach}
+弦长 $2\sqrt{r^2-d^2}$ 随圆心到弦的距离 $d$ 增大而减小；过点 $M$ 的直线中，$d$ 的最大值为 $\left\lvert CM\right\rvert$，在弦与 $CM$ 垂直时取得（秋季第十五课\enspace 圆的性质）．
+\end{approach}
+\begin{solution}
+圆心 $C\left(1,-1\right)$，$\left\lvert CM\right\rvert=\sqrt{2^2+2^2}=2\sqrt2$．过点 $M$ 的弦中，与 $CM$ 垂直的弦最短，此时圆心到弦的距离为 $2\sqrt2$，弦长为 $2\sqrt{r^2-8}=8$，得 $r^2=24$，$r=2\sqrt6$；$r^2=24>8$，点 $M$ 在圆内．
+\end{solution}
+
+% 题源ID：EVIII-S15-T08；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/05-2023奉贤二模.pdf（第1页，答案第6页）；题号：T8；范围：保留原题 X 的取值 1、2、3 与 P(X=1)=1/2；原题“分布已知，Y=aX+3，E[Y]=−2，求 a”改为“P(X=2)、P(X=3) 未知，由 E[X]=5/3 求出，再求 D[X]”（线性变换的性质留给第13题）；编写计划第五节第3部分为本套预留．方案编号 J2．教学功能：由分布的性质与期望列方程求参数，再求方差．
+\begin{exercise}[2023奉贤二模·T8]
+已知随机变量 $X$ 的分布为 $\begin{pmatrix}1&2&3\\ \dfrac12&m&n\end{pmatrix}$，且 $E\left[X\right]=\dfrac53$，则 $D\left[X\right]=$\blank[3em]{$\dfrac59$}．
+\end{exercise}
+\begin{approach}
+分布中概率之和为 $1$ 与期望的定义给出两个方程，解出两个未知概率后按定义求方差（寒假第二课\enspace 离散型随机变量的分布、期望与方差）．
+\end{approach}
+\begin{solution}
+由 $\dfrac12+m+n=1$，$\dfrac12+2m+3n=\dfrac53$，得 $m=\dfrac13$，$n=\dfrac16$．所以
+$$
+D\left[X\right]=\left(1-\dfrac53\right)^2\cdot\dfrac12+\left(2-\dfrac53\right)^2\cdot\dfrac13+\left(3-\dfrac53\right)^2\cdot\dfrac16=\dfrac29+\dfrac1{27}+\dfrac8{27}=\dfrac59 .
+$$
+\end{solution}
+
+% 题源ID：EVIII-S15-T09；类别：原创；精确路径：—；题号：—；范围：自编．本机区卷与名校卷中“复数模的几何意义求最值”的未用填空题只有2024位育中学三模·T3（|z−i|=√2 求|z̄|的最小值），与一轮复习册秋季作业（2025MMS2-VI 作业7，|z−1+i|=1 求|z|的最小值，答案同为√2−1）同型，按查重要求不用，故自编“两个模的关系”型．方案编号 E7（与第十四套第15题选项B不同：以填空完整求解，条件为两个模的关系）．教学功能：|z−z₁|=|z−z₂| 表示线段的垂直平分线，点到直线的距离求最小值．
+\begin{exercise}
+已知复数 $z$ 满足 $\left\lvert z-2\right\rvert=\left\lvert z+2\mathrm i\right\rvert$（$\mathrm i$ 为虚数单位），则 $\left\lvert z-1-3\mathrm i\right\rvert$ 的最小值为\blank[4em]{$2\sqrt2$}．
+\end{exercise}
+\begin{approach}
+$\left\lvert z-z_1\right\rvert=\left\lvert z-z_2\right\rvert$ 表示以 $z_1$、$z_2$ 对应的点为端点的线段的垂直平分线，$\left\lvert z-z_0\right\rvert$ 是到定点的距离，最小值化为点到直线的距离（秋季第七课\enspace 复数的几何意义）．
+\end{approach}
+\begin{solution}
+$z$ 对应的点 $Z$ 到点 $\left(2,0\right)$ 与 $\left(0,-2\right)$ 的距离相等，$Z$ 在这两点连线的垂直平分线上．设 $z=x+y\mathrm i$（$x$、$y\in\R$），由 $\left(x-2\right)^2+y^2=x^2+\left(y+2\right)^2$，得 $x+y=0$．
+
+$\left\lvert z-1-3\mathrm i\right\rvert$ 是 $Z$ 到点 $C\left(1,3\right)$ 的距离，最小值为 $C$ 到直线 $x+y=0$ 的距离 $\dfrac{\left\lvert1+3\right\rvert}{\sqrt2}=2\sqrt2$，在 $z=-1+\mathrm i$ 时取得．
+\end{solution}
+
+% 题源ID：EVIII-S15-T10；类别：改编；精确路径：/Users/chesterzhang/Desktop/Viquard/MMS课程/高中数学试卷/高三下学期/一二三模/上海市控江中学2024届高三三模数学试卷（含解析）/上海市控江中学2024届高三三模数学试卷（解析版）.docx（第3页，答案同页）；题号：T9（本卷作第10题）；范围：条件 E[X]=30、D[X]=20 不变；原设问“求 p”改为“求使 P(X=k) 最大的 k”（先求 n、p，再比较相邻两项）．方案编号 J3．教学功能：二项分布的期望与方差，概率最大的取值．
+\begin{exercise}[2024控江中学三模·T9]
+设随机变量 $X$ 服从二项分布 $B\left(n,p\right)$（$0<p<1$）．若 $E\left[X\right]=30$，$D\left[X\right]=20$，则使 $P\left(X=k\right)$（$k=0,1,2,\cdots,n$）取得最大值的 $k$ 为\blank[3em]{$30$}．
+\end{exercise}
+\begin{approach}
+由期望、方差列方程求 $n$、$p$；概率最大的取值用相邻两项之比与 $1$ 比较确定（寒假第二课\enspace 二项分布、超几何分布与正态分布）．
+\end{approach}
+\begin{solution}
+由 $np=30$，$np\left(1-p\right)=20$，得 $1-p=\dfrac23$，$p=\dfrac13$，$n=90$．当 $1\leq k\leq90$ 时，
+$$
+\dfrac{P\left(X=k\right)}{P\left(X=k-1\right)}=\dfrac{\mathrm C_{90}^k\left(\frac13\right)^k\left(\frac23\right)^{90-k}}{\mathrm C_{90}^{k-1}\left(\frac13\right)^{k-1}\left(\frac23\right)^{91-k}}=\dfrac{91-k}{2k} .
+$$
+$\dfrac{91-k}{2k}>1\Leftrightarrow k<\dfrac{91}3$．所以 $P\left(X=k\right)$ 在 $k\leq30$ 时随 $k$ 增大而增大，在 $k\geq31$ 时随 $k$ 增大而减小，$k=30$ 时最大．
+\end{solution}
+
+% 题源ID：EVIII-S15-T11；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2021一模/120-2021静安一模.pdf（第1页，答案第5页）；题号：T8（本卷作第11题）；范围：原图按原卷重绘；题设不变（A、B 的坐标由原图读出，写入题干）；原设问“求点 P 的纵坐标 y 关于 t 的函数表达式”（原答案 y=2sin(πt/2)，t∈(0,2]；y=sin[π(t−2)/3+π]，t∈(2,5]）改为“纵坐标第一次等于 −1/2 的时刻”，仍须先写出第二段的正弦型表达式．方案编号 D11（另两份正弦型模型应用题 2023静安二模·T14、2025静安二模·T8 已用于一轮复习册与寒假作业）．教学功能：匀速圆周运动的纵坐标是正弦型函数，第二段的时间与初相由第一段确定．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意两段半圆的运动路径与点 P 的位置．
+\begin{exercise}[2021静安一模·T8][0pt][{%
+\begin{tikzpicture}[x=.62cm,y=.62cm,font=\footnotesize,line cap=round]
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (-2.6,0)--(2.75,0) node[right,inner sep=1pt] {$x$};
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (0,-2.4)--(0,2.55) node[left,inner sep=1pt] {$y$};
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (2,0) arc[start angle=0,end angle=-180,radius=2];
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (0,0) arc[start angle=0,end angle=180,radius=1];
+  \draw[mmsInk,line width=1.1pt] (2,0) arc[start angle=0,end angle=180,radius=2];
+  \draw[mmsInk,line width=1.1pt] (-2,0) arc[start angle=180,end angle=360,radius=1];
+  \draw[mmsInk,line width=.45pt] (0,0)--(45:2) (-1,0)--($(-1,0)+(-60:1)$);
+  \fill[mmsInk] (45:2) circle[radius=.5mm] ($(-1,0)+(-60:1)$) circle[radius=.5mm] (-1,0) circle[radius=.4mm];
+  \node[above right,inner sep=1pt] at (45:2) {$P$};
+  \node[below right,inner sep=1pt] at ($(-1,0)+(-60:1)$) {$P$};
+  \node[below left,inner sep=1pt] at (-2,0) {$B$}; \node[below right,inner sep=1pt] at (2,0) {$A$};
+  \node[below right,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}]
+  如图，在平面直角坐标系 $xOy$ 中，动点 $P$ 以每秒 $\dfrac{\pi}2$ 的角速度从点 $A\left(2,0\right)$ 出发，沿半径为 $2$ 的上半圆逆时针移动到 $B\left(-2,0\right)$，再以每秒 $\dfrac{\pi}3$ 的角速度从点 $B$ 沿半径为 $1$ 的下半圆逆时针移动到坐标原点 $O$．设点 $P$ 出发后经过的时间为 $t$ 秒，则点 $P$ 的纵坐标第一次等于 $-\dfrac12$ 时，$t=$\blank[3em]{$\dfrac52$}．
+\end{exercise}
+\begin{approach}
+匀速圆周运动中，点的纵坐标为“半径 $\times\sin$（初始角 $+$ 角速度 $\times$ 时间）”；第二段从 $t=2$ 开始，初始角为 $\pi$，时间要写成 $t-2$（秋季第六课\enspace 正弦型函数的图像与性质；寒假 MMS2 第八课\enspace 三角与测量）．
+\end{approach}
+\begin{solution}
+第一段：$P$ 在以 $O$ 为圆心、$2$ 为半径的上半圆上，$t$ 秒时 $\angle AOP=\dfrac{\pi}2t$，纵坐标 $y=2\sin\dfrac{\pi}2t\geq0$（$0\leq t\leq2$），$t=2$ 时到达 $B$．
+
+第二段：$P$ 在以 $C\left(-1,0\right)$ 为圆心、$1$ 为半径的下半圆上，从 $B$ 出发逆时针转动，$t$ 秒（$2\leq t\leq5$）时 $CP$ 与 $x$ 轴正方向所成的角为 $\pi+\dfrac{\pi}3\left(t-2\right)$，纵坐标
+$$
+y=\sin\left[\pi+\dfrac{\pi}3\left(t-2\right)\right]=-\sin\dfrac{\pi\left(t-2\right)}3 .
+$$
+由 $-\sin\dfrac{\pi\left(t-2\right)}3=-\dfrac12$，$\dfrac{\pi\left(t-2\right)}3\in\left[0,\pi\right]$，最小的解为 $\dfrac{\pi\left(t-2\right)}3=\dfrac{\pi}6$，即 $t=\dfrac52$．
+\end{solution}
+
+\section{选择题}
+\sectionnote{本大题共有3题，满分13分，第13、14题每题4分，第15题5分．}
+\setexercisenumber{13}
+
+% 题源ID：EVIII-S15-T13；类别：原创；精确路径：—；题号：—；范围：自编．2021—2025 届区一模、二模与本机名校三模中，涉及期望与方差的选择题都以事件、统计量为主（如2023奉贤一模·T15四个选项中只有一项是D[2Y+1]），没有以线性变换为主的判断题．方案编号 J6．教学功能：E[aX+b]=aE[X]+b 与 D[aX+b]=a²D[X]，a 由 a² 确定时有两个值．
+\begin{exercise}
+已知随机变量 $X$ 的分布为 $\begin{pmatrix}0&1\\ \dfrac12&\dfrac12\end{pmatrix}$，$a$、$b$ 为常数，随机变量 $Y=aX+b$ 满足 $E\left[Y\right]=3$，$D\left[Y\right]=1$．则下列结论中一定成立的是\choice{$\mathrm A$}
+\begin{choices}(4)
+  \task $a+2b=6$
+  \task $a=4$，$b=1$
+  \task $a=2$，$b=2$
+  \task $ab=4$
+\end{choices}
+\end{exercise}
+\begin{approach}
+$E\left[aX+b\right]=aE\left[X\right]+b$，$D\left[aX+b\right]=a^2D\left[X\right]$；方差只确定 $a^2$，$a$ 有正负两个值（寒假第二课\enspace 离散型随机变量的分布、期望与方差）．
+\end{approach}
+\begin{solution}
+$E\left[X\right]=\dfrac12$，$D\left[X\right]=\left(0-\dfrac12\right)^2\cdot\dfrac12+\left(1-\dfrac12\right)^2\cdot\dfrac12=\dfrac14$．由 $E\left[Y\right]=aE\left[X\right]+b$，$D\left[Y\right]=a^2D\left[X\right]$，得 $\dfrac a2+b=3$，$\dfrac{a^2}4=1$，所以 $a=2$，$b=2$ 或 $a=-2$，$b=4$．
+
+选项 C 只是其中一组；选项 B 由 $D\left[Y\right]=aD\left[X\right]$ 得到，$a=4$ 时 $D\left[Y\right]=4\neq1$；选项 D 对 $a=-2$，$b=4$ 不成立．两组都满足 $a+2b=6$（即 $E\left[Y\right]=3$），选 $\mathrm A$．
+\end{solution}
+
+% 题源ID：EVIII-S15-T14；类别：规范化整理；精确路径：/Users/chesterzhang/Desktop/Viquard/MMS课程/高中数学试卷/高三下学期/一二三模/上海交通大学附属中学2023届高三三模数学试题（含解析）/上海交通大学附属中学2023届高三三模数学试题（解析版）.docx（第8页，答案同页，选择题答案 D）；题号：T14；范围：导函数图像与四个选项的图像按原卷重绘（导函数的三个零点与各选项极值点的左右位置与原图一致，选项 D 的极值点与导函数零点对齐）；“的图象如图所示”改为“的图像（如图）”．方案编号 K1．教学功能：由导函数的符号读出原函数的单调区间与极值点，并对照 x=0 处的单调性．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；导函数的图像是本题的全部条件，读图是解题任务．
+\begin{exercise}[2023交大附中三模·T14][0pt][{%
+\begin{tikzpicture}[x=.46cm,y=.46cm,font=\scriptsize,line cap=round]
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.3mm]}] (-2.5,0)--(3.5,0) node[right,inner sep=1pt] {$x$};
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.3mm]}] (0,-2.2)--(0,2.6) node[left,inner sep=1pt] {$y$};
+  \node[below left,inner sep=1pt] at (0,0) {$O$};
+  \draw[mmsInk,line width=.6pt,domain=-2.25:3.1,samples=80,smooth] plot (\x,{0.3*(\x+1.75)*(\x-0.45)*(\x-2.5)});
+\end{tikzpicture}}]
+  已知函数 $y=f\left(x\right)$ 的导函数 $y=f'\left(x\right)$ 的图像（如图），则函数 $y=f\left(x\right)$ 的图像可能是\choice{$\mathrm D$}
+  \begin{choices}(2)
+    \task \begin{tikzpicture}[x=.31cm,y=.31cm,font=\scriptsize,baseline={(0,0)}]
+      \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.2mm]}] (-2.5,0)--(3.55,0) node[right,inner sep=.5pt] {$x$};
+      \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.2mm]}] (0,-2)--(0,2.3) node[left,inner sep=1pt] {$y$};
+      \node[below right,inner sep=1pt] at (0,0) {$O$};
+      \draw[mmsInk,line width=.6pt] plot[smooth,tension=.7] coordinates {(-2.4,.22) (-1.9,.34) (-1.15,.02) (-.35,-.22) (.1,0) (1.2,1.25) (2.2,1.8) (2.85,1) (3.25,0) (3.35,-.45)};
+    \end{tikzpicture}
+    \task \begin{tikzpicture}[x=.31cm,y=.31cm,font=\scriptsize,baseline={(0,0)}]
+      \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.2mm]}] (-2.5,0)--(3.55,0) node[right,inner sep=.5pt] {$x$};
+      \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.2mm]}] (0,-2)--(0,2.3) node[left,inner sep=1pt] {$y$};
+      \node[below left,inner sep=1pt] at (0,0) {$O$};
+      \draw[mmsInk,line width=.6pt] plot[smooth,tension=.7] coordinates {(-2.4,0) (-1.85,-.3) (-1,.08) (-.15,.3) (.45,0) (1.4,-1.25) (2.35,-1.8) (2.9,-.9) (3.15,0) (3.35,.65)};
+    \end{tikzpicture}
+    \task \begin{tikzpicture}[x=.31cm,y=.31cm,font=\scriptsize,baseline={(0,0)}]
+      \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.2mm]}] (-2.5,0)--(3.55,0) node[right,inner sep=.5pt] {$x$};
+      \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.2mm]}] (0,-2)--(0,2.3) node[left,inner sep=1pt] {$y$};
+      \node[below right,inner sep=1pt] at (0,0) {$O$};
+      \draw[mmsInk,line width=.6pt] plot[smooth,tension=.7] coordinates {(-2.4,.65) (-1.8,1.1) (-1.25,.75) (-.65,0) (.35,-.55) (1.55,0) (2.7,1.1) (3.25,.65)};
+    \end{tikzpicture}
+    \task \begin{tikzpicture}[x=.31cm,y=.31cm,font=\scriptsize,baseline={(0,0)}]
+      \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.2mm]}] (-2.5,0)--(3.55,0) node[right,inner sep=.5pt] {$x$};
+      \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.2mm]}] (0,-2)--(0,2.3) node[left,inner sep=1pt] {$y$};
+      \node[below left,inner sep=1pt] at (0,0) {$O$};
+      \draw[mmsInk,line width=.6pt] plot[smooth,tension=.7] coordinates {(-2.4,-.5) (-1.75,-1.1) (-.75,0) (.45,1.1) (1.5,0) (2.5,-1.1) (3.1,-.5)};
+    \end{tikzpicture}
+  \end{choices}
+\end{exercise}
+\begin{approach}
+导函数图像在 $x$ 轴上方的部分对应原函数的严格增区间，下方的部分对应严格减区间，穿过 $x$ 轴的点是极值点（秋季第十七课\enspace 单调性）；单调性次序相同的选项再用 $x=0$ 处导数的符号排除（寒假 MMS2 第十课\enspace 排除法与估算）．
+\end{approach}
+\begin{solution}
+由图，$f'\left(x\right)$ 有三个零点 $x_1<0<x_2<x_3$：$x<x_1$ 时 $f'\left(x\right)<0$，$x_1<x<x_2$ 时 $f'\left(x\right)>0$，$x_2<x<x_3$ 时 $f'\left(x\right)<0$，$x>x_3$ 时 $f'\left(x\right)>0$．所以 $y=f\left(x\right)$ 先减、再增、再减、再增，极小值点为 $x_1$、$x_3$，极大值点为 $x_2>0$，且 $f'\left(0\right)>0$，$x=0$ 在严格增区间内．
+
+选项 A、C 的图像先增后减，与此相反；选项 B 的单调性次序相符，但极大值点在 $y$ 轴左侧，$x=0$ 处图像下降．只有选项 D 符合，选 $\mathrm D$．
+\end{solution}
+
+% 题源ID：EVIII-S15-T15；类别：原创；精确路径：—；题号：—；范围：自编（2024年秋考T15“空间向量共面的充分条件”型）．2021—2025 届区一模、二模与本机名校三模中没有空间向量共面的条件判断题，正方体中的位置关系选择题都已用过或为“截面”“动点”型．方案编号 H5．教学功能：四点共面的向量条件 AP=xAB+yAD+zAA₁ 且 x+y+z=1；区分充分条件与满足条件的某些情形．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；示意正方体与平面 A₁BD 的位置．
+\begin{exercise}[][0pt][{%
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (1.3,0); \coordinate (C) at (1.82,.45); \coordinate (D) at (.52,.45);
+  \coordinate (A1) at (0,1.3); \coordinate (B1) at (1.3,1.3); \coordinate (C1) at (1.82,1.75); \coordinate (D1) at (.52,1.75);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(D)--(C) (D)--(D1) (A1)--(D)--(B);
+  \draw[mmsInk,line width=.6pt] (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1) (A1)--(B);
+  \foreach \p/\q in {A/below left,B/below,C/right,D/above left,A1/left,B1/below right,C1/right,D1/above}{
+    \fill[mmsInk] (\p) circle[radius=.22mm];}
+  \node[below left,inner sep=1pt] at (A) {$A$}; \node[below,inner sep=1.5pt] at (B) {$B$};
+  \node[right,inner sep=1.5pt] at (C) {$C$}; \node[above right,inner sep=.5pt] at (D) {$D$};
+  \node[left,inner sep=1.5pt] at (A1) {$A_1$}; \node[below right,inner sep=1pt] at (B1) {$B_1$};
+  \node[right,inner sep=1.5pt] at (C1) {$C_1$}; \node[above,inner sep=1.5pt] at (D1) {$D_1$};
+\end{tikzpicture}}]
+  在正方体 $ABCD-A_1B_1C_1D_1$ 中（如图），点 $P$ 满足 $\overrightarrow{AP}=x\overrightarrow{AB}+y\overrightarrow{AD}+z\overrightarrow{AA_1}$（$x$、$y$、$z\in\R$），则“点 $P$ 在平面 $A_1BD$ 内”的一个充分条件是\choice{$\mathrm B$}
+  \begin{choices}(2)
+    \task $x=y=z=\dfrac12$
+    \task $x=1$，$y=-1$，$z=1$
+    \task $x+y=1$
+    \task $x=y=z$
+  \end{choices}
+\end{exercise}
+\begin{approach}
+以 $\overrightarrow{A_1B}$、$\overrightarrow{A_1D}$ 与平面外的 $\overrightarrow{AA_1}$ 为基底分解 $\overrightarrow{A_1P}$，$\overrightarrow{AA_1}$ 的系数为 $0$ 即共面；“充分条件”只需选项中的条件能推出结论，反例可在正方体的顶点中找（秋季第十课\enspace 向量法证明位置关系）．
+\end{approach}
+\begin{solution}
+$\overrightarrow{AB}$、$\overrightarrow{AD}$、$\overrightarrow{AA_1}$ 不共面，$P$ 由 $\left(x,y,z\right)$ 唯一确定．$\overrightarrow{A_1P}=\overrightarrow{AP}-\overrightarrow{AA_1}=x\overrightarrow{A_1B}+y\overrightarrow{A_1D}+\left(x+y+z-1\right)\overrightarrow{AA_1}$（用到 $\overrightarrow{AB}=\overrightarrow{A_1B}+\overrightarrow{AA_1}$，$\overrightarrow{AD}=\overrightarrow{A_1D}+\overrightarrow{AA_1}$），而 $\overrightarrow{AA_1}$ 与 $\overrightarrow{A_1B}$、$\overrightarrow{A_1D}$ 不共面，所以点 $P$ 在平面 $A_1BD$ 内 $\Leftrightarrow x+y+z=1$．
+
+选项 A：$x+y+z=\dfrac32$，$P$ 为正方体的中心，不在平面内．选项 B：$x+y+z=1$，是充分条件．选项 C：$z$ 任意，例如 $x=1$，$y=0$，$z=1$ 时 $P=B_1$，不在平面内，不充分．选项 D：只有 $x=y=z=\dfrac13$ 时 $P$ 在平面内，例如 $x=y=z=1$ 时 $P=C_1$，不充分．选 $\mathrm B$．
+
+也可建系：以 $A$ 为原点，$AB$、$AD$、$AA_1$ 所在直线为坐标轴（棱长为 $1$），则 $P\left(x,y,z\right)$，平面 $A_1BD$ 的方程为 $x+y+z=1$．
+\end{solution}
+
+\section{解答题}
+\sectionnote{本大题共有4题，满分60分，第17—19题每题14分，第20题18分；解答下列各题必须写出必要的步骤．}
+\setexercisenumber{17}
+
+% 题源ID：EVIII-S15-T17；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/13-2023浦东二模.pdf（第3页，答案第6—7页）；题号：T19（本卷作第17题）；范围：删去开头的“为了庆祝党的二十大顺利召开”与“非常积极”等背景；补写“抢到的4道题是这10道题中随机的4道”；分值由6/8改为4/4/6：原第（2）问“选择答题顺序使得分期望更大”拆为（2）先答人文历史题时得分的分布与期望、（3）比较两种顺序的期望．方案：比赛情境，（1）古典概型，（2）分布与期望，（3）用期望比较方案（与第六套第17题促销方案、第十三套第17题销售方案的情境不同）．教学功能：组合计数的古典概型；按“答错即退出”的规则列出得分的分布；用期望作决策．
+\begin{exercise}[2023浦东二模·T19]
+\partmarks{4,4,6}
+某学校举办百科知识小测试比赛．比赛分抢答和必答两个环节，两个环节均设置 $10$ 道题，其中 $5$ 道人文历史题和 $5$ 道地理环境题．
+
+必答环节的规则：每个代表队从 $5$ 道人文历史题和 $5$ 道地理环境题中各选 $2$ 题，可以先答人文历史题，也可以先答地理环境题；中间有一题答错就退出必答环节，只有先答的一类问题中 $2$ 题均答对，才有资格开始答另一类问题．答对 $1$ 道人文历史题得 $2$ 分，答对 $1$ 道地理环境题得 $3$ 分．某代表队答对每道人文历史题的概率都是 $\dfrac35$，答对每道地理环境题的概率都是 $\dfrac13$，各题答对与否相互独立．
+
+\begin{parts}
+\item 在抢答环节，该代表队抢到 $4$ 次答题机会，抢到的 $4$ 道题是这 $10$ 道题中随机的 $4$ 道，求该代表队至少抢到 $1$ 道地理环境题的概率；\answerspace{8}
+\item 若该代表队在必答环节先答人文历史题，求其必答环节得分 $X$ 的分布和数学期望；\answerspace{8}
+\item 为使必答环节得分的数学期望更大，该代表队应先答哪一类问题？说明理由．\answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问“至少一个”用对立事件，样本空间为 $10$ 道题中取 $4$ 道的组合（寒假第二课\enspace 古典概型与事件的关系）；第（2）（3）问按“答错即退出”的规则，得分由答对题的个数与次序决定，各取值的概率用独立事件的乘法公式，再计算并比较两种顺序的期望（寒假第二课\enspace 离散型随机变量的分布、期望与方差）．两种顺序的差别：先答答对率高的一类，进入第二类的机会更大．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 记事件 $A$ 为“至少抢到 $1$ 道地理环境题”，则 $\overline A$ 为“抢到的 $4$ 道题都是人文历史题”．\score{1}
+
+  从 $10$ 道题中取 $4$ 道，共 $\mathrm C_{10}^4=210$ 种等可能的结果，其中 $\overline A$ 包含 $\mathrm C_5^4=5$ 种，$P\left(\overline A\right)=\dfrac5{210}=\dfrac1{42}$．\score{2}
+
+  所以 $P\left(A\right)=1-\dfrac1{42}=\dfrac{41}{42}$．\score{1}
+  \item 先答人文历史题时，$X$ 的可能值为 $0$，$2$，$4$，$7$，$10$．\score{1}
+
+  $P\left(X=0\right)=\dfrac25$，$P\left(X=2\right)=\dfrac35\times\dfrac25=\dfrac6{25}$，$P\left(X=4\right)=\left(\dfrac35\right)^2\times\dfrac23=\dfrac6{25}$，$P\left(X=7\right)=\left(\dfrac35\right)^2\times\dfrac13\times\dfrac23=\dfrac2{25}$，$P\left(X=10\right)=\left(\dfrac35\right)^2\times\left(\dfrac13\right)^2=\dfrac1{25}$．\score{2}
+
+  $E\left[X\right]=2\times\dfrac6{25}+4\times\dfrac6{25}+7\times\dfrac2{25}+10\times\dfrac1{25}=\dfrac{60}{25}=\dfrac{12}5$．\score{1}
+  \item 先答地理环境题时，记必答环节得分为 $Y$，$Y$ 的可能值为 $0$，$3$，$6$，$8$，$10$．\score{1}
+
+  $P\left(Y=0\right)=\dfrac23$，$P\left(Y=3\right)=\dfrac13\times\dfrac23=\dfrac29$，$P\left(Y=6\right)=\left(\dfrac13\right)^2\times\dfrac25=\dfrac2{45}$，$P\left(Y=8\right)=\left(\dfrac13\right)^2\times\dfrac35\times\dfrac25=\dfrac2{75}$，$P\left(Y=10\right)=\left(\dfrac13\right)^2\times\left(\dfrac35\right)^2=\dfrac1{25}$．\score{3}
+
+  $E\left[Y\right]=3\times\dfrac29+6\times\dfrac2{45}+8\times\dfrac2{75}+10\times\dfrac1{25}=\dfrac{116}{75}$．\score{1}
+
+  $E\left[X\right]=\dfrac{180}{75}>\dfrac{116}{75}=E\left[Y\right]$，所以该代表队应先答人文历史题．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S15-T18；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/09-2024宝山二模.pdf（第3页，答案第5页）；题号：T18；范围：原图按原卷重绘（P 的位置按改编后的∠BOP=120°）；补写“AA₁、BB₁ 为圆柱的母线”；第（1）问由“求证 BP⊥A₁P”改为“求证 BP⊥平面AA₁P”；第（2）问由“OA=2，∠BOP=60°，圆柱的体积为16√2π，求异面直线AP与A₁B所成角的大小”改为“OA=2，∠BOP=120°，A₁B 与平面 AA₁P 所成角为π/6，求圆柱的侧面积”（由线面角反求高，2025年秋考第18题型）．教学功能：直径所对的圆周角与母线垂直于底面证线面垂直；由线面垂直作出线面角，反求圆柱的高．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意圆柱的上、下底面与点 P、A₁ 的位置．
+\begin{exercise}[2024宝山二模·T18][0pt][{%
+\begin{tikzpicture}[x=.95cm,y=.95cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (O) at (0,0); \coordinate (A) at (-1.4,0); \coordinate (B) at (1.4,0);
+  \coordinate (P) at (-.7,-.364); \coordinate (O1) at (0,3.6); \coordinate (A1) at (-1.4,3.6); \coordinate (B1) at (1.4,3.6);
+  \draw[mmsInk,line width=.6pt] (O1) ellipse[x radius=1.4,y radius=.42];
+  \draw[mmsInk,line width=.6pt] (A)--(A1) (B)--(B1) (A1)--(B1);
+  \draw[mmsInk,line width=.6pt] (A) arc[start angle=180,end angle=360,x radius=1.4,y radius=.42];
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (B) arc[start angle=0,end angle=180,x radius=1.4,y radius=.42];
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (A)--(B) (O)--(P) (A)--(P)--(B) (A1)--(P) (A1)--(B);
+  \foreach \p in {O,A,B,P,O1,A1,B1}{\fill[mmsInk] (\p) circle[radius=.22mm];}
+  \node[above,inner sep=.6pt] at (O) {$O$}; \node[left,inner sep=1.5pt] at (A) {$A$};
+  \node[right,inner sep=1.5pt] at (B) {$B$}; \node[below,inner sep=1.5pt] at (P) {$P$};
+  \node[above,inner sep=.6pt] at (O1) {$O_1$}; \node[left,inner sep=1.5pt] at (A1) {$A_1$};
+  \node[right,inner sep=1.5pt] at (B1) {$B_1$};
+\end{tikzpicture}}]
+\partmarks{6,8}
+如图，已知点 $P$ 在圆柱 $OO_1$ 的底面圆 $O$ 的圆周上，$AB$ 为圆 $O$ 的直径，$AA_1$、$BB_1$ 为圆柱的母线，点 $P$ 与 $A$、$B$ 不重合．
+
+\begin{parts}
+\item 求证：$BP\perp$ 平面 $AA_1P$；\answerspace{12}
+\item 若 $OA=2$，$\angle BOP=120^\circ$，直线 $A_1B$ 与平面 $AA_1P$ 所成角的大小为 $\dfrac{\pi}6$，求该圆柱的侧面积．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问由直径所对的圆周角是直角与母线垂直于底面，得到 $BP$ 垂直于平面内两条相交直线（秋季第十课\enspace 线面垂直与三垂线定理）；第（2）问由（1）的线面垂直作出线面角，再在两个直角三角形中由角反求圆柱的高（秋季第十一课\enspace 由角与距离反求位置）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 因为 $AB$ 为圆 $O$ 的直径，$P$ 在圆周上且与 $A$、$B$ 不重合，所以 $BP\perp AP$．\score{2}
+
+  因为 $AA_1$ 是圆柱的母线，$AA_1\perp$ 底面，$BP\subset$ 底面，所以 $BP\perp AA_1$．\score{2}
+
+  又 $AP\cap AA_1=A$，$AP$、$AA_1\subset$ 平面 $AA_1P$，所以 $BP\perp$ 平面 $AA_1P$．\score{2}
+  \item 由（1），$BP\perp$ 平面 $AA_1P$，$A_1P$ 是 $A_1B$ 在平面 $AA_1P$ 内的投影，所以 $\angle BA_1P$ 是直线 $A_1B$ 与平面 $AA_1P$ 所成的角，$\angle BA_1P=\dfrac{\pi}6$．\score{2}
+
+  在 $\triangle BOP$ 中，$OB=OP=2$，$\angle BOP=120^\circ$，由余弦定理，$BP^2=4+4-2\times2\times2\cos120^\circ=12$，$BP=2\sqrt3$．\score{2}
+
+  在 $\mathrm{Rt}\triangle A_1PB$ 中，$\angle A_1PB=90^\circ$，$A_1B=\dfrac{BP}{\sin\angle BA_1P}=4\sqrt3$．\score{1}
+
+  在 $\mathrm{Rt}\triangle A_1AB$ 中，$AB=4$，所以圆柱的高 $AA_1=\sqrt{A_1B^2-AB^2}=\sqrt{48-16}=4\sqrt2$．\score{2}
+
+  圆柱的侧面积 $S=2\pi\cdot OA\cdot AA_1=2\pi\times2\times4\sqrt2=16\sqrt2\pi$．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S15-T19；类别：改编；精确路径：/Users/chesterzhang/Desktop/Viquard/MMS课程/高中数学试卷/高三下学期/一二三模/上海市青浦高级中学2023届高三下学期5月质量检测数学试题（含解析）/上海市青浦高级中学2023届高三下学期5月质量检测数学试题（解析版）.docx（第22—23页，答案同页）；题号：T21（本卷作第19题）；范围：函数 f(x)=(ln x+1)/√x 不变；三问 4/6/8（切线、单调区间、方程 f(x)=a 有解）改为两问 6/8：（1）单调区间与极值，（2）“存在 x∈(1,e²) 使 ln x+1≤a√x”求 a 的范围（端点不属于区间，下确界取不到）．方案：（1）单调区间与极值 6 分，（2）不等式有解求参数，须判断最值能否取到 8 分．教学功能：求导判断单调性与极值；分离参数后，有解问题与函数的值域比较，判断端点值能否取到．
+\begin{exercise}[2023青浦高级中学5月质量检测·T21]
+\partmarks{6,8}
+已知函数 $f\left(x\right)=\dfrac{\ln x+1}{\sqrt x}$．
+
+\begin{parts}
+\item 求函数 $y=f\left(x\right)$ 的单调区间与极值；\answerspace{12}
+\item 若存在 $x\in\left(1,\mathrm e^2\right)$，使得不等式 $\ln x+1\leq a\sqrt x$ 成立，求实数 $a$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问求导后按导数的符号确定单调区间与极值（秋季第十七课\enspace 极值与最值）；第（2）问分离参数，“存在 $x$ 使 $a\geq f\left(x\right)$”等价于 $a$ 不小于 $f\left(x\right)$ 的某个函数值，须与值域比较：区间 $\left(1,\mathrm e^2\right)$ 是开区间，比较两端的极限值 $1$ 与 $\dfrac3{\mathrm e}$ 后，下确界 $1$ 取不到，所以 $a=1$ 不满足（秋季第一课\enspace 恒成立与有解；秋季第十六课\enspace 分离参数）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 函数的定义域为 $\left(0,+\infty\right)$．\score{1}
+
+  $f'\left(x\right)=\dfrac{\frac1x\cdot\sqrt x-\left(\ln x+1\right)\cdot\frac1{2\sqrt x}}{x}=\dfrac{1-\ln x}{2x\sqrt x}$．\score{2}
+
+  当 $0<x<\mathrm e$ 时，$f'\left(x\right)>0$；当 $x>\mathrm e$ 时，$f'\left(x\right)<0$．所以 $y=f\left(x\right)$ 的严格增区间为 $\left(0,\mathrm e\right]$，严格减区间为 $\left[\mathrm e,+\infty\right)$．\score{2}
+
+  函数的极大值为 $f\left(\mathrm e\right)=\dfrac2{\sqrt{\mathrm e}}=\dfrac{2\sqrt{\mathrm e}}{\mathrm e}$，没有极小值．\score{1}
+  \item 当 $x\in\left(1,\mathrm e^2\right)$ 时 $\sqrt x>0$，不等式 $\ln x+1\leq a\sqrt x$ 等价于 $a\geq f\left(x\right)$．所以存在 $x\in\left(1,\mathrm e^2\right)$ 使不等式成立，当且仅当存在 $x\in\left(1,\mathrm e^2\right)$ 使 $f\left(x\right)\leq a$．\score{2}
+
+  由（1），$y=f\left(x\right)$ 在 $\left(1,\mathrm e\right]$ 上严格增，在 $\left[\mathrm e,\mathrm e^2\right)$ 上严格减．\score{1}
+
+  $f\left(1\right)=1$，$f\left(\mathrm e^2\right)=\dfrac3{\mathrm e}>1$（因为 $\mathrm e<3$）．\score{2}
+
+  所以当 $x\in\left(1,\mathrm e\right]$ 时 $1<f\left(x\right)\leq\dfrac{2\sqrt{\mathrm e}}{\mathrm e}$，当 $x\in\left[\mathrm e,\mathrm e^2\right)$ 时 $\dfrac3{\mathrm e}<f\left(x\right)\leq\dfrac{2\sqrt{\mathrm e}}{\mathrm e}$；$y=f\left(x\right)$ 在 $\left(1,\mathrm e^2\right)$ 上的值域为 $\left(1,\dfrac{2\sqrt{\mathrm e}}{\mathrm e}\right]$，下确界 $1$ 取不到．\score{2}
+
+  所以存在 $x$ 使 $f\left(x\right)\leq a$ 当且仅当 $a>1$，$a$ 的取值范围是 $\left(1,+\infty\right)$．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S15-T20；类别：改编；精确路径：/Users/chesterzhang/Desktop/Viquard/MMS课程/高中数学试卷/高三下学期/一二三模/上海市向明中学2024届高三下学期三模测试数学试卷（含解析）/上海市向明中学2024届高三下学期三模测试数学试卷（解析版）.docx（第16—17页，答案同页）；题号：T20；范围：椭圆 x²/4+y²/b²=1（0<b<2）、过 A(1,0) 的直线 l 与第（1）问（离心率 1/2 求 b）不变；删去直线 x=4 上的点 P 与直线 x=1 上的点 E；原第（2）问“|AM|≥1 恒成立求 b 的范围”改为第（3）问“存在直线 l 使 OM·ON=−1，求 b 的范围”（由数量积条件求椭圆自身的参数，2024年秋考第20题型）；原第（3）问（三条直线斜率成等差或等比数列的存在性）删去，新设第（2）问“AM=2NA 求直线 l 的方程”；原图按改编后的设问重绘（取 b=√3）．教学功能：离心率；焦点弦的向量比例与韦达定理；含参数 b 的设而不求，由 m² 的方程有解求 b 的范围．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意过点 A 的直线与椭圆的两个交点（图中取 b=√3）．
+\begin{exercise}[2024向明中学三模·T20][0pt][{%
+\begin{tikzpicture}[x=.82cm,y=.82cm,font=\footnotesize,line cap=round]
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.6mm]}] (-2.5,0)--(2.65,0) node[right,inner sep=1pt] {$x$};
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.6mm]}] (0,-2.15)--(0,2.15) node[left,inner sep=1pt] {$y$};
+  \draw[mmsInk,line width=.6pt] (0,0) ellipse[x radius=2,y radius=1.732];
+  \draw[mmsInk,line width=.5pt] (-1.2,-1.98)--(2.3,1.17) node[right,inner sep=1pt] {$l$};
+  \foreach \x/\y/\n/\q in {1.8128/.7316/M/left,-.7744/-1.5969/N/left,1/0/A/below right}{
+    \fill[mmsInk] (\x,\y) circle[radius=.25mm]; \node[\q,inner sep=2.5pt] at (\x,\y) {$\n$};}
+  \node[below left,inner sep=1.5pt] at (0,0) {$O$};
+\end{tikzpicture}}]
+\partmarks{4,6,8}
+已知椭圆 $C:\dfrac{x^2}4+\dfrac{y^2}{b^2}=1$（$0<b<2$），过点 $A\left(1,0\right)$ 的直线 $l$ 与椭圆 $C$ 交于 $M$、$N$ 两点，$O$ 为坐标原点（如图）．
+
+\begin{parts}
+\item 若椭圆 $C$ 的离心率为 $\dfrac12$，求 $b$ 的值；\answerspace{8}
+\item 在（1）的条件下，若 $\overrightarrow{AM}=2\overrightarrow{NA}$，求直线 $l$ 的方程；\answerspace{12}
+\item 若存在直线 $l$，使得 $\overrightarrow{OM}\cdot\overrightarrow{ON}=-1$，求 $b$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+过定点 $A\left(1,0\right)$ 的直线设为 $x=my+1$，只漏掉 $x$ 轴一条，须单独检验；第（2）问的向量比例化为纵坐标的比例 $y_1=-2y_2$，与韦达定理联立消去 $y_1$、$y_2$（秋季第十三课\enspace 对称结构与非对称结构）；第（3）问将数量积用韦达定理表示为 $m$、$b$ 的式子，“存在直线”化为关于 $m^2$ 的方程有非负解（秋季第九课\enspace 设而不求与向量条件）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item $a^2=4$，$a=2$．\score{1}
+
+  由 $e=\dfrac ca=\dfrac12$，得 $c=1$．\score{1}
+
+  $b^2=a^2-c^2=3$，\score{1}
+
+  所以 $b=\sqrt3$．\score{1}
+  \item 此时 $C:\dfrac{x^2}4+\dfrac{y^2}3=1$．若 $l$ 为 $x$ 轴，则 $\left\{M,N\right\}=\left\{\left(2,0\right),\left(-2,0\right)\right\}$，$\overrightarrow{AM}=2\overrightarrow{NA}$ 不成立；设 $l:x=my+1$，$M\left(x_1,y_1\right)$，$N\left(x_2,y_2\right)$．代入椭圆方程，得
+$$
+  \left(3m^2+4\right)y^2+6my-9=0 .
+$$
+\score{1}
+
+  $y_1+y_2=-\dfrac{6m}{3m^2+4}$，$y_1y_2=-\dfrac9{3m^2+4}$．\score{1}
+
+  由 $\overrightarrow{AM}=2\overrightarrow{NA}$，得 $y_1=-2y_2$．\score{1}
+
+  于是 $y_2=-\left(y_1+y_2\right)=\dfrac{6m}{3m^2+4}$，$y_1y_2=-2y_2^2$，即 $\dfrac{72m^2}{\left(3m^2+4\right)^2}=\dfrac9{3m^2+4}$，$72m^2=9\left(3m^2+4\right)$，\score{2}
+
+  $m^2=\dfrac45$，$m=\pm\dfrac{2\sqrt5}5$．直线 $l$ 的方程为 $y=\dfrac{\sqrt5}2\left(x-1\right)$ 或 $y=-\dfrac{\sqrt5}2\left(x-1\right)$．\score{1}
+  \item 若 $l$ 为 $x$ 轴，则 $\overrightarrow{OM}\cdot\overrightarrow{ON}=2\times\left(-2\right)=-4\neq-1$．设 $l:x=my+1$，$M\left(x_1,y_1\right)$，$N\left(x_2,y_2\right)$．\score{1}
+
+  代入 $b^2x^2+4y^2=4b^2$，得 $\left(b^2m^2+4\right)y^2+2b^2my-3b^2=0$，点 $A$ 在椭圆内，方程有两个不等实根．\score{1}
+
+  $y_1+y_2=-\dfrac{2b^2m}{b^2m^2+4}$，$y_1y_2=-\dfrac{3b^2}{b^2m^2+4}$．\score{1}
+
+  $x_1x_2=\left(my_1+1\right)\left(my_2+1\right)=m^2y_1y_2+m\left(y_1+y_2\right)+1=\dfrac{4-4b^2m^2}{b^2m^2+4}$．\score{1}
+
+  所以
+$$
+  \overrightarrow{OM}\cdot\overrightarrow{ON}=x_1x_2+y_1y_2=\dfrac{4-3b^2-4b^2m^2}{b^2m^2+4} .
+$$
+\score{1}
+
+  令其等于 $-1$，得 $4-3b^2-4b^2m^2=-b^2m^2-4$，即 $3b^2m^2=8-3b^2$．\score{1}
+
+  存在满足条件的直线 $l$，当且仅当关于 $m$ 的方程 $m^2=\dfrac{8-3b^2}{3b^2}$ 有实数解，即 $8-3b^2\geq0$，$b^2\leq\dfrac83$．\score{1}
+
+  又 $0<b<2$，所以 $b$ 的取值范围是 $\left(0,\dfrac{2\sqrt6}3\right]$．\score{1}
+\end{parts}
+\end{solution}
+
+\answertable

@@ -1,0 +1,31 @@
+% !FRR editorial-standard: 2026-07
+% 仅收录本册20节所需定义；保留范围及对应Exercise见book/foundations-scope.json．
+% 2026-11-12 第六轮：线段与距离移至“坐标、函数与三角”；删去未使用的空间向量坐标与平面的法向量．
+\begin{definition}[向量及相等向量]\label{def:foundation:vector}
+  既有大小又有方向的量称为向量，以有向线段表示．以 $A$ 为起点、$B$ 为终点的有向线段 $AB$ 所表示的向量记为 $\overrightarrow{AB}$，线段 $AB$ 的长度称为它的模，记为 $\left\lvert\overrightarrow{AB}\right\rvert$．模为 $0$ 的向量称为零向量，记为 $\overrightarrow{0}$，不规定方向．两个非零向量方向相同且模相等时称它们相等；零向量与零向量相等．
+\end{definition}
+
+\begin{definition}[共线向量]\label{def:vector:parallel-coplanar}
+  方向相同或相反的两个非零向量称为平行向量，也称共线向量，$\overrightarrow{a}$ 与 $\overrightarrow{b}$ 平行记为 $\overrightarrow{a}\parallel\overrightarrow{b}$；约定零向量与任意向量平行．
+\end{definition}
+
+\begin{definition}[向量的加法、减法与数乘]\label{def:vector:addition}
+  任取一点 $O$，作 $\overrightarrow{OA}=\overrightarrow{a}$、$\overrightarrow{AB}=\overrightarrow{b}$，定义 $\overrightarrow{a}+\overrightarrow{b}=\overrightarrow{OB}$\mbox{（如图~\ref{fig:foundation:vector-addition}）}．与非零向量 $\overrightarrow{a}$ 模相等、方向相反的向量称为它的相反向量，记为 $-\overrightarrow{a}$，约定 $-\overrightarrow{0}=\overrightarrow{0}$；减法定义为 $\overrightarrow{a}-\overrightarrow{b}=\overrightarrow{a}+\left(-\overrightarrow{b}\right)$\mbox{（如图~\ref{fig:foundation:vector-subtraction}）}．
+
+  设 $\lambda\in\R$．若 $\lambda=0$ 或 $\overrightarrow{a}=\overrightarrow{0}$，定义 $\lambda\overrightarrow{a}=\overrightarrow{0}$；否则 $\lambda\overrightarrow{a}$ 的模为 $\left\lvert\lambda\right\rvert\left\lvert\overrightarrow{a}\right\rvert$，$\lambda>0$ 时与 $\overrightarrow{a}$ 同向，$\lambda<0$ 时反向\mbox{（如图~\ref{fig:foundation:vector-scaling}）}．
+  \EVVectorOperationFigures
+\end{definition}
+
+\begin{definition}[向量的坐标]\label{def:foundation:vector-operations}
+  在平面直角坐标系中，以原点 $O$ 为起点作 $\overrightarrow{OP}=\overrightarrow{a}$，若 $P$ 的坐标为 $\left(x,y\right)$，则称 $\left(x,y\right)$ 为 $\overrightarrow{a}$ 的坐标，记为 $\overrightarrow{a}=\left(x,y\right)$．
+\end{definition}
+
+\begin{definition}[向量的夹角、数量积与垂直]\label{def:vector:dot-product}
+  设 $\overrightarrow{a},\overrightarrow{b}$ 均非零，任取一点 $O$，作 $\overrightarrow{OA}=\overrightarrow{a}$、$\overrightarrow{OB}=\overrightarrow{b}$．$\angle AOB$ 称为两向量的夹角，取值范围为 $\left[0,\pi\right]$；同向、反向时分别为 $0$、$\pi$．数量积定义为 $\overrightarrow{a}\cdot\overrightarrow{b}=\left\lvert\overrightarrow{a}\right\rvert\left\lvert\overrightarrow{b}\right\rvert\cos\angle AOB$；有零向量参与时，数量积规定为 $0$．
+
+  夹角为 $\dfrac\pi2$ 时称两个非零向量垂直，记为 $\overrightarrow{a}\perp\overrightarrow{b}$；约定零向量与任意向量垂直．
+\end{definition}
+
+\begin{definition}[直线的方向向量]\label{def:vector:direction-normal}
+  设 $A,B$ 是直线 $l$ 上两个不同点，与 $\overrightarrow{AB}$ 共线的非零向量称为 $l$ 的一个方向向量．
+\end{definition}

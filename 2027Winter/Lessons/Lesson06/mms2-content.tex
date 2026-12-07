@@ -1,0 +1,750 @@
+% 第六课 分类讨论思想（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES-mms2.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）；
+% 每道例题后的 approach（【方法】）只在教师版显示。
+
+\maketitle
+
+\section{分类的来源与结果的合并}
+
+问题中的对象在不同范围内服从不同的规律、不能统一处理时，按某一标准将问题分为若干类，逐类求解，再合并各类的结果，这种思想方法称为\term{分类讨论}．
+
+\begin{conclusion}[分类的标准与结果的合并]\label{b6:rule}
+\begin{points}
+\item 分类的来源：概念或公式分情形给出（绝对值、偶函数的定义、等比数列求和公式中 $q=1$ 与 $q\neq1$）；运算法则依赖符号（不等式两边同乘或同除一个式子、两边平方、对数函数的单调性由底数决定）；图形的位置或形状不确定（点的位置、相等的边）．
+\item 分类的标准取决定处理方法的那个量（式子的符号、所在的范围、点的位置等），\term{分界值}是使处理方法发生改变的值．每一次分类只使用一个标准；各类互不重叠，合起来包含全部情形；分界值归入且只归入一类．
+\item 结果的合并：解方程或不等式时对未知数分类，各类的解取并集；“对任意 $x\in D$ 成立”中 $D$ 分为几段时，各段得到的条件同时成立，取交集；“存在 $x\in D$ 使之成立”只须某一段成立，各段得到的范围取并集．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+设 $D=D_1\cup D_2$．
+
+“对任意 $x\in D$，$p\left(x,a\right)$ 成立”当且仅当它对任意 $x\in D_1$ 与任意 $x\in D_2$ 都成立；若使二者成立的 $a$ 的集合分别为 $A_1$、$A_2$，则所求集合为 $A_1\cap A_2$．
+
+“存在 $x\in D$，使 $p\left(x,a\right)$ 成立”当且仅当存在 $x\in D_1$ 或存在 $x\in D_2$ 使之成立；若对应的集合分别为 $B_1$、$B_2$，则所求集合为 $B_1\cup B_2$．
+
+不等式的解集 $S$ 满足 $S=\left(S\cap D_1\right)\cup\left(S\cap D_2\right)$，故对未知数分类时各类的解取并集．
+
+两边平方：$A\geq0$、$B\geq0$ 时，$A>B\iff A^2>B^2$；$B<0\leq A$ 时 $A>B$ 成立．
+
+故两边平方前须按两边的符号分类．
+\end{derivation}
+
+\begin{explanation}
+同一条件在不同范围内需要不同的处理方法、统一处理会出错或不能进行时，确定分类的对象（未知数、参数或图形）与标准，求出全部分界值，逐类求解，按\mbox{结论~\ref{b6:rule}（3）}合并；分界值须代入原条件，检验它所属那一类的结论．
+
+能统一处理时不分类．
+
+参数能分离时，分离参数后求函数的值域，可避免按参数分类；以 $S_3$ 为整体表示 $S_6$、$S_9$，可避免按 $q=1$ 与 $q\neq1$ 分类（例~5 解法二）．
+
+由绝对值的三角不等式，$\left\lvert x-1\right\rvert+\left\lvert x+2\right\rvert\geq\left\lvert\left(x-1\right)-\left(x+2\right)\right\rvert=3$，当 $-2\leq x\leq1$ 时取等号，求最小值不必按 $x$ 的位置分为三段．
+\end{explanation}
+
+\begin{attention}
+分类不全多发生在分界值与退化情形：最高次项系数为零、两根相等、分段点本身．
+
+每一类求得的结果须与该类的前提取交集，否则会混入不属于该类的解．
+
+对参数分类求解集时，各类的解集按参数分别写出，不取并集（2025崇明二模·T18（2）：$a>0$ 时解集为 $\left[3,6\right)$，$-3<a<0$ 时为 $\left(-a,3\right]$）；对未知数分类时，各类的解取并集．
+\end{attention}
+
+\importance{2}
+% 题源ID：L06-MMS2-E01；类别：原创；精确路径：—；题号：—；范围：无理不等式两边平方前按右边 x+1 的符号分类，两类的解取并集；解法二以两个函数的图像检验；不分类直接平方会丢失 [-3,-2] 中的解．
+\begin{example}[][40mm]
+不等式 $\sqrt{x+3}>x+1$ 的解集为\blank{$\left[-3,1\right)$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{b6:rule}（1）（3）}．解法一：分类讨论，两边平方前按 $x+1$ 的符号分类，各类的解取并集；解法二：数形结合．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：根式大于一次式，去根号须两边平方}{两边非负时平方才保持不等号方向，分界值为右边的零点 $x=-1$；或比较 $y=\sqrt{x+3}$ 与 $y=x+1$ 的图像，先求公共点．}
+
+\map{\casesplit{右边 $x+1$ 的符号}{\when{$-3\leq x<-1$}{左边非负、右边为负，成立}\\[2pt]\when{$x\geq-1$}{平方得 $-2<x<1$，取交集}}\so{}两类的解取并集}
+
+\no{不分类即平方}{$x+1<0$ 时平方后的不等式与原不等式不等价，丢失 $\left[-3,-2\right]$ 中的解}
+\end{thinkmap}
+
+\begin{solution}
+不等式的定义域为 $\left[-3,+\infty\right)$．
+
+\method{解法一（分类讨论）}两边平方后不等号方向不变的前提是两边都非负，按右边 $x+1$ 的符号分类．
+\begin{branches}
+\item[$-3\leq x<-1$ 时：]右边为负，左边非负，不等式成立，这一类的解为 $\left[-3,-1\right)$．
+\item[$x\geq-1$ 时：]两边都非负，不等式等价于 $x+3>\left(x+1\right)^2$，即 $x^2+x-2<0$，得 $-2<x<1$；与 $x\geq-1$ 取交集，这一类的解为 $\left[-1,1\right)$．
+\end{branches}
+
+\result{由\mbox{结论~\ref{b6:rule}（3）}，两类的解取并集，解集为 $\left[-3,1\right)$．}
+
+\method{解法二（数形结合）}方程 $\sqrt{x+3}=x+1$ 须 $x+1\geq0$，平方得 $x^2+x-2=0$，只有 $x=1$ 满足，故两个函数的图像只有一个公共点 $\left(1,2\right)$．
+
+两个函数在 $\left[-3,+\infty\right)$ 上连续，$x=-3$ 时 $0>-2$，$x=6$ 时 $3<7$，故在 $\left[-3,1\right)$ 上曲线 $y=\sqrt{x+3}$ 位于直线 $y=x+1$ 的上方，在 $\left(1,+\infty\right)$ 上位于下方．
+
+\result{所以解集为 $\left[-3,1\right)$．}
+
+\centerfigure{\FigBSqrtLine}{$y=\sqrt{x+3}$ 与 $y=x+1$ 只交于 $\left(1,2\right)$，$x<-1$ 时直线在 $x$ 轴下方}
+\end{solution}
+
+\begin{remark}
+不分类而两边平方，得 $-2<x<1$，丢失 $\left[-3,-2\right]$ 中的解．
+
+分界值 $x=-1$ 是右边变号的点，由“平方须两边非负”这一运算法则产生．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E02；类别：改编；精确路径：2027Winter/references/2026全国一卷.pdf（第2页；网上取得，https://gaokao-math.pages.dev/普通高考/2026/2026全国1(山东,广东,湖南,湖北,河北,江苏,福建,浙江,河南,江西,安徽).pdf）；题号：T13；范围：单调区间由 (0,π/2) 改为 (0,π/3)，“单调递增”改为“严格增函数”，第二空由求 f(2π/3) 改为求其所有可能值；原题答案为 θ=3π/2、f(2π/3)=1．
+\begin{example}[2026全国一卷·T13改编][40mm]
+已知函数 $f\left(x\right)=2\sin\left(ax+\theta\right)$（$a\in\Z$，$0\leq\theta<2\pi$）是偶函数，且在区间 $\left(0,\dfrac\pi3\right)$ 上是严格增函数，则 $\theta=$\blank{$\dfrac{3\pi}2$}，$f\left(\dfrac{2\pi}3\right)$ 的所有可能值为\blank[6em]{$1$ 或 $-2$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{b6:rule}（1）（2）}；由偶函数的定义按 $a$ 是否为零分类，再按 $\theta$ 的两个值分类；余弦函数的单调性；对 $\left\lvert a\right\rvert$ 的取值分别计算．
+\end{approach}
+
+\begin{thinkmap}
+\map{\goal{先由偶函数定 $\theta$}\from\paths{\ok{定义：$\cos\theta\sin\left(ax\right)=0$ 恒成立}\\[2pt]\no{$f\left(0\right)=\pm2$}{只在 $a\neq0$ 时成立，仍要分类}}}
+
+\map{\casesplit{$a$ 是否为零}{\when{$a=0$}{常值函数，不是严格增函数，舍去}\\[2pt]\when{$a\neq0$}{$\cos\theta=0$，$\theta=\frac\pi2$ 或 $\frac{3\pi}2$}}}
+
+\map{\casesplit{$\theta$ 的两个值（$\omega=\left\lvert a\right\rvert$）}{\when{$\theta=\frac\pi2$}{$2\cos\left(\omega x\right)$ 在 $0$ 的右侧严格减，舍去}\\[2pt]\when{$\theta=\frac{3\pi}2$}{$-2\cos\left(\omega x\right)$，须 $\frac\pi3\leq\frac\pi\omega$，$\omega\in\left\{1,2,3\right\}$}}}
+\end{thinkmap}
+
+\begin{solution}
+由偶函数的定义，对任意 $x$，$\sin\left(-ax+\theta\right)=\sin\left(ax+\theta\right)$，由两角和与差的正弦公式，化为 $2\cos\theta\sin\left(ax\right)=0$ 对任意 $x$ 成立．
+
+\begin{branches}
+\item[$a=0$ 时：]$f\left(x\right)=2\sin\theta$ 为常值函数，在 $\left(0,\dfrac\pi3\right)$ 上不是严格增函数，舍去．
+\item[$a\neq0$ 时：]$\sin\left(ax\right)$ 不恒为零，故 $\cos\theta=0$，由 $0\leq\theta<2\pi$ 得 $\theta=\dfrac\pi2$ 或 $\dfrac{3\pi}2$．
+\end{branches}
+记 $\omega=\left\lvert a\right\rvert$，由诱导公式与余弦函数是偶函数，按 $\theta$ 分类：
+\begin{branches}
+\item[$\theta=\dfrac\pi2$ 时：]$f\left(x\right)=2\cos\left(\omega x\right)$，在 $\left(0,\dfrac\pi\omega\right)$ 上严格减，在 $0$ 的右侧不是严格增函数，舍去．
+\item[$\theta=\dfrac{3\pi}2$ 时：]$f\left(x\right)=-2\cos\left(\omega x\right)$，在 $\left[0,\dfrac\pi\omega\right]$ 上严格增，在 $\left[\dfrac\pi\omega,\dfrac{2\pi}\omega\right]$ 上严格减．
+
+它在 $\left(0,\dfrac\pi3\right)$ 上严格增，当且仅当 $\dfrac\pi3\leq\dfrac\pi\omega$，即 $\omega\leq3$．
+\end{branches}
+
+\result{所以 $\theta=\dfrac{3\pi}2$，$\omega\in\left\{1,2,3\right\}$．}按 $\omega$ 分类计算 $f\left(\dfrac{2\pi}3\right)=-2\cos\dfrac{2\omega\pi}3$：$\omega=1$ 时为 $1$，$\omega=2$ 时为 $1$，$\omega=3$ 时为 $-2$．
+
+\result{所以 $f\left(\dfrac{2\pi}3\right)$ 的所有可能值为 $1$ 或 $-2$．}
+\end{solution}
+
+\begin{remark}
+各类的结果相同时可以合并陈述，不同时须分别写出．
+
+若区间为 $\left(0,\dfrac\pi2\right)$，则 $\left\lvert a\right\rvert\in\left\{1,2\right\}$，函数值只有 $1$；区间缩短为 $\left(0,\dfrac\pi3\right)$ 后，$\left\lvert a\right\rvert=3$ 一类的函数值为 $-2$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L06-MMS2-E03；类别：规范化整理；精确路径：2027Winter/references/2026上海高考（回忆版）.pdf（第1页；回忆版，https://gaokao-math.pages.dev/普通高考/2026/2026上海.pdf）；题号：T12；范围：回忆版题面，“四个顶点与两个焦点中的三个点”改述为“四个顶点与两个焦点这六个点中的三个点”，其余不变；卷面无答案，答案 2/3 由分类讨论求得，并经 checks/verify_mms2.py 对全部取点方式枚举验算．
+\begin{example}[2026上海高考（回忆版）·T12][45mm][\aux{\FigBEllipseSix}]
+已知 $A$、$B$、$C$ 是椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 的四个顶点与两个焦点这六个点中的三个点，且 $\left\lvert AB\right\rvert=5$，$\left\lvert BC\right\rvert=\sqrt{14}$，$\left\lvert AC\right\rvert=3$，则该椭圆的离心率为\blank{$\dfrac23$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{b6:rule}（1）（2）}；按三个点所在的直线分类，再按长半轴长等于哪一条边分类；椭圆中 $a$、$b$、$c$ 的关系．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 六个点中取三个，三边长 $5$、$\sqrt{14}$、$3$ 互不相等；$a$、$b$ 的大小未给出，焦点所在的轴也未定．
+\xtry 设焦点在 $x$ 轴上，写出六个点的坐标，对 $\mathrm C_6^3=20$ 种取法逐一列方程．
+\xstuck 每种取法都含 $a$、$b$、$c$ 三个未知量与三条边的对应方式，情形过多，难以判断是否遗漏．
+\xturn 六个点只在两条互相垂直的直线上：长轴所在直线上有四个点（两顶点、两焦点），短轴所在直线上有两个点；且短轴端点到焦点的距离等于长半轴长．以“三个点中短轴端点的个数”为第一层分类，以长、短半轴长 $p$、$q$ 与半焦距 $r$ 表示，不必区分焦点所在的轴．
+\xpath \map{\casesplit{短轴端点的个数}{\when{$0$ 个}{三点共线，$3+\sqrt{14}\neq5$，舍去}\\\when{$2$ 个}{第三点到两端点等距，舍去}\\\when{$1$ 个}{另两点为一顶点、一焦点}}}
+恰有一个短轴端点时三边为 $p$、$\sqrt{p^2+q^2}$、$p\pm r$，再按 $p$ 等于哪一条边分类．
+\xcheck $p=3$、$q^2=5$、$r=2$ 时三边为 $3$、$\sqrt{14}$、$5$，与题设一致；$p=5$ 时 $\sqrt{p^2+q^2}>5$，$p=\sqrt{14}$ 时第三边 $\sqrt{14}\pm\sqrt3\neq3$，均舍去．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+题设没有给出 $a$ 与 $b$ 的大小．
+
+记长半轴长为 $p$、短半轴长为 $q$、半焦距为 $r$，则 $p>q>0$，$p^2=q^2+r^2$；长轴所在直线上有两个顶点与两个焦点，短轴所在直线上有两个顶点．
+
+先按三个点中短轴端点的个数分类．
+\begin{branches}
+\item[三个点都在长轴所在直线上：]三点共线，最长的一边等于另两边之和，而 $3+\sqrt{14}\neq5$，舍去．
+\item[两个短轴端点都在其中：]第三个点在长轴所在直线上，到两个短轴端点的距离相等，与三边互不相等矛盾，舍去．
+\item[恰有一个短轴端点 $D$：]另两个点在长轴所在直线上．
+
+若它们同为顶点或同为焦点，则到 $D$ 的距离相等，矛盾；故一个是顶点，一个是焦点．
+
+$D$ 到焦点的距离为 $\sqrt{q^2+r^2}=p$，到顶点的距离为 $\sqrt{p^2+q^2}$，焦点与顶点的距离为 $p-r$ 或 $p+r$．
+\end{branches}
+
+再按 $p$ 等于哪一条边分类．
+\begin{branches}
+\item[$p=5$：]$\sqrt{p^2+q^2}>5$，而另两边都小于 $5$，舍去．
+\item[$p=\sqrt{14}$：]$\sqrt{14+q^2}$ 只能为 $5$，得 $q^2=11$，$r=\sqrt3$，第三边 $p\pm r=\sqrt{14}\pm\sqrt3$．
+
+由 $14<12+6\sqrt3$ 得 $\sqrt{14}-\sqrt3<3$，又 $\sqrt{14}+\sqrt3>3$，第三边不能为 $3$，舍去．
+\item[$p=3$：]若 $\sqrt{9+q^2}=5$，则 $q=4>p$，矛盾；若 $\sqrt{9+q^2}=\sqrt{14}$，则 $q^2=5$，$r=2$，第三边 $p+r=5$，符合题意．
+\end{branches}
+
+\result{所以 $p=3$，$r=2$，离心率 $e=\dfrac rp=\dfrac23$．}右图中 $\left\lvert AB\right\rvert=5$ 为焦点与另一侧顶点的距离，$\left\lvert AC\right\rvert=3$ 为焦点与短轴端点的距离．
+\end{solution}
+
+\begin{remark}
+短轴端点到焦点的距离等于长半轴长，这一性质使第二层只有三类．
+
+焦点在 $x$ 轴上与在 $y$ 轴上两种情形，用长、短半轴长表示后计算相同，可以统一处理．
+\end{remark}
+
+\importance{3}
+% 题源ID：L06-MMS2-E04；类别：规范化整理；精确路径：素材/2025二模/01-2025崇明二模.pdf；题号：T18；范围：第（1）问“是否存在实数 a，使得函数 y=f(x) 是偶函数？若存在……若不存在，请说明理由”改述为“判断是否存在……．若存在……；若不存在，说明理由”，其余不变；答案与原卷一致．
+\begin{example}[2025崇明二模·T18][85mm]
+已知 $f\left(x\right)=\log_3\left(x+a\right)+\log_3\left(6-x\right)$．
+\begin{parts}
+\item 判断是否存在实数 $a$，使得函数 $y=f\left(x\right)$ 是偶函数．若存在，求实数 $a$ 的值；若不存在，说明理由；
+\item 若 $a>-3$ 且 $a\neq0$，解关于 $x$ 的不等式 $f\left(x\right)\leq f\left(6-x\right)$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{b6:rule}（1）（2）}；对数函数的单调性；不等式两边同除以 $a$ 时按 $a$ 的符号分类，每一类与定义域取交集，参数各类的解集分别写出（秋季第十六课结论《分类讨论》）．
+\end{approach}
+
+\begin{thinkmap}
+\map{（1）必要性：偶函数\so{}定义域 $\left(-a,6\right)$ 关于原点对称\so$a=6$}
+
+\map{充分性：$a=6$\so$f\left(x\right)=\log_3\left(36-x^2\right)$，$x\in\left(-6,6\right)$\so$f\left(-x\right)=f\left(x\right)$}
+
+\no{先比较 $f\left(-x\right)$ 与 $f\left(x\right)$}{定义域不对称时 $f\left(-x\right)$ 可能无意义}
+
+\map{（2）\goal{要解 $f\left(x\right)\leq f\left(6-x\right)$}\from\need{定义域：四个真数为正\\[3pt]比较真数（$\log_3x$ 严格增）\so$a\left(x-3\right)\geq0$}}
+
+\map{\casesplit{$a$ 的符号}{\when{$a>0$}{定义域 $\left(0,6\right)$，$x\geq3$\so$\left[3,6\right)$}\\[2pt]\when{$-3<a<0$}{定义域 $\left(-a,6+a\right)$，$x\leq3$\so$\left(-a,3\right]$}}}
+
+定义域的形式与两边除以 $a$ 时不等号的方向都以 $a=0$ 为界．
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $f\left(x\right)$ 的定义域为 $\left\{x\mid x+a>0\text{ 且\ }6-x>0\right\}$，非空时为 $\left(-a,6\right)$．
+
+若 $f\left(x\right)$ 是偶函数，则定义域关于原点对称，即 $-a=-6$，$a=6$．
+
+当 $a=6$ 时，定义域为 $\left(-6,6\right)$，$f\left(x\right)=\log_3\left[\left(x+6\right)\left(6-x\right)\right]=\log_3\left(36-x^2\right)$，对任意 $x\in\left(-6,6\right)$，$f\left(-x\right)=f\left(x\right)$．
+
+\result{所以存在 $a=6$，使 $f\left(x\right)$ 是偶函数．}
+\item $f\left(6-x\right)=\log_3\left(6-x+a\right)+\log_3x$．
+
+不等式两边都有意义，须
+$$x+a>0,\qquad 6-x>0,\qquad 6-x+a>0,\qquad x>0 .$$
+\begin{branches}
+\item[$a>0$ 时：]四个条件化为 $0<x<6$；
+\item[$-3<a<0$ 时：]化为 $-a<x<6+a$，由 $a>-3$ 得 $-a<3<6+a$，区间非空．
+\end{branches}
+
+在上面的范围内，由对数的运算性质与 $y=\log_3x$ 在 $\left(0,+\infty\right)$ 上严格增，
+$$f\left(x\right)\leq f\left(6-x\right)\iff\left(x+a\right)\left(6-x\right)\leq\left(6-x+a\right)x\iff6a-ax\leq ax\iff a\left(x-3\right)\geq0 .$$
+
+按 $a$ 的符号分类．
+\begin{branches}
+\item[$a>0$ 时：]$a\left(x-3\right)\geq0\iff x\geq3$，与 $\left(0,6\right)$ 取交集，解集为 $\left[3,6\right)$．
+\item[$-3<a<0$ 时：]$a\left(x-3\right)\geq0\iff x\leq3$，与 $\left(-a,6+a\right)$ 取交集，由 $-a<3<6+a$，解集为 $\left(-a,3\right]$．
+\end{branches}
+
+\figurepair{\FigBLogPos}{$a=2$：$x\geq3$ 与 $\left(0,6\right)$ 的交集为 $\left[3,6\right)$}{\FigBLogNeg}{$a=-1$：$x\leq3$ 与 $\left(1,5\right)$ 的交集为 $\left(1,3\right]$}
+
+\result{综上，当 $a>0$ 时，解集为 $\left[3,6\right)$；当 $-3<a<0$ 时，解集为 $\left(-a,3\right]$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+定义域 $\left(\max\left\{0,-a\right\},\min\left\{6,6+a\right\}\right)$ 的形式与 $a\left(x-3\right)\geq0$ 两边同除以 $a$ 时不等号的方向都由 $a$ 的符号决定，两处的分界值都是 $a=0$．
+
+条件 $a>-3$ 保证 $a<0$ 时定义域非空且含 $3$．
+
+本题求解集，两类的结论分别写出，不合并为一个集合．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E05；类别：原创；精确路径：—；题号：—；范围：等比数列 S3、S9、S6 成等差数列求公比；解法一用求和公式前按 q=1 与 q≠1 分类，q≠1 一类中 q³=1 的根须舍去；解法二用 S6=S3(1+q³)、S9=S3(1+q³+q⁶) 统一处理．
+\begin{example}[][40mm]
+设等比数列 $\left\{a_n\right\}$ 的前 $n$ 项和为 $S_n$，若 $S_3$、$S_9$、$S_6$ 成等差数列，则 $\left\{a_n\right\}$ 的公比 $q=$\blank{$-\dfrac{\sqrt[3]4}2$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{b6:rule}（1）}．解法一：分类讨论，等比数列的求和公式按 $q=1$ 与 $q\neq1$ 分类，以 $t=q^3$ 换元；解法二：整体代换，$S_6$、$S_9$ 用 $S_3$ 表示．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：等比数列的求和公式按 $q=1$ 与 $q\neq1$ 分情形给出；下标 $3$、$6$、$9$ 相差 $3$}{用公式前分类，方程只含 $q^3$，以 $t=q^3$ 换元；或以 $S_3$ 为整体，$S_6=S_3\left(1+q^3\right)$，$S_9=S_3\left(1+q^3+q^6\right)$，不必分类．}
+
+\map{\casesplit{$q$ 是否为 $1$}{\when{$q=1$}{$18a_1=9a_1$，$a_1=0$，矛盾}\\[2pt]\when{$q\neq1$}{$2t^2-t-1=0$，$t=1$ 与前提矛盾，舍去\so$q^3=-\frac12$}}}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（分类讨论）}等比数列的求和公式按公比是否为 $1$ 分情形给出，且 $a_1\neq0$．
+\begin{branches}
+\item[$q=1$ 时：]$S_n=na_1$，$2S_9=18a_1$，$S_3+S_6=9a_1$，由 $18a_1=9a_1$ 得 $a_1=0$，矛盾．
+\item[$q\neq1$ 时：]由求和公式与 $2S_9=S_3+S_6$，得 $2\left(1-q^9\right)=\left(1-q^3\right)+\left(1-q^6\right)$，即 $2q^9-q^6-q^3=0$．
+
+记 $t=q^3$，$t\neq0$，得 $2t^2-t-1=0$，$\left(t-1\right)\left(2t+1\right)=0$．
+
+$t=1$ 时 $q=1$，与这一类的前提矛盾，舍去；故 $q^3=-\dfrac12$．
+\end{branches}
+
+\result{所以 $q=-\sqrt[3]{\dfrac12}=-\dfrac{\sqrt[3]4}2$．}
+
+\method{解法二（整体代换）}对任意公比，$S_6=S_3+q^3S_3$，$S_9=S_3+q^3S_3+q^6S_3$．
+
+$S_3=a_1\left(1+q+q^2\right)$，且 $1+q+q^2>0$，故 $S_3\neq0$．
+
+由 $2S_9=S_3+S_6$ 得 $2\left(1+q^3+q^6\right)=2+q^3$，即 $q^3\left(2q^3+1\right)=0$，又 $q\neq0$．
+
+\result{所以 $q^3=-\dfrac12$，$q=-\dfrac{\sqrt[3]4}2$．}
+\end{solution}
+
+\begin{remark}
+解法一中 $t=1$ 由 $q\neq1$ 一类的方程得到，与该类的前提取交集后舍去．
+
+解法二以 $S_3$ 为整体，不使用求和公式，因而不需按 $q$ 分类．
+\end{remark}
+
+\section{数列中的奇偶项与分段}
+
+数列的项随 $n$ 的奇偶或 $n$ 除以某个正整数的余数呈现不同的规律时，按 $n$ 的这一属性分类研究．
+
+\begin{conclusion}[奇偶项与分段]\label{b6:seq}
+\begin{points}
+\item 通项或求和式含 $\left(-1\right)^n$、通项按 $n$ 的奇偶分段给出时，按 $n$ 的奇偶分类，$n=2k$ 或 $n=2k\pm1$；将相邻两项合并为一组，或将\term{奇数项}与\term{偶数项}分为两组，先求 $S_{2k}$，再由 $S_{2k+1}=S_{2k}+a_{2k+1}$ 或 $S_{2k-1}=S_{2k}-a_{2k}$ 求项数为奇数的和．
+\item 规律以 $T$ 为周期重复出现时，按 $n$ 除以 $T$ 的余数分为 $T$ 类：$n=Tk+r$，$r=0,1,\cdots,T-1$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+若 $\left\{c_n\right\}$ 是公差为 $d$ 的等差数列，则 $c_{2j-1}-c_{2j}=-d$，相邻两项合并为一组，得
+$$c_1-c_2+c_3-c_4+\cdots+c_{2k-1}-c_{2k}=-kd .$$
+
+奇数项 $a_1,a_3,\cdots,a_{2k-1}$ 与偶数项 $a_2,a_4,\cdots,a_{2k}$ 各有 $k$ 项，$S_{2k}$ 等于两组之和；各组的通项分别为 $k$ 的函数时，可以分别用等差数列、等比数列的求和公式．
+\end{derivation}
+
+\begin{explanation}
+相邻两项的关系或符号交替出现、前 $n$ 项和不能用一个式子表示时，确定周期 $T$（按奇偶分类时 $T=2$），写出 $n=Tk+r$ 中 $k$ 的取值范围，在每一类中求出所需的量，再比较各类的结果．
+
+求和时先求 $S_{2k}$，奇数项数的和由 $S_{2k-1}=S_{2k}-a_{2k}$ 得到，比重新分组求和简便．
+
+$k$ 的起始值（$k\geq0$ 或 $k\geq1$）决定该类中 $n$ 的最小值，各类合起来须恰好取遍全部正整数．
+\end{explanation}
+
+\begin{attention}
+两类的结果可能具有不同的变化规律，例如一类恒为负数，另一类随 $n$ 的增大而增大，须分别讨论后再比较．
+
+$S_{2k-1}=S_{2k}-a_{2k}$ 中减去的是偶数项，不是奇数项．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS2-E06；类别：原题；精确路径：素材/2024一模/155-2024黄浦一模.pdf；题号：T11；范围：保留原题，仅统一符号和排版；答案与原卷 25 一致．
+\begin{example}[2024黄浦一模·T11][40mm]
+设 $a_1,a_2,a_3,\cdots,a_n$ 是首项为 $3$ 且公比为 $3\sqrt3$ 的等比数列，则满足不等式 $\log_3a_1-\log_3a_2+\log_3a_3-\log_3a_4+\cdots+\left(-1\right)^{n+1}\log_3a_n>18$ 的最小正整数 $n$ 的值为\blank{$25$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{b6:seq}（1）}；对数的运算性质，等差数列；按 $n$ 的奇偶分类，相邻两项合并为一组．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：符号 $\left(-1\right)^{n+1}$ 交替，$\log_3a_k$ 成等差数列}{相邻两项合为一组，每组为 $-\frac32$；按 $n$ 的奇偶分类，偶数一类和为负，最小的 $n$ 只在奇数一类中取得．}
+\end{thinkmap}
+
+\begin{solution}
+记 $c_k=\log_3a_k$．
+
+由 $a_k=3\cdot\left(3\sqrt3\right)^{k-1}=3^{1+\frac32\left(k-1\right)}$，得 $c_k=\dfrac{3k-1}2$，$\left\{c_k\right\}$ 是公差为 $\dfrac32$ 的等差数列．
+
+记 $T_n=c_1-c_2+c_3-\cdots+\left(-1\right)^{n+1}c_n$．
+
+按 $n$ 的奇偶分类．
+\begin{branches}
+\item[$n=2k$（$k\in\N^*$）时：]由\mbox{结论~\ref{b6:seq}（1）}，$c_{2j-1}-c_{2j}=-\dfrac32$，$T_{2k}=-\dfrac32k<0$，不满足不等式．
+\item[$n=2k+1$（$k\in\N$）时：]
+$$T_{2k+1}=T_{2k}+c_{2k+1}=-\frac32k+\frac{3\left(2k+1\right)-1}2=\frac32k+1 .$$
+由 $\dfrac32k+1>18$ 得 $k>\dfrac{34}3$，$k$ 的最小值为 $12$，此时 $n=25$．
+\end{branches}
+
+$k=11$ 时 $T_{23}=\dfrac{35}2<18$，$k=12$ 时 $T_{25}=19>18$．
+
+\result{所以满足条件的最小正整数 $n$ 为 $25$．}
+\end{solution}
+
+\begin{remark}
+偶数一类整体不满足条件，只在奇数一类中求最小值．
+
+$T_n$ 不能用关于 $n$ 的一个式子表示，不分奇偶而按等差数列求和公式计算会出错．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E07；类别：原创；精确路径：—；题号：—；范围：通项按 n 的奇偶分段给出（奇数项为等差数列、偶数项为等比数列），分组求 S_2n，由 S_(2n-1)=S_2n-a_2n 求 S_(2n-1)，再按 m 的奇偶比较 S_m 与 1000．
+\begin{example}[][85mm]
+已知数列 $\left\{a_n\right\}$ 的通项公式为 $a_n=\begin{cases}2n-1,&n\text{ 为奇数},\\2^n,&n\text{ 为偶数},\end{cases}$ 其前 $n$ 项和为 $S_n$．
+\begin{parts}
+\item 求 $S_{2n}$；
+\item 求 $S_{2n-1}$，并求满足 $S_m>1000$ 的最小正整数 $m$．
+\end{parts}
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{b6:seq}（1）}；奇数项与偶数项分组求和（等差数列、等比数列的求和公式）；按 $m$ 的奇偶分类．
+\end{approach}
+
+\begin{thinkmap}
+（1）\cue{特征：通项按 $n$ 的奇偶分段给出}{奇数项 $a_{2k-1}=4k-3$ 成等差数列，偶数项 $a_{2k}=4^k$ 成等比数列，前 $2n$ 项各含 $n$ 项，分组求和．}
+
+\map{（2）\goal{目标：最小的 $m$}\from$S_m$ 严格增（$a_n>0$）\from{}按 $m$ 的奇偶分类\from\need{$S_{2n}$（第（1）问）\\$S_{2n-1}=S_{2n}-4^n$}}
+
+\no{求 $S_m$ 的统一表达式}{$S_m$ 的形式随 $m$ 的奇偶改变}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 奇数项 $a_{2k-1}=2\left(2k-1\right)-1=4k-3$，是首项为 $1$、公差为 $4$ 的等差数列；偶数项 $a_{2k}=2^{2k}=4^k$，是首项为 $4$、公比为 $4$ 的等比数列．
+
+前 $2n$ 项含 $n$ 个奇数项与 $n$ 个偶数项，由等差数列与等比数列的求和公式，
+$$S_{2n}=\frac{n\left(1+4n-3\right)}2+\frac{4\left(4^n-1\right)}{4-1}=2n^2-n+\frac{4^{n+1}-4}3 .$$
+
+\result{所以 $S_{2n}=2n^2-n+\dfrac{4^{n+1}-4}3$．}
+\item $S_{2n-1}=S_{2n}-a_{2n}=2n^2-n+\dfrac{4^{n+1}-4}3-4^n$．
+
+\result{所以 $S_{2n-1}=2n^2-n+\dfrac{4^n-4}3$．}
+
+各项都为正数，$S_m$ 随 $m$ 的增大而严格增，按 $m$ 的奇偶分类比较 $S_m$ 与 $1000$．
+\begin{branches}
+\item[$m=2n$ 时：]$S_8=28+340=368<1000$，$S_{10}=45+1364=1409>1000$，这一类中满足条件的最小值为 $m=10$．
+\item[$m=2n-1$ 时：]$S_9=45+340=385<1000$，$S_{11}=66+1364=1430>1000$，这一类中满足条件的最小值为 $m=11$．
+\end{branches}
+
+\result{比较两类，满足 $S_m>1000$ 的最小正整数 $m$ 为 $10$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$S_9=385$ 而 $S_{10}=1409$，相邻两项和相差 $a_{10}=1024$，偶数项的增长决定 $S_m$ 越过 $1000$ 的位置．
+
+$S_{2n-1}$ 由 $S_{2n}$ 减去一项得到，比重新分组求和简便．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E08；类别：规范化整理；精确路径：素材/2025二模/03-2025嘉定二模.pdf；题号：T12；范围：“方向与 x 轴正方向成 (90k)° 角”改述为“以 x 轴正方向为始边、按逆时针方向旋转 (90k)° 所得的方向”，消除角的方向的歧义；其余不变；答案与原卷 13 一致．
+\begin{example}[2025嘉定二模·T12][40mm]
+在平面直角坐标系中，一质点 $P$ 从原点 $O$ 出发，第一次从点 $O$ 移动到点 $P_1$，第二次从点 $P_1$ 移动到点 $P_2$，$\cdots$，第 $k$ 次从点 $P_{k-1}$（规定 $P_0=O$）移动到点 $P_k$．记向量 $\vec v_k=\overrightarrow{P_{k-1}P_k}$，其模长为 $k$，方向为以 $x$ 轴正方向为始边、按逆时针方向旋转 $\left(90k\right)^\circ$ 所得的方向．设 $\vec S_n$ 为经过 $n$ 次移动的位移向量，即 $\vec S_n=\overrightarrow{OP_n}$，则当 $\left\lvert\vec S_n\right\rvert=\sqrt{85}$ 时，$n$ 的值为\blank{$13$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{b6:seq}（2）}；向量的坐标运算；方向以 $4$ 为周期重复，按 $n$ 除以 $4$ 的余数分类．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：方向每次逆时针旋转 $90^\circ$，四次回到原方向，模长逐次加 $1$}{相邻四次合为一组，每组位移为 $\left(2,-2\right)$，$\vec S_{4j}=\left(2j,-2j\right)$；再按 $n$ 除以 $4$ 的余数补上余下的一至三步．}
+\end{thinkmap}
+
+\begin{solution}
+$\vec v_k=\left(k\cos\dfrac{k\pi}2,k\sin\dfrac{k\pi}2\right)$，方向依次为 $y$ 轴正方向、$x$ 轴负方向、$y$ 轴负方向、$x$ 轴正方向，以 $4$ 为周期重复．
+
+相邻四次移动合为一组：$\vec v_{4i-3}+\vec v_{4i-2}+\vec v_{4i-1}+\vec v_{4i}=\left(-\left(4i-2\right)+4i,\,\left(4i-3\right)-\left(4i-1\right)\right)=\left(2,-2\right)$，故 $\vec S_{4j}=\left(2j,-2j\right)$（$j\in\N$）．
+
+按 $n$ 除以 $4$ 的余数分类（$j\in\N$）．
+\begin{branches}
+\item[$n=4j$ 时：]$\left\lvert\vec S_n\right\rvert^2=8j^2$，$8j^2=85$ 没有整数解．
+\item[$n=4j+1$ 时：]$\vec S_n=\vec S_{4j}+\left(0,4j+1\right)=\left(2j,2j+1\right)$，由 $4j^2+\left(2j+1\right)^2=85$ 得 $2j^2+j-21=0$，$j=3$ 或 $j=-\dfrac72$，取 $j=3$，$n=13$．
+\item[$n=4j+2$ 时：]$\vec S_n=\left(2j-\left(4j+2\right),2j+1\right)=\left(-2j-2,2j+1\right)$，由 $\left(2j+2\right)^2+\left(2j+1\right)^2=85$ 得 $2j^2+3j-20=0$，$j=\dfrac52$ 或 $j=-4$，都不是自然数．
+\item[$n=4j+3$ 时：]$\vec S_n=\left(-2j-2,\left(2j+1\right)-\left(4j+3\right)\right)=\left(-2j-2,-2j-2\right)$，$2\left(2j+2\right)^2=85$ 没有整数解．
+\end{branches}
+
+\result{所以 $n=13$．}
+
+\centerfigure{\FigBSpiral}{$P_{4j}$ 都在直线 $y=-x$ 上，$\overrightarrow{OP_{13}}=\left(6,7\right)$，$\left\lvert\overrightarrow{OP_{13}}\right\rvert=\sqrt{85}$}
+\end{solution}
+
+\begin{remark}
+每一类得到关于 $j$ 的方程，须检验解是否为自然数．
+\end{remark}
+
+\section{解析几何中按图形位置分类}
+
+图形的形状或点的位置在题设中没有确定时，按全部可能的位置分类．
+
+\begin{conclusion}[按图形的位置分类]\label{b6:line}
+图形的形状或位置不确定时（等腰三角形中相等的两边、点所在的一支、直线是否与坐标轴平行），按全部可能的位置分类，并用曲线上点的坐标范围（如双曲线右支上的点满足 $x\geq a$）检验每一类．
+\end{conclusion}
+
+\begin{explanation}
+题目只给出“等腰”“交于两点”“在双曲线上”等条件，图形中边或点的对应关系未确定时，列出全部可能的位置，在每一类中列方程求解，用点的坐标范围与题设检验，再合并各类的结果．
+
+所设直线方程不能表示的直线（斜率不存在或与 $x$ 轴平行）也是一类位置，须单独检验．
+
+直线过 $x$ 轴上的定点、可能与 $y$ 轴平行时，宜设 $x=ny+m$，只须单独检验与 $x$ 轴平行的直线（2026上海春考（回忆版）·T20（3））．
+\end{explanation}
+
+\begin{attention}
+等腰三角形未指明腰时有三类，不能只取一类．
+
+设 $x=ny+m$ 可以包含斜率不存在的直线，但不包含与 $x$ 轴平行的直线．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS2-E09；类别：原题；精确路径：素材/2025二模/16-2025长宁二模.pdf；题号：T20（1）（2）；范围：保留题首与第（1）（2）问，删去第（3）问（第（3）问已为 2026Fall MMS1 讲义使用）；答案与原卷一致．
+\begin{example}[2025长宁二模·T20（1）（2）][85mm]
+已知双曲线 $\Gamma$：$\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ 的左、右焦点分别为 $F_1$、$F_2$，点 $A$ 是其左顶点，点 $P$ 是双曲线上一点，且位于第一象限，若双曲线 $\Gamma$ 的离心率 $e=2$，$b=2\sqrt3$．
+\begin{parts}
+\item 求双曲线 $\Gamma$ 的方程；
+\item 若三角形 $APF_2$ 是等腰三角形，求点 $P$ 的坐标．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{b6:line}；按相等的两边分为三类，用右支上点的横坐标范围检验；双曲线的焦半径．
+\end{approach}
+
+\begin{thinkmap}
+（2）\cue{特征：只说“等腰三角形”，未指明腰；$P$ 在第一象限}{按相等的两边分为三类，每类用右支上 $x_0>2$ 检验；$\left\lvert PF_2\right\rvert$ 用焦半径 $2x_0-2$ 表示，每类化为 $x_0$ 的方程．}
+
+\map{\casesplit{相等的两边}{\when{$\left\lvert PA\right\rvert=\left\lvert PF_2\right\rvert$}{$P$ 在 $x=1$ 上，与 $x_0>2$ 矛盾}\\[2pt]\when{$\left\lvert PF_2\right\rvert=\left\lvert AF_2\right\rvert=6$}{$2x_0-2=6$\so$P\left(4,6\right)$}\\[2pt]\when{$\left\lvert PA\right\rvert=\left\lvert AF_2\right\rvert=6$}{$x_0^2+x_0-11=0$，取 $x_0>2$ 的根}}}
+
+\no{只取 $\left\lvert PF_2\right\rvert=\left\lvert AF_2\right\rvert$}{题设未指明腰，漏解}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由 $e=\dfrac ca=2$ 得 $c=2a$，又 $c^2=a^2+b^2=a^2+12$，故 $4a^2=a^2+12$，$a=2$．\result{$\Gamma$ 的方程为 $\dfrac{x^2}4-\dfrac{y^2}{12}=1$．}
+\item $A\left(-2,0\right)$，$F_2\left(4,0\right)$，$\left\lvert AF_2\right\rvert=6$．
+
+设 $P\left(x_0,y_0\right)$．
+
+$P$ 在第一象限，故 $P$ 在右支上，$x_0>2$，$y_0>0$，且 $y_0^2=3x_0^2-12$．
+
+由两点间的距离公式，$\left\lvert PF_2\right\rvert^2=\left(x_0-4\right)^2+3x_0^2-12=\left(2x_0-2\right)^2$，故焦半径 $\left\lvert PF_2\right\rvert=2x_0-2$．
+
+按哪两条边相等分类．
+\begin{branches}
+\item[$\left\lvert PA\right\rvert=\left\lvert PF_2\right\rvert$：]$P$ 在线段 $AF_2$ 的垂直平分线 $x=1$ 上，与 $x_0>2$ 矛盾，舍去．
+\item[$\left\lvert PF_2\right\rvert=\left\lvert AF_2\right\rvert$：]$2x_0-2=6$，$x_0=4$，$y_0^2=36$，$y_0=6$，$P\left(4,6\right)$．
+\item[$\left\lvert PA\right\rvert=\left\lvert AF_2\right\rvert$：]$\left(x_0+2\right)^2+3x_0^2-12=36$，即 $x_0^2+x_0-11=0$，由 $x_0>2$ 得 $x_0=\dfrac{3\sqrt5-1}2$．
+
+由 $x_0^2=11-x_0$，$y_0^2=3x_0^2-12=21-3x_0=\dfrac{45-9\sqrt5}2$，$y_0=3\sqrt{\dfrac{5-\sqrt5}2}$．
+\end{branches}
+
+两类中 $P$ 都不在 $x$ 轴上，$A$、$P$、$F_2$ 构成三角形．
+
+\result{所以点 $P$ 的坐标为 $\left(4,6\right)$ 或 $\left(\dfrac{3\sqrt5-1}2,3\sqrt{\dfrac{5-\sqrt5}2}\right)$．}
+
+\centerfigure{\FigBIsosceles}{$\left\lvert P_1F_2\right\rvert=\left\lvert AF_2\right\rvert=6$，$\left\lvert P_2A\right\rvert=\left\lvert AF_2\right\rvert=6$；垂直平分线 $x=1$ 与右支没有公共点}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+等腰三角形未指明腰时，按三条边中哪两条相等分为三类，每一类都用 $P$ 的位置（右支、第一象限）检验．
+
+焦半径 $\left\lvert PF_2\right\rvert=2x_0-2$ 是 $x_0$ 的一次式，用它列方程比两点间的距离公式简便．
+
+例~9 先练习由几何条件确定双曲线的参数，再考虑位置分类．能独立完成这一步的学生，可用下一题练习春考第 20 题的末问．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E10；类别：规范化整理；精确路径：2027Winter/references/2026上海春考（回忆版）.pdf（第3页，所附答案第12—13页；回忆版，https://gaokao-math.pages.dev/春季高考/2026/2026上海春季.pdf）；题号：T20（3）；范围：回忆版题面；保留题首与第（3）问，删去第（1）（2）问，第（3）问的条件并入题首叙述；答案与所附答案一致．
+\begin{example}[2026上海春考（回忆版）·T20（3）][85mm]
+已知双曲线 $\Gamma$：$\dfrac{x^2}2-\dfrac{y^2}2=1$，过点 $M\left(m,0\right)$ 作不垂直于 $x$ 轴的直线 $l$ 交双曲线 $\Gamma$ 于 $A$、$B$ 两点．设 $m>0$，$F_1$、$F_2$ 分别是双曲线 $\Gamma$ 的左、右焦点，$A'$ 是 $A$ 关于 $y$ 轴的对称点．若存在直线 $l$ 使得 $\overrightarrow{F_1A'}\cdot\overrightarrow{F_2B}=0$，求 $m$ 的取值范围．
+\end{example}
+
+\begin{approach}
+结论~\ref{b6:line}、\mbox{结论~\ref{b6:rule}（3）}；按 $l$ 是否与 $x$ 轴平行分类，设 $x=ny+m$；公共点的个数（秋季第九课结论《公共点的个数》）；韦达定理；二次项系数不为零、$\Delta>0$ 与数量积条件取交集．
+\end{approach}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 所求是“存在直线 $l$”时 $m$ 的范围；$A'\left(-x_1,y_1\right)$，数量积条件对 $A$、$B$ 的坐标对称，可用韦达定理；$l$ 过 $x$ 轴上的定点 $M$ 且不垂直于 $x$ 轴．
+\xtry 设 $l$：$x=ny+m$，与 $\Gamma$ 联立，由韦达定理将数量积为零化简，得 $n^2=\left(m-1\right)^2$，于是认为 $m\neq1$ 即可．
+\xstuck 所得的 $n$ 还须使 $l$ 与 $\Gamma$ 交于两点：$n^2=1$ 时 $l$ 与渐近线平行，只有一个公共点；$\Delta\leq0$ 时没有两个公共点；且 $x=ny+m$ 不能表示直线 $y=0$．只由 $n^2=\left(m-1\right)^2$ 有解推出 $m$ 的范围，混入了不存在两个交点的 $m$．
+\xturn 将存在性问题化为“关于 $n$ 的方程在约束下有解”：联立所得二次方程的二次项系数不为零、$\Delta>0$ 与数量积条件同时成立；$y=0$ 作为另一类位置单独检验．
+\xpath \map{\casesplit{$l$ 是否与 $x$ 轴平行}{\when{$l$ 为 $y=0$}{数量积为 $-2$，不合题意}\\[2pt]\when{$l$：$x=ny+m$}{存在 $n$，使\need{$n^2=\left(m-1\right)^2$\\$n\neq0$，$n^2\neq1$\\$m^2+2n^2-2>0$}}}\so$m>\frac43$，$m\neq2$}
+\xcheck $m=\frac43$ 时 $\Delta=0$，$l$ 与 $\Gamma$ 相切；$m=2$ 时 $n^2=1$，$l$ 与渐近线平行；$m=3$ 时取 $n=2$，直线 $x=2y+3$ 满足全部要求．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$a^2=b^2=2$，$c=2$，$F_1\left(-2,0\right)$，$F_2\left(2,0\right)$．
+
+按 $l$ 是否与 $x$ 轴平行分类．
+\begin{branches}
+\item[$l$ 与 $x$ 轴平行时：]$l$ 为 $y=0$，$A$、$B$ 为 $\left(\sqrt2,0\right)$ 与 $\left(-\sqrt2,0\right)$，$A'=B$．
+
+$\overrightarrow{F_1A'}$ 与 $\overrightarrow{F_2B}$ 都平行于 $x$ 轴，两种对应下数量积都为 $-2$，不合题意．
+\item[$l$ 与 $x$ 轴不平行时：]又 $l$ 不垂直于 $x$ 轴，设 $l$：$x=ny+m$（$n\neq0$）．
+
+代入 $x^2-y^2=2$，得
+$$\left(n^2-1\right)y^2+2mny+m^2-2=0 .$$
+\end{branches}
+$l$ 与 $\Gamma$ 交于两点，由秋季第九课结论《公共点的个数》，须
+$$n^2-1\neq0\quad\text{且}\quad\Delta=4m^2n^2-4\left(n^2-1\right)\left(m^2-2\right)=4\left(m^2+2n^2-2\right)>0 .$$
+
+设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$，则 $A'\left(-x_1,y_1\right)$．
+
+由韦达定理，$y_1+y_2=\dfrac{-2mn}{n^2-1}$，$y_1y_2=\dfrac{m^2-2}{n^2-1}$．
+
+$\overrightarrow{F_1A'}=\left(-ny_1-m+2,y_1\right)$，$\overrightarrow{F_2B}=\left(ny_2+m-2,y_2\right)$，
+$$\overrightarrow{F_1A'}\cdot\overrightarrow{F_2B}=\left(1-n^2\right)y_1y_2-n\left(m-2\right)\left(y_1+y_2\right)-\left(m-2\right)^2 .$$
+代入韦达定理，令其为零：
+$$-\left(m^2-2\right)+\frac{2mn^2\left(m-2\right)}{n^2-1}-\left(m-2\right)^2=0 .$$
+两边同乘 $n^2-1$，整理得 $-2n^2+2\left(m-1\right)^2=0$，即 $n^2=\left(m-1\right)^2$．
+
+问题化为：存在 $n$，使 $n^2=\left(m-1\right)^2$，$n\neq0$，$n^2\neq1$，$m^2+2n^2-2>0$ 同时成立．
+
+以 $n^2=\left(m-1\right)^2$ 代入：
+
+$n\neq0\iff m\neq1$；$n^2\neq1\iff m\neq0$ 且 $m\neq2$；$m^2+2\left(m-1\right)^2-2=3m^2-4m>0$，结合 $m>0$ 得 $m>\dfrac43$．
+
+各条件取交集，得 $m>\dfrac43$ 且 $m\neq2$；此时取 $n=m-1$，所得直线满足全部要求．
+
+\result{所以 $m$ 的取值范围是 $\left(\dfrac43,2\right)\cup\left(2,+\infty\right)$．}
+
+\centerfigure{\FigBDotZero}{$m=3$，$l$：$x=2y+3$ 时 $\overrightarrow{F_1A'}\perp\overrightarrow{F_2B}$}
+\end{solution}
+
+\begin{remark}
+方程 $x=ny+m$ 不包含与 $x$ 轴平行的直线，须单独检验 $y=0$．
+
+$m=2$ 时 $n^2=1$，直线与渐近线平行，与 $\Gamma$ 只有一个交点；$m=\dfrac43$ 时 $\Delta=0$，直线与 $\Gamma$ 相切．
+\end{remark}
+
+\section{计数与概率中的分类}
+
+完成一件事的方法或一个事件包含的样本点不能统一计数时，按某一标准分为互不重叠的若干类，分别计数再相加．
+
+\begin{conclusion}[计数与概率中的分类标准]\label{b6:count}
+分类的标准常取特殊元素或特殊位置的情况、相等元素的个数、某个量（差、和、最值、中间位置）的取值；所选标准应使各类互不重叠、合起来包含全部情形，且每一类都能用分步乘法计数原理、排列数或组合数计数．
+\end{conclusion}
+
+\begin{explanation}
+样本点或方法的构成不统一、统一计数会重复或遗漏时，选定分类标准，检验各类互不重叠、合起来包含全部情形，各类内部用分步乘法计数原理计数，再相加．
+
+分类标准取使每一类计数最简单的量：2025长宁一模·T11 按两数之差分类，每一类的条件化为一个上界；按较小的数分类则有 $8$ 类，每一类都要解一个不等式．
+
+各类的结果相同时，计算一类再乘以类数：三人的出场顺序中，若所求概率只与第二位出场者有关，则 $6$ 种顺序归为 $3$ 类．
+
+分类计数后，可以用另一种方法（补集、一一对应）检验总数．
+\end{explanation}
+
+\begin{attention}
+按相等的个数分类时，“恰有两个相等”与“三个都相等”是不同的类，不可重叠．
+
+“恰有两个相等”一类须选出重复的值与另一个值，两步的选取有先后，不能只算 $\mathrm C_6^2$．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS2-E11；类别：原题；精确路径：素材/2025二模/08-2025宝山二模.pdf；题号：T10；范围：保留原题，仅统一符号和排版；答案与原卷 56 一致．
+\begin{example}[2025宝山二模·T10][40mm]
+有 $3$ 件商品的编号分别为 $i$（$i=1,2,3$），它们的售价（元）$S\left(i\right)\in\left\{5,7,8,10,11,20\right\}$，且满足 $S\left(1\right)\leq S\left(2\right)\leq S\left(3\right)$，则这 $3$ 件商品售价的所有可能情况有\blank{$56$}种．
+\end{example}
+
+\begin{approach}
+结论~\ref{b6:count}；解法一：分类计数，按售价中相等的个数分类；解法二：一一对应，化归为组合数．
+\end{approach}
+
+\begin{solution}
+\method{解法一（分类计数）}按三个售价中相等的个数分类，三类互不重叠且包含全部情形．
+\begin{branches}
+\item[三个售价互不相等：]从 $6$ 个值中取 $3$ 个，由小到大依次为 $S\left(1\right)$、$S\left(2\right)$、$S\left(3\right)$，有 $\mathrm C_6^3=20$ 种．
+\item[恰有两个售价相等：]先选重复的值，再选另一个值，有 $6\times5=30$ 种；两个值选定后，由 $S\left(1\right)\leq S\left(2\right)\leq S\left(3\right)$，三个售价的排列唯一．
+\item[三个售价都相等：]有 $6$ 种．
+\end{branches}
+
+\result{由分类加法计数原理，共有 $20+30+6=56$ 种．}
+
+\method{解法二（一一对应）}将 $6$ 个售价由小到大编号为 $1,2,\cdots,6$，设 $S\left(1\right)$、$S\left(2\right)$、$S\left(3\right)$ 的编号依次为 $i\leq j\leq k$．
+
+$\left(i,j,k\right)$ 与 $\left(i,j+1,k+2\right)$ 一一对应，$\left(i,j+1,k+2\right)$ 满足 $1\leq i<j+1<k+2\leq8$，是从 $1,2,\cdots,8$ 中取出的三个数由小到大排列．\result{所以共有 $\mathrm C_8^3=56$ 种．}
+\end{solution}
+
+\begin{remark}
+解法一的标准“相等的个数”使各类互不重叠；只算 $\mathrm C_6^3$ 会漏掉售价相等的情形，“恰有两个相等”算作 $\mathrm C_6^2=15$ 种会漏掉“哪一个值重复”的选择．
+
+解法二的一一对应将“可以相等的不减取法”化为“互不相等的递增取法”，可以检验解法一的结果．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E12；类别：原题；精确路径：素材/2025一模/04-2025长宁一模.pdf；题号：T11；范围：保留原题，仅统一符号和排版；答案与原卷 13/36 一致．
+\begin{example}[2025长宁一模·T11][40mm][\aux{\FigBPairsGrid}]
+设 $O$ 为坐标原点，从集合 $\left\{1,2,3,4,5,6,7,8,9\right\}$ 中任取两个不同的元素 $x$、$y$，组成 $A$、$B$ 两点的坐标 $\left(x,y\right)$、$\left(y,x\right)$，则 $S_{\triangle AOB}\leq10$ 的概率为\blank{$\dfrac{13}{36}$}．
+\end{example}
+
+\begin{approach}
+结论~\ref{b6:count}；点到直线的距离；古典概型，按两数之差分类计数．
+\end{approach}
+
+\begin{solution}
+直线 $AB$ 的方程为 $X+Y=x+y$，原点到它的距离为 $\dfrac{x+y}{\sqrt2}$，$\left\lvert AB\right\rvert=\sqrt2\left\lvert x-y\right\rvert$，故
+$$S_{\triangle AOB}=\frac12\cdot\sqrt2\left\lvert x-y\right\rvert\cdot\frac{x+y}{\sqrt2}=\frac12\left\lvert x-y\right\rvert\left(x+y\right) .$$
+条件只与取出的两个数有关，以无序的两个数计数，共 $\mathrm C_9^2=36$ 个等可能的结果．
+
+记 $d=\left\lvert x-y\right\rvert$，$t=x+y$，条件化为 $dt\leq20$．
+
+设较小的数为 $j$，按 $d$ 分类：
+\begin{branches}
+\item[$d=1$：]两数为 $j$、$j+1$（$1\leq j\leq8$），$t\leq17$，$dt\leq17$，$8$ 个都满足．
+\item[$d=2$：]两数为 $j$、$j+2$，由 $2\left(2j+2\right)\leq20$ 得 $j\leq4$，有 $4$ 个．
+\item[$d=3$：]两数为 $j$、$j+3$，由 $3\left(2j+3\right)\leq20$ 得 $j=1$，有 $1$ 个．
+\item[$d\geq4$：]$t\geq d+2\geq6$，$dt\geq24>20$，没有．
+\end{branches}
+
+\result{由分类加法计数原理，满足条件的有 $8+4+1=13$ 个，所求概率为 $\dfrac{13}{36}$．}右图以 $\left(x,y\right)$（$x<y$）表示两数，实心点为满足条件的点，分别位于直线 $y-x=1,2,3$ 上．
+\end{solution}
+
+\begin{remark}
+按两数之差分类后，每一类中两数之和随 $j$ 递增，条件化为 $j$ 的一个上界，计数简单．
+
+按较小的数分类则有 $8$ 类，每一类都要解一个关于另一个数的不等式．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS2-E13；类别：规范化整理；精确路径：素材/2025一模/16-2025普陀一模.pdf；题号：T19（2）；范围：删去题首背景的首句与第（1）问；“每人要与其他三人各进行一场比赛，且这三场比赛互相独立”改述为“A 要与其他三人各进行一场比赛，且这三场比赛的结果相互独立”；“连胜两场”按原卷答案的理解明确为“恰好连胜两场（三场的结果依次为胜、胜、负或负、胜、胜）”；“请给”改为“给”，补写“以频率估计概率”；答案与原卷一致．
+\begin{example}[2025普陀一模·T19（2）][75mm]
+$A$、$B$、$C$、$D$ 四人进入某区机器人竞技个人组决赛，按照规则 $A$ 要与其他三人各进行一场比赛，且这三场比赛的结果相互独立．下表统计的是 $A$ 在近期热身中分别与 $B$、$C$、$D$ 三人比赛的情况．
+\begin{datatable}{cccc}
+& $B$ & $C$ & $D$\\
+\midrule
+比赛的次数 & $12$ & $10$ & $15$\\
+$A$ 获胜的次数 & $4$ & $5$ & $12$\\
+\end{datatable}
+以 $A$ 获胜的频率估计 $A$ 在决赛中战胜相应对手的概率．给 $B$、$C$、$D$ 三人设计一个出场顺序，使得 $A$ 在这三场比赛中恰好连胜两场（即三场的结果依次为“胜、胜、负”或“负、胜、胜”）的概率最大，并说明理由．
+\end{example}
+
+\begin{approach}
+结论~\ref{b6:count}；相互独立事件的概率乘法公式，互斥事件的概率加法公式；按第二位出场者分类．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：“胜、胜、负”与“负、胜、胜”都要求第二场获胜，且关于第一、三场对称}{$P=p_2\left(p_1+p_3-2p_1p_3\right)$，交换第一、三位 $P$ 不变，$6$ 种顺序按第二位出场者归为 $3$ 类比较．}
+
+\no{逐一计算 $6$ 种顺序}{未用对称性，计算量加倍}
+\end{thinkmap}
+
+\begin{solution}
+由表，$A$ 战胜 $B$、$C$、$D$ 的概率分别为 $\dfrac4{12}=\dfrac13$、$\dfrac5{10}=\dfrac12$、$\dfrac{12}{15}=\dfrac45$．
+
+设依次出场的三人中，$A$ 战胜他们的概率依次为 $p_1$、$p_2$、$p_3$．
+
+“胜、胜、负”与“负、胜、胜”互斥，由相互独立事件的概率乘法公式与互斥事件的概率加法公式，$A$ 恰好连胜两场的概率为
+$$P=p_1p_2\left(1-p_3\right)+\left(1-p_1\right)p_2p_3=p_2\left(p_1+p_3-2p_1p_3\right) .$$
+
+$P$ 关于 $p_1$、$p_3$ 对称，交换第一、三位出场者时 $P$ 不变．
+
+按第二位出场者分类，$6$ 种顺序分为 $3$ 类．
+\begin{branches}
+\item[第二位为 $B$（顺序 $CBD$、$DBC$）：]$P=\dfrac13\left(\dfrac12+\dfrac45-2\times\dfrac12\times\dfrac45\right)=\dfrac16$．
+\item[第二位为 $C$（顺序 $BCD$、$DCB$）：]$P=\dfrac12\left(\dfrac13+\dfrac45-2\times\dfrac13\times\dfrac45\right)=\dfrac3{10}$．
+\item[第二位为 $D$（顺序 $BDC$、$CDB$）：]$P=\dfrac45\left(\dfrac13+\dfrac12-2\times\dfrac13\times\dfrac12\right)=\dfrac25$．
+\end{branches}
+
+\result{由 $\dfrac25>\dfrac3{10}>\dfrac16$，出场顺序为 $BDC$ 或 $CDB$ 时，$A$ 恰好连胜两场的概率最大，为 $\dfrac25$．}
+\end{solution}
+
+\begin{remark}
+两种结果都要求第二场获胜，$P$ 含因子 $p_2$，获胜概率最大的对手 $D$ 宜排在第二位，这一判断由三类的计算确认．
+
+若将“连胜两场”理解为“至少连胜两场”（含“胜、胜、胜”），则 $P=p_2\left(p_1+p_3-p_1p_3\right)$，第二位为 $D$ 时最大，为 $\dfrac8{15}$，最优的出场顺序相同．
+\end{remark}

@@ -1,0 +1,240 @@
+% 第五课图形（MMS2）。坐标由所注方程算出（数值见 checks/verify_mms2.py 与各图注释），横纵单位一致。
+% 命令名加前缀 B，以免与 MMS1 的图形冲突。全部为教师版解析中的图。
+
+% 例1：u=(k-2)ln2，u=(k-3)ln3，u=(k-5)ln5；ln2=0.693147，ln3=1.098612，ln5=1.609438。
+% 三条直线截于 u=-3：L1 自 k=0（u=-1.3863），L2 自 k=3-3/ln3=0.2693，L3 自 k=5-3/ln5=3.1360。
+% 交点：k1=(3ln3-2ln2)/(ln3-ln2)=4.7095，u=1.8781；k2=(5ln5-2ln2)/(ln5-ln2)=7.2694，u=3.6525；
+% k3=(5ln5-3ln3)/(ln5-ln3)=9.3013，u=6.9227。右端：L1(10.4,5.8224)，L2(10.4,8.1297)，L3(9.9,7.8862)。
+\newcommand{\FigBLogLines}{%
+\begin{tikzpicture}[x=.29cm,y=.29cm,font=\small]
+\draw[mms/axis] (-.5,0)--(11.6,0) node[right] {$k$};
+\draw[mms/axis] (0,-3.4)--(0,9.4) node[above] {$u$};
+\draw[mms/curve] (0,-1.3863)--(10.4,5.8224) node[right] {$u=\ln x$};
+\draw[mms/curve2] (0.2693,-3)--(10.4,8.1297) node[right] {$u=\ln y$};
+\draw[mms/line] (3.1360,-3)--(9.9,7.8862);
+\node[right] at (3.75,-2.55) {$u=\ln z$};
+\foreach \k/\u/\n in {4.7095/1.8781/1,7.2694/3.6525/2,9.3013/6.9227/3}{
+  \draw[mms/guide] (\k,\u)--(\k,0);
+  \node[mms/point] at (\k,\u) {};
+  \node[below] at (\k,0) {$k_{\n}$};}
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例3：g(x)=4x+1/x^2，x∈[0.4178,1.7702]（此时 g(x)≤7.4）；过 P(0,3) 的切线 y=2x+3 切于 T(1,5)；
+% g(x)-(2x+3)=(x-1)^2(2x+1)/x^2≥0。a=1 时 l1：y=x+3，l2：y=-x+3，均在切线下方（x>0）。
+\newcommand{\FigBRotateTangent}{%
+\begin{tikzpicture}[x=.42cm,y=.42cm,font=\small]
+\draw[mms/axis] (-.7,0)--(3.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-.5)--(0,8) node[above] {$y$};
+\draw[mms/curve,domain=0.4178:1.7702,samples=80] plot (\x,{4*\x+1/(\x*\x)});
+\draw[mms/curve2] (-.5,2)--(2.2,7.4) node[below right] {$y=2x+3$};
+\draw[mms/line] (-.5,2.5)--(3,6) node[right] {$l_1$};
+\draw[mms/line] (-.5,3.5)--(2.6,.4) node[above right] {$l_2$};
+\node[mms/point] at (0,3) {}; \node[left] at (0,3) {$P$};
+\node[mms/point,fill=mmsAccent] at (1,5) {}; \node[right] at (1.05,4.85) {$T$};
+\node[above right] at (1.75,7.4) {$y=g\left(x\right)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例4（题图位置，仅教师版）：取 r=2；直线的标注写在下端。圆心 C(0,-2)；l：y=√3x+2，l1：y=√3x（与 C 的距离为 1），l2：y=√3x+4（距离为 3）。
+% 由 C 作 l 的垂线，垂足依次为 F1(-0.8660,-1.5)（在 l1 上）、F(-1.7321,-1)（在 l 上）、F2(-2.5981,-0.5)（在 l2 上）。
+% r=2 时圆与 l1 交于 (0,0) 与 (-1.7321,-3)，与 l2 无公共点。各直线截在 -4.5≤y≤3 内。
+\newcommand{\FigBCircleBands}{%
+\begin{tikzpicture}[x=.36cm,y=.36cm,font=\small]
+\draw[mms/axis] (-4,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-4.7)--(0,3.4) node[above] {$y$};
+\draw[mms/curve] (0,-2) circle (2);
+\draw[mms/line] (-3.7528,-4.5) node[below] {$l$}--(0.5774,3);
+\draw[mms/curve2] (-2.5981,-4.5) node[below] {$l_1$}--(1.7321,3);
+\draw[mms/curve2] (-3.6,-2.2354) node[left] {$l_2$}--(-0.5774,3);
+\draw[mms/guide] (0,-2)--(-2.5981,-0.5);
+\foreach \p in {(0,-2),(-0.8660,-1.5),(-1.7321,-1),(-2.5981,-0.5)} \node[mms/point] at \p {};
+\node[right] at (0,-2) {$C$};
+\node[mms/point,fill=mmsAccent] at (0,0) {}; \node[mms/point,fill=mmsAccent] at (-1.7321,-3) {};
+\end{tikzpicture}}
+
+% 例5（1）（2）：单位圆，A(2,1)；四分之一圆弧 P1(1,0) 至 P2(0,1)。
+% 过 A 的切线：k=0 时 y=1，切于 P2；k=4/3 时 y-1=4/3(x-2)，切于 T(4/5,-3/5)，画出 (0.5,-1) 至 (2.3,1.4) 一段。
+% 直线 AP1：y=x-1，画出 (0.4,-0.6) 至 (2.4,1.4) 一段。
+\newcommand{\FigBArcSlope}{%
+\begin{tikzpicture}[x=.95cm,y=.95cm,font=\small]
+\draw[mms/axis] (-1.3,0)--(2.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.6) node[above] {$y$};
+\draw[mms/line] (0,0) circle (1);
+\draw[mms/curve,line width=1.3pt] (1,0) arc[start angle=0,end angle=90,radius=1];
+\draw[mms/curve2] (-1.1,1)--(2.4,1);
+\draw[mms/curve2] (0.5,-1)--(2.3,1.4);
+\draw[mms/guide] (0.4,-0.6)--(2.4,1.4);
+\node[mms/point] at (2,1) {}; \node[above] at (2,1) {$A$};
+\node[mms/point] at (1,0) {}; \node[below right] at (1,0) {$P_1$};
+\node[mms/point] at (0,1) {}; \node[above left] at (0,1) {$P_2$};
+\node[mms/point,fill=mmsAccent] at (0.8,-0.6) {}; \node[below left] at (0.8,-0.6) {$T$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例6：x^2-y^2=1（x≥1，y≥0）用 x=√(1+y^2)（0≤y≤3.3）绘制；渐近线 y=x；AB：y=x+1，A(0,1)，B(1,2)。
+% 顶点 C0(1,0) 到 AB 的距离为 √2（垂足为 A）；C(2.2361,2)（y=2）到 AB 的垂足为 (1.6180,2.6180)。
+\newcommand{\FigBHyperArea}{%
+\begin{tikzpicture}[x=.64cm,y=.64cm,font=\small]
+\draw[mms/axis] (-.6,0)--(3.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.5)--(0,3.8) node[above] {$y$};
+\draw[mms/curve,domain=0:3.3,samples=60] plot ({sqrt(1+\x*\x)},\x);
+\draw[mms/guide] (-.4,-.4)--(3.5,3.5) node[right] {$y=x$};
+\draw[mms/curve2] (-.5,.5)--(2.5,3.5) node[left] {$AB$};
+\draw[mms/line] (1,0)--(0,1);
+\draw[mms/line] (2.2361,2)--(1.6180,2.6180);
+\foreach \p in {(0,1),(1,2),(1,0),(2.2361,2)} \node[mms/point] at \p {};
+\node[left] at (0,1) {$A$}; \node[above left] at (1,2) {$B$};
+\node[below] at (1,0) {$C_0$}; \node[right] at (2.2361,2) {$C$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例7：C1：y=x^2/4（0≤x≤4）；C2：y=2√x，用 x=y^2/4（0≤y≤4.2）绘制；l：x+y=3；P(2,1)，Q(1,2)，中点 (1.5,1.5)。
+\newcommand{\FigBInverseSym}{%
+\begin{tikzpicture}[x=.52cm,y=.52cm,font=\small]
+\draw[mms/axis] (-.5,0)--(4.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.5)--(0,4.8) node[above] {$y$};
+\draw[mms/curve,domain=0:4,samples=60] plot (\x,{\x*\x/4}); \node[right] at (4,3.6) {$C_1$};
+\draw[mms/curve2,domain=0:4.2,samples=60] plot ({\x*\x/4},\x); \node[left] at (3.7,3.85) {$C_2$};
+\draw[mms/guide] (-.3,-.3)--(4.3,4.3) node[right] {$y=x$};
+\draw[mms/line] (-.3,3.3)--(3.3,-.3) node[right] {$l$};
+\node[mms/point] at (2,1) {}; \node[below right] at (2,1) {$P$};
+\node[mms/point] at (1,2) {}; \node[above left] at (1,2) {$Q$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例9：取 t=1.5：a=(1,0)，b=(1,1.5)，a+b=(2,1.5)=D；|DC|=1 的圆与直线 x=1、x=3 相切于 (1,1.5)、(3,1.5)。
+% 取 C=D+(cos230°,sin230°)=(1.3572,0.7340)，其横坐标 1.3572 即 λ+μ。
+\newcommand{\FigBProjection}{%
+\begin{tikzpicture}[x=.85cm,y=.85cm,font=\small]
+\draw[mms/axis] (-.4,0)--(3.7,0) node[right] {$x$};
+\draw[mms/axis] (0,-.5)--(0,2.9) node[above] {$y$};
+\draw[mms/guide] (1,-.3)--(1,2.7); \draw[mms/guide] (3,-.3)--(3,2.7);
+\draw[mms/curve2] (2,1.5) circle (1);
+\draw[mms/segment] (1,0)--(3,0);
+\draw[mms/vector] (0,0)--(1,0); \node[below] at (.5,0) {$\vec a$};
+\draw[mms/vector] (0,0)--(1,1.5); \node[left] at (.5,.85) {$\vec b$};
+\draw[mms/vector] (0,0)--(1.3572,0.7340); \node[below right] at (.75,.35) {$\vec c$};
+\draw[mms/guide] (1.3572,0.7340)--(1.3572,0);
+\node[mms/point] at (2,1.5) {}; \node[above] at (2,1.5) {$D$};
+\node[mms/point] at (1,1.5) {}; \node[left] at (1,1.6) {$B$};
+\node[mms/point] at (1.3572,0.7340) {}; \node[right] at (1.3572,0.7340) {$C$};
+\node[below] at (1,-.3) {$1$}; \node[below] at (3,-.3) {$3$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例10：C(0,0)，A(2,0)，B(1,√3)=(1,1.7321)；E(1,0) 为 CA 的中点，BE⊥CA；D 取 (1,0.9)（n=0.9/√3）。
+\newcommand{\FigBMedianFoot}{%
+\begin{tikzpicture}[x=.92cm,y=.92cm,font=\small]
+\draw[mms/line] (0,0)--(2,0)--(1,1.7321)--cycle;
+\draw[mms/curve2] (1,0)--(1,1.7321);
+\draw[mms/line] (1,.12)--(1.12,.12)--(1.12,0);
+\draw[mms/curve] (0,0)--(1,0.9);
+\node[mms/open point,draw=mmsAccent] at (1,0) {}; \node[mms/open point,draw=mmsAccent] at (1,1.7321) {};
+\node[mms/point] at (1,0.9) {};
+\node[below left] at (0,0) {$C$}; \node[below right] at (2,0) {$A$}; \node[above] at (1,1.7321) {$B$};
+\node[below] at (1,0) {$E$}; \node[right] at (1,0.9) {$D$};
+\end{tikzpicture}}
+
+% 例11 左图（一般位置）：P(0,0)，Q(2,0)；R 取在圆 (x-1)^2+y^2=7 上 120° 处：R(-0.3229,2.2913)；
+% |RM|=|RQ|=3.2628，MN⊥PR：M(2.9080,2.7466)，N(-3.5538,1.8360)，|PM|=|PN|=4，QM·QN=0。
+\newcommand{\FigBMidLocus}{%
+\begin{tikzpicture}[x=.36cm,y=.36cm,font=\small]
+\draw[mms/line] (0,0) circle (4);
+\draw[mms/curve2] (1,0) circle (2.6458);
+\draw[mms/curve] (2.9080,2.7466)--(-3.5538,1.8360);
+\draw[mms/line] (2,0)--(2.9080,2.7466); \draw[mms/line] (2,0)--(-3.5538,1.8360);
+\draw[mms/guide] (0,0)--(-0.3229,2.2913)--(2,0);
+\foreach \p in {(0,0),(2,0),(-0.3229,2.2913),(2.9080,2.7466),(-3.5538,1.8360)} \node[mms/point] at \p {};
+\node[below] at (0,0) {$P$}; \node[below] at (2,0) {$Q$}; \node[above] at (-0.3229,2.2913) {$R$};
+\node[above right] at (2.9080,2.7466) {$M$}; \node[left] at (-3.5538,1.8360) {$N$};
+\end{tikzpicture}}
+
+% 例11 右图（最小位置）：R(1+√7,0)=(3.6458,0)，M、N=(3.6458,±(√7-1))=(3.6458,±1.6458)，|MN|=2√7-2。
+\newcommand{\FigBMidLocusMin}{%
+\begin{tikzpicture}[x=.36cm,y=.36cm,font=\small]
+\draw[mms/line] (0,0) circle (4);
+\draw[mms/curve2] (1,0) circle (2.6458);
+\draw[mms/curve] (3.6458,1.6458)--(3.6458,-1.6458);
+\draw[mms/line] (2,0)--(3.6458,1.6458); \draw[mms/line] (2,0)--(3.6458,-1.6458);
+\draw[mms/guide] (-4.4,0)--(4.6,0);
+\foreach \p in {(0,0),(2,0),(3.6458,0),(3.6458,1.6458),(3.6458,-1.6458)} \node[mms/point] at \p {};
+\node[below] at (0,0) {$P$}; \node[below left] at (2,0) {$Q$}; \node[below right] at (3.6458,0) {$R$};
+\node[above right] at (3.6458,1.6458) {$M$}; \node[below right] at (3.6458,-1.6458) {$N$};
+\end{tikzpicture}}
+
+% 例2（解析）：y=2^t 与 y=t^2（0≤t≤4.6），公共点 (2,4)、(4,16)；2^4.6=24.25，4.6^2=21.16。
+% 横轴单位 .9cm，纵轴单位 .12cm。
+\newcommand{\FigBExpSquare}{%
+\begin{tikzpicture}[x=.9cm,y=.12cm]
+\draw[mms/axis] (-.3,0)--(5.2,0) node[right] {$t$};
+\draw[mms/axis] (0,-1.5)--(0,27) node[above] {$y$};
+\draw[mms/curve,domain=0:4.6,samples=80] plot (\x,{2^\x}) node[above] {$y=2^t$};
+\draw[mms/curve2,domain=0:4.6,samples=80] plot (\x,{\x*\x}) node[right] {$y=t^2$};
+\foreach \p in {(2,4),(4,16)} \node[mms/point] at \p {};
+\draw[mms/guide] (2,4)--(2,0) node[below] {$2$};
+\draw[mms/guide] (4,16)--(4,0) node[below] {$4$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例8（解析）：椭圆焦点 O(0,0)、F(3,3)，长半轴 4，半焦距 3√2/2=2.1213，短半轴 √11.5=3.3912，
+% 中心 M(1.5,1.5)，长轴在 y=x 上；长轴端点 A0=(1.5+2√2,1.5+2√2)=(4.3284,4.3284)，
+% 直线 x+y=3+4√2=8.6569 在 A0 处与椭圆相切。
+\newcommand{\FigBEllipseLocus}{%
+\begin{tikzpicture}[x=.42cm,y=.42cm]
+\draw[mms/axis] (-3.2,0)--(6.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-3.2)--(0,6.6) node[above] {$y$};
+\draw[mms/curve,rotate around={45:(1.5,1.5)}] (1.5,1.5) ellipse ({4} and {3.3912});
+\draw[mms/guide] (-1.3284,-1.3284)--(4.3284,4.3284);
+\draw[mms/curve2] (2.6,6.0569)--(6.0569,2.6) node[right] {$x+y=3+4\sqrt2$};
+\node[mms/point] at (3,3) {}; \node[below right] at (3,3) {$F$};
+\node[mms/point] at (1.5,1.5) {}; \node[below right] at (1.5,1.5) {$M$};
+\node[mms/point] at (4.3284,4.3284) {}; \node[above right] at (4.3284,4.3284) {$A_0$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例12（解析）：y=|sin x| 与 y=x/(2π)（-0.4≤x≤7），公共点横坐标 0、2.6978、3.7889、5.2841。
+% 横轴单位 .8cm，纵轴单位 1.6cm。
+\newcommand{\FigBAbsSinLine}{%
+\begin{tikzpicture}[x=.8cm,y=1.6cm]
+\draw[mms/axis] (-.5,0)--(7.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-.2)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=0:7,samples=160] plot (\x,{abs(sin(\x r))});
+\node[above] at (1.5708,1) {$y=\left\lvert\sin x\right\rvert$};
+\draw[mms/curve2] (-.3,-.0477)--(7.2,1.1459) node[right] {$y=\frac x{2\pi}$};
+\foreach \x in {0,2.6978,3.7889,5.2841} \node[mms/point] at (\x,{\x/(2*pi)}) {};
+\draw[mms/guide] (3.1416,0) node[below] {$\pi$}--(3.1416,.5);
+\draw[mms/guide] (6.2832,0) node[below] {$2\pi$}--(6.2832,1);
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例13（解析）：y=2+1/(x-1)（取 1/3≤|x-1|，y∈[-1,5]）与 y=2-2sin(πx)，-2≤x≤4；对称中心 (1,2)。
+% 公共点：(1.5,4)、(1.7777,3.2858)、(3.0774,2.4814)、(3.9457,2.3395) 及其关于 (1,2) 的对称点
+% (0.5,0)、(0.2223,0.7142)、(-1.0774,1.5186)、(-1.9457,1.6605)。横轴单位 .75cm，纵轴单位 .45cm。
+\newcommand{\FigBHyperSin}{%
+\begin{tikzpicture}[x=.75cm,y=.45cm]
+\draw[mms/axis] (-2.5,0)--(4.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-.8)--(0,5.6) node[above] {$y$};
+\draw[mms/curve,domain=-2:4,samples=200] plot (\x,{2-2*sin(pi*\x r)});
+\draw[mms/curve2,domain=1.3333:4,samples=80] plot (\x,{2+1/(\x-1)});
+\draw[mms/curve2,domain=-2:0.6667,samples=80] plot (\x,{2+1/(\x-1)});
+\draw[mms/guide] (1,-.6)--(1,5.4);
+\foreach \p in {(1.5,4),(1.7777,3.2858),(3.0774,2.4814),(3.9457,2.3395),(0.5,0),(0.2223,0.7142),(-1.0774,1.5186),(-1.9457,1.6605)} \node[mms/point] at \p {};
+\node[mms/point,fill=mmsAccent] at (1,2) {}; \node[right] at (1,2) {$\left(1,2\right)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例14（解析）：a=0.4，y=2max{0.4,|sin x|}（0≤x≤2π），平台 y=0.8；b=1.5 时 |sin x|=0.75 的解
+% x=0.8481、2.2935、3.9897、5.4351。横轴单位 .7cm，纵轴单位 1.1cm。
+\newcommand{\FigBMaxSin}{%
+\begin{tikzpicture}[x=.7cm,y=1.1cm]
+\draw[mms/axis] (-.3,0)--(6.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-.2)--(0,2.4) node[above] {$y$};
+\draw[mms/curve,domain=0:6.2832,samples=200] plot (\x,{max(0.8,2*abs(sin(\x r)))});
+\draw[mms/curve2] (0,1.5)--(6.5,1.5) node[right] {$y=b$};
+\draw[mms/guide] (0,.8)--(6.2832,.8);
+\node[left] at (0,.8) {$2\left\lvert a\right\rvert$};
+\foreach \x in {0.8481,2.2935,3.9897,5.4351} \node[mms/point] at (\x,1.5) {};
+\node[below] at (6.2832,0) {$2\pi$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}

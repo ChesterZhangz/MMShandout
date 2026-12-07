@@ -1,0 +1,208 @@
+% !FRR editorial-standard: 2026-07
+% 图中坐标、投影、垂直及截面数据见 spatial-geometry.json．
+% 所有平面图块为半透明的局部表示；棱锥按凸体可见性区分实线与虚线．
+
+\newcommand{\EVSpatialCanvas}{%
+  \path[use as bounding box]
+    (canvas cs:x=-1.95cm,y=-.65cm) rectangle
+    (canvas cs:x=1.95cm,y=2.1cm);%
+}
+\newcommand{\EVSpatialCompactCanvas}{%
+  \path[use as bounding box]
+    (canvas cs:x=-1.65cm,y=-.65cm) rectangle
+    (canvas cs:x=1.65cm,y=1.7cm);%
+}
+\newcommand{\EVSpatialPlane}{%
+  \path[mms/set,fill opacity=.6]
+    (-1.2,-.6,0)--(1.2,-.6,0)--(1.2,.6,0)--(-1.2,.6,0)--cycle;%
+}
+\newcommand{\EVSpatialPyramidCoordinates}{%
+  \coordinate (A) at (-1.4,-.65,0);
+  \coordinate (B) at (1.4,-.65,0);
+  \coordinate (C) at (.2,1,0);
+  \coordinate (P) at (.1,.1,2);
+}
+\newcommand{\EVSpatialPyramidEdges}{%
+  \draw[draw=mmsMain,line width=.8pt]
+    (A)--(B)--(C)--(P)--(A) (P)--(B);
+  \draw[mms/guide] (A)--(C);
+}
+\newcommand{\EVSpatialPyramidLabels}{%
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[above] at (P) {$P$};
+}
+
+\NewDocumentCommand{\EVSpatialIncidenceFigures}{}{%
+  \begin{figurerow}{3}
+    %
+      \rowfigure[fig:foundation:coplanar-lines]{%
+      \begin{tikzpicture}[x={(.9cm,0cm)},y={(.6cm,.6cm)},z={(0cm,.9cm)}]
+        \EVSpatialCompactCanvas
+        \EVSpatialPlane
+        \draw[draw=mmsMain,line width=.8pt]
+          (-1.15,0,0)--(1.15,0,0) node[right] {$a$};
+        \draw[draw=mmsAccent,line width=.8pt]
+          (0,-.6,0)--(0,.6,0) node[above right] {$b$};
+        \fill[fill=mmsInk] (0,0,0) circle[radius=.8pt];
+        \node[below right] at (0,0,0) {$O$};
+        \node[below left] at (-.9,-.6,0) {$\alpha$};
+      \end{tikzpicture}%
+    }{相交直线}%
+    %
+      \rowfigure[fig:foundation:skew-lines]{%
+      \begin{tikzpicture}[x={(.9cm,0cm)},y={(.6cm,.6cm)},z={(0cm,.9cm)}]
+        \EVSpatialCompactCanvas
+        \EVSpatialPlane
+        \draw[draw=mmsMain,line width=.8pt]
+          (-1.15,0,0)--(1.15,0,0) node[right] {$a$};
+        \draw[draw=mmsAccent,line width=.8pt]
+          (0,-.65,1.15)--(0,.65,1.15) node[above right] {$b$};
+        \node[below left] at (-.9,-.6,0) {$\alpha$};
+      \end{tikzpicture}%
+    }{异面直线}%
+    %
+      \rowfigure[fig:foundation:intersecting-planes]{%
+      \begin{tikzpicture}[x={(.9cm,0cm)},y={(.6cm,.6cm)},z={(0cm,.9cm)}]
+        \EVSpatialCompactCanvas
+        \EVSpatialPlane
+        \path[mms/set2,fill opacity=.6]
+          (-1.05,0,-.45)--(1.05,0,-.45)--(1.05,0,1.35)--(-1.05,0,1.35)--cycle;
+        \draw[draw=mmsMain,line width=.9pt]
+          (-1.2,0,0)--(1.2,0,0) node[right] {$l$};
+        \node[below left] at (-.9,-.6,0) {$\alpha$};
+        \node at (.7,0,1.06) {$\beta$};
+      \end{tikzpicture}%
+    }{相交平面}%
+  \end{figurerow}
+}
+
+\NewDocumentCommand{\EVSpatialParallelFigures}{}{%
+  \begin{figurerow}{3}
+    %
+      \rowfigure[fig:foundation:parallel-lines]{%
+      \begin{tikzpicture}[x={(.9cm,0cm)},y={(.6cm,.6cm)},z={(0cm,.9cm)}]
+        \EVSpatialCompactCanvas
+        \EVSpatialPlane
+        \draw[draw=mmsMain,line width=.8pt]
+          (-1.05,-.3,0)--(1.35,-.3,0) node[right] {$a$};
+        \draw[draw=mmsAccent,line width=.8pt]
+          (-1.05,.3,0)--(1.35,.3,0) node[right] {$b$};
+        \node[below left] at (-.9,-.6,0) {$\alpha$};
+      \end{tikzpicture}%
+    }{共面平行直线}%
+    %
+      \rowfigure[fig:foundation:line-plane-parallel]{%
+      \begin{tikzpicture}[x={(.9cm,0cm)},y={(.6cm,.6cm)},z={(0cm,.9cm)}]
+        \EVSpatialCompactCanvas
+        \EVSpatialPlane
+        \draw[draw=mmsMain,line width=.8pt]
+          (-1.15,.1,1.15)--(1.15,.1,1.15) node[right] {$l$};
+        \node[below left] at (-.9,-.6,0) {$\alpha$};
+      \end{tikzpicture}%
+    }{线面平行}%
+    %
+      \rowfigure[fig:foundation:parallel-planes]{%
+      \begin{tikzpicture}[x={(.9cm,0cm)},y={(.6cm,.6cm)},z={(0cm,.9cm)}]
+        \EVSpatialCompactCanvas
+        \EVSpatialPlane
+        \path[mms/set2,fill opacity=.6]
+          (-1.2,-.6,1.15)--(1.2,-.6,1.15)--(1.2,.6,1.15)--(-1.2,.6,1.15)--cycle;
+        \node[below left] at (-.9,-.6,0) {$\alpha$};
+        \node[above left] at (-.9,.6,1.15) {$\beta$};
+      \end{tikzpicture}%
+    }{面面平行}%
+  \end{figurerow}
+}
+
+\NewDocumentCommand{\EVSpatialProjectionFigures}{}{%
+  \begin{figurerow}{2}
+    %
+      \rowfigure[fig:foundation:perpendicular-foot]{%
+      \begin{tikzpicture}[x={(.9cm,0cm)},y={(.6cm,.6cm)},z={(0cm,.9cm)}]
+        \EVSpatialCanvas
+        \EVSpatialPlane
+        \draw[mms/guide] (0,0,-.4)--(0,0,0);
+        \draw[draw=mmsMain,line width=.8pt] (0,0,0)--(0,0,1.8) node[above] {$l$};
+        \draw[draw=mmsMuted,line width=.55pt] (.18,0,0)--(.18,0,.18)--(0,0,.18);
+        \fill[fill=mmsInk] (0,0,0) circle[radius=.8pt];
+        \fill[fill=mmsInk] (0,0,1.45) circle[radius=.8pt];
+        \node[below left] at (0,0,0) {$H$};
+        \node[right] at (0,0,1.45) {$P$};
+        \node[below left] at (-.9,-.6,0) {$\alpha$};
+      \end{tikzpicture}%
+    }{垂线与垂足}%
+    %
+      \rowfigure[fig:foundation:line-plane-angle]{%
+      \begin{tikzpicture}[x={(.9cm,0cm)},y={(.6cm,.6cm)},z={(0cm,.9cm)}]
+        \EVSpatialCanvas
+        \path[mms/set,fill opacity=.6]
+          (-.8,-.6,0)--(1.8,-.6,0)--(1.8,.6,0)--(-.8,.6,0)--cycle;
+        \coordinate (H) at (0,0,0);
+        \coordinate (P) at (0,0,1.6);
+        \coordinate (A) at (1.5,0,0);
+        \draw[mms/guide] (P)--(H);
+        \draw[draw=mmsAccent,line width=.8pt] (H)--(A);
+        \draw[draw=mmsMain,line width=.8pt] (-.1,0,{1.6+1.6/15})--(A);
+        \draw[mms/guide] (A)--(1.7,0,{-1.6*2/15});
+        \draw[draw=mmsMuted,line width=.55pt] (.18,0,0)--(.18,0,.18)--(0,0,.18);
+        \pgfmathsetmacro{\EVSpatialAngle}{180-atan(1.6/1.5)}
+        \draw[draw=mmsMuted,line width=.55pt]
+          plot[domain=\EVSpatialAngle:180,samples=18,variable=\t]
+          ({1.5+.34*cos(\t)},0,{.34*sin(\t)});
+        \node at (1.04,0,.19) {$\theta$};
+        \fill[fill=mmsInk] (H) circle[radius=.8pt];
+        \fill[fill=mmsInk] (P) circle[radius=.8pt];
+        \fill[fill=mmsInk] (A) circle[radius=.8pt];
+        \node[below left] at (H) {$H$};
+        \node[above left] at (P) {$P$};
+        \node[below right] at (A) {$A$};
+        \node[right] at (.7,0,.95) {$l$};
+        \node[below left] at (-.55,-.6,0) {$\alpha$};
+      \end{tikzpicture}%
+    }{直线与正射影所成的角}%
+  \end{figurerow}
+}
+
+\NewDocumentCommand{\EVSpatialDihedralFigures}{}{%
+  \begin{figurerow}{1}
+    %
+      \rowfigure[fig:foundation:dihedral-plane-angle]{%
+      \begin{tikzpicture}[x={(.5cm,.3cm)},y={(.9cm,0cm)},z={(0cm,.9cm)}]
+        \EVSpatialCanvas
+        \path[mms/set,fill opacity=.6]
+          (-1.15,0,0)--(1.15,0,0)--(1.15,1.4,0)--(-1.15,1.4,0)--cycle;
+        \path[mms/set2,fill opacity=.6]
+          (-1.15,0,0)--(1.15,0,0)--(1.15,.7,{.7*sqrt(3)})--(-1.15,.7,{.7*sqrt(3)})--cycle;
+        \draw[draw=mmsMain,line width=.8pt] (-1.4,0,0)--(1.4,0,0) node[right] {$l$};
+        \draw[draw=mmsMain,line width=.8pt] (0,0,0)--(0,1.17,0) node[right] {$A$};
+        \draw[draw=mmsAccent,line width=.8pt] (0,0,0)--(0,.585,{.585*sqrt(3)}) node[right] {$B$};
+        \draw[draw=mmsMuted,line width=.55pt]
+          plot[domain=0:60,samples=18,variable=\t] (0,{.34*cos(\t)},{.34*sin(\t)});
+        \node at (0,.52,.19) {$\theta$};
+        \node[below,yshift=-2pt] at (0,0,0) {$O$};
+        \node at (-.7,1.13,0) {$\alpha$};
+        \node at (-.7,.51,{.51*sqrt(3)}) {$\beta$};
+      \end{tikzpicture}%
+    }{二面角的平面角}%
+  \end{figurerow}
+}
+
+\NewDocumentCommand{\EVSpatialSectionFigures}{}{%
+  \begin{figurerow}{1}
+    %
+      \rowfigure[fig:foundation:pyramid-faces]{%
+      \begin{tikzpicture}[x={(.9cm,0cm)},y={(.6cm,.6cm)},z={(0cm,.9cm)}]
+        \EVSpatialCanvas
+        \EVSpatialPyramidCoordinates
+        \path[fill=mmsSoft,fill opacity=.8] (A)--(B)--(C)--cycle;
+        \path[fill=mmsAccent!12,fill opacity=.6] (P)--(A)--(B)--cycle;
+        \EVSpatialPyramidEdges
+        \EVSpatialPyramidLabels
+        \node at (.03,-.22,.95) {侧面};
+        \node[inner sep=1pt] at ({29/90},-.15,0) {底面};
+      \end{tikzpicture}%
+    }{棱锥的底面与侧面}%
+  \end{figurerow}
+}

@@ -1,0 +1,470 @@
+% !FRR editorial-standard: 2026-07
+% ExerciseVIII 第十九套（第十六课解答题的书写与得分之后，6月19日交，限时70分钟）：选填按期末范围，间隔复习第13题（第十三课 概率）．
+% 题位按 planning/stage3-plan.md 第四节第十九套一行；教师版第17—20题按得分点逐步标分，并写明各步的书写要求．
+% 题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{19}
+
+\section{填空题}
+\sectionnote{本大题共有11题，满分49分，第1—6题每题4分，第7—11题每题5分．}
+
+% 题源ID：EVIII-S19-T01；类别：原题；精确路径：高中数学试卷/高三下学期/一二三模/上海市南洋模范中学2023届高三三模数学试题（含解析）/上海市南洋模范中学2023届高三三模数学试题（解析版）.docx（第1题，答案见题后解析）；题号：T1；范围：仅统一符号与排版（Z、R 写作 \Z、\R），方案题型：集合与函数的值域．教学功能：区分以 y 为代表元的值域集合与整数集，求交集．
+\begin{exercise}[2023南洋模范中学三模·T1]
+设集合 $A=\left\{x\in\Z\mid\left\lvert x\right\rvert\leq2\right\}$，$B=\left\{y\mid y=1-x^2,x\in\R\right\}$，则 $A\cap B=$\blank[6em]{$\left\{-2,-1,0,1\right\}$}．
+\end{exercise}
+\begin{approach}
+先确定代表元：$\left\{y\mid y=f\left(x\right)\right\}$ 是值域，$\left\{x\mid y=f\left(x\right)\right\}$ 是定义域，再在数轴上求交集（秋季第一课\enspace 集合的元素与区间运算）．
+\end{approach}
+\begin{solution}
+$A=\left\{-2,-1,0,1,2\right\}$．$B$ 的代表元是 $y$，$B$ 是函数 $y=1-x^2$（$x\in\R$）的值域；由 $x^2\geq0$，得 $y\leq1$，且 $y$ 取遍 $\left(-\infty,1\right]$ 中的每一个值，所以 $B=\left(-\infty,1\right]$．故 $A\cap B=\left\{-2,-1,0,1\right\}$．
+\end{solution}
+
+% 题源ID：EVIII-S19-T02；类别：原创；精确路径：—；题号：—；范围：本套原创题之一，方案编号 B3（高次不等式）．三次多项式因式分解后含二重因式 (x−1)^2，严格不等号要求去掉 x=1．教学功能：穿根法中偶次因式不变号，零点的取舍．
+\begin{exercise}
+不等式 $x^3-3x+2>0$ 的解集为\blank[7em]{$\left(-2,1\right)\cup\left(1,+\infty\right)$}．
+\end{exercise}
+\begin{approach}
+高次不等式先分解因式，再在数轴上标根：奇次因式的根处穿过数轴，偶次因式的根处不穿过，严格不等号时偶次因式的根要去掉（秋季第二课\enspace 一元二次不等式与分式不等式）．
+\end{approach}
+\begin{solution}
+$x=1$ 是方程 $x^3-3x+2=0$ 的根，分解得 $x^3-3x+2=\left(x-1\right)\left(x^2+x-2\right)=\left(x-1\right)^2\left(x+2\right)$．
+
+当 $x=1$ 时左边等于 $0$，不满足不等式；当 $x\neq1$ 时 $\left(x-1\right)^2>0$，不等式等价于 $x+2>0$，即 $x>-2$．所以解集为 $\left(-2,1\right)\cup\left(1,+\infty\right)$．
+\end{solution}
+
+% 题源ID：EVIII-S19-T03；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2021二模/077-2021虹口二模.pdf（第1页，答案第5页）；题号：T7（本卷作第3题）；范围：“则 sinθ·cosθ 的值等于___（用 k 表示）”改为“则用 k 表示 sinθcosθ 的值为___”，使空位在句末；其余不变．方案编号 D6（齐次式求值）．教学功能：由 sinθ=kcosθ 得 tanθ=k（先说明 cosθ≠0），把 sinθcosθ 化为关于 tanθ 的齐次分式．
+\begin{exercise}[2021虹口二模·T7]
+若 $\sin\theta=k\cos\theta$，则用 $k$ 表示 $\sin\theta\cos\theta$ 的值为\blank[4em]{$\dfrac k{k^2+1}$}．
+\end{exercise}
+\begin{approach}
+关于 $\sin\theta$、$\cos\theta$ 的二次齐次式，用 $\sin^2\theta+\cos^2\theta=1$ 补成分母，分子分母同除以 $\cos^2\theta$ 化为 $\tan\theta$ 的式子；同除之前先说明 $\cos\theta\neq0$（秋季第六课\enspace 恒等变换与给值求值）．
+\end{approach}
+\begin{solution}
+若 $\cos\theta=0$，则 $\sin\theta=k\cos\theta=0$，与 $\sin^2\theta+\cos^2\theta=1$ 矛盾，所以 $\cos\theta\neq0$，$\tan\theta=k$．于是
+$$
+\sin\theta\cos\theta=\dfrac{\sin\theta\cos\theta}{\sin^2\theta+\cos^2\theta}=\dfrac{\tan\theta}{\tan^2\theta+1}=\dfrac k{k^2+1} .
+$$
+\end{solution}
+
+% 题源ID：EVIII-S19-T04；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2022一模/134-2022黄浦一模.pdf（第1页，答案第4页）；题号：T10（本卷作第4题）；范围：“若要求男、女教师都有”改为“若要求选出的5人中男、女教师都至少有1人”（意义不变，写明“至少”的限定）；删去句末“（结果用数值表示）”；其余不变．方案编号 I9（组合，含“至少”限定）．教学功能：“至少”型组合用间接法；“全为男教师”的情形不存在，不能多减．
+\begin{exercise}[2022黄浦一模·T10]
+在报名的 $3$ 名男教师和 $6$ 名女教师中，选取 $5$ 人参加义务献血．若要求选出的 $5$ 人中男、女教师都至少有 $1$ 人，则选取方式的种数为\blank[3em]{$120$}．
+\end{exercise}
+\begin{approach}
+“至少”型的组合问题，按人数分类的情形较多时用间接法：总数减去不符合要求的选法，并逐一检查被减去的情形是否存在（寒假第一课\enspace 排列与组合）．
+\end{approach}
+\begin{solution}
+从 $9$ 人中任选 $5$ 人，共 $\mathrm C_9^5=126$ 种．其中不符合要求的是 $5$ 人同性别：全为女教师有 $\mathrm C_6^5=6$ 种；男教师只有 $3$ 名，全为男教师的选法不存在．所以符合要求的选法有 $126-6=120$ 种．
+
+分类核对：男教师 $1$、$2$、$3$ 人时分别有 $\mathrm C_3^1\mathrm C_6^4=45$，$\mathrm C_3^2\mathrm C_6^3=60$，$\mathrm C_3^3\mathrm C_6^2=15$ 种，合计 $120$ 种．
+\end{solution}
+
+% 题源ID：EVIII-S19-T05；类别：原创；精确路径：—；题号：—；范围：本套原创题之一，方案编号 C7．由 y=f(x+1) 为偶函数得图像关于直线 x=1 对称，结合单调性把函数不等式化为到对称轴的距离的不等式．与 11-5（奇函数与周期求和）不同．教学功能：对称轴与单调性解抽象不等式．
+\begin{exercise}
+已知函数 $y=f\left(x\right)$ 的定义域为 $\R$，函数 $y=f\left(x+1\right)$ 是偶函数，且 $y=f\left(x\right)$ 在区间 $\left[1,+\infty\right)$ 上是严格增函数，则不等式 $f\left(2x-1\right)<f\left(x+2\right)$ 的解集为\blank[5em]{$\left(\dfrac13,3\right)$}．
+\end{exercise}
+\begin{approach}
+$y=f\left(x+a\right)$ 是偶函数等价于 $y=f\left(x\right)$ 的图像关于直线 $x=a$ 对称；对称轴两侧单调性相反，函数不等式化为自变量到对称轴的距离的不等式（秋季第三课\enspace 奇偶性的判定与应用；解抽象不等式）．
+\end{approach}
+\begin{solution}
+由 $y=f\left(x+1\right)$ 是偶函数，得 $f\left(1-x\right)=f\left(1+x\right)$ 对一切实数 $x$ 成立，$y=f\left(x\right)$ 的图像关于直线 $x=1$ 对称；又 $y=f\left(x\right)$ 在 $\left[1,+\infty\right)$ 上严格增，所以在 $\left(-\infty,1\right]$ 上严格减．于是自变量到直线 $x=1$ 的距离越大，函数值越大：
+$$
+f\left(u\right)<f\left(v\right)\Leftrightarrow\left\lvert u-1\right\rvert<\left\lvert v-1\right\rvert .
+$$
+原不等式化为 $\left\lvert 2x-2\right\rvert<\left\lvert x+1\right\rvert$，两边平方得 $3x^2-10x+3<0$，即 $\left(3x-1\right)\left(x-3\right)<0$，解得 $\dfrac13<x<3$．
+\end{solution}
+
+% 题源ID：EVIII-S19-T06；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/143-2023普陀一模.pdf（第1页，答案第5页）；题号：T6；范围：原题为 (x+1)^4+(x+1)^5 两项之和，改为 (x+1)^4+(x+1)^5+⋯+(x+1)^10 七项之和，设问不变．方案编号 I4（组合数求和型展开式）．教学功能：各项系数相加后用 C_n^m+C_n^{m-1}=C_{n+1}^m 连续合并，或用等比数列求和化为一个二项式．
+\begin{exercise}[2023普陀一模·T6]
+在 $\left(x+1\right)^4+\left(x+1\right)^5+\cdots+\left(x+1\right)^{10}$ 的展开式中，含 $x^2$ 项的系数为\blank[3em]{$161$}．
+\end{exercise}
+\begin{approach}
+同一项的系数分散在各个二项式中时，先写成组合数之和，再用 $\mathrm C_n^m+\mathrm C_n^{m-1}=\mathrm C_{n+1}^m$ 连续合并，求和从 $\mathrm C_4^2$ 开始时要补上 $\mathrm C_4^3$ 再减去（寒假第一课\enspace 二项式系数的性质与赋值法）．
+\end{approach}
+\begin{solution}
+含 $x^2$ 项的系数为 $\mathrm C_4^2+\mathrm C_5^2+\cdots+\mathrm C_{10}^2$．由 $\mathrm C_n^3+\mathrm C_n^2=\mathrm C_{n+1}^3$，从 $\mathrm C_4^3$ 起依次合并：
+$$
+\mathrm C_4^3+\mathrm C_4^2+\mathrm C_5^2+\cdots+\mathrm C_{10}^2=\mathrm C_5^3+\mathrm C_5^2+\cdots+\mathrm C_{10}^2=\cdots=\mathrm C_{11}^3 ,
+$$
+所以所求系数为 $\mathrm C_{11}^3-\mathrm C_4^3=165-4=161$．
+
+也可按等比数列求和：原式 $=\dfrac{\left(x+1\right)^{11}-\left(x+1\right)^4}x$，所求系数等于 $\left(x+1\right)^{11}-\left(x+1\right)^4$ 中 $x^3$ 项的系数 $\mathrm C_{11}^3-\mathrm C_4^3=161$．逐项相加核对：$6+10+15+21+28+36+45=161$．
+\end{solution}
+
+% 题源ID：EVIII-S19-T07；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2021一模/113-2021青浦一模.pdf（第1页，答案第5页）；题号：T9（本卷作第7题）；范围：设问由“|AF1|·|AF2| 的值”改为“△AF1F2 的面积”，条件不变．方案编号 G6（椭圆的焦点三角形）．教学功能：椭圆与双曲线共焦点，两个定义联立求焦半径，再在焦点三角形中求面积．
+\begin{exercise}[2021青浦一模·T9]
+点 $A$ 是椭圆 $C_1:\dfrac{x^2}{25}+\dfrac{y^2}{16}=1$ 与双曲线 $C_2:\dfrac{x^2}4-\dfrac{y^2}5=1$ 的一个交点，点 $F_1$、$F_2$ 是椭圆 $C_1$ 的两个焦点，则 $\triangle AF_1F_2$ 的面积为\blank[3em]{$4\sqrt5$}．
+\end{exercise}
+\begin{approach}
+焦点三角形中，两条焦半径由定义确定，第三边是焦距，再用余弦定理与面积公式；两条曲线共焦点时，两个定义合起来可解出两条焦半径（秋季第八课\enspace 椭圆的定义、焦半径与焦点三角形）．
+\end{approach}
+\begin{solution}
+椭圆中 $c^2=25-16=9$，双曲线中 $c^2=4+5=9$，两曲线的焦点都是 $F_1\left(-3,0\right)$、$F_2\left(3,0\right)$．点 $A$ 在两曲线上，所以
+$$
+\left\lvert AF_1\right\rvert+\left\lvert AF_2\right\rvert=10 ,\qquad \left\lvert\left\lvert AF_1\right\rvert-\left\lvert AF_2\right\rvert\right\rvert=4 .
+$$
+两条焦半径为 $7$ 和 $3$，又 $\left\lvert F_1F_2\right\rvert=6$．由余弦定理，$\cos\angle F_1AF_2=\dfrac{49+9-36}{2\times7\times3}=\dfrac{11}{21}$，$\sin\angle F_1AF_2=\dfrac{8\sqrt5}{21}$，面积为 $\dfrac12\times7\times3\times\dfrac{8\sqrt5}{21}=4\sqrt5$．
+
+核对：两方程联立得 $x^2=\dfrac{100}9$，$y^2=\dfrac{80}9$，面积 $\dfrac12\times6\times\dfrac{4\sqrt5}3=4\sqrt5$．
+\end{solution}
+
+% 题源ID：EVIII-S19-T08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/03-2024长宁二模.pdf（第1页，答案第5页）；题号：T4（本卷作第8题）；范围：仅统一符号与排版，方案编号 D9（余弦定理求角）．撤换记录：原用 2024普陀一模·T14（c−2b+2√3cosC=0 求外接圆半径），主编复查：与 11-3 同法（边角互化），撤下．教学功能：由边的关系配出 b²+c²−a²，用余弦定理求角，注意角的范围．
+\begin{exercise}[2024长宁二模·T4]
+在 $\triangle ABC$ 中，角 $A$、$B$、$C$ 所对的边分别为 $a$、$b$、$c$，若 $a^2-b^2=bc+c^2$，则 $A=$\blank[3em]{$\dfrac{2\pi}3$}．
+\end{exercise}
+\begin{approach}
+条件是关于三边的二次齐次关系时，将它整理成 $b^2+c^2-a^2$ 与 $bc$ 的关系，用余弦定理求出 $\cos A$，再由 $A\in\left(0,\pi\right)$ 确定角（秋季第七课\enspace 正弦定理、余弦定理与边角互化）．
+\end{approach}
+\begin{solution}
+由 $a^2-b^2=bc+c^2$，得 $b^2+c^2-a^2=-bc$．由余弦定理，
+$$
+\cos A=\dfrac{b^2+c^2-a^2}{2bc}=\dfrac{-bc}{2bc}=-\dfrac12 .
+$$
+又 $0<A<\pi$，所以 $A=\dfrac{2\pi}3$．
+\end{solution}
+
+% 题源ID：EVIII-S19-T09；类别：原创；精确路径：—；题号：—；范围：本套原创题之一，方案编号 I6（涂色问题）．2×3 的方格按列分步，每一列的涂法数与前一列的具体颜色无关．与寒假第一课例题（四棱锥顶点染色，中心与一圈）结构不同．教学功能：涂色问题中按区域的相邻关系确定分步顺序，后一步的方法数要对前一步的各种情形都相同．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；区域的划分与相邻关系只由图给出．
+\begin{exercise}[][0pt][{%
+\begin{tikzpicture}[x=8.5mm,y=8mm,font=\footnotesize,line join=round]
+  \draw[mmsInk,line width=.6pt] (0,0) rectangle (3,2);
+  \draw[mmsInk,line width=.6pt] (1,0)--(1,2) (2,0)--(2,2) (0,1)--(3,1);
+  \foreach \x/\y/\n in {.5/1.5/A,1.5/1.5/B,2.5/1.5/C,.5/.5/D,1.5/.5/E,2.5/.5/F}{\node[mmsInk] at (\x,\y) {$\n$};}
+\end{tikzpicture}}]
+  如图，一块矩形区域被分成 $A$、$B$、$C$、$D$、$E$、$F$ 共 $6$ 个小矩形区域．现有红、黄、蓝 $3$ 种颜色可供选用，给这 $6$ 个区域涂色，每个区域涂一种颜色，有公共边的两个区域涂不同的颜色，则不同的涂色方法共有\blank[3em]{$54$}种．
+\end{exercise}
+\begin{approach}
+涂色问题按区域的相邻关系确定分步顺序；分步计数要求每一步的方法数对前面的各种情形都相同，本题按列分步时这一点成立，按格逐个涂时则需按 $B$ 与 $D$ 是否同色等分类（寒假第一课\enspace 两个计数原理）．
+\end{approach}
+\begin{solution}
+按列分三步涂色．第一列：$A$ 有 $3$ 种，$D$ 与 $A$ 不同色，有 $2$ 种，共 $6$ 种．
+
+设某一列已涂好，上、下两格的颜色为 $x$、$y$（$x\neq y$），第三种颜色为 $z$．下一列的上格不能用 $x$，只能用 $y$ 或 $z$；下格不能用 $y$，只能用 $x$ 或 $z$；上、下两格不同色，排除“都用 $z$”，得 $\left(y,x\right)$，$\left(y,z\right)$，$\left(z,x\right)$ 共 $3$ 种，且与 $x$、$y$ 具体是什么颜色无关．
+
+所以第二列、第三列各有 $3$ 种涂法，共 $6\times3\times3=54$ 种．
+\end{solution}
+
+% 题源ID：EVIII-S19-T10；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/02-2023崇明二模.pdf（第1页，答案第5页）；题号：T11（本卷作第10题）；范围：原卷向量记号为斜体字母，统一加箭头；其余不变．方案编号 E6（向量的模的最值，几何意义）．教学功能：b⊥c 且 |b|=|c| 时 |b−c|=√2|b|；b 的终点在以 a 的终点为圆心、1 为半径的圆上，求 |b| 的范围．
+\begin{exercise}[2023崇明二模·T11]
+设平面向量 $\overrightarrow a$、$\overrightarrow b$、$\overrightarrow c$ 满足：$\left\lvert\overrightarrow a\right\rvert=2$，$\left\lvert\overrightarrow b\right\rvert=\left\lvert\overrightarrow c\right\rvert$，$\left\lvert\overrightarrow a-\overrightarrow b\right\rvert=1$，$\overrightarrow b\perp\overrightarrow c$，则 $\left\lvert\overrightarrow b-\overrightarrow c\right\rvert$ 的取值范围是\blank[5em]{$\left[\sqrt2,3\sqrt2\right]$}．
+\end{exercise}
+\begin{approach}
+$\left\lvert\overrightarrow a-\overrightarrow b\right\rvert=1$ 表示 $\overrightarrow b$ 的终点在以 $\overrightarrow a$ 的终点为圆心的圆上，圆上的点到原点的距离在“圆心距 $\pm$ 半径”之间（寒假 MMS2 第五课\enspace 向量与复数的几何意义：模、投影与轨迹）．
+\end{approach}
+\begin{solution}
+由 $\overrightarrow b\perp\overrightarrow c$，$\left\lvert\overrightarrow b-\overrightarrow c\right\rvert^2=\left\lvert\overrightarrow b\right\rvert^2+\left\lvert\overrightarrow c\right\rvert^2=2\left\lvert\overrightarrow b\right\rvert^2$，所以 $\left\lvert\overrightarrow b-\overrightarrow c\right\rvert=\sqrt2\left\lvert\overrightarrow b\right\rvert$．
+
+设 $\overrightarrow{OA}=\overrightarrow a$，$\overrightarrow{OB}=\overrightarrow b$，则 $\left\lvert OA\right\rvert=2$，$\left\lvert AB\right\rvert=1$，点 $B$ 在以 $A$ 为圆心、$1$ 为半径的圆上，$\left\lvert OB\right\rvert$ 的最小值为 $2-1=1$，最大值为 $2+1=3$，且取遍 $\left[1,3\right]$ 中的每一个值．对每个这样的 $\overrightarrow b$，将 $\overrightarrow b$ 旋转 $90^\circ$ 即得满足条件的 $\overrightarrow c$．所以 $\left\lvert\overrightarrow b-\overrightarrow c\right\rvert$ 的取值范围是 $\left[\sqrt2,3\sqrt2\right]$．
+\end{solution}
+
+% 题源ID：EVIII-S19-T11；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2021二模/086-2021金山二模.pdf（第2页，答案第5页）；题号：T17（本卷作第11题）；范围：解答题改为填空题：删去背景句“随着生活水平的不断提高……”与第（1）问“求弧BC的长度”，保留第（2）问的设问与精确度；原图按原卷重绘（取 ∠ADC=π/3 的一个一般位置）．方案编号 D14（平面四边形中的解三角形与最值）．教学功能：四边形 ABCD 被对角线 AC 分成两个三角形，在 △ABC 中由余弦定理求 BC，在 △ACD 中由余弦定理与基本不等式求 AD+CD 的最大值．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意步道的形状与 B、D 在 AC 两侧．
+\begin{exercise}[2021金山二模·T17][0pt][{%
+\begin{tikzpicture}[x=6.8mm,y=6.8mm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (0,3.464); \coordinate (C) at (-2,3.464);
+  \coordinate (D) at (-4.230,.557);
+  \draw[mmsInk,line width=.6pt] (A)--(B) (A)--(C);
+  \draw[mmsInk,line width=.6pt] (B) arc[start angle=0,end angle=180,radius=1];
+  \draw[mmsInk,line width=.6pt] (A)--(D)--(C);
+  \foreach \p/\q in {A/below right,B/right,C/left,D/left}{\fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+\end{tikzpicture}}]
+  如图，$A$-$B$-$C$-$A$ 为某景区的一条健康步道，其中 $AB$、$AC$ 为线段，$\overset{\frown}{BC}$ 是以 $BC$ 为直径的半圆，$AB=2\sqrt3\,\mathrm{km}$，$AC=4\,\mathrm{km}$，$\angle BAC=\dfrac{\pi}6$．现计划新建健康步道 $A$-$D$-$C$（$B$、$D$ 在直线 $AC$ 的两侧），其中 $AD$、$CD$ 为线段．若 $\angle ADC=\dfrac{\pi}3$，则新建的健康步道 $A$-$D$-$C$ 的路程最多可比原有健康步道 $A$-$B$-$C$ 的路程增加\blank[3em]{$1.39$}$\mathrm{km}$（精确到 $0.01\,\mathrm{km}$）．
+\end{exercise}
+\begin{approach}
+四边形的问题用对角线 $AC$ 分成两个三角形分别求解；已知一边及其对角，另两边之和的最大值由余弦定理与基本不等式得到，并写明取等条件（秋季第七课\enspace 三角形中的范围与最值）．
+\end{approach}
+\begin{solution}
+在 $\triangle ABC$ 中，由余弦定理，$BC^2=12+16-2\times2\sqrt3\times4\times\dfrac{\sqrt3}2=4$，$BC=2$，半圆弧 $\overset{\frown}{BC}$ 的长为 $\pi$．原有步道 $A$-$B$-$C$ 的路程为 $2\sqrt3+\pi$．
+
+在 $\triangle ACD$ 中，记 $AD=m$，$CD=n$，由余弦定理，$m^2+n^2-mn=16$，即 $\left(m+n\right)^2=16+3mn\leq16+\dfrac34\left(m+n\right)^2$，所以 $m+n\leq8$，当且仅当 $m=n=4$ 时取等号．
+
+所以路程最多增加 $8-2\sqrt3-\pi\approx1.39\,\mathrm{km}$．
+\end{solution}
+
+\section{选择题}
+\sectionnote{本大题共有3题，满分13分，第13、14题每题4分，第15题5分．}
+\setexercisenumber{13}
+
+% 题源ID：EVIII-S19-T13；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/16-2024奉贤二模.pdf（第2页，答案第6页）；题号：T15（本卷作第13题）；范围：“则（ ）相互独立”改为“则下列各组事件中，相互独立的是”，选项不变．方案编号 J5（独立事件的判断，第十三课的复习）．教学功能：逐一按 P(AB)=P(A)P(B) 判断两事件独立，不凭直觉．
+\begin{exercise}[2024奉贤二模·T15]
+有 $6$ 个相同的球，分别标有数字 $1$、$2$、$3$、$4$、$5$、$6$，从中有放回地随机取两次，每次取 $1$ 个球．甲表示事件“第一次取出的球的数字是 $1$”，乙表示事件“第二次取出的球的数字是 $2$”，丙表示事件“两次取出的球的数字之和是 $5$”，丁表示事件“两次取出的球的数字之和是 $6$”，则下列各组事件中，相互独立的是\choice{$\mathrm A$}
+\begin{choices}(4)
+  \task 甲与乙
+  \task 乙与丙
+  \task 甲与丙
+  \task 乙与丁
+\end{choices}
+\end{exercise}
+\begin{approach}
+两事件是否独立以 $P\left(AB\right)=P\left(A\right)P\left(B\right)$ 为准，在等可能的样本空间中逐一数出 $A$、$B$、$AB$ 包含的结果（寒假第二课\enspace 古典概型与事件的关系）．
+\end{approach}
+\begin{solution}
+样本空间含 $36$ 个等可能的结果．$P\left(\text{甲}\right)=P\left(\text{乙}\right)=\dfrac16$；丙包含 $\left(1,4\right)$，$\left(2,3\right)$，$\left(3,2\right)$，$\left(4,1\right)$，$P\left(\text{丙}\right)=\dfrac19$；丁包含 $\left(1,5\right)$，$\left(2,4\right)$，$\left(3,3\right)$，$\left(4,2\right)$，$\left(5,1\right)$，$P\left(\text{丁}\right)=\dfrac5{36}$．
+
+A：甲乙 $=\left\{\left(1,2\right)\right\}$，$P\left(\text{甲乙}\right)=\dfrac1{36}=P\left(\text{甲}\right)P\left(\text{乙}\right)$，独立．B：乙丙 $=\left\{\left(3,2\right)\right\}$，$\dfrac1{36}\neq\dfrac16\times\dfrac19$，不独立．C：甲丙 $=\left\{\left(1,4\right)\right\}$，$\dfrac1{36}\neq\dfrac1{54}$，不独立．D：乙丁 $=\left\{\left(4,2\right)\right\}$，$\dfrac1{36}\neq\dfrac16\times\dfrac5{36}$，不独立．选 $\mathrm A$．
+\end{solution}
+
+% 题源ID：EVIII-S19-T14；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/03-2025奉贤一模.pdf（第2页，答案第5页）；题号：T13（本卷作第14题）；范围：选项“充分不必要”等改为上海卷用语“充分非必要条件”等，题干末的“条件”移入选项；其余不变．方案：本阶段唯一的条件判断题（三角的内容）．教学功能：必要性的反例来自 B=A+π/2 的钝角三角形，sin²B=cos²A 只得 sinB=|cosA|．
+\begin{exercise}[2025奉贤一模·T13]
+在 $\triangle ABC$ 中，“$C=\dfrac{\pi}2$”是“$\sin^2A+\sin^2B=1$”的\choice{$\mathrm A$}
+\begin{choices}(2)
+  \task 充分非必要条件
+  \task 必要非充分条件
+  \task 充要条件
+  \task 既非充分又非必要条件
+\end{choices}
+\end{exercise}
+\begin{approach}
+判断必要性时，由 $\sin^2B=\cos^2A$ 解出 $B$ 的所有可能，在三角形内角的范围内逐一检验，找出反例（秋季第一课\enspace 充分条件与必要条件）．
+\end{approach}
+\begin{solution}
+充分性：若 $C=\dfrac{\pi}2$，则 $B=\dfrac{\pi}2-A$，$\sin B=\cos A$，$\sin^2A+\sin^2B=\sin^2A+\cos^2A=1$．
+
+必要性不成立：取 $A=C=\dfrac{\pi}6$，$B=\dfrac{2\pi}3$，则 $\sin^2A+\sin^2B=\dfrac14+\dfrac34=1$，但 $C\neq\dfrac{\pi}2$．由 $\sin^2B=1-\sin^2A=\cos^2A$ 只能得到 $\sin B=\left\lvert\cos A\right\rvert$，除 $B=\dfrac{\pi}2-A$ 外还可能 $B=\dfrac{\pi}2+A$．选 $\mathrm A$．
+\end{solution}
+
+% 题源ID：EVIII-S19-T15；类别：原创；精确路径：—；题号：—；范围：本套原创题之一，方案编号 E10（复数新定义，判断型）．定义“对换复数”T(z)=b+ai，关键是 T(z)=i·z̄；①为乘法不保持的假命题，②为 z·T(z)=(a²+b²)i 推出的真命题．教学功能：按定义计算，用反例否定全称命题．
+\begin{exercise}
+对复数 $z=a+b\mathrm i$（$a$、$b\in\R$，$\mathrm i$ 为虚数单位），称复数 $T\left(z\right)=b+a\mathrm i$ 为 $z$ 的“对换复数”．给出下列两个命题：
+\begin{statements}
+  \item 对任意复数 $z_1$、$z_2$，都有 $T\left(z_1z_2\right)=T\left(z_1\right)\cdot T\left(z_2\right)$；
+  \item 若复数 $z$ 满足 $z\cdot T\left(z\right)$ 为实数，则 $z=0$．
+\end{statements}
+则\choice{$\mathrm C$}
+\begin{choices}(2)
+  \task ①②都是真命题
+  \task ①是真命题，②是假命题
+  \task ①是假命题，②是真命题
+  \task ①②都是假命题
+\end{choices}
+\end{exercise}
+\begin{approach}
+新定义的复数运算先按定义写成代数形式，找出它与共轭复数的关系 $T\left(z\right)=\mathrm i\,\overline z$；否定“对任意”的命题只需一个反例（秋季第七课\enspace 复数的概念与代数运算；寒假 MMS2 第九课\enspace 新定义集合与运算）．
+\end{approach}
+\begin{solution}
+①：取 $z_1=z_2=1$，$T\left(1\right)=\mathrm i$，$T\left(1\times1\right)=\mathrm i$，而 $T\left(1\right)\cdot T\left(1\right)=\mathrm i^2=-1$，①是假命题．一般地，$T\left(z\right)=b+a\mathrm i=\mathrm i\left(a-b\mathrm i\right)=\mathrm i\,\overline z$，所以 $T\left(z_1z_2\right)=\mathrm i\,\overline{z_1}\,\overline{z_2}$，而 $T\left(z_1\right)T\left(z_2\right)=-\overline{z_1}\,\overline{z_2}$．
+
+②：$z\cdot T\left(z\right)=\left(a+b\mathrm i\right)\left(b+a\mathrm i\right)=ab+a^2\mathrm i+b^2\mathrm i-ab=\left(a^2+b^2\right)\mathrm i$．它为实数当且仅当 $a^2+b^2=0$，即 $a=b=0$，$z=0$，②是真命题．选 $\mathrm C$．
+\end{solution}
+
+\section{解答题}
+\sectionnote{本大题共有4题，满分60分，第17—19题每题14分，第20题18分；解答下列各题必须写出必要的步骤．}
+\setexercisenumber{17}
+
+% 题源ID：EVIII-S19-T17；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/15-2024杨浦二模.pdf（第3页，答案第6页）；题号：T19（本卷作第17题）；范围：茎叶图与“优秀”“合格”的规定照原卷（数据已按 200dpi 图像逐一核对）；删去“开展技术创新活动”一句；原第（1）问“第75百分位数”增问众数；原第（2）问“各选一人都优秀的概率”改为条件概率；原第（3）问“列联表与独立性检验”改为“判断两事件是否独立并说明理由”；删去 χ² 附表．方案：第十九套第17题（众数与百分位数 4 分；条件概率 4 分；判断两事件是否独立 6 分）．教学功能：从茎叶图读数据；条件概率按定义计算；独立性按定义判断并写出完整理由．
+\begin{exercise}[2024杨浦二模·T19]
+\partmarks{4,4,6}
+某工厂为提高生产效率，提出了完成某项生产任务的两种新的生产方式．为比较两种生产方式的效率，选取 $40$ 名工人，将他们随机分成两组，每组 $20$ 人，第一组工人用第一种生产方式，第二组工人用第二种生产方式．完成生产任务的工作时间不超过 $70$ 分钟的工人为“优秀”，否则为“合格”．根据工人完成生产任务的工作时间（单位：分钟）绘制了如下茎叶图：
+
+% !FRR necessary-exercise-figure: 茎叶图给出本题的全部数据，读图是解题任务．
+\begin{stemleaf}{r|c|l}
+第一种生产方式 & & 第二种生产方式\\
+\hline
+$3\enspace1$ & $6$ & $1\enspace2\enspace3\enspace5\enspace5\enspace7\enspace8\enspace9$\\
+$5\enspace2\enspace2\enspace1$ & $7$ & $0\enspace0\enspace2\enspace2\enspace4\enspace7\enspace8$\\
+$4\enspace4\enspace3\enspace2\enspace2\enspace1$ & $8$ & $4\enspace7\enspace7$\\
+$4\enspace4\enspace3\enspace2\enspace2\enspace1\enspace1\enspace0$ & $9$ & $0\enspace1$\\
+\end{stemleaf}
+
+\begin{parts}
+\item 求这 $40$ 名工人完成生产任务所需时间的众数与第 $75$ 百分位数；\answerspace{8}
+\item 从这 $40$ 名工人中随机选取 $2$ 人．已知选出的 $2$ 人中至少有 $1$ 人为“优秀”，求这 $2$ 人都为“优秀”的概率；\answerspace{8}
+\item 从这 $40$ 名工人中不放回地依次随机选取 $2$ 人．记事件 $E$ 为“第一次选到的工人为‘优秀’”，事件 $F$ 为“两次选到的工人使用同一种生产方式”．判断事件 $E$ 与 $F$ 是否相互独立，并说明理由．\answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问由 $np$ 是否为整数确定百分位数的位置（寒假第三课\enspace 百分位数与频率分布直方图）；第（2）问“至少有 $1$ 人”用对立事件求 $P\left(A\right)$，再按 $P\left(B\mid A\right)=\dfrac{P\left(AB\right)}{P\left(A\right)}$ 计算（寒假第二课\enspace 条件概率与全概率公式）；第（3）问不放回地选取时两次的结果互有影响，但两组人数相等，第二次与第一次同组的人数总是 $19$，与第一次选到的是否优秀无关，独立与否只能由定义判断（寒假第二课\enspace 古典概型与事件的关系）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 由茎叶图，$72$ 分钟出现 $4$ 次（第一种、第二种生产方式各 $2$ 次），其余数据出现的次数都不超过 $3$，所以众数为 $72$．\score{2}
+
+  $40\times75\%=30$ 是整数，第 $75$ 百分位数是从小到大排列后第 $30$、$31$ 个数据的平均数．茎为 $6$、$7$ 的数据共 $10+11=21$ 个，茎为 $8$ 的数据有 $9$ 个，所以第 $30$ 个数据为 $87$，第 $31$ 个数据为 $90$，第 $75$ 百分位数为 $\dfrac{87+90}2=88.5$．\score{2}
+
+  书写要求：写明 $40\times75\%=30$ 为整数，因而取第 $30$、$31$ 个数据的平均数；只写结果 $88.5$ 的扣 $1$ 分．
+  \item 第一种生产方式中优秀的有 $2$ 人（$61$，$63$），第二种生产方式中优秀的有 $10$ 人（$61$ 至 $69$ 共 $8$ 人，及两个 $70$），共 $12$ 人，合格的 $28$ 人．\score{1}
+
+  记事件 $A$ 为“选出的 $2$ 人中至少有 $1$ 人为优秀”，事件 $B$ 为“选出的 $2$ 人都为优秀”，则 $B\subseteq A$，$AB=B$．
+$$
+  P\left(A\right)=1-\dfrac{\mathrm C_{28}^2}{\mathrm C_{40}^2}=1-\dfrac{378}{780}=\dfrac{67}{130} .
+$$
+\score{1}
+
+  $P\left(AB\right)=P\left(B\right)=\dfrac{\mathrm C_{12}^2}{\mathrm C_{40}^2}=\dfrac{66}{780}=\dfrac{11}{130}$．\score{1}
+
+  所求概率 $P\left(B\mid A\right)=\dfrac{P\left(AB\right)}{P\left(A\right)}=\dfrac{11}{67}$．\score{1}
+
+  书写要求：先用字母记出两个事件，写出条件概率公式再代值；将 $P\left(B\mid A\right)$ 算成 $P\left(B\right)=\dfrac{11}{130}$ 的，后两步不给分．
+  \item 两次选取的有序结果共 $40\times39=1560$ 种，且等可能．第一次选到优秀工人有 $12$ 种选法，第二次任选，$P\left(E\right)=\dfrac{12\times39}{1560}=\dfrac3{10}$．\score{1}
+
+  两次选到同一种生产方式：第一次任选（$40$ 种），第二次从与第一次同组的其余 $19$ 人中选，$P\left(F\right)=\dfrac{40\times19}{1560}=\dfrac{19}{39}$．\score{2}
+
+  事件 $EF$：第一次选到优秀工人（$12$ 种），第二次从该工人所在组的其余 $19$ 人中选，$P\left(EF\right)=\dfrac{12\times19}{1560}=\dfrac{19}{130}$．\score{2}
+
+  因为 $P\left(E\right)P\left(F\right)=\dfrac3{10}\times\dfrac{19}{39}=\dfrac{19}{130}=P\left(EF\right)$，所以事件 $E$ 与 $F$ 相互独立．\score{1}
+
+  书写要求：结论必须由 $P\left(EF\right)=P\left(E\right)P\left(F\right)$ 得出，三个概率都要写出；凭“第一次的结果影响第二次”或“两次选取不放回”下结论的，最后 $1$ 分不给．
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S19-T18；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/138-2023松江一模.pdf（第2页，答案第6页）；题号：T17（本卷作第18题）；范围：分值由7、7分改为6、8分；原图按原卷重绘；第（1）问不变；第（2）问由“直线AD与平面ABC所成角的大小”（答案 arccos(√5/3)）改为“直线BD与平面ACD所成角的大小”，条件不变，须由第（1）问的面面垂直作出 B 在平面 ACD 上的投影．方案：第十九套第18题（证面面垂直 6 分；线面角的大小 8 分）．教学功能：证明面面垂直时线面垂直的条件列全；由面面垂直的性质作线面角并说明．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意 A 在 B 的正上方及底面直角三角形 BCD．
+\begin{exercise}[2023松江一模·T17][0pt][{%
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (B) at (0,0); \coordinate (A) at (0,1.5); \coordinate (D) at (2.2,0); \coordinate (C) at (1.45,-.65);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (B)--(D);
+  \draw[mmsInk,line width=.6pt] (A)--(B)--(C)--(D)--cycle (A)--(C);
+  \foreach \p/\q in {A/left,B/left,C/below,D/right}{\fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+\end{tikzpicture}}]
+\partmarks{6,8}
+如图，已知 $AB\perp$ 平面 $BCD$，$BC\perp CD$．
+
+\begin{parts}
+\item 求证：平面 $ACD\perp$ 平面 $ABC$；\answerspace{12}
+\item 若 $AB=1$，$CD=BC=2$，求直线 $BD$ 与平面 $ACD$ 所成角的大小．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问由线面垂直得面面垂直，线面垂直的条件须列全（秋季第十课\enspace 线面垂直与三垂线定理；面面垂直的判定与性质）；第（2）问用第（1）问的面面垂直，在一个平面内作交线的垂线，得到另一个平面的垂线，从而作出线面角（秋季第十一课\enspace 异面直线所成的角与线面角）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 因为 $AB\perp$ 平面 $BCD$，$CD\subset$ 平面 $BCD$，所以 $AB\perp CD$．\score{2}
+
+  又 $CD\perp BC$，$AB\cap BC=B$，$AB$、$BC\subset$ 平面 $ABC$，所以 $CD\perp$ 平面 $ABC$．\score{2}
+
+  书写要求：线面垂直的判定须写全三个条件：$CD$ 垂直于平面内的两条直线 $AB$、$BC$，且这两条直线相交；漏写“$AB\cap BC=B$”的扣 $1$ 分．
+
+  因为 $CD\subset$ 平面 $ACD$，所以平面 $ACD\perp$ 平面 $ABC$．\score{2}
+  \item 在平面 $ABC$ 内作 $BE\perp AC$，垂足为 $E$（如下图），连接 $DE$．\score{1}
+
+  因为平面 $ACD\perp$ 平面 $ABC$，两平面的交线为 $AC$，$BE\subset$ 平面 $ABC$，$BE\perp AC$，所以 $BE\perp$ 平面 $ACD$．\score{2}
+
+  书写要求：用面面垂直的性质定理须写明三个条件：两平面的交线为 $AC$，$BE$ 在平面 $ABC$ 内，$BE\perp AC$．
+
+  所以 $DE$ 是 $BD$ 在平面 $ACD$ 上的投影，$\angle BDE$ 为直线 $BD$ 与平面 $ACD$ 所成的角．\score{1}
+
+  书写要求：先作角、再证明、后指出“$\angle BDE$ 为所求的角”，然后计算；未作说明就计算 $\angle BDE$ 的，这 $1$ 分与上一步的 $2$ 分不给．
+
+  由 $AB\perp$ 平面 $BCD$，得 $AB\perp BC$，$AC=\sqrt{AB^2+BC^2}=\sqrt5$，$BE=\dfrac{AB\cdot BC}{AC}=\dfrac{2\sqrt5}5$．\score{1}
+
+  由 $BC\perp CD$，得 $BD=\sqrt{BC^2+CD^2}=2\sqrt2$．\score{1}
+
+  在 $\mathrm{Rt}\triangle BED$ 中，$\sin\angle BDE=\dfrac{BE}{BD}=\dfrac{2\sqrt5}5\div2\sqrt2=\dfrac{\sqrt{10}}{10}$．\score{1}
+
+  所以直线 $BD$ 与平面 $ACD$ 所成角的大小为 $\arcsin\dfrac{\sqrt{10}}{10}$（即 $\arctan\dfrac13$）．\score{1}
+
+  也可建系：以 $C$ 为原点，$CB$、$CD$ 所在直线分别为 $x$ 轴、$y$ 轴，过 $C$ 且与 $AB$ 平行的直线为 $z$ 轴，则 $A\left(2,0,1\right)$，$B\left(2,0,0\right)$，$D\left(0,2,0\right)$．平面 $ACD$ 的一个法向量为 $\overrightarrow n=\left(1,0,-2\right)$，$\overrightarrow{BD}=\left(-2,2,0\right)$，所成角 $\theta$ 满足 $\sin\theta=\dfrac{\left\lvert\overrightarrow n\cdot\overrightarrow{BD}\right\rvert}{\left\lvert\overrightarrow n\right\rvert\left\lvert\overrightarrow{BD}\right\rvert}=\dfrac2{\sqrt5\times2\sqrt2}=\dfrac{\sqrt{10}}{10}$．用此法时须写明法向量的求法，并说明所成角的正弦等于两向量夹角余弦的绝对值．
+\end{parts}
+\centerfigure{%
+  \begin{tikzpicture}[x=1.15cm,y=1.15cm,font=\footnotesize,line cap=round,line join=round]
+    \coordinate (B) at (0,0); \coordinate (A) at (0,1.5); \coordinate (D) at (2.2,0); \coordinate (C) at (1.45,-.65);
+    \coordinate (E) at ($(A)!.2!(C)$);
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (B)--(D);
+    \draw[mmsInk,line width=.6pt] (A)--(B)--(C)--(D)--cycle (A)--(C);
+    \draw[mmsAccent,line width=.6pt] (B)--(E)--(D);
+    \foreach \p/\q in {A/left,B/left,C/below,D/right,E/above right}{\fill[mmsInk] (\p) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+  \end{tikzpicture}}{辅助线}
+\end{solution}
+
+% 题源ID：EVIII-S19-T19；类别：改编；精确路径：高中数学试卷/高三下学期/一二三模/上海市华东师范大学第一附属中学2023届高三三模数学试题（含解析）/上海市华东师范大学第一附属中学2023届高三三模数学试题（解析版）.docx（第21题，答案见题后解析）；题号：T21（本卷作第19题）；范围：原函数 f(x)=ae^x−be^{−x}−(a+1)x 取 b=1；原第（1）问“a=2，b=0 时过点(0,f(0))的切线方程”改为“a=2 时的单调区间”；原第（2）问“既存在极大值，又存在极小值”改为“存在极小值”（答案同为 (0,1)∪(1,+∞)，但 a≤0 时只有极大值，须分类说明）；删去第（3）问；分值改为 6、8 分．方案：第十九套第19题（单调区间 6 分；存在极小值求参数的范围，含参讨论 8 分）．教学功能：导函数因式分解；按两个零点的大小关系分类讨论，分类后合并．
+\begin{exercise}[2023华东师大一附中三模·T21]
+\partmarks{6,8}
+已知函数 $f\left(x\right)=a\mathrm e^x-\mathrm e^{-x}-\left(a+1\right)x$，其中 $a$ 为实数．
+
+\begin{parts}
+\item 当 $a=2$ 时，求函数 $y=f\left(x\right)$ 的单调区间；\answerspace{12}
+\item 若函数 $y=f\left(x\right)$ 存在极小值，求 $a$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+导函数是关于 $\mathrm e^x$ 的二次式时先因式分解；含参讨论按“$a\mathrm e^x-1$ 有无零点”与“两个零点的大小关系”分类，极值点要由导函数在零点两侧的符号判定，最后合并（秋季第十七课\enspace 极值与最值；秋季第十六课\enspace 分类讨论与必要性探路）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 当 $a=2$ 时，$f\left(x\right)=2\mathrm e^x-\mathrm e^{-x}-3x$，定义域为 $\R$．
+$$
+  f'\left(x\right)=2\mathrm e^x+\mathrm e^{-x}-3=\dfrac{2\mathrm e^{2x}-3\mathrm e^x+1}{\mathrm e^x}=\dfrac{\left(2\mathrm e^x-1\right)\left(\mathrm e^x-1\right)}{\mathrm e^x} .
+$$
+\score{2}
+
+  由 $f'\left(x\right)>0$，得 $\mathrm e^x<\dfrac12$ 或 $\mathrm e^x>1$，即 $x<-\ln2$ 或 $x>0$；由 $f'\left(x\right)<0$，得 $-\ln2<x<0$．\score{2}
+
+  所以函数 $y=f\left(x\right)$ 的单调增区间为 $\left(-\infty,-\ln2\right]$ 和 $\left[0,+\infty\right)$，单调减区间为 $\left[-\ln2,0\right]$．\score{2}
+
+  书写要求：先写定义域；两个增区间用“和”或逗号隔开，写成 $\left(-\infty,-\ln2\right]\cup\left[0,+\infty\right)$ 的扣 $1$ 分．
+  \item $f'\left(x\right)=a\mathrm e^x+\mathrm e^{-x}-\left(a+1\right)=\dfrac{\left(a\mathrm e^x-1\right)\left(\mathrm e^x-1\right)}{\mathrm e^x}$．因为 $\mathrm e^x>0$，$f'\left(x\right)$ 的符号与 $\left(a\mathrm e^x-1\right)\left(\mathrm e^x-1\right)$ 相同，而 $\mathrm e^x-1$ 当 $x<0$ 时为负、当 $x>0$ 时为正．\score{1}
+
+  ① 当 $a\leq0$ 时，$a\mathrm e^x-1<0$．当 $x<0$ 时 $f'\left(x\right)>0$，当 $x>0$ 时 $f'\left(x\right)<0$，$y=f\left(x\right)$ 只在 $x=0$ 处取得极大值，不存在极小值．\score{2}
+
+  ② 当 $a=1$ 时，$f'\left(x\right)=\dfrac{\left(\mathrm e^x-1\right)^2}{\mathrm e^x}\geq0$，且只在 $x=0$ 处等于 $0$，$y=f\left(x\right)$ 在 $\R$ 上严格增，没有极值．\score{1}
+
+  ③ 当 $0<a<1$ 时，$a\mathrm e^x-1=0$ 的解为 $x=-\ln a>0$．当 $x<0$ 时 $f'\left(x\right)>0$，当 $0<x<-\ln a$ 时 $f'\left(x\right)<0$，当 $x>-\ln a$ 时 $f'\left(x\right)>0$，所以 $y=f\left(x\right)$ 在 $x=-\ln a$ 处取得极小值．\score{2}
+
+  ④ 当 $a>1$ 时，$-\ln a<0$．当 $x<-\ln a$ 时 $f'\left(x\right)>0$，当 $-\ln a<x<0$ 时 $f'\left(x\right)<0$，当 $x>0$ 时 $f'\left(x\right)>0$，所以 $y=f\left(x\right)$ 在 $x=0$ 处取得极小值．\score{1}
+
+  综上，$a$ 的取值范围是 $\left(0,1\right)\cup\left(1,+\infty\right)$．\score{1}
+
+  书写要求：分类的依据（$a\mathrm e^x-1$ 是否有零点、零点 $-\ln a$ 与 $0$ 的大小）要写出；每一类都要说明导函数在零点两侧的符号，“$f'\left(x_0\right)=0$”不能作为极值的理由；最后用“综上”合并各类的结果．$a=1$ 漏讨论或将 $a\leq0$ 的极大值当作极小值的，相应步骤不给分．
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S19-T20；类别：改编；精确路径：高中数学试卷/高三下学期/一二三模/上海市建平中学2024届高三下学期三模考试数学试题（含解析）/上海市建平中学2024届高三下学期三模考试数学试题（解析版）.docx（第20题，答案见题后解析）；题号：T20；范围：第（1）问不变；第（2）问“证明 |AC|=|BD|”改为“求证线段 AB 与 CD 的中点重合”（中点弦）；第（3）问由“求 △AOC 面积的取值范围”改为“A、B 恰为线段 CD 的三等分点时，求直线 l 与 x 轴交点横坐标 m 的取值范围”（上海卷第20题第（3）问不考面积范围）；补“（如图）”并配图（原卷无图，四点的上下顺序由图示意）．方案：第十九套第20题（方程 4 分；中点弦 6 分；参数范围，判别式与斜率不存在的情形 8 分）．教学功能：设而不求，中点弦的横坐标之和；直线与双曲线右支交于两点的完整条件；斜率不存在的直线给出端点．
+% !FRR necessary-exercise-figure: 题设中四个交点的上下顺序由图示意（原卷无图；用户要求解答题配图）．
+\begin{exercise}[2024建平中学三模·T20][0pt][{%
+\begin{tikzpicture}[x=5.4mm,y=5.4mm,font=\footnotesize,line cap=round,line join=round]
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.5mm]}] (-2.2,0)--(2.5,0) node[below] {$x$};
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.5mm]}] (0,-3.1)--(0,3.8) node[left] {$y$};
+  \node[mmsMuted] at (-.45,-.36) {$O$};
+  \draw[mmsMuted,line width=.45pt,dash pattern=on 1mm off .8mm] (-1.5,-3)--(1.75,3.5) (-1.5,3)--(1.5,-3);
+  \draw[mmsInk,line width=.6pt,domain=-1.15:1.15,samples=40,smooth] plot ({cosh(\x)},{2*sinh(\x)});
+  \draw[mmsInk,line width=.6pt,domain=-1.15:1.15,samples=40,smooth] plot ({-cosh(\x)},{2*sinh(\x)});
+  \draw[mmsInk,line width=.55pt] (.96,-2.4)--(1.55,3.5) node[above,inner sep=1pt] {$l$};
+  \foreach \x/\y/\n/\q in {1.5/3/C/left,1.3943/1.9434/A/right,1.1057/-.9434/B/right,1/-2/D/left}{\fill[mmsInk] (\x,\y) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\x,\y) {$\n$};}
+\end{tikzpicture}}]
+\partmarks{4,6,8}
+已知双曲线 $E:\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$（$a>0$，$b>0$）的渐近线为 $y=\pm2x$，焦距为 $2\sqrt5$．直线 $l$ 与 $E$ 的右支交于 $A$、$B$ 两点，与 $E$ 的两条渐近线分别交于 $C$、$D$ 两点，且这四个点自上至下依次为 $C$、$A$、$B$、$D$（如图）．
+
+\begin{parts}
+\item 求 $E$ 的方程；\answerspace{8}
+\item 求证：线段 $AB$ 的中点与线段 $CD$ 的中点重合；\answerspace{12}
+\item 设直线 $l$ 与 $x$ 轴交于点 $T\left(m,0\right)$．若 $A$、$B$ 恰为线段 $CD$ 的三等分点，求 $m$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（2）问联立后只用两根之和（设而不求）；两条渐近线合起来是 $4x^2-y^2=0$，与 $E$ 的方程只差常数项，联立所得方程的一次项系数相同，中点自然重合（秋季第九课\enspace 中点弦与点差法）；第（3）问直线与双曲线右支交于两点，须同时写出二次项系数、判别式与两根之和、两根之积的条件，并单独讨论斜率不存在的直线（寒假 MMS2 第六课\enspace 解析几何中斜率的存在性与位置关系；秋季第九课\enspace 公共点的个数）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 由渐近线为 $y=\pm2x$，得 $\dfrac ba=2$；由焦距为 $2\sqrt5$，得 $c=\sqrt5$．\score{2}
+
+  由 $a^2+b^2=c^2$，得 $a^2+4a^2=5$，$a=1$，$b=2$，所以 $E$ 的方程为 $x^2-\dfrac{y^2}4=1$．\score{2}
+  \item 当直线 $l$ 的斜率不存在时，设 $l:x=s$（$s>1$），则 $A$、$B$ 的纵坐标为 $\pm2\sqrt{s^2-1}$，$C$、$D$ 的纵坐标为 $\pm2s$，两线段的中点都是 $\left(s,0\right)$．\score{1}
+
+  当直线 $l$ 的斜率存在时，设 $l:y=kx+n$，$A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$．若 $k^2=4$，则 $l$ 与一条渐近线平行，与 $E$ 至多有一个公共点，不合题意，所以 $k^2\neq4$．将 $y=kx+n$ 代入 $4x^2-y^2=4$，得 $\left(4-k^2\right)x^2-2knx-n^2-4=0$，所以 $x_1+x_2=\dfrac{2kn}{4-k^2}$．\score{2}
+
+  将 $y=kx+n$ 分别与 $y=2x$、$y=-2x$ 联立，得两条渐近线与 $l$ 的交点的横坐标分别为 $\dfrac n{2-k}$、$-\dfrac n{2+k}$，其和为 $\dfrac{n\left(2+k\right)-n\left(2-k\right)}{4-k^2}=\dfrac{2kn}{4-k^2}$．\score{2}
+
+  所以线段 $AB$ 与 $CD$ 的中点的横坐标相等，又两中点都在直线 $l$ 上，故两中点重合．\score{1}
+
+  书写要求：$k^2\neq4$ 须说明；斜率不存在的情形不能省略．
+  \item 由（2），线段 $AB$ 与 $CD$ 的中点重合，所以 $\left\lvert AC\right\rvert=\left\lvert BD\right\rvert=\dfrac{\left\lvert CD\right\rvert-\left\lvert AB\right\rvert}2$，“$A$、$B$ 为线段 $CD$ 的三等分点”等价于 $\left\lvert CD\right\rvert=3\left\lvert AB\right\rvert$．\score{1}
+
+  ① 当直线 $l$ 的斜率不存在时，$l:x=m$，与右支交于两点需 $m>1$．此时 $\left\lvert AB\right\rvert=4\sqrt{m^2-1}$，$\left\lvert CD\right\rvert=4m$，由 $4m=12\sqrt{m^2-1}$，得 $m^2=\dfrac98$，$m=\dfrac{3\sqrt2}4$，满足 $m>1$．\score{2}
+
+  ② 当直线 $l$ 的斜率存在时，设 $l:y=k\left(x-m\right)$（$k\neq0$），代入 $4x^2-y^2=4$，得 $\left(4-k^2\right)x^2+2k^2mx-k^2m^2-4=0$．$l$ 与右支交于两点，当且仅当
+$$
+  \begin{cases}4-k^2\neq0\\ \Delta=16\left[k^2\left(m^2-1\right)+4\right]>0\\ x_1+x_2=\dfrac{2k^2m}{k^2-4}>0\\ x_1x_2=\dfrac{k^2m^2+4}{k^2-4}>0 ,\end{cases}
+$$
+即 $k^2>4$，$m>0$，且 $k^2\left(m^2-1\right)+4>0$．\score{2}
+
+  此时 $\left\lvert AB\right\rvert=\sqrt{1+k^2}\cdot\dfrac{\sqrt\Delta}{k^2-4}=\dfrac{4\sqrt{1+k^2}\sqrt{k^2\left(m^2-1\right)+4}}{k^2-4}$；两渐近线与 $l$ 的交点横坐标为 $\dfrac{km}{k-2}$、$\dfrac{km}{k+2}$，$\left\lvert CD\right\rvert=\sqrt{1+k^2}\cdot\left\lvert\dfrac{km}{k-2}-\dfrac{km}{k+2}\right\rvert=\dfrac{4\left\lvert k\right\rvert m\sqrt{1+k^2}}{k^2-4}$．\score{1}
+
+  由 $\left\lvert CD\right\rvert=3\left\lvert AB\right\rvert$，得 $\left\lvert k\right\rvert m=3\sqrt{k^2\left(m^2-1\right)+4}$，平方整理得 $8k^2m^2=9k^2-36$，即 $m^2=\dfrac98\left(1-\dfrac4{k^2}\right)$．由 $k^2>4$，得 $0<m^2<\dfrac98$，又 $m>0$，所以 $0<m<\dfrac{3\sqrt2}4$；反之，对其中每个 $m$，取 $k^2=\dfrac{36}{9-8m^2}>4$，此时 $k^2\left(m^2-1\right)+4=\dfrac{k^2m^2}9>0$，满足条件的直线存在．\score{1}
+
+  综合①②，$m$ 的取值范围是 $\left(0,\dfrac{3\sqrt2}4\right]$．\score{1}
+
+  书写要求：与右支交于两点的四个条件（二次项系数不为零、判别式、两根之和、两根之积）要写全；斜率不存在的情形单独讨论，它给出右端点 $\dfrac{3\sqrt2}4$，漏掉的结果扣 $2$ 分；由 $m^2$ 的范围得到 $m$ 的范围后，要说明每个 $m$ 都有对应的直线．
+\end{parts}
+\end{solution}
+
+\answertable

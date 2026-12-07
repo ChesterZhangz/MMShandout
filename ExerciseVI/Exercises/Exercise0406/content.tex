@@ -1,0 +1,226 @@
+\unit{0406}
+
+\begin{aside}{回练}
+将平均变化率当作点导数、复合增量漏乘因子，回做 4.2 节第~\ref{task:0402-7}、\ref{task:0402-2}~题．
+
+过给定点作切线时将它当切点、求公切线时只验斜率，回做 4.3 节第~\ref{task:0403-5}、\ref{task:0403-10}~题．
+
+极值点未看两侧符号，或求最值漏掉端点、整数和单位，回做 4.4 节第~\ref{task:0404-5}~题、4.5 节第~\ref{task:0405-1}、\ref{task:0405-3}~题．
+\end{aside}
+
+\begin{exercise}[2017北京四中高二下期中·T2改编]
+选出下列关于导数的命题中所有成立的结论．
+\begin{choices}(1)
+\task 若 $p\left(x\right)=3x^2-2$，则 $\displaystyle\lim_{h\to0}\dfrac{p\left(1+2h\right)-p\left(1\right)}{h}=6$．
+\task 若 $q\left(x\right)=\log_2 x$，则 $q'\left(x\right)=\dfrac{1}{x\ln2}$，其中 $x>0$．
+\task 若 $r\left(x\right)=\cos x$，则 $r'\left(x\right)=-\sin x$．
+\task 若 $s\left(x\right)=\dfrac{1}{\ln x}$，则 $s'\left(x\right)=-\dfrac{1}{x\left(\ln x\right)^2}$ 对一切 $x>0$ 成立．
+\end{choices}
+\end{exercise}
+\begin{solution}
+A 错，极限为 $2p'\left(1\right)=12$．B 对，换底后求导即可．C 对，由余弦函数的求导公式可得．
+
+D 错，$x=1$ 时原函数无定义，求导公式只在 $x>0$ 且 $x\ne1$ 时成立．选 B、C．
+\end{solution}
+
+\begin{exercise}[2017北京四中高二下期中·T20]
+设 $f$ 在实数轴上可导．选出所有正确的命题．
+\begin{choices}(1)
+\task 若 $f$ 为奇函数，则 $f'$ 为偶函数．
+\task 若 $f$ 为偶函数，则 $f'$ 为奇函数．
+\task 若 $f'$ 为偶函数，则 $f$ 必为奇函数．
+\task 若 $f'\left(x\right)>0$ 对所有实数 $x$ 成立，则 $f$ 严格递增．
+\end{choices}
+\end{exercise}
+\begin{solution}
+A、B 正确．分别在恒等式 $f\left(-x\right)=-f\left(x\right)$、$f\left(-x\right)=f\left(x\right)$ 两侧对 $x$ 求导，左边都为 $-f'\left(-x\right)$．
+
+C 错，$f\left(x\right)=x+1$ 的导数为偶函数，但 $f\left(0\right)\ne0$．D 由导数判别单调性的充分条件成立，故选 A、B、D．
+\end{solution}
+
+\begin{exercise}[2023届七宝中学高三5月二模·T7]
+设 $f\left(x\right)=x^3$．选出正确的命题．
+\begin{choices}(1)
+\task 原点处的切线是 $x$ 轴．
+\task 原点是 $f$ 的极值点．
+\task 过点 $\left(0,2\right)$ 的切线，其切点横坐标为 $-1$．
+\task 任取 $-1<u<v<0$，图像在两端点间位于弦的下方．
+\end{choices}
+\end{exercise}
+\begin{solution}
+A 对，因为 $f'\left(0\right)=0$．B 错，$f$ 在原点两侧均递增，曲线还会穿过原点处的切线．
+
+C 对，在 $x=t$ 处的切线为 $y=3t^2x-2t^3$，由截距 $2$ 得 $t=-1$．D 错，在负半轴 $f''\left(x\right)=6x<0$，图像位于弦的上方．选 A、C．
+\end{solution}
+
+\begin{exercise}[2024届七宝中学高三3月月考·T16]
+设 $f$ 在 $\mathbb R$ 上可导．选出所有正确的命题．
+\begin{choices}(1)
+\task 若 $f'$ 是偶函数，则 $f$ 是奇函数
+\task 若 $f'$ 是周期函数，则 $f$ 是周期函数
+\task 若 $f'$ 是奇函数，则 $f$ 是偶函数
+\task 若 $T>0$，$f'\left(x+T\right)=f'\left(x\right)$ 对每个 $x\in\mathbb R$ 成立且 $f\left(T\right)=f\left(0\right)$，则 $f\left(x+T\right)=f\left(x\right)$ 对每个 $x\in\mathbb R$ 成立
+\end{choices}
+\end{exercise}
+\begin{solution}
+取 $f\left(x\right)=x+1$，其导函数为偶函数，而 $f\left(0\right)=1$，故 A 错误．
+
+取 $f\left(x\right)=x+\sin x$，其导函数 $1+\cos x$ 有正周期．若 $T>0$ 是 $f$ 的周期，则每个正整数 $n$ 都有 $f\left(nT\right)=f\left(0\right)=0$，但 $f\left(nT\right)\geq nT-1$，矛盾．因此 B 错误．
+
+若 $f'$ 是奇函数，令 $F\left(x\right)=f\left(x\right)-f\left(-x\right)$，则 $F'\left(x\right)=f'\left(x\right)+f'\left(-x\right)=0$．又 $F\left(0\right)=0$，故 $f\left(x\right)=f\left(-x\right)$，C 正确．
+
+对于 D，令 $G\left(x\right)=f\left(x+T\right)-f\left(x\right)$，则 $G'\left(x\right)=f'\left(x+T\right)-f'\left(x\right)=0$．由 $G\left(0\right)=f\left(T\right)-f\left(0\right)=0$ 得 $G\left(x\right)=0$，故 D 正确．
+
+所以选 C、D．
+\end{solution}
+
+\begin{exercise}[2024届交大附中高三上期中·T16]
+对正弦曲线 $C\colon y=\sin x$，记过切点 $\left(a,\sin a\right)$ 的这一条切线和 $C$ 的不同公共点个数为 $N\left(a\right)$，允许有无穷多个．选出下列所有正确的说法．
+\begin{choices}(1)
+\task $N\left(0\right)=1$
+\task $N\left(\dfrac\pi2\right)=2$
+\task $N\left(\pi\right)=1$
+\task 对任意 $a\in\mathbb R$ 都有 $N\left(a+\pi\right)=N\left(a\right)$
+\end{choices}
+\end{exercise}
+\begin{solution}
+在 $a=0$ 处，切线为 $y=x$．当 $x>0$ 时，$x-\sin x$ 的导数 $1-\cos x$ 非负且其零点孤立，故 $x-\sin x>0$．再由奇性知 $x=\sin x$ 只有 $0$ 这一个解．A 正确．
+
+在 $a=\dfrac\pi2$ 处，切线为 $y=1$，它和曲线在 $x=\dfrac\pi2+2k\pi$（$k\in\mathbb Z$）处都相交，公共点有无穷多个．B 错误．
+
+变换 $\left(x,y\right)\mapsto\left(x+\pi,-y\right)$ 将曲线 $C$ 映为自身，并将 $a$ 处的切线映为 $a+\pi$ 处的切线．公共点一一对应，故 D 正确．由 A 和 D 可得 $N\left(\pi\right)=1$，故 C 正确．
+
+所以选 A、C、D．
+\end{solution}
+
+\begin{exercise}[2024届延安中学高三上期中·T16]
+设 $F\left(x\right)=e^x+\dfrac{1}{1-\ln x}$．选出正确的命题．
+\begin{choices}(1)
+\task $F$ 在整个定义域上严格递增．
+\task $F$ 在 $\left(0,e\right)$ 上无零点．
+\task $F$ 在 $\left(e,3\right)$ 上恰有一个零点．
+\task $F$ 在 $x=e$ 处的导数等于零．
+\end{choices}
+\end{exercise}
+\begin{solution}
+定义域为 $\left(0,e\right)\cup\left(e,+\infty\right)$，每一段上 $F'\left(x\right)=e^x+\dfrac{1}{x\left(1-\ln x\right)^2}>0$．在 $e$ 的左右两侧，$F$ 分别趋于 $+\infty$ 和 $-\infty$，故 A、D 错．
+
+在 $\left(0,e\right)$ 上两项均为正，B 对．
+
+因为 $\ln3-1=\ln\left(\dfrac{3}{e}\right)>\dfrac{3-e}{3}$，所以 $\dfrac{1}{\ln3-1}<\dfrac{3}{3-e}<12$（用 $e<2.75$）．又 $e^3> 2.5^3>12$，故 $F\left(3\right)>0$．连续性和严格单调性给出 C．选 B、C．
+\end{solution}
+
+\begin{exercise}[2024届复旦附中高三3月月考·T16]
+设 $f\left(x\right)=xe^x$．过点 $\left(a,b\right)$ 向曲线 $y=f\left(x\right)$ 作切线．选出所有正确的结论．
+\begin{choices}(1)
+\task 若 $a=0$、$b=0$，则有且仅有一条切线
+\task 若 $a=0$、$-\dfrac4{e^2}<b<0$，则有且仅有三条切线
+\task 若 $a=0$、$b=-\dfrac4{e^2}$，则有且仅有两条切线
+\task 若 $a=2$、$b>2e^2$，则有且仅有一条切线
+\end{choices}
+\end{exercise}
+\begin{solution}
+在横坐标为 $t$ 的点处，切线为 $y=f\left(t\right)+f'\left(t\right)\left(x-t\right)$．它经过 $\left(a,b\right)$ 当且仅当 $b=G_a\left(t\right)$，其中 $G_a\left(t\right)=\left(a+at-t^2\right)e^t$．
+
+不同的切点对应不同的切线．若 $t_1<t_2$ 处的切线斜率相同，设为 $k$．由 $f''\left(x\right)=\left(x+2\right)e^x$，$f'$ 先减后增，故 $f'\left(t\right)<k$ 对 $t\in\left(t_1,t_2\right)$ 成立．于是 $f\left(t\right)-kt$ 在 $\left[t_1,t_2\right]$ 上严格递减，两切线的截距不同．
+
+由 $G_a'\left(t\right)=\left(a-t\right)\left(t+2\right)e^t$，当 $a=0$ 时，$G_0$ 在 $\left(-\infty,-2\right]$ 上递减，在 $\left[-2,0\right]$ 上递增，在 $\left[0,+\infty\right)$ 上递减．又 $G_0\left(-2\right)=-\dfrac4{e^2}$，$G_0\left(0\right)=0$，左端极限为 $0$，右端极限为 $-\infty$．
+
+因此 $b=0$ 时只有一个解，$-\dfrac4{e^2}<b<0$ 时三个分支各有一个解，$b=-\dfrac4{e^2}$ 时有两个解．故 A、B、C 正确．
+
+当 $a=2$ 时，$G_2$ 的递减、递增、递减三段依次以 $-2$、$2$ 为分界点，左端极限为 $0$．因此其最大值为 $G_2\left(2\right)=2e^2$，当 $b>2e^2$ 时无解．故 D 错误．
+
+所以选 A、B、C．
+\end{solution}
+
+\begin{exercise}[2023—2024学年大同中学高三上期中·T21（2）]
+设 $f\left(x\right)=kx+\sin x$．若 $f$ 在 $\left(-\pi,\pi\right)$ 上严格递减，求 $k$ 的最大值并检验能否取到．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+必要地 $f'\left(0\right)=k+1\leq0$，所以 $k\leq-1$．
+
+当 $k=-1$ 时，$f'\left(x\right)=\cos x-1$ 在所给区间内除 $x=0$ 外均小于零，故函数严格递减．最大值为 $-1$．
+\end{solution}
+
+\begin{exercise}[2024年上海高三模拟（馆藏归七宝三模）·T11][0pt][\FigTaskFourSixNine]
+一条河的两岸平行，河宽 $50$ 米．$A,B$ 在两岸上，$AB=100$ 米．一艘气垫船在水中和岸上的速度分别为每分钟 $10$ 米和 $20$ 米．从 $A$ 可直接航行至 $B$，也可沿岸行驶一段，再沿直线入水航行至 $B$．求最短用时，结果精确到 $0.01$ 分钟．
+
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+作 $BH$ 垂直于 $A$ 所在河岸，得 $AH=50\sqrt3$．入水点 $P$ 若在 $AH$ 两端以外，选较近的端点入水可同时缩短或保持岸上路程与水中路程，故只须考察线段 $AH$．
+
+令 $PH=x$，用时 $T\left(x\right)=\dfrac{50\sqrt3-x}{20}+\dfrac{\sqrt{2500+x^2}}{10}$，其中 $0\leq x\leq50\sqrt3$．
+
+$T'\left(x\right)=-\dfrac1{20}+\dfrac{x}{10\sqrt{2500+x^2}}$，它在 $x=\dfrac{50}{\sqrt3}$ 两侧分别为负和正，故最短用时为 $5\sqrt3$ 分钟，约 $8.66$ 分钟．
+\end{solution}
+
+\begin{exercise}[2017北京四中高二下期中·T26改编]
+已知 $f_a\left(x\right)=x^3-3ax+e$，$g\left(x\right)=1-\ln x$．
+\begin{parts}
+\item 若 $f_a$ 在 $x=1$ 处的切线垂直于 $x+2y=0$，求 $a$．\answerspace{7}
+\item 取 $a=\dfrac e3$，令 $H\left(x\right)=\displaystyle\max\left\{f_a\left(x\right),g\left(x\right)\right\}$．判断 $H$ 在 $x=1$ 处是否连续、是否可导、是否取得极值．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 已知直线的斜率为 $-\dfrac12$，故 $f'_a\left(1\right)=3-3a=2$，得 $a=\dfrac13$．
+
+\item $f_a\left(1\right)=g\left(1\right)=1$．两函数都连续，其较大值也在 $x=1$ 处连续．差函数 $d=f_a-g$ 满足 $d'\left(1\right)=4-e>0$，且 $d'$ 连续，故在 $1$ 的某邻域内 $d$ 递增．
+
+因此 $1$ 左侧的邻域内 $H=g$，右侧的邻域内 $H=f_a$．左导数为 $-1$，右导数为 $3-e>0$，两者不等，所以 $H$ 在 $1$ 处不可导．由两侧的增减性知 $H\left(1\right)=1$ 是极小值．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2023届南洋模范高三三模·T10]
+可导函数 $f$ 在实数轴上满足 $f\left(x\right)-f\left(-x\right)=2\sin x$，且当 $x>0$ 时 $f'\left(x\right)>\cos x$．求使 $f\left(\dfrac{\pi}{2}-t\right)-f\left(t\right)>\cos t-\sin t$ 成立的全部 $t$．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+令 $h\left(x\right)=f\left(x\right)-\sin x$，则 $h\left(-x\right)=h\left(x\right)$，且 $h'\left(x\right)>0$ 对 $x>0$ 成立．于是 $h$ 随 $|x|$ 的增大而严格增大．
+
+原不等式即 $h\left(\dfrac{\pi}{2}-t\right)>h\left(t\right)$，等价于 $|\dfrac{\pi}{2}-t|>|t|$．两边平方并化简得 $t<\dfrac{\pi}{4}$．等号处两个函数值相同，应排除．
+\end{solution}
+
+\begin{exercise}[2025届湖南师大附中高三月考一·T16]
+设 $f\left(x\right)=x^a\ln x$（$x>0$），且 $x=\dfrac{1}{e}$ 是它的极值点．求 $a$．再求所有满足下列要求的实数 $k$：每给定一个 $x>0$，都存在 $t\in\mathbb R$ 使 $f\left(x\right)\geq kt e^{-t}$．
+\answerspace{11}
+\end{exercise}
+\begin{solution}
+$f'\left(x\right)=x^{a-1}\left(a\ln x+1\right)$．在 $\dfrac{1}{e}$ 处令其为零得 $a=1$，此时 $f'$ 的符号确实由负变正，全局最小值为 $-\dfrac{1}{e}$．
+
+设 $g\left(t\right)=kte^{-t}$．给定量词等价于存在 $t$ 使 $g\left(t\right)\leq-\dfrac{1}{e}$：必要性取 $x=\dfrac{1}{e}$，充分性用 $f\left(x\right)\geq-\dfrac{1}{e}$．
+
+当 $k>0$ 时，$t\to-\infty$ 有 $g\left(t\right)\to-\infty$，满足要求．$k=0$ 时不满足．$k<0$ 时由 $g'\left(t\right)=ke^{-t}\left(1-t\right)$ 知最小值为 $g\left(1\right)=\dfrac{k}{e}$，需 $k\leq-1$．故 $k\in\left(-\infty,-1\right]\cup\left(0,+\infty\right)$．
+\end{solution}
+
+\begin{exercise}[2025届控江中学高三上9月月考·T21（3）改编]
+设 $g\left(x\right)=2x-\dfrac2x-5\ln x$（$x>0$），$h_m\left(t\right)=t^2-mt+4$（$t\in\left[1,2\right]$，$m\in\mathbb R$）．
+\begin{parts}
+\item 求 $g$ 在区间 $\left(0,1\right)$ 和 $\left(0,\dfrac12\right)$ 上的值域．\answerspace{6}
+\item 若存在 $x\in\left(0,1\right)$，对每个 $t\in\left[1,2\right]$ 都有 $g\left(x\right)\geq h_m\left(t\right)$，求实数 $m$ 的取值范围．\answerspace{6}
+\item 若对每个 $t\in\left[1,2\right]$，都存在 $x\in\left(0,\dfrac12\right)$，使得 $g\left(x\right)=h_m\left(t\right)$，求实数 $m$ 的取值范围．\answerspace{6}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item $g'\left(x\right)=\dfrac{\left(2x-1\right)\left(x-2\right)}{x^2}$．因此 $g$ 在 $\left(0,\dfrac12\right]$ 上严格递增，在 $\left[\dfrac12,1\right)$ 上严格递减．记 $M=g\left(\dfrac12\right)=5\ln2-3$．
+
+由 $\ln u\leq u-1$（$u>0$），当 $0<x<1$ 时有 $0<-x\ln x=2x\ln\dfrac1{\sqrt{x}}\leq 2\left(\sqrt{x}-x\right)$，故 $\displaystyle\lim_{x\to0^+}x\ln x=0$．由 $xg\left(x\right)=2x^2-2-5x\ln x$ 知 $\displaystyle\lim_{x\to0^+}g\left(x\right)=-\infty$．
+
+由连续性与上述单调性，$g$ 在 $\left(0,1\right)$ 上的值域是 $\left(-\infty,M\right]$，在 $\left(0,\dfrac12\right)$ 上的值域是 $\left(-\infty,M\right)$．
+
+\item 题设条件等价于 $h_m$ 在 $\left[1,2\right]$ 上的最大值不超过 $M$．充分性可统一取 $x=\dfrac12$．因此必要地 $h_m\left(1\right)=5-m\leq M$，即 $m\geq 8-5\ln2$．
+
+由 $\ln2<1$ 知 $8-5\ln2>3$．当 $m\geq 8-5\ln2$ 时，$h_m\left(1\right)-h_m\left(2\right)=m-3>0$，而 $h_m$ 的最大值必在区间端点取得，所以最大值为 $h_m\left(1\right)\leq M$．因此 $m$ 的取值范围为 $\left[8-5\ln2,+\infty\right)$．
+
+\item 题设条件要求 $h_m$ 在 $\left[1,2\right]$ 上的值域包含于 $\left(-\infty,M\right)$．由 $t=1$ 得必要条件 $5-m<M$，即 $m>8-5\ln2$．当此条件成立时，仍有 $\displaystyle\max_{t\in\left[1,2\right]}h_m\left(t\right)=h_m\left(1\right)<M$，而 $g$ 取遍 $\left(-\infty,M\right)$，故每个 $t$ 所需的 $x$ 均存在．
+
+所以 $m$ 的取值范围为 $\left(8-5\ln2,+\infty\right)$．在临界参数处，$t=1$ 给出 $h_m\left(1\right)=M$，只能由 $x=\dfrac12$ 取得，因此临界参数只满足第（2）问的要求．
+
+\end{parts}
+\end{solution}
+
+\answertable

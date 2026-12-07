@@ -1,0 +1,424 @@
+% !FRR editorial-standard: 2026-07
+% ExerciseVIII 第九套（第八课 导数与方程之后，4月24日交，限时75分钟）：期中考试前一周（期中范围：圆锥曲线、导数、计数）．
+% 专题：第4题（导数的定义与瞬时变化率）、第13题（零点存在定理）、第19题（导数：零点个数与参数的临界值）；间隔复习：第9题（计数）．
+% 题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{09}
+
+\section{填空题}
+\sectionnote{本大题共有11题，满分49分，第1—6题每题4分，第7—11题每题5分．}
+
+% 题源ID：EVIII-S09-T01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/15-2023宝山二模.pdf（第1页，答案第5页）；题号：T1；范围：仅统一符号与排版．教学功能：区间的交集，逐一检查有限端点是否属于两个集合．
+\begin{exercise}[2023宝山二模·T1]
+已知集合 $A=\left(1,3\right)$，$B=\left[2,+\infty\right)$，则 $A\cap B=$\blank[4em]{$\left[2,3\right)$}．
+\end{exercise}
+\begin{solution}
+$A\cap B=\left\{x\mid 1<x<3\text{ 且 }x\geq2\right\}=\left\{x\mid 2\leq x<3\right\}=\left[2,3\right)$．端点 $2$ 属于 $A$ 与 $B$，端点 $3$ 不属于 $A$．
+\end{solution}
+
+% 题源ID：EVIII-S09-T02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/03-2025奉贤一模.pdf（第1页，答案第5页）；题号：T3；范围：仅统一符号与排版．教学功能：判别式小于零的一元二次不等式，由配方确定解集为全体实数．
+\begin{exercise}[2025奉贤一模·T3]
+已知 $x\in\R$，则不等式 $x^2-x+2>0$ 的解集为\blank[3em]{$\R$}．
+\end{exercise}
+\begin{solution}
+$x^2-x+2=\left(x-\dfrac12\right)^2+\dfrac74\geq\dfrac74>0$ 对一切实数 $x$ 成立，所以解集为 $\R$．也可由判别式 $\Delta=1-8<0$ 且二次项系数为正得到．
+\end{solution}
+
+% 题源ID：EVIII-S09-T03；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/09-2024宝山二模.pdf（第1页，答案第5页）；题号：T2；范围：仅统一符号与排版．教学功能：两角差的正切公式．
+\begin{exercise}[2024宝山二模·T2]
+已知 $\tan\alpha=3$，则 $\tan\left(\alpha-\dfrac{\pi}4\right)=$\blank[3em]{$\dfrac12$}．
+\end{exercise}
+\begin{solution}
+$\tan\left(\alpha-\dfrac{\pi}4\right)=\dfrac{\tan\alpha-1}{1+\tan\alpha}=\dfrac{3-1}{1+3}=\dfrac12$．
+\end{solution}
+
+% 题源ID：EVIII-S09-T04；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/160-2024长宁一模.pdf（第1页，答案第5页）；题号：T6（本卷作第4题）；范围：仅统一符号与排版．教学功能：校考补充题型（导数的定义）；瞬时速度是平均速度的极限，即位移函数的导数．
+\begin{exercise}[2024长宁一模·T6]
+物体位移 $s$ 和时间 $t$ 满足函数关系 $s=100t-5t^2$（$0<t<20$），则当 $t=2$ 时，物体的瞬时速度为\blank[3em]{$80$}．
+\end{exercise}
+\begin{approach}
+瞬时速度是平均速度当时间增量趋于零时的极限，即位移函数在该时刻的导数（秋季第十八课\enspace 平均变化率与瞬时变化率）．
+\end{approach}
+\begin{solution}
+在时间段 $\left[2,2+\Delta t\right]$ 内，物体的平均速度为
+$$
+\dfrac{s\left(2+\Delta t\right)-s\left(2\right)}{\Delta t}=\dfrac{100\Delta t-5\left(4\Delta t+\Delta t^2\right)}{\Delta t}=80-5\Delta t .
+$$
+当 $\Delta t\to0$ 时，平均速度趋于 $80$，所以 $t=2$ 时的瞬时速度为 $80$．用导数计算：$s'\left(t\right)=100-10t$，$s'\left(2\right)=80$．
+\end{solution}
+
+% 题源ID：EVIII-S09-T05；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/04-2025长宁一模.pdf（第1页，答案第5页）；题号：T7（本卷作第5题）；范围：原图按原卷重绘（取 y=|x|^{-2/3}，标出两轴上的刻度 1）；“如图所示”改为“如图”；其余不变．教学功能：由图像的对称性与单调性确定幂函数的指数．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；读图判断奇偶性与单调性是解题任务．
+\begin{exercise}[2025长宁一模·T7][0pt][{%
+\begin{tikzpicture}[x=3mm,y=3mm,font=\footnotesize,line cap=round]
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (-5,0)--(5.4,0) node[right,inner sep=1pt] {$x$};
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (0,-.6)--(0,5.6) node[left,inner sep=1pt] {$y$};
+  \draw[mmsInk,line width=.6pt,smooth,samples=60,domain=0.085:4.9] plot (\x,{pow(\x,-2/3)});
+  \draw[mmsInk,line width=.6pt,smooth,samples=60,domain=0.085:4.9] plot ({-\x},{pow(\x,-2/3)});
+  \draw[mmsMuted,line width=.4pt] (1,0)--(1,.25) (0,1)--(.25,1);
+  \node[below,inner sep=1.5pt] at (1,0) {$1$};
+  \node[left,inner sep=1.5pt] at (0,1) {$1$};
+\end{tikzpicture}}]
+  已知 $a\in\left\{-1,-\dfrac23,-\dfrac13,\dfrac13,\dfrac23,1,2,3\right\}$，函数 $y=x^a$ 的大致图像如图，则 $a=$\blank[3em]{$-\dfrac23$}．
+\end{exercise}
+\begin{solution}
+图像关于 $y$ 轴对称，函数为偶函数；在 $\left(0,+\infty\right)$ 上严格减，且 $x\to0^+$ 时 $y\to+\infty$，所以 $a<0$．负指数中，$y=x^{-1}$ 与 $y=x^{-\frac13}$ 都是奇函数，$y=x^{-\frac23}=\dfrac1{\sqrt[3]{x^2}}$ 是偶函数，所以 $a=-\dfrac23$．
+\end{solution}
+
+% 题源ID：EVIII-S09-T06；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/144-2023青浦一模.pdf（第1页，答案第5页）；题号：T7（本卷作第6题）；范围：仅统一符号与排版．教学功能：由通项公式确定常数项所在的项，再由系数反求参数．
+\begin{exercise}[2023青浦一模·T7]
+若 $\left(x+\dfrac{\sqrt a}{x^2}\right)^6$ 的展开式的常数项是 $45$，则常数 $a$ 的值为\blank[3em]{$3$}．
+\end{exercise}
+\begin{solution}
+通项 $T_{k+1}=\mathrm C_6^kx^{6-k}\left(\dfrac{\sqrt a}{x^2}\right)^k=\mathrm C_6^k\left(\sqrt a\right)^kx^{6-3k}$（$k=0,1,\cdots,6$）．由 $6-3k=0$，得 $k=2$，常数项为 $\mathrm C_6^2a=15a=45$，所以 $a=3$．
+\end{solution}
+
+% 题源ID：EVIII-S09-T07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/03-2024长宁二模.pdf（第1页，答案第5页）；题号：T9（本卷作第7题）；范围：仅统一符号与排版．教学功能：以底面半径为自变量建立表面积函数，用导数求最小值（期中范围：导数）．
+\begin{exercise}[2024长宁二模·T9]
+用铁皮制作一个有底无盖的圆柱形容器，若该容器的容积为 $\pi$ 立方米，则至少需要\blank[3em]{$3\pi$}平方米铁皮．
+\end{exercise}
+\begin{approach}
+选定底面半径为自变量，消去高后得到一元函数，由导数的符号确定最小值（秋季第十七课\enspace 极值与最值）．
+\end{approach}
+\begin{solution}
+设底面半径为 $r$ 米，高为 $h$ 米，由 $\pi r^2h=\pi$，得 $h=\dfrac1{r^2}$．所需铁皮面积
+$$
+S\left(r\right)=\pi r^2+2\pi rh=\pi r^2+\dfrac{2\pi}r\quad\left(r>0\right) .
+$$
+$S'\left(r\right)=2\pi r-\dfrac{2\pi}{r^2}=\dfrac{2\pi\left(r^3-1\right)}{r^2}$，当 $0<r<1$ 时 $S'\left(r\right)<0$，当 $r>1$ 时 $S'\left(r\right)>0$，所以 $S\left(r\right)$ 的最小值为 $S\left(1\right)=3\pi$．
+\end{solution}
+
+% 题源ID：EVIII-S09-T08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/05-2023奉贤二模.pdf（第1页，答案第6页）；题号：T9（本卷作第8题）；范围：仅统一符号与排版．教学功能：渐近线的方程与圆的切线条件，检验两条渐近线中哪一条能与圆相切（期中范围：圆锥曲线）．
+\begin{exercise}[2023奉贤二模·T9]
+设圆 $x^2+y^2-2x-4y+4=0$ 与双曲线 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ 的渐近线相切，则该双曲线的渐近线方程为\blank[5em]{$y=\pm\dfrac34x$}．
+\end{exercise}
+\begin{approach}
+渐近线是过原点的两条直线，与圆相切化为圆心到直线的距离等于半径；两条渐近线分别检验，只有经过第一、三象限的一条可能与圆相切（秋季第八课\enspace 双曲线的渐近线）．
+\end{approach}
+\begin{solution}
+圆的方程为 $\left(x-1\right)^2+\left(y-2\right)^2=1$，圆心 $\left(1,2\right)$，半径 $1$．双曲线的渐近线为 $bx\pm ay=0$（$a>0$，$b>0$）．
+
+圆心到 $bx+ay=0$ 的距离为 $\dfrac{b+2a}{\sqrt{a^2+b^2}}$，由 $\left(b+2a\right)^2>a^2+b^2$，该距离大于 $1$，这条渐近线与圆相离．圆心到 $bx-ay=0$ 的距离为 $\dfrac{\left\lvert b-2a\right\rvert}{\sqrt{a^2+b^2}}=1$，即 $\left(b-2a\right)^2=a^2+b^2$，化简得 $3a^2=4ab$，$\dfrac ba=\dfrac34$．所以渐近线方程为 $y=\pm\dfrac34x$．
+\end{solution}
+
+% 题源ID：EVIII-S09-T09；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2022一模/126-2022徐汇一模.pdf（第1页，答案第5页）；题号：T10（本卷作第9题）；范围：按上海卷填空题的写法删去“进博会”背景句（原卷首句含笔误“乘承”）；“前五天”改为“连续五天”；“如果……，2 名女教师也是如此，那么……”改为“若……，且……，则……”；计数条件与答案不变．教学功能：间隔复习寒假第一课（期中范围：计数）；两组“不相邻”条件，用间接法与容斥原理计数．
+\begin{exercise}[2022徐汇一模·T10]
+某高校派出 $2$ 名女教师、$2$ 名男教师和 $1$ 名学生参加连续五天的志愿者服务工作，每天安排 $1$ 人，每人工作 $1$ 天．若 $2$ 名男教师不安排在相邻两天，且 $2$ 名女教师也不安排在相邻两天，则符合条件的不同安排方案共有\blank[3em]{$48$}种．
+\end{exercise}
+\begin{approach}
+“不相邻”的反面是“相邻”，相邻元素捆绑计数，两组条件用容斥原理合并（寒假第一课\enspace 相邻与不相邻）．
+\end{approach}
+\begin{solution}
+$5$ 人在 $5$ 天中的安排共有 $\mathrm A_5^5=120$ 种．$2$ 名男教师安排在相邻两天的有 $\mathrm A_2^2\mathrm A_4^4=48$ 种；同样，$2$ 名女教师相邻的也有 $48$ 种；两组都相邻的有 $\mathrm A_2^2\mathrm A_2^2\mathrm A_3^3=24$ 种．由容斥原理，符合条件的安排有 $120-48-48+24=48$ 种．
+\end{solution}
+
+% 题源ID：EVIII-S09-T10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/11-2023长宁二模.pdf（第1页，答案第5页）；题号：T11（本卷作第10题）；范围：仅统一符号与排版．教学功能：把向量看作点，数量积为零表示点在以 AB 为直径的球面上，最值化为点到球心的距离．
+\begin{exercise}[2023长宁二模·T11]
+已知空间向量 $\overrightarrow a$、$\overrightarrow b$、$\overrightarrow c$、$\overrightarrow d$ 满足：$\left\lvert\overrightarrow a-\overrightarrow b\right\rvert=1$，$\left\lvert\overrightarrow b-\overrightarrow c\right\rvert=2$，$\left(\overrightarrow a-\overrightarrow b\right)\parallel\left(\overrightarrow b-\overrightarrow c\right)$，$\left(\overrightarrow a-\overrightarrow d\right)\cdot\left(\overrightarrow b-\overrightarrow d\right)=0$，则 $\left\lvert\overrightarrow c-\overrightarrow d\right\rvert$ 的最大值为\blank[3em]{$3$}．
+\end{exercise}
+\begin{approach}
+将向量的终点看作空间的点，$\left(\overrightarrow a-\overrightarrow d\right)\cdot\left(\overrightarrow b-\overrightarrow d\right)=0$ 化为点 $D$ 的轨迹（球面），向量的模的最值化为点到球心的距离加减半径（寒假 MMS2 第五课\enspace 向量与复数的几何意义：模、投影与轨迹）．
+\end{approach}
+\begin{solution}
+取定点 $O$，作 $\overrightarrow{OA}=\overrightarrow a$，$\overrightarrow{OB}=\overrightarrow b$，$\overrightarrow{OC}=\overrightarrow c$，$\overrightarrow{OD}=\overrightarrow d$，则 $\left\lvert AB\right\rvert=1$，$\left\lvert BC\right\rvert=2$，$\overrightarrow{BA}\parallel\overrightarrow{CB}$，所以 $A$、$B$、$C$ 共线．$\overrightarrow{DA}\cdot\overrightarrow{DB}=0$ 表示点 $D$ 在以 $AB$ 为直径的球面上，球心为 $AB$ 的中点 $M$，半径为 $\dfrac12$．
+
+$\left\lvert\overrightarrow c-\overrightarrow d\right\rvert=\left\lvert CD\right\rvert\leq\left\lvert CM\right\rvert+\dfrac12$．点 $C$ 在直线 $AB$ 上且 $\left\lvert BC\right\rvert=2$：当 $C$ 与 $A$ 在 $B$ 的同侧时 $\left\lvert CM\right\rvert=\dfrac32$，当 $C$ 与 $A$ 在 $B$ 的两侧时 $\left\lvert CM\right\rvert=\dfrac52$．所以 $\left\lvert CD\right\rvert\leq\dfrac52+\dfrac12=3$，当 $C$、$B$、$A$ 依次排列且 $D$ 与 $A$ 重合时取等号．所求最大值为 $3$．
+\end{solution}
+
+% 题源ID：EVIII-S09-T11；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/03-2025奉贤一模.pdf（第1页，答案第5页）；题号：T10（本卷作第11题）；范围：原图按原卷重绘（取 θ=55°，外接圆半径 2）；其余不变．教学功能：以外接圆圆心分割图形，用圆心角与圆周角的关系及扇形、三角形的面积公式求面积．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，标出等腰三角形、弓形与外接圆圆心 O．
+\begin{exercise}[2025奉贤一模·T10][0pt][{%
+\begin{tikzpicture}[x=4.9mm,y=4.9mm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (O) at (0,0); \coordinate (A) at (90:2);
+  \coordinate (B) at (215:2); \coordinate (C) at (325:2);
+  \draw[mmsInk,line width=.6pt] (B)--(A)--(C)--cycle;
+  \draw[mmsInk,line width=.6pt] (B) arc[start angle=215,end angle=325,radius=2];
+  \fill[mmsInk] (O) circle[radius=.25mm]; \node[right,inner sep=1.5pt] at (O) {$O$};
+  \foreach \p/\q in {A/above,B/left,C/right}{\node[\q,inner sep=1.5pt] at (\p) {$\p$};}
+\end{tikzpicture}}]
+  申辉中学高一（8）班设计了一个“水滴状”班徽的平面图（如图），徽章由等腰三角形 $ABC$ 及以弦 $BC$ 和劣弧 $BC$ 所围成的弓形所组成，其中 $AB=AC$，劣弧 $BC$ 所在的圆为三角形的外接圆，圆心为 $O$．已知 $\angle BAC=\theta$，$\theta\in\left(0,\dfrac{\pi}2\right)$，外接圆的半径是 $2$，则该图形的面积为\blank[6em]{$4\theta+4\sin\theta$}（用含 $\theta$ 的表达式表示）．
+\end{exercise}
+\begin{solution}
+$\theta$ 为锐角，又 $AB=AC$，$\triangle ABC$ 是锐角三角形，圆心 $O$ 在三角形内．由圆心角与圆周角的关系，$\angle BOC=2\theta$；$\angle ACB=\angle ABC=\dfrac{\pi-\theta}2$，所以 $\angle AOB=\angle AOC=\pi-\theta$．图形由 $\triangle OAB$、$\triangle OAC$ 与扇形 $OBC$（圆心角 $2\theta$）拼成，面积为
+$$
+2\times\dfrac12\times2\times2\sin\left(\pi-\theta\right)+\dfrac12\times2^2\times2\theta=4\sin\theta+4\theta .
+$$
+\end{solution}
+
+\section{选择题}
+\sectionnote{本大题共有3题，满分13分，第13、14题每题4分，第15题5分．}
+\setexercisenumber{13}
+
+% 题源ID：EVIII-S09-T13；类别：原创；精确路径：—；题号：—；范围：本套原创题；四个命题分别检验零点存在定理的连续性条件、端点异号条件、在两个相邻区间上的应用与逆命题．教学功能：专题（零点存在定理）；判断型选择题，错误选项各用一个反例否定．
+\begin{exercise}
+已知函数 $y=f\left(x\right)$ 的定义域为 $\R$，则下列命题中为真命题的是\choice{$\mathrm C$}
+\begin{choices}(1)
+  \task 若 $f\left(0\right)f\left(2\right)<0$，则 $f\left(x\right)$ 在 $\left(0,2\right)$ 上存在零点
+  \task 若 $y=f\left(x\right)$ 的图像是连续曲线，且 $f\left(0\right)f\left(2\right)>0$，则 $f\left(x\right)$ 在 $\left(0,2\right)$ 上没有零点
+  \task 若 $y=f\left(x\right)$ 的图像是连续曲线，$f\left(0\right)f\left(1\right)<0$，$f\left(1\right)f\left(2\right)<0$，则 $f\left(x\right)$ 在 $\left(0,2\right)$ 上至少有两个零点
+  \task 若 $f\left(x\right)$ 在 $\left(0,2\right)$ 上恰有一个零点，则 $f\left(0\right)f\left(2\right)<0$
+\end{choices}
+\end{exercise}
+\begin{approach}
+零点存在定理的两个条件（图像连续、端点函数值异号）缺一不可，定理的逆命题不成立；判断时对假命题各构造一个反例（寒假 MMS2 第十课\enspace 判断题的反例构造）．
+\end{approach}
+\begin{solution}
+选项 A：取 $f\left(x\right)=\dfrac1{x-1}$（$x\neq1$），$f\left(1\right)=1$，则 $f\left(0\right)f\left(2\right)=-1<0$，但 $f\left(x\right)$ 没有零点，函数图像在 $x=1$ 处不连续．选项 A 为假命题．
+
+选项 B：取 $f\left(x\right)=\left(x-1\right)^2$，则 $f\left(0\right)f\left(2\right)=1>0$，但 $f\left(1\right)=0$．选项 B 为假命题．
+
+选项 C：$y=f\left(x\right)$ 在 $\left[0,1\right]$ 与 $\left[1,2\right]$ 上的图像都是连续曲线，由零点存在定理，$f\left(x\right)$ 在 $\left(0,1\right)$ 与 $\left(1,2\right)$ 上各至少有一个零点；又 $f\left(1\right)\neq0$，这两个零点不同，所以在 $\left(0,2\right)$ 上至少有两个零点．选项 C 为真命题．
+
+选项 D：$f\left(x\right)=\left(x-1\right)^2$ 在 $\left(0,2\right)$ 上恰有一个零点 $x=1$，但 $f\left(0\right)f\left(2\right)=1>0$．选项 D 为假命题．选 $\mathrm C$．
+\end{solution}
+
+% 题源ID：EVIII-S09-T14；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/146-2023长宁一模.pdf（第2页，答案第5页，原答案 D）；题号：T15（本卷作第14题）；范围：原设问“则 1−P(A∩B) 是下列哪个事件的概率”中，选项 B、D 的事件概率都等于 3/4，答案不唯一，设问改为“则事件 A∩B 的对立事件是”，并删去不再使用的记号 P(A)、P(B)；选项与答案不变．教学功能：事件的交与对立事件的含义．
+\begin{exercise}[2023长宁一模·T15]
+掷两颗骰子，观察掷得的点数．设事件 $A$ 为：至少一个点数是奇数；事件 $B$ 为：点数之和是偶数，则事件 $A\cap B$ 的对立事件是\choice{$\mathrm D$}
+\begin{choices}(2)
+  \task 两个点数都是偶数
+  \task 至多有一个点数是偶数
+  \task 两个点数都是奇数
+  \task 至多有一个点数是奇数
+\end{choices}
+\end{exercise}
+\begin{approach}
+先用样本点的特征描述交事件，再取对立事件（寒假第二课\enspace 古典概型与事件的关系）．
+\end{approach}
+\begin{solution}
+点数之和为偶数，当且仅当两个点数同为奇数或同为偶数；再要求至少一个点数是奇数，所以 $A\cap B$ 为“两个点数都是奇数”．它的对立事件为“至少一个点数是偶数”，即“至多有一个点数是奇数”．选 $\mathrm D$．选项 B“至多有一个点数是偶数”即“至少一个点数是奇数”，与事件 $A$ 相同；它的概率也等于 $1-P\left(A\cap B\right)=\dfrac34$，但它不是 $A\cap B$ 的对立事件．
+\end{solution}
+
+% 题源ID：EVIII-S09-T15；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/11-2023长宁二模.pdf（第2页，答案第5页）；题号：T16（本卷作第15题）；范围：仅统一符号与排版．教学功能：等差数列的性质 S_{2n−1}=(2n−1)a_n 与等差中项，把三个判别式联系起来；错误选项构造反例．
+\begin{exercise}[2023长宁二模·T16]
+设各项均为实数的等差数列 $\left\{a_n\right\}$ 和 $\left\{b_n\right\}$ 的前 $n$ 项和分别为 $S_n$ 和 $T_n$，对于方程① $2023x^2-S_{2023}x+T_{2023}=0$，② $x^2-a_1x+b_1=0$，③ $x^2+a_{2023}x+b_{2023}=0$．下列判断正确的是\choice{$\mathrm B$}
+\begin{choices}(2)
+  \task 若①有实根，②有实根，则③有实根
+  \task 若①有实根，②无实根，则③有实根
+  \task 若①无实根，②有实根，则③无实根
+  \task 若①无实根，②无实根，则③无实根
+\end{choices}
+\end{exercise}
+\begin{approach}
+判断“一定成立”的结论需要证明，不一定成立的结论各用一组具体数列否定（寒假 MMS2 第十课\enspace 判断题的反例构造）．
+\end{approach}
+\begin{solution}
+$S_{2023}=2023a_{1012}$，$T_{2023}=2023b_{1012}$，方程①即 $x^2-a_{1012}x+b_{1012}=0$．记①②③的判别式为 $\Delta_1=a_{1012}^2-4b_{1012}$，$\Delta_2=a_1^2-4b_1$，$\Delta_3=a_{2023}^2-4b_{2023}$．由 $a_{1012}=\dfrac{a_1+a_{2023}}2$，$b_{1012}=\dfrac{b_1+b_{2023}}2$，得
+$$
+\Delta_2+\Delta_3-2\Delta_1=a_1^2+a_{2023}^2-\dfrac{\left(a_1+a_{2023}\right)^2}2=\dfrac{\left(a_1-a_{2023}\right)^2}2\geq0 ,
+$$
+即 $\Delta_3\geq2\Delta_1-\Delta_2$．若 $\Delta_1\geq0$，$\Delta_2<0$，则 $\Delta_3>0$，③有实根，选项 B 正确．
+
+其余选项的反例：取 $a_n=0$，$b_n=\dfrac{2n-2024}{1011}$，则 $\Delta_1=0$，$\Delta_2=8$，$\Delta_3=-8$，选项 A 错误；取 $a_n=\dfrac{4\left(1012-n\right)}{1011}$，$b_n=1$，则 $\Delta_1=-4$，$\Delta_2=\Delta_3=12$，选项 C 错误；取 $a_n=0$，$b_n=\dfrac{2023-n}{2022}$，则 $\Delta_1=-2$，$\Delta_2=-4$，$\Delta_3=0$，选项 D 错误．选 $\mathrm B$．
+\end{solution}
+
+\section{解答题}
+\sectionnote{本大题共有4题，满分60分，第17—19题每题14分，第20题18分；解答下列各题必须写出必要的步骤．}
+\setexercisenumber{17}
+
+% 题源ID：EVIII-S09-T17；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023二模/14-2023青浦二模.pdf（文件名编码为 14-2023ÇàĈÖĥŝÄ£.pdf，封面为青浦区2023届二模；第3页，答案第6—7页）；题号：T19（本卷作第17题）；范围：分值由2、6、6分改为4、4、6分；频率分布直方图按原卷重绘；“频率分布直方图如下，若……”改为“频率分布直方图（如图）．已知……”；按上海卷第17题须有一问判断的要求，第（2）问由条件概率（已知有男生，求恰为一男一女的概率）改为判断“选出的 2 人中有男生”与“选出的 2 人中有女生”是否独立，数据不变；其余不变．教学功能：由直方图求参数，用 P(AB)=P(A)P(B) 判断两事件是否独立，分层抽样后的超几何分布与期望．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；频率分布直方图给出本题的全部数据，读图是解题任务．
+\begin{exercise}[2023青浦二模·T19][0pt][{%
+\begin{tikzpicture}[x=6.6mm,y=60mm,font=\scriptsize,line cap=round]
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (0,0)--(0,.7) node[right,inner sep=1.5pt] {$\dfrac{\text{频率}}{\text{组距}}$};
+  \draw[mmsMuted,line width=.4pt] (0,0)--(.25,0);
+  \draw[mmsMuted,line width=.4pt] (.25,0) .. controls (.35,.02) and (.45,-.02) .. (.55,0);
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (.55,0)--(7.6,0);
+  \node[anchor=north east,inner sep=1pt] at (7.7,-.035) {每天学习时间 $(\mathrm h)$};
+  \foreach \y/\t in {.14/0.14,.22/0.22,.26/a,.38/b,.42/0.42,.58/0.58}{
+    \node[left,inner sep=1.2pt] at (0,\y) {$\t$};}
+  \draw[mmsRule,line width=.35pt,dash pattern=on .8mm off .6mm] (0,.14)--(1,.14) (0,.22)--(6,.22) (0,.26)--(2,.26) (0,.38)--(5,.38) (0,.42)--(3,.42) (0,.58)--(4,.58);
+  \foreach \a/\h in {1/.14,2/.26,3/.42,4/.58,5/.38,6/.22}{
+    \draw[mmsInk,line width=.5pt] (\a,0) rectangle (\a+1,\h);}
+  \foreach \v [count=\i from 1] in {6.0,6.5,7.0,7.5,8.0,8.5,9.0}{
+    \node[below,inner sep=1.2pt] at (\i,0) {$\v$};}
+  \node[below left,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}]
+\partmarks{4,4,6}
+在全民抗击新冠疫情期间，某校开展了“停课不停学”活动，一个星期后，某校随机抽取了 $100$ 名居家学习的高二学生进行问卷调查，得到学生每天学习时间（单位：$\mathrm h$）的频率分布直方图（如图）．已知被抽取的这 $100$ 名学生中，每天学习时间不低于 $8$ 小时的有 $30$ 人．
+
+\begin{parts}
+\item 求频率分布直方图中实数 $a$、$b$ 的值；\answerspace{8}
+\item 每天学习时间在 $\left[6.0,6.5\right)$ 的 $7$ 名学生中有 $4$ 名男生、$3$ 名女生，从中随机抽取 $2$ 人．记 $A$ 为“抽取的 $2$ 人中有男生”，$B$ 为“抽取的 $2$ 人中有女生”，判断事件 $A$ 与 $B$ 是否独立，并说明理由；\answerspace{8}
+\item 依据所抽取的样本，从每天学习时间在 $\left[6.0,6.5\right)$ 和 $\left[7.0,7.5\right)$ 的学生中按比例分层抽样抽取 $8$ 人，再从这 $8$ 人中选 $3$ 人进行电话访谈，求抽取的 $3$ 人中每天学习时间在 $\left[6.0,6.5\right)$ 的人数 $X$ 的分布和数学期望．\answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（2）问由定义判断独立性：分别算出 $P\left(A\right)$、$P\left(B\right)$ 与 $P\left(AB\right)$，比较 $P\left(AB\right)$ 与 $P\left(A\right)P\left(B\right)$（寒假第二课\enspace 古典概型与事件的关系）；第（3）问从 $2$ 人与 $6$ 人中不放回地选 $3$ 人，$X$ 服从超几何分布，也可由 $E\left[X\right]=3\times\dfrac28$ 检验（寒假第二课\enspace 二项分布、超几何分布与正态分布）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 每天学习时间不低于 $8$ 小时的频率为 $\dfrac{30}{100}=0.3$，即 $\left(b+0.22\right)\times0.5=0.3$，得 $b=0.38$．\score{2}
+
+  各组频率之和为 $1$：$\left(0.14+a+0.42+0.58+0.38+0.22\right)\times0.5=1$，得 $a=0.26$．\score{2}
+  \item 从 $7$ 人中抽取 $2$ 人共有 $\mathrm C_7^2=21$ 种等可能的结果．$P\left(A\right)=1-\dfrac{\mathrm C_3^2}{21}=\dfrac67$，$P\left(B\right)=1-\dfrac{\mathrm C_4^2}{21}=\dfrac57$．\score{2}
+
+  $AB$ 为“抽取的 $2$ 人恰好为一男一女”，$P\left(AB\right)=\dfrac{\mathrm C_4^1\mathrm C_3^1}{21}=\dfrac47$．\score{1}
+
+  $P\left(A\right)P\left(B\right)=\dfrac{30}{49}\neq\dfrac{28}{49}=P\left(AB\right)$，所以事件 $A$ 与 $B$ 不独立．\score{1}
+  \item 每天学习时间在 $\left[6.0,6.5\right)$ 的有 $100\times0.14\times0.5=7$ 人，在 $\left[7.0,7.5\right)$ 的有 $100\times0.42\times0.5=21$ 人，按比例抽取的 $8$ 人中分别有 $2$ 人与 $6$ 人．\score{2}
+
+  $X$ 的可能值为 $0$，$1$，$2$，$P\left(X=0\right)=\dfrac{\mathrm C_6^3}{\mathrm C_8^3}=\dfrac5{14}$，$P\left(X=1\right)=\dfrac{\mathrm C_2^1\mathrm C_6^2}{\mathrm C_8^3}=\dfrac{15}{28}$，$P\left(X=2\right)=\dfrac{\mathrm C_2^2\mathrm C_6^1}{\mathrm C_8^3}=\dfrac3{28}$．\score{3}
+
+  $E\left[X\right]=0\times\dfrac5{14}+1\times\dfrac{15}{28}+2\times\dfrac3{28}=\dfrac34$．\score{1}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S09-T18；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/05-2024虹口二模.pdf（第3页，答案第5页）；题号：T18；范围：按上海卷的设问，第（2）问由“求……所成角的正弦值”改为“求……所成角的大小”（答案用反三角函数表示）；原图按原卷重绘（点 P 画在第（2）问确定的位置 AP=2/3 处）；其余不变．教学功能：中位线证线面平行；建系后由 PD⊥平面 B₁CD 确定点 P，求线面角．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；原卷配图，示意三棱柱、截面 B₁CD 与棱 AA₁ 上的点 P．
+\begin{exercise}[2024虹口二模·T18][0pt][{%
+\begin{tikzpicture}[x=1.2cm,y=1.2cm,font=\footnotesize,line cap=round,line join=round]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.65,0); \coordinate (C) at (1.05,.8);
+  \coordinate (A1) at (0,2.68); \coordinate (B1) at (2.65,2.68); \coordinate (C1) at (1.05,3.48);
+  \coordinate (D) at (1.325,0); \coordinate (P) at (0,.596);
+  \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (C)--(C1) (A)--(C1) (A)--(C)--(B) (C)--(D) (C)--(P) (C)--(B1);
+  \draw[mmsInk,line width=.6pt] (A)--(B)--(B1)--(A1)--cycle (A1)--(C1)--(B1) (B1)--(D) (P)--(D);
+  \foreach \p/\q in {A/below left,B/below right,C/right,D/below,P/left,A1/left,B1/right,C1/above}{
+    \fill[mmsInk] (\p) circle[radius=.22mm];}
+  \node[below left,inner sep=1pt] at (A) {$A$}; \node[below right,inner sep=1pt] at (B) {$B$};
+  \node[above left,inner sep=1pt] at (C) {$C$}; \node[below,inner sep=2pt] at (D) {$D$};
+  \node[left,inner sep=1.5pt] at (P) {$P$}; \node[left,inner sep=1.5pt] at (A1) {$A_1$};
+  \node[right,inner sep=1.5pt] at (B1) {$B_1$}; \node[above,inner sep=1.5pt] at (C1) {$C_1$};
+\end{tikzpicture}}]
+\partmarks{6,8}
+如图，在三棱柱 $ABC-A_1B_1C_1$ 中，$CA\perp CB$，$D$ 为 $AB$ 的中点，$CA=CB=2$，$CC_1=3$．
+
+\begin{parts}
+\item 求证：$AC_1\parallel$ 平面 $B_1CD$；\answerspace{12}
+\item 若 $CC_1\perp$ 平面 $ABC$，点 $P$ 在棱 $AA_1$ 上，且 $PD\perp$ 平面 $B_1CD$，求直线 $CP$ 与平面 $B_1CD$ 所成角的大小．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（1）问取 $BC_1$ 与 $B_1C$ 的交点，由三角形中位线得线线平行，再得线面平行（秋季第十课\enspace 线面平行的判定与性质）；第（2）问由“$PD$ 与法向量平行”确定点 $P$ 的位置，再用法向量求线面角（秋季第十一课\enspace 由角与距离反求位置；异面直线所成的角与线面角）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 连接 $BC_1$，交 $B_1C$ 于点 $E$，连接 $DE$（如下图）．\score{2}
+
+  四边形 $BCC_1B_1$ 是平行四边形，$E$ 为 $BC_1$ 的中点；又 $D$ 为 $AB$ 的中点，所以 $DE$ 是 $\triangle ABC_1$ 的中位线，$DE\parallel AC_1$．\score{2}
+
+  因为 $DE\subset$ 平面 $B_1CD$，$AC_1\not\subset$ 平面 $B_1CD$，所以 $AC_1\parallel$ 平面 $B_1CD$．\score{2}
+  \item $CC_1\perp$ 平面 $ABC$，$CA\perp CB$．以 $C$ 为原点，$CA$、$CB$、$CC_1$ 所在直线分别为 $x$ 轴、$y$ 轴、$z$ 轴建立空间直角坐标系，则 $A\left(2,0,0\right)$，$B\left(0,2,0\right)$，$D\left(1,1,0\right)$，$B_1\left(0,2,3\right)$，设 $P\left(2,0,t\right)$（$0\leq t\leq3$）．\score{2}
+
+  $\overrightarrow{CD}=\left(1,1,0\right)$，$\overrightarrow{CB_1}=\left(0,2,3\right)$．设平面 $B_1CD$ 的法向量 $\overrightarrow n=\left(x,y,z\right)$，由 $\overrightarrow n\cdot\overrightarrow{CD}=x+y=0$，$\overrightarrow n\cdot\overrightarrow{CB_1}=2y+3z=0$，取 $\overrightarrow n=\left(3,-3,2\right)$．\score{2}
+
+  $\overrightarrow{PD}=\left(-1,1,-t\right)$，由 $PD\perp$ 平面 $B_1CD$，得 $\overrightarrow{PD}\parallel\overrightarrow n$，即 $\dfrac{-1}3=\dfrac1{-3}=\dfrac{-t}2$，$t=\dfrac23$，$P\left(2,0,\dfrac23\right)$．\score{2}
+
+  $\overrightarrow{CP}=\left(2,0,\dfrac23\right)$，设直线 $CP$ 与平面 $B_1CD$ 所成的角为 $\varphi$，则
+$$
+  \sin\varphi=\dfrac{\left\lvert\overrightarrow{CP}\cdot\overrightarrow n\right\rvert}{\left\lvert\overrightarrow{CP}\right\rvert\left\lvert\overrightarrow n\right\rvert}=\dfrac{22/3}{\dfrac{2\sqrt{10}}3\times\sqrt{22}}=\dfrac{\sqrt{55}}{10} ,
+$$
+所以直线 $CP$ 与平面 $B_1CD$ 所成角的大小为 $\arcsin\dfrac{\sqrt{55}}{10}$．\score{2}
+
+  也可用几何法检验：$PD\perp$ 平面 $B_1CD$，$D$ 是 $P$ 在该平面上的射影，$\varphi=\angle PCD$，$\sin\varphi=\dfrac{\left\lvert PD\right\rvert}{\left\lvert CP\right\rvert}=\dfrac{\sqrt{22}/3}{2\sqrt{10}/3}=\dfrac{\sqrt{55}}{10}$．
+\end{parts}
+\centerfigure{%
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.65,0); \coordinate (C) at (1.05,.8);
+    \coordinate (A1) at (0,2.68); \coordinate (B1) at (2.65,2.68); \coordinate (C1) at (1.05,3.48);
+    \coordinate (D) at (1.325,0); \coordinate (P) at (0,.596); \coordinate (E) at ($(B)!.5!(C1)$);
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.6mm]}] (A)--($(C)!1.55!(A)$) node[below left,inner sep=1pt] {$x$};
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.6mm]}] (B)--($(C)!1.4!(B)$) node[below right,inner sep=1pt] {$y$};
+    \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.6mm]}] (C1)--(1.05,4.1) node[above,inner sep=1pt] {$z$};
+    \draw[mmsInk,line width=.45pt,dash pattern=on 1mm off .8mm] (C)--(C1) (A)--(C1) (A)--(C)--(B) (C)--(D) (C)--(P) (C)--(B1);
+    \draw[mmsInk,line width=.6pt] (A)--(B)--(B1)--(A1)--cycle (A1)--(C1)--(B1) (B1)--(D) (P)--(D);
+    \draw[mmsAccent,line width=.6pt,dash pattern=on 1mm off .8mm] (B)--(C1);
+    \draw[mmsAccent,line width=.6pt] (D)--(E);
+    \foreach \p in {A,B,C,D,P,A1,B1,C1,E}{\fill[mmsInk] (\p) circle[radius=.22mm];}
+    \node[above left,inner sep=1pt] at (A) {$A$}; \node[above right,inner sep=1pt] at (B) {$B$};
+    \node[above left,inner sep=1pt] at (C) {$C$}; \node[below,inner sep=2pt] at (D) {$D$};
+    \node[left,inner sep=1.5pt] at (P) {$P$}; \node[left,inner sep=1.5pt] at (A1) {$A_1$};
+    \node[right,inner sep=1.5pt] at (B1) {$B_1$}; \node[above left,inner sep=1.5pt] at (C1) {$C_1$};
+    \node[right,inner sep=2pt] at (E) {$E$};
+  \end{tikzpicture}}{辅助线与空间直角坐标系}
+\end{solution}
+
+% 题源ID：EVIII-S09-T19；类别：原创；精确路径：—；题号：—；范围：本套原创题．f(x)=x ln x−ax+1：（1）a=2 时的切线与不等式 f(x)<1；（2）分离参数，由 g(x)=ln x+1/x 在 [1/e,e] 上的极小值与端点值确定“恰有两个零点”的参数范围．教学功能：专题（第八课 导数与方程）；参数的临界值来自极值与区间端点的函数值，端点是否属于区间决定范围的开闭．
+\begin{exercise}
+\partmarks{6,8}
+已知函数 $f\left(x\right)=x\ln x-ax+1$，其中 $a$ 为实数．
+
+\begin{parts}
+\item 当 $a=2$ 时，求曲线 $y=f\left(x\right)$ 在点 $\left(1,f\left(1\right)\right)$ 处的切线方程，并解不等式 $f\left(x\right)<1$；\answerspace{12}
+\item 若函数 $y=f\left(x\right)$ 在区间 $\left[\dfrac1{\mathrm e},\mathrm e\right]$ 上有两个零点，求实数 $a$ 的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（2）问分离参数，零点个数化为水平直线与函数图像的公共点个数；参数的临界值是 $g\left(x\right)$ 的极小值与区间端点的函数值，端点属于区间，所以右端点 $1+\dfrac1{\mathrm e}$ 可以取到（秋季第十六课\enspace 分离参数；寒假 MMS2 第五课\enspace 函数图像与零点个数、参数范围）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item 当 $a=2$ 时，$f\left(x\right)=x\ln x-2x+1$（$x>0$），$f\left(1\right)=-1$．\score{1}
+
+  $f'\left(x\right)=\ln x+1-2=\ln x-1$，$f'\left(1\right)=-1$，所求切线方程为 $y+1=-\left(x-1\right)$，即 $y=-x$．\score{2}
+
+  $f\left(x\right)<1\Longleftrightarrow x\ln x-2x<0\Longleftrightarrow x\left(\ln x-2\right)<0$．由 $x>0$，它等价于 $\ln x<2$，即 $0<x<\mathrm e^2$．\score{2}
+
+  所以不等式 $f\left(x\right)<1$ 的解集为 $\left(0,\mathrm e^2\right)$．\score{1}
+  \item 当 $x\in\left[\dfrac1{\mathrm e},\mathrm e\right]$ 时，$f\left(x\right)=0\Longleftrightarrow a=\ln x+\dfrac1x$．记 $g\left(x\right)=\ln x+\dfrac1x$，$f\left(x\right)$ 在 $\left[\dfrac1{\mathrm e},\mathrm e\right]$ 上的零点个数等于直线 $y=a$ 与 $y=g\left(x\right)$（$\dfrac1{\mathrm e}\leq x\leq\mathrm e$）的图像的公共点个数．\score{2}
+
+  $g'\left(x\right)=\dfrac1x-\dfrac1{x^2}=\dfrac{x-1}{x^2}$，$g\left(x\right)$ 在 $\left[\dfrac1{\mathrm e},1\right]$ 上严格减，在 $\left[1,\mathrm e\right]$ 上严格增，$g\left(1\right)=1$，$g\left(\dfrac1{\mathrm e}\right)=\mathrm e-1$，$g\left(\mathrm e\right)=1+\dfrac1{\mathrm e}$．\score{3}
+
+  $\left(\mathrm e-1\right)-\left(1+\dfrac1{\mathrm e}\right)=\dfrac{\mathrm e^2-2\mathrm e-1}{\mathrm e}=\dfrac{\left(\mathrm e-1\right)^2-2}{\mathrm e}>0$，所以 $1<1+\dfrac1{\mathrm e}<\mathrm e-1$．\score{1}
+
+  直线 $y=a$ 与 $y=g\left(x\right)$ 的图像在 $\left[\dfrac1{\mathrm e},1\right)$ 与 $\left(1,\mathrm e\right]$ 上各有一个公共点，当且仅当 $1<a\leq1+\dfrac1{\mathrm e}$；$a=1$ 时只有公共点 $\left(1,1\right)$，$1+\dfrac1{\mathrm e}<a\leq\mathrm e-1$ 时只在 $\left[\dfrac1{\mathrm e},1\right)$ 上有一个公共点．所以 $a$ 的取值范围是 $\left(1,1+\dfrac1{\mathrm e}\right]$．\score{2}
+\end{parts}
+\end{solution}
+
+% 题源ID：EVIII-S09-T20；类别：原创；精确路径：—；题号：—；范围：本套原创题．抛物线 x²=4y：（1）焦半径与切线；（2）焦点弦与三角形面积；（3）两切线交点 P(2k,k−2)，PA·PB=4(1−k)(k²−k+2)，由数量积的符号求斜率范围．教学功能：期中范围（圆锥曲线、导数）；（3）由数量积条件求参数范围，并检验三点不共线．
+% !FRR necessary-exercise-figure: 用户要求题目给图（2026-11-11）；示意抛物线、直线 l 与两条切线的交点 P（图中取 l 的斜率为 1/2，且 l 过点 (1,2)）．
+\begin{exercise}[][0pt][{%
+\begin{tikzpicture}[x=4.6mm,y=4.6mm,font=\footnotesize,line cap=round,line join=round]
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (-4.4,0)--(5.4,0) node[right,inner sep=1pt] {$x$};
+  \draw[mmsMuted,line width=.4pt,-{Stealth[length=1.4mm]}] (0,-2.4)--(0,6.2) node[left,inner sep=1pt] {$y$};
+  \draw[mmsInk,line width=.6pt,smooth,samples=60,domain=-4.4:4.8] plot (\x,{\x*\x/4});
+  \draw[mmsInk,line width=.5pt] (-3.4,-.2)--(4.8,3.9) node[right,inner sep=1pt] {$l$};
+  \draw[mmsInk,line width=.5pt] (-2.6,1.4625)--(1,-1.5)--(4.4,4.698);
+  \fill[mmsInk] (-1.6458,.6771) circle[radius=.25mm]; \node[above,inner sep=4pt] at (-1.6458,.6771) {$A$};
+  \foreach \x/\y/\n/\q in {3.6458/3.3229/B/above left,1/-1.5/P/below,0/1/F/right,0/0/O/below right}{
+    \fill[mmsInk] (\x,\y) circle[radius=.25mm]; \node[\q,inner sep=1.5pt] at (\x,\y) {$\n$};}
+\end{tikzpicture}}]
+\partmarks{4,6,8}
+已知抛物线 $\Gamma:x^2=4y$ 的焦点为 $F$，$O$ 为坐标原点．直线 $l$ 与 $\Gamma$ 交于 $A$、$B$ 两点，$\Gamma$ 在点 $A$、$B$ 处的切线交于点 $P$（如图）．
+
+\begin{parts}
+\item 若点 $A$ 的横坐标为 $2$，求 $\left\lvert AF\right\rvert$ 及 $\Gamma$ 在点 $A$ 处的切线方程；\answerspace{8}
+\item 若直线 $l$ 经过点 $F$，且 $\triangle OAB$ 的面积为 $2\sqrt2$，求直线 $l$ 的方程；\answerspace{12}
+\item 若直线 $l$ 经过点 $M\left(1,2\right)$，且 $\angle APB$ 为锐角，求直线 $l$ 的斜率的取值范围．\answerspace{16}
+\end{parts}
+\end{exercise}
+\begin{approach}
+第（2）问用韦达定理表示 $\left\lvert x_1-x_2\right\rvert$，面积以 $OF$ 为底分割计算（秋季第十三课\enspace 面积与范围）；第（3）问由导数写出抛物线的切线，两切线交点的坐标用 $x_1+x_2$、$x_1x_2$ 表示（秋季第十四课\enspace 切线与切点），角为锐角化为数量积为正且三点不共线（秋季第九课\enspace 设而不求与向量条件）．
+\end{approach}
+\begin{solution}
+\begin{parts}
+  \item $F\left(0,1\right)$，准线为 $y=-1$．点 $A$ 的横坐标为 $2$，则 $A\left(2,1\right)$，由抛物线的定义，$\left\lvert AF\right\rvert=1+1=2$．\score{2}
+
+  由 $y=\dfrac{x^2}4$，得 $y'=\dfrac x2$，在点 $A$ 处切线的斜率为 $1$，切线方程为 $y-1=x-2$，即 $y=x-1$．\score{2}
+  \item 直线 $x=0$ 与 $\Gamma$ 只有一个公共点，所以 $l$ 的斜率存在，设 $l:y=kx+1$，$A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$．\score{1}
+
+  代入 $x^2=4y$，得 $x^2-4kx-4=0$，$\Delta=16k^2+16>0$，$x_1+x_2=4k$，$x_1x_2=-4$．\score{2}
+
+  $S_{\triangle OAB}=\dfrac12\left\lvert OF\right\rvert\cdot\left\lvert x_1-x_2\right\rvert=\dfrac12\sqrt{\left(x_1+x_2\right)^2-4x_1x_2}=2\sqrt{k^2+1}$．\score{2}
+
+  由 $2\sqrt{k^2+1}=2\sqrt2$，得 $k=\pm1$，直线 $l$ 的方程为 $y=x+1$ 或 $y=-x+1$．\score{1}
+  \item 直线 $x=1$ 与 $\Gamma$ 只有一个公共点，设 $l:y=k\left(x-1\right)+2$，$A\left(x_1,\dfrac{x_1^2}4\right)$，$B\left(x_2,\dfrac{x_2^2}4\right)$．\score{1}
+
+  代入 $x^2=4y$，得 $x^2-4kx+4k-8=0$，$\Delta=16\left(k^2-k+2\right)>0$ 对一切实数 $k$ 成立，$x_1+x_2=4k$，$x_1x_2=4k-8$．\score{1}
+
+  $\Gamma$ 在点 $A$、$B$ 处的切线分别为 $y=\dfrac{x_1}2x-\dfrac{x_1^2}4$，$y=\dfrac{x_2}2x-\dfrac{x_2^2}4$．\score{1}
+
+  两式相减，得 $x=\dfrac{x_1+x_2}2=2k$，代入得 $y=\dfrac{x_1x_2}4=k-2$，所以 $P\left(2k,k-2\right)$．\score{1}
+
+  记 $s=2-k$，则 $\dfrac{x_1x_2}4=-s$．由 $\left(x_1-2k\right)\left(x_2-2k\right)=x_1x_2-2k\left(x_1+x_2\right)+4k^2=-4\left(k^2-k+2\right)$，$y_1y_2=\dfrac{\left(x_1x_2\right)^2}{16}=s^2$，$y_1+y_2=\dfrac{\left(x_1+x_2\right)^2-2x_1x_2}4=4k^2-2k+4$，得
+$$
+  \overrightarrow{PA}\cdot\overrightarrow{PB}=-4\left(k^2-k+2\right)+2s^2+s\left(4k^2-2k+4\right)=4\left(1-k\right)\left(k^2-k+2\right) .
+$$
+\score{2}
+
+  点 $P$ 不在直线 $l$ 上：$x=2k$ 时 $l$ 上点的纵坐标为 $2k^2-k+2$，与 $k-2$ 之差为 $2\left(k^2-k+2\right)>0$，所以 $P$、$A$、$B$ 不共线．\score{1}
+
+  $\angle APB$ 为锐角，当且仅当 $\overrightarrow{PA}\cdot\overrightarrow{PB}>0$．又 $k^2-k+2>0$，所以 $1-k>0$，直线 $l$ 的斜率的取值范围是 $\left(-\infty,1\right)$．\score{1}
+\end{parts}
+\end{solution}
+
+\answertable

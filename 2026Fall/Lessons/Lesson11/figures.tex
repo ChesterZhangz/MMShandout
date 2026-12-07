@@ -1,0 +1,1611 @@
+% 第十一课图形（两个班共用）．立体图采用斜二测：x 轴指向读者（画为 (-0.42,-0.32)），y 轴向右，z 轴向上；
+% 各点三维坐标由几何体的度量条件算出并写在 \coordinate 中．被遮挡的线段由凸包可见性判定后画为虚线．
+% \aux{...} 中的辅助线、辅助点、角标只在教师版出现．
+
+% 异面直线 a 在 z=0 内沿 y 轴，b 在 z=1.25 内沿 (1,1,0)；b' 为过 O 的平行线．
+\newcommand{\FigSkewAngle}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=.92]
+\coordinate (O) at (0,0,0);
+\draw[mms/line] (0,-1.05,0)--(0,2.5,0) node[right] {$a$};
+\draw[mms/line] (-.95,-.7,1.25)--(2.35,2.6,1.25) node[right] {$b$};
+\draw[mms/aux] (0,.25,1.25)--(O);
+\draw[mms/mark] (-1,-1,0)--(2.15,2.15,0) node[below right] {$b'$};
+\draw[mms/mark] plot[domain=0:45,samples=20,variable=\ang]
+  ({.57*sin(\ang)},{.57*cos(\ang)},0);
+\node[above] at (.15,.68,0) {$\theta$};
+\node[mms/point] at (O) {};
+\node[below left] at (O) {$O$};
+\end{tikzpicture}}
+
+% 线面角：alpha 为 z=0，A(.45,0,0)，O(.45,2.1,0)，P(.45,2.1,1.4)．
+\newcommand{\FigLinePlaneAngle}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=.90]
+\pgfmathsetmacro{\planeangle}{atan(2/3)}
+\coordinate (A) at (.45,0,0);
+\coordinate (O) at (.45,2.1,0);
+\coordinate (P) at (.45,2.1,1.4);
+\filldraw[mms/face,draw=mmsMain] (1.5,-.45,0)--(-.7,-.45,0)--(-.7,2.9,0)--(1.5,2.9,0)--cycle;
+\draw[mms/line] (A)--(P);
+\draw[mms/mark] (A)--(O);
+\draw[mms/aux] (P)--(O);
+\draw[mms/mark,line width=.45pt] (.45,1.93,0)--(.45,1.93,.17)--(.45,2.1,.17);
+\draw[mms/mark] plot[domain=0:\planeangle,samples=20,variable=\ang]
+  (.45,{.51*cos(\ang)},{.51*sin(\ang)});
+\node at (.45,.78,.20) {$\theta$};
+\foreach \p/\pos in {A/below,O/below,P/above} {
+  \node[mms/point] at (\p) {};
+  \node[\pos] at (\p) {$\p$};
+}
+\node at (-.46,2.72,0) {$\alpha$};
+\end{tikzpicture}}
+
+% 二面角的平面角：棱 l 在 y 轴上，两半平面方向 (1,0,0) 与 (cos70°,0,sin70°)，O(0,1.7,0)．
+\newcommand{\FigPlaneAngle}{%
+\begin{tikzpicture}[x={(-0.66cm,-0.25cm)},y={(1cm,0cm)},z={(-0.24cm,0.91cm)},scale=0.767]
+\coordinate (O) at (0,1.7,0);
+\coordinate (A) at (1.5,1.7,0);
+\coordinate (B) at ({1.5*cos(70)},1.7,{1.5*sin(70)});
+\coordinate (BL) at ({2.2*cos(70)},0,{2.2*sin(70)});
+\coordinate (BR) at ({2.2*cos(70)},3.6,{2.2*sin(70)});
+\filldraw[mms/face,draw=mmsMain] (0,0,0)--(2.2,0,0)--(2.2,3.6,0)--(0,3.6,0)--cycle;
+\filldraw[mms/face,draw=mmsMain] (0,0,0)--(BL)--(BR)--(0,3.6,0)--cycle;
+\draw[mms/line] (0,-0.3,0)--(0,3.9,0) node[right] {$l$};
+\draw[mms/mark] (O)--(A);
+\draw[mms/mark] (O)--(B);
+\draw[mms/mark,line width=.45pt] (0.15,1.7,0)--(0.15,1.85,0)--(0,1.85,0);
+\draw[mms/mark,line width=.45pt] ({.15*cos(70)},1.7,{.15*sin(70)})
+  --({.15*cos(70)},1.55,{.15*sin(70)})--(0,1.55,0);
+\draw[mms/mark] plot[domain=0:70,samples=25,variable=\ang]
+  ({.45*cos(\ang)},1.7,{.45*sin(\ang)});
+\node[inner sep=1pt] at (.56,1.7,.36) {$\theta$};
+\node[mms/point] at (O) {};
+\node[below right] at (O) {$O$};
+\node[below] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node at (1.13,0.44,0) {$\alpha$};
+\node at ({1.9*cos(70)},0.4,{1.9*sin(70)}) {$\beta$};
+\end{tikzpicture}}
+
+% 三垂线定理：平面 alpha 为 z=0，PO 垂直 alpha 于 O(0.6,0.8,0)，P(0.6,0.8,1.9)，斜足 A(1.6,2.4,0)，
+% 直线 a 过 A 且方向 (1.6,-1,0) 垂直于 OA．
+\newcommand{\FigThreePerp}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.5319]
+\coordinate (P) at (0.6,0.8,1.9); \coordinate (O) at (0.6,0.8,0); \coordinate (A) at (1.6,2.4,0); \coordinate (a1) at (0.752,2.93,0); \coordinate (a2) at (2.448,1.87,0);
+\fill[mms/face] (2.6,-0.8,0)--(-0.8,-0.8,0)--(-0.8,3.6,0)--(2.6,3.6,0)--cycle;\draw[mms/line] (2.6,-0.8,0)--(-0.8,-0.8,0)--(-0.8,3.6,0)--(2.6,3.6,0)--cycle;
+\draw[mms/line] (P)--(O);
+\draw[mms/line] (P)--(A);
+\draw[mms/mark] (O)--(A);
+\draw[mms/line] (a1)--(a2);
+\draw[mms/mark,line width=.45pt] (0.6,0.8,0.2)--(0.706,0.9696,0.2)--(0.706,0.9696,0);
+\draw[mms/mark,line width=.45pt] (1.494,2.2304,0)--(1.6636,2.1244,0)--(1.7696,2.294,0);
+\draw[mms/mark,line width=.45pt] (1.5253,2.2805,0.1419)--(1.3557,2.3865,0.1419)--(1.4304,2.506,0);
+\node[mms/point] at (P) {}; \node[mms/point] at (O) {}; \node[mms/point] at (A) {};
+\node[above] at (P) {$P$};
+\node[below left] at (O) {$O$};
+\node[below] at (A) {$A$};
+\node[left] at (a1) {$a$};
+\node at (2.3,-0.5,0) {$\alpha$};
+\end{tikzpicture}}
+
+% 垂直于棱的截面：OA 方向 0°，OB 方向 65°；n1=(0,1) 垂直于 OA 且指向二面角内部，
+% n2=(-sin65°,cos65°) 垂直于 OB 且指向外部，二者夹角等于 65°．
+\newcommand{\FigNormalSection}{%
+\begin{tikzpicture}[scale=0.62]
+\coordinate (O) at (0,0); \coordinate (A) at (2.6,0); \coordinate (B) at (65:2.4);
+\draw[mms/line] (O)--(A); \draw[mms/line] (O)--(B);
+\draw[mms/vector] (O)--(0,1.1) node[above left] {$\vec n_1$};
+\draw[mms/vector] (O)--(155:1.1) node[left] {$\vec n_2$};
+\draw[mms/mark] (0.55,0) arc[start angle=0,end angle=65,radius=0.55]; \node at (0.6916,0.4406) {$\theta$};
+\draw[mms/mark] (0,0.42) arc[start angle=90,end angle=155,radius=0.42]; \node at (-0.3654,0.5735) {$\theta$};
+\node[mms/point] at (O) {}; \node[below] at (O) {$O$}; \node[below] at (A) {$A$}; \node[right] at (B) {$B$};
+\node at (1.75,0.55) {\small 内部};
+\end{tikzpicture}}
+
+% 垂直于折痕的截面：A、Q 为 O 两侧的点，OA=OP=2，示例取平面角 120°．
+\newcommand{\FigFoldAngle}{%
+\begin{tikzpicture}[scale=.88]
+\coordinate (O) at (0,0);
+\coordinate (A) at (-2,0);
+\coordinate (P) at (120:2);
+\coordinate (Q) at (1.9,0);
+\draw[mms/line] (O)--(Q);
+\draw[mms/aux] (A)--(O);
+\draw[mms/aux,->] (A) arc[start angle=180,end angle=120,radius=2];
+\draw[mms/mark] (O)--(P);
+\draw[mms/mark] (.51,0) arc[start angle=0,end angle=120,radius=.51];
+\node at (57:.79) {$\theta$};
+\foreach \p/\pos in {O/below,A/below,P/above,Q/below} {
+  \node[mms/point] at (\p) {};
+  \node[\pos] at (\p) {$\p$};
+}
+\end{tikzpicture}}
+
+% 点到平面的距离：平面 alpha 为 z=0，P(0.5,1.6,1.7)，垂足 H(0.5,1.6,0)，A(1.6,0.3,0)，法向量 n 沿 z 轴．
+\newcommand{\FigPointPlane}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.5638]
+\coordinate (P) at (0.5,1.6,1.7); \coordinate (H) at (0.5,1.6,0); \coordinate (A) at (1.6,0.3,0);
+\fill[mms/face] (2.4,-0.6,0)--(-0.8,-0.6,0)--(-0.8,3.2,0)--(2.4,3.2,0)--cycle;\draw[mms/line] (2.4,-0.6,0)--(-0.8,-0.6,0)--(-0.8,3.2,0)--(2.4,3.2,0)--cycle;
+\draw[mms/line] (P)--(H);
+\draw[mms/line] (A)--(P);
+\draw[mms/mark] (A)--(H);
+\draw[mms/vector] (A)--(1.6,0.3,1.0) node[left] {$\vec n$};
+\draw[mms/mark,line width=.45pt] (0.5,1.6,0.2)--(0.6292,1.4473,0.2)--(0.6292,1.4473,0);
+\node[mms/point] at (P) {}; \node[mms/point] at (H) {}; \node[mms/point] at (A) {};
+\node[above] at (P) {$P$};
+\node[right] at (H) {$H$};
+\node[below] at (A) {$A$};
+\node at (2.1,2.7,0) {$\alpha$};
+\end{tikzpicture}}
+
+% 异面直线的公垂线段：a 过 M(0,1.5,0)、方向 (1,0,0)；b 过 N(0,1.5,1.6)、方向 (1,1.4,0)；
+% MN 与两直线都垂直．X(1.4,1.5,0)、Y(-0.8,0.38,1.6) 为两直线上的任意点．
+\newcommand{\FigCommonPerp}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.861]
+\coordinate (M) at (0,1.5,0); \coordinate (N) at (0,1.5,1.6); \coordinate (X) at (1.4,1.5,0); \coordinate (Y) at (-0.8,0.38,1.6); \coordinate (a1) at (-1.6,1.5,0); \coordinate (a2) at (2.6,1.5,0); \coordinate (b1) at (-1.6,-0.74,1.6); \coordinate (b2) at (1.6,3.74,1.6);
+\draw[mms/line] (a1)--(a2);
+\draw[mms/line] (b1)--(b2);
+\draw[mms/mark] (M)--(N);
+\draw[mms/line] (X)--(Y);
+\draw[mms/mark,line width=.45pt] (0,1.5,0.18)--(0.18,1.5,0.18)--(0.18,1.5,0);
+\draw[mms/mark,line width=.45pt] (0,1.5,1.42)--(0.1046,1.6465,1.42)--(0.1046,1.6465,1.6);
+\node[mms/point] at (M) {}; \node[mms/point] at (N) {}; \node[mms/point] at (X) {}; \node[mms/point] at (Y) {};
+\node[below right] at (M) {$M$};
+\node[above left] at (N) {$N$};
+\node[below] at (X) {$X$};
+\node[above] at (Y) {$Y$};
+\node[below left] at (a2) {$a$};
+\node[right] at (b2) {$b$};
+\end{tikzpicture}}
+
+% MMS1 例2 截面（垂直于 BC，过 BC 中点 M）：A(2,0)，球心 O(0,2)，大圆半径 2sqrt2；虚线为平面 ABC 的截线；
+% 半平面 alpha_1、alpha_2 的截线与 MA 成 45°，O 在其上的射影 O1(1,1)、O2(-1,1)，到两平面的距离均为 sqrt2．
+\newcommand{\FigSphereSection}{%
+\begin{tikzpicture}[scale=0.42]
+\coordinate (M) at (0,0); \coordinate (A) at (2,0); \coordinate (O) at (0,2);
+\coordinate (P1) at ({1+sqrt(3)},{1+sqrt(3)});
+\coordinate (P2) at ({sqrt(3)-1},{1-sqrt(3)});
+\coordinate (O1) at (1,1); \coordinate (O2) at (-1,1);
+\draw[mms/curve2,line width=.6pt] (O) circle ({2*sqrt(2)});
+\draw[mms/guide] (-3.1,0)--(3.3,0);
+\draw[mms/line] (M)--(P1); \draw[mms/line] (M)--(P2); \draw[mms/mark] (M)--(A);
+\draw[mms/guide] (M)--(O2); \draw[mms/mark] (O)--(O1); \draw[mms/mark] (O)--(O2); \draw[mms/guide] (M)--(O);
+\draw[mms/mark,line width=.45pt] (0.7879,0.7879)--(0.5757,1)--(0.7879,1.2121);
+\draw[mms/mark,line width=.45pt] (-0.7879,0.7879)--(-0.5757,1)--(-0.7879,1.2121);
+\draw[mms/mark] (0.55,0) arc[start angle=0,end angle=45,radius=0.55]; \draw[mms/mark] (0.55,0) arc[start angle=0,end angle=-45,radius=0.55];
+
+\foreach \p in {M,A,O,O1,O2,P1,P2} \node[mms/point] at (\p) {};
+\node[below left] at (M) {$M$}; \node[above right] at (A) {$A$}; \node[above] at (O) {$O$};
+\node[right] at (O1) {$O_1$}; \node[left] at (O2) {$O_2$}; \node[above left] at (P1) {$\alpha_1$}; \node[below] at (P2) {$\alpha_2$};
+\end{tikzpicture}}
+
+% MMS1 例3：l1 为 y 轴，H 为原点，AH=2+2sqrt(10)/5，AB=4；平面 beta 为 xz 平面，
+% D 在 beta 内且 DH=sqrt(12/5)（HD 与 z 轴成 40°），CH=sqrt(9/5)，angle CHD=arccos(4sqrt3/9)，CD=1．
+\newcommand{\FigSkewPlane}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.8462]
+\pgfmathsetmacro{\ah}{2+2*sqrt(10)/5}
+\pgfmathsetmacro{\cdir}{40-acos(4*sqrt(3)/9)}
+\coordinate (H) at (0,0,0);
+\coordinate (A) at (0,{-\ah},0);
+\coordinate (B) at (0,{4-\ah},0);
+\coordinate (D) at ({-sqrt(12/5)*sin(40)},0,{sqrt(12/5)*cos(40)});
+\coordinate (C) at ({-sqrt(9/5)*sin(\cdir)},0,{sqrt(9/5)*cos(\cdir)});
+\coordinate (l1a) at (0,{-\ah-.5},0);
+\coordinate (l1b) at (0,{4.7-\ah},0);
+\coordinate (l2a) at ($(D)!-.6!(C)$);
+\coordinate (l2b) at ($(C)!-.8!(D)$);
+\fill[mms/face] (1.8,0,-0.4)--(-1.2,0,-0.4)--(-1.2,0,2.2)--(1.8,0,2.2)--cycle;\draw[mms/guide] (1.8,0,-0.4)--(-1.2,0,-0.4)--(-1.2,0,2.2)--(1.8,0,2.2)--cycle;
+\draw[mms/line] (l1a)--(l1b);
+\draw[mms/line] (l2a)--(l2b);
+\draw[mms/line] (D)--(A);
+\draw[mms/line] (C)--(A);
+\draw[mms/line] (D)--(B);
+\draw[mms/line] (C)--(B);
+\draw[mms/mark] (H)--(C);
+\draw[mms/mark] (H)--(D);
+\draw[mms/mark] plot[domain=\cdir:40,samples=20,variable=\ang]
+  ({-.35*sin(\ang)},0,{.35*cos(\ang)});
+\node[mms/point] at (A) {}; \node[mms/point] at (B) {}; \node[mms/point] at (C) {}; \node[mms/point] at (D) {}; \node[mms/point] at (H) {};
+\node[below] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below right] at (H) {$H$};
+\node[right] at (D) {$D$};
+\node[below left] at (C) {$C$};
+\node[right] at (l1b) {$l_1$};
+\node[above left] at (l2a) {$l_2$};
+\node at (1.5,0,1.9) {$\beta$};
+\end{tikzpicture}}
+
+% 例1：棱 l 为 y 轴，beta 为 z=0 内 x>=0 的半平面，alpha 的方向 (cos theta,0,sin theta)；B(0,0.5,0)，
+% A=B+2.6(cos45°(0,1,0)+sin45°(cos theta,0,sin theta))，O、C 分别为 A 在平面 beta、棱 l 上的射影；
+% 左图 theta=45°，右图 theta=135°（虚线为平面 beta 在 l 另一侧的部分），两图中 angle ABO=30°，angle ACO=45°．
+\newcommand{\FigThreeSine}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.56]
+\coordinate (A) at (1.3,2.3385,1.3); \coordinate (B) at (0,0.5,0); \coordinate (O) at (1.3,2.3385,0); \coordinate (C) at (0,2.3385,0);
+\fill[mms/face] (0,-0.5,0)--(2.4,-0.5,0)--(2.4,3.9,0)--(0,3.9,0)--cycle;
+\fill[mms/face] (0,-0.5,0)--(2.1213,-0.5,2.1213)--(2.1213,3.9,2.1213)--(0,3.9,0)--cycle;
+\draw[mms/line] (0,-0.5,0)--(2.4,-0.5,0)--(2.4,3.9,0)--(0,3.9,0);
+\draw[mms/line] (0,-0.5,0)--(2.1213,-0.5,2.1213)--(2.1213,3.9,2.1213)--(0,3.9,0);
+\draw[mms/line] (0,-0.8,0)--(0,4.2,0) node[right] {$l$};
+\draw[mms/line] (B)--(A);
+\draw[mms/mark] (A)--(O); \draw[mms/mark] (O)--(C); \draw[mms/mark] (A)--(C); \draw[mms/mark] (B)--(O);
+\draw[mms/mark,line width=.45pt] (1.3,2.3385,0.18)--(1.12,2.3385,0.18)--(1.12,2.3385,0);
+\draw[mms/mark,line width=.45pt] (0.18,2.3385,0)--(0.18,2.1585,0)--(0,2.1585,0);
+\draw[mms/mark] plot[smooth] coordinates {(0.35,2.3385,0) (0.3495,2.3385,0.0183) (0.3481,2.3385,0.0366) (0.3457,2.3385,0.0548) (0.3424,2.3385,0.0728) (0.3381,2.3385,0.0906) (0.3329,2.3385,0.1082) (0.3268,2.3385,0.1254) (0.3197,2.3385,0.1424) (0.3119,2.3385,0.1589) (0.3031,2.3385,0.175) (0.2935,2.3385,0.1906) (0.2832,2.3385,0.2057) (0.272,2.3385,0.2203) (0.2601,2.3385,0.2342) (0.2475,2.3385,0.2475)};
+\draw[mms/mark] plot[smooth] coordinates {(0.2598,0.8674,0) (0.2596,0.8672,0.0157) (0.2592,0.8665,0.0314) (0.2584,0.8654,0.047) (0.2573,0.8638,0.0626) (0.2559,0.8618,0.0781) (0.2541,0.8594,0.0936) (0.2521,0.8565,0.1089) (0.2497,0.8532,0.124) (0.2471,0.8494,0.1391) (0.2441,0.8453,0.1539) (0.2409,0.8407,0.1686) (0.2373,0.8357,0.183) (0.2335,0.8302,0.1973) (0.2294,0.8244,0.2113) (0.225,0.8182,0.225)};
+\node[mms/point] at (A) {}; \node[mms/point] at (B) {}; \node[mms/point] at (O) {}; \node[mms/point] at (C) {};
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$};
+\node[below left] at (O) {$O$}; \node[below right] at (C) {$C$};
+\node at (2.1,-0.1,0) {$\beta$}; \node at (1.8031,3.6,1.8031) {$\alpha$}; \node[above left] at (0.65,1.4192,0.65) {$m$};
+\end{tikzpicture}}
+\newcommand{\FigThreeSineObtuse}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.56]
+\coordinate (A) at (-1.3,2.3385,1.3); \coordinate (B) at (0,0.5,0); \coordinate (O) at (-1.3,2.3385,0); \coordinate (C) at (0,2.3385,0);
+\fill[mms/face] (0,-0.5,0)--(2.4,-0.5,0)--(2.4,3.9,0)--(0,3.9,0)--cycle;
+\fill[mms/face] (0,-0.5,0)--(-2.1213,-0.5,2.1213)--(-2.1213,3.9,2.1213)--(0,3.9,0)--cycle;
+\draw[mms/line] (0,-0.5,0)--(2.4,-0.5,0)--(2.4,3.9,0)--(0,3.9,0);
+\draw[mms/line] (0,-0.5,0)--(-2.1213,-0.5,2.1213)--(-2.1213,3.9,2.1213)--(0,3.9,0);
+\draw[mms/guide] (0,-0.5,0)--(-1.7,-0.5,0)--(-1.7,3.9,0)--(0,3.9,0);
+\draw[mms/line] (0,-0.8,0)--(0,4.2,0) node[right] {$l$};
+\draw[mms/line] (B)--(A);
+\draw[mms/mark] (A)--(O); \draw[mms/mark] (O)--(C); \draw[mms/mark] (A)--(C); \draw[mms/mark] (B)--(O);
+\draw[mms/mark,line width=.45pt] (-1.3,2.3385,0.18)--(-1.12,2.3385,0.18)--(-1.12,2.3385,0);
+\draw[mms/mark,line width=.45pt] (-0.18,2.3385,0)--(-0.18,2.1585,0)--(0,2.1585,0);
+\draw[mms/mark] plot[smooth] coordinates {(-0.35,2.3385,0) (-0.3495,2.3385,0.0183) (-0.3481,2.3385,0.0366) (-0.3457,2.3385,0.0548) (-0.3424,2.3385,0.0728) (-0.3381,2.3385,0.0906) (-0.3329,2.3385,0.1082) (-0.3268,2.3385,0.1254) (-0.3197,2.3385,0.1424) (-0.3119,2.3385,0.1589) (-0.3031,2.3385,0.175) (-0.2935,2.3385,0.1906) (-0.2832,2.3385,0.2057) (-0.272,2.3385,0.2203) (-0.2601,2.3385,0.2342) (-0.2475,2.3385,0.2475)};
+\draw[mms/mark] plot[smooth] coordinates {(-0.2598,0.8674,0) (-0.2596,0.8672,0.0157) (-0.2592,0.8665,0.0314) (-0.2584,0.8654,0.047) (-0.2573,0.8638,0.0626) (-0.2559,0.8618,0.0781) (-0.2541,0.8594,0.0936) (-0.2521,0.8565,0.1089) (-0.2497,0.8532,0.124) (-0.2471,0.8494,0.1391) (-0.2441,0.8453,0.1539) (-0.2409,0.8407,0.1686) (-0.2373,0.8357,0.183) (-0.2335,0.8302,0.1973) (-0.2294,0.8244,0.2113) (-0.225,0.8182,0.225)};
+\node[mms/point] at (A) {}; \node[mms/point] at (B) {}; \node[mms/point] at (O) {}; \node[mms/point] at (C) {};
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$};
+\node[above right] at (O) {$O$}; \node[below] at (C) {$C$};
+\node at (2.1,-0.1,0) {$\beta$}; \node at (-1.8031,3.6,1.8031) {$\alpha$}; \node[above left] at (-0.65,1.4192,0.65) {$m$};
+\end{tikzpicture}}
+
+% 例4：A(0,0,0)，B(0,2,0)，C(-1,2,0)，A1(0,0,2)，B1(0,2,2)，C1(-1,2,2)；D(-1/2,1,1) 为 A1C 中点；
+% 辅助点 E(0,1,1) 为 A1B 中点，F=B+8/9(D-B) 为 E 在 BD 上的射影（BF:FD=8:1）．
+\newcommand{\FigPrismObtuse}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.05]
+\coordinate (A) at (0,0,0); \coordinate (B) at (0,2,0); \coordinate (C) at (-1,2,0); \coordinate (A_1) at (0,0,2); \coordinate (B_1) at (0,2,2); \coordinate (C_1) at (-1,2,2); \coordinate (D) at (-0.5,1,1); \coordinate (E) at (0,1,1); \coordinate (F) at (-0.4444,1.1111,0.8889);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/hidden] (C)--(A);
+\draw[mms/line] (A_1)--(B_1);
+\draw[mms/line] (B_1)--(C_1);
+\draw[mms/line] (C_1)--(A_1);
+\draw[mms/line] (A)--(A_1);
+\draw[mms/line] (B)--(B_1);
+\draw[mms/line] (C)--(C_1);
+\draw[mms/line] (A_1)--(B);
+\draw[mms/hidden] (A_1)--(C);
+\draw[mms/hidden] (B)--(D);
+\draw[mms/hidden] (A)--(D);
+\aux{\draw[mms/mark] (A)--(E);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (E)--(F);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (A)--(F);
+\draw[mms/mark,line width=.45pt] (-0.3219,1.0805,0.9195)--(-0.3652,0.9938,1.0062)--(-0.4878,1.0244,0.9756);
+\node[mms/point] at (E) {}; \node[mms/point] at (F) {};
+\node[left] at (E) {$E$};
+\node[right] at (F) {$F$};}
+\node[mms/point] at (D) {};
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above left] at (A_1) {$A_1$};
+\node[above] at (B_1) {$B_1$};
+\node[right] at (C_1) {$C_1$};
+\node[above] at (D) {$D$};
+\end{tikzpicture}}
+
+% 例5：O(0,0,0)，B(0,-1,0)，D(0,1,0)，C(sqrt3/2,1/2,0)，A(0,0,3sqrt3/2)；E(0,1/2,3sqrt3/4) 为 AD 中点；
+% 辅助点 G(0,1/2,0) 为 OD 中点，F 在 BC 上且 BF=3/4BC，GF∥DC．
+\newcommand{\FigTetraHeight}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.92]
+\coordinate (O) at (0,0,0); \coordinate (B) at (0,-1,0); \coordinate (D) at (0,1,0); \coordinate (C) at (0.866,0.5,0); \coordinate (A) at (0,0,2.5981); \coordinate (E) at (0,0.5,1.299); \coordinate (G) at (0,0.5,0); \coordinate (F) at (0.6495,0.125,0);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (A)--(C);
+\draw[mms/line] (A)--(D);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (B)--(D);
+\draw[mms/hidden] (A)--(O);
+\draw[mms/hidden] (O)--(C);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (E)--(G);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (G)--(F);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (E)--(F);
+\draw[mms/mark,line width=.45pt] (0.5456,0.185,0)--(0.6056,0.2889,0)--(0.7095,0.2289,0);
+\node[mms/point] at (G) {}; \node[mms/point] at (F) {};
+\node[below right] at (G) {$G$};
+\node[below left] at (F) {$F$};}
+\node[mms/point] at (O) {}; \node[mms/point] at (E) {};
+\node[above] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (D) {$D$};
+\node[below right] at (C) {$C$};
+\node[above left] at (O) {$O$};
+\node[right] at (E) {$E$};
+\end{tikzpicture}}
+
+% 例6：D(0,0,0)，A(2,0,0)，B(2,2,0)，C(0,2,0)，AA1=4；A2(2,0,1)，B2(2,2,2)，C2(0,2,3)，D2(0,0,2)；
+% P(2,2,3.2) 为棱 BB1 上的一般位置（作图用，不取第（2）问的解）．
+\newcommand{\FigPrismSection}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.7]
+\coordinate (A) at (2,0,0); \coordinate (B) at (2,2,0); \coordinate (C) at (0,2,0); \coordinate (D) at (0,0,0); \coordinate (A_1) at (2,0,4); \coordinate (B_1) at (2,2,4); \coordinate (C_1) at (0,2,4); \coordinate (D_1) at (0,0,4); \coordinate (A_2) at (2,0,1); \coordinate (B_2) at (2,2,2); \coordinate (C_2) at (0,2,3); \coordinate (D_2) at (0,0,2); \coordinate (P) at (2,2,3.2);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/hidden] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/line] (A_1)--(B_1);
+\draw[mms/line] (B_1)--(C_1);
+\draw[mms/line] (C_1)--(D_1);
+\draw[mms/line] (D_1)--(A_1);
+\draw[mms/line] (A)--(A_1);
+\draw[mms/line] (B)--(B_1);
+\draw[mms/line] (C)--(C_1);
+\draw[mms/hidden] (D)--(D_1);
+\draw[mms/line] (A_2)--(B_2);
+\draw[mms/line] (B_2)--(C_2);
+\draw[mms/hidden] (C_2)--(D_2);
+\draw[mms/hidden] (D_2)--(A_2);
+\draw[mms/hidden] (A_2)--(C_2);
+\draw[mms/line] (P)--(A_2);
+\draw[mms/line] (P)--(C_2);
+\node[mms/point] at (A_2) {}; \node[mms/point] at (B_2) {}; \node[mms/point] at (C_2) {}; \node[mms/point] at (D_2) {}; \node[mms/point] at (P) {};
+\node[below] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[left] at (A_1) {$A_1$};
+\node[above] at (B_1) {$B_1$};
+\node[right] at (C_1) {$C_1$};
+\node[above] at (D_1) {$D_1$};
+\node[left] at (A_2) {$A_2$};
+\node[right] at (B_2) {$B_2$};
+\node[right] at (C_2) {$C_2$};
+\node[left] at (D_2) {$D_2$};
+\node[right] at (P) {$P$};
+\end{tikzpicture}}
+
+% 例7：D(0,0,0)，A(1,0,0)，B(1,1,0)，C(0,1,0)，P(0,0,2)（AD=1，PD=2）；l 过 P 且平行于 DA，画出 P+t(1,0,0)，t∈[-0.7,2]；
+% Q 为 l 上的一般位置（取 Q(1.3,0,2) 作图，不取最大值点 t=4）；辅助线 QC、QD 只在教师版画出．
+\newcommand{\FigPyramidLineL}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.25]
+\coordinate (D) at (0,0,0); \coordinate (A) at (1,0,0); \coordinate (B) at (1,1,0); \coordinate (C) at (0,1,0); \coordinate (P) at (0,0,2); \coordinate (Q) at (1.3,0,2); \coordinate (l1) at (-0.7,0,2); \coordinate (l2) at (2,0,2);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/hidden] (C)--(D);
+\draw[mms/hidden] (P)--(D);
+\draw[mms/line] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/line] (l1)--(l2);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (Q)--(C);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (Q)--(D);}
+\node[mms/point] at (Q) {};
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[above] at (Q) {$Q$};
+\node[left] at (l2) {$l$};
+\end{tikzpicture}}
+
+% 例8：棱 CD 的方向 e=(-sin35°,cos35°,0)，底面内垂直于棱的方向 w=(cos35°,sin35°,0)；取 ∠ADC=115°，α=65°，
+% DA=1.9，DB=1.7，DC=2.4：D(0,0,0)，C=2.4e，B=1.7(-cos115°e+sin115°w)，翻折前 A=1.9(cos115°e-sin115°w)，
+% A′=1.9(cos115°e+sin115°(cos65°w+sin65°(0,0,1)))．虚线为翻折前的边 AC、AD．
+\newcommand{\FigFoldCompare}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.95]
+\coordinate (D) at (0,0,0); \coordinate (C) at (-1.3766,1.966,0); \coordinate (B) at (0.85,1.4722,0); \coordinate (A) at (-0.95,-1.6454,0); \coordinate (A') at (1.0567,-0.2403,1.5606);
+\fill[mms/face] (D)--(B)--(C)--cycle; \fill[mms/face] (D)--(A')--(C)--cycle;
+\draw[mms/guide] (A)--(D); \draw[mms/guide] (A)--(C);
+\draw[mms/line] (D)--(C);
+\draw[mms/line] (C)--(B);
+\draw[mms/line] (B)--(D);
+\draw[mms/line] (D)--(A');
+\draw[mms/line] (A')--(C);
+\foreach \p in {A,B,C,D,A'} \node[mms/point] at (\p) {};
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above] at (A') {$A'$};
+\end{tikzpicture}}
+
+% 例9 左图：A(-2sqrt3,0)，E(0,0)，D(3sqrt3,0)，F(0,2)，B(2sqrt3,4)，C(3sqrt3,3)（缩放 0.4）；
+% 右图：E(0,0,0)，F(2,0,0)，B(4,2sqrt3,0)，C(3,3sqrt3,0)，D(0,3sqrt3,0)，P(0,2sqrt3/3,4sqrt6/3)．
+\newcommand{\FigQuadFold}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.5226]
+\begin{scope}[x={(1cm,0cm)},y={(0cm,1cm)}]
+\draw[mms/line] (-5.9856,0.6)--(-3.2144,2.2)--(-2.5215,1.8)--(-2.5215,0.6)--cycle;\draw[mms/line] (-4.6,0.6)--(-4.6,1.4);\node[left] at (-5.9856,0.6) {$A$}; \node[above] at (-3.2144,2.2) {$B$}; \node[right] at (-2.5215,1.8) {$C$}; \node[below right] at (-2.5215,0.6) {$D$}; \node[below] at (-4.6,0.6) {$E$}; \node[above left] at (-4.6,1.4) {$F$};
+\end{scope}
+\coordinate (E) at (0,0,0); \coordinate (F) at (2,0,0); \coordinate (B) at (4,3.4641,0); \coordinate (C) at (3,5.1962,0); \coordinate (D) at (0,5.1962,0); \coordinate (P) at (0,1.1547,3.266);
+\draw[mms/hidden] (E)--(F);
+\draw[mms/line] (F)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (D)--(E);
+\draw[mms/hidden] (P)--(E);
+\draw[mms/line] (P)--(F);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/line] (P)--(D);
+\node[left] at (E) {$E$};
+\node[below left] at (F) {$F$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% 例10：E(0,0,0)，A(0,-1,0)，C(0,1,0)，B(sqrt2,0,0)，D(0,0,1)（AB=BD=sqrt3，AC=2）；
+% 辅助点 F=B+2/3(D-B) 为 E 在 BD 上的射影（△AFC 面积最小的位置），BE、DE、F 只在教师版画出．
+\newcommand{\FigTetraMinArea}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.45]
+\coordinate (E) at (0,0,0); \coordinate (A) at (0,-1,0); \coordinate (C) at (0,1,0); \coordinate (B) at (1.4142,0,0); \coordinate (D) at (0,0,1); \coordinate (F) at (0.4714,0,0.6667);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/hidden] (C)--(A);
+\draw[mms/line] (A)--(D);
+\draw[mms/line] (B)--(D);
+\draw[mms/line] (C)--(D);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (B)--(E);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (D)--(E);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (E)--(F);
+\draw[mms/mark] (C)--(F);
+\draw[mms/mark] (A)--(F);
+\draw[mms/mark,line width=.45pt] (0.4137,0,0.585)--(0.332,0,0.6428)--(0.3898,0,0.7244);
+\node[mms/point] at (F) {};
+\node[right] at (F) {$F$};}
+\node[mms/point] at (E) {};
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above] at (D) {$D$};
+\node[above right] at (E) {$E$};
+\end{tikzpicture}}
+
+% 例11：A(0,0,0)，B(sqrt2,0,0)，C(sqrt2,2,0)，D(0,sqrt3+1,0)，P(0,0,sqrt2)；球心 O(0,1,0)．
+\newcommand{\FigSphereCenter}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.95]
+\coordinate (A) at (0,0,0); \coordinate (B) at (1.4142,0,0); \coordinate (D) at (0,2.7321,0); \coordinate (C) at (1.4142,2,0); \coordinate (P) at (0,0,1.4142); \coordinate (O) at (0,1,0);
+\draw[mms/hidden] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/hidden] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/line] (P)--(D);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (A)--(C);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (P)--(O);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (O)--(B);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (O)--(C);
+\node[mms/point] at (O) {};
+\node[above] at (O) {$O$};}
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% 例12：A(0,-2,0)，B(0,2,0)，C(sqrt3,-1,2sqrt2)，D(-sqrt3,1,2sqrt2)；M(0,0,0)、N(0,0,2sqrt2) 为 AB、CD 的中点．
+% AB=CD=4，AC=BD=2sqrt3，AD=BC=2sqrt5．
+\newcommand{\FigIsoTetra}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.72]
+\coordinate (A) at (0,-2,0); \coordinate (B) at (0,2,0); \coordinate (C) at (1.7321,-1,2.8284); \coordinate (D) at (-1.7321,1,2.8284); \coordinate (M) at (0,0,0); \coordinate (N) at (0,0,2.8284);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (A)--(C);
+\draw[mms/hidden] (A)--(D);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (B)--(D);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (M)--(N);
+\aux{\draw[mms/mark,line width=.45pt] (0,0,0.22)--(0,0.22,0.22)--(0,0.22,0);
+\draw[mms/mark,line width=.45pt] (0,0,2.6084)--(-0.1905,0.11,2.6084)--(-0.1905,0.11,2.8284);}
+\node[mms/point] at (M) {}; \node[mms/point] at (N) {};
+\node[left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[left] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[below] at (M) {$M$};
+\node[above] at (N) {$N$};
+\end{tikzpicture}}
+
+% 2-例1：正方体棱长 1，D(0,0,0)，A(1,0,0)，C(0,1,0)，D1(0,0,1)；P 在底面内满足 DP=sqrt3/3（取 ∠ADP=40°作图），
+% 点 P 的轨迹为以 D 为圆心、sqrt3/3 为半径的四分之一圆弧．
+\newcommand{\FigCubeCone}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.8]
+\coordinate (A) at (1,0,0); \coordinate (B) at (1,1,0); \coordinate (C) at (0,1,0); \coordinate (D) at (0,0,0); \coordinate (A_1) at (1,0,1); \coordinate (B_1) at (1,1,1); \coordinate (C_1) at (0,1,1); \coordinate (D_1) at (0,0,1); \coordinate (P) at (0.4423,0.3711,0);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/hidden] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/line] (A_1)--(B_1);
+\draw[mms/line] (B_1)--(C_1);
+\draw[mms/line] (C_1)--(D_1);
+\draw[mms/line] (D_1)--(A_1);
+\draw[mms/line] (A)--(A_1);
+\draw[mms/line] (B)--(B_1);
+\draw[mms/line] (C)--(C_1);
+\draw[mms/hidden] (D)--(D_1);
+\draw[mms/hidden] (D_1)--(P);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (D)--(P);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] plot[smooth] coordinates {(0.5774,0,0) (0.5761,0.0378,0) (0.5724,0.0754,0) (0.5663,0.1126,0) (0.5577,0.1494,0) (0.5467,0.1856,0) (0.5334,0.2209,0) (0.5178,0.2554,0) (0.5,0.2887,0) (0.48,0.3208,0) (0.458,0.3515,0) (0.4341,0.3807,0) (0.4082,0.4082,0) (0.3807,0.4341,0) (0.3515,0.458,0) (0.3208,0.48,0) (0.2887,0.5,0) (0.2554,0.5178,0) (0.2209,0.5334,0) (0.1856,0.5467,0) (0.1494,0.5577,0) (0.1126,0.5663,0) (0.0754,0.5724,0) (0.0378,0.5761,0) (0,0.5774,0)};}
+\node[mms/point] at (P) {};
+\node[below] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[left] at (A_1) {$A_1$};
+\node[right] at (B_1) {$B_1$};
+\node[right] at (C_1) {$C_1$};
+\node[above] at (D_1) {$D_1$};
+\node[below] at (P) {$P$};
+\end{tikzpicture}}
+
+% 2-例2：正方体棱长 2，A(2,0,0)，B(2,2,0)，C(0,2,0)，B1(2,2,2)；E(2,1,0) 为 AB 中点，F(1,2,1) 为侧面 BCC1B1 的中心．
+\newcommand{\FigCubeProjection}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.92]
+\coordinate (A) at (2,0,0); \coordinate (B) at (2,2,0); \coordinate (C) at (0,2,0); \coordinate (D) at (0,0,0); \coordinate (A_1) at (2,0,2); \coordinate (B_1) at (2,2,2); \coordinate (C_1) at (0,2,2); \coordinate (D_1) at (0,0,2); \coordinate (E) at (2,1,0); \coordinate (F) at (1,2,1);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/hidden] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/line] (A_1)--(B_1);
+\draw[mms/line] (B_1)--(C_1);
+\draw[mms/line] (C_1)--(D_1);
+\draw[mms/line] (D_1)--(A_1);
+\draw[mms/line] (A)--(A_1);
+\draw[mms/line] (B)--(B_1);
+\draw[mms/line] (C)--(C_1);
+\draw[mms/hidden] (D)--(D_1);
+\draw[mms/hidden] (E)--(F);
+\aux{\draw[mms/mark] (E)--(B);
+\draw[mms/mark] (B)--(F);
+\draw[mms/mark,line width=.45pt] (2,1.78,0)--(1.8444,1.78,0.1556)--(1.8444,2,0.1556);}
+\node[mms/point] at (E) {}; \node[mms/point] at (F) {};
+\node[below] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[left] at (A_1) {$A_1$};
+\node[right] at (B_1) {$B_1$};
+\node[right] at (C_1) {$C_1$};
+\node[above] at (D_1) {$D_1$};
+\node[below] at (E) {$E$};
+\node[right] at (F) {$F$};
+\end{tikzpicture}}
+
+% 2-例3：A(0,0,0)，B(2,0,0)，C(2,2,0)，D(0,2,0)，P(0,0,2)（PA=AB）；辅助点 O(1,1,0) 为 AC 与 BD 的交点，
+% H(4/3,4/3,-2/3) 为 C 在直线 PO 上的射影（∠POC 为钝角，H 在 PO 的延长线上）．
+\newcommand{\FigSquarePyramidPBD}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.0]
+\coordinate (A) at (0,0,0); \coordinate (B) at (2,0,0); \coordinate (C) at (2,2,0); \coordinate (D) at (0,2,0); \coordinate (P) at (0,0,2); \coordinate (O) at (1,1,0); \coordinate (H) at (1.3333,1.3333,-0.6667);
+\draw[mms/hidden] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/hidden] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/line] (P)--(D);
+\draw[mms/hidden] (A)--(C);
+\draw[mms/hidden] (B)--(D);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (P)--(H);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (C)--(H);
+\draw[mms/mark,line width=.45pt] (1.2721,1.2721,-0.5442)--(1.3587,1.3587,-0.4576)--(1.4199,1.4199,-0.5801);
+\node[mms/point] at (O) {}; \node[mms/point] at (H) {};
+\node[above left] at (O) {$O$};
+\node[below] at (H) {$H$};}
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% 2-例4：B(0,0,0)，D(0,5,0)，C(4sqrt(34)/5,16/5,0)，A(72/(5sqrt(34)),7/5,12sqrt(34)/17)；
+% BA=BD=CA=CD=5，AD=6，BC=4sqrt(2)．
+% E 为 AD 中点，辅助点 M 为 BC 中点．
+\newcommand{\FigIsoscelesTetra}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.47]
+\coordinate (B) at (0,0,0);
+\coordinate (D) at (0,5,0);
+\coordinate (C) at ({4*sqrt(34)/5},{16/5},0);
+\coordinate (A) at ({72/(5*sqrt(34))},{7/5},{12*sqrt(34)/17});
+\coordinate (E) at ($(A)!.5!(D)$);
+\coordinate (M) at ($(B)!.5!(C)$);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (A)--(C);
+\draw[mms/line] (A)--(D);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (B)--(D);
+\draw[mms/hidden] (B)--(E);
+\draw[mms/line] (C)--(E);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (E)--(M);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (D)--(M);
+\draw[mms/mark] plot[smooth] coordinates {(2.0495,2.0123,0) (2.05,2.0117,0.0271) (2.0512,2.0099,0.0542) (2.0533,2.0068,0.0811) (2.0562,2.0026,0.1078) (2.0599,1.9972,0.1341) (2.0644,1.9906,0.1601) (2.0697,1.9829,0.1856) (2.0758,1.974,0.2105) (2.0827,1.964,0.2348) (2.0903,1.953,0.2584) (2.0985,1.9409,0.2813) (2.1075,1.9278,0.3033) (2.1172,1.9137,0.3245) (2.1275,1.8987,0.3446) (2.1384,1.8828,0.3638)};
+\node[mms/point] at (M) {};
+\node[below left] at (M) {$M$};}
+\node[mms/point] at (E) {};
+\node[above] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[right] at (E) {$E$};
+\end{tikzpicture}}
+
+% 2-例5：A(0,0,0)，D(0,2,0)，B(sqrt3,-1,0)，C(sqrt3,3,0)，P(0,0,2)（∠BAD=120°，BC=4，AB⊥AC）；
+% 辅助点 H 为 PB 中点．
+\newcommand{\FigTrapezoidPyramid}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.82]
+\coordinate (A) at (0,0,0); \coordinate (D) at (0,2,0); \coordinate (B) at (1.7321,-1,0); \coordinate (C) at (1.7321,3,0); \coordinate (P) at (0,0,2); \coordinate (H) at (0.866,-0.5,1);
+\draw[mms/hidden] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/hidden] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/line] (P)--(D);
+\draw[mms/hidden] (A)--(C);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (A)--(H);
+\draw[mms/mark] (C)--(H);
+\draw[mms/mark,line width=.45pt] (0.7742,-0.447,0.8939)--(0.866,-0.5,0.7879)--(0.9579,-0.553,0.8939);
+\node[mms/point] at (H) {};
+\node[left] at (H) {$H$};}
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% 2-例6：D(0,0,0)，A(2,0,0)，B(2,4,0)，C(0,4,0)，P(0,0,2)，E(2,3,0)（BE=AB/4）；辅助点 F(8/5,16/5,0) 为 CE 与 BD 的交点．
+\newcommand{\FigRectPyramidCE}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.82]
+\coordinate (D) at (0,0,0); \coordinate (A) at (2,0,0); \coordinate (B) at (2,4,0); \coordinate (C) at (0,4,0); \coordinate (P) at (0,0,2); \coordinate (E) at (2,3,0); \coordinate (F) at (1.6,3.2,0);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/hidden] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/line] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/hidden] (P)--(D);
+\draw[mms/hidden] (C)--(E);
+\draw[mms/hidden] (B)--(D);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (P)--(F);
+\draw[mms/mark] plot[smooth] coordinates {(1.3988,2.7975,0) (1.3989,2.7977,0.0153) (1.3992,2.7984,0.0306) (1.3998,2.7996,0.0458) (1.4006,2.8012,0.061) (1.4017,2.8033,0.0761) (1.4029,2.8058,0.0911) (1.4044,2.8088,0.106) (1.4061,2.8123,0.1208) (1.4081,2.8162,0.1355) (1.4103,2.8205,0.15) (1.4127,2.8253,0.1643) (1.4153,2.8305,0.1785) (1.4181,2.8361,0.1924) (1.4211,2.8422,0.2061) (1.4243,2.8487,0.2196)};
+\draw[mms/mark,line width=.45pt] (1.7342,3.1329,0)--(1.6671,2.9988,0)--(1.5329,3.0658,0);
+\node[mms/point] at (F) {};
+\node[below right] at (F) {$F$};}
+\node[mms/point] at (E) {};
+\node[below] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[below] at (E) {$E$};
+\end{tikzpicture}}
+
+% 2-例7（教师版）：A(1,-1,0)，B(1,1,0)，C(-1,1,0)，D(-1,-1,0)，P(0,0,3)；M、N 为 AD、BC 中点，H 为 M 在 PN 上的射影．
+\newcommand{\FigRegularPyramidDistance}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.82]
+\coordinate (A) at (1,-1,0); \coordinate (B) at (1,1,0); \coordinate (C) at (-1,1,0); \coordinate (D) at (-1,-1,0); \coordinate (P) at (0,0,3); \coordinate (M) at (0,-1,0); \coordinate (N) at (0,1,0); \coordinate (H) at (0,0.8,0.6);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/hidden] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/line] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/hidden] (P)--(D);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (P)--(M);
+\draw[mms/mark] (P)--(N);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (M)--(N);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (M)--(H);
+\draw[mms/mark,line width=.45pt] (0,0.6577,0.5526)--(0,0.6103,0.6949)--(0,0.7526,0.7423);
+\node[mms/point] at (M) {}; \node[mms/point] at (N) {}; \node[mms/point] at (H) {};
+\node[below] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[below] at (M) {$M$};
+\node[right] at (N) {$N$};
+\node[right] at (H) {$H$};
+\end{tikzpicture}}
+
+% 2-例8：A(1,0,0)，C(0,0,0)，B(1/2,sqrt3/2,0)，AA1=1；P=B1+lambda BC，作图取 lambda=0.4．
+\newcommand{\FigPrismVolume}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.5]
+\coordinate (A) at (1,0,0); \coordinate (C) at (0,0,0); \coordinate (B) at (0.5,0.866,0); \coordinate (A_1) at (1,0,1); \coordinate (B_1) at (0.5,0.866,1); \coordinate (C_1) at (0,0,1); \coordinate (P) at (0.3,0.5196,1);
+\draw[mms/line] (A)--(B);
+\draw[mms/hidden] (B)--(C);
+\draw[mms/hidden] (C)--(A);
+\draw[mms/line] (A_1)--(B_1);
+\draw[mms/line] (B_1)--(C_1);
+\draw[mms/line] (C_1)--(A_1);
+\draw[mms/line] (A)--(A_1);
+\draw[mms/line] (B)--(B_1);
+\draw[mms/hidden] (C)--(C_1);
+\draw[mms/line] (A_1)--(B);
+\draw[mms/hidden] (A_1)--(C);
+\node[mms/point] at (P) {};
+\node[below] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[left] at (C) {$C$};
+\node[left] at (A_1) {$A_1$};
+\node[right] at (B_1) {$B_1$};
+\node[above] at (C_1) {$C_1$};
+\node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% 2-例9：A(0,0,0)，B(1,0,0)，C(1,1,0)，D(0,1,0)，P(0,0,1)（由二面角 45°得 PA=1），O 为 AC 与 BD 的交点；
+% 辅助点 K(0,1/2,1/2) 为 PD 中点．
+\newcommand{\FigSquarePyramidHeight}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.4]
+\coordinate (A) at (0,0,0); \coordinate (B) at (1,0,0); \coordinate (C) at (1,1,0); \coordinate (D) at (0,1,0); \coordinate (P) at (0,0,1); \coordinate (O) at (0.5,0.5,0); \coordinate (K) at (0,0.5,0.5);
+\draw[mms/hidden] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/hidden] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/line] (P)--(D);
+\draw[mms/hidden] (A)--(C);
+\draw[mms/hidden] (B)--(D);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (A)--(K);
+\draw[mms/mark] (C)--(K);
+\node[mms/point] at (K) {};
+\node[above right] at (K) {$K$};}
+\node[mms/point] at (O) {};
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[below] at (O) {$O$};
+\end{tikzpicture}}
+
+% 2-例9：A(2,0,0)，B(2,2,0)，C(0,2,0)，D(0,0,0)，P(2,0,2)；E(2,1,1)、F(1,0,1)；
+% 辅助点 T(3/2,1/2,1) 为 EF 中点，H(4/3,2/3,4/3) 为 P 在平面 AEF 上的射影．
+\newcommand{\FigMidpointPlane}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.2]
+\coordinate (A) at (2,0,0); \coordinate (B) at (2,2,0); \coordinate (C) at (0,2,0); \coordinate (D) at (0,0,0); \coordinate (P) at (2,0,2); \coordinate (E) at (2,1,1); \coordinate (F) at (1,0,1); \coordinate (T) at (1.5,0.5,1); \coordinate (H) at ({4/3},{2/3},{4/3});
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/hidden] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/line] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/hidden] (P)--(D);
+\draw[mms/line] (A)--(E);
+\draw[mms/hidden] (A)--(F);
+\draw[mms/hidden] (E)--(F);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (T)--(H);
+\draw[mms/mark] (P)--(H);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (A)--(T);
+\draw[mms/mark,line width=.45pt] (1.4026,0.5974,1.4026)--(1.4516,0.5484,1.3046)--(1.3823,0.6177,1.2354);
+\node[mms/point] at (T) {}; \node[mms/point] at (H) {};
+\node[above] at (H) {$H$};
+\node[left] at (T) {$T$};}
+\node[mms/point] at (E) {}; \node[mms/point] at (F) {};
+\node[below] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[right] at (E) {$E$};
+\node[left] at (F) {$F$};
+\end{tikzpicture}}
+
+% 2-例11：A(0,0,0)，B(2,0,0)，C(2,4,0)，D(0,4,0)，P(0,0,2)；E 为 BC 上的一般位置（取 BE=2.6 作图）．
+\newcommand{\FigMovingPointE}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.68]
+\coordinate (A) at (0,0,0); \coordinate (B) at (2,0,0); \coordinate (D) at (0,4,0); \coordinate (C) at (2,4,0); \coordinate (P) at (0,0,2); \coordinate (E) at (2,2.6,0);
+\draw[mms/hidden] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/hidden] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/line] (P)--(D);
+\draw[mms/line] (P)--(E);
+\draw[mms/hidden] (D)--(E);
+\node[mms/point] at (E) {};
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[below] at (E) {$E$};
+\end{tikzpicture}}
+
+% 2-例12：A(0,0,0)，D(3,0,0)，B(0,2,0)，C(3,2,0)，P(0,0,2)；E(0,1,1)、F(3,1,0) 为 PB、CD 中点；
+% G 为 BC 上的一般位置（取 BG=1.6 作图），辅助点 H(1.6,0,0) 满足 GH∥AB．
+\newcommand{\FigEdgePointG}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.0]
+\coordinate (A) at (0,0,0); \coordinate (D) at (3,0,0); \coordinate (B) at (0,2,0); \coordinate (C) at (3,2,0); \coordinate (P) at (0,0,2); \coordinate (E) at (0,1,1); \coordinate (F) at (3,1,0); \coordinate (G) at (1.6,2,0); \coordinate (H) at (1.6,0,0);
+\draw[mms/hidden] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/hidden] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/line] (P)--(D);
+\draw[mms/hidden] (E)--(F);
+\draw[mms/line] (P)--(G);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (G)--(H);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (P)--(H);
+\draw[mms/mark,line width=.45pt] (1.6,0.16,0)--(1.76,0.16,0)--(1.76,0,0);
+\node[mms/point] at (H) {};
+\node[below left] at (H) {$H$};}
+\node[mms/point] at (E) {}; \node[mms/point] at (F) {}; \node[mms/point] at (G) {};
+\node[above left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[right] at (E) {$E$};
+\node[below] at (F) {$F$};
+\node[right] at (G) {$G$};
+\end{tikzpicture}}
+
+% 2-例13：A(0,0,0)，B(2,0,0)，C(2,2,0)，D(0,4,0)（AB⊥AD，BC∥AD，AB=BC=2，AD=4）；PA 由第（2）问确定，作图取 P(0,0,2.4)；
+% 辅助点 E(0,2,0) 为 AD 的中点，BE∥CD．
+\newcommand{\FigTrapezoidPyramidPA}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=0.65]
+\coordinate (A) at (0,0,0); \coordinate (B) at (2,0,0); \coordinate (C) at (2,2,0); \coordinate (D) at (0,4,0); \coordinate (P) at (0,0,2.4); \coordinate (E) at (0,2,0);
+\draw[mms/hidden] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (D)--(A);
+\draw[mms/hidden] (P)--(A);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/line] (P)--(D);
+\draw[mms/hidden] (A)--(C);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (B)--(E);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (P)--(E);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (C)--(E);
+\node[mms/point] at (E) {};
+\node[above right] at (E) {$E$};}
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% 2-例14：A(0,0,0)，B(1,1,0)，C(0,2,0)，D(0,0,2)（AD⊥平面ABC，AB⊥BC，AD=AC=2，AB=BC=sqrt2）．
+\newcommand{\FigRightTetra}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.0]
+\coordinate (A) at (0,0,0); \coordinate (C) at (0,2,0); \coordinate (B) at (1,1,0); \coordinate (D) at (0,0,2);
+\draw[mms/line] (A)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/hidden] (C)--(A);
+\draw[mms/line] (D)--(A);
+\draw[mms/line] (D)--(B);
+\draw[mms/line] (D)--(C);
+\aux{\draw[mms/mark] plot[smooth] coordinates {(0.2475,0.2475,0) (0.2342,0.2601,0) (0.2203,0.272,0) (0.2057,0.2832,0) (0.1906,0.2935,0) (0.175,0.3031,0) (0.1589,0.3119,0) (0.1424,0.3197,0) (0.1254,0.3268,0) (0.1082,0.3329,0) (0.0906,0.3381,0) (0.0728,0.3424,0) (0.0548,0.3457,0) (0.0366,0.3481,0) (0.0183,0.3495,0) (0,0.35,0)};}
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above] at (D) {$D$};
+\end{tikzpicture}}
+
+% 2-例15 左图（取 ED=2）：P(-1,0)，E(0,0)，D(2,0)，B(0,-1)，C(1,-1)；
+% 右图：E(0,0,0)，B(1,0,0)，C(1,1,0)，D(0,2,0)，P(0,-1/2,sqrt3/2)；F 为 PD 中点；辅助点 G 为 PE 中点，G1(0,-1/4,0)．
+\newcommand{\FigTrapezoidFoldTwo}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.0495]
+\begin{scope}[x={(1cm,0cm)},y={(0cm,1cm)}]
+\draw[mms/line] (-2.75,0.5)--(-2.3,0.05)--(-1.85,0.05)--(-1.4,0.5)--cycle;\draw[mms/line] (-2.3,0.5)--(-2.3,0.05);\node[above] at (-2.75,0.5) {$P$}; \node[above] at (-2.3,0.5) {$E$}; \node[above] at (-1.4,0.5) {$D$}; \node[below] at (-2.3,0.05) {$B$}; \node[below] at (-1.85,0.05) {$C$};
+\end{scope}
+\coordinate (E) at (0,0,0); \coordinate (B) at (1,0,0); \coordinate (C) at (1,1,0); \coordinate (D) at (0,2,0);
+\coordinate (P) at (0,-0.5,{sqrt(3)/2});
+\coordinate (F) at ($(P)!.5!(D)$);
+\coordinate (G) at ($(P)!.5!(E)$);
+\coordinate (G1) at (0,-0.25,0);
+\draw[mms/hidden] (E)--(B);
+\draw[mms/line] (B)--(C);
+\draw[mms/line] (C)--(D);
+\draw[mms/hidden] (D)--(E);
+\draw[mms/hidden] (P)--(E);
+\draw[mms/line] (P)--(B);
+\draw[mms/line] (P)--(C);
+\draw[mms/line] (P)--(D);
+\draw[mms/line] (F)--(C);
+\aux{\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (B)--(G);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (G)--(G1);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (B)--(G1);
+\node[mms/point] at (G) {};
+\node[left] at (G) {$G$};}
+\node[mms/point] at (F) {};
+\node[below right] at (E) {$E$};
+\node[below] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[above] at (P) {$P$};
+\node[above] at (F) {$F$};
+\end{tikzpicture}}
+
+% ======================================================================
+% 解析中的图（只在教师版的解析中出现）．平面图横纵单位相同，坐标由题设算出．
+
+% MMS1 例6：垂直于 A2C2 并过 C2 的截面．以 D' 的方向为 x 轴，n1 的方向为 y 轴．
+% D'=(sqrt(2),0)，B'=(-sqrt(2),0)，P'=(-sqrt(2),(lambda-2)*sqrt(6)/3)．
+\newcommand{\FigPrismAngleCut}{%
+\begin{tikzpicture}[scale=.8]
+\coordinate (C) at (0,0);
+\coordinate (B) at ({-sqrt(2)},0);
+\coordinate (D) at ({sqrt(2)},0);
+\coordinate (Pup) at ({-sqrt(2)},{sqrt(2)});
+\coordinate (Pdown) at ({-sqrt(2)},{-sqrt(2)});
+\draw[mms/line] (B)--(C)--(D);
+\draw[mms/aux] ({-sqrt(2)},{-2*sqrt(6)/3})--({-sqrt(2)},{2*sqrt(6)/3});
+\draw[mms/mark] (Pup)--(C)--(Pdown);
+\draw[mms/mark] (.43,0) arc[start angle=0,end angle=135,radius=.43];
+\draw[mms/mark] (.43,0) arc[start angle=0,end angle=-135,radius=.43];
+\node at (52:.74) {$\theta$}; \node at (-38:.80) {$\theta$};
+\foreach \p in {B,C,D,Pup,Pdown} \node[mms/point] at (\p) {};
+\node[left] at (B) {$B'$}; \node[right] at (D) {$D'$};
+\node[below] at (0,-.17) {$C_2$};
+\node[left] at (Pup) {$P'_+$}; \node[left] at (Pdown) {$P'_-$};
+\end{tikzpicture}}
+
+% MMS1 例9：以 EB 为 x 轴、ED 为 y 轴，F=B+(2/3)(D-B)．
+\newcommand{\FigTetraBED}{%
+\begin{tikzpicture}[scale=1.4]
+\coordinate (E) at (0,0);
+\coordinate (B) at ({sqrt(2)},0);
+\coordinate (D) at (0,1);
+\coordinate (F) at ({sqrt(2)/3},{2/3});
+\draw[mms/line] (E)--(B)--(D)--cycle;
+\draw[mms/mark] (E)--(F);
+\draw[mms/mark,line width=.45pt] (.09,0)--(.09,.09)--(0,.09);
+\coordinate (FE) at ($(F)!.13cm!(E)$);
+\coordinate (FB) at ($(F)!.13cm!(B)$);
+\draw[mms/mark,line width=.45pt] (FE)--($(FE)+(FB)-(F)$)--(FB);
+\node[mms/point] at (F) {};
+\node[below left] at (E) {$E$}; \node[below right] at (B) {$B$};
+\node[above left] at (D) {$D$}; \node[above right] at (F) {$F$};
+\end{tikzpicture}}
+
+% MMS2 例4：垂直于 BC 的截面内，M=(0,0)，E=(2sqrt(2),0)，D=(2sqrt(2),3)．
+\newcommand{\FigTriangleDME}{%
+\begin{tikzpicture}[scale=.60]
+\coordinate (M) at (0,0);
+\coordinate (E) at ({2*sqrt(2)},0);
+\coordinate (D) at ({2*sqrt(2)},3);
+\draw[mms/line] (M)--(E)--(D)--cycle;
+\draw[mms/mark,line width=.45pt] ({2*sqrt(2)-.19},0)--({2*sqrt(2)-.19},.19)--({2*sqrt(2)},.19);
+\draw[mms/mark] (.49,0) arc[start angle=0,end angle={atan(3/(2*sqrt(2)))},radius=.49];
+\node[below left] at (M) {$M$}; \node[below right] at (E) {$E$};
+\node[above] at (D) {$D$};
+\end{tikzpicture}}
+
+% MMS2 例9：截面 APT 垂直于 EF；A=(0,0)，P=(0,2)，T=(sqrt(2)/2,1)，H=(2sqrt(2)/3,4/3)．
+\newcommand{\FigDistanceAPT}{%
+\begin{tikzpicture}[scale=1.02]
+\coordinate (A) at (0,0);
+\coordinate (P) at (0,2);
+\coordinate (T) at ({sqrt(2)/2},1);
+\coordinate (H) at ({2*sqrt(2)/3},{4/3});
+\draw[mms/line] (P)--(A)--(T);
+\draw[mms/aux] (T)--($(H)!-.30!(A)$);
+\draw[mms/mark] (P)--(H);
+\coordinate (HA) at ($(H)!.13cm!(A)$);
+\coordinate (HP) at ($(H)!.13cm!(P)$);
+\draw[mms/mark,line width=.45pt] (HA)--($(HA)+(HP)-(H)$)--(HP);
+\foreach \p in {A,P,T,H} \node[mms/point] at (\p) {};
+\node[below] at (A) {$A$}; \node[above left] at (P) {$P$};
+\node[below right] at (T) {$T$}; \node[right] at (H) {$H$};
+\end{tikzpicture}}
+
+% MMS1 例2 平面 alpha_1、alpha_2 所在平面内（BC 为水平线，M 为 BC 中点）：B(-2,0)，C(2,0)；
+% O1(0,sqrt2)、O2(0,-sqrt2) 为球心在两平面上的射影，截面圆半径 sqrt6；sin phi=2/sqrt6，phi=54.74°；
+% C 处的辐角为 ±35.26°，阴影为以 BC 为界的半平面 alpha_1、alpha_2．
+\newcommand{\FigLocusMajor}{%
+\begin{tikzpicture}[scale=.4]
+\fill[mmsSoft] (-3,0) rectangle (3,4.1);
+\draw[mms/guide] (0,1.4142) circle[radius=2.4495];
+\draw[mms/curve] (2,0) arc[start angle=-35.26,end angle=215.26,radius=2.4495];
+\draw[mms/line] (-3.3,0)--(3.3,0);
+\draw[mms/aux] (0,1.4142)--(2,0) (0,1.4142)--(-2,0) (0,1.4142)--(0,0);
+\foreach \p in {(-2,0),(2,0),(0,1.4142),(0,0)} \node[mms/point] at \p {};
+\node[below] at (-2,0) {$B$}; \node[below] at (2,0) {$C$}; \node[right] at (0,1.4142) {$O_1$}; \node[below] at (0,0) {$M$};
+\node at (2.5,3.6) {$\alpha_1$};
+\end{tikzpicture}}
+\newcommand{\FigLocusMinor}{%
+\begin{tikzpicture}[scale=.4]
+\fill[mmsSoft] (-3,0) rectangle (3,1.6);
+\draw[mms/guide] (0,-1.4142) circle[radius=2.4495];
+\draw[mms/curve] (2,0) arc[start angle=35.26,end angle=144.74,radius=2.4495];
+\draw[mms/line] (-3.3,0)--(3.3,0);
+\draw[mms/aux] (0,-1.4142)--(2,0) (0,-1.4142)--(-2,0) (0,-1.4142)--(0,0);
+\foreach \p in {(-2,0),(2,0),(0,-1.4142),(0,0)} \node[mms/point] at \p {};
+\node[above left] at (-2,0) {$B$}; \node[above right] at (2,0) {$C$}; \node[right] at (0,-1.4142) {$O_2$}; \node[below right] at (0,0) {$M$};
+\node at (2.5,1.25) {$\alpha_2$};
+\end{tikzpicture}}
+
+% MMS1 例4 平面 A1BC 内：B(0,0)，C(1,0)，A1(0,2sqrt2)，D(1/2,sqrt2) 为 A1C 中点，E(0,sqrt2) 为 A1B 中点，
+% F(4/9,8sqrt2/9) 为 E 在 BD 上的射影，EF=sqrt2/3；E 与 C 位于直线 BD 的两侧．
+\newcommand{\FigPlaneAoneBC}{%
+\begin{tikzpicture}[scale=.8]
+\draw[mms/line] (0,0)--(1,0)--(0,2.8284)--cycle;
+\draw[mms/line] (0,0)--(0.5,1.4142);
+\draw[mms/guide] (0.5,1.4142)--(0.75,2.1213);
+\draw[mms/mark] (0,1.4142)--(0.4444,1.2571);
+\draw[mms/mark,line width=.45pt] (0.15,0)--(0.15,0.15)--(0,0.15);
+\draw[mms/mark,line width=.45pt] (0.3313,1.2971)--(0.2913,1.184)--(0.4044,1.144);
+\foreach \p in {(0,0),(1,0),(0,2.8284),(0.5,1.4142),(0,1.4142),(0.4444,1.2571)} \node[mms/point] at \p {};
+\node[below left] at (0,0) {$B$}; \node[below right] at (1,0) {$C$}; \node[above] at (0,2.8284) {$A_1$};
+\node[right] at (0.5,1.4142) {$D$}; \node[left] at (0,1.4142) {$E$}; \node[below right] at (0.4444,1.2571) {$F$};
+\end{tikzpicture}}
+
+% MMS1 例7 平面 PAD 内（DA 向右，DP 向上）：D(0,0)，A(1,0)，P(0,2)，l：y=2，Q(4,2)；
+% DQ·PA=(4,2)·(1,-2)=0，DQ 与 PA 交于 K(0.8,0.4)．
+\newcommand{\FigPlanePAD}{%
+\begin{tikzpicture}[scale=.62]
+\draw[mms/line] (0,0)--(1,0) (0,0)--(0,2) (0,2)--(1,0);
+\draw[mms/line] (-0.6,2)--(4.8,2) node[right] {$l$};
+\draw[mms/mark] (0,0)--(4,2);
+\draw[mms/mark,line width=.45pt] (0.18,0)--(0.18,0.18)--(0,0.18);
+\draw[mms/mark,line width=.45pt] (0.8805,0.239)--(0.7195,0.1585)--(0.639,0.3195);
+\foreach \p in {(0,0),(1,0),(0,2),(4,2)} \node[mms/point] at \p {};
+\node[below left] at (0,0) {$D$}; \node[below] at (1,0) {$A$}; \node[above] at (0,2) {$P$}; \node[above] at (4,2) {$Q$};
+\end{tikzpicture}}
+
+% MMS1 例10 补成长方体：棱长 q=2（x 轴，指向读者）、p=2sqrt3（y 轴）、r=2sqrt2（z 轴）；
+% A(q,0,0)，B(0,p,0)，C(0,0,r)，D(q,p,r)：AB、CD 为下、上底面的对角线（长 4），AC、BD 在侧面 y=0、y=p 内（长 2sqrt3），
+% AD、BC 在前、后面内（长 2sqrt5）；M(q/2,p/2,0)、N(q/2,p/2,r) 为下、上底面的中心．顶点 (0,0,0) 及过它的三个面被遮挡．
+\newcommand{\FigIsoBox}{%
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=.62]
+\coordinate (O) at (0,0,0); \coordinate (A) at (2,0,0); \coordinate (B) at (0,3.4641,0); \coordinate (C) at (0,0,2.8284); \coordinate (D) at (2,3.4641,2.8284);
+\coordinate (U) at (2,3.4641,0); \coordinate (V) at (2,0,2.8284); \coordinate (W) at (0,3.4641,2.8284);
+\coordinate (M) at (1,1.7321,0); \coordinate (N) at (1,1.7321,2.8284);
+\draw[draw=mmsMuted,line width=.4pt,dash pattern=on 1mm off .8mm] (O)--(A) (O)--(B) (O)--(C);
+\draw[draw=mmsMuted,line width=.4pt] (A)--(U)--(B)--(W)--(C)--(V)--(A) (U)--(D) (V)--(D) (W)--(D);
+\draw[mms/hidden] (A)--(B) (A)--(C) (B)--(C);
+\draw[mms/line] (C)--(D) (B)--(D) (A)--(D);
+\draw[mms/mark,dash pattern=on 1.3mm off 1mm] (M)--(N);
+\foreach \p in {A,B,C,D,M,N} \node[mms/point] at (\p) {};
+\node[below left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above left] at (C) {$C$}; \node[right] at (D) {$D$};
+\node[below right] at (M) {$M$}; \node[above] at (N) {$N$};
+\node[below] at (2,0.9,0) {$p$}; \node[below right] at (1,3.4641,0) {$q$}; \node[left] at (2,0,1.4142) {$r$};
+\end{tikzpicture}}
+
+% MMS1 例12 平面 PED 内（EF⊥平面 PED）：E(0,0)，D(3sqrt3,0)，A(-2sqrt3,0) 为翻折前 A 的位置，
+% P(2sqrt3/3,4sqrt6/3)，EP=EA=2sqrt3，cos∠PED=1/3（70.53°）；虚线圆弧为翻折时 A 的路径．
+\newcommand{\FigFoldPED}{%
+\begin{tikzpicture}[scale=.44]
+\draw[mms/line] (-3.4641,0)--(5.1962,0);
+\draw[mms/line] (0,0)--(1.1547,3.266)--(5.1962,0);
+\draw[mms/guide] (-3.4641,0) arc[start angle=180,end angle=70.53,radius=3.4641];
+\draw[mms/mark] (0.8,0) arc[start angle=0,end angle=70.53,radius=0.8]; \node at (1.25,0.62) {$\varphi$};
+\foreach \p in {(-3.4641,0),(0,0),(5.1962,0),(1.1547,3.266)} \node[mms/point] at \p {};
+\node[below] at (-3.4641,0) {$A$}; \node[below] at (0,0) {$E$}; \node[below] at (5.1962,0) {$D$}; \node[above] at (1.1547,3.266) {$P$};
+\end{tikzpicture}}
+
+% MMS2 例1 底面内（DA 向右，DC 向上）：D(0,0)，A(1,0)，B(1,1)，C(0,1)；由 DP=DD1 tan(pi/6)=sqrt3/3，
+% P 的轨迹为以 D 为圆心、sqrt3/3 为半径的四分之一圆弧，作图取 ∠ADP=40°，P(0.4423,0.3711)．
+\newcommand{\FigConeBase}{%
+\begin{tikzpicture}[scale=1.9]
+\fill[mmsSoft] (0,0)--(0.5774,0) arc[start angle=0,end angle=90,radius=0.5774]--cycle;
+\draw[mms/line] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+\draw[mms/curve] (0.5774,0) arc[start angle=0,end angle=90,radius=0.5774];
+\draw[mms/mark] (0,0)--(0.4423,0.3711);
+\foreach \p in {(0,0),(0.4423,0.3711)} \node[mms/point] at \p {};
+\node[below left] at (0,0) {$D$}; \node[below right] at (1,0) {$A$}; \node[above right] at (1,1) {$B$}; \node[above left] at (0,1) {$C$};
+\node[above right] at (0.4423,0.3711) {$P$};
+\end{tikzpicture}}
+
+% MMS2 例5 底面内：A=(0,0)，D=(2,0)，B=(-1,-sqrt(3))，C=(3,-sqrt(3))，
+% G=(0,-sqrt(3))，K=(2,-sqrt(3))，AG、DK 为两条高．
+\newcommand{\FigTrapBase}{%
+\begin{tikzpicture}[scale=.74]
+\coordinate (A) at (0,0); \coordinate (D) at (2,0);
+\coordinate (B) at (-1,{-sqrt(3)}); \coordinate (C) at (3,{-sqrt(3)});
+\coordinate (G) at (0,{-sqrt(3)}); \coordinate (K) at (2,{-sqrt(3)});
+\draw[mms/line] (A)--(D)--(C)--(B)--cycle;
+\draw[mms/mark] (A)--(C);
+\draw[mms/aux] (A)--(G) (D)--(K);
+\LessonElevenRightAngle{B}{A}{C}
+\LessonElevenRightAngle{A}{G}{B}
+\LessonElevenRightAngle{D}{K}{C}
+\foreach \p/\pos in {A/above,D/above,B/below,G/below,K/below,C/below}{
+  \node[mms/point] at (\p) {}; \node[\pos] at (\p) {$\p$};
+}
+\end{tikzpicture}}
+
+% MMS2 例3 平面 PAC 内（PA=AB=1）：A(0,0)，C(sqrt2,0)，P(0,1)，O(sqrt2/2,0)，
+% H(2sqrt2/3,-1/3) 为 C 在直线 PO 上的射影（在 PO 的延长线上），CH=sqrt3/3．
+\newcommand{\FigSectionPAC}{%
+\begin{tikzpicture}[scale=1.75]
+\draw[mms/line] (0,0)--(1.4142,0) (0,0)--(0,1) (0,1)--(1.4142,0) (0,1)--(0.7071,0);
+\draw[mms/guide] (0.7071,0)--(0.9428,-0.3333);
+\draw[mms/mark] (1.4142,0)--(0.9428,-0.3333);
+\draw[mms/mark,line width=.45pt] (0.08,0)--(0.08,0.08)--(0,0.08);
+\draw[mms/mark,line width=.45pt] (1.0081,-0.2871)--(0.962,-0.2218)--(0.8966,-0.268);
+\foreach \p in {(0,0),(1.4142,0),(0,1),(0.7071,0),(0.9428,-0.3333)} \node[mms/point] at \p {};
+\node[left] at (0,0) {$A$}; \node[right] at (1.4142,0) {$C$}; \node[above] at (0,1) {$P$};
+\node[above right] at (0.7071,0) {$O$}; \node[below] at (0.9428,-0.3333) {$H$};
+\end{tikzpicture}}
+
+% MMS2 例6 底面内（DC 向右，DA 向上）：D(0,0)，C(4,0)，B(4,2)，A(0,2)，E(3,2)（BE=1），
+% F(16/5,8/5) 为 CE 与 BD 的交点，CE⊥BD．
+\newcommand{\FigRectBaseCE}{%
+\begin{tikzpicture}[scale=.68]
+\draw[mms/line] (0,0)--(4,0)--(4,2)--(0,2)--cycle;
+\draw[mms/line] (4,0)--(3,2) (0,0)--(4,2);
+\draw[mms/mark,line width=.45pt] (3.3118,1.3764)--(3.0882,1.2646)--(2.9764,1.4882);
+\foreach \p in {(0,0),(4,0),(4,2),(0,2),(3,2),(3.2,1.6)} \node[mms/point] at \p {};
+\node[below left] at (0,0) {$D$}; \node[below right] at (4,0) {$C$}; \node[above right] at (4,2) {$B$};
+\node[above left] at (0,2) {$A$}; \node[above] at (3,2) {$E$}; \node[right] at (3.2,1.6) {$F$};
+\end{tikzpicture}}
+
+% MMS2 例13 底面内：A(0,0)，B(2,0)，C(2,2)，D(0,4)，E(0,2) 为 AD 中点；BE∥CD，AC⊥CD．
+\newcommand{\FigTrapBaseBE}{%
+\begin{tikzpicture}[scale=.6]
+\draw[mms/line] (0,0)--(2,0)--(2,2)--(0,4)--cycle;
+\draw[mms/mark] (2,0)--(0,2) (0,0)--(2,2);
+\draw[mms/mark,line width=.45pt] (1.7525,1.7525)--(1.505,2)--(1.7525,2.2475);
+\foreach \p in {(0,0),(2,0),(2,2),(0,4),(0,2)} \node[mms/point] at \p {};
+\node[below left] at (0,0) {$A$}; \node[below right] at (2,0) {$B$}; \node[right] at (2,2) {$C$};
+\node[above] at (0,4) {$D$}; \node[left] at (0,2) {$E$};
+\end{tikzpicture}}
+
+% MMS2 例15 平面 PED 内（取 ED=2）：E(0,0)，D(2,0)，P(-1/2,sqrt3/2)，H(-1/2,0)；
+% G(-1/4,sqrt3/4)，H1(-1/4,0)，∠PED=2pi/3．
+\newcommand{\FigFoldPEDtwo}{%
+\begin{tikzpicture}[scale=1.30]
+\coordinate (E) at (0,0);
+\coordinate (D) at (2,0);
+\coordinate (P) at (-.5,{sqrt(3)/2});
+\coordinate (H) at (-.5,0);
+\coordinate (G) at ($(E)!.5!(P)$);
+\coordinate (Hone) at ($(E)!.5!(H)$);
+\draw[mms/line] (E)--(D)--(P)--cycle;
+\draw[mms/aux] (-.8,0)--(E);
+\draw[mms/mark] (P)--(H);
+\draw[mms/mark] (G)--(Hone);
+\draw[mms/mark,line width=.45pt] (-.40,0)--(-.40,.10)--(-.5,.10);
+\draw[mms/mark] (.24,0) arc[start angle=0,end angle=120,radius=.24];
+\node[font=\footnotesize] at (.47,.16) {$2\pi/3$};
+\foreach \p in {E,D,P,H,G,Hone} \node[mms/point] at (\p) {};
+\node[below right] at (E) {$E$}; \node[below] at (D) {$D$};
+\node[above] at (P) {$P$}; \node[below left] at (H) {$H$};
+\node[above right,inner sep=1pt] at (G) {$G$};
+\node[below,inner sep=2pt] at (Hone) {$H_1$};
+\end{tikzpicture}}
+
+% 第十一课教师版结论图．直角标的顶点是第二个参数．
+\newcommand{\LessonElevenRightAngle}[3]{%
+  \coordinate (righta) at ($(#2)!.12cm!(#1)$);
+  \coordinate (rightb) at ($(#2)!.12cm!(#3)$);
+  \draw[mms/mark,line width=.45pt] (righta)--($(righta)+(rightb)-(#2)$)--(rightb);
+}
+
+% 垂直于棱的三个截面：B 为原点，BQ 沿 x 正向，P=(cos θ,sin θ)，O=(cos θ,0)．
+\newcommand{\FigDihedralProjectionCases}{%
+\begin{tikzpicture}[scale=.9]
+\foreach \shift/\ang in {0/45,2.71/90,5.75/135}{
+  \begin{scope}[shift={(\shift,0)}]
+    \coordinate (B) at (0,0);
+    \coordinate (Q) at (1.35,0);
+    \coordinate (P) at (\ang:1.24);
+    \draw[mms/line] (B)--(Q) node[right,inner sep=1.5pt] {$Q$};
+    \draw[mms/mark] (B)--(P) node[above] {$P$};
+    \ifnum\ang=90
+      \LessonElevenRightAngle{P}{B}{Q}
+      \node[below] at (B) {$B=O$};
+    \else
+      \coordinate (O) at ({1.24*cos(\ang)},0);
+      \ifnum\ang=135
+        \draw[mms/aux] (O)--(B);
+      \fi
+      \draw[mms/aux] (P)--(O);
+      \LessonElevenRightAngle{P}{O}{B}
+      \node[below] at (O) {$O$};
+      \node[below] at (B) {$B$};
+      \node[mms/point] at (O) {};
+    \fi
+    \draw[mms/mark] (.36,0) arc[start angle=0,end angle=\ang,radius=.36];
+    \node at ({.61*cos(\ang/2)},{.61*sin(\ang/2)}) {$\theta$};
+    \foreach \p in {B,P,Q} \node[mms/point] at (\p) {};
+  \end{scope}
+}
+\end{tikzpicture}}
+
+% 方向向量取反的角：u 沿 x 轴，v 与 u 成 55°，-v 与 u 成 125°．
+\newcommand{\FigDirectionCos}{%
+\begin{tikzpicture}[scale=.82]
+\draw[mms/vector] (0,0)--(1.65,0) node[right] {$\vec u$};
+\draw[mms/vector] (0,0)--(55:1.46) node[above] {$\vec v$};
+\draw[mms/vector,dashed] (0,0)--(235:1.46) node[below left] {$-\vec v$};
+\draw[mms/mark] (.39,0) arc[start angle=0,end angle=55,radius=.39];
+\draw[mms/aux] (.63,0) arc[start angle=0,end angle=-125,radius=.63];
+\node at (26:.64) {$\theta$};
+\node at (-65:1) {$\pi-\theta$};
+\end{tikzpicture}}
+
+% 线面角与法向量夹角：截线为 x 轴，A=(0,0)，O=(2,0)，P=(2,1.45)，n=(0,1)．
+\newcommand{\FigLineNormal}{%
+\begin{tikzpicture}[scale=.86]
+\pgfmathsetmacro{\ang}{atan(1.45/2)}
+\coordinate (A) at (0,0); \coordinate (O) at (2,0); \coordinate (P) at (2,1.45);
+\draw[mms/line] (-.25,0)--(2.45,0) node[right] {$\alpha$};
+\draw[mms/line] (A)--(P);
+\draw[mms/aux] (P)--(O);
+\draw[mms/vector] (A)--(0,1.53) node[above] {$\vec n$};
+\LessonElevenRightAngle{A}{O}{P}
+\draw[mms/mark] (.47,0) arc[start angle=0,end angle=\ang,radius=.47];
+\draw[mms/mark] (\ang:.61) arc[start angle=\ang,end angle=90,radius=.61];
+\node at (15:.78) {$\theta$};
+\node at (63:.86) {$\varphi$};
+\node[below] at (A) {$A$}; \node[below] at (O) {$O$}; \node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% 面面垂直：alpha 为 z=0，beta 为 x=0，l 沿 y 轴．PO、QH 均平行于 z 轴．
+\newcommand{\FigPlaneIntersectionFoot}{%
+\begin{tikzpicture}[x={(-.52cm,-.30cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=.75]
+\coordinate (O) at (0,1.22,0); \coordinate (P) at (0,1.22,1.43);
+\coordinate (H) at (1.35,2.85,0); \coordinate (Q) at (1.35,2.85,1.06);
+\coordinate (L) at (0,3.77,0);
+\filldraw[mms/face,draw=mmsMain] (-.7,-.1,0)--(1.9,-.1,0)--(1.9,3.85,0)--(-.7,3.85,0)--cycle;
+\filldraw[mms/face,draw=mmsMain] (0,0,0)--(0,3.64,0)--(0,3.64,1.83)--(0,0,1.83)--cycle;
+\draw[mms/line] (0,-.24,0)--(L) node[right] {$l$};
+\draw[mms/mark] (O)--(P);
+\draw[mms/mark] (H)--(Q);
+\LessonElevenRightAngle{P}{O}{L}
+\foreach \p/\pos in {O/below,P/above,H/below,Q/right}{
+  \node[mms/point] at (\p) {};
+  \node[\pos] at (\p) {$\p$};
+}
+\node at (1.45,.2,0) {$\alpha$};
+\node at (0,3.31,1.51) {$\beta$};
+\end{tikzpicture}}
+
+% 最小角定理示例：AP=5/2，AO=2，PO=3/2；m 与 AO 成 45°，B 是 O 在 m 上的垂足．
+% AB=sqrt(2)，PB=sqrt(17)/2，两个直角三角形按同一比例绘制．
+\newcommand{\FigMinAngleCuts}{%
+\begin{tikzpicture}[scale=.75]
+\foreach \shift/\base/\height/\foot/\anglelabel in
+    {0/2/1.5/O/\theta,3.7/{sqrt(2)}/{sqrt(17)/2}/B/\varphi}{
+  \begin{scope}[shift={(\shift,0)}]
+    \coordinate (A) at (0,0);
+    \coordinate (F) at ({\base},0);
+    \coordinate (P) at ({\base},{\height});
+    \pgfmathsetmacro{\anglevalue}{atan((\height)/(\base))}
+    \draw[mms/line] (A)--(F)--(P)--cycle;
+    \LessonElevenRightAngle{A}{F}{P}
+    \draw[mms/mark] (.45,0) arc[start angle=0,end angle=\anglevalue,radius=.45];
+    \node at ({.73*cos(\anglevalue/2)},{.73*sin(\anglevalue/2)}) {$\anglelabel$};
+    \node[below] at (A) {$A$}; \node[below] at (F) {$\foot$}; \node[above] at (P) {$P$};
+  \end{scope}
+}
+\end{tikzpicture}}
+
+% 换底求高：AB 沿 y 轴，H(0,1.25,0)，P(0,1.25,1.8)，C(2,1.25,0)．
+\newcommand{\FigEqualVolume}{%
+\begin{tikzpicture}[x={(-.55cm,-.31cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=.78]
+\coordinate (A) at (0,0,0); \coordinate (B) at (0,3.08,0);
+\coordinate (H) at (0,1.25,0); \coordinate (P) at (0,1.25,1.8);
+\coordinate (C) at (2,1.25,0);
+\filldraw[fill=mmsSoft,draw=mmsMain] (A)--(C)--(B)--cycle;
+\filldraw[fill=mmsAccent!12,draw=mmsMain] (A)--(P)--(B)--cycle;
+\draw[mms/line] (P)--(C);
+\draw[mms/mark] (P)--(H) (C)--(H);
+\LessonElevenRightAngle{P}{H}{C}
+\foreach \p/\pos in {A/left,B/right,C/below,P/above,H/below right}{
+  \node[mms/point] at (\p) {};
+  \node[\pos] at (\p) {$\p$};
+}
+\end{tikzpicture}}
+
+% 横线为平面 alpha 的截线．左图 P、Q 等高；右图 R、S 关于中点 M 对称．
+\newcommand{\FigEqualDistances}{%
+\begin{tikzpicture}[scale=.88]
+\draw[mms/line] (-.3,0)--(2.72,0) node[right] {$\alpha$};
+\coordinate (P) at (.35,1); \coordinate (Q) at (2.19,1);
+\coordinate (H) at (.35,0); \coordinate (K) at (2.19,0);
+\draw[mms/line] (P)--(Q);
+\draw[mms/mark] (P)--(H) (Q)--(K);
+\LessonElevenRightAngle{P}{H}{K}
+\LessonElevenRightAngle{Q}{K}{H}
+\foreach \p/\pos in {P/above,Q/above,H/below,K/below}{
+  \node[mms/point] at (\p) {}; \node[\pos] at (\p) {$\p$};
+}
+\begin{scope}[shift={(4.4,0)}]
+\coordinate (R) at (.42,.84); \coordinate (S) at (2.35,-.84);
+\coordinate (H) at (.42,0); \coordinate (K) at (2.35,0);
+\coordinate (M) at ($(R)!.5!(S)$);
+\draw[mms/line] (-.22,0)--(2.8,0) node[right] {$\alpha$};
+\draw[mms/line] (R)--(S);
+\draw[mms/mark] (R)--(H) (S)--(K);
+\LessonElevenRightAngle{R}{H}{K}
+\LessonElevenRightAngle{S}{K}{H}
+\foreach \p/\pos in {R/above,S/below,M/above right}{
+  \node[mms/point] at (\p) {}; \node[\pos] at (\p) {$\p$};
+}
+\end{scope}
+\end{tikzpicture}}
+
+% 线段参数：作图取 lambda=3/5，A、B 的参数分别为 0、1．
+\newcommand{\FigSegmentParameter}{%
+\begin{tikzpicture}[scale=.91]
+\coordinate (A) at (0,0); \coordinate (B) at (3.2,0); \coordinate (M) at ($(A)!.6!(B)$);
+\draw[mms/line] (A)--(B);
+\draw[mms/vector] (0,.4)--(3.2,.4);
+\node[above] at (1.6,.4) {$\overrightarrow{AB}$};
+\foreach \p/\q in {A/0,M/\lambda,B/1}{
+  \node[mms/point] at (\p) {};
+  \node[above,inner sep=2pt] at (\p) {$\p$};
+  \node[below] at (\p) {$\q$};
+}
+\end{tikzpicture}}
+
+% 反求示例：sin(theta)=2/sqrt(t^2+5)，目标 4/5，实线表示 0<=t<=2．
+\newcommand{\FigInverseAngle}{%
+\begin{tikzpicture}[x={(.92cm,0cm)},y={(0cm,2.12cm)}]
+\pgfmathsetmacro{\rootval}{sqrt(5)/2}
+\draw[mms/line,->] (-2.36,0)--(2.46,0) node[right] {$t$};
+\draw[mms/line,->] (0,-.05)--(0,1.08) node[above] {$\sin\theta$};
+\draw[mms/aux] (-2.33,.8)--(2.22,.8) node[right] {$\frac45$};
+\draw[mms/aux] plot[domain=-2.32:0,samples=35,variable=\t] (\t,{2/sqrt(5+\t*\t)});
+\draw[mms/mark] plot[domain=0:2,samples=35,variable=\t] (\t,{2/sqrt(5+\t*\t)});
+\draw[mms/aux] plot[domain=2:2.28,samples=12,variable=\t] (\t,{2/sqrt(5+\t*\t)});
+\foreach \x in {-\rootval,\rootval}{
+  \draw[mms/aux] (\x,0)--(\x,.8);
+}
+\node[mms/point] at (\rootval,.8) {};
+\node[draw=mmsMain,circle,fill=white,inner sep=1.1pt] at (-\rootval,.8) {};
+\node[below] at (-\rootval,0) {$-\frac{\sqrt5}{2}$};
+\node[below] at (\rootval,0) {$\frac{\sqrt5}{2}$};
+\node[below left,inner sep=2pt] at (0,0) {$0$};
+\node[below] at (2,0) {$2$};
+\end{tikzpicture}}
+
+% 直角截面：三个点的顺序为角的顶点、垂足、垂足上方的点；最后两参为水平边和垂直边长．
+\newcommand{\FigRightTriangleCut}[6]{%
+\begin{tikzpicture}[scale=#1]
+\pgfmathsetmacro{\anglevalue}{atan((#6)/(#5))}
+\coordinate (A) at (0,0); \coordinate (H) at ({#5},0); \coordinate (P) at ({#5},{#6});
+\draw[mms/line] (A)--(H)--(P)--cycle;
+\LessonElevenRightAngle{A}{H}{P}
+\draw[mms/mark] (.21,0) arc[start angle=0,end angle=\anglevalue,radius=.21];
+\node[below left,inner sep=2pt] at (A) {$#2$};
+\node[below right,inner sep=2pt] at (H) {$#3$};
+\node[above,inner sep=2pt] at (P) {$#4$};
+\end{tikzpicture}}
+
+% MMS1 例3 取等截面：H=(0,0)，C=(3/sqrt(5),0)，D=(8/(3sqrt(5)),2sqrt(11)/(3sqrt(5)))．
+\newcommand{\FigSkewMinCut}{%
+\begin{tikzpicture}[scale=1.22]
+\coordinate (H) at (0,0); \coordinate (C) at ({3/sqrt(5)},0);
+\coordinate (D) at ({8/(3*sqrt(5))},{2*sqrt(11)/(3*sqrt(5))});
+\draw[mms/line] (H)--(C)--(D)--cycle;
+\draw[mms/mark] (.32,0) arc[start angle=0,end angle={acos(4*sqrt(3)/9)},radius=.32];
+\node at (20:.55) {$\theta_0$};
+\node[below] at (H) {$H$}; \node[below right] at (C) {$C$}; \node[above right] at (D) {$D$};
+\node[below,inner sep=1.5pt] at ($(H)!.55!(C)$) {$\frac{3}{\sqrt5}$};
+\node[right,inner sep=2pt] at ($(C)!.55!(D)$) {$1$};
+\end{tikzpicture}}
+
+% MMS1 例8 底面：O1=(0,1)，G=(sqrt(2),1)，截面圆过 B、C、D．
+\newcommand{\FigSphereCenterBase}{%
+\begin{tikzpicture}[scale=.63]
+\coordinate (A) at (0,0); \coordinate (B) at ({sqrt(2)},0);
+\coordinate (C) at ({sqrt(2)},2); \coordinate (D) at (0,{1+sqrt(3)});
+\coordinate (O) at (0,1); \coordinate (G) at ({sqrt(2)},1);
+\draw[mms/aux] (O) circle ({sqrt(3)});
+\draw[mms/line] (A)--(B)--(C)--(D)--cycle;
+\draw[mms/mark] (O)--(B) (O)--(C);
+\draw[mms/aux] (O)--(G);
+\LessonElevenRightAngle{O}{G}{C}
+\foreach \p/\pos in {A/below left,B/below right,C/above right,D/above,G/right}{
+  \node[\pos] at (\p) {$\p$};
+}
+\node[mms/point] at (O) {};
+\node[left] at (O) {$O_1$};
+\end{tikzpicture}}
+
+% MMS1 例10：在 p×q 的同一矩形中画 AB 与平移后的 C'D'；p=2sqrt(3)，q=2．
+\newcommand{\FigOppositeEdgeAngle}{%
+\begin{tikzpicture}[scale=.65]
+\coordinate (A) at (0,2); \coordinate (B) at ({2*sqrt(3)},0);
+\coordinate (C) at (0,0); \coordinate (D) at ({2*sqrt(3)},2);
+\coordinate (I) at ($(A)!.5!(B)$);
+\draw[mms/line] (A)--(C)--(B)--(D)--cycle;
+\draw[mms/mark] (A)--(B) (C)--(D);
+\draw[mms/mark] ($(I)+(-30:.48)$) arc[start angle=-30,end angle=30,radius=.48];
+\node at ($(I)+(.94,0)$) {$\frac\pi3$};
+\node[above left] at (A) {$A$}; \node[below right] at (B) {$B$};
+\node[below left] at (C) {$C'$}; \node[above right] at (D) {$D'$};
+\end{tikzpicture}}
+
+% MMS1 例11：棱经过 D 沿 y 轴；示例沿用 ∠ADC=115°，α=65°．两射线的垂棱分量同取 1.55．
+\newcommand{\FigFoldComponents}{%
+\begin{tikzpicture}[x={(-.57cm,-.25cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=.83]
+\pgfmathsetmacro{\projlength}{1.55*cos(115)/sin(115)}
+\coordinate (D) at (0,0,0);
+\coordinate (V) at (1.55,0,0);
+\coordinate (U) at ({1.55*cos(65)},0,{1.55*sin(65)});
+\coordinate (B) at (1.55,{-\projlength},0);
+\coordinate (Ap) at ({1.55*cos(65)},\projlength,{1.55*sin(65)});
+\draw[mms/line] (0,-1.55,0)--(0,2.12,0) node[right] {$CD$};
+\draw[mms/line] (Ap)--(D)--(B);
+\draw[mms/mark] (U)--(D)--(V);
+\draw[mms/aux] (Ap)--(U) (B)--(V);
+\draw[mms/mark] plot[domain=0:65,samples=24,variable=\ang] ({.51*cos(\ang)},0,{.51*sin(\ang)});
+\node at (.65,0,.40) {$\alpha$};
+\node[above left] at (Ap) {$A'$}; \node[above right] at (U) {$U$};
+\node[below left] at (V) {$V$}; \node[below right] at (B) {$B$};
+\node[above right] at (D) {$D$};
+\end{tikzpicture}}
+
+% MMS1 例12：垂直于两面交线的截面．图取两平面的锐角 δ=arccos(sqrt(3)/9)．
+\newcommand{\FigFoldTargetNormals}{%
+\begin{tikzpicture}[scale=.82]
+\pgfmathsetmacro{\anglevalue}{acos(sqrt(3)/9)}
+\pgfmathsetmacro{\secondnormal}{90+\anglevalue}
+\draw[mms/line] (0,0)--(1.55,0) node[right] {$PCD$};
+\draw[mms/line] (0,0)--(\anglevalue:1.6) node[right] {$PBF$};
+\draw[mms/vector] (0,0)--(0,1.25) node[above left] {$\vec n_1$};
+\draw[mms/vector] (0,0)--(\secondnormal:1.25) node[left] {$-\vec n_2$};
+\draw[mms/mark] (.50,0) arc[start angle=0,end angle=\anglevalue,radius=.50];
+\node at (39:.77) {$\delta$};
+\node[mms/point] at (0,0) {}; \node[below] at (0,0) {$P$};
+\end{tikzpicture}}
+
+% MMS2 例6：在平面 PBD 内，F=(0,0)，D=(8/sqrt(5),0)，B=(-2/sqrt(5),0)，P=(8/sqrt(5),2)．
+\newcommand{\FigPFDSection}{%
+\begin{tikzpicture}[scale=.58]
+\pgfmathsetmacro{\ang}{atan(sqrt(5)/4)}
+\coordinate (F) at (0,0); \coordinate (D) at ({8/sqrt(5)},0);
+\coordinate (B) at ({-2/sqrt(5)},0); \coordinate (P) at ({8/sqrt(5)},2);
+\draw[mms/line] (B)--(D)--(P)--cycle;
+\draw[mms/mark] (F)--(P);
+\LessonElevenRightAngle{F}{D}{P}
+\draw[mms/mark] (.56,0) arc[start angle=0,end angle=\ang,radius=.56];
+\draw[mms/aux] (\ang:.41) arc[start angle=\ang,end angle=180,radius=.41];
+\node at (13:.88) {$\theta$};
+\node at (104:.77) {$\pi-\theta$};
+\node[below] at (F) {$F$}; \node[below] at (B) {$B$};
+\node[below] at (D) {$D$}; \node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% MMS2 例7：PMN 截面内 M=(-1,0)，N=(1,0)，O=(0,0)，P=(0,3)，H=(4/5,3/5)．
+\newcommand{\FigPMNSection}{%
+\begin{tikzpicture}[scale=.69]
+\coordinate (M) at (-1,0); \coordinate (N) at (1,0); \coordinate (O) at (0,0);
+\coordinate (P) at (0,3); \coordinate (H) at (.8,.6);
+\draw[mms/line] (M)--(N)--(P)--cycle;
+\draw[mms/aux] (P)--(O);
+\draw[mms/mark] (M)--(H);
+\LessonElevenRightAngle{M}{H}{P}
+\foreach \p/\pos in {M/below left,N/below right,O/below,P/above,H/right}{
+  \node[mms/point] at (\p) {}; \node[\pos] at (\p) {$\p$};
+}
+\end{tikzpicture}}
+
+% MMS2 例8：示例取两位置 lambda=.34,.66，H_i=(2sqrt(3)/7,lambda,4/7)；
+% 平面 A1BC 的法向量平行于 (2,0,-sqrt(3))．
+\newcommand{\FigPrismInvariantVolume}{%
+\begin{tikzpicture}[x={(-.48cm,-.29cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.83]
+\coordinate (B) at (0,0,0); \coordinate (C) at (0,1,0);
+\coordinate (A) at ({sqrt(3)/2},.5,0);
+\coordinate (At) at ({sqrt(3)/2},.5,1); \coordinate (Bt) at (0,0,1); \coordinate (Ct) at (0,1,1);
+\filldraw[mms/face,draw=mmsMain] (B)--(C)--(At)--cycle;
+\draw[mms/line] (At)--(Bt)--(Ct)--(At) (B)--(Bt) (C)--(Ct) (A)--(At);
+\draw[mms/hidden] (B)--(A)--(C);
+\foreach \i/\s/\pos in {1/.34/above left,2/.66/above right}{
+  \coordinate (P) at (0,\s,1);
+  \coordinate (H) at ({2*sqrt(3)/7},\s,{4/7});
+  \draw[mms/mark] (P)--(H);
+  \node[mms/point] at (P) {};
+  \node[\pos,inner sep=2pt] at (P) {$P_{\i}$};
+}
+\foreach \p/\q/\pos in {B/B/below left,C/C/below right,At/A_1/left,Bt/B_1/above left,Ct/C_1/right}{
+  \node[\pos] at (\p) {$\q$};
+}
+\end{tikzpicture}}
+
+% MMS2 例10与例13：公共坐标 P=(0,0,2)，D=(0,4,0)，底面点 X=(2,2,0)，
+% B=(2,0,0)，B 在平面 PDX 的垂足 H=(7/3,1/3,2/3)．参数为底面点标号 E 或 C．
+\newcommand{\FigPDEProjection}[1]{%
+\begin{tikzpicture}[x={(-.80cm,-.15cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=.61]
+\coordinate (P) at (0,0,2); \coordinate (D) at (0,4,0);
+\coordinate (X) at (2,2,0); \coordinate (B) at (2,0,0);
+\coordinate (H) at ({7/3},{1/3},{2/3});
+\filldraw[mms/face,draw=mmsMain] (P)--(D)--(X)--cycle;
+\draw[mms/line] (P)--(B)--(X);
+\draw[mms/aux] (X)--(H);
+\draw[mms/mark] (P)--(H)--(B);
+\LessonElevenRightAngle{B}{H}{P}
+\node[above] at (P) {$P$}; \node[below right] at (D) {$D$};
+\node[below] at (X) {$#1$}; \node[below left] at (B) {$B$};
+\node[left] at (H) {$H$};
+\end{tikzpicture}}
+
+% MMS2 例11：Q=(0,0,1)，D=(3,0,0)，F=(3,1,0)，E=(0,1,1) 构成平行四边形．
+\newcommand{\FigEdgeMidline}{%
+\begin{tikzpicture}[x={(-.53cm,-.32cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=.91]
+\coordinate (A) at (0,0,0); \coordinate (P) at (0,0,2);
+\coordinate (Q) at (0,0,1); \coordinate (D) at (3,0,0);
+\coordinate (B) at (0,2,0); \coordinate (C) at (3,2,0);
+\coordinate (E) at (0,1,1); \coordinate (F) at (3,1,0);
+\draw[mms/hidden] (P)--(A)--(D) (A)--(B);
+\draw[mms/line] (P)--(B)--(C)--(D)--cycle;
+\filldraw[mms/face,draw=mmsAccent,line width=.65pt] (Q)--(E)--(F)--(D)--cycle;
+\foreach \p/\pos in {A/below,P/above,Q/left,D/below left,B/right,C/below right,E/right,F/below}{
+  \node[mms/point] at (\p) {}; \node[\pos] at (\p) {$\p$};
+}
+\end{tikzpicture}}
+
+% MMS2 例13：PBE 为边长 2sqrt(2) 的等边三角形．
+\newcommand{\FigPBEEquilateral}{%
+\begin{tikzpicture}[scale=.71]
+\coordinate (B) at (0,0); \coordinate (E) at ({2*sqrt(2)},0); \coordinate (P) at ({sqrt(2)},{sqrt(6)});
+\draw[mms/line] (B)--(E)--(P)--cycle;
+\draw[mms/mark] (.47,0) arc[start angle=0,end angle=60,radius=.47];
+\node at (26:.90) {$60^\circ$};
+\node[below left] at (B) {$B$}; \node[below right] at (E) {$E$}; \node[above] at (P) {$P$};
+\end{tikzpicture}}
+
+% MMS2 例14：按 AC=AD=1 作三个截面，CD=sqrt(2)，AB=BC=sqrt(2)/2，BD=sqrt(6)/2．
+\newcommand{\FigTwoProjections}{%
+\begin{tikzpicture}[scale=1.1]
+\foreach \shift/\base/\height/\a/\b/\c/\ang in
+  {0/1/1/C/A/D/45,2.08/{sqrt(6)/2}/{sqrt(2)/2}/D/B/C/30,4.32/{sqrt(2)/2}/{sqrt(2)/2}/A/B/C/45}{
+  \begin{scope}[shift={(\shift,0)}]
+    \coordinate (A) at (0,0); \coordinate (H) at ({\base},0); \coordinate (P) at ({\base},{\height});
+    \draw[mms/line] (A)--(H)--(P)--cycle;
+    \LessonElevenRightAngle{A}{H}{P}
+    \draw[mms/mark] (.21,0) arc[start angle=0,end angle=\ang,radius=.21];
+    \node at ({.49*cos(\ang/2)},{.49*sin(\ang/2)}) {\scriptsize $\ang^\circ$};
+    \node[below left,inner sep=2pt] at (A) {$\a$};
+    \node[below right,inner sep=2pt] at (H) {$\b$};
+    \node[above,inner sep=2pt] at (P) {$\c$};
+  \end{scope}
+}
+\end{tikzpicture}}
+
+% MMS1 例1：球坐标取 r=2.5，极角 pi/4，方位角 pi/4，A=(r/2,r/2,r/sqrt(2))．
+\newcommand{\FigSphericalAngles}{%
+\begin{tikzpicture}[x={(-.53cm,-.30cm)},y={(1.15cm,0cm)},z={(0cm,1cm)},scale=.85]
+\coordinate (B) at (0,0,0); \coordinate (A) at (1.25,1.25,{2.5/sqrt(2)});
+\coordinate (Ap) at (1.25,1.25,0);
+\draw[mms/line,->] (B)--(2.10,0,0) node[below] {$x$};
+\draw[mms/line,->] (B)--(0,2.42,0) node[right] {$y$};
+\draw[mms/line,->] (B)--(0,0,2.31) node[above] {$z=l$};
+\draw[mms/mark] (B)--(A) node[midway,right] {$r$};
+\draw[mms/aux] (A)--(Ap)--(B);
+\draw[mms/mark] plot[domain=0:45,samples=18,variable=\ang] ({.49*cos(\ang)},{.49*sin(\ang)},0);
+\draw[mms/mark] plot[domain=0:45,samples=18,variable=\ang]
+  ({.53*sin(\ang)/sqrt(2)},{.53*sin(\ang)/sqrt(2)},{.53*cos(\ang)});
+\node[below] at (.55,.20,0) {$\varphi$};
+\node at (.63,.20,.55) {$\frac\pi4$};
+\node[below right] at (B) {$B$};
+\node[above right] at (A) {$A$};
+\node[below right] at (Ap) {$A'$};
+\end{tikzpicture}}
+
+% MMS2 例12：平面 PAC 内，A=(0,0)，P=(0,1)，O=(sqrt(2)/2,0)，J=(sqrt(2)/3,1/3)．
+\newcommand{\FigPBDheight}{%
+\begin{tikzpicture}[scale=1.53]
+\coordinate (A) at (0,0); \coordinate (P) at (0,1);
+\coordinate (O) at ({sqrt(2)/2},0); \coordinate (J) at ({sqrt(2)/3},{1/3});
+\draw[mms/line] (A)--(O)--(P)--cycle;
+\draw[mms/mark] (A)--(J);
+\LessonElevenRightAngle{A}{J}{P}
+\foreach \p/\pos in {A/below left,P/above,O/below right,J/right}{
+  \node[mms/point] at (\p) {}; \node[\pos] at (\p) {$\p$};
+}
+\end{tikzpicture}}

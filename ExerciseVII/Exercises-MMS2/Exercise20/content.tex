@@ -1,0 +1,257 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业第20节：填空题——估算、验证与易错订正；对应寒假讲义第十课（MMS2）板块二（估算）、板块四．题源记录见本目录 SOURCES.md．
+\unit{20}
+\label{m2:ex:20}
+
+对应寒假讲义第十课的估算与易错点订正．填空题只检查最后的结果，求出答案后须验证：由必要条件求得的参数要代回检验，公比为零或为一、二次项系数为零、端点能否取到等情形逐一检查；估算须给出所求量所在的区间，并使近似值的误差小于判断所需的精度．
+
+% 题源ID：EVII-M2-20-P01；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/05-2024虹口二模.pdf（题面第1页，参考答案第5页）；题号：T8；范围：保留原题，仅统一符号和排版；答案与参考答案 3 一致．
+\difficulty{1}
+\begin{exercise}[2024虹口二模·T8]
+已知等比数列 $\left\{a_n\right\}$ 是严格减数列，其前 $n$ 项和为 $S_n$，$a_1=2$．若 $a_1$、$2a_2$、$3a_3$ 成等差数列，则 $\displaystyle\lim_{n\to\infty}S_n=$ \blank[4em]{$3$}．
+\end{exercise}
+\begin{solution}
+设公比为 $q$．由 $4a_2=a_1+3a_3$，得 $4q=1+3q^2$，$q=1$ 或 $q=\dfrac13$．
+
+\begin{branches}
+  \item[$q=1$ 时：] 数列为常数列，不是严格减数列，舍去；
+  \item[$q=\dfrac13$ 时：] $a_n=2\times\left(\dfrac13\right)^{n-1}$ 严格减，符合题意．
+\end{branches}
+所以 $S_n=3\left(1-\left(\dfrac13\right)^n\right)$，$\displaystyle\lim_{n\to\infty}S_n=3$．
+\end{solution}
+\begin{remark}
+由方程求得的公比须用题设的单调性检验；$q=1$ 时求和公式 $\dfrac{a_1\left(1-q^n\right)}{1-q}$ 也不能使用．
+\end{remark}
+
+% 题源ID：EVII-M2-20-P02；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/08-2025宝山二模.pdf（题面第1页）；题号：T11；范围：保留原题，仅统一符号和排版；原卷参考答案为图片未能读出，答案 9 经独立验算．
+\difficulty{2}
+\begin{exercise}[2025宝山二模·T11]
+某分公司经销一产品，每件产品的成本为 $5$ 元，且每件产品需向总公司交 $2$ 元的管理费．预计每件产品的售价为 $x$ 元（$8\leq x\leq11$）时，一年的销售量为 $\left(12-x\right)^2$ 万件，则每件产品售价为 \blank[3em]{$9$} 元时，该分公司一年的利润达到最大值（结果精确到 $1$ 元）．
+\end{exercise}
+\begin{solution}
+一年的利润 $L\left(x\right)=\left(x-7\right)\left(12-x\right)^2$（万元），$8\leq x\leq11$．$L'\left(x\right)=\left(12-x\right)^2-2\left(x-7\right)\left(12-x\right)=\left(12-x\right)\left(26-3x\right)$．
+
+$8\leq x<\dfrac{26}3$ 时 $L'\left(x\right)>0$，$\dfrac{26}3<x\leq11$ 时 $L'\left(x\right)<0$，故 $x=\dfrac{26}3\approx8.67$ 时利润最大．精确到 $1$ 元，售价为 $9$ 元．
+
+检验：售价取整数元时，$L\left(8\right)=16$，$L\left(9\right)=18$，$L\left(10\right)=12$，$9$ 元时利润最大，与四舍五入的结果一致．
+\end{solution}
+\begin{remark}
+最大值点的近似值不一定是整数自变量中的最优值；售价只取整数时，须比较最大值点两侧相邻整数处的函数值．
+\end{remark}
+
+% 题源ID：EVII-M2-20-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/16-2025长宁二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T7；范围：仅统一符号和排版．教学功能：统一对数底数并核对分母．
+\difficulty{1}
+\begin{exercise}[2025长宁二模·T7]
+已知 $\log_{18}9=a$，$18^b=5$，用 $a$、$b$ 表示 $\log_{36}45=$\blank[4em]{$\dfrac{a+b}{2-a}$}．
+\end{exercise}
+\begin{solution}
+由已知，$\ln9=a\ln18$，$\ln5=b\ln18$，故 $\ln45=\left(a+b\right)\ln18$，$\ln36=\ln\dfrac{18^2}9=\left(2-a\right)\ln18>0$．因此 $\log_{36}45=\dfrac{\ln45}{\ln36}=\dfrac{a+b}{2-a}$．
+\end{solution}
+
+% 题源ID：EVII-M2-20-P08；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/11-2025松江二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T6；范围：数据与设问不变，将原右侧表格移至题干下方．教学功能：以回归直线经过样本中心核验回归系数．
+\difficulty{1}
+\begin{exercise}[2025松江二模·T6]
+根据下表所示的样本数据，用最小二乘法求得线性回归方程为 $\widehat y=\widehat ax+10.3$，则回归系数 $\widehat a=$\blank[4em]{$-0.7$}．
+\begin{datatable}{cccccc}
+$x$&$6$&$8$&$9$&$10$&$12$\\
+\midrule
+$y$&$6$&$5$&$4$&$3$&$2$\\
+\end{datatable}
+\end{exercise}
+\begin{solution}
+样本中心为 $\left(\overline x,\overline y\right)=\left(9,4\right)$．回归直线经过样本中心，故 $4=9\widehat a+10.3$，得 $\widehat a=-0.7$．\par 代入公式检验：$\displaystyle\sum\left(x_i-9\right)\left(y_i-4\right)=-14$，$\displaystyle\sum\left(x_i-9\right)^2=20$，其比值确为 $-0.7$．
+\end{solution}
+
+% 题源ID：EVII-M2-20-P09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/10-2025金山二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T8；范围：仅统一符号和排版．教学功能：用中项与根的和避免逐个求根．
+\difficulty{1}
+\begin{exercise}[2025金山二模·T8]
+设 $\left\{a_n\right\}$ 是等差数列，若 $a_3$、$a_7$ 分别是函数 $y=x^2-4x+2$ 的两个零点，则 $a_5=$\blank[4em]{$2$}．
+\end{exercise}
+\begin{solution}
+由韦达定理，$a_3+a_7=4$．又等差数列的中项满足 $2a_5=a_3+a_7$，故 $a_5=2$；两个零点与 $a_3,a_7$ 的对应次序不影响结果．
+\end{solution}
+
+% 题源ID：EVII-M2-20-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/04-2025虹口二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T3；范围：仅统一符号和排版．教学功能：直接用二倍角恒等式避免不必要的符号分类．
+\difficulty{1}
+\begin{exercise}[2025虹口二模·T3]
+若 $\sin\alpha=\dfrac23$，则 $\cos2\alpha=$\blank[4em]{$\dfrac19$}．
+\end{exercise}
+\begin{solution}
+由二倍角公式，$\cos2\alpha=1-2\sin^2\alpha=1-2\times\dfrac49=\dfrac19$．该公式不需要确定 $\alpha$ 的象限．
+\end{solution}
+
+% 题源ID：EVII-M2-20-P11；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/05-2025闵行二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T3；范围：仅统一符号和排版．教学功能：先化简复数再按模的定义验算．
+\difficulty{1}
+\begin{exercise}[2025闵行二模·T3]
+已知 $\mathrm i$ 是虚数单位，则 $\left\lvert\dfrac{1+\mathrm i}{\mathrm i}\right\rvert=$\blank[4em]{$\sqrt2$}．
+\end{exercise}
+\begin{solution}
+$\dfrac{1+\mathrm i}{\mathrm i}=1-\mathrm i$，故其模为 $\sqrt{1^2+\left(-1\right)^2}=\sqrt2$．
+\end{solution}
+
+% 题源ID：EVII-M2-20-P12；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/10-2025静安一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T6；范围：保留原题，仅统一符号和排版．教学功能：正弦定理与二倍角公式配合消去角 A．
+\difficulty{1}
+\begin{exercise}[2025静安一模·T6]
+在 $\triangle ABC$ 中，已知 $BC=5$，$AC=4$，$A=2B$，则 $\cos B=$\blank[3em]{$\dfrac58$}．
+\end{exercise}
+\begin{solution}
+由正弦定理，$\dfrac{\sin A}{\sin B}=\dfrac{BC}{AC}=\dfrac54$．又 $A=2B$ 且 $\sin B>0$，故 $\dfrac{2\sin B\cos B}{\sin B}=\dfrac54$，得 $\cos B=\dfrac58$．
+\end{solution}
+
+% 题源ID：EVII-M2-20-P03；类别：规范化整理；精确路径：MMSHandout/2027Winter/references/2026天津.pdf（第2页；非官方排版，网址 https://gaokao-math.pages.dev/普通高考/2026/2026天津.pdf）；题号：T19（1）（2）（i）；范围：取原第（1）问与第（2）问（i），删去（ii）；原排版第二问序号误印为“(1)”，改为（b）；“或”写入描述法的条件；原卷无答案，答案经独立验算与穷举．
+\difficulty{2}
+\begin{exercise}[2026天津卷·T19]
+已知等差数列 $\left\{a_n\right\}$ 与等比数列 $\left\{b_n\right\}$ 满足：$a_1=2$，$b_1=1$，$a_2=b_1+b_2$，$a_4=b_3-b_1$．
+
+\begin{parts}
+  \item
+  求数列 $\left\{a_n\right\}$、$\left\{b_n\right\}$ 的通项公式；
+  \answerspace{9}
+
+  \item
+  记 $E_n=\left\{x\in\R\mid x\leq n,\ \text{存在}\ k\in\N^*\ \text{使}\ x=a_k\ \text{或}\ x=b_k\right\}$，$c_n$ 为 $E_n$ 中的元素个数，求 $c_{3^n}$．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 设公差为 $d$，公比为 $q$（$q\neq0$）．由 $2+d=1+q$，$2+3d=q^2-1$，得 $d^2-d-2=0$，$d=2$ 或 $d=-1$．
+  \begin{branches}
+    \item[$d=-1$ 时：] $q=0$，不是等比数列的公比，舍去；
+    \item[$d=2$ 时：] $q=3$．
+  \end{branches}
+  因此 $a_n=2n$，$b_n=3^{n-1}$．
+  \item $a_k$ 都是偶数，$b_k$ 都是奇数，两数列没有公共项，$c_{3^n}$ 等于两数列中不超过 $3^n$ 的项数之和．
+
+  $2k\leq3^n\Longleftrightarrow k\leq\dfrac{3^n-1}2$（$3^n$ 为奇数），有 $\dfrac{3^n-1}2$ 项；$3^{k-1}\leq3^n\Longleftrightarrow k\leq n+1$，有 $n+1$ 项．
+
+  因此 $c_{3^n}=\dfrac{3^n-1}2+n+1=\dfrac{3^n+2n+1}2$．
+\end{parts}
+\end{solution}
+\begin{remark}
+（1）解方程组得到两组解，须用等比数列的公比不为零检验；（2）计数前先检查两个数列有无公共项，避免重复计数．
+\end{remark}
+
+% 题源ID：EVII-M2-20-P04；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/142-2023嘉定一模.pdf（题面第2页，参考答案第5页）；题号：T16；范围：选择题改为解答题：引入 p_n=6n·sin(π/(6n))，第（a）问证明 p_n<π 且随 n 增大而增大，第（b）问求最小的 n；删去四个选项；结论与参考答案 C（n=10）一致．
+\difficulty{2}
+\begin{exercise}[2023嘉定一模·T16]
+中国古代数学家用圆内接正 $6n$ 边形的周长来近似计算圆周长，以估计圆周率 $\pi$ 的值．记 $p_n=6n\sin\dfrac\pi{6n}$（$n\in\N^*$），它是单位圆内接正 $6n$ 边形的周长的一半．
+
+\begin{parts}
+  \item
+  证明：$p_n<\pi$，且 $p_n$ 随 $n$ 的增大而增大；
+  \answerspace{9}
+
+  \item
+  若据此证明 $\pi>3.14$，即要求 $p_n>3.14$，求正整数 $n$ 的最小值（可以使用计算器）．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 设 $t=\dfrac\pi{6n}\in\left(0,\dfrac\pi6\right]$，则 $p_n=\pi\cdot\dfrac{\sin t}t$．记 $u\left(t\right)=\dfrac{\sin t}t$，$u'\left(t\right)=\dfrac{t\cos t-\sin t}{t^2}=\dfrac{\cos t\left(t-\tan t\right)}{t^2}$．
+
+  $t\in\left(0,\dfrac\pi2\right)$ 时 $\tan t>t$，$\cos t>0$，故 $u'\left(t\right)<0$，$u\left(t\right)$ 严格减．又 $\sin t<t$，$u\left(t\right)<1$，故 $p_n<\pi$．
+
+  $n$ 增大时 $t$ 减小，$u\left(t\right)$ 增大，故 $p_n$ 随 $n$ 的增大而增大．
+  \item $p_8=48\sin3.75^\circ\approx3.13935$，$p_9=54\sin\left(\dfrac{10}3\right)^\circ\approx3.13984$，$p_{10}=60\sin3^\circ\approx3.14016$．
+
+  $p_8$、$p_9$ 都小于 $3.14$；$\sin3^\circ$ 的值精确到 $10^{-6}$ 为 $0.052336$．
+
+  $p_{10}=60\sin3^\circ>60\times\left(0.052336-0.000001\right)=3.1401>3.14$，故 $p_{10}>3.14$．
+
+  由（1），$n\geq10$ 时 $p_n\geq p_{10}>3.14$，$n\leq9$ 时 $p_n\leq p_9<3.14$．
+
+  因此 $n$ 的最小值为 $10$．
+\end{parts}
+\end{solution}
+\begin{remark}
+估算须控制误差：$p_{10}$ 与 $3.14$ 只相差约 $0.00016$，$\sin3^\circ$ 至少要保留六位小数才能作出判断；由单调性说明 $10$ 是满足条件的最小值，不必逐个检验更大的 $n$．
+\end{remark}
+
+% 题源ID：EVII-M2-20-P05；类别：原创；精确路径：—；题号：—；范围：订正题：对数函数值域为 R 时把条件误作方程有实数解（漏二次项系数为零与开口向下的情形）；订正为 [1,+∞)，并与定义域为 R 的条件（[0,1)）对照．
+\difficulty{2}
+\begin{exercise}
+已知 $a\in\R$，函数 $f\left(x\right)=\lg\left(ax^2+2ax+1\right)$．某同学求使 $f\left(x\right)$ 的值域为 $\R$ 的实数 $a$ 的取值范围，解答如下：由 $f\left(x\right)$ 的值域为 $\R$，得方程 $ax^2+2ax+1=0$ 有实数解，故 $\Delta=4a^2-4a\geq0$，解得 $a\leq0$ 或 $a\geq1$．
+
+\begin{parts}
+  \item
+  指出这一解答的错误，并订正；
+  \answerspace{10}
+
+  \item
+  若 $f\left(x\right)$ 的定义域为 $\R$，求实数 $a$ 的取值范围．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 记 $u\left(x\right)=ax^2+2ax+1$．$f\left(x\right)$ 的值域为 $\R$，当且仅当 $u\left(x\right)$ 能取遍全部正数，即 $u$ 的值域包含 $\left(0,+\infty\right)$；方程 $u\left(x\right)=0$ 有实数解与此不等价．错误有两处：
+  \begin{branches}
+    \item[$a=0$ 时：] $u\left(x\right)=1$，$f\left(x\right)=0$，值域为 $\left\{0\right\}$，且此时方程不是二次方程，不能用判别式；
+    \item[$a<0$ 时：] $u\left(x\right)$ 的最大值为 $u\left(-1\right)=1-a$，$u$ 只能取到 $\left(0,1-a\right]$ 中的正数，$f$ 的值域为 $\left(-\infty,\lg\left(1-a\right)\right]$，不是 $\R$．
+  \end{branches}
+  订正：须 $a>0$，且 $u$ 的最小值 $u\left(-1\right)=1-a\leq0$，此时 $u$ 的值域 $\left[1-a,+\infty\right)$ 包含 $\left(0,+\infty\right)$．因此 $a$ 的取值范围是 $\left[1,+\infty\right)$．
+  \item 定义域为 $\R$，当且仅当对任意 $x\in\R$，$u\left(x\right)>0$．
+  \begin{branches}
+    \item[$a=0$ 时：] $u\left(x\right)=1>0$，符合；
+    \item[$a>0$ 时：] 须 $\Delta=4a^2-4a<0$，得 $0<a<1$；
+    \item[$a<0$ 时：] $x$ 足够大可使 $u\left(x\right)<0$（如 $x=\left\lvert\dfrac2a\right\rvert+1$ 时 $u\left(x\right)=ax\left(x+2\right)+1<-2\left(x+2\right)+1<0$），不符合．
+  \end{branches}
+  因此 $a$ 的取值范围是 $\left[0,1\right)$．
+\end{parts}
+\end{solution}
+\begin{remark}
+值域为 $\R$ 看真数的值域是否包含全部正数，定义域为 $\R$ 看真数是否恒正；二次项系数含参数时，系数为零的情形须单独讨论．
+\end{remark}
+
+% 题源ID：EVII-M2-20-P06；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/147-2023闵行一模.pdf（题面第4页）；题号：T21；范围：“定义”二字删去，C 关系的定义改为“若……，则称……”；（2）（3）问不变；原卷参考答案未能读出，答案经独立验算．
+\difficulty{3}
+\begin{exercise}[2023闵行一模·T21]
+如果函数 $y=f\left(x\right)$ 和 $y=g\left(x\right)$ 的图像上分别存在点 $M$ 和 $N$ 关于 $x$ 轴对称，则称函数 $y=f\left(x\right)$ 和 $y=g\left(x\right)$ 具有 $C$ 关系．
+
+\begin{parts}
+  \item
+  判断函数 $f\left(x\right)=\log_2\left(8x^2\right)$ 和 $g\left(x\right)=\log_{\dfrac12}x$ 是否具有 $C$ 关系；
+  \answerspace{5}
+
+  \item
+  若函数 $f\left(x\right)=a\sqrt{x-1}$ 和 $g\left(x\right)=-x-1$ 不具有 $C$ 关系，求实数 $a$ 的取值范围；
+  \answerspace{8}
+
+  \item
+  若函数 $f\left(x\right)=x\mathrm e^x$ 和 $g\left(x\right)=m\sin x$（$m<0$）在区间 $\left(0,\pi\right)$ 上具有 $C$ 关系，求实数 $m$ 的取值范围．
+  \answerspace{9}
+\end{parts}
+\end{exercise}
+\begin{solution}
+两函数具有 $C$ 关系，当且仅当存在两个函数共同定义域内的 $x_0$，使 $f\left(x_0\right)=-g\left(x_0\right)$．
+\begin{parts}
+  \item 具有．共同定义域为 $\left(0,+\infty\right)$，$f\left(x\right)=-g\left(x\right)\Longleftrightarrow\log_2\left(8x^2\right)=\log_2x\Longleftrightarrow8x^2=x$，$x>0$ 时得 $x=\dfrac18$，点 $M\left(\dfrac18,-3\right)$ 与 $N\left(\dfrac18,3\right)$ 关于 $x$ 轴对称．
+  \item 具有 $C$ 关系 $\Longleftrightarrow$ 方程 $a\sqrt{x-1}=x+1$ 在 $\left[1,+\infty\right)$ 上有解．设 $s=\sqrt{x-1}\geq0$，方程化为 $as=s^2+2$．
+  \begin{branches}
+    \item[$s=0$ 时：] 不成立；
+    \item[$s>0$ 时：] $a=s+\dfrac2s$，它的取值范围是 $\left[2\sqrt2,+\infty\right)$（$s=\sqrt2$ 时取等号）．
+  \end{branches}
+  故具有 $C$ 关系当且仅当 $a\geq2\sqrt2$．
+
+  因此不具有 $C$ 关系时，$a$ 的取值范围是 $\left(-\infty,2\sqrt2\right)$．
+  \item 在 $\left(0,\pi\right)$ 上具有 $C$ 关系 $\Longleftrightarrow$ 方程 $x\mathrm e^x=-m\sin x$ 在 $\left(0,\pi\right)$ 上有解 $\Longleftrightarrow$ $-m$ 属于 $h\left(x\right)=\dfrac{x\mathrm e^x}{\sin x}$（$0<x<\pi$）的值域．
+
+  $h'\left(x\right)=\dfrac{\mathrm e^x\left[\left(1+x\right)\sin x-x\cos x\right]}{\sin^2x}$．
+  \begin{branches}
+    \item[$0<x<\dfrac\pi2$ 时：] $\tan x>x$，$\sin x-x\cos x>0$；
+    \item[$\dfrac\pi2\leq x<\pi$ 时：] $-x\cos x\geq0$．
+  \end{branches}
+  两种情形都有 $\left(1+x\right)\sin x-x\cos x>0$，$h$ 在 $\left(0,\pi\right)$ 上严格增．
+
+  $x\to0^+$ 时 $\dfrac x{\sin x}\to1$，$\mathrm e^x\to1$，$h\left(x\right)\to1$；$x\to\pi^-$ 时 $\sin x\to0^+$，$h\left(x\right)\to+\infty$．$h$ 连续且严格增，值域为 $\left(1,+\infty\right)$，$1$ 取不到．
+
+  由 $-m>1$，得 $m$ 的取值范围是 $\left(-\infty,-1\right)$．
+\end{parts}
+\end{solution}
+\begin{remark}
+（2）中不具有 $C$ 关系是方程无解，先求有解时的范围再取补集；（3）中 $h$ 的值域端点 $1$ 是极限值、取不到，故 $m=-1$ 不符合．
+\end{remark}
+
+\answertable

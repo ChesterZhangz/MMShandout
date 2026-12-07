@@ -1,0 +1,904 @@
+% 第四课 周期、等值与单调性的深入应用（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{周期与最小正周期}
+
+设函数 $y=f\left(x\right)$ 的定义域为 $D$．若存在非零常数 $T$，使得对任意 $x\in D$，都有 $x+T\in D$，且 $f\left(x+T\right)=f\left(x\right)$，则称 $y=f\left(x\right)$ 为\term{周期函数}，$T$ 为它的一个\term{周期}；若在所有正周期中存在最小的一个，则称它为\term{最小正周期}．以下函数的定义域除特别说明外均为 $\R$．
+
+\begin{conclusion}[周期的运算]\label{c:period}
+\begin{points}
+\item 若 $T$、$S$ 是 $f\left(x\right)$ 的周期，则非零的 $mT+nS$（$m,n\in\Z$）也是 $f\left(x\right)$ 的周期．
+\item 若 $f\left(x\right)$ 有最小正周期 $\tau$，则 $f\left(x\right)$ 的每一个周期都是 $\tau$ 的整数倍．
+\item 两个正周期 $T$、$S$ 之比为既约分数 $\dfrac pq$ 时，$\dfrac Tp$ 是周期．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\begin{points}
+\item 由 $f\left(x\right)=f\left(\left(x-T\right)+T\right)=f\left(x-T\right)$，$-T$ 也是周期；若 $T$、$S$ 都是周期，则 $f\left(x+T+S\right)=f\left(x+T\right)=f\left(x\right)$．
+
+反复应用，得\mbox{结论~\ref{c:period}（1）}．
+\item 设 $T$ 为任一正周期，取正整数 $k$ 使 $k\tau\leq T<\left(k+1\right)\tau$，记 $r=T-k\tau\in\left[0,\tau\right)$．
+
+若 $r>0$，则由\mbox{结论~\ref{c:period}（1）}，$r$ 是小于 $\tau$ 的正周期，矛盾；所以 $T=k\tau$．
+\item 记 $r=\dfrac Tp=\dfrac Sq$，则 $T=pr$，$S=qr$．
+
+由裴蜀定理，存在整数 $m$、$n$ 使 $mp+nq=1$，于是 $mT+nS=\left(mp+nq\right)r=r$，由\mbox{结论~\ref{c:period}（1）}，$r$ 是周期．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+证明函数不是周期函数，常用反证法：设 $P>0$ 是周期，取正整数 $m$ 使 $mP$ 越过某一界限，由 $f\left(mP\right)=f\left(0\right)$ 推出矛盾（例~1 论断③取 $mP\geq2T$）；也可指出某个特征在平移下不保持，例如函数在每个有限区间上有界，而在 $\R$ 上无界（周期函数在 $\R$ 上的值域等于它在一个周期长的区间上的值域）．
+
+最小正周期不存在有两种情形：常值函数；两个周期之比为无理数（例~2）．
+
+周期可以任意小的函数若在某一点连续，则为常值函数，所以例~2 第（2）问构造的函数必须处处不连续．
+\end{explanation}
+
+\begin{attention}
+“对任意 $a$，存在 $b$，使 $f\left(a\right)=f\left(b\right)$ 且 $\left\lvert a-b\right\rvert=T$”不能推出周期性：$b$ 可以随 $a$ 取 $a+T$ 或 $a-T$，而周期要求同一个平移量对所有 $x$ 成立．
+
+“存在”型条件中的 $b$ 由 $a$ 唯一确定时（如论断①中 $b=-a$），条件才化为恒等式．
+\end{attention}
+
+\importance{3}
+% 题源ID：L04-MMS1-E01；类别：原题；精确路径：素材/2023一模/144-2023青浦一模.pdf；题号：T15；范围：保留原题三个论断与四个选项，仅统一符号和排版．
+\begin{example}[2023青浦一模·T15][36mm]
+已知函数 $y=f\left(x\right)$ 的定义域为 $\R$，给出下列论断：
+\begin{statements}
+\item 若对任意实数 $a$，存在实数 $b$，使得 $f\left(a\right)=f\left(b\right)$，且 $b=-a$，则 $y=f\left(x\right)$ 是偶函数；
+\item 若对任意实数 $a$，存在实数 $b$，使得 $f\left(a\right)<f\left(b\right)$，且 $a<b$，则 $y=f\left(x\right)$ 是增函数；
+\item 常数 $T>0$，若对任意实数 $a$，存在实数 $b$，使得 $f\left(a\right)=f\left(b\right)$，且 $\left\lvert a-b\right\rvert=T$，则 $y=f\left(x\right)$ 是周期函数．
+\end{statements}
+其中正确论断的个数是\choice{$\mathrm B$}
+\begin{choices}
+\task $0$ 个
+\task $1$ 个
+\task $2$ 个
+\task $3$ 个
+\end{choices}
+\end{example}
+
+\begin{solution}
+\begin{statements}
+\item 正确．
+
+对任意实数 $a$，满足条件的 $b$ 只能是 $-a$，于是 $f\left(a\right)=f\left(-a\right)$ 对一切 $a\in\R$ 成立；又定义域 $\R$ 关于原点对称，由偶函数的定义，$y=f\left(x\right)$ 是偶函数．
+\item 错误．
+
+取 $f\left(x\right)=\left\lvert x\right\rvert$．
+
+对任意实数 $a$，取 $b=\left\lvert a\right\rvert+1$，则 $b>a$，且 $f\left(b\right)=\left\lvert a\right\rvert+1>f\left(a\right)$，条件成立．
+
+但 $-1<0$，而 $f\left(-1\right)=1>0=f\left(0\right)$，$f\left(x\right)$ 不是增函数．
+\item 错误．
+
+取 $f\left(x\right)=\left[\dfrac x{2T}\right]$，其中 $\left[t\right]$ 表示不超过 $t$ 的最大整数．
+
+对任意实数 $a$，设 $\left[\dfrac a{2T}\right]=n$，则 $2nT\leq a<2nT+2T$．
+
+当 $a<2nT+T$ 时取 $b=a+T$，当 $a\geq2nT+T$ 时取 $b=a-T$，两种情形都有 $2nT\leq b<2nT+2T$，故 $f\left(b\right)=n=f\left(a\right)$，且 $\left\lvert a-b\right\rvert=T$，条件成立．
+
+$f\left(x\right)$ 不是周期函数：若 $P$ 是 $f\left(x\right)$ 的周期，由 $-P$ 也是周期，可设 $P>0$．
+
+取正整数 $m$ 使 $mP\geq2T$，则 $f\left(mP\right)\geq1$，而由周期性 $f\left(mP\right)=f\left(0\right)=0$，矛盾．
+
+\centerfigure{\FigFloorSteps}{$T=1$，$f\left(x\right)=\left[\frac x2\right]$：每个 $a$ 都有相距 $1$ 且函数值相等的 $b$}
+\end{statements}
+
+\result{所以正确论断的个数为 $1$，选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+论断①中 $b$ 由 $a$ 唯一确定，条件即为偶函数的定义；论断③中 $b$ 可以随 $a$ 取 $a+T$ 或 $a-T$，而周期要求同一个平移量对所有 $x$ 成立．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS1-E02；类别：原创；精确路径：—；题号：—；范围：两个周期之比为无理数时最小正周期不存在，并构造非常值函数（旧稿 V1-C2-S404-E01～E03 合并重写；删去与例 3（2）方法相同的有理比周期小问）．
+\begin{example}[][60mm]
+设函数 $y=f\left(x\right)$ 的定义域为 $\R$，且 $1$ 与 $\sqrt2$ 都是 $f\left(x\right)$ 的周期．
+\begin{parts}
+\item 证明：$f\left(x\right)$ 不存在最小正周期；
+\item 写出一个满足条件且不是常值函数的函数，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（1）特征：两个周期之比 $\sqrt2$ 为无理数}{若有最小正周期 $\tau$，由结论（2），$1$、$\sqrt2$ 都是 $\tau$ 的整数倍，比值为有理数，矛盾．}
+
+\map{\goal{另证：作任意小的正周期}\from{}结论（1）：$p+q\sqrt2$（$p,q\in\Z$）是周期\from\need{$\left(\sqrt2-1\right)^k=p_k+q_k\sqrt2$（二项式定理）\\[3pt]$0<\left(\sqrt2-1\right)^k<\frac1{2^k}$\from$0<\sqrt2-1<\frac12$}}
+
+\cue{（2）特征：$1$、$\sqrt2$ 须同时为周期}{取对加 $1$、加 $\sqrt2$ 都封闭的数集 $A=\left\{p+q\sqrt2\mid p,q\in\Q\right\}$，令 $x\in A$ 时 $f\left(x\right)=1$，否则 $f\left(x\right)=0$，再由 $\sqrt3\notin A$ 说明 $f$ 不是常值函数．}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item \method{解法一（整数倍性质）}假设 $f\left(x\right)$ 有最小正周期 $\tau$．
+
+由\mbox{结论~\ref{c:period}（2）}，$f\left(x\right)$ 的每一个周期都是 $\tau$ 的整数倍，所以存在正整数 $m$、$n$，使 $1=m\tau$，$\sqrt2=n\tau$．
+
+于是 $\sqrt2=\dfrac nm$ 为有理数，与 $\sqrt2$ 是无理数矛盾．
+
+\result{所以 $f\left(x\right)$ 不存在最小正周期．}
+
+\method{解法二（构造法）}由二项式定理，对正整数 $k$，$\left(\sqrt2-1\right)^k=p_k+q_k\sqrt2$，其中 $p_k$、$q_k$ 为整数．
+
+由\mbox{结论~\ref{c:period}（1）}，$p_k\cdot1+q_k\sqrt2=\left(\sqrt2-1\right)^k$ 是 $f\left(x\right)$ 的正周期．
+
+假设 $\tau$ 是最小正周期．
+
+由 $0<\sqrt2-1<\dfrac12$，$\left(\sqrt2-1\right)^k<\dfrac1{2^k}$；取正整数 $k$ 使 $2^k>\dfrac1\tau$，则 $0<\left(\sqrt2-1\right)^k<\tau$，与 $\tau$ 是最小正周期矛盾．
+
+\result{所以 $f\left(x\right)$ 不存在最小正周期．}
+\item 令 $A=\left\{p+q\sqrt2\mid p,q\in\Q\right\}$，当 $x\in A$ 时 $f\left(x\right)=1$，当 $x\notin A$ 时 $f\left(x\right)=0$．
+
+若 $x\in A$，则 $x+1\in A$，$x+\sqrt2\in A$；若 $x\notin A$，则 $x+1\notin A$（否则 $x=\left(x+1\right)-1\in A$）；以 $\sqrt2$ 代替 $1$，同样的推理得 $x+\sqrt2\notin A$．
+
+所以 $f\left(x+1\right)=f\left(x\right)$，$f\left(x+\sqrt2\right)=f\left(x\right)$，$1$ 与 $\sqrt2$ 都是 $f\left(x\right)$ 的周期．
+
+下证 $f\left(x\right)$ 不是常值函数．
+
+$f\left(0\right)=1$．
+
+若 $\sqrt3=p+q\sqrt2$（$p,q\in\Q$），平方得 $3=p^2+2q^2+2pq\sqrt2$．
+\begin{branches}
+\item[$pq\neq0$ 时：]$\sqrt2=\dfrac{3-p^2-2q^2}{2pq}\in\Q$，矛盾；
+\item[$q=0$ 时：]$\sqrt3=p\in\Q$，矛盾；
+\item[$p=0$ 时：]$q^2=\dfrac32$，$\left\lvert q\right\rvert=\dfrac{\sqrt6}2\notin\Q$，矛盾．
+\end{branches}
+所以 $\sqrt3\notin A$，$f\left(\sqrt3\right)=0\neq f\left(0\right)$．
+
+\result{所以所给函数满足条件，且不是常值函数．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一依赖“每一个周期都是最小正周期的整数倍”；解法二由周期的整数线性组合构造任意小的正周期，可推广为：两个周期之比为无理数时，正周期可以任意小．
+
+构造时取对加 $1$、加 $\sqrt2$ 都封闭的数集 $A$，两个周期由 $A$ 的封闭性保证．
+\end{remark}
+
+\importance{3}
+% 题源ID：L04-MMS1-E03；类别：原创；精确路径：—；题号：—；范围：由两条步长不同的不等式链得到两个周期，再由整数线性组合得到周期 1．
+\begin{example}[][80mm]
+已知函数 $y=f\left(x\right)$ 的定义域为 $\R$，$f\left(1\right)=2$，且对任意实数 $x$，都有 $f\left(x+3\right)\leq f\left(x\right)+3$，$f\left(x+5\right)\geq f\left(x\right)+5$．设 $g\left(x\right)=f\left(x\right)-x$．
+\begin{parts}
+\item 证明 $3$ 与 $5$ 都是 $g\left(x\right)$ 的周期；
+\item 证明 $1$ 是 $g\left(x\right)$ 的周期，并求 $f\left(2026\right)$；
+\item 判断“$f\left(x\right)=x+1$ 对一切实数 $x$ 成立”是否正确，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 两个条件都是不等式，方向相反，步长分别为 $3$ 与 $5$；减去 $x$ 后为 $g\left(x+3\right)\leq g\left(x\right)$，$g\left(x+5\right)\geq g\left(x\right)$，所求的周期是等式．
+\xtry 由 $f\left(1\right)=2$ 逐次代入，估计 $f\left(4\right)$、$f\left(6\right)$、…、$f\left(2026\right)$．
+\xstuck 沿步长 $3$ 只得到上界，沿步长 $5$ 只得到下界，两组估计落在不同的点上，得不到等式．
+\xturn 两条不等式链若到达同一点，上界与下界就会合成等式；$3$ 与 $5$ 的公倍数 $15$ 使两条链汇合（解法一），也可仿照辗转相减，先得到步长 $2$、$1$ 的不等式（解法二）．
+\xpath \map{$g\left(x+15\right)\leq g\left(x\right)\leq g\left(x+15\right)$\so{}链中各项相等\so{}$3$、$5$ 是周期}
+
+由结论（1），$1=2\times3-5$ 也是周期，$g\left(2026\right)=g\left(1\right)=1$．
+\xcheck 第（3）问：条件只确定 $g$ 以 $1$ 为周期且 $g\left(1\right)=1$，取 $g\left(x\right)=1+x-\left[x\right]$ 构造反例．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由已知，对一切实数 $x$，
+$$
+g\left(x+3\right)=f\left(x+3\right)-x-3\leq f\left(x\right)-x=g\left(x\right),\qquad g\left(x+5\right)=f\left(x+5\right)-x-5\geq g\left(x\right).
+$$
+\begin{parts}
+\item \method{解法一（首尾夹逼）}对任意实数 $x$，连续应用这两个不等式，得
+$$
+g\left(x\right)\geq g\left(x+3\right)\geq g\left(x+6\right)\geq g\left(x+9\right)\geq g\left(x+12\right)\geq g\left(x+15\right),
+$$
+$$
+g\left(x\right)\leq g\left(x+5\right)\leq g\left(x+10\right)\leq g\left(x+15\right).
+$$
+
+所以 $g\left(x+15\right)\leq g\left(x\right)\leq g\left(x+15\right)$，两条不等式链中的各项都相等，特别地，$g\left(x+3\right)=g\left(x\right)$，$g\left(x+5\right)=g\left(x\right)$．
+
+\result{所以 $3$ 与 $5$ 都是 $g\left(x\right)$ 的周期．}
+
+\method{解法二（辗转相减）}以 $x+2$ 代换 $x$，得 $g\left(x+5\right)\leq g\left(x+2\right)$，所以 $g\left(x+2\right)\geq g\left(x+5\right)\geq g\left(x\right)$．
+
+由 $g\left(y+2\right)\geq g\left(y\right)$（取 $y=x+1$），$g\left(x+3\right)\geq g\left(x+1\right)$，所以 $g\left(x+1\right)\leq g\left(x+3\right)\leq g\left(x\right)$．
+
+又 $g\left(x+4\right)\geq g\left(x+2\right)\geq g\left(x\right)$，且以 $x+1$ 代换 $x$ 得 $g\left(x+4\right)\leq g\left(x+1\right)$，所以 $g\left(x+1\right)\geq g\left(x\right)$．
+
+于是 $g\left(x+1\right)=g\left(x\right)$，$1$ 是 $g\left(x\right)$ 的周期．
+
+\result{所以 $3$、$5$ 也是 $g\left(x\right)$ 的周期．}
+\item 由\mbox{结论~\ref{c:period}（1）}，$1=2\times3-5$ 是 $g\left(x\right)$ 的周期：$g\left(x+1\right)=g\left(x+1+5\right)=g\left(x+6\right)=g\left(x\right)$（解法二已证明）．
+
+于是 $g\left(2026\right)=g\left(1\right)=f\left(1\right)-1=1$．
+
+\result{所以 $f\left(2026\right)=g\left(2026\right)+2026=2027$．}
+\item 由第（2）问，$f\left(x\right)=x+g\left(x\right)$，其中 $g\left(x\right)$ 以 $1$ 为周期且 $g\left(1\right)=1$．
+
+反之，对任意这样的 $g\left(x\right)$，$f\left(x\right)=x+g\left(x\right)$ 满足 $f\left(x+3\right)=f\left(x\right)+3$，$f\left(x+5\right)=f\left(x\right)+5$，从而满足已知条件．
+
+取 $g\left(x\right)=1+x-\left[x\right]$（$\left[x\right]$ 表示不超过 $x$ 的最大整数），得 $f\left(x\right)=2x+1-\left[x\right]$，它满足全部条件，但 $f\left(\dfrac12\right)=2\neq\dfrac32$．
+
+\centerfigure{\FigCounterSaw}{$f\left(x\right)=2x+1-\left[x\right]$ 满足全部条件，与 $y=x+1$ 只在整数点处相等}
+
+\result{所以“$f\left(x\right)=x+1$ 对一切实数 $x$ 成立”不正确．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一取两步长的公倍数 $15$ 使两条链汇合；解法二仿照辗转相减，适用于步长较大、公倍数链过长的情形．
+
+条件只确定了 $g\left(x\right)$ 的周期，并未确定 $g\left(x\right)$ 本身．
+\end{remark}
+
+\section{由函数关系推出周期与周期函数的图像}
+
+图像关于直线 $x=a$ 对称等价于 $f\left(2a-x\right)=f\left(x\right)$；图像关于点 $\left(b,c\right)$ 对称等价于 $f\left(x\right)+f\left(2b-x\right)=2c$．
+
+\begin{conclusion}[由函数关系推出周期]\label{c:relper}
+\begin{points}
+\item 若 $f\left(x+a\right)=-f\left(x\right)$（$a\neq0$），则 $2a$ 是周期．
+\item 若图像关于直线 $x=a$ 与点 $\left(b,c\right)$（$a\neq b$）都对称，则 $f\left(x+2\left(b-a\right)\right)=2c-f\left(x\right)$，$4\left(b-a\right)$ 是周期．
+\item 若图像关于直线 $x=a$、$x=b$ 都对称，或关于点 $\left(a,c\right)$、$\left(b,c\right)$ 都对称（$a\neq b$），则 $2\left(b-a\right)$ 是周期．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[减去线性项与交点计数]\label{c:linear}
+\begin{points}
+\item 若 $f\left(x+T\right)=f\left(x\right)+c$（$T\neq0$），则 $p\left(x\right)=f\left(x\right)-\dfrac cTx$ 以 $T$ 为周期；方程 $f\left(x\right)=kx$ 化为 $p\left(x\right)=\left(k-\dfrac cT\right)x$．
+\item 交点计数：按两函数的单调区间与周期将所论区间分段，逐段判断交点个数，再求和．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\begin{points}
+\item 若 $f\left(x+a\right)=-f\left(x\right)$，则 $f\left(x+2a\right)=-f\left(x+a\right)=f\left(x\right)$．
+\item 由两个对称条件，
+$$
+f\left(x+2\left(b-a\right)\right)=f\left(2b-\left(2a-x\right)\right)=2c-f\left(2a-x\right)=2c-f\left(x\right),
+$$
+以 $x+2\left(b-a\right)$ 代换 $x$，得 $f\left(x+4\left(b-a\right)\right)=2c-f\left(x+2\left(b-a\right)\right)=f\left(x\right)$．
+\item 两条对称轴时，$f\left(x+2\left(b-a\right)\right)=f\left(2b-\left(2a-x\right)\right)=f\left(2a-x\right)=f\left(x\right)$；两个对称中心时，$f\left(x+2\left(b-a\right)\right)=2c-f\left(2a-x\right)=2c-\left(2c-f\left(x\right)\right)=f\left(x\right)$．
+\item $p\left(x+T\right)=f\left(x\right)+c-\dfrac cT\left(x+T\right)=p\left(x\right)$．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+两种对称同类（两轴或两心）时周期为两者距离的 $2$ 倍，异类（一轴一心）时为 $4$ 倍；奇函数即关于点 $\left(0,0\right)$ 对称，偶函数即关于直线 $x=0$ 对称，可按此归类．
+
+求周期函数在长度为 $L$ 的区间上的最大值：$L$ 不小于周期时即为全局最大值；$L$ 小于周期时，先判断区间是否含最大值点，不含时最大值在端点或区间内的局部最大值点处取得．
+
+由此，例~4 中 $k\geq4$ 的情形（区间 $\left[k,2k\right]$ 的长度不小于周期）可一步排除．
+\end{explanation}
+
+\begin{attention}
+由对称条件得到的周期不一定是最小正周期：$f\left(x\right)=\cos\dfrac{3\pi x}2$ 是偶函数，图像关于点 $\left(1,0\right)$ 对称，由\mbox{结论~\ref{c:relper}（2）}得周期 $4$，而最小正周期为 $\dfrac43$．
+
+按周期分段计数交点时，相邻两段共用端点，端点为交点时只计入一次（例~5 中 $\lambda=0$ 时整数点同属相邻两段）；“某段上恰有一个交点”有相切与端点相交两种情形，须分别讨论（例~5 中 $p\left(m\right)=0<\lambda m$，端点不是交点，只能相切）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L04-MMS1-E04；类别：改编；精确路径：素材/2022二模/1435-虹口区高三二模（2022.06）.pdf；题号：T12；范围：保留全部条件，设问由“写出一个 k 的值”改为“求所有 k 的值”．
+\begin{example}[2022虹口二模·T12][70mm]
+已知 $y=f\left(x\right)$ 是定义域为 $\R$ 的奇函数，且图像关于直线 $x=1$ 对称，当 $x\in\left[0,2\right]$ 时，$f\left(x\right)=x\left(2-x\right)$．对于闭区间 $I$，用 $M_I$ 表示 $y=f\left(x\right)$ 在 $I$ 上的最大值．求满足 $M_{\left[0,k\right]}=2M_{\left[k,2k\right]}$ 的所有正数 $k$．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 奇函数且图像关于直线 $x=1$ 对称，由结论~\ref{c:relper}（1），$f\left(x+2\right)=-f\left(x\right)$，周期为 $4$；两个区间 $\left[0,k\right]$、$\left[k,2k\right]$ 共用端点 $k$，长度都是 $k$．
+\xtry 按 $\left[k,2k\right]$ 与最大值点 $1$、$5$ 及分界点 $2$、$4$ 的位置逐段讨论（解法一）．
+\xstuck 区间两端 $k$、$2k$ 同时移动，分界点多，情形繁多，且每段都要分别写出两个最大值．
+\xturn 两个最大值中 $M_{\left[0,k\right]}$ 较易确定：$0<k<1$ 时 $M_{\left[k,2k\right]}\geq f\left(k\right)=M_{\left[0,k\right]}$，等式不成立；$k\geq1$ 时 $M_{\left[0,k\right]}=1$，问题化为 $M_{\left[k,2k\right]}=\frac12$，即直线 $y=\frac12$ 与图像的位置关系（解法二）．
+\xpath 记 $I_m=\left[1+\frac{\sqrt2}2+4m,5-\frac{\sqrt2}2+4m\right]$，在 $I_m$ 上 $f\left(x\right)\leq\frac12$，只在端点处取等号．
+
+\map{$M_{\left[k,2k\right]}=\frac12$\from{}$\left[k,2k\right]\subseteq I_m$ 且含 $I_m$ 的端点\from{}只能 $m=0$（比较区间长度）}
+\xcheck $k=1+\frac{\sqrt2}2$ 与 $k=\frac52-\frac{\sqrt2}4$ 分别使左端点、右端点落在 $I_0$ 的端点上，且 $\left[k,2k\right]\subseteq I_0$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由图像关于直线 $x=1$ 对称，$f\left(2-x\right)=f\left(x\right)$；由奇函数的定义，$f\left(-x\right)=-f\left(x\right)$．
+
+于是
+$$
+f\left(x+2\right)=f\left(2-\left(-x\right)\right)=f\left(-x\right)=-f\left(x\right),\qquad f\left(x+4\right)=-f\left(x+2\right)=f\left(x\right),
+$$
+由\mbox{结论~\ref{c:relper}（1）}，$f\left(x\right)$ 以 $4$ 为周期．
+
+当 $x\in\left[2,4\right]$ 时，$f\left(x\right)=-f\left(x-2\right)=-\left(x-2\right)\left(4-x\right)\leq0$；当 $x\in\left[4,6\right]$ 时，$f\left(x\right)=f\left(x-4\right)=\left(x-4\right)\left(6-x\right)$．
+
+所以 $f\left(x\right)\leq1$ 对一切 $x$ 成立，$f\left(x\right)=1$ 当且仅当 $x=1+4m$（$m\in\Z$）；$f\left(x\right)$ 在 $\left[0,1\right]$、$\left[4,5\right]$ 上严格增，在 $\left[1,2\right]$ 上严格减．
+
+\method{解法一（分类讨论）}按区间 $\left[k,2k\right]$ 的位置分类．
+\begin{branches}
+\item[$0<k\leq\dfrac12$ 时：]$\left[k,2k\right]\subseteq\left[0,1\right]$，$M_{\left[0,k\right]}=f\left(k\right)>0$，$M_{\left[k,2k\right]}=f\left(2k\right)\geq f\left(k\right)$，所以 $2M_{\left[k,2k\right]}>M_{\left[0,k\right]}$，不合题意．
+\item[$\dfrac12<k<1$ 时：]$1\in\left[k,2k\right]$，$M_{\left[k,2k\right]}=1>f\left(k\right)=M_{\left[0,k\right]}$，不合题意．
+\item[$1\leq k\leq2$ 时：]$M_{\left[0,k\right]}=f\left(1\right)=1$．
+
+$f\left(x\right)$ 在 $\left[k,2\right]$ 上严格减，在 $\left[2,2k\right]$ 上 $f\left(x\right)\leq0\leq f\left(k\right)$，所以 $M_{\left[k,2k\right]}=f\left(k\right)=k\left(2-k\right)$．
+
+由 $1=2k\left(2-k\right)$，得 $2k^2-4k+1=0$，$k=1\pm\dfrac{\sqrt2}2$，其中属于 $\left[1,2\right]$ 的为 $k=1+\dfrac{\sqrt2}2$．
+\item[$2<k<\dfrac52$ 时：]$M_{\left[0,k\right]}=1$，$4<2k<5$．
+
+$f\left(x\right)$ 在 $\left[k,4\right]$ 上非正，在 $\left[4,2k\right]$ 上严格增且为正，所以 $M_{\left[k,2k\right]}=f\left(2k\right)=\left(2k-4\right)\left(6-2k\right)$．
+
+令 $u=2k-4\in\left(0,1\right)$，由 $1=2u\left(2-u\right)$，得 $2u^2-4u+1=0$，$u=1-\dfrac{\sqrt2}2$，$k=\dfrac{u+4}2=\dfrac52-\dfrac{\sqrt2}4$．
+\item[$\dfrac52\leq k\leq5$ 时：]$5\in\left[k,2k\right]$，$M_{\left[k,2k\right]}=1$，而 $M_{\left[0,k\right]}=1\neq2$，不合题意．
+\item[$k>5$ 时：]$\left[k,2k\right]$ 的长度大于 $4$，含有形如 $1+4m$ 的点，$M_{\left[k,2k\right]}=1$，而 $M_{\left[0,k\right]}=1\neq2$，不合题意．
+\end{branches}
+
+\result{所以 $k=1+\dfrac{\sqrt2}2$ 或 $k=\dfrac52-\dfrac{\sqrt2}4$．}
+
+\method{解法二（数形结合）}先确定 $M_{\left[0,k\right]}$．
+\begin{branches}
+\item[$0<k<1$ 时：]$M_{\left[0,k\right]}=f\left(k\right)>0$，而 $k\in\left[k,2k\right]$，$M_{\left[k,2k\right]}\geq f\left(k\right)>\dfrac12f\left(k\right)$，等式不成立．
+\item[$k\geq1$ 时：]$1\in\left[0,k\right]$，$M_{\left[0,k\right]}=1$，等式化为 $M_{\left[k,2k\right]}=\dfrac12$．
+\end{branches}
+
+在 $\left[0,2\right]$ 上，由 $x\left(2-x\right)=\dfrac12$ 得 $x=1\pm\dfrac{\sqrt2}2$；又 $\left[2,4\right]$ 上 $f\left(x\right)\leq0$．
+
+由周期性，$f\left(x\right)>\dfrac12$ 当且仅当 $x\in\left(1-\dfrac{\sqrt2}2+4m,1+\dfrac{\sqrt2}2+4m\right)$（$m\in\Z$）．
+
+在闭区间 $I_m=\left[1+\dfrac{\sqrt2}2+4m,5-\dfrac{\sqrt2}2+4m\right]$ 上 $f\left(x\right)\leq\dfrac12$，且只在 $I_m$ 的两个端点处等于 $\dfrac12$．
+
+所以 $M_{\left[k,2k\right]}=\dfrac12$，当且仅当 $\left[k,2k\right]$ 包含于某个 $I_m$，且含 $I_m$ 的一个端点．
+
+$\left[k,2k\right]$ 的长度为 $k$，$I_m$ 的长度为 $4-\sqrt2<3$．
+
+$m\geq1$ 时 $I_m$ 的左端点大于 $5$，须 $k>5$，长度不符；$m\leq-1$ 时 $I_m$ 的右端点小于 $1$，不可能．
+
+所以 $\left[k,2k\right]\subseteq I_0$，即
+$$
+1+\frac{\sqrt2}2\leq k,\qquad 2k\leq5-\frac{\sqrt2}2,
+$$
+且 $k=1+\dfrac{\sqrt2}2$ 或 $2k=5-\dfrac{\sqrt2}2$．
+
+两个值都满足上式．
+
+\result{所以 $k=1+\dfrac{\sqrt2}2$ 或 $k=\dfrac52-\dfrac{\sqrt2}4$．}
+
+\figurepair{\FigHkLeft}{$k=1+\frac{\sqrt2}2$：最大值在左端点取得}{\FigHkRight}{$k=\frac52-\frac{\sqrt2}4$：最大值在右端点取得}
+\end{solution}
+
+\begin{remark}
+解法一的分界点由区间端点 $k$、$2k$ 经过最值点与周期分界点确定，分类须完整；解法二先定 $M_{\left[0,k\right]}=1$，将问题化为直线 $y=\dfrac12$ 与图像的交点，分类较少．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS1-E05；类别：原题；精确路径：素材/2022二模/1444-黄浦区高三二模（2022.06）.pdf；题号：T12；范围：保留原题全部条件与设问，仅统一符号和排版．
+\begin{example}[2022黄浦二模·T12][45mm]
+对于给定的正整数 $n$（$n\geq2$），定义在区间 $\left[0,n\right]$ 上的函数 $y=f\left(x\right)$ 满足：当 $0\leq x\leq1$ 时，$f\left(x\right)=-x^2+2x$，且对任意的 $x\in\left[1,n\right]$，都成立 $f\left(x\right)=f\left(x-1\right)+1$．若与 $n$ 有关的实数 $k_n$ 使得方程 $f\left(x\right)=k_nx$ 在区间 $\left[n-1,n\right]$ 上有且仅有一个实数解，则关于 $x$ 的方程 $f\left(x\right)=k_nx$ 的实数解的个数为\blank{$2n-1$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f\left(x\right)=f\left(x-1\right)+1$，自变量增加 $1$ 时函数值增加 $1$}{减去线性项，$p\left(x\right)=f\left(x\right)-x$ 以 $1$ 为周期（结论~\ref{c:linear}（1）），图像为一串高度相同的拱形；方程化为拱形与过原点的直线 $y=\left(k_n-1\right)x$ 的交点．}
+
+\map{\goal{由“第 $n$ 段上恰有一解”定 $\lambda=k_n-1$}\from{}直线与第 $n$ 个拱形相切\from\paths{\ok{判别式为零（解法一）}\\\ok{分离参数后取第 $n$ 段的最大值 $\lambda_n$（解法二）}}}
+
+\map{\goal{其余各段的解数}\from$\lambda_n<\lambda_m$（$2\leq m\leq n-1$）\from$\lambda_m=\frac1{\left(\sqrt m+\sqrt{m-1}\right)^2}$ 随 $m$ 增大而减小}
+\end{thinkmap}
+
+\begin{solution}
+令 $p\left(x\right)=f\left(x\right)-x$（$0\leq x\leq n$）．
+
+当 $x\in\left[0,1\right]$ 时，$p\left(x\right)=x\left(1-x\right)$；当 $x\in\left[1,n\right]$ 时，$p\left(x\right)=f\left(x-1\right)+1-x=p\left(x-1\right)$．
+
+所以对 $m=1,2,\cdots,n$，当 $x\in\left[m-1,m\right]$ 时，$p\left(x\right)=\left(x-m+1\right)\left(m-x\right)\geq0$，且 $p\left(x\right)=0$ 仅在整数点处成立．
+
+记 $\lambda=k_n-1$，由\mbox{结论~\ref{c:linear}（1）}，方程 $f\left(x\right)=k_nx$ 等价于 $p\left(x\right)=\lambda x$．
+
+\method{解法一（根的分布）}在 $\left[m-1,m\right]$ 上，方程化为
+$$
+q_m\left(x\right)=x^2-\left(2m-1-\lambda\right)x+m\left(m-1\right)=0,
+$$
+其中 $q_m\left(m-1\right)=\lambda\left(m-1\right)$，$q_m\left(m\right)=\lambda m$，对称轴为 $x=m-\dfrac{1+\lambda}2$．
+
+$\lambda<0$ 时 $\left[n-1,n\right]$ 上无解，$\lambda=0$ 时有 $n-1$、$n$ 两解，所以 $\lambda>0$，$q_n$ 在 $n-1$、$n$ 处都为正．
+
+于是 $q_n\left(x\right)$ 在 $\left[n-1,n\right]$ 上的零点个数为 $0$ 或 $2$，除非判别式为零且二重根 $x_0=\sqrt{n\left(n-1\right)}\in\left(n-1,n\right)$，由此得 $\lambda=\left(\sqrt n-\sqrt{n-1}\right)^2\in\left(0,1\right)$，$k_n=2n-2\sqrt{n\left(n-1\right)}$．
+
+$2\leq m\leq n-1$ 时，$\lambda_m=\left(\sqrt m-\sqrt{m-1}\right)^2$ 随 $m$ 增大而减小，$\lambda<\lambda_m$，$q_m$ 的判别式大于零；又 $q_m\left(m-1\right)>0$，$q_m\left(m\right)>0$，对称轴在 $\left(m-1,m\right)$ 内，由二次方程根的分布，两根都在 $\left(m-1,m\right)$ 内．
+
+$\left[0,1\right]$ 上 $x\left(1-x\right)=\lambda x$ 的解为 $0$ 与 $1-\lambda$；整数点 $m\geq1$ 处 $p\left(m\right)=0<\lambda m$，各段的解不重复．
+
+\result{所以解的个数为 $2+2\left(n-2\right)+1=2n-1$．}
+
+\centerfigure{\FigArches}{$n=3$ 时 $p\left(x\right)=f\left(x\right)-x$ 的拱形与直线 $y=\lambda x$}
+
+\method{解法二（分离参数）}$f\left(0\right)=0$，$x=0$ 总是方程的解．
+
+$x>0$ 时，方程化为 $\lambda=\dfrac{p\left(x\right)}x$．
+
+在 $\left[m-1,m\right]$（$m\geq2$）上，
+$$
+\psi_m\left(x\right)=\frac{p\left(x\right)}x=\left(2m-1\right)-\left(x+\frac{m\left(m-1\right)}x\right).
+$$
+
+由对勾函数的单调性，$x+\dfrac{m\left(m-1\right)}x$ 在 $\left(0,\sqrt{m\left(m-1\right)}\right]$ 上严格递减，在 $\left[\sqrt{m\left(m-1\right)},+\infty\right)$ 上严格递增，且 $m-1<\sqrt{m\left(m-1\right)}<m$．
+
+所以 $\psi_m\left(x\right)$ 在 $\left[m-1,\sqrt{m\left(m-1\right)}\right]$ 上严格递增，在 $\left[\sqrt{m\left(m-1\right)},m\right]$ 上严格递减，$\psi_m\left(m-1\right)=\psi_m\left(m\right)=0$，最大值
+$$
+\lambda_m=2m-1-2\sqrt{m\left(m-1\right)}=\left(\sqrt m-\sqrt{m-1}\right)^2 .
+$$
+
+于是方程在 $\left[m-1,m\right]$ 上：$0<\lambda<\lambda_m$ 时有两解，$\lambda=\lambda_m$ 时有一解，$\lambda>\lambda_m$ 或 $\lambda<0$ 时无解，$\lambda=0$ 时解为 $m-1$、$m$．
+
+由题设，$\lambda=\lambda_n$，$k_n=1+\lambda_n=2n-2\sqrt{n\left(n-1\right)}$．
+
+$\lambda_m=\dfrac1{\left(\sqrt m+\sqrt{m-1}\right)^2}$ 随 $m$ 增大而减小，所以 $2\leq m\leq n-1$ 时 $0<\lambda_n<\lambda_m$，$\left[m-1,m\right]$ 上各有两解，都在 $\left(m-1,m\right)$ 内．
+
+在 $\left(0,1\right]$ 上，$\psi_1\left(x\right)=1-x$ 严格递减，$1-x=\lambda_n$ 有一解 $x=1-\lambda_n$，连同 $x=0$ 共两解．
+
+\result{所以解的个数为 $2+2\left(n-2\right)+1=2n-1$．}
+
+\centerfigure{\FigPsiHumps}{$n=3$：直线 $y=\lambda_3$ 与 $y=\psi_m\left(x\right)$ 的交点}
+\end{solution}
+
+\begin{remark}
+减去线性项后，$p\left(x\right)$ 是一串高度相同的拱形．
+
+“在 $\left[n-1,n\right]$ 上有且仅有一解”即直线与第 $n$ 个拱形相切；解法一用判别式与根的分布，解法二分离参数后只比较各段最大值 $\lambda_m$，后者计数更清楚．
+\end{remark}
+
+\section{等值与原像个数}
+
+对实数 $t$，满足 $f\left(x\right)=t$ 的 $x$ 称为 $t$ 的\term{原像}；$t$ 的原像个数等于直线 $y=t$ 与 $y=f\left(x\right)$ 的图像的交点个数．
+
+\begin{conclusion}[等值与原像]\label{c:preimage}
+\begin{points}
+\item 严格单调区间上，$f\left(x_1\right)=f\left(x_2\right)\Longleftrightarrow x_1=x_2$．$f\left(x\right)$ 在区间上连续时，存在相异两点函数值相等，当且仅当 $f\left(x\right)$ 在该区间上不严格单调．
+\item $f\left(x\right)$ 在区间 $I$ 上严格单调、值域为 $J$ 时，$J$ 中每个数在 $I$ 上恰有一个原像，$J$ 以外的数在 $I$ 上没有原像．
+\item 设 $g\left(x\right)$ 在 $\left(0,+\infty\right)$ 上严格单调，且 $g\left(\dfrac1x\right)=-g\left(x\right)$（例如 $g\left(x\right)=\log_mx$）．若 $0<x_1<x_2$，$\left\lvert g\left(x_1\right)\right\rvert=\left\lvert g\left(x_2\right)\right\rvert$，则 $x_1x_2=1$．
+\item 设公共值：已知 $f\left(x_1\right)=f\left(x_2\right)=\cdots$ 求相关量时，设公共函数值为 $t$，由直线 $y=t$ 与图像的交点个数确定 $t$ 的范围，用 $t$ 表示各原像．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c:preimage}（2）}：$J$ 中每个数是某个 $x\in I$ 的函数值，由严格单调性，这样的 $x$ 唯一．
+
+\mbox{结论~\ref{c:preimage}（3）}：由严格单调性，$g\left(x_1\right)\neq g\left(x_2\right)$，所以 $g\left(x_2\right)=-g\left(x_1\right)=g\left(\dfrac1{x_1}\right)$，再由严格单调性得 $x_2=\dfrac1{x_1}$．
+\end{derivation}
+
+\begin{explanation}
+函数值相等、自变量不等时，两个自变量之间的常见关系：$\left\lvert\log_ma\right\rvert=\left\lvert\log_mb\right\rvert$ 时 $ab=1$；$\left\lvert m^a-1\right\rvert=\left\lvert m^b-1\right\rvert$ 时 $m^a+m^b=2$；图像关于直线 $x=h$ 对称、在直线两侧分别严格单调的函数，两侧取等值的点满足 $a+b=2h$．
+
+所求式含几个原像时，先用这些关系消元，再化为公共值 $t$ 的函数．
+
+结论（1）的充分性须用连续性：不连续的函数可以不单调而处处取不同的值，例如 $x\in\left[0,1\right)$ 时 $f\left(x\right)=x$，$x\in\left[1,2\right]$ 时 $f\left(x\right)=x-3$．
+\end{explanation}
+
+\begin{attention}
+$t$ 的范围由直线 $y=t$ 与各段图像的交点个数确定，范围的端点须逐个代入：例~6 中 $t=0$ 时前两段的原像重合于 $x=1$，$t=1$ 时第二段（右端开）没有原像．
+
+所求式化为 $t$ 的单调函数后，其值域端点能否取到，由 $t$ 的端点能否取到决定．
+\end{attention}
+
+\importance{3}
+% 题源ID：L04-MMS1-E06；类别：原题；精确路径：素材/函数专题补充/2023学年上海中学高一期末原卷.pdf；题号：T10；范围：保留原题，仅统一符号和排版．
+\begin{example}[2023学年上海中学高一期末·T10][40mm]
+已知函数
+$$
+f\left(x\right)=\begin{cases}\left\lvert\log_3x\right\rvert,&0<x<3,\\4-x,&x\geq3,\end{cases}
+$$
+若存在 $0<a<b<c$ 满足 $f\left(a\right)=f\left(b\right)=f\left(c\right)$，则 $\dfrac{f\left(a\right)f\left(c\right)}{abc}$ 的取值范围为\blank{$\left(0,\dfrac13\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：三个自变量的函数值相等，所求式含三个自变量}{设公共值 $t$（结论（4）），用 $t$ 表示各原像；分别估计 $a$、$b$、$c$ 的范围再运算，三者相互制约，得不到确切范围．}
+
+\map{\goal{化为 $\frac{t^2}{4-t}$ 的值域}\from\need{$ab=1$\from$\left\lvert\log_3a\right\rvert=\left\lvert\log_3b\right\rvert$，$a<b$（结论（3））\\[2pt]$c=4-t$\\[2pt]$0<t<1$\from{}直线 $y=t$ 与三段图像各有一个交点}}
+\end{thinkmap}
+
+\begin{solution}
+设公共函数值为 $t$．
+
+$f\left(x\right)$ 在 $\left(0,1\right]$ 上严格减，值域为 $\left[0,+\infty\right)$；在 $\left[1,3\right)$ 上严格增，值域为 $\left[0,1\right)$；在 $\left[3,+\infty\right)$ 上严格减，值域为 $\left(-\infty,1\right]$．
+
+由\mbox{结论~\ref{c:preimage}（2）}，$t$ 有三个不同的原像，当且仅当直线 $y=t$ 与三段图像各有一个交点，即 $0<t<1$（$t=0$ 时前两段的原像都是 $1$；$t=1$ 时第二段无原像）．
+
+\centerfigure{\FigLogThree}{$0<t<1$ 时直线 $y=t$ 与三段图像各有一个交点}
+
+此时 $a\in\left(0,1\right)$，$b\in\left(1,3\right)$，$c\in\left(3,4\right)$．
+
+由\mbox{结论~\ref{c:preimage}（3）}，$ab=1$；由 $4-c=t$，得 $c=4-t$．
+
+于是
+$$
+\frac{f\left(a\right)f\left(c\right)}{abc}=\frac{t\cdot t}{4-t}=\frac{t^2}{4-t}.
+$$
+
+在 $\left(0,1\right)$ 上，$t^2$ 与 $\dfrac1{4-t}$ 都为正且严格增，所以 $\dfrac{t^2}{4-t}$ 严格增，两端分别对应 $t=0$、$t=1$，均取不到．
+
+\result{所以 $\dfrac{f\left(a\right)f\left(c\right)}{abc}$ 的取值范围为 $\left(0,\dfrac13\right)$．}
+\end{solution}
+
+\begin{remark}
+$t$ 的范围由三段图像的值域共同确定；$t=0$、$t=1$ 时原像个数减少，须排除．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS1-E07；类别：原题；精确路径：素材/2025一模/16-2025普陀一模.pdf；题号：T12；范围：保留原题，仅统一符号和排版（替换与第一课例 8 同型的 2021青浦二模 T12）．
+\begin{example}[2025普陀一模·T12][50mm]
+设 $a>b>0$，函数 $y=f\left(x\right)$ 的表达式为 $f\left(x\right)=\left\lvert x-\dfrac1x+\ln x\right\rvert$．若 $f\left(a\right)=f\left(b\right)$，且关于 $x$ 的方程 $\left\lvert x^2+ax+2ab\right\rvert+\left\lvert x^2-ax+2ab\right\rvert=2a\left\lvert x\right\rvert$ 的整数解有且仅有 $4$ 个，则 $a$ 的取值范围是\blank{$\left[3,\dfrac{11}3\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征一：$g\left(x\right)=x-\frac1x+\ln x$ 严格递增，$\left\lvert g\left(a\right)\right\rvert=\left\lvert g\left(b\right)\right\rvert$，$a\neq b$}{$g\left(a\right)=-g\left(b\right)$；再由 $g\left(\frac1x\right)=-g\left(x\right)$（解法一）或 $g\left(a\right)+g\left(b\right)$ 与 $ab-1$ 同号（解法二）得 $ab=1$．}
+
+\cue{特征二：$\left\lvert A\right\rvert+\left\lvert B\right\rvert=\left\lvert A-B\right\rvert$，其中 $A-B=2ax$}{绝对值三角不等式取等，$AB\leq0$，方程化为 $x^2+2\leq a\left\lvert x\right\rvert$．}
+
+\map{\goal{整数解恰为 $\pm1$、$\pm2$}\from{}$n+\frac2n\leq a$ 恰对 $n=1,2$ 成立\from\need{$n+\frac2n$ 依次为 $3$、$3$、$\frac{11}3$\\$n\geq2$ 时随 $n$ 增大而增大}}
+\end{thinkmap}
+
+\begin{solution}
+记 $g\left(x\right)=x-\dfrac1x+\ln x$（$x>0$），由 $y=x$、$y=-\dfrac1x$、$y=\ln x$ 都严格递增，$g\left(x\right)$ 严格递增，且 $g\left(1\right)=0$．
+
+由 $f\left(a\right)=f\left(b\right)$ 得 $\left\lvert g\left(a\right)\right\rvert=\left\lvert g\left(b\right)\right\rvert$；又 $a\neq b$，由\mbox{结论~\ref{c:preimage}（1）}，$g\left(a\right)\neq g\left(b\right)$，所以 $g\left(a\right)=-g\left(b\right)$．
+
+\method{解法一（绝对值三角不等式）}由 $g\left(\dfrac1x\right)=\dfrac1x-x-\ln x=-g\left(x\right)$，得 $g\left(a\right)=g\left(\dfrac1b\right)$，由 $g\left(x\right)$ 严格递增，$ab=1$，且 $a>1$．
+
+方程化为 $\left\lvert x^2+ax+2\right\rvert+\left\lvert x^2-ax+2\right\rvert=2a\left\lvert x\right\rvert$．
+
+由绝对值三角不等式，
+$$
+\left\lvert x^2+ax+2\right\rvert+\left\lvert x^2-ax+2\right\rvert\geq\left\lvert\left(x^2+ax+2\right)-\left(x^2-ax+2\right)\right\rvert=2a\left\lvert x\right\rvert,
+$$
+当且仅当 $\left(x^2+ax+2\right)\left(x^2-ax+2\right)\leq0$ 时取等号．
+
+所以方程等价于 $\left(x^2+2\right)^2\leq a^2x^2$，即
+$$
+x^2+2\leq a\left\lvert x\right\rvert .
+$$
+
+$x=0$ 不是解；对正整数 $n$，$x=\pm n$ 是解当且仅当 $n+\dfrac2n\leq a$．
+
+$n+\dfrac2n$ 在 $n=1,2,3$ 时依次为 $3$、$3$、$\dfrac{11}3$，且 $n\geq2$ 时随 $n$ 增大而增大，所以整数解恰为 $\pm1$、$\pm2$ 当且仅当 $3\leq a<\dfrac{11}3$．
+
+\result{所以 $a$ 的取值范围是 $\left[3,\dfrac{11}3\right)$．}
+
+\method{解法二（符号分析）}由 $g\left(a\right)+g\left(b\right)=0$，得 $\left(a+b\right)\left(1-\dfrac1{ab}\right)+\ln\left(ab\right)=0$；$ab>1$ 时左边两项都为正，$ab<1$ 时都为负，所以 $ab=1$．
+
+方程两边都是 $x$ 的偶函数，且 $x=0$ 不是解，只考虑 $x>0$；此时 $x^2+ax+2>0$，方程化为 $\left\lvert x^2-ax+2\right\rvert=ax-x^2-2$，即 $x^2-ax+2\leq0$，$x+\dfrac2x\leq a$，以下同解法一．
+
+\result{所以 $a$ 的取值范围是 $\left[3,\dfrac{11}3\right)$．}
+
+\figurepair{\FigEqualLog}{$f\left(a\right)=f\left(b\right)$ 时 $ab=1$（图中 $a=2$，$b=\frac12$）}{\FigIntSol}{$3\leq a<\frac{11}3$ 时正整数解恰为 $1$、$2$}
+\end{solution}
+
+\begin{remark}
+求 $ab$ 时，解法一须发现 $g\left(\frac1x\right)=-g\left(x\right)$（\mbox{结论~\ref{c:preimage}（3）}），解法二不依赖这一对称关系；去绝对值时，解法一用三角不等式的取等条件，解法二用偶函数只讨论 $x>0$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L04-MMS1-E08；类别：原题；精确路径：素材/2021二模/072-2021松江二模.pdf；题号：T16；范围：保留原题与四个选项，仅统一符号和排版．
+\begin{example}[2021松江二模·T16][36mm][\aux{\FigNonMonotone}]
+已知函数 $f\left(x\right)=\dfrac1x+\left\lvert2x-a\right\rvert$，若存在相异的实数 $x_1,x_2\in\left(-\infty,0\right)$，使得 $f\left(x_1\right)=f\left(x_2\right)$ 成立，则实数 $a$ 的取值范围为\choice{$\mathrm B$}
+\begin{choices}
+\task $\left(-\infty,-\dfrac{\sqrt2}2\right)$
+\task $\left(-\infty,-\sqrt2\right)$
+\task $\left(\dfrac{\sqrt2}2,+\infty\right)$
+\task $\left(\sqrt2,+\infty\right)$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 存在相异 $x_1$、$x_2$ 使函数值相等，由结论（1），即 $f\left(x\right)$ 在 $\left(-\infty,0\right)$ 上不严格单调；四个选项按 $a$ 的符号分为两组．
+\xtry 在 $\left(-\infty,0\right)$ 上去绝对值，写成 $f\left(x\right)=\frac1x-2x+a$．
+\xstuck 这一写法只在 $a\geq0$ 时成立，此时 $f\left(x\right)$ 严格减，不存在 $x_1$、$x_2$；$a<0$ 时 $2x-a$ 在 $x=\frac a2$ 处变号，须分段．
+\xturn $a<0$ 时左段 $\frac1x-2x+a$ 严格减，右段 $2x+\frac1x-a$ 的单调性由对勾函数 $y=2x+\frac1x$ 决定，它在 $\left[-\frac{\sqrt2}2,0\right)$ 上严格减；函数不单调的位置只能在右段内．
+\xpath \map{$f$ 不严格单调\from{}右段在 $\left[\frac a2,-\frac{\sqrt2}2\right]$ 上严格增\from$\frac a2<-\frac{\sqrt2}2$，即 $a<-\sqrt2$}
+\xcheck $a=-\sqrt2$ 时两段衔接后仍严格减，端点不取；$a<-\sqrt2$ 时由零点存在定理在左段作出 $x_1$．选择题也可取 $a=2$、$a=-1$ 排除 $\mathrm C$、$\mathrm D$ 与 $\mathrm A$（解法二）．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由对勾函数的单调性，$y=2x+\dfrac1x$ 在 $\left(0,\dfrac{\sqrt2}2\right]$ 上严格减，在 $\left[\dfrac{\sqrt2}2,+\infty\right)$ 上严格增；它是奇函数，所以在 $\left(-\infty,-\dfrac{\sqrt2}2\right]$ 上严格增，在 $\left[-\dfrac{\sqrt2}2,0\right)$ 上严格减．
+
+\method{解法一（单调性分析）}按 $a$ 的符号分类．
+\begin{branches}
+\item[$a\geq0$ 时：]对 $x<0$ 有 $2x-a<0$，$f\left(x\right)=\dfrac1x-2x+a$．
+
+$y=\dfrac1x$ 与 $y=-2x$ 在 $\left(-\infty,0\right)$ 上都严格减，所以 $f\left(x\right)$ 在 $\left(-\infty,0\right)$ 上严格减，由\mbox{结论~\ref{c:preimage}（1）}，不存在满足条件的 $x_1$、$x_2$．
+\item[$a<0$ 时：]由绝对值的定义，
+$$
+f\left(x\right)=\begin{cases}\dfrac1x-2x+a,&x\leq\dfrac a2,\\[1.2ex]\dfrac1x+2x-a,&\dfrac a2\leq x<0,\end{cases}
+$$
+第一段严格减．
+\end{branches}
+$a<0$ 时，再按 $\dfrac a2$ 与 $-\dfrac{\sqrt2}2$ 的位置关系分类．
+\begin{branches}
+\item[$-\sqrt2\leq a<0$ 时：]$\dfrac a2\geq-\dfrac{\sqrt2}2$，第二段在 $\left[\dfrac a2,0\right)$ 上严格减；两段在 $x=\dfrac a2$ 处衔接，$f\left(x\right)$ 在 $\left(-\infty,0\right)$ 上严格减，不合题意．
+\item[$a<-\sqrt2$ 时：]$\dfrac a2<-\dfrac{\sqrt2}2$，$f\left(x\right)$ 在 $\left[\dfrac a2,-\dfrac{\sqrt2}2\right]$ 上严格增．
+
+取 $x_2=-\dfrac{\sqrt2}2$，$t=f\left(x_2\right)$，则 $t>f\left(\dfrac a2\right)$．
+
+再取 $x'=-\left\lvert t\right\rvert-\left\lvert a\right\rvert-1$，则 $x'<a<\dfrac a2$，且 $x'\leq-1$，$\dfrac1{x'}\geq-1$，于是
+$$
+f\left(x'\right)=\frac1{x'}-2x'+a\geq-1+\left(2\left\lvert t\right\rvert+2\left\lvert a\right\rvert+2\right)-\left\lvert a\right\rvert>t.
+$$
+
+令 $h\left(x\right)=f\left(x\right)-t$，$h\left(x\right)$ 在 $\left[x',\dfrac a2\right]$ 上的图像连续不断，$h\left(x'\right)>0$，$h\left(\dfrac a2\right)<0$，由零点存在定理，存在 $x_1\in\left(x',\dfrac a2\right)$ 使 $f\left(x_1\right)=t=f\left(x_2\right)$，且 $x_1<\dfrac a2<x_2$，满足题意．
+\end{branches}
+
+\result{所以 $a<-\sqrt2$，故选 $\mathrm B$．}
+
+\method{解法二（特殊值检验）}取 $a=2$（同时属于选项 $\mathrm C$、$\mathrm D$）：$x<0$ 时 $f\left(x\right)=\dfrac1x-2x+2$ 严格减，不存在满足条件的 $x_1$、$x_2$，排除 $\mathrm C$、$\mathrm D$．
+
+取 $a=-1$（属于选项 $\mathrm A$，不属于选项 $\mathrm B$）：$x\leq-\dfrac12$ 时 $f\left(x\right)=\dfrac1x-2x-1$ 严格减；$-\dfrac12\leq x<0$ 时 $f\left(x\right)=2x+\dfrac1x+1$，由 $-\dfrac12>-\dfrac{\sqrt2}2$，它严格减．
+
+两段在 $x=-\dfrac12$ 处衔接，$f\left(x\right)$ 在 $\left(-\infty,0\right)$ 上严格减，排除 $\mathrm A$．
+
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+$a=-\sqrt2$ 时 $f\left(x\right)$ 仍严格减，端点不取．
+
+解法二选取能区分选项的参数值，只判断单调性，不需要构造 $x_1$．
+\end{remark}
+
+\section{利用周期平移自变量}
+
+\begin{conclusion}[平移自变量]\label{c:shift}
+设 $T>0$ 是 $f\left(x\right)$ 的周期．
+\begin{points}
+\item 对任意 $x$、$y$，存在整数 $k$，使 $\left\lvert x+kT-y\right\rvert\leq\dfrac T2$ 且 $f\left(x+kT\right)=f\left(x\right)$．
+\item 对任意 $x$ 与 $M$，存在正整数 $n$，使 $x+nT>M$，$x-nT<M$，且 $f\left(x+nT\right)=f\left(x-nT\right)=f\left(x\right)$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigShiftNearest}{区间中的点到较近端点的距离不超过 $\frac T2$}
+
+\begin{derivation}
+\begin{points}
+\item 取整数 $n$ 使 $n\leq\dfrac{y-x}T<n+1$，则 $y\in\left[x+nT,x+\left(n+1\right)T\right)$，该区间中离 $y$ 较近的端点 $x+kT$（$k=n$ 或 $n+1$）满足 $\left\lvert x+kT-y\right\rvert\leq\dfrac T2$．
+\item 取正整数 $n$ 使 $nT>\left\lvert M-x\right\rvert$，则 $x+nT>M$，$x-nT<M$．
+\end{points}
+\end{derivation}
+
+\begin{explanation}
+条件只涉及两点的距离时，将一个自变量平移整数个周期，使两自变量的距离不超过半个周期（结论（1），例~9）；条件只在 $x>M$ 等范围内成立时，将自变量平移到该范围内（结论（2），例~10）；与单调函数比较时，将自变量平移越过另一个自变量（结论~\ref{c:permono}）．
+\end{explanation}
+
+\begin{attention}
+平移后两个自变量可能相等，只对相异自变量成立的条件此时不能使用．
+\end{attention}
+
+\importance{2}
+% 题源ID：L04-MMS1-E09；类别：改编；精确路径：素材/2023二模/02-2023崇明二模.pdf；题号：T21（2）（3）；范围：以“对任意不相等的实数 u、v，|f(u)-f(v)|<|u-v|”代替原题“|f'(x)|<1”，保留原第（2）（3）问并依次改为第（1）（2）问，删去原第（1）问，新增第（3）问说明常数 1 不能改小．
+\begin{example}[2023崇明二模·T21（2）（3）][90mm]
+已知定义在 $\R$ 上的函数 $y=f\left(x\right)$ 满足：对任意不相等的实数 $u$、$v$，都有 $\left\lvert f\left(u\right)-f\left(v\right)\right\rvert<\left\lvert u-v\right\rvert$．
+\begin{parts}
+\item 证明：方程 $f\left(x\right)-x=0$ 至多只有一个实根；
+\item 若 $y=f\left(x\right)$ 是周期为 $2$ 的周期函数，证明：对任意的实数 $x_1$、$x_2$，都有 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert<1$；
+\item 设 $m\in\left(0,1\right)$，写出一个满足题设且周期为 $2$ 的函数 $y=f\left(x\right)$ 及实数 $x_1$、$x_2$，使 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert>m$，并说明理由．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 已知不等式只用两点的距离估计函数值之差；所要证明的界 $1$ 等于半个周期．
+\xtry 第（2）问对 $x_1$、$x_2$ 用已知不等式，得 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert<\left\lvert x_1-x_2\right\rvert$．
+\xstuck $\left\lvert x_1-x_2\right\rvert$ 可以任意大，这一估计不能给出与 $x_1$、$x_2$ 无关的界．
+\xturn 周期 $2$ 允许平移 $x_1$ 而函数值不变；由结论~\ref{c:shift}（1），平移到离 $x_2$ 最近处，距离不超过 $1$．
+\xpath \map{$\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert=\left\lvert f\left(x_1'\right)-f\left(x_2\right)\right\rvert<\left\lvert x_1'-x_2\right\rvert\leq1$\from\need{$x_1'=x_1+2k$\\$x_1'\neq x_2$（相等时差为 $0$）}}
+\xcheck 第（3）问说明界 $1$ 不能改小：取斜率的绝对值为 $c\in\left(m,1\right)$ 的周期折线，$f\left(1\right)-f\left(0\right)=c>m$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 假设方程有两个不相等的实根 $x_1$、$x_2$，则 $f\left(x_1\right)=x_1$，$f\left(x_2\right)=x_2$，$\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert=\left\lvert x_1-x_2\right\rvert$，与已知矛盾．
+
+\result{所以方程至多只有一个实根．}
+\item 由\mbox{结论~\ref{c:shift}（1）}（$T=2$），存在整数 $k$，使 $x_1'=x_1+2k$ 满足 $\left\lvert x_1'-x_2\right\rvert\leq1$，且 $f\left(x_1'\right)=f\left(x_1\right)$．
+
+\begin{branches}
+\item[$x_1'=x_2$ 时：]$\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert=0<1$．
+\item[$x_1'\neq x_2$ 时：]由已知，
+$$
+\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert=\left\lvert f\left(x_1'\right)-f\left(x_2\right)\right\rvert<\left\lvert x_1'-x_2\right\rvert\leq1.
+$$
+\end{branches}
+
+\result{所以对任意的实数 $x_1$、$x_2$，都有 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert<1$．}
+\item 当 $x\in\left[2n-1,2n+1\right]$（$n\in\Z$）时，令 $d\left(x\right)=\left\lvert x-2n\right\rvert$，它是 $x$ 到离它最近的偶数的距离，对任意整数 $j$，$d\left(x\right)\leq\left\lvert x-2j\right\rvert$．
+
+取 $c=\dfrac{1+m}2$，则 $m<c<1$．
+
+令 $f\left(x\right)=c\,d\left(x\right)$．
+
+由 $x+2\in\left[2\left(n+1\right)-1,2\left(n+1\right)+1\right]$，$d\left(x+2\right)=\left\lvert x+2-2\left(n+1\right)\right\rvert=d\left(x\right)$，$f\left(x\right)$ 以 $2$ 为周期．
+
+对任意实数 $u$、$v$，取整数 $j$ 使 $d\left(v\right)=\left\lvert v-2j\right\rvert$，由三角不等式，$d\left(u\right)\leq\left\lvert u-2j\right\rvert\leq\left\lvert u-v\right\rvert+\left\lvert v-2j\right\rvert=\left\lvert u-v\right\rvert+d\left(v\right)$；交换 $u$、$v$ 的位置，同理可得 $d\left(v\right)\leq\left\lvert u-v\right\rvert+d\left(u\right)$，所以 $\left\lvert d\left(u\right)-d\left(v\right)\right\rvert\leq\left\lvert u-v\right\rvert$．
+
+当 $u\neq v$ 时，$\left\lvert f\left(u\right)-f\left(v\right)\right\rvert\leq c\left\lvert u-v\right\rvert<\left\lvert u-v\right\rvert$，$f\left(x\right)$ 满足题设．
+
+取 $x_1=1$，$x_2=0$，则 $\left\lvert f\left(x_1\right)-f\left(x_2\right)\right\rvert=c-0=c>m$．
+
+\centerfigure{\FigZigzagC}{$f\left(x\right)=c\,d\left(x\right)$：各段斜率的绝对值为 $c<1$，$f\left(1\right)-f\left(0\right)=c$}
+
+\result{所以 $f\left(x\right)=c\,d\left(x\right)$ 与 $x_1=1$、$x_2=0$ 满足要求．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（2）问中 $x_1'=x_2$ 时已知不等式不适用，须单独说明；第（3）问说明结论中的常数 $1$（半个周期）不能改小．
+\end{remark}
+
+\importance{3}
+% 题源ID：L04-MMS1-E10；类别：改编；精确路径：素材/2022一模/132-2022ׁמֶײׂ»ִ£.pdf；题号：T21（2）；范围：取原第（2）问，将“f(x)=0 时 f 与 g 具有性质 P(I,a)”展开为对 |g(x)| 的直接表述，保留全部量词与结论．
+\begin{example}[2022杨浦一模·T21（2）][55mm]
+已知 $y=g\left(x\right)$ 是定义在 $\R$ 上的周期函数，且对任意的正数 $a$，均存在实数 $M$，使得对一切 $x>M$，都有 $\left\lvert g\left(x\right)\right\rvert\leq a$．求证：$g\left(x\right)=0$ 对一切实数 $x$ 成立．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件只约束 $x>M$ 处的函数值，且 $M$ 随 $a$ 变化；结论要求每一点处的函数值为 $0$．
+\xtry 任取一点 $x$，由条件估计 $\left\lvert g\left(x\right)\right\rvert$．
+\xstuck $x$ 不一定大于 $M$，条件对 $x$ 本身不起作用．
+\xturn 由结论~\ref{c:shift}（2），沿周期平移可越过任意的 $M$ 而函数值不变；结论是“处处为零”，宜用反证法：设 $g\left(x_0\right)\neq0$，取 $a$ 为 $\left\lvert g\left(x_0\right)\right\rvert$ 的一半．
+\xpath \map{$\left\lvert g\left(x_0\right)\right\rvert=\left\lvert g\left(x_0+nT\right)\right\rvert\leq a=\frac12\left\lvert g\left(x_0\right)\right\rvert$\from$x_0+nT>M$}
+\xcheck 取值的次序为：先取 $x_0$，再取 $a$，由 $a$ 得 $M$，最后取 $n$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $T$ 是 $g\left(x\right)$ 的周期；由 $-T$ 也是周期，可设 $T>0$．
+
+假设存在 $x_0$ 使 $g\left(x_0\right)\neq0$．
+
+取 $a=\dfrac{\left\lvert g\left(x_0\right)\right\rvert}2>0$，由已知，存在实数 $M$，使得对一切 $x>M$，都有 $\left\lvert g\left(x\right)\right\rvert\leq a$．
+
+由\mbox{结论~\ref{c:shift}（2）}，存在正整数 $n$，使 $x_0+nT>M$，于是 $\left\lvert g\left(x_0\right)\right\rvert=\left\lvert g\left(x_0+nT\right)\right\rvert\leq a=\dfrac12\left\lvert g\left(x_0\right)\right\rvert$，得 $\left\lvert g\left(x_0\right)\right\rvert\leq0$，与 $g\left(x_0\right)\neq0$ 矛盾．
+
+\result{所以 $g\left(x\right)=0$ 对一切实数 $x$ 成立．}
+\end{solution}
+
+\begin{remark}
+条件只约束 $x>M$ 时的函数值；由周期性，任一点的函数值都等于远处某点的函数值，从而受同样的约束；$a$ 依赖于 $x_0$ 选取．
+\end{remark}
+
+\section{周期与单调性}
+
+\begin{conclusion}[周期函数与单调函数的比较]\label{c:permono}
+比较周期函数与单调函数：由\mbox{结论~\ref{c:shift}（2）}，将一个自变量沿周期平移，越过另一个自变量而函数值不变，再由单调性写出不等式链．
+\end{conclusion}
+
+\begin{explanation}
+证明“若……，则 $K\left(x\right)=f\left(x\right)$”这类结论，可用反证法：假设在某点 $x_0$ 处取另一函数的值，再取 $x_0\pm1$ 或 $x_0\pm T$ 推出矛盾．
+\end{explanation}
+
+\begin{attention}
+严格单调函数不是周期函数；单调递增（不要求严格）的周期函数是常值函数，例~12 第（2）问证明的是后者，不等式链中只能写“$\leq$”．
+
+平移方向使被假设的那个函数值不减：例~11 中假设 $K\left(x_0\right)$ 取严格增函数的值时向右平移，取严格减函数的值时向左平移．
+
+在例~12 第（3）问中，由 $g\left(s\right)\leq M$ 得 $g\left(s\right)f\left(s\right)\leq Mf\left(s\right)$，用到 $f\left(s\right)>0$；题设“$f\left(x\right)$ 恒大于零”与“$M$ 是 $g\left(x\right)$ 的最大值”在这一步同时使用，讲解时须指明．
+\end{attention}
+
+\importance{2}
+% 题源ID：L04-MMS1-E11；类别：原题；精确路径：素材/函数专题补充/2023学年上海中学高三上期中原卷转出.pdf；题号：T16；范围：保留原题三个命题与四个选项，仅统一符号和排版．
+\begin{example}[2023学年上海中学高三期中·T16][36mm]
+已知定义在 $\R$ 上的函数 $y=f\left(x\right)$、$y=g\left(x\right)$、$y=h\left(x\right)$ 依次是严格增函数、严格减函数与周期函数，记 $K\left(x\right)=\max\left\{f\left(x\right),g\left(x\right),h\left(x\right)\right\}$．对于下列命题：
+\begin{statements}
+\item 若 $K\left(x\right)$ 是严格增函数，则 $K\left(x\right)=f\left(x\right)$；
+\item 若 $K\left(x\right)$ 是严格减函数，则 $K\left(x\right)=g\left(x\right)$；
+\item 若 $K\left(x\right)$ 是周期函数，则 $K\left(x\right)=h\left(x\right)$．
+\end{statements}
+正确的有\choice{$\mathrm D$}
+\begin{choices}
+\task 无一正确
+\task ①②
+\task ③
+\task ①②③
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $K\left(x_0\right)$ 等于三个函数值中的某一个，且不小于三者；三个命题的结构相同．
+\xtry 举反例否定命题，如 $f\left(x\right)=x$，$g\left(x\right)=-x$，$h\left(x\right)=\sin x$．
+\xstuck 这样得到的 $K\left(x\right)$ 既不单调也不周期，命题的条件不成立，反例无从构造．
+\xturn 改用反证法：设 $K\left(x_0\right)$ 取另一函数的值，沿使该函数值不减的方向平移自变量（$g$ 向左平移，$h$ 平移一个周期），与 $K\left(x\right)$ 的单调性或周期性矛盾．
+\xpath \map{①：$K\left(x_0\right)=g\left(x_0\right)$\so$K\left(x_0-1\right)\geq g\left(x_0-1\right)>g\left(x_0\right)=K\left(x_0\right)$\so{}与 $K$ 严格增矛盾}
+\xcheck ②③ 的证明结构相同，平移方向由所比较的不等号决定，三个命题均正确．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$K\left(x_0\right)$ 等于 $f\left(x_0\right)$、$g\left(x_0\right)$、$h\left(x_0\right)$ 中的某一个，且不小于三者．
+
+设 $T>0$ 是 $h\left(x\right)$ 的周期．
+\begin{statements}
+\item 设 $K\left(x\right)$ 严格增．
+
+若 $K\left(x_0\right)=g\left(x_0\right)$，则 $K\left(x_0-1\right)\geq g\left(x_0-1\right)>g\left(x_0\right)=K\left(x_0\right)$，与 $K\left(x\right)$ 严格增矛盾；若 $K\left(x_0\right)=h\left(x_0\right)$，则 $K\left(x_0-T\right)\geq h\left(x_0-T\right)=h\left(x_0\right)=K\left(x_0\right)$，也矛盾．
+
+所以对每一个 $x_0$，$K\left(x_0\right)=f\left(x_0\right)$，①正确．
+\item 设 $K\left(x\right)$ 严格减．
+
+若 $K\left(x_0\right)=f\left(x_0\right)$，则 $K\left(x_0+1\right)\geq f\left(x_0+1\right)>K\left(x_0\right)$；若 $K\left(x_0\right)=h\left(x_0\right)$，则 $K\left(x_0+T\right)\geq h\left(x_0+T\right)=h\left(x_0\right)=K\left(x_0\right)$，均矛盾．
+
+所以 $K\left(x\right)=g\left(x\right)$，②正确．
+\item 设 $K\left(x\right)$ 以 $P>0$ 为周期．
+
+若 $K\left(x_0\right)=f\left(x_0\right)$，则 $K\left(x_0\right)=K\left(x_0+P\right)\geq f\left(x_0+P\right)>f\left(x_0\right)=K\left(x_0\right)$，矛盾；若 $K\left(x_0\right)=g\left(x_0\right)$，则 $K\left(x_0\right)=K\left(x_0-P\right)\geq g\left(x_0-P\right)>g\left(x_0\right)=K\left(x_0\right)$，矛盾．
+
+所以 $K\left(x\right)=h\left(x\right)$，③正确．
+\end{statements}
+
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+三个命题的证明结构相同：假设 $K\left(x_0\right)$ 取另一函数的值，沿使该函数值不减的方向平移自变量，与 $K\left(x\right)$ 的单调性或周期性矛盾．
+\end{remark}
+
+\importance{3}
+% 题源ID：L04-MMS1-E12；类别：原题；精确路径：素材/函数专题补充/2017年上海秋季高考原卷.pdf；题号：T21；范围：完整保留原题三问，仅统一符号和排版．
+\begin{example}[2017上海高考·T21][100mm]
+设定义在 $\R$ 上的函数 $y=f\left(x\right)$ 满足：对于任意的 $x_1$、$x_2\in\R$，当 $x_1<x_2$ 时，均有 $f\left(x_1\right)\leq f\left(x_2\right)$．
+\begin{parts}
+\item 若 $f\left(x\right)=ax^3+1$，求实数 $a$ 的取值范围；
+\item 若 $y=f\left(x\right)$ 为周期函数，求证：$y=f\left(x\right)$ 为常值函数；
+\item 设 $f\left(x\right)$ 恒大于零，$y=g\left(x\right)$ 是定义在 $\R$ 上且恒大于零的周期函数，$M$ 是 $g\left(x\right)$ 的最大值，函数 $h\left(x\right)=g\left(x\right)\cdot f\left(x\right)$，求证：“$y=h\left(x\right)$ 是周期函数”的充要条件是“$y=f\left(x\right)$ 为常值函数”．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）\goal{要证 $f\left(u\right)=f\left(v\right)$（$u<v$）}\from\paths{\ok{夹逼：$f\left(u\right)\leq f\left(v\right)\leq f\left(u+nT\right)=f\left(u\right)$}\from$u+nT>v$（结论（2））\\[2pt]\no{由周期性得 $f\left(u\right)=f\left(v\right)$}{$v-u$ 不一定是周期的整数倍}}}
+
+\begin{explore}
+\xobs （3）必要性：$h=gf$ 与 $g$ 都是周期函数，$g$ 有最大值 $M$，$f$ 单调递增且恒正；与第（2）问相同，须证 $u<v$ 时 $f\left(v\right)\leq f\left(u\right)$．
+\xtry 仿照第（2）问，沿 $h$ 的周期将 $v$ 平移到 $u$ 的左侧．
+\xstuck $h\left(s\right)=g\left(s\right)f\left(s\right)$ 中 $g\left(s\right)$ 的值未知，由 $h$ 的值不能比较 $f$；只沿 $g$ 的周期平移，$h$ 的值又不保持．
+\xturn 两种周期分工：先沿 $g$ 的周期将最大值点移到 $v$ 的右侧 $t$，使 $h\left(t\right)=Mf\left(t\right)\geq Mf\left(v\right)$；再沿 $h$ 的周期左移到 $s<u$，用 $g\left(s\right)\leq M$（$x_0$ 为 $g$ 的最大值点，$S$、$P$ 分别为 $g$、$h$ 的正周期）．
+\xpath \map{$Mf\left(v\right)\leq h\left(t\right)=h\left(s\right)\leq Mf\left(s\right)\leq Mf\left(u\right)$\from\need{$t=x_0+kS>v$，$g\left(t\right)=M$\\[2pt]$s=t-nP<u$，$g\left(s\right)\leq M$}}
+\xcheck $M>0$，两边约去 $M$；充分性由常值函数与周期函数之积仍以 $g$ 的周期为周期得到．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 必要性：取 $x_1=0<x_2=1$，由 $f\left(0\right)\leq f\left(1\right)$，得 $1\leq a+1$，$a\geq0$．
+
+充分性：当 $a\geq0$ 时，$y=x^3$ 在 $\R$ 上严格增，对 $x_1<x_2$ 有 $x_1^3<x_2^3$，$ax_1^3\leq ax_2^3$，$f\left(x_1\right)\leq f\left(x_2\right)$．
+
+\result{所以 $a$ 的取值范围为 $\left[0,+\infty\right)$．}
+\item 设 $T>0$ 是 $f\left(x\right)$ 的周期．
+
+任取 $u<v$，由\mbox{结论~\ref{c:shift}（2）}，存在正整数 $n$ 使 $u+nT>v$，则 $u<v<u+nT$．
+
+由已知与周期性，$f\left(u\right)\leq f\left(v\right)\leq f\left(u+nT\right)=f\left(u\right)$，所以 $f\left(u\right)=f\left(v\right)$．
+
+\result{所以 $f\left(x\right)$ 为常值函数．}
+\item 充分性：若 $f\left(x\right)=C$（$C>0$），设 $S$ 是 $g\left(x\right)$ 的周期，则 $h\left(x+S\right)=Cg\left(x+S\right)=Cg\left(x\right)=h\left(x\right)$，$h\left(x\right)$ 是周期函数．
+
+必要性：设 $h\left(x\right)$、$g\left(x\right)$ 的正周期分别为 $P$、$S$，$g\left(x_0\right)=M$，$M>0$．
+
+任取 $u<v$．
+
+沿 $g\left(x\right)$ 的周期右移：由\mbox{结论~\ref{c:shift}（2）}，取正整数 $k$ 使 $t=x_0+kS>v$，则 $g\left(t\right)=M$；由已知，$f\left(t\right)\geq f\left(v\right)$，所以 $h\left(t\right)=Mf\left(t\right)\geq Mf\left(v\right)$．
+
+沿 $h\left(x\right)$ 的周期左移：取正整数 $n$ 使 $s=t-nP<u$，则 $h\left(s\right)=h\left(t\right)$．
+
+由 $g\left(s\right)\leq M$，$f\left(s\right)>0$，$f\left(s\right)\leq f\left(u\right)$，得
+$$
+h\left(t\right)=h\left(s\right)=g\left(s\right)f\left(s\right)\leq Mf\left(s\right)\leq Mf\left(u\right).
+$$
+
+所以 $Mf\left(v\right)\leq Mf\left(u\right)$，$f\left(v\right)\leq f\left(u\right)$；又 $f\left(u\right)\leq f\left(v\right)$，故 $f\left(u\right)=f\left(v\right)$，$f\left(x\right)$ 为常值函数．
+
+\result{所以“$y=h\left(x\right)$ 是周期函数”的充要条件是“$y=f\left(x\right)$ 为常值函数”．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（3）问须先沿 $g\left(x\right)$ 的周期移到 $g\left(x\right)$ 取最大值的点，再沿 $h\left(x\right)$ 的周期移回，两次平移分别用到 $g\left(x\right)\leq M$ 与 $f\left(x\right)$ 单调递增．
+\end{remark}

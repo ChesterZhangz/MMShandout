@@ -1,0 +1,59 @@
+% Book identity.  One book for both classes; the cover follows the semester
+% handouts and ExerciseVII, in the spring palette of 2027Spring (greens).
+\MMSSetup{palette=exercise-viii, class=MMS1\,\textperiodcentered\,MMS2, term=2027年春季, series=课后作业, exam=true,
+  book title=上海卷限时训练, english title=TIMED PRACTICE IN THE SHANGHAI FORMAT,
+  kind=课后作业, edge=2027年春季\enspace 课后作业, mark=EXERCISE VIII, numeral=VIII,
+  field=grid, year=2027, author=Mareate, title size=44,
+  chapter name=章, unit tab=第~#1~套}
+% Johann Bernoulli, the brachistochrone problem, Acta Eruditorum, June 1696,
+% p. 269 (Opera I, p. 161).  The Latin follows the quotation in
+% A. Papadopoulos, On the works of Euler and his followers on spherical
+% geometry, arXiv:1409.4736, note 29; other secondary sources print
+% "assignare".  Not yet checked against a scan of the journal page.
+\coverepigraph
+  {给定竖直平面内的两点，求一条路径，\\使动点从其中一点出发、仅凭重力下降，\\以最短的时间到达另一点．}
+  {Datis in plano verticali duobus punctis A et B, assignari mobili M viam AMB, per quam gravitate sua descendens, et moveri incipiens a puncto A, brevissimo tempore perveniat ad alterum punctum B.}
+  {约翰·伯努利}
+  {ACTA ERUDITORUM \textperiodcentered\ 1696}
+% Emblem: the brachistochrone (Johann Bernoulli, 1696).  A bead starts at
+% rest at A and slides to B under gravity.  The fastest path is the cycloid
+%   x = r(t - sin t),  y = -r(1 - cos t),  0 <= t <= pi,
+% traced by a point of a circle of radius r rolling under the line through A;
+% B = (pi r, -2r) is its lowest point.  On the cycloid the parameter grows
+% in proportion to time (ds = 2r sin(t/2) dt and v = 2 sqrt(gr) sin(t/2), so
+% dt_time = sqrt(r/g) dt), and the rings mark equal time steps t = k pi/6.
+% On the chord AB (length r sqrt(pi^2 + 4)) the bead moves with constant
+% acceleration; at the same instants it has covered s = (k pi/6)^2 r /
+% sqrt(pi^2 + 4), drawn as the small dots.  When the cycloid bead reaches
+% B (k = 6) the chord bead has covered 71% of the chord; the chord takes
+% sqrt(pi^2 + 4) / pi = 1.185 times as long.  The generating circle is drawn
+% at t = 2 pi/3 (k = 4) with the radius to the tracing point.
+% Here r = 28 mm and A is at (106, 161), in millimetres on the cover.
+\renewcommand{\coveremblem}{%
+  \begin{scope}[shift={(106,161)}]
+    % The line along which the circle rolls.
+    \draw[mmsMain,opacity=.22,line width=.46pt] (-4,0)--(92,0);
+    % The chord AB.
+    \draw[mmsMain,opacity=.36,line width=.5pt] (0,0)--(87.96,-56);
+    % The generating circle at t = 2pi/3, its contact point and the radius to
+    % the tracing point (34.40, -42).
+    \draw[mmsMain,opacity=.3,line width=.5pt] (58.64,-28) circle[radius=28];
+    \draw[mmsMain,opacity=.42,line width=.46pt,dash pattern=on 1.1mm off .9mm]
+      (58.64,0)--(58.64,-28)--(34.40,-42);
+    % The cycloid.
+    \draw[mmsMain,line width=1.05pt,variable=\t,samples=120,domain=0:180,smooth]
+      plot ({28*(\t*pi/180-sin(\t))},{-28*(1-cos(\t))});
+    % Equal time steps on the chord.
+    \foreach \p in {(1.74,-1.11),(6.96,-4.43),(15.65,-9.96),(27.82,-17.71),(43.47,-27.67),(62.60,-39.85)}{
+      \fill[mmsMain,opacity=.5] \p circle[radius=.62];
+    }
+    % Equal time steps on the cycloid, t = k pi/6, k = 1, ..., 5.
+    \foreach \p in {(0.66,-3.75),(5.07,-14),(15.98,-28),(34.40,-42),(59.30,-52.25)}{
+      \draw[mmsMain,line width=.6pt,fill=mmsPaper] \p circle[radius=1.4];
+    }
+    % A, the start; B, reached first along the cycloid.
+    \fill[mmsMain] (0,0) circle[radius=.95];
+    \draw[mmsAccent,opacity=.5,line width=.55pt] (87.96,-56) circle[radius=4.6];
+    \fill[mmsAccent] (87.96,-56) circle[radius=1.6];
+  \end{scope}}
+\input{book/structure}

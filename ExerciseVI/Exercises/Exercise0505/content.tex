@@ -1,0 +1,189 @@
+\unit{0505}
+
+\begin{exercise}[2024年复兴高级中学高二下期中·T13][0pt][\FigTaskFiveFiveOne]
+图中实线、虚线分别为正态分布 $N\left(\mu_1,\sigma_1^2\right)$、$N\left(\mu_2,\sigma_2^2\right)$ 的密度曲线，其中 $\sigma_1,\sigma_2>0$．在下列各空填入“$>$”或“$<$”．$\mu_1$\blank{$<$}$\mu_2$，$\sigma_1$\blank{$<$}$\sigma_2$．
+\end{exercise}
+\begin{solution}
+两条曲线的最高点分别在对称轴 $x=\mu_1$、$x=\mu_2$ 上．实线的最高点在虚线最高点的左侧，故 $\mu_1<\mu_2$．
+
+实线的峰更高，对应的标准差更小，故 $\sigma_1<\sigma_2$．
+\end{solution}
+
+\begin{exercise}[2024年上海中学高二下期终·T6]
+已知 $X\sim N\left(1,3\right)$，$Y=2X+1$，则 $D\left(Y\right)=$\blank{$12$}．
+\end{exercise}
+\begin{solution}
+正态分布记号中的第二个参数给出方差，因此 $D\left(X\right)=3$．
+
+由 $D\left(2X+1\right)=2^2D\left(X\right)$，得 $D\left(Y\right)=12$．
+\end{solution}
+
+\begin{exercise}[2024届七宝中学高三上期末·T4]
+袋装糖果的质量 $X$（单位：克）服从均值为 $500$ 的正态分布．已知 $P\left(|X-500|>5\right)=p$，则 $P\left(495\leq X\leq500\right)=$\blank{$\dfrac{1-p}{2}$}．
+\end{exercise}
+\begin{solution}
+由条件，$P\left(495\leq X\leq505\right)=1-p$．
+
+正态曲线关于 $x=500$ 对称，且 $P\left(X=500\right)=0$，故 $P\left(495\leq X\leq500\right)=\dfrac{1-p}{2}$．
+\end{solution}
+
+\begin{exercise}[2024届成都石室高三下入学·T3]
+某手机商城最近 $5$ 个月的 $5\mathrm{G}$ 手机销量如下．由样本得线性回归方程 $\widehat y=0.24x+\widehat a$．选出所有正确的说法．
+
+\begin{choices}(1)
+\task 两变量正相关，且样本相关系数小于 $1$
+\task $\widehat a=0.26$
+\task 五个残差的最大值与最小值之和为 $0$
+\task 按该方程预测，$x=6$ 时销量约为 $1.72$ 千部
+\end{choices}
+\begin{datatable}{cccccc}
+月份代号 $x$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+销量 $y$（千部） & $0.5$ & $0.8$ & $1.0$ & $1.2$ & $1.5$\\
+\end{datatable}
+\end{exercise}
+\begin{solution}
+样本点随 $x$ 增大而上升，且五点不共线，故 $0<r<1$，A 正确．
+
+由 $\overline x=3$、$\overline y=1$，得 $\widehat a=1-0.24\times3=0.28$，B 错误．
+
+按 $e_i=y_i-\widehat y_i$ 计算得五个残差分别为 $-0.02,0.04,0,-0.04,0.02$，故 C 正确．
+
+$\widehat y\left(6\right)=0.24\times6+0.28=1.72$，D 正确．所选为 A、C、D．
+\end{solution}
+
+\begin{exercise}[2024年复旦附中高二下期中A卷·T15]
+江先生须在 $9$ 时前到达单位．驾车时间（分钟）服从 $N\left(38,7^2\right)$，停车后再步行 $6$ 分钟．乘地铁时间（分钟）服从 $N\left(44,2^2\right)$，进站前及出站后各步行 $5$ 分钟．设 $Z\sim N\left(0,1\right)$，取 $P\left(|Z|<2\right)\approx0.9544$，$P\left(|Z|<3\right)\approx0.9974$．选出所有正确的命题．
+\begin{choices}(1)
+\task $8$ 时整出门，驾车一定能按时到达．
+\task $8$ 时 $2$ 分出门，两种方式按时到达的概率相同．
+\task $8$ 时 $6$ 分出门，乘地铁按时到达的概率更大．
+\task $8$ 时 $12$ 分出门，乘地铁按时到达的概率约为 $0.13\%$．
+\end{choices}
+\end{exercise}
+\begin{solution}
+驾车和乘地铁的总耗时分别服从 $N\left(44,7^2\right)$ 和 $N\left(54,2^2\right)$．正态分布在任一有限上界以外仍有正概率，故 A 错．
+
+$8$ 时 $2$ 分出门可用 $58$ 分钟，两种方式的标准化上界均为 $2$，按时概率均约为 $\dfrac{1+0.9544}{2}=0.9772$，故 B 对．
+
+$8$ 时 $6$ 分出门可用 $54$ 分钟，驾车的标准化上界为 $\dfrac{10}{7}$，大于地铁的 $0$，所以驾车按时概率更大，C 错．
+
+$8$ 时 $12$ 分出门可用 $48$ 分钟，地铁的标准化上界为 $-3$，按时概率约为 $\dfrac{1-0.9974}{2}=0.0013$，D 对．故选 B、D．
+\end{solution}
+
+\begin{exercise}[2023届湖南师大附中高三月考一·T20改编]
+某工厂分别记录技术改造前后各 $20$ 次设备连续正常运行的天数，数据如下．假定各次运行记录相互独立．
+参考公式：
+$$
+\chi^2=\dfrac{n\left(ad-bc\right)^2}{\left(a+b\right)\left(c+d\right)\left(a+c\right)\left(b+d\right)} ,
+$$
+其中 $a,b,c,d$ 为列联表按行排列的四个频数，$n=a+b+c+d$．当 $\alpha=0.010$ 时，临界值为 $6.635$．
+\begin{parts}
+\item 将正常运行天数分为“超过 $30$ 天”和“不超过 $30$ 天”两类，列出含行、列合计的 $2\times2$ 列联表．\answerspace{7}
+\item 在显著性水平 $\alpha=0.010$ 下，判断设备正常运行是否超过 $30$ 天与是否改造有关，并说明理由．\answerspace{7}
+\end{parts}
+\begin{datatable}{ccccccccccc}
+改造前 & 19 & 31 & 22 & 26 & 34 & 15 & 22 & 25 & 40 & 35\\
+& 18 & 16 & 28 & 23 & 34 & 15 & 26 & 20 & 24 & 21\\
+改造后 & 32 & 29 & 41 & 18 & 26 & 33 & 42 & 34 & 37 & 39\\
+& 33 & 22 & 42 & 35 & 43 & 27 & 41 & 37 & 38 & 36\\
+\end{datatable}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 对照原始数据，改造前有 $5$ 次超过 $30$ 天，改造后有 $15$ 次超过 $30$ 天，得下表．
+
+\begin{datatable}{cccc}
+& 超过30天 & 不超过30天 & 合计\\
+\midrule
+改造前 & $5$ & $15$ & $20$\\
+改造后 & $15$ & $5$ & $20$\\
+\midrule
+合计 & $20$ & $20$ & $40$\\
+\end{datatable}
+\item 原假设为是否超过 $30$ 天与是否改造相互独立．
+
+统计量为 $\chi^2=\dfrac{40\left(5\times5-15\times15\right)^2}{20^4}=10>6.635$．
+
+拒绝原假设，可认为设备连续正常运行是否超过 $30$ 天与是否改造有关．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024届延安高三期中·T5改编]
+变量 $x,y$ 的五组成对观测数据如下．
+
+\begin{parts}
+\item 画出散点图并判断相关方向，求样本相关系数（精确到 $0.001$）．\answerspace{7}
+\item 求 $y$ 关于 $x$ 的线性回归方程．\answerspace{7}
+\end{parts}
+\begin{datatable}{cccccc}
+$x$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+$y$ & $3$ & $0$ & $-2$ & $-4$ & $-5$\\
+\end{datatable}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 在平面直角坐标系中标出 $\left(1,3\right),\left(2,0\right),\left(3,-2\right),\left(4,-4\right),\left(5,-5\right)$，点从左上方向右下方分布，呈负相关．
+
+\centerfigure{\FigTaskFiveFiveSevenAnswer}{散点图}
+$\overline x=3$，$\overline y=-1.6$．计算离差乘积和得 $S_{xy}=-20$，$x,y$ 的离差平方和分别为 $S_{xx}=10$、$S_{yy}=54-5\left(1.6\right)^2=41.2$．
+
+所以 $r=\dfrac{-20}{\sqrt{10\times41.2}}\approx-0.985$．
+
+\item 最小二乘斜率为 $\widehat b=\dfrac{-20}{10}=-2$，截距为 $\widehat a=-1.6-\left(-2\right)\times3=4.4$．
+
+线性回归方程为 $\widehat y=4.4-2x$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2026届七宝高三5月月考·T17改编]
+某公司统计了 $2026$ 年 $1$ 至 $5$ 月的直播带货金额，以 $x$ 记月份，以 $y$ 记金额（单位为万元）．
+公司另随机抽取 $55$ 人进行调查．调查对象中有 $35$ 名女性，其中 $30$ 人参加过直播带货，男性中有 $10$ 人参加过直播带货．参考公式 $\widehat b=\dfrac{\displaystyle\sum_{i=1}^{5}\left(x_i-\overline x\right)\left(y_i-\overline y\right)}{\displaystyle\sum_{i=1}^{5}\left(x_i-\overline x\right)^2}$，$\widehat a=\overline y-\widehat b\,\overline x$．
+参考公式：
+$$
+\chi^2=\dfrac{n\left(ad-bc\right)^2}{\left(a+b\right)\left(c+d\right)\left(a+c\right)\left(b+d\right)} ,
+$$
+其中 $a,b,c,d$ 为列联表按行排列的四个频数，$n=a+b+c+d$．
+\begin{parts}
+\item 求 $y$ 关于 $x$ 的线性回归方程，并据此预测 $8$ 月的带货金额．\answerspace{7}
+\item 完整列出性别与是否参加过直播带货的列联表．在显著性水平 $0.005$ 和 $0.001$ 下分别检验二者是否有关．对应的临界值为 $7.879$ 和 $10.828$．\answerspace{7}
+\end{parts}
+\begin{datatable}{cccccc}
+月份 $x$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+带货金额 $y$ & $350$ & $440$ & $580$ & $700$ & $880$\\
+\end{datatable}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 由表得 $\overline x=3$，$\overline y=590$，$x$ 的五个离差依次为 $-2,-1,0,1,2$．
+
+斜率分母为 $4+1+0+1+4=10$，分子为 $480+150+0+110+580=1320$．
+
+所以 $\widehat b=132$，$\widehat a=590-132\times3=194$，线性回归方程为 $\widehat y=194+132x$．
+
+代入 $x=8$，预测带货金额为 $1250$ 万元．
+
+\item 女性中有 $35-30=5$ 人未参加过，男性共有 $55-35=20$ 人，其中 $10$ 人未参加过，列联表如下．
+
+\begin{datatable}{cccc}
+& 参加过 & 未参加过 & 合计\\
+\midrule
+女性 & $30$ & $5$ & $35$\\
+男性 & $10$ & $10$ & $20$\\
+\midrule
+合计 & $40$ & $15$ & $55$\\
+\end{datatable}
+零假设为性别与是否参加过直播带货相互独立．
+
+统计量 $\chi^2=\dfrac{55\left(30\times10-5\times10\right)^2}{35\times20\times40\times15}\approx8.185$．
+
+因为 $7.879<8.185<10.828$，所以在水平 $0.005$ 下可拒绝原假设，认为二者有关．在水平 $0.001$ 下，证据不足以拒绝原假设．
+
+\end{parts}
+\end{solution}
+
+\answertable

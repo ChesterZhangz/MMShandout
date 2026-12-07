@@ -1,0 +1,154 @@
+% 第八课（MMS1）图形。坐标由所注方程算出（checks/verify_mms1.py 复算），横纵单位一致；
+% 命令名以 \FigA 开头。蛛网图：由 (x_n,x_n) 作竖直线段到 (x_n,x_{n+1})，再作水平线段到 (x_{n+1},x_{n+1})。
+
+% 板块二：f(x)=ln x+2（严格增）。不动点 β≈0.1586、α≈3.1462；
+% x_1=1，x_2=2，x_3=2.6931，x_4=2.9907，x_5=3.0955；曲线取 x∈[0.0821,3.8]，y 由 -0.5 到 3.3350。
+\newcommand{\FigALogCobweb}{%
+\begin{tikzpicture}[x=.95cm,y=.95cm]
+\draw[mms/axis] (-.3,0)--(4.05,0) node[right] {$x$};
+\draw[mms/axis] (0,-.65)--(0,3.85) node[above] {$y$};
+\draw[mms/line] (0,0)--(3.7,3.7) node[above] {$y=x$};
+\draw[mms/curve,domain=.0821:3.8,samples=120] plot (\x,{ln(\x)+2});
+\node[right] at (3.8,3.335) {$y=\ln x+2$};
+\draw[mms/curve2,line width=.6pt] (1,1)--(1,2)--(2,2)--(2,2.6931)--(2.6931,2.6931)--(2.6931,2.9907)--(2.9907,2.9907)--(2.9907,3.0955)--(3.0955,3.0955);
+\foreach \t in {1,2,2.6931} \draw[mms/guide] (\t,\t)--(\t,0);
+\node[below] at (1,0) {$x_1$}; \node[below] at (2,0) {$x_2$}; \node[below] at (2.6931,0) {$x_3$};
+\node[mms/point] at (3.1462,3.1462) {}; \node[right] at (3.18,3.05) {$\alpha$};
+\node[mms/open point] at (.1586,.1586) {}; \node[left,inner sep=2pt] at (.1586,.32) {$\beta$};
+\node[below left,inner sep=1pt] at (0,-.05) {$O$};
+\end{tikzpicture}}
+
+% 板块二：f(x)=e^{-x}（严格减）。不动点 α≈0.5671；
+% x_1=0，x_2=1，x_3=0.3679，x_4=0.6922，x_5=0.5005，x_6=0.6062；曲线取 x∈[0,1.2]，y 由 1 到 0.3012。
+\newcommand{\FigAExpCobweb}{%
+\begin{tikzpicture}[x=3.05cm,y=3.05cm]
+\draw[mms/axis] (-.08,0)--(1.3,0) node[right] {$x$};
+\draw[mms/axis] (0,-.08)--(0,1.25) node[above] {$y$};
+\draw[mms/line] (0,0)--(1.15,1.15) node[above] {$y=x$};
+\draw[mms/curve,domain=0:1.2,samples=80] plot (\x,{exp(-\x)});
+\node[right] at (1.2,.3012) {$y=\mathrm e^{-x}$};
+\draw[mms/curve2,line width=.6pt] (0,0)--(0,1)--(1,1)--(1,.3679)--(.3679,.3679)--(.3679,.6922)--(.6922,.6922)--(.6922,.5005)--(.5005,.5005)--(.5005,.6062)--(.6062,.6062);
+\foreach \t in {1,.3679,.6922} \draw[mms/guide] (\t,\t)--(\t,0);
+\node[below] at (1,0) {$x_2$}; \node[below] at (.3679,0) {$x_3$}; \node[below] at (.6922,0) {$x_4$};
+\node[mms/point] at (.5671,.5671) {}; \draw[mms/guide] (.5671,.5671)--(.5671,0); \node[below] at (.5671,0) {$\alpha$};
+\node[below left,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例 2（a=1）：y=1-x^2 与 x=1-y^2（关于 y=x 对称）。公共点：不动点 (0.6180,0.6180)、(-1.6180,-1.6180)，
+% 成对的稳定点 (0,1)、(1,0)。曲线参数 x∈[-1.85,1.45]，y=1-x^2 由 -2.4225 到 1，右端点 (1.45,-1.1025)。
+\newcommand{\FigAParabolaMirror}{%
+\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+\draw[mms/axis] (-2.55,0)--(1.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.55)--(0,1.85) node[above] {$y$};
+\draw[mms/line] (-2.1,-2.1)--(1.55,1.55) node[above right,inner sep=1pt] {$y=x$};
+\draw[mms/curve,domain=-1.85:1.45,samples=100] plot (\x,{1-\x*\x});
+\draw[mms/curve2,domain=-1.85:1.45,samples=100] plot ({1-\x*\x},\x);
+\node[right] at (1.45,-1.1025) {$y=1-x^2$};
+\node[left] at (-1.1025,1.45) {$x=1-y^2$};
+\foreach \p in {(.618,.618),(-1.618,-1.618),(0,1),(1,0)} \node[mms/point] at \p {};
+\node[above right,inner sep=1.5pt] at (0,1) {$\left(0,1\right)$};
+\node[below right,inner sep=1.5pt] at (1,0) {$\left(1,0\right)$};
+\node[above left,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例 4：g(x)=1/(x+1)（严格减），不动点 α=(√5-1)/2≈0.6180。
+% 由 x=2 出发：2，0.3333，0.75，0.5714，0.6364；曲线取 x∈[0,2.25]。区间 [0,α] 加粗。
+\newcommand{\FigAReciprocal}{%
+\begin{tikzpicture}[x=2.1cm,y=2.1cm]
+\draw[mms/axis] (-.08,0)--(2.45,0) node[right] {$x$};
+\draw[mms/axis] (0,-.08)--(0,1.2) node[above] {$y$};
+\draw[mms/line] (-.05,-.05)--(1.1,1.1) node[above] {$y=x$};
+\draw[mms/curve,domain=0:2.25,samples=80] plot (\x,{1/(\x+1)});
+\node[above] at (2.1,.35) {$y=\dfrac1{x+1}$};
+\draw[mms/segment] (0,0)--(.618,0);
+\draw[mms/curve2,line width=.6pt] (2,0)--(2,.3333)--(.3333,.3333)--(.3333,.75)--(.75,.75)--(.75,.5714)--(.5714,.5714)--(.5714,.6364)--(.6364,.6364);
+\node[mms/point] at (.618,.618) {};
+\draw[mms/guide] (.618,.618)--(.618,0);
+\node[below] at (.618,0) {$\alpha$}; \node[below] at (2,0) {$2$};
+\node[below left,inner sep=1pt] at (0,0) {$O$}; \node[left] at (0,1) {$1$};
+\end{tikzpicture}}
+
+% 例 5：y=ln x-1，切线 y=x-2 切于 (1,-1)，直线 y=x。由 a_1=4：a_2=ln4-1=0.3863，a_3=ln a_2-1=-1.9512。
+% 曲线取 x∈[0.2019,4.6]（y 由 -2.6 到 0.5261）。
+\newcommand{\FigALogStair}{%
+\begin{tikzpicture}[x=.66cm,y=.66cm]
+\draw[mms/axis] (-2.6,0)--(5.1,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.9)--(0,4.8) node[above] {$y$};
+\draw[mms/line] (-2.4,-2.4)--(4.5,4.5) node[above] {$y=x$};
+\draw[mms/guide] (-.6,-2.6)--(4.7,2.7) node[above right,inner sep=1pt] {$y=x-2$};
+\draw[mms/curve,domain=.2019:4.6,samples=120] plot (\x,{ln(\x)-1});
+\node[right] at (1.9,-.95) {$y=\ln x-1$};
+\draw[mms/curve2,line width=.6pt] (4,4)--(4,.3863)--(.3863,.3863)--(.3863,-1.9512)--(-1.9512,-1.9512);
+\draw[mms/guide] (4,.3863)--(4,0); \draw[mms/guide] (.3863,.3863)--(0,.3863);
+\node[mms/point] at (1,-1) {};
+\node[below] at (4,0) {$a_1$}; \node[left] at (0,.3863) {$a_2$};
+\node[left] at (-1.9512,-1.9512) {$a_3$};
+\node[below left,inner sep=1pt] at (0,-.1) {$O$};
+\end{tikzpicture}}
+
+% 例 7：f(x)=x^3-x^2+x/2+1/4（严格增），不动点 α≈0.3445。
+% x：0，0.25，0.3281，0.3417；y：0.5，0.375，0.3496，0.3453。曲线取 x∈[0,0.55]，f(0.55)=0.3889。
+\newcommand{\FigACubicSqueeze}{%
+\begin{tikzpicture}[x=8.5cm,y=8.5cm]
+\draw[mms/axis] (-.02,0)--(.6,0) node[right] {$x$};
+\draw[mms/axis] (0,-.02)--(0,.58) node[above] {$y$};
+\draw[mms/line] (0,0)--(.55,.55) node[above] {$y=x$};
+\draw[mms/curve,domain=0:.55,samples=80] plot (\x,{\x*\x*\x-\x*\x+\x/2+.25});
+\node[right] at (.55,.3889) {$y=f\left(x\right)$};
+\draw[mms/curve2,line width=.6pt] (0,0)--(0,.25)--(.25,.25)--(.25,.3281)--(.3281,.3281)--(.3281,.3417)--(.3417,.3417);
+\draw[mmsMain,line width=.6pt] (.5,.5)--(.5,.375)--(.375,.375)--(.375,.3496)--(.3496,.3496)--(.3496,.3453)--(.3453,.3453);
+\foreach \t in {.25,.375,.5} \draw[mms/guide] (\t,\t)--(\t,0);
+\node[mms/point] at (.3445,.3445) {};
+\node[above left,inner sep=1pt] at (.3445,.3445) {$\alpha$};
+\node[below] at (.25,0) {$x_2$}; \node[below] at (.375,0) {$y_2$}; \node[below] at (.5,0) {$y_1$};
+\node[below left,inner sep=1pt] at (0,0) {$O$}; \node[left] at (0,.25) {$\tfrac14$};
+\end{tikzpicture}}
+
+% 例 10：c=10/3，f(x)=10/3-1/x 在 (0,+∞) 上严格增，不动点 1/3、3。
+% a_1=1，a_2=2.3333，a_3=2.9048，a_4=2.9891；曲线取 x∈[0.3,3.6]，f(0.3)=0，f(3.6)=3.0556。
+\newcommand{\FigACobwebC}{%
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+\draw[mms/axis] (-.25,0)--(3.95,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,3.6) node[above] {$y$};
+\draw[mms/line] (-.25,-.25)--(3.45,3.45) node[above] {$y=x$};
+\draw[mms/curve,domain=.3:3.6,samples=120] plot (\x,{10/3-1/\x});
+\node[right] at (3.6,2.9) {$y=\frac{10}3-\frac1x$};
+\draw[mms/curve2,line width=.6pt] (1,1)--(1,2.3333)--(2.3333,2.3333)--(2.3333,2.9048)--(2.9048,2.9048)--(2.9048,2.9891)--(2.9891,2.9891);
+\node[mms/point] at (3,3) {}; \node[mms/open point] at (.3333,.3333) {};
+\draw[mms/guide] (1,1)--(1,0); \draw[mms/guide] (2.3333,2.3333)--(2.3333,0); \draw[mms/guide] (3,3)--(3,0);
+\node[below] at (1,0) {$a_1$}; \node[below] at (2.3333,0) {$a_2$}; \node[below] at (3,0) {$3$};
+\node[left,inner sep=2pt] at (.3333,.5) {$\frac13$};
+\node[below left,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例 12（f(1)=√3/2）：P=(1,√3/2)，r=√7/2≈1.3229，极角 θ_0≈40.89°；绕原点每次旋转 30° 得 12 个点：
+% (1,.866)(.433,1.25)(-.25,1.299)(-.866,1)(-1.25,.433)(-1.299,-.25) 及其关于原点的对称点；横坐标两两不同。
+\newcommand{\FigARotGood}{%
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+\draw[mms/axis] (-1.65,0)--(1.75,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.6)--(0,1.7) node[above] {$y$};
+\draw[mms/guide] (0,0) circle (1.3229);
+\draw[mms/curve2,line width=.6pt] (1,.866)--(.433,1.25)--(-.25,1.299)--(-.866,1)--(-1.25,.433)--(-1.299,-.25)--(-1,-.866)--(-.433,-1.25)--(.25,-1.299)--(.866,-1)--(1.25,-.433)--(1.299,.25)--cycle;
+\foreach \p in {(1,.866),(.433,1.25),(-.25,1.299),(-.866,1),(-1.25,.433),(-1.299,-.25),(-1,-.866),(-.433,-1.25),(.25,-1.299),(.866,-1),(1.25,-.433),(1.299,.25)} \node[mms/point] at \p {};
+\draw[mms/guide] (1,.866)--(1,0);
+\node[right,inner sep=2pt] at (1,.9) {$P$};
+\node[below,inner sep=2pt] at (1,0) {$1$};
+\node[below left,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例 12（f(1)=√3/3）：P=(1,√3/3)，r=2/√3≈1.1547，极角 30°；12 个点的极角为 30°k，
+% 其中 (0,1.1547) 与 (0,-1.1547) 的横坐标相同。
+\newcommand{\FigARotBad}{%
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+\draw[mms/axis] (-1.65,0)--(1.75,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.6)--(0,1.7) node[above] {$y$};
+\draw[mms/guide] (0,0) circle (1.1547);
+\draw[mms/curve2,line width=.6pt] (1.1547,0)--(1,.5774)--(.5774,1)--(0,1.1547)--(-.5774,1)--(-1,.5774)--(-1.1547,0)--(-1,-.5774)--(-.5774,-1)--(0,-1.1547)--(.5774,-1)--(1,-.5774)--cycle;
+\foreach \p in {(1.1547,0),(1,.5774),(.5774,1),(-.5774,1),(-1,.5774),(-1.1547,0),(-1,-.5774),(-.5774,-1),(.5774,-1),(1,-.5774)} \node[mms/point] at \p {};
+\node[mms/point,fill=mmsAccent] at (0,1.1547) {}; \node[mms/point,fill=mmsAccent] at (0,-1.1547) {};
+\draw[mmsAccent,line width=.8pt] (0,1.1547)--(0,-1.1547);
+\node[right,inner sep=2pt] at (1,.62) {$P$};
+\node[above right,inner sep=1pt] at (0,1.1547) {$P_2$};
+\node[below right,inner sep=1pt] at (0,-1.1547) {$P_8$};
+\node[below left,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}

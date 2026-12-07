@@ -1,0 +1,245 @@
+% !FRR editorial-standard: 2026-07
+% MMS2 课后作业第16节：应用题——空间与数列模型；对应寒假讲义第八课（MMS2）板块三、四．题源记录见本目录 SOURCES.md．
+\unit{16}
+\label{m2:ex:16}
+
+对应寒假讲义第八课的后两个板块：空间与几何的实际背景、数列模型．实物抽象为柱、锥、台、球或长方体后，所求的长度、角与体积放在截面中求解；按期变化的量抽象为数列，由递推关系写出通项与前 $n$ 项和．求得的层数、根数、金额等须按实际意义取整，并检验是否满足题设的全部条件．
+
+% 题源ID：EVII-M2-16-P01；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/13-2025黄浦二模.pdf（文件名编码损坏，题面第1页，参考答案第5页）；题号：T9；范围：删去题图，补写原图所示的“B、C、D 是与 A 相邻的三个顶点”“B1、C1、D1 在 α 内”“点 A 在平面 α 与平面 BCD 之间”；其余不变，答案与参考答案 3.15 一致．
+\difficulty{1}
+\begin{exercise}[2025黄浦二模·T9]
+某商场要悬挂一个棱长为 $2$ 米的正方体物件作为装饰．$A$、$B$、$C$、$D$ 为该正方体的顶点，其中 $B$、$C$、$D$ 是与 $A$ 相邻的三个顶点；$BB_1$、$CC_1$、$DD_1$ 为三根直绳索，均垂直于屋顶所在平面 $\alpha$，且 $B_1$、$C_1$、$D_1$ 在 $\alpha$ 内．若平面 $BCD$ 与平面 $\alpha$ 平行，点 $A$ 在平面 $\alpha$ 与平面 $BCD$ 之间，且点 $A$ 到 $\alpha$ 的距离为 $2$ 米，则直绳索 $BB_1$ 的长度约为 \blank[4em]{$3.15$} 米（结果精确到 $0.01$ 米）．
+\end{exercise}
+\begin{solution}
+在三棱锥 $A$-$BCD$ 中，$AB$、$AC$、$AD$ 两两垂直，长都为 $2$，$\triangle BCD$ 是边长为 $2\sqrt2$ 的正三角形．设 $A$ 在平面 $BCD$ 内的射影为 $H$，由 $AB=AC=AD$，得 $HB=HC=HD$，$H$ 是 $\triangle BCD$ 的中心，$BH=\dfrac{2\sqrt2}{\sqrt3}=\dfrac{2\sqrt6}3$，$AH=\sqrt{AB^2-BH^2}=\dfrac{2\sqrt3}3$．
+
+平面 $BCD\parallel\alpha$，$BB_1\perp\alpha$，故 $BB_1$ 等于两平面间的距离．$A$ 在两平面之间，故 $BB_1=2+\dfrac{2\sqrt3}3\approx3.15$（米）．
+\end{solution}
+\begin{remark}
+三条侧棱两两垂直且相等的三棱锥，顶点在底面的射影是底面正三角形的中心；顶点到底面的距离也可用等体积法求得．
+\end{remark}
+
+% 题源ID：EVII-M2-16-P04；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2024二模/15-2024杨浦二模.pdf（题面第1页）；题号：T11；范围：删去题图，补写原图所示的“上层每根圆钢都与下层相邻的两根圆钢相切”与“堆放高度指最高点到地面的距离”；其余不变．原卷参考答案未能读出，答案 134 经独立验算．
+\difficulty{2}
+\begin{exercise}[2024杨浦二模·T11]
+某钢材公司积压了部分圆钢，经清理知共有 $2024$ 根，每根圆钢的直径为 $10$ 厘米．现将它们堆放在一起，堆成纵断面为等腰梯形的形状：每一层的根数比上一层的根数多 $1$ 根，上层每根圆钢都与下层相邻的两根圆钢相切．为考虑安全隐患，堆放高度（最高点到地面的距离）不得高于 $\dfrac32$ 米．若堆放占用场地面积最小，则最下层圆钢的根数为 \blank[4em]{$134$}．
+\end{exercise}
+\begin{solution}
+设共堆 $n$ 层，最上层有 $a$ 根（$a\in\N^*$），则最下层有 $a+n-1$ 根，$\dfrac{n\left(2a+n-1\right)}2=2024$，即 $n\left(2a+n-1\right)=4048=2^4\times11\times23$．
+
+相邻两层圆钢的圆心与下层相邻两根的圆心构成边长为 $10$ 的正三角形，相邻两层圆心的高度差为 $5\sqrt3$ 厘米，堆放高度为 $10+5\sqrt3\left(n-1\right)\leq150$，得 $n\leq1+\dfrac{28}{\sqrt3}\approx17.2$，即 $n\leq17$．
+
+$n$ 是 $4048$ 的因数，且 $n$ 与 $2a+n-1$ 的奇偶性不同、$2a+n-1>n$．$n\leq17$ 的因数中，$n=1$、$11$、$16$ 满足要求，$n=2$、$4$、$8$ 时 $\dfrac{4048}n$ 为偶数，不满足．对应的最下层根数 $a+n-1=\dfrac12\left(\dfrac{4048}n+n-1\right)$ 分别为 $2024$、$189$、$134$．
+
+占用场地的面积与最下层的根数成正比，故 $n=16$（最上层 $119$ 根）时面积最小，最下层圆钢为 $134$ 根；此时高度 $10+75\sqrt3\approx139.9$ 厘米，符合要求．
+\end{solution}
+
+% 题源ID：EVII-M2-16-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/14-2025ÇàĈÖĥŝÄ£.pdf（文件名乱码；题面物理第1页，参考答案物理第5页）；题号：T5；范围：保留原题，仅统一符号和排版．教学功能：由数量积求数量投影，注意投影方向须化为单位向量．
+\difficulty{1}
+\begin{exercise}[2025青浦二模·T5]
+向量 $\overrightarrow a=\left(310,118\right)$ 在向量 $\overrightarrow b=\left(0,2025\right)$ 方向上的数量投影是\blank[3em]{$118$}．
+\end{exercise}
+\begin{solution}
+$\left\lvert\overrightarrow b\right\rvert=2025$，故所求数量投影为 $\dfrac{\overrightarrow a\cdot\overrightarrow b}{\left\lvert\overrightarrow b\right\rvert}=\dfrac{118\times2025}{2025}=118$．
+\end{solution}
+
+% 题源ID：EVII-M2-16-P08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/04-2025虹口二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T4；范围：仅统一符号和排版．教学功能：圆柱侧面展开为长方形．
+\difficulty{1}
+\begin{exercise}[2025虹口二模·T4]
+某圆柱的底面半径为 $1$，母线长为 $2$，则其侧面积为\blank[4em]{$4\pi$}（结果保留 $\pi$）．
+\end{exercise}
+\begin{solution}
+圆柱的母线长等于高，侧面展开所得长方形的两边长为 $2\pi$ 与 $2$，故侧面积 $S=2\pi\times2=4\pi$．
+\end{solution}
+
+% 题源ID：EVII-M2-16-P09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/16-2025长宁二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T3；范围：仅统一符号和排版．教学功能：由两项确定公差并求等差数列的和．
+\difficulty{1}
+\begin{exercise}[2025长宁二模·T3]
+已知数列 $\left\{a_n\right\}$ 是等差数列，且 $a_1=2$，$a_6=17$，则其前 $7$ 项和 $S_7=$\blank[4em]{$77$}．
+\end{exercise}
+\begin{solution}
+公差 $d=\dfrac{a_6-a_1}{5}=3$，故 $S_7=\dfrac72\left(2a_1+6d\right)=\dfrac72\left(4+18\right)=77$．
+\end{solution}
+
+% 题源ID：EVII-M2-16-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/08-2025宝山一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T10；范围：仅统一符号和排版．教学功能：由轴截面识别正四面体的旋转体．
+\difficulty{2}
+\begin{exercise}[2025宝山一模·T10]
+将棱长为 $2$ 的正四面体绕着它的某一条棱旋转一周所得到的几何体的体积为\blank[4em]{$2\pi$}．
+\end{exercise}
+\begin{solution}
+设旋转轴所在的棱为 $AB$，其余顶点为 $C,D$，$O$ 为 $AB$ 的中点．正四面体各面都是正三角形，故 $OC=OD=\sqrt3$，$OC\perp AB$，$OD\perp AB$．\par 四面体包含于以 $O$ 为公共底面圆心、底面半径为 $\sqrt3$、两侧高均为 $1$ 的双锥内，而三角形 $ABC$ 旋转一周已扫满该双锥，故所得旋转体恰为双锥．因此体积 $V=2\times\dfrac13\pi\times3\times1=2\pi$．
+\end{solution}
+
+% 题源ID：EVII-M2-16-P11；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/14-2025浦东一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T11；范围：仅统一符号和排版．教学功能：以正交单位向量为基将空间约束化为坐标符号的选择．
+\difficulty{2}
+\begin{exercise}[2025浦东一模·T11]
+已知空间中三个单位向量 $\overrightarrow{OA_1}$、$\overrightarrow{OA_2}$、$\overrightarrow{OA_3}$ 满足 $\overrightarrow{OA_1}\cdot\overrightarrow{OA_2}=\overrightarrow{OA_2}\cdot\overrightarrow{OA_3}=\overrightarrow{OA_3}\cdot\overrightarrow{OA_1}=0$，$P$ 为空间中一点，且 $\left\lvert\overrightarrow{OP}\cdot\overrightarrow{OA_1}\right\rvert=1$，$\left\lvert\overrightarrow{OP}\cdot\overrightarrow{OA_2}\right\rvert=2$，$\left\lvert\overrightarrow{OP}\cdot\overrightarrow{OA_3}\right\rvert=3$，则点 $P$ 个数的最大值为\blank[4em]{$8$}．
+\end{exercise}
+\begin{solution}
+以这三个两两垂直的单位向量为坐标轴方向，设 $\overrightarrow{OP}=x\overrightarrow{OA_1}+y\overrightarrow{OA_2}+z\overrightarrow{OA_3}$．由数量积条件，$\left\lvert x\right\rvert=1$，$\left\lvert y\right\rvert=2$，$\left\lvert z\right\rvert=3$．\par 三个坐标分别有 $2$ 种取值，任意一组坐标都唯一确定一个满足条件的点，故点数为 $2^3=8$，最大值为 $8$．
+\end{solution}
+
+% 题源ID：EVII-M2-16-P12；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/05-2025闵行二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T4；范围：保留原题，仅统一符号和排版．教学功能：由底面面积与高求圆柱体积．
+\difficulty{1}
+\begin{exercise}[2025闵行二模·T4]
+已知圆柱的底面半径为 $\sqrt3$，高为 $3$，则圆柱的体积为\blank[3em]{$9\pi$}．
+\end{exercise}
+\begin{solution}
+圆柱的底面积为 $\pi\left(\sqrt3\right)^2=3\pi$，故体积为 $3\pi\times3=9\pi$．
+\end{solution}
+
+% 题源ID：EVII-M2-16-P02；类别：规范化整理；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/143-2023普陀一模.pdf（题面第3页）；题号：T19；范围：删去照片式题图，原图所示的结构改用文字写出（两根主梁都是以 O 为圆心、以桥面大圆半径为半径的半圆，所在平面都垂直于桥面；立柱 CD 的上端 C 在不经过点 A 的主梁上，下端 D 在桥面小圆上）；设问不变．原卷参考答案未能读出，答案经独立验算．
+\difficulty{2}
+\begin{exercise}[2023普陀一模·T19]
+某人行天桥的主体结构由两根等长的半圆形主梁和四根竖直的立柱吊起一块圆环状的水平桥面．两根主梁在桥面上方相交于点 $S$，它们所在的平面互相垂直且都垂直于桥面，$S$ 在桥面上的射影为桥面的中心 $O$；主梁的两端都在桥面大圆上，立柱连接主梁和桥面小圆．地面有 $4$ 条可以通往桥面的上行步道．设 $A$ 为一根主梁与桥面大圆的连接点，$CD$ 为一根立柱，其上端 $C$ 在不经过 $A$ 的那根主梁上，下端 $D$ 在桥面小圆上．
+
+\begin{parts}
+  \item
+  证明：$CD\parallel$ 平面 $SOA$；
+  \answerspace{8}
+
+  \item
+  设 $AB$ 为经过 $A$ 的一条步道（$B$ 在地面上），其长度为 $12$ 米且与地面所成角的大小为 $30^\circ$．桥面小圆与大圆的半径之比为 $4\colon5$，当桥面大圆半径为 $20$ 米时，求点 $C$ 到地面的距离．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $S$ 在桥面上的射影为 $O$，故 $SO\perp$ 桥面；立柱 $CD$ 竖直，$CD\perp$ 桥面，故 $CD\parallel SO$，且 $SO\subseteq$ 平面 $SOA$．
+
+  两根主梁所在的平面互相垂直，交线为直线 $SO$．$D$ 在桥面小圆上，$D\neq O$，而 $C$ 在桥面上的射影为 $D$，故 $C$ 不在直线 $SO$ 上．$C$ 在另一根主梁所在的平面内，该平面与平面 $SOA$ 的交线为 $SO$，故 $C$ 不在平面 $SOA$ 内，$CD$ 不在平面 $SOA$ 内．
+
+  由直线与平面平行的判定定理，$CD\parallel$ 平面 $SOA$．
+  \item 步道 $AB$ 与地面所成角为 $30^\circ$，$A$ 到地面的距离为 $12\sin30^\circ=6$，即桥面离地面 $6$ 米．
+
+  主梁是以 $O$ 为圆心、半径为 $20$ 的半圆，桥面小圆半径为 $16$．$C$ 在主梁所在的竖直平面内，$CD$ 竖直，$D$ 在小圆上，故 $C$ 到直线 $SO$ 的距离为 $OD=16$，$C$ 到桥面的距离为 $CD=\sqrt{OC^2-OD^2}=\sqrt{20^2-16^2}=12$．
+
+  因此点 $C$ 到地面的距离为 $12+6=18$（米）．
+\end{parts}
+\end{solution}
+\begin{remark}
+实物抽象为几何体后，先确定哪些线段竖直、哪些点共面，再将所求距离放在竖直截面中的直角三角形内计算．
+\end{remark}
+
+% 题源ID：EVII-M2-16-P03；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2023一模/151-2023金山一模.pdf（题面第2页）；题号：T18；范围：第（1）问问句改为“求……”；第（2）问改为资金不少于 3000 万元时求 a 的最大值，并明确运营成本按 0.1 万元的整数倍确定，避免将精确上限四舍五入后违反资金约束；其余数据不变．原卷参考答案未能读出，答案经逐年递推与精确有理数独立验算．
+\difficulty{2}
+\begin{exercise}
+近两年，直播带货逐渐成为一种新兴的营销模式．某直播平台第 $1$ 年初的启动资金为 $500$ 万元，由于一些知名主播加入，平台资金的年平均增长率可达 $40\%$，每年年底扣除运营成本 $a$ 万元，再将剩余资金继续投入直播平台．
+
+\begin{parts}
+  \item
+  若 $a=100$，求第 $3$ 年年底扣除运营成本后直播平台的资金；
+  \answerspace{7}
+
+  \item
+  设每年的运营成本按 $0.1$ 万元的整数倍确定．若直播平台在第 $6$ 年年底扣除运营成本后的资金不少于 $3000$ 万元，求每年的运营成本 $a$ 的最大值．
+  \answerspace{11}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 记第 $n$ 年年底扣除运营成本后的资金为 $c_n$ 万元，则 $c_1=500\times1.4-a$，$c_{n+1}=1.4c_n-a$．
+
+  $a=100$ 时，$c_1=600$，$c_2=740$，$c_3=936$．因此第 $3$ 年年底扣除运营成本后的资金为 $936$ 万元．
+  \item 由 $c_{n+1}-2.5a=1.4\left(c_n-2.5a\right)$，且 $c_1-2.5a=700-3.5a=1.4\left(500-2.5a\right)$，得 $c_n-2.5a=\left(500-2.5a\right)\times1.4^n$，即 $c_n=500\times1.4^n-2.5a\left(1.4^n-1\right)$．
+
+  $c_6\geq3000\Longleftrightarrow a\leq\dfrac{500\times1.4^6-3000}{2.5\left(1.4^6-1\right)}$．由 $1.4^6=7.529536$，得右边 $=\dfrac{764.768}{16.32384}\approx46.85$（$46.849\cdots$）．
+
+  运营成本不能超过 $46.849\cdots$ 万元，且按 $0.1$ 万元的整数倍确定．$a=46.8$ 时 $c_6\approx3000.8\geq3000$，而 $a=46.9$ 时 $c_6\approx2999.2<3000$．因此 $a$ 的最大值为 $46.8$ 万元．
+\end{parts}
+\end{solution}
+\begin{remark}
+递推 $c_{n+1}=qc_n-a$ 用不动点 $\dfrac a{q-1}$ 化为等比数列；求具有离散计量单位的最大可行值，先求精确上限，再按计量单位向下选取，并代回检验．
+\end{remark}
+
+% 题源ID：EVII-M2-16-P05；类别：改编；精确路径：课程LaTeX/FirstRoundReview/素材/2024一模/163-2024金山一模.pdf（题面第3页）；题号：T19；范围：删去两幅平面示意图，图中的位置关系改用文字写出（倾斜时顶点 A 在地面上，AD 为底边；直角过道外侧墙线为互相垂直的射线 PR、PQ，内侧墙角 O 到它们的距离都为 1.8 米）；问句改为“说明理由”“求……”；第（2）问明确待选冰箱高度为 0.1 米的正整数倍，求最大可行规格，消除原题“精确到 0.1 米”与实际可行性之间的歧义．原卷参考答案要求按实际意义向下取整，保留 2.6 米，经独立验算．
+\difficulty{2}
+\begin{exercise}
+小金正在配送客户购买的电冰箱．
+
+\begin{parts}
+  \item
+  为避免冰箱内部制冷液逆流，要求运送过程中发生倾斜时，外包装的底面与地面的倾斜角 $\alpha$ 不能超过 $\dfrac\pi4$，且底面至少有两个顶点与地面接触．外包装看作长方体，其纵截面为矩形 $ABCD$，底边 $AD=0.8\,\mathrm m$，侧边 $AB=2.4\,\mathrm m$，倾斜时顶点 $A$ 在地面上．客户家门高度为 $2.3$ 米，其他过道高度足够．若以倾斜角 $\alpha=\dfrac\pi4$ 的方式进客户家门，判断小金能否将冰箱运送入客户家中，并说明理由；
+  \answerspace{6}
+
+  \item
+  小金需要回收客户长方体形状的旧冰箱，选择将冰箱放倒后水平推运．推运过程中遇到一处直角过道，两段过道的宽都为 $1.8$ 米：过道外侧的墙线是互相垂直的射线 $PR$、$PQ$，内侧墙角 $O$ 到 $PR$、$PQ$ 的距离都为 $1.8$ 米．冰箱的水平截面为矩形 $EFGH$，$EH=1.2\,\mathrm m$．设 $\angle PHG=\beta$，冰箱在过道转角处恰好不能继续推进时，点 $H$、$G$ 分别在射线 $PR$、$PQ$ 上，点 $O$ 在线段 $EF$ 上．用 $\beta$ 表示冰箱高度 $EF$ 的长，并求 $EF$ 的最小值．若待选旧冰箱的高度均为 $0.1\,\mathrm m$ 的正整数倍，求按此种方式能够推过过道的最大高度规格．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $A$ 在地面上，$AD$ 与地面成 $\dfrac\pi4$ 的角，矩形的最高点为 $C$，$C$ 到地面的距离为 $AB\cos\dfrac\pi4+AD\sin\dfrac\pi4=\left(2.4+0.8\right)\times\dfrac{\sqrt2}2=1.6\sqrt2\approx2.26$（米）．
+
+  $2.26<2.3$，因此能将冰箱运送入客户家中．
+  \item 在 $\mathrm{Rt}\triangle HPG$ 中，设 $HG=EF=l$，则 $PH=l\cos\beta$，$PG=l\sin\beta$，$\beta\in\left(0,\dfrac\pi2\right)$．$EF\parallel HG$，两线间的距离为 $EH=1.2$，$O$ 在 $EF$ 上，故 $O$ 到直线 $HG$ 的距离为 $1.2$．
+
+  以 $O$ 为原点、$PR$ 方向为 $x$ 轴负方向建立坐标系，$P\left(1.8,-1.8\right)$，直线 $HG$ 的方程为 $\dfrac{1.8-x}{l\cos\beta}+\dfrac{y+1.8}{l\sin\beta}=1$．$O$ 与 $P$ 在直线 $HG$ 的两侧，由点到直线的距离公式，$1.8\left(\sin\beta+\cos\beta\right)-l\sin\beta\cos\beta=1.2$，故
+  $$
+    EF=l=\dfrac{1.8\left(\sin\beta+\cos\beta\right)-1.2}{\sin\beta\cos\beta} .
+  $$
+
+  设 $t=\sin\beta+\cos\beta\in\left(1,\sqrt2\right]$，则 $\sin\beta\cos\beta=\dfrac{t^2-1}2$，
+  $$
+    l=\dfrac{3.6t-2.4}{t^2-1},\qquad\dfrac{\mathrm dl}{\mathrm dt}=\dfrac{-3.6t^2+4.8t-3.6}{\left(t^2-1\right)^2}<0 ,
+  $$
+  其中分子的判别式小于 $0$．$l$ 随 $t$ 增大而减小，$t=\sqrt2$（$\beta=\dfrac\pi4$）时 $EF$ 取得最小值 $3.6\sqrt2-2.4\approx2.69$（米）．
+
+  冰箱能推过过道，当且仅当它的高度不超过临界长度的最小值 $3.6\sqrt2-2.4$ 米．待选高度为 $0.1\,\mathrm m$ 的正整数倍，且 $2.6<3.6\sqrt2-2.4<2.7$，因此能够推过过道的最大高度规格为 $2.6$ 米．
+\end{parts}
+\end{solution}
+\begin{remark}
+物体转过直角过道的临界状态是同时触及外侧两墙与内侧墙角；可通过的最大长度等于临界长度的最小值．换元 $t=\sin\beta+\cos\beta$ 后，$t$ 的范围由 $\beta$ 的范围确定．
+\end{remark}
+
+% 题源ID：EVII-M2-16-P06；类别：原创；精确路径：—；题号：—；范围：卷筒纸的纸长模型：各层周长组成等差数列，求和得纸长等于截面圆环面积除以纸厚；再以此为连续近似研究每天用纸后外半径的变化（R_m=√(36−m)），减少量逐日增大，首次超过 1 毫米在第 12 天．
+\difficulty{3}
+\begin{exercise}
+一卷卷筒纸的纸芯是半径为 $2\,\mathrm{cm}$ 的圆柱，纸的厚度为 $0.02\,\mathrm{cm}$，纸紧密地卷绕在纸芯上，最外层的半径为 $6\,\mathrm{cm}$．每一层纸近似看作一个圆柱面，由内向外第 $k$ 层的半径取该层内、外两侧半径的平均值 $2+\left(k-\dfrac12\right)\times0.02$（单位：$\mathrm{cm}$），该层纸的长度为这个半径的圆的周长．
+
+\begin{parts}
+  \item
+  求这卷纸卷绕的层数与总长度（单位：米，精确到 $0.01$ 米）；
+  \answerspace{5}
+
+  \item
+  设卷绕 $k$ 层后的外半径为 $R_k=2+0.02k$（单位：$\mathrm{cm}$），证明：由内向外前 $k$ 层的纸长为 $\dfrac{\pi\left(R_k^2-4\right)}{0.02}$（单位：$\mathrm{cm}$）；并求外半径由 $6\,\mathrm{cm}$ 减少到 $4\,\mathrm{cm}$ 时，已用去的纸长占总长的比例；
+  \answerspace{8}
+
+  \item
+  某人每天用去的纸长都是 $50\pi\,\mathrm{cm}$．将（2）中的等式作为剩余纸长与外半径之间的近似关系，求第几天用纸后外半径的减少量首次超过 $0.1\,\mathrm{cm}$，并说明此后每天的减少量都超过 $0.1\,\mathrm{cm}$．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 层数 $n=\dfrac{6-2}{0.02}=200$．第 $k$ 层的长度为 $2\pi\left[2+\left(k-\dfrac12\right)\times0.02\right]$，它们组成公差为 $0.04\pi$ 的等差数列．
+
+  总长度为
+  $$
+    \displaystyle\sum_{k=1}^{200}2\pi\left(1.99+0.02k\right)=2\pi\left(1.99\times200+0.02\times\dfrac{200\times201}2\right)=1600\pi\ \mathrm{cm} .
+  $$
+  约为 \mbox{$50.27$ 米}．
+  \item 前 $k$ 层的纸长为 $\displaystyle\sum_{j=1}^k2\pi\left(1.99+0.02j\right)=2\pi\left(1.99k+0.01k\left(k+1\right)\right)=\pi\left(4k+0.02k^2\right)$．
+
+  又 $\dfrac{R_k^2-4}{0.02}=\dfrac{\left(2+0.02k\right)^2-4}{0.02}=4k+0.02k^2$，故前 $k$ 层的纸长为 $\dfrac{\pi\left(R_k^2-4\right)}{0.02}$．
+
+  外半径为 $4\,\mathrm{cm}$ 时剩余 $100$ 层，剩余纸长为 $\dfrac{\pi\left(16-4\right)}{0.02}=600\pi$，已用去 $1600\pi-600\pi=1000\pi$，占总长的 $\dfrac58$．
+  \item 设第 $m$ 天用纸后的外半径为 $R_m$（$R_0=6$），则 $\dfrac{\pi\left(R_m^2-4\right)}{0.02}=1600\pi-50\pi m$，得 $R_m^2=36-m$，$R_m=\sqrt{36-m}$（$0\leq m\leq32$）．
+
+  第 $m$ 天外半径的减少量为
+  $$
+    \delta_m=R_{m-1}-R_m=\sqrt{37-m}-\sqrt{36-m}=\dfrac1{\sqrt{37-m}+\sqrt{36-m}} .
+  $$
+  分母随 $m$ 增大而减小，故 $\delta_m$ 随 $m$ 增大而增大．
+
+  $\delta_m>0.1\Longleftrightarrow\sqrt{37-m}+\sqrt{36-m}<10$．$m=11$ 时左边为 $\sqrt{26}+5\approx10.10>10$；$m=12$ 时左边为 $5+\sqrt{24}\approx9.90<10$．
+
+  因此第 $12$ 天用纸后外半径的减少量首次超过 $0.1\,\mathrm{cm}$；由 $\delta_m$ 的单调性，此后每天的减少量都超过 $0.1\,\mathrm{cm}$．
+\end{parts}
+\end{solution}
+\begin{remark}
+各层周长组成等差数列，求和后得到纸长等于截面圆环的面积除以纸厚，这一等式也可由纸的体积相等得到．每天用纸相同而外半径减少得越来越快，由差的分子有理化判断单调性．
+\end{remark}
+
+\answertable

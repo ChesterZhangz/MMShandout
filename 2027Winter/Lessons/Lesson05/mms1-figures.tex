@@ -1,0 +1,228 @@
+% 第五课图形（MMS1）。命令名以 \FigA 开头，避免与 MMS2 的图形冲突。
+% 坐标由所注方程算出。函数图像与几何图横纵单位一致；数列的点图横轴为项数，
+% 纵轴单位另取（在各图注释中写明），比例不改变各点的大小顺序及其与水平线的位置关系。
+
+% 板块一：a_n=2+(-1)^n*2/n，A=2，ε=0.4；|a_n-2|=2/n<0.4 ⟺ n>5，a_5=1.6 在边界 y=2-ε 上。
+% 横轴每单位 0.32cm，纵轴每单位 0.85cm。各点：a_1..a_16 =
+% 0, 3, 1.3333, 2.5, 1.6, 2.3333, 1.7143, 2.25, 1.7778, 2.2, 1.8182, 2.1667, 1.8462, 2.1429, 1.8667, 2.125。
+\newcommand{\FigAEpsBand}{%
+\begin{tikzpicture}[x=.32cm,y=.85cm]
+\fill[mmsSoft] (0,1.6) rectangle (17.2,2.4);
+\draw[mms/axis] (-.4,0)--(17.8,0) node[right] {$n$};
+\draw[mms/axis] (0,-.3)--(0,3.5) node[above] {$a_n$};
+\draw[mms/guide] (0,2.4)--(17.2,2.4); \draw[mms/guide] (0,1.6)--(17.2,1.6);
+\draw[mms/curve2] (0,2)--(17.2,2);
+\node[left] at (0,2.45) {$2+\varepsilon$}; \node[left] at (0,2) {$2$}; \node[left] at (0,1.55) {$2-\varepsilon$};
+\draw[mms/guide] (5,0)--(5,3.2);
+\node[below] at (5,0) {$N=5$};
+\foreach \n/\v in {1/0,2/3,3/1.3333,4/2.5,5/1.6}
+  \node[mms/point] at (\n,\v) {};
+\foreach \n/\v in {6/2.3333,7/1.7143,8/2.25,9/1.7778,10/2.2,11/1.8182,12/2.1667,13/1.8462,14/2.1429,15/1.8667,16/2.125}
+  \node[mms/closed point] at (\n,\v) {};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 板块四：a_n=(1+1/n)^n，n=1..14；上界 3，上确界 e≈2.7183，ε=0.2，e-ε≈2.5183，a_6≈2.5216>e-ε>a_5≈2.4883。
+% 纵坐标按 a_n-1.6 绘制（纵轴在 1.6 以下截断），纵轴每单位 2cm，横轴每单位 0.36cm。
+% a_n-1.6：0.4, 0.65, 0.7704, 0.8414, 0.8883, 0.9216, 0.9465, 0.9658, 0.9812, 0.9937, 1.0042, 1.0130, 1.0206, 1.0272；
+% e-1.6=1.1183，e-ε-1.6=0.9183，3-1.6=1.4。
+\newcommand{\FigAMonotone}{%
+\begin{tikzpicture}[x=.36cm,y=2cm]
+\fill[mmsSoft] (0,.9183) rectangle (15.4,1.1183);
+\draw[mms/axis] (-.4,0)--(16,0) node[right] {$n$};
+\draw[mms/axis] (0,-.08)--(0,1.6) node[above] {$a_n$};
+\draw[mmsMuted,line width=.5pt] (-.3,.07)--(.3,.11) (-.3,.12)--(.3,.16);
+\draw[mms/guide] (0,1.4)--(15.4,1.4); \node[left] at (0,1.4) {$3$};
+\draw[mms/curve2] (0,1.1183)--(15.4,1.1183); \node[left] at (0,1.1183) {$\mathrm e$};
+\draw[mms/guide] (0,.9183)--(15.4,.9183); \node[left] at (0,.88) {$\mathrm e-\varepsilon$};
+\node[left] at (0,.4) {$2$};
+\draw[mms/guide] (6,0)--(6,.9216);
+\node[below] at (6,0) {$6$};
+\foreach \n/\v in {1/.4,2/.65,3/.7704,4/.8414,5/.8883}
+  \node[mms/point] at (\n,\v) {};
+\foreach \n/\v in {6/.9216,7/.9465,8/.9658,9/.9812,10/.9937,11/1.0042,12/1.0130,13/1.0206,14/1.0272}
+  \node[mms/closed point] at (\n,\v) {};
+\end{tikzpicture}}
+
+% 例3（1）：a_n=cos(nπ/3)，n=1..13，取值 0.5,-0.5,-1,-0.5,0.5,1 循环；a_{6k}=1，a_{6k+3}=-1。
+% 横轴每单位 0.3cm，纵轴每单位 0.8cm。
+\newcommand{\FigACosine}{%
+\begin{tikzpicture}[x=.3cm,y=.8cm]
+\draw[mms/axis] (-.4,0)--(14.6,0) node[right] {$n$};
+\draw[mms/axis] (0,-1.4)--(0,1.5) node[above] {$a_n$};
+\draw[mms/guide] (0,1)--(14,1); \draw[mms/guide] (0,-1)--(14,-1);
+\node[left] at (0,1) {$1$}; \node[left] at (0,-1) {$-1$};
+\foreach \n/\v in {1/.5,2/-.5,4/-.5,5/.5,7/.5,8/-.5,10/-.5,11/.5,13/.5}
+  \node[mms/point] at (\n,\v) {};
+\foreach \n in {6,12} \node[mms/closed point] at (\n,1) {};
+\foreach \n in {3,9} \node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (\n,-1) {};
+\end{tikzpicture}}
+
+% 例3（2）：b_n=(-1)^n n/(n+1)，n=1..13：-0.5,0.6667,-0.75,0.8,-0.8333,0.8571,-0.875,0.8889,-0.9,0.9091,-0.9167,0.9231,-0.9286。
+% 横轴每单位 0.3cm，纵轴每单位 0.8cm；偶数项用主色，奇数项用强调色。
+\newcommand{\FigAAlternate}{%
+\begin{tikzpicture}[x=.3cm,y=.8cm]
+\draw[mms/axis] (-.4,0)--(14.6,0) node[right] {$n$};
+\draw[mms/axis] (0,-1.4)--(0,1.5) node[above] {$b_n$};
+\draw[mms/guide] (0,1)--(14,1); \draw[mms/guide] (0,-1)--(14,-1);
+\node[left] at (0,1) {$1$}; \node[left] at (0,-1) {$-1$};
+\foreach \n/\v in {2/.6667,4/.8,6/.8571,8/.8889,10/.9091,12/.9231}
+  \node[mms/closed point] at (\n,\v) {};
+\foreach \n/\v in {1/-.5,3/-.75,5/-.8333,7/-.875,9/-.9,11/-.9167,13/-.9286}
+  \node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (\n,\v) {};
+\end{tikzpicture}}
+
+% 例5：双曲线 x^2/6-y^2/2=1 的右支，上半支 y=√(x^2/3-2)，顶点 (√6,0)≈(2.4495,0)；渐近线 y=x/√3。
+% n≥4 时 P_n(n,√(n^2/3-2))：P_4(4,1.8257)，P_5(5,2.5166)，P_6(6,3.1623)，P_7(7,3.7859)，P_8(8,4.3970)；
+% P_3 可为 (3,1) 或 (3,-1)（空心点）。横纵单位均为 0.5cm。
+\newcommand{\FigAHyperbolaPoints}{%
+\begin{tikzpicture}[x=.5cm,y=.5cm]
+\draw[mms/axis] (-.4,0)--(9.3,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.8)--(0,5.4) node[above] {$y$};
+\draw[mms/guide] (0,0)--(8.9,5.1384) node[right] {$y=\frac{\sqrt3}3x$};
+\draw[mms/curve,domain=2.4495:8.8,samples=80] plot (\x,{sqrt(max(\x*\x/3-2,0))});
+\draw[mms/curve,domain=2.4495:3.6,samples=40] plot (\x,{-sqrt(max(\x*\x/3-2,0))});
+\draw[mms/curve2] (4,1.8257)--(5,2.5166)--(6,3.1623)--(7,3.7859)--(8,4.3970);
+\foreach \p in {(4,1.8257),(5,2.5166),(6,3.1623),(7,3.7859),(8,4.3970)} \node[mms/point] at \p {};
+\node[mms/open point] at (3,1) {}; \node[mms/open point] at (3,-1) {};
+\node[below right] at (4,1.8257) {$P_4$}; \node[below right] at (8,4.3970) {$P_8$};
+\node[above left] at (3,1) {$P_3$}; \node[below left] at (3,-1) {$P_3$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例6：x^2-y^2=1（x≥1，y≥0），即 y=√(x^2-1)；渐近线 y=x；直线 AB：y=x+1，A(0,1)，B(1,2)。
+% C 取 s=x+y=2 时的点 (5/4,3/4)；面积最大时 C_0(1,0)。横纵单位均为 0.62cm。
+\newcommand{\FigAAreaHyperbola}{%
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\fill[mmsSoft] (0,1)--(1,2)--(1.25,.75)--cycle;
+\draw[mms/axis] (-.9,0)--(4.8,0) node[right] {$x$};
+\draw[mms/axis] (0,-.6)--(0,4.6) node[above] {$y$};
+\draw[mms/guide] (-.4,-.4)--(4.3,4.3) node[right] {$y=x$};
+\draw[mms/line] (-.7,.3)--(2.7,3.7) node[above] {$y=x+1$};
+\draw[mms/curve,domain=1:4.3,samples=80] plot (\x,{sqrt(\x*\x-1)});
+\draw[mms/line] (0,1)--(1.25,.75)--(1,2);
+\node[mms/point] at (0,1) {}; \node[left] at (0,1) {$A$};
+\node[mms/point] at (1,2) {}; \node[left] at (1,2) {$B$};
+\node[mms/point] at (1.25,.75) {}; \node[right] at (1.25,.75) {$C$};
+\node[mms/closed point] at (1,0) {}; \node[below] at (1,0) {$C_0$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例7（1）：y=2/(x-1)，2<x<6，值域 (2/5,2)；端点 (2,2)、(6,0.4) 为空心点；水平线 y=2。横纵单位均为 0.55cm。
+\newcommand{\FigASupFraction}{%
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[mms/axis] (-.4,0)--(7,0) node[right] {$x$};
+\draw[mms/axis] (0,-.4)--(0,2.9) node[above] {$y$};
+\draw[mms/guide] (0,2)--(6.6,2) node[right] {$y=2$};
+\draw[mms/guide] (2,0)--(2,2);
+\draw[mms/curve,domain=2:6,samples=60] plot (\x,{2/(\x-1)});
+\node[mms/open point] at (2,2) {}; \node[mms/open point] at (6,.4) {};
+\node[below] at (2,0) {$2$}; \node[below] at (6,0) {$6$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例7（2）：y=-1/x（x>0），曲线画在 0.4≤x≤6.6；k=-1 时 x_0=-2/k=2，f(2)=-1/2>-1。横纵单位均为 0.55cm。
+\newcommand{\FigASupNegative}{%
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[mms/axis] (-.4,0)--(7,0) node[right] {$x$};
+\draw[mms/axis] (0,-2.8)--(0,.6) node[above] {$y$};
+\draw[mms/guide] (0,-1)--(6.6,-1) node[right] {$y=-1$};
+\draw[mms/guide] (2,0)--(2,-.5);
+\draw[mms/curve,domain=.4:6.6,samples=60] plot (\x,{-1/\x});
+\node[mms/closed point] at (2,-.5) {};
+\node[above] at (2,0) {$2$};
+\node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例8：a=(1,0)，b=(0,1)，c=(cosθ,sinθ)，θ∈(π/2,π)∪(3π/2,2π)：两段开圆弧（强调色）；
+% 圆弧端点 (0,1)、(-1,0)、(0,-1)、(1,0) 不可取；示例 c 取 θ=150°，即 (-0.8660,0.5)。半径 1.1cm。
+\newcommand{\FigAVectorArcs}{%
+\begin{tikzpicture}[scale=1.1]
+\draw[mms/axis] (-1.45,0)--(1.55,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.4)--(0,1.5) node[above] {$y$};
+\draw[mms/guide] (0,0) circle (1);
+\draw[mms/segment2] (90:1) arc (90:180:1);
+\draw[mms/segment2] (270:1) arc (270:360:1);
+\draw[mms/vector] (0,0)--(1,0); \node[below right] at (1,0) {$\vec a$};
+\draw[mms/vector] (0,0)--(0,1); \node[above right] at (0,1) {$\vec b$};
+\draw[mms/vector,draw=mmsAccent] (0,0)--(150:1); \node[above left] at (150:1) {$\vec c$};
+\node[mms/open point,draw=mmsAccent] at (-1,0) {}; \node[mms/open point,draw=mmsAccent] at (0,-1) {};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例11：a_1=1，q=3/2，n=5：a_2=1.5，a_5=5.0625，a_6=7.59375；d=0.5，D=a_6-a_5=2.53125，
+% a_5-a_2=3.5625，a_6-a_1=6.59375。I_5=[-6.59375,-3.5625]∪[-2.53125,2.53125]∪[3.5625,6.59375]。
+% 数轴每单位 0.42cm。
+\newcommand{\FigAIntervalGap}{%
+\begin{tikzpicture}[x=.42cm,y=.42cm]
+\draw[mms/axis] (-7.6,0)--(7.9,0) node[right] {$x$};
+\draw[mms/segment] (-6.59375,0)--(-3.5625,0); \draw[mms/segment] (3.5625,0)--(6.59375,0);
+\draw[mms/segment2] (-2.53125,0)--(2.53125,0);
+\foreach \x in {-6.59375,-3.5625,3.5625,6.59375} \node[mms/closed point] at (\x,0) {};
+\foreach \x in {-2.53125,2.53125} \node[mms/closed point,fill=mmsAccent,draw=mmsAccent] at (\x,0) {};
+\draw[mmsMuted,line width=.4pt] (0,.15)--(0,-.15) node[below] {$0$};
+\node[below] at (2.53125,-.1) {$D$};
+\node[above] at (3.5625,.1) {$a_n-a_2$};
+\node[below] at (6.59375,-.1) {$a_{n+1}-a_1$};
+\node[below] at (-2.53125,-.1) {$-D$};
+\end{tikzpicture}}
+
+% 例3：线段 Q_0R_0 在直线 y=1 上，0≤x≤3；圆 x^2+y^2=4 与直线 y=1 交于 (√3,1)≈(1.7321,1)。
+% P_1=(1.5,1)（|OP_1|<2，取 P_1R_0），P_2=(2.25,1)（|OP_2|>2，取 P_1P_2），P_3=(1.875,1)（取 P_1P_3）；
+% Q_3R_3 为 [1.5,1.875]（强调色），含 √3。圆弧画 0°～90°。横纵单位均为 1.25cm。
+\newcommand{\FigABisection}{%
+\begin{tikzpicture}[x=1.25cm,y=1.25cm]
+\draw[mms/axis] (-.3,0)--(3.5,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,2.35) node[above] {$y$};
+\draw[mms/curve] (2,0) arc (0:90:2);
+\draw[mms/segment] (0,1)--(3,1);
+\draw[mms/segment2] (1.5,1)--(1.875,1);
+\draw[mms/guide] (1.7321,1)--(1.7321,0) node[below] {$\sqrt3$};
+\node[mms/closed point] at (0,1) {}; \node[above left] at (0,1) {$Q_0$};
+\node[mms/closed point] at (3,1) {}; \node[above] at (3,1) {$R_0$};
+\node[mms/closed point] at (1.5,1) {}; \node[above left] at (1.5,1) {$P_1$};
+\node[mms/closed point] at (2.25,1) {}; \node[above right] at (2.25,1) {$P_2$};
+\node[mms/closed point] at (1.875,1) {}; \node[below right] at (1.875,1) {$P_3$};
+\node[mms/point] at (1.7321,1) {};
+\node[right] at (1.414,1.62) {$x^2+y^2=4$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例4：圆 x^2+y^2=2（半径 √2），M(1,1)，切线 x+y=2；直线 2x-y=t_n 的斜率为 2。
+% n=1：t=1/2，P_1=(0.8245,1.1490)（x=(2t+√(10-t^2))/5，y=2x-t）。
+% 直线 2x-y=1/2 画在 0.4≤x≤1.05，极限位置 2x-y=1 画在 0.62≤x≤1.25；割线 MP_1（斜率 -0.849）画在 0.55≤x≤1.25。
+% 图中只画 P_1。圆弧画 0°～90°。横纵单位均为 2.1cm。
+\newcommand{\FigAChordTangent}{%
+\begin{tikzpicture}[x=2.1cm,y=2.1cm]
+\draw[mms/axis] (-.2,0)--(1.95,0) node[right] {$x$};
+\draw[mms/axis] (0,-.2)--(0,1.9) node[above] {$y$};
+\draw[mms/curve] (1.4142,0) arc (0:90:1.4142);
+\draw[mms/guide] (.4,.3)--(1.05,1.6) node[above] {$2x-y=\frac12$};
+\draw[mms/line] (.62,.24)--(1.25,1.5);
+\draw[mms/aux] (.4,1.6)--(1.6,.4) node[right] {$x+y=2$};
+\draw[mms/curve2] (.55,1.3821)--(1.25,.7878);
+\node[mms/closed point] at (.8245,1.1490) {}; \node[above left] at (.8245,1.1490) {$P_1$};
+\node[mms/point] at (1,1) {}; \node[above right] at (1,1) {$M$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 前言：十进制逐位逼近 √2≈1.414214 的区间套。每行把上一行中含 √2 的一小段放大到全宽 5.6cm，
+% 分为 10 等份：第一行 [1,2] 中取 [1.4,1.5]（第 5 份），第二行 [1.4,1.5] 中取 [1.41,1.42]（第 2 份），
+% 第三行 [1.41,1.42] 中取 [1.414,1.415]（第 5 份）。√2 在三行中的位置：
+% 5.6×0.41421=2.3196，5.6×0.14214=0.7960，5.6×0.42136=2.3596（空心点：有理数中的空隙）。
+\newcommand{\FigAPrefaceGap}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \row/\lo/\hi/\k/\r in {0/1/2/4/2.3196,1/1.4/1.5/1/.7960,2/1.41/1.42/4/2.3596}{
+  \pgfmathsetmacro{\yy}{-1.15*\row}
+  \draw[mmsMuted,line width=.5pt] (0,\yy)--(5.6,\yy);
+  \foreach \t in {0,...,10} \draw[mmsMuted,line width=.4pt] (.56*\t,\yy-.05)--(.56*\t,\yy+.05);
+  \draw[mmsMain,line width=2.2pt] (.56*\k,\yy)--(.56*\k+.56,\yy);
+  \node[circle,fill=white,draw=mmsAccent,line width=.8pt,inner sep=0pt,minimum size=4pt] at (\r,\yy) {};
+  \node[font=\footnotesize,below=1pt] at (0,\yy) {$\lo$};
+  \node[font=\footnotesize,below=1pt] at (5.6,\yy) {$\hi$};
+}
+\draw[mmsMain!60,line width=.4pt,dash pattern=on .8mm off .6mm] (2.24,0)--(0,-1.15) (2.8,0)--(5.6,-1.15);
+\draw[mmsMain!60,line width=.4pt,dash pattern=on .8mm off .6mm] (.56,-1.15)--(0,-2.3) (1.12,-1.15)--(5.6,-2.3);
+\node[font=\footnotesize,text=mmsAccent,above=2pt] at (2.3196,0) {$\sqrt2$};
+\node[font=\footnotesize,text=mmsMain] at (2.8,-2.95) {$\cdots\quad$区间长度 $1,\ 0.1,\ 0.01,\ \cdots$};
+\end{tikzpicture}}

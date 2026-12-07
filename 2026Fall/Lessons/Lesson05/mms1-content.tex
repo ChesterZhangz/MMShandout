@@ -1,0 +1,870 @@
+% 第五课 基本初等函数：零点、值域与参数（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见 Lessons/Lesson05/SOURCES.md，验算见 checks/verify_mms1.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{指数、对数函数的单调性与大小比较}
+
+指数函数 $y=a^x$ 与对数函数 $y=\log_ax$（$a>0$ 且 $a\neq1$）互为\term{反函数}，两者的图像关于直线 $y=x$ 对称．
+
+\begin{conclusion}[比较大小]\label{c5:cmp}
+\begin{points}
+\item \term{中间量法}：先比较各数与 $0$、$1$ 的大小，分出层次；同一层内选取介于两数之间的数作中间量．设 $a>1$，$b>0$，$r$、$s$ 为正整数，则 $\log_ab<\dfrac rs\iff b^s<a^r$．
+\item \term{作商法}：两数均为正时，比较二者之商与 $1$ 的大小．
+\item \term{构造函数法}：几个数由同一条件确定时，引入参数表示各数，取对数后化为同一自变量的函数．
+\item 函数 $p\left(x\right)=\dfrac{\ln x}x$ 在 $\left(0,\mathrm e\right]$ 上严格递增，在 $\left[\mathrm e,+\infty\right)$ 上严格递减；比较 $a^b$ 与 $b^a$（$a,b>0$）化为比较 $p\left(a\right)$ 与 $p\left(b\right)$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+由对数函数 $y=\log_ax$（$a>1$）严格递增，$\log_ab<\dfrac rs\iff b<a^{\frac rs}$；由幂函数 $y=x^s$ 在 $\left(0,+\infty\right)$ 上严格递增，$b<a^{\frac rs}\iff b^s<a^r$．
+
+对数与分数的比较由此化为两个整数幂的比较．
+
+$a^b<b^a\iff b\ln a<a\ln b\iff p\left(a\right)<p\left(b\right)$；由 $p'\left(x\right)=\dfrac{1-\ln x}{x^2}$ 得单调区间．
+\end{derivation}
+
+\begin{explanation}
+中间量先取分母小的分数（$\dfrac12$、$\dfrac32$ 等），由整数幂比较判断；两数相差较小时，分母须取大些．
+
+例如 $3^2>2^3$ 给出 $\log_23>\dfrac32$；$\log_34$ 与 $\log_45$ 都接近 $1$，须取 $\dfrac54$，由 $3^5=243<256=4^4$、$4^5=1024>625=5^4$ 分开（例~2）．
+
+相邻对数 $\log_n\left(n+1\right)$ 与 $\log_{n+1}\left(n+2\right)$ 作商后，由基本不等式
+$$
+\ln n\ln\left(n+2\right)<\left[\frac{\ln\left(n^2+2n\right)}2\right]^2<\left[\ln\left(n+1\right)\right]^2
+$$
+比较．
+
+几个数由同一等式确定时，设公共值为 $k$，取对数后各数是 $k$ 的一次函数，大小次序由这些直线的交点划分；判断“不可能”的次序须对全部 $k$ 论证，特殊值只能说明某种次序可以出现（例~1）．
+\end{explanation}
+
+\begin{attention}
+底数不同的两个指数式作差，不能由单调性判断符号，须取对数后比较（例~1 中 $2^{k-2}$ 与 $5^{k-5}$）．
+
+用基本不等式放缩时检查等号能否成立，以确定所得不等号是否严格．
+\end{attention}
+
+\importance{3}
+% 题源ID：L05-MMS1-E01；类别：原题；精确路径：素材/高考补充/2025年全国一卷数学公开原题与解析.pdf；题号：T8；范围：保留原选择题与四个选项．
+\begin{example}[2025全国一卷·T8][36mm]
+若实数 $x,y,z$ 满足 $2+\log_2x=3+\log_3y=5+\log_5z$，则 $x,y,z$ 的大小关系不可能是\choice{$\mathrm B$}
+\begin{choices}
+\task $x>y>z$
+\task $x>z>y$
+\task $y>x>z$
+\task $y>z>x$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 三个式子等于同一常数，$x$、$y$、$z$ 各由一个对数确定；所问为“不可能”的次序．
+\xtry 代入特殊值，逐个检验四种次序．
+\xstuck 特殊值只能说明某种次序可以出现（$k=0,5,8$ 分别给出 $\mathrm A$、$\mathrm C$、$\mathrm D$），不能证明 $\mathrm B$ 对一切取值都不出现．
+\xturn 设公共值为 $k$，取对数后 $\ln x$、$\ln y$、$\ln z$ 都是 $k$ 的一次函数，次序由 $k$ 决定，两两比较化为 $k$ 的一次不等式（结论~\ref{c5:cmp}（3））．
+\xpath \map{$x>z>y$ 不可能\from\need{$x>z\iff k-5<3\log_{\frac52}2$，得 $k<8$\\$z>y\iff k-5>2\log_{\frac53}3$，得 $k>9$}}
+\xcheck 两个对数的估计由 $\frac52>2$、$\left(\frac53\right)^2<3$ 得到；作差比较 $2^{k-2}$ 与 $5^{k-5}$ 时底数不同，不能由单调性判断符号．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+设 $2+\log_2x=3+\log_3y=5+\log_5z=k$．
+
+由对数的定义，$x=2^{k-2}$，$y=3^{k-3}$，$z=5^{k-5}$，三者均为正数，且
+$$
+\ln x=\left(k-2\right)\ln2,\qquad \ln y=\left(k-3\right)\ln3,\qquad \ln z=\left(k-5\right)\ln5 .
+$$
+
+由对数函数 $y=\ln t$ 严格递增，比较 $x,y,z$ 的大小等价于比较上述三式．
+
+比较 $x$ 与 $z$：
+$$
+x>z\iff\left(k-2\right)\ln2>\left(k-5\right)\ln5\iff\left(k-5\right)\left(\ln5-\ln2\right)<3\ln2 .
+$$
+由换底公式，即 $k-5<3\log_{\frac52}2$．
+
+由 $\dfrac52>2$ 及对数函数的单调性，$\log_{\frac52}2<1$，所以 $x>z$ 时 $k<8$．
+
+比较 $z$ 与 $y$：
+$$
+z>y\iff\left(k-5\right)\ln5>\left(k-3\right)\ln3\iff\left(k-5\right)\left(\ln5-\ln3\right)>2\ln3 ,
+$$
+即 $k-5>2\log_{\frac53}3$．
+
+由 $\left(\dfrac53\right)^2=\dfrac{25}9<3$，得 $\log_{\frac53}3>2$，所以 $z>y$ 时 $k>9$．
+
+因此 $x>z>y$ 要求 $k<8$ 且 $k>9$，不可能成立．
+
+\centerfigure{\FigThreeLines}{三条直线自上而下的次序即 $x,y,z$ 的大小次序}
+
+其余三种次序均可实现：
+\begin{labelled}
+\item[A：]$k=0$ 时，$x=\dfrac14$，$y=\dfrac1{27}$，$z=\dfrac1{3125}$，$x>y>z$；
+\item[C：]$k=5$ 时，$x=8$，$y=9$，$z=1$，$y>x>z$；
+\item[D：]$k=8$ 时，$x=64$，$y=243$，$z=125$，$y>z>x$．
+\end{labelled}
+
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+图中 $k_2$、$k_3$ 分别是 $\ln x=\ln z$、$\ln y=\ln z$ 对应的参数值：$x>z$ 只在 $k<k_2$ 时成立，$z>y$ 只在 $k>k_3$ 时成立，而 $k_2<8<9<k_3$．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS1-E02；类别：原创；精确路径：—；题号：—；范围：中间量化为整数幂比较；作商结合换底公式与基本不等式证明对数数列的单调性．
+\begin{example}[][80mm]
+设 $a_n=\log_n\left(n+1\right)$，其中 $n$ 为不小于 $2$ 的整数．
+\begin{parts}
+\item 比较 $a_3$、$a_4$ 与 $\dfrac54$ 的大小；
+\item 证明：数列 $\left\{a_n\right\}$ 严格递减．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（2）\goal{要证 $a_{n+1}<a_n$}\from\paths{\ok{作商与 $1$ 比较（解法一）}（$a_n>0$，换底后为对数之比）\\\ok{构造函数 $g\left(x\right)=\frac{\ln\left(x+1\right)}{\ln x}$ 求导（解法二）}\\\no{作差}{通分后分子为 $\ln n\ln\left(n+2\right)-\ln^2\left(n+1\right)$，与作商相同}}}
+
+\map{\goal{解法一：$\ln n\cdot\ln\left(n+2\right)<\ln^2\left(n+1\right)$}\from\need{$\ln n\cdot\ln\left(n+2\right)<\left[\frac{\ln\left(n^2+2n\right)}2\right]^2$（基本不等式）\\$n^2+2n<\left(n+1\right)^2$}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由 $3^5=243<256=4^4$ 及幂函数 $y=x^{\frac14}$ 在 $\left(0,+\infty\right)$ 上严格递增，得 $3^{\frac54}<4$；由对数函数 $y=\log_3x$ 严格递增，$\dfrac54=\log_33^{\frac54}<\log_34=a_3$．
+
+由 $4^5=1024>625=5^4$ 及幂函数 $y=x^{\frac14}$ 的单调性，得 $4^{\frac54}>5$；由对数函数 $y=\log_4x$ 严格递增，$a_4=\log_45<\log_44^{\frac54}=\dfrac54$．
+
+\result{所以 $a_4<\dfrac54<a_3$．}
+\item \method{解法一（作商法）}$n\geq2$ 时，$\ln n$、$\ln\left(n+1\right)$、$\ln\left(n+2\right)$ 均为正数．
+
+由换底公式，$a_n=\dfrac{\ln\left(n+1\right)}{\ln n}>0$，于是
+$$
+\frac{a_{n+1}}{a_n}=\frac{\ln n\cdot\ln\left(n+2\right)}{\left[\ln\left(n+1\right)\right]^2}.
+$$
+
+由基本不等式（$\ln n\neq\ln\left(n+2\right)$，等号不成立）及对数运算法则，
+$$
+\ln n\cdot\ln\left(n+2\right)<\left[\frac{\ln n+\ln\left(n+2\right)}2\right]^2=\left[\frac{\ln\left(n^2+2n\right)}2\right]^2 .
+$$
+
+又 $1<n^2+2n<\left(n+1\right)^2$，由对数函数的单调性，$0<\ln\left(n^2+2n\right)<2\ln\left(n+1\right)$，故 $\left[\dfrac{\ln\left(n^2+2n\right)}2\right]^2<\left[\ln\left(n+1\right)\right]^2$．
+
+所以 $0<\dfrac{a_{n+1}}{a_n}<1$，即 $a_{n+1}<a_n$．
+
+\result{故数列 $\left\{a_n\right\}$ 严格递减．}
+
+\method{解法二（构造函数）}记 $g\left(x\right)=\dfrac{\ln\left(x+1\right)}{\ln x}$，$x\geq2$，则 $a_n=g\left(n\right)$．
+
+求导得
+$$
+g'\left(x\right)=\frac{\dfrac{\ln x}{x+1}-\dfrac{\ln\left(x+1\right)}x}{\left(\ln x\right)^2}=\frac{x\ln x-\left(x+1\right)\ln\left(x+1\right)}{x\left(x+1\right)\left(\ln x\right)^2} .
+$$
+
+记 $\psi\left(t\right)=t\ln t$，则 $\psi'\left(t\right)=\ln t+1>0$（$t\geq2$），$\psi$ 在 $\left[2,+\infty\right)$ 上严格递增，故 $x\ln x<\left(x+1\right)\ln\left(x+1\right)$，$g'\left(x\right)<0$．
+
+由导数的符号与函数单调性的关系，$g$ 在 $\left[2,+\infty\right)$ 上严格递减，所以 $a_{n+1}=g\left(n+1\right)<g\left(n\right)=a_n$．
+
+\result{故数列 $\left\{a_n\right\}$ 严格递减．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（2）问解法一只用基本不等式；解法二将数列看作函数在整数点处的值，结论对一切实数 $x>1$ 成立．
+
+由第（2）问，$\log_23>\log_34>\log_45>\cdots$．
+\end{remark}
+
+\section{换元与复合方程的根数}
+
+\term{复合方程} $f\left(g\left(x\right)\right)=0$ 或关于 $g\left(x\right)$ 的二次方程，可令 $t=g\left(x\right)$，先解关于 $t$ 的方程，再由 $g\left(x\right)=t$ 求 $x$．
+
+\begin{conclusion}[换元后的根数]\label{c5:sub}
+记 $N\left(t\right)$ 为方程 $g\left(x\right)=t$ 的不同实根的个数．若关于 $t$ 的方程的全部不同实根为 $t_1,t_2,\dots,t_m$，则原方程的不同实根共有 $N\left(t_1\right)+N\left(t_2\right)+\dots+N\left(t_m\right)$ 个；不在 $g$ 的值域内的 $t_i$ 满足 $N\left(t_i\right)=0$．
+\end{conclusion}
+
+\begin{explanation}
+不同的 $t_i$ 对应的方程 $g\left(x\right)=t_i$ 没有公共根，所以各部分的根数可以相加．
+
+$N\left(t\right)$ 由 $g$ 的单调区间与各区间端点处的函数值或极限确定，常列成关于 $t$ 的分段表；每个 $t_i$ 须与 $g$ 的最大值、最小值及单调区间端点处的值比较．
+\end{explanation}
+
+\begin{attention}
+$t_i$ 等于某一段的最大值或最小值时，该段上只有一个原像，其余各段上的原像须另计：例~3 中 $c=1$ 时左段只有顶点 $x=-1$，右段还有 $\mathrm e^{-1}$、$\mathrm e$ 两个原像，共 $3$ 个．
+
+两个 $t$ 值相等时只计一次（例~3 中 $a=\pm1$ 时 $a=\dfrac1a$）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L05-MMS1-E03；类别：规范化整理；精确路径：素材/2023二模/10-2023徐汇二模.pdf；题号：T15；范围：保留原函数、两个命题与四个选项，在命题②中写明 a≠0．
+\begin{example}[2023徐汇二模·T15][40mm]
+设函数 $f\left(x\right)=\begin{cases}-x^2-2x,&x\leq0,\\ \left\lvert\ln x\right\rvert,&x>0,\end{cases}$ 现有如下命题：
+\begin{statements}
+\item 若方程 $f\left(x\right)=a$ 有四个不同的实根 $x_1,x_2,x_3,x_4$，则 $x_1x_2x_3x_4$ 的取值范围是 $\left(0,1\right)$；
+\item 方程 $f^2\left(x\right)-\left(a+\dfrac1a\right)f\left(x\right)+1=0$（$a\neq0$）的不同实根的个数只能是 $1$、$2$、$3$、$8$．
+\end{statements}
+下列判断正确的是\choice{$\mathrm C$}
+\begin{choices}(2)
+\task ①和②都是真命题
+\task ①和②都是假命题
+\task ①是真命题，②是假命题
+\task ①是假命题，②是真命题
+\end{choices}
+\end{example}
+
+\begin{solution}
+记 $N\left(c\right)$ 为方程 $f\left(x\right)=c$ 的不同实根的个数．
+
+\begin{branches}
+\item[$x\leq0$ 时：]方程即 $\left(x+1\right)^2=1-c$：$c<1$ 时得 $x=-1\pm\sqrt{1-c}$，其中 $-1+\sqrt{1-c}\leq0$ 当且仅当 $c\geq0$；$c=1$ 时得 $x=-1$；$c>1$ 时无解．
+\item[$x>0$ 时：]方程即 $\left\lvert\ln x\right\rvert=c$：$c<0$ 时无解；$c=0$ 时 $x=1$；$c>0$ 时 $x=\mathrm e^{-c}$ 或 $x=\mathrm e^c$．
+\end{branches}
+
+合并两段，得
+$$
+N\left(c\right)=1\ \left(c<0\right),\quad3\ \left(c=0\right),\quad4\ \left(0<c<1\right),\quad3\ \left(c=1\right),\quad2\ \left(c>1\right).
+$$
+
+\centerfigure{\FigPieceLn}{$a=\frac23$ 时，直线 $y=a$、$y=\frac1a$ 与图像共有 $6$ 个交点}
+
+\begin{statements}
+\item 方程 $f\left(x\right)=a$ 有四个不同的实根，当且仅当 $0<a<1$．
+
+此时 $x\leq0$ 上的两根是方程 $x^2+2x+a=0$ 的两根，由韦达定理，其积为 $a$；$x>0$ 上的两根为 $\mathrm e^{-a}$、$\mathrm e^a$，其积为 $1$．
+
+所以 $x_1x_2x_3x_4=a$，取值范围为 $\left(0,1\right)$，命题①为真．
+\item 由 $a\neq0$，原方程可分解为
+$$
+\left[f\left(x\right)-a\right]\left[f\left(x\right)-\frac1a\right]=0 ,
+$$
+即 $f\left(x\right)=a$ 或 $f\left(x\right)=\dfrac1a$，且 $a$ 与 $\dfrac1a$ 同号．
+
+由结论~\ref{c5:sub}，按 $a$ 的取值计数．
+
+\begin{branches}
+\item[$a=1$ 时：]两方程均为 $f\left(x\right)=1$，共 $N\left(1\right)=3$ 个根；
+\item[$a=-1$ 时：]共 $N\left(-1\right)=1$ 个根；
+\item[$a>0$ 且 $a\neq1$ 时：]$a$ 与 $\dfrac1a$ 一个属于 $\left(0,1\right)$，另一个属于 $\left(1,+\infty\right)$，共 $4+2=6$ 个根；
+\item[$a<0$ 且 $a\neq-1$ 时：]$a\neq\dfrac1a$，共 $1+1=2$ 个根．
+\end{branches}
+
+所以不同实根的个数只能是 $1$、$2$、$3$、$6$，命题②为假．
+\end{statements}
+
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+本题两个 $t$ 值互为倒数，不能同时属于使 $N\left(t\right)=4$ 的区间 $\left(0,1\right)$，所以 $8$ 个根不可能出现．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS1-E04；类别：原题；精确路径：素材/2023一模/141-2023ׁמֶײׂ»ִ£.pdf（2023杨浦一模）；题号：T12；范围：保留原题．
+\begin{example}[2023杨浦一模·T12][40mm]
+已知 $f\left(x\right)=-x^2-2ax-a^2+a+1$，若方程 $f\left(x\right)=0$ 与 $f\left(f\left(x\right)\right)=0$ 均恰有两个不同的实根，则实数 $a$ 的取值范围是\blank{$\left(-\frac34,0\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f\left(f\left(x\right)\right)=0$，$f$ 的值域为 $\left(-\infty,a+1\right]$}{令 $t=f\left(x\right)$，记 $t_1>t_2$ 为 $f\left(t\right)=0$ 的两根，根数为 $N\left(t_1\right)+N\left(t_2\right)$（结论~\ref{c5:sub}），$N\left(t\right)$ 在 $t=a+1$ 处改变；求出四次式 $f\left(f\left(x\right)\right)$ 再解，含参的四次方程无法求根．}
+
+记 $s=\sqrt{a+1}$，$t_1-\left(a+1\right)=-\left(2s+1\right)\left(s-1\right)$，$t_2-\left(a+1\right)=-\left(2s-1\right)\left(s+1\right)$．
+
+\map{\casesplit{ $s$ 与 $1$、$\frac12$ 的大小}{\when{$s>1$}{$t_2<t_1<a+1$，$4$ 个根}\\\when{$s=1$}{$3$ 个根}\\\when{$\frac12<s<1$}{$t_2<a+1<t_1$，$2$ 个根}\\\when{$s=\frac12$}{$1$ 个根}\\\when{$0<s<\frac12$}{没有根}}}
+
+两个根数为 $2+0$ 时，也可由根的分布化为 $f\left(a+1\right)>0$（解法二）．
+\end{thinkmap}
+
+\begin{solution}
+$f\left(x\right)=-\left(x+a\right)^2+a+1$，由二次函数的性质，$f$ 的值域为 $\left(-\infty,a+1\right]$．
+
+对实数 $t$，方程 $f\left(x\right)=t$ 即 $\left(x+a\right)^2=a+1-t$，记其不同实根的个数为 $N\left(t\right)$，则
+$$
+N\left(t\right)=2\ \left(t<a+1\right),\qquad N\left(t\right)=1\ \left(t=a+1\right),\qquad N\left(t\right)=0\ \left(t>a+1\right).
+$$
+
+方程 $f\left(x\right)=0$ 恰有两个不同的实根，当且仅当 $N\left(0\right)=2$，即 $a+1>0$．
+
+此时其两根为 $t_1=-a+\sqrt{a+1}$，$t_2=-a-\sqrt{a+1}$，$t_2<t_1$．
+
+令 $t=f\left(x\right)$，方程 $f\left(f\left(x\right)\right)=0$ 等价于 $f\left(x\right)=t_1$ 或 $f\left(x\right)=t_2$．
+
+由结论~\ref{c5:sub}，其不同实根共 $N\left(t_1\right)+N\left(t_2\right)$ 个．
+
+\method{解法一（换元法）}记 $s=\sqrt{a+1}>0$，则 $a+1=s^2$，$t_1=1+s-s^2$，$t_2=1-s-s^2$，于是
+$$
+t_1-\left(a+1\right)=-\left(2s+1\right)\left(s-1\right),\qquad t_2-\left(a+1\right)=-\left(2s-1\right)\left(s+1\right).
+$$
+
+\begin{branches}
+\item[$s>1$ 时：]$t_2<t_1<a+1$，共 $2+2=4$ 个根；
+\item[$s=1$ 时：]$t_1=a+1$，共 $1+2=3$ 个根；
+\item[$\dfrac12<s<1$ 时：]$t_2<a+1<t_1$，共 $0+2=2$ 个根；
+\item[$s=\dfrac12$ 时：]$t_2=a+1$，共 $1$ 个根；
+\item[$0<s<\dfrac12$ 时：]$t_2>a+1$，没有根．
+\end{branches}
+所以两个方程均恰有两个不同实根，当且仅当 $\dfrac12<s<1$，即 $\dfrac14<a+1<1$．
+
+\result{所以 $a$ 的取值范围为 $\left(-\dfrac34,0\right)$．}
+
+\method{解法二（根的分布）}$N\left(t_1\right)$、$N\left(t_2\right)$ 都属于 $\left\{0,1,2\right\}$；$t_1\neq t_2$，二者不能同时等于 $a+1$，故 $N\left(t_1\right)+N\left(t_2\right)=2$ 当且仅当一个为 $2$、另一个为 $0$．
+
+由 $t_2<t_1$，只能 $t_2<a+1<t_1$．
+
+$t_1$、$t_2$ 是开口向下的抛物线 $y=f\left(t\right)$ 与 $t$ 轴交点的横坐标，$a+1$ 位于两根之间当且仅当 $f\left(a+1\right)>0$，即
+$$
+-\left(2a+1\right)^2+a+1>0\iff4a^2+3a<0\iff-\frac34<a<0 .
+$$
+
+\result{与 $a+1>0$ 取交集，所求范围为 $\left(-\dfrac34,0\right)$．}
+
+\centerfigure{\FigNestedRoots}{$a=-0.3$：$t_2<a+1<t_1$，直线 $y=t_1$ 与图像无公共点，$y=t_2$ 与图像有 $2$ 个公共点}
+\end{solution}
+
+\begin{remark}
+解法一求出全部 $a$ 对应的根数，适用于设问改为其他根数的情形；解法二先确定唯一可能的分配“$2+0$”，再由二次函数根的分布化为一个不等式 $f\left(a+1\right)>0$，计算量较小．
+\end{remark}
+
+\section{零点的存在性与唯一性}
+
+使 $f\left(x\right)=0$ 的实数 $x$ 称为函数 $y=f\left(x\right)$ 的\term{零点}．
+
+\begin{conclusion}[零点的存在与唯一]\label{c5:zero}
+\begin{points}
+\item \term{零点存在定理}：若函数 $y=f\left(x\right)$ 在闭区间 $\left[a,b\right]$ 上的图像是连续不断的曲线，且 $f\left(a\right)f\left(b\right)<0$，则 $f$ 在开区间 $\left(a,b\right)$ 内至少有一个零点．
+\item 若 $f$ 在区间 $I$ 上严格单调，则 $f$ 在 $I$ 上至多有一个零点，且对 $u,v\in I$，$f\left(u\right)=f\left(v\right)\iff u=v$；两个严格递增函数之和严格递增．
+\item 证明方程有唯一解：移项构造函数 $F\left(x\right)$；证明 $F$ 在指定区间上严格单调；再取区间内两点，函数值异号．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+异号的两点优先取使某一项为零或为整数的点：$a^x+x-4$ 取 $x=0$（$a^0=1$），$\log_ax+x-4$ 取 $x=1$（$\log_a1=0$）；另一点取使其余各项之和变号的点（例~6 中取 $x=3$、$x=4$）．
+
+$y=a^x$ 与 $y=\log_ax$ 的图像关于直线 $y=x$ 对称，直线 $y=c-x$ 也关于 $y=x$ 对称，所以 $a>1$ 时方程 $a^x+x=c$ 与 $\log_ax+x=c$ 的根之和为 $c$（例~6 第（2）问）．
+\end{explanation}
+
+\begin{attention}
+零点存在定理要求函数在闭区间上连续，所得零点位于开区间内；分段函数须逐段论证，并检查分段点是否属于定义域．
+
+题设未给出连续性时不能使用零点存在定理，存在性须写出一个具体的零点：例~5 中只知道 $f\left(x\right)-ax$ 严格递增，由 $g\left(0\right)=-a^2$ 得零点 $x=-a$．
+\end{attention}
+
+\importance{2}
+% 题源ID：L05-MMS1-E05；类别：原题；精确路径：素材/2023一模/141-2023ׁמֶײׂ»ִ£.pdf（2023杨浦一模）；题号：T16；范围：保留原选择题与四个选项．
+\begin{example}[2023杨浦一模·T16][36mm]
+已知定义在 $\R$ 上的函数 $y=f\left(x\right)$ 对任意 $x_1<x_2$，都有 $\dfrac{f\left(x_1\right)-f\left(x_2\right)}{x_1-x_2}>a$ 成立，且满足 $f\left(0\right)=-a^2$（其中 $a$ 为常数），关于 $x$ 的方程 $f\left(a+x\right)=ax$ 的解的情况，下面判断正确的是\choice{$\mathrm B$}
+\begin{choices}(2)
+\task 存在常数 $a$，使得该方程无实数解
+\task 对任意常数 $a$，方程均有且仅有 $1$ 解
+\task 存在常数 $a$，使得该方程有无数解
+\task 对任意常数 $a$，方程解的个数大于 $2$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 条件给出任意两点连线的斜率大于 $a$ 及 $f\left(0\right)=-a^2$；方程 $f\left(a+x\right)=ax$ 含未知函数 $f$．
+\xtry 令 $F\left(x\right)=f\left(a+x\right)-ax$，寻找两点使 $F$ 的值异号，用零点存在定理．
+\xstuck 题设没有给出 $f$ 的连续性，零点存在定理不能使用；$f$ 也没有表达式．
+\xturn “斜率大于 $a$”即 $g\left(x\right)=f\left(x\right)-ax$ 严格递增；方程两边同减 $a^2$ 后为 $g\left(a+x\right)=-a^2=g\left(0\right)$．
+\xpath \map{$g\left(a+x\right)=g\left(0\right)$\from{}$g$ 严格递增（结论~\ref{c5:zero}（2））\so$a+x=0$}
+\xcheck 存在性由 $x=-a$ 给出，唯一性由严格单调性给出；取 $f\left(x\right)=\left(a+1\right)x-a^2$ 也可检验，排除 $\mathrm A$、$\mathrm C$、$\mathrm D$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（构造函数）}令 $g\left(x\right)=f\left(x\right)-ax$．
+
+对任意 $x_1<x_2$，由 $x_1-x_2<0$ 及已知不等式，$f\left(x_1\right)-f\left(x_2\right)<a\left(x_1-x_2\right)$，即 $g\left(x_1\right)<g\left(x_2\right)$．
+
+由严格增函数的定义，$g$ 在 $\R$ 上严格递增．
+
+又 $g\left(0\right)=f\left(0\right)=-a^2$，方程 $f\left(a+x\right)=ax$ 等价于 $f\left(a+x\right)-a\left(a+x\right)=-a^2$，即
+$$
+g\left(a+x\right)=g\left(0\right) .
+$$
+
+由\mbox{结论~\ref{c5:zero}（2）}，$g\left(a+x\right)=g\left(0\right)\iff a+x=0$．
+
+\result{所以对任意常数 $a$，方程有且仅有一解 $x=-a$，选 $\mathrm B$．}
+
+\method{解法二（特殊函数检验）}对每个常数 $a$，函数 $f\left(x\right)=\left(a+1\right)x-a^2$ 满足 $f\left(0\right)=-a^2$，且任意两点连线的斜率为 $a+1>a$，符合题设．
+
+此时方程 $f\left(a+x\right)=ax$ 即 $\left(a+1\right)\left(a+x\right)-a^2=ax$，化简得 $x=-a$，对任意 $a$ 有且仅有一解．
+
+所以 A、C、D 对这一函数不成立．
+
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+条件“任意两点连线的斜率大于 $a$”等价于 $f\left(x\right)-ax$ 严格递增．
+
+解法一中存在性由特殊值 $g\left(0\right)$ 给出，唯一性由严格单调性给出，题设未给出 $f$ 的连续性，不能使用零点存在定理．
+
+解法二只能排除错误选项，不能证明 B 对一切符合题设的 $f$ 成立，适用于选择题的检验．
+\end{remark}
+
+\importance{3}
+% 题源ID：L05-MMS1-E06；类别：原创；精确路径：—；题号：—；范围：零点存在定理与单调性证明唯一根；互为反函数的图像对称；由参数构造证明取值可达．
+\begin{example}[][90mm][\aux{\FigInverseSym}]
+已知 $a>1$．
+\begin{parts}
+\item 证明：方程 $a^x+x=4$ 与方程 $\log_ax+x=4$ 各有唯一的实数根；
+\item 记第（1）问中两个方程的实数根分别为 $x_1$、$x_2$，求 $x_1+x_2$ 的值；
+\item 当 $a$ 取遍 $\left(1,+\infty\right)$ 内的一切实数时，求 $x_1x_2$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（2）特征：$y=a^x$ 与 $y=\log_ax$ 互为反函数，直线 $y=4-x$ 关于 $y=x$ 对称}{两交点关于 $y=x$ 对称，$x_2=4-x_1$；代数上由 $a^{x_1}=4-x_1$ 取对数，验证 $4-x_1$ 是第二个方程的根，再用第（1）问的唯一性．两根都是超越方程的根，不能分别求出．}
+
+（3）$x_1x_2=x_1\left(4-x_1\right)$，先求 $x_1$ 的取值范围．
+
+\map{\goal{必要}\from{}零点存在定理：$u\left(0\right)<0<u\left(3\right)$\so$0<x_1<3$}
+
+\map{\goal{充分}\from{}任取 $t\in\left(0,3\right)$，反解 $a=\left(4-t\right)^{\frac1t}>1$\so{}$t$ 可取到}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 令 $u\left(x\right)=a^x+x-4$，$x\in\R$．
+
+由 $a>1$ 及指数函数的单调性，$y=a^x$ 严格递增，由\mbox{结论~\ref{c5:zero}（2）}，$u$ 严格递增，至多有一个零点．
+
+$u$ 在 $\left[0,3\right]$ 上连续，$u\left(0\right)=-3<0$，$u\left(3\right)=a^3-1>0$，由零点存在定理，$u$ 在 $\left(0,3\right)$ 内有零点．
+
+所以方程 $a^x+x=4$ 有唯一实根，且该根属于 $\left(0,3\right)$．
+
+令 $v\left(x\right)=\log_ax+x-4$，$x>0$．
+
+由 $a>1$ 及对数函数的单调性，$v$ 严格递增；$v$ 在 $\left[1,4\right]$ 上连续，$v\left(1\right)=-3<0$，$v\left(4\right)=\log_a4>0$．
+
+由零点存在定理及单调性，方程 $\log_ax+x=4$ 有唯一实根．
+
+\result{所以两个方程各有唯一的实数根．}
+\item \method{解法一（代数变形）}由 $a^{x_1}=4-x_1$ 知 $4-x_1>0$，由对数的定义，$\log_a\left(4-x_1\right)=x_1$，即
+$$
+\log_a\left(4-x_1\right)+\left(4-x_1\right)=4 .
+$$
+所以 $4-x_1$ 是方程 $\log_ax+x=4$ 的实根，由第（1）问的唯一性，$x_2=4-x_1$．
+
+\result{所以 $x_1+x_2=4$．}
+
+\method{解法二（图像的对称性）}$x_1$、$x_2$ 分别是 $y=a^x$、$y=\log_ax$ 的图像与直线 $y=4-x$ 交点的横坐标．
+
+以 $\left(y,x\right)$ 代换 $\left(x,y\right)$，$y=a^x$ 化为 $x=a^y$，即 $y=\log_ax$；$y=4-x$ 化为 $x=4-y$，方程不变．
+
+所以点 $A\left(x_1,4-x_1\right)$（题图取 $a=2$）关于直线 $y=x$ 的对称点 $B\left(4-x_1,x_1\right)$ 既在 $y=\log_ax$ 的图像上，又在直线 $y=4-x$ 上．
+
+由第（1）问的唯一性，$x_2=4-x_1$，$AB$ 的中点为 $M\left(2,2\right)$．
+
+\result{所以 $x_1+x_2=4$．}
+\item 由第（2）问，$x_1x_2=x_1\left(4-x_1\right)$．
+
+先求 $x_1$ 的取值范围．
+
+由第（1）问，$0<x_1<3$．
+
+反之，任取 $t\in\left(0,3\right)$，令 $a=\left(4-t\right)^{\frac1t}$，由 $4-t>1$、$\dfrac1t>0$ 及指数函数的单调性，$a>\left(4-t\right)^0=1$，且 $a^t=4-t$，即 $t$ 是此时方程 $a^x+x=4$ 的根．
+
+所以 $a$ 取遍 $\left(1,+\infty\right)$ 时，$x_1$ 取遍 $\left(0,3\right)$．
+
+$x_1\left(4-x_1\right)=4-\left(x_1-2\right)^2$，由二次函数的单调性，它在 $\left(0,2\right]$ 上严格递增，取遍 $\left(0,4\right]$；在 $\left[2,3\right)$ 上严格递减，取遍 $\left(3,4\right]$．
+
+最大值 $4$ 在 $x_1=2$，即 $a=\sqrt2$ 时取得．
+
+\result{所以 $x_1x_2$ 的取值范围是 $\left(0,4\right]$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（2）问解法一依据对数的定义与唯一性，解法二依据互为反函数的图像关于 $y=x$ 对称，后者同时说明 $AB$ 的中点在直线 $y=x$ 上．
+
+第（3）问须证明两个方向：零点存在定理给出 $0<x_1<3$，构造 $a=\left(4-t\right)^{\frac1t}$ 保证区间内的每个值都能取到．
+\end{remark}
+
+\section{分离参数与根数的临界值}
+
+若方程在定义域 $D$ 上可同解地化为 $a=h\left(x\right)$（$x\in D$），则方程的实根个数等于直线 $y=a$ 与曲线 $y=h\left(x\right)$（$x\in D$）的公共点个数．
+
+\begin{conclusion}[分离参数与临界值]\label{c5:sep}
+\begin{points}
+\item 方法步骤：写出定义域，同解地化为 $a=h\left(x\right)$；求出 $h$ 的单调区间与各区间端点处的函数值或极限；在每个临界值处及其两侧分别计数．
+\item 根数只可能在下列参数值处变化：$h$ 的最大值与最小值，单调区间端点处的函数值或极限，被定义域排除的点处的函数值或极限．
+\item 不等式的整数解：逐个代入整数，化为 $a<q_n$ 一类条件；若数列 $\left\{q_n\right\}$ 严格单调，满足条件的整数连续排列．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+参数能够单独移到方程一边时，宜分离参数；方程关于某个整体 $t=g\left(x\right)$ 是简单方程时，先换元再分离参数．
+
+被定义域排除的点处，$h$ 的极限值是临界值，该值本身能否取到须单独判断：例~7 中 $t=1$、$t=5$ 被排除，$a=1$ 时无解，$a=5$ 时只剩 $\left(1,4\right]$ 上的一个解．
+
+分段函数各段零点个数之和为定值时，先求出各段可能的零点个数，再确定唯一可能的分配：例~8 中右段没有零点，中段至多 $1$ 个，左段至多 $2$ 个，$3$ 个零点只能是 $0+1+2$．
+\end{explanation}
+
+\begin{attention}
+合并对数之前须写出各真数为正的条件，所得的解须属于原式的定义域．
+
+例如 $\log_2\left(x-1\right)+\log_2\left(x-3\right)$ 的定义域为 $\left(3,+\infty\right)$，$\log_2\left[\left(x-1\right)\left(x-3\right)\right]$ 的定义域为 $\left(-\infty,1\right)\cup\left(3,+\infty\right)$．
+
+计数时检查端点值与极限值能否取到，重根只计一次，被定义域排除的点不计入．
+\end{attention}
+
+\importance{3}
+% 题源ID：L05-MMS1-E07；类别：原创；精确路径：—；题号：—；范围：自编；三个真数为正确定定义域，以 t=2^x 换元并分离参数，二次函数在开区间 (1,5) 上计数，两个被排除的端点分别决定 a=1 不可取、a=5 可取．
+\begin{example}[][40mm]
+已知 $a\in\R$．若关于 $x$ 的方程 $\log_2\left(2^x-1\right)+\log_2\left(5-2^x\right)=1+\log_2\left(a-2^x\right)$ 有且仅有一个实数解，则 $a$ 的取值范围是\blank{$\left(1,5\right]\cup\left\{\frac{11}2\right\}$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：三个真数都含 $2^x$，参数 $a$ 只在一个真数中出现一次}{令 $t=2^x$，写出定义域 $1<t<5$，合并对数后分离参数，$a=h\left(t\right)=-\frac12\left(t-4\right)^2+\frac{11}2$；端点 $t=1$、$t=5$ 被定义域排除，对应的值 $1$、$5$ 是否可取须单独判断．}
+
+\map{\casesplit{直线 $y=a$ 与 $h$ 的端点值 $1$、$5$ 及最大值 $\frac{11}2$ 的位置}{\when{$a\leq1$ 或 $a>\frac{11}2$}{无解}\\\when{$1<a\leq5$}{$1$ 个解}\\\when{$5<a<\frac{11}2$}{$2$ 个解}\\\when{$a=\frac{11}2$}{$1$ 个解}}}
+\end{thinkmap}
+
+\begin{solution}
+三个对数有意义，须 $2^x-1>0$，$5-2^x>0$，$a-2^x>0$．
+
+令 $t=2^x$，由指数函数的单调性，$x$ 与 $t$ 一一对应，前两个条件化为 $1<t<5$，$t=1$ 与 $t=5$ 均被定义域排除．
+
+在各真数为正的条件下，由对数运算法则，方程即 $\log_2\left[\left(t-1\right)\left(5-t\right)\right]=\log_2\left[2\left(a-t\right)\right]$，由对数函数的单调性，等价于
+$$
+\left(t-1\right)\left(5-t\right)=2\left(a-t\right) .
+$$
+此时 $a-t=\dfrac{\left(t-1\right)\left(5-t\right)}2>0$，第三个条件成立．
+
+所以原方程的实数解与上式在 $\left(1,5\right)$ 内的解一一对应．
+
+\method{解法一（分离参数）}上式即 $a=h\left(t\right)$，其中
+$$
+h\left(t\right)=t+\frac{\left(t-1\right)\left(5-t\right)}2=-\frac12\left(t-4\right)^2+\frac{11}2 ,\quad 1<t<5 .
+$$
+
+由二次函数的单调性，$h$ 在 $\left(1,4\right]$ 上严格递增，值域为 $\left(1,\dfrac{11}2\right]$（$t\to1$ 时 $h\left(t\right)\to1$，取不到）；$h$ 在 $\left[4,5\right)$ 上严格递减，值域为 $\left(5,\dfrac{11}2\right]$（$t\to5$ 时 $h\left(t\right)\to5$，取不到）．
+
+由\mbox{结论~\ref{c5:sep}（2）}，临界值为 $1$、$5$、$\dfrac{11}2$．
+\begin{branches}
+\item[$a\leq1$ 或 $a>\dfrac{11}2$ 时：]无解；
+\item[$1<a\leq5$ 时：]$\left(1,4\right]$ 上恰有一解，$\left[4,5\right)$ 上无解；
+\item[$5<a<\dfrac{11}2$ 时：]两段上各有一解；
+\item[$a=\dfrac{11}2$ 时：]只有 $t=4$．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left(1,5\right]\cup\left\{\dfrac{11}2\right\}$．}
+
+\centerfigure{\FigLogWindow}{点 $\left(5,5\right)$ 不在曲线上，$a=5$ 时直线 $y=5$ 与曲线只有一个公共点}
+
+\method{解法二（根的分布）}上式即 $q\left(t\right)=t^2-8t+2a+5=0$，对称轴为 $t=4\in\left(1,5\right)$，$q\left(1\right)=2a-2$，$q\left(5\right)=2a-10$．
+\begin{branches}
+\item[$1<a<5$ 时：]$q\left(1\right)q\left(5\right)<0$，$q$ 在 $\left(1,5\right)$ 内恰有一个零点；
+\item[$a=1$ 时：]$q\left(1\right)=0$，两根为 $1$ 与 $7$，$\left(1,5\right)$ 内没有解；
+\item[$a=5$ 时：]$q\left(5\right)=0$，两根为 $3$ 与 $5$，$\left(1,5\right)$ 内恰有一解 $t=3$；
+\item[$a=\dfrac{11}2$ 时：]判别式 $\Delta=64-4\left(2a+5\right)=0$，重根 $t=4\in\left(1,5\right)$，恰有一解；
+\item[$5<a<\dfrac{11}2$ 时：]$\Delta>0$ 且 $q\left(1\right)>0$、$q\left(5\right)>0$，两根都属于 $\left(1,5\right)$．
+\end{branches}
+其余情形没有解．
+
+\result{所以 $a$ 的取值范围是 $\left(1,5\right]\cup\left\{\dfrac{11}2\right\}$．}
+\end{solution}
+
+\begin{remark}
+$a=5$ 时 $t=5$ 使 $\log_2\left(5-2^x\right)$ 无意义，方程只有一个解．
+
+解法一由图像读出全部临界值，适用于计数；解法二按根的分布逐一检查端点、重根与两根同在区间内的情形，易遗漏端点根．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS1-E08；类别：规范化整理；精确路径：素材/2025二模/06-2025普陀二模.pdf；题号：T12；范围：保留原函数与设问，补写定义域约定（使表达式有意义的全体实数）．
+\begin{example}[2025普陀二模·T12][40mm]
+设 $a\in\R$，函数 $y=f\left(x\right)$ 的表达式为 $f\left(x\right)=\begin{cases}\mathrm e^x,&x>0,\\ \dfrac1{x+a},&x<0,\end{cases}$ 其定义域为使表达式有意义的全体实数．若函数 $g\left(x\right)=f\left(x\right)f\left(x+1\right)-1$ 恰有三个零点，则 $a$ 的取值范围是\blank{$\left(2,\mathrm e\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f\left(x\right)f\left(x+1\right)$ 中两个因式的表达式由 $x$、$x+1$ 的符号决定}{按 $x>0$、$-1<x<0$、$x<-1$ 三段分别计数；整体作 $g$ 的图像无从入手．}
+
+\map{\casesplit{ $x$ 与 $0$、$-1$ 的位置}{\when{$x>0$}{$\mathrm e^{2x+1}>1$，$0$ 个}\\\when{$-1<x<0$}{$a=\mathrm e^{x+1}-x$ 严格增，$2<a<\mathrm e$ 时 $1$ 个}\\\when{$x<-1$}{$w=x+a$，$w^2+w-1=0$，$a>\frac{1+\sqrt5}2$ 时 $2$ 个}}}
+
+零点共 $3$ 个，只能是 $0+1+2$．
+\end{thinkmap}
+
+\begin{solution}
+$f\left(0\right)$ 无意义，故 $x=0$ 与 $x=-1$ 不在 $g$ 的定义域内．
+
+分三段讨论．
+\begin{branches}
+\item[$x>0$ 时：]$f\left(x\right)f\left(x+1\right)=\mathrm e^{2x+1}$，由指数函数的单调性，$\mathrm e^{2x+1}>\mathrm e>1$，$g\left(x\right)>0$，无零点．
+\item[$-1<x<0$ 时：]$x+1\in\left(0,1\right)$，$g\left(x\right)=\dfrac{\mathrm e^{x+1}}{x+a}-1$（$x\neq-a$），
+$$
+g\left(x\right)=0\iff x+a=\mathrm e^{x+1}\iff a=h\left(x\right)=\mathrm e^{x+1}-x ,
+$$
+其中 $x+a=\mathrm e^{x+1}\neq0$．
+
+求导得 $h'\left(x\right)=\mathrm e^{x+1}-1>0$（$x>-1$），由导数的符号与函数单调性的关系，$h$ 在 $\left(-1,0\right)$ 上严格递增．
+
+$h$ 连续，$x\to-1$ 时 $h\left(x\right)\to2$，$x\to0$ 时 $h\left(x\right)\to\mathrm e$，故 $h$ 在 $\left(-1,0\right)$ 上的值域为 $\left(2,\mathrm e\right)$．
+
+这一段上，$2<a<\mathrm e$ 时恰有一个零点，否则没有零点．
+\item[$x<-1$ 时：]$x+1<0$，$g\left(x\right)=\dfrac1{\left(x+a\right)\left(x+a+1\right)}-1$，$g\left(x\right)=0\iff\left(x+a\right)\left(x+a+1\right)=1$（此时两个因式均不为零）．
+
+令 $w=x+a$，得 $w^2+w-1=0$，$w=\dfrac{\sqrt5-1}2$ 或 $w=-\dfrac{\sqrt5+1}2$．
+
+相应的 $x=w-a$ 是零点当且仅当 $x<-1$，即 $a>w+1$．
+
+所以 $a>\dfrac{1+\sqrt5}2$ 时这一段有两个零点，$\dfrac{1-\sqrt5}2<a\leq\dfrac{1+\sqrt5}2$ 时有一个零点，$a\leq\dfrac{1-\sqrt5}2$ 时没有零点．
+\end{branches}
+
+\centerfigure{\FigParamCurves}{零点个数等于直线 $y=a$ 与三段曲线的交点个数（图中 $a=2.4$）}
+
+零点个数之和为 $3$，只能是中间一段 $1$ 个、左段 $2$ 个，即 $2<a<\mathrm e$ 且 $a>\dfrac{1+\sqrt5}2$．
+
+由 $\sqrt5<3$，得 $\dfrac{1+\sqrt5}2<2$．
+
+\result{所以 $a$ 的取值范围为 $\left(2,\mathrm e\right)$．}
+\end{solution}
+
+\begin{remark}
+$a=2$、$a=\mathrm e$ 时，中间一段的零点将分别为 $x=-1$、$x=0$，不在定义域内，故区间两端为开；临界值 $\dfrac{1\pm\sqrt5}2$ 对应左段零点越过 $x=-1$．
+\end{remark}
+
+\importance{1}
+% 题源ID：L05-MMS1-E09；类别：原题；精确路径：素材/2021一模/119-2021奉贤一模.pdf；题号：T12；范围：保留原题．
+\begin{example}[2021奉贤一模·T12][44mm]
+已知 $y=f\left(x\right)$ 是奇函数，定义域为 $\left[-1,1\right]$，当 $x>0$ 时，$f\left(x\right)=\left\lvert\left(\dfrac12\right)^{2x-1}-x^\alpha\right\rvert-1$（$\alpha>0$，$\alpha\in\Q$），当函数 $g\left(x\right)=f\left(x\right)-t$ 有 $3$ 个零点时，实数 $t$ 的取值范围是\blank{$\left(-1,-\frac12\right]\cup\left\{0\right\}\cup\left[\frac12,1\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$f$ 是定义在 $\left[-1,1\right]$ 上的奇函数}{$x<0$ 时 $f\left(x\right)=t\iff f\left(-x\right)=-t$，只须研究 $\left(0,1\right]$ 上的解数 $N\left(t\right)$；零点个数为 $N\left(t\right)+N\left(-t\right)$，$t=0$ 时再计入 $x=0$．$\left(\frac12\right)^{2x-1}-x^\alpha$ 的零点不能求出，但 $N\left(t\right)$ 的临界值 $-1$、$-\frac12$、$1$ 与该零点及 $\alpha$ 无关．}
+\end{thinkmap}
+
+\begin{solution}
+记 $u\left(x\right)=\left(\dfrac12\right)^{2x-1}-x^\alpha$，$0<x\leq1$．
+
+由指数函数与幂函数（$\alpha>0$）的单调性，$\left(\dfrac12\right)^{2x-1}$ 严格递减，$x^\alpha$ 严格递增，故 $u$ 严格递减；$x\to0$ 时 $u\left(x\right)\to2$．
+
+又 $u\left(\dfrac14\right)=\sqrt2-\left(\dfrac14\right)^\alpha>\sqrt2-1>0$（由 $\alpha>0$ 及指数函数的单调性，$\left(\frac14\right)^\alpha<1$），$u\left(1\right)=-\dfrac12<0$，$u$ 在 $\left[\dfrac14,1\right]$ 上连续，由零点存在定理及单调性，$u$ 在 $\left(0,1\right]$ 上有唯一零点 $r$，且 $\dfrac14<r<1$．
+
+于是 $f\left(x\right)=\left\lvert u\left(x\right)\right\rvert-1$ 在 $\left(0,r\right]$ 上严格递减，取遍 $\left[-1,1\right)$（$x\to0$ 时 $f\left(x\right)\to1$）；在 $\left[r,1\right]$ 上严格递增，取遍 $\left[-1,-\dfrac12\right]$．
+
+记 $N\left(t\right)$ 为方程 $f\left(x\right)=t$ 在 $\left(0,1\right]$ 上的解的个数，则 $t<-1$ 或 $t\geq1$ 时 $N\left(t\right)=0$，$t=-1$ 时 $N\left(t\right)=1$，$-1<t\leq-\dfrac12$ 时 $N\left(t\right)=2$，$-\dfrac12<t<1$ 时 $N\left(t\right)=1$．
+
+由奇函数的定义，$f\left(0\right)=0$，且 $x<0$ 时 $f\left(x\right)=t\iff f\left(-x\right)=-t$，故方程在 $\left[-1,0\right)$ 上的解的个数为 $N\left(-t\right)$．
+
+$g$ 的零点个数为 $N\left(t\right)+N\left(-t\right)$，$t=0$ 时再加上 $x=0$．
+
+逐一计算零点个数：
+\begin{branches}
+\item[$t=0$ 时：]$1+1+1=3$；
+\item[$0<\left\lvert t\right\rvert<\dfrac12$ 时：]$1+1=2$；
+\item[$\dfrac12\leq\left\lvert t\right\rvert<1$ 时：]$1+2=3$；
+\item[$\left\lvert t\right\rvert=1$ 时：]$0+1=1$；
+\item[$\left\lvert t\right\rvert>1$ 时：]$0$．
+\end{branches}
+
+\result{所以 $t$ 的取值范围是 $\left(-1,-\dfrac12\right]\cup\left\{0\right\}\cup\left[\dfrac12,1\right)$．}
+
+\centerfigure{\FigOddAbs}{$\alpha=1$ 时 $f$ 的图像，直线 $y=\frac12$ 与它有 $3$ 个交点}
+\end{solution}
+
+\begin{remark}
+计数的临界值 $-1$、$-\dfrac12$、$1$、$0$ 都与 $\alpha$ 无关．
+
+奇函数在原点的函数值 $f\left(0\right)=0$ 与 $x\to0$ 时的极限 $1$ 不同，$x=0$ 只在 $t=0$ 时计入．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS1-E10；类别：原题；精确路径：素材/2024二模/07-2024普陀二模.pdf；题号：T12；范围：保留原题．
+\begin{example}[2024普陀二模·T12][40mm]
+已知 $a\in\R$，若关于 $x$ 的不等式 $a\left(x-2\right)\mathrm e^{-x}-x>0$ 的解集中有且仅有一个负整数，则 $a$ 的取值范围是\blank{$\left[\frac1{2\mathrm e^2},\frac1{3\mathrm e}\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：解集中“有且仅有一个负整数”}{代入 $x=-n$，分离参数得 $a<q_n$；若 $\left\{q_n\right\}$ 严格递减，负整数解从 $-1$ 起连续排列，条件化为“$-1$ 是解，$-2$ 不是解”（结论~\ref{c5:sep}（3））．}
+
+\map{\goal{要证 $\left\{q_n\right\}$ 严格递减}\from\paths{\ok{作商（解法一）}（$q_n>0$，比值可化简）\\\ok{构造函数 $\varphi\left(x\right)=\frac{x\mathrm e^x}{x-2}$（解法二）}\\\no{作差}{通分后含 $\mathrm e^n$ 与 $\mathrm e^{n+1}$，符号不易判断}}}
+\end{thinkmap}
+
+\begin{solution}
+设负整数 $x=-n$，$n$ 为正整数．
+
+代入得 $-a\left(n+2\right)\mathrm e^{n}+n>0$，两边同除以正数 $\left(n+2\right)\mathrm e^n$，得
+$$
+a<q_n,\qquad q_n=\frac{n}{\left(n+2\right)\mathrm e^n}>0 .
+$$
+
+\method{解法一（作商法）}对任意正整数 $n$，
+$$
+\frac{q_{n+1}}{q_n}=\frac{\left(n+1\right)\left(n+2\right)}{n\left(n+3\right)\mathrm e}=\frac1{\mathrm e}\left[1+\frac2{n\left(n+3\right)}\right]\leq\frac1{\mathrm e}\cdot\frac32<1,
+$$
+所以 $\left\{q_n\right\}$ 严格递减．
+
+\method{解法二（构造函数）}由 $\mathrm e^x>0$，原不等式等价于 $a\left(x-2\right)>x\mathrm e^x$．
+
+$x<2$ 时，记 $\varphi\left(x\right)=\dfrac{x\mathrm e^x}{x-2}$，不等式即 $a<\varphi\left(x\right)$，$q_n=\varphi\left(-n\right)$．
+
+$\varphi\left(x\right)$ 是点 $\left(2,0\right)$ 与曲线 $y=x\mathrm e^x$ 上点 $\left(x,x\mathrm e^x\right)$ 连线的斜率．
+
+求导得
+$$
+\varphi'\left(x\right)=\frac{\mathrm e^x\left(x^2-2x-2\right)}{\left(x-2\right)^2} .
+$$
+$x\leq-1$ 时 $x^2-2x-2\geq1>0$，$\varphi'\left(x\right)>0$，由导数的符号与函数单调性的关系，$\varphi$ 在 $\left(-\infty,-1\right]$ 上严格递增，故 $q_1>q_2>q_3>\cdots$．
+
+\centerfigure{\FigLineThroughTwo}{直线 $y=a\left(x-2\right)$ 过定点 $\left(2,0\right)$；$a\in\left[q_2,q_1\right)$ 时只有 $P_1$ 位于直线下方}
+
+由 $\left\{q_n\right\}$ 严格递减，若 $-n$ 是解，则对一切 $m<n$，$a<q_n<q_m$，即 $-1,-2,\dots,-n$ 都是解．
+
+因此解集中有且仅有一个负整数，当且仅当 $-1$ 是解且 $-2$ 不是解，即 $q_2\leq a<q_1$．
+
+又 $q_1=\dfrac1{3\mathrm e}$，$q_2=\dfrac1{2\mathrm e^2}$，且 $3\mathrm e<2\mathrm e^2$．
+
+\result{所以 $a$ 的取值范围为 $\left[\dfrac1{2\mathrm e^2},\dfrac1{3\mathrm e}\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一作商只涉及整数；解法二以连续函数代替数列，并给出几何意义：$q_n$ 是定点 $\left(2,0\right)$ 与点 $P_n\left(-n,-n\mathrm e^{-n}\right)$ 连线的斜率．
+
+$a=q_2$ 时 $x=-2$ 使原式等于 $0$，不满足严格不等式，故左端点可取；$a=q_1$ 时 $x=-1$ 也不满足，故右端点不可取．
+\end{remark}
+
+\section{乘积型不等式的恒成立}
+
+形如 $P\left(x\right)Q\left(x\right)\leq0$（或 $\geq0$）的恒成立问题，由第一课结论（恒成立与存在性的最值转化）不能化为一个最值，须分别研究两个因式的符号．
+
+\begin{conclusion}[乘积型不等式]\label{c5:quant}
+设 $P\left(x\right)$、$Q\left(x\right)$ 定义在 $D$ 上．
+\begin{points}
+\item 若存在 $x_0\in D$，使 $P\left(x_0\right)$ 与 $Q\left(x_0\right)$ 同号且均不为零，则 $P\left(x\right)Q\left(x\right)\leq0$ 不对一切 $x\in D$ 成立．
+\item 设 $D$ 为区间，$P$、$Q$ 在 $D$ 上连续，各自只有一个零点 $x_P$、$x_Q$，且在零点两侧都由负变正．则 $P\left(x\right)Q\left(x\right)\geq0$ 对一切 $x\in D$ 成立当且仅当 $x_P=x_Q$．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+（2）中若 $x_P<x_Q$，则 $x\in\left(x_P,x_Q\right)$ 时 $P\left(x\right)>0$，$Q\left(x\right)<0$，乘积为负；$x_P>x_Q$ 时同样得出负值．
+
+若 $x_P=x_Q$，则零点左侧两因式均为负，右侧均为正，乘积非负．
+\end{derivation}
+
+\begin{explanation}
+对任意 $k>0$，以 $kx$ 代换切线不等式 $\ln x\leq x-1$（第十八课）中的 $x$，得 $\ln\left(kx\right)\leq kx-1$，即 $\ln x\leq kx-1-\ln k$，由此求 $\ln x-kx$ 的最大值．
+
+两个因式的零点都可求时，以零点为特殊值代入，先得参数的必要条件，再证明充分性．
+\end{explanation}
+
+\begin{attention}
+由特殊值得到的只是必要条件，须对全部 $x\in D$ 验证充分性；零点重合只给出参数满足的方程，还须检验零点两侧两因式的符号一致．
+\end{attention}
+
+\importance{3}
+% 题源ID：L05-MMS1-E11；类别：原题；精确路径：素材/2024二模/05-2024虹口二模.pdf；题号：T12；范围：保留原题．
+\begin{example}[2024虹口二模·T12][44mm]
+已知关于 $x$ 的不等式 $\left(\ln x-kx\right)\left[x^2-\left(k+3\right)x+4\right]\leq0$ 对任意 $x\in\left(0,+\infty\right)$ 均成立，则实数 $k$ 的取值范围为\blank{$\left[\frac1{\mathrm e},1\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 乘积不大于零对一切 $x>0$ 成立；$k$ 同时出现在两个因式中，$Q$ 为二次式，$P=\ln x-kx$．
+\xtry 分离参数，化为 $k$ 与某个函数的比较．
+\xstuck 不等式关于 $k$ 是二次的，两个因式的符号又随 $x$ 变化，不能写成 $k\geq h\left(x\right)$ 的形式．
+\xturn 由结论~\ref{c5:quant}，分别研究两个因式的符号（解法一）；或取边界参数下两个因式的零点作特殊点，先得必要条件（解法二）：$k=1$ 时 $Q$ 的重根 $x=2$，$k=\frac1{\mathrm e}$ 时 $P$ 的零点 $x=\mathrm e$．
+\xpath \map{\goal{必要}\from\need{$x=2$：$\left(\ln2-2k\right)\left(2-2k\right)\leq0$\so$\frac{\ln2}2\leq k\leq1$\\$x=\mathrm e$：$Q\left(\mathrm e\right)>0$\so$P\left(\mathrm e\right)\leq0$\so$k\geq\frac1{\mathrm e}$}}
+\xcheck 充分性：$\frac1{\mathrm e}\leq k\leq1$ 时，由切线不等式 $\ln x\leq\frac x{\mathrm e}\leq kx$，$P\leq0$；由 $\Delta=\left(k-1\right)\left(k+7\right)\leq0$，$Q\geq0$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+记 $P\left(x\right)=\ln x-kx$，$Q\left(x\right)=x^2-\left(k+3\right)x+4$，$x>0$．
+
+\method{解法一（分类讨论）}若 $k>0$，由切线不等式 $\ln x\leq x-1$（第十八课），$\ln\left(kx\right)\leq kx-1$，即
+$$
+P\left(x\right)=\ln\left(kx\right)-\ln k-kx\leq-1-\ln k ,
+$$
+等号当且仅当 $x=\dfrac1k$．
+
+所以 $k>0$ 时，$P$ 的最大值为 $P\left(\dfrac1k\right)=-1-\ln k$．
+
+又 $k<1$ 时，对 $x>0$，$Q\left(x\right)=\left(x-2\right)^2+\left(1-k\right)x>0$．
+
+\begin{branches}
+\item[$\dfrac1{\mathrm e}\leq k\leq1$ 时：]$P\left(x\right)\leq-1-\ln k\leq0$；$Q$ 的判别式 $\Delta=\left(k+3\right)^2-16=\left(k-1\right)\left(k+7\right)\leq0$，二次项系数为正，故 $Q\left(x\right)\geq0$．
+
+所以 $P\left(x\right)Q\left(x\right)\leq0$ 对一切 $x>0$ 成立．
+\item[$k>1$ 时：]$P\left(x\right)\leq-1-\ln k<0$；取 $x_0=\dfrac{k+3}2$，$Q\left(x_0\right)=4-\dfrac{\left(k+3\right)^2}4<0$，于是 $P\left(x_0\right)Q\left(x_0\right)>0$，由\mbox{结论~\ref{c5:quant}（1）}，不合题意．
+\item[$0<k<\dfrac1{\mathrm e}$ 时：]取 $x_0=\dfrac1k$，$P\left(x_0\right)=-1-\ln k>0$，$Q\left(x_0\right)>0$，不合题意．
+\item[$k\leq0$ 时：]取 $x_0=\mathrm e$，$P\left(\mathrm e\right)=1-k\mathrm e\geq1$，$Q\left(\mathrm e\right)=\left(\mathrm e-2\right)^2+\left(1-k\right)\mathrm e>0$，不合题意．
+\end{branches}
+
+\result{综上，$k$ 的取值范围是 $\left[\dfrac1{\mathrm e},1\right]$．}
+
+\figurepair{\FigLnTangentK}{$k=\frac1{\mathrm e}$：直线 $y=kx$ 与 $y=\ln x$ 相切}{\FigQuadTouch}{$k=1$ 时 $Q\left(x\right)\geq0$，$k=1.5$ 时 $Q$ 有负值}
+
+\method{解法二（先必要后充分）}取 $x=2$，$P\left(2\right)=\ln2-2k$，$Q\left(2\right)=2-2k$，由 $\left(\ln2-2k\right)\left(2-2k\right)\leq0$，得 $\dfrac{\ln2}2\leq k\leq1$．
+
+取 $x=\mathrm e$，由 $k\leq1$，$Q\left(\mathrm e\right)=\mathrm e^2-\left(k+3\right)\mathrm e+4\geq\mathrm e^2-4\mathrm e+4=\left(\mathrm e-2\right)^2>0$，故须 $P\left(\mathrm e\right)=1-k\mathrm e\leq0$，得 $k\geq\dfrac1{\mathrm e}$．
+
+所以 $\dfrac1{\mathrm e}\leq k\leq1$ 是必要条件．
+
+充分性：设 $\dfrac1{\mathrm e}\leq k\leq1$．
+
+由切线不等式 $\ln x\leq x-1$（第十八课），$\ln\dfrac x{\mathrm e}\leq\dfrac x{\mathrm e}-1$，即 $\ln x\leq\dfrac x{\mathrm e}\leq kx$，$P\left(x\right)\leq0$；由 $\Delta=\left(k-1\right)\left(k+7\right)\leq0$，$Q\left(x\right)\geq0$．
+
+所以 $P\left(x\right)Q\left(x\right)\leq0$ 对一切 $x>0$ 成立．
+
+\result{因此 $k$ 的取值范围是 $\left[\dfrac1{\mathrm e},1\right]$．}
+\end{solution}
+
+\begin{remark}
+解法一的反例分别取在 $Q$ 的对称轴、$P$ 的最大值点与使 $\ln x>0$ 的点；解法二取边界参数下两个因式的零点 $x=2$（$k=1$ 时 $Q$ 的重根）与 $x=\mathrm e$（$k=\dfrac1{\mathrm e}$ 时 $P$ 的零点），先得必要条件，再证明充分性，适用于填空题．
+\end{remark}
+
+\importance{2}
+% 题源ID：L05-MMS1-E12；类别：原创；精确路径：—；题号：—；范围：自编；指数因式与可分解二次因式之积在 (0,+∞) 上恒非负，按参数分类，两因式的变号零点须重合，由 log₂a=a/2 及函数的凹凸性确定 a=2、4．
+\begin{example}[][44mm]
+已知 $a\in\R$．若关于 $x$ 的不等式 $\left(2^x-a\right)\left[2x^2+\left(2-a\right)x-a\right]\geq0$ 对任意 $x\in\left(0,+\infty\right)$ 均成立，则 $a$ 的取值集合为\blank{$\left(-\infty,0\right]\cup\left\{2,4\right\}$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$Q=\left(2x-a\right)\left(x+1\right)$ 可因式分解，$x>0$ 时与 $2x-a$ 同号；$P=2^x-a$ 严格递增}{比较两个因式在 $\left(0,+\infty\right)$ 上的变号点，$a$ 与 $0$、$1$ 的大小决定 $P$、$Q$ 是否变号；乘积是 $a$ 的二次式，不能分离参数．}
+
+\map{\casesplit{ $a$ 与 $0$、$1$ 的大小}{\when{$a\leq0$}{$P>0$，$Q>0$，成立}\\\when{$0<a\leq1$}{$P>0$，$Q$ 变号，不成立}\\\when{$a>1$}{都变号，零点须重合}\\\qquad $\log_2a=\frac a2$，$a=2$ 或 $4$}}
+\end{thinkmap}
+
+\begin{solution}
+记 $P\left(x\right)=2^x-a$，$Q\left(x\right)=2x^2+\left(2-a\right)x-a=\left(2x-a\right)\left(x+1\right)$，$x>0$．
+
+$x>0$ 时 $x+1>0$，故 $Q\left(x\right)$ 与 $2x-a$ 同号．
+
+按 $a$ 分类．
+\begin{branches}
+\item[$a\leq0$ 时：]由指数函数的值域，$P\left(x\right)=2^x-a>0$；又 $2x-a>0$，$Q\left(x\right)>0$．
+
+所以不等式对一切 $x>0$ 成立．
+\item[$0<a\leq1$ 时：]$x>0$ 时 $2^x>1\geq a$，$P\left(x\right)>0$．
+
+取 $x_0=\dfrac a4$，则 $2x_0-a=-\dfrac a2<0$，$Q\left(x_0\right)<0$，$P\left(x_0\right)Q\left(x_0\right)<0$，不合题意．
+\item[$a>1$ 时：]由指数函数的单调性，$P$ 在 $\left(0,+\infty\right)$ 上严格递增，在 $\left(0,\log_2a\right)$ 上为负，在 $\left(\log_2a,+\infty\right)$ 上为正，$\log_2a>0$．
+
+$Q$ 在 $\left(0,\dfrac a2\right)$ 上为负，在 $\left(\dfrac a2,+\infty\right)$ 上为正．
+
+由\mbox{结论~\ref{c5:quant}（2）}，不等式对一切 $x>0$ 成立当且仅当 $\log_2a=\dfrac a2$，即 $a=2^{\frac a2}$．
+\end{branches}
+
+下面解方程 $a=2^{\frac a2}$（$a>1$）．
+
+两边取自然对数，得 $h\left(a\right)=\ln a-\dfrac{\ln2}2a=0$．
+
+求导得 $h'\left(a\right)=\dfrac1a-\dfrac{\ln2}2$，$h'\left(a\right)>0\iff a<\dfrac2{\ln2}$．
+
+由导数的符号与函数单调性的关系，$h$ 在 $\left(1,\dfrac2{\ln2}\right]$ 上严格递增，在 $\left[\dfrac2{\ln2},+\infty\right)$ 上严格递减，故 $h$ 在 $\left(1,+\infty\right)$ 上至多有两个零点．
+
+又 $2^1=2$，$2^2=4$，$h\left(2\right)=h\left(4\right)=0$，所以方程的解只有 $a=2$ 与 $a=4$．
+
+\result{所以 $a$ 的取值集合为 $\left(-\infty,0\right]\cup\left\{2,4\right\}$．}
+\end{solution}
+
+\begin{remark}
+本题两个因式在 $\left(0,+\infty\right)$ 上都变号，乘积恒非负须零点重合；上一例中 $Q$ 不变号、$P$ 不取正值，两个因式的符号分别确定．
+
+$a=3$ 时 $P$ 的零点 $\log_23\approx1.58$ 与 $Q$ 的零点 $1.5$ 不重合，$x\in\left(1.5,\log_23\right)$ 时乘积为负．
+
+方程 $\log_2a=\dfrac a2$ 的两个解由函数 $h$ 先增后减确定个数，再由 $h\left(2\right)=h\left(4\right)=0$ 给出全部解．
+\end{remark}

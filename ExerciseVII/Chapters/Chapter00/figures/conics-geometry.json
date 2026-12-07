@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "source": "Chapters/Chapter00/figures/conics.tex",
+  "source_sha256": "01023a3a5ba0c236bf1c27b7756d8e1d9f9641f46b44578d6f32e013454ada06",
+  "command": "EVConicDefinitionFigures",
+  "labels_in_print_order": [
+    "fig:foundation:circle-chord-tangent",
+    "fig:foundation:ellipse-focal-distances",
+    "fig:foundation:hyperbola-focal-distances",
+    "fig:foundation:parabola-focus-directrix"
+  ],
+  "coordinate_unit": "cm, identical orthogonal x/y scales; no transform shape or font resizing",
+  "layout": {
+    "interface": "evdiagramrow{4} / EVDiagramCell / original FRRDiagramPanel",
+    "columns": 4,
+    "native_font": "frr/diagram inherited small",
+    "per_picture_bbox": {
+      "min": [
+        -1.9,
+        -1.7
+      ],
+      "max": [
+        1.9,
+        1.7
+      ]
+    },
+    "per_picture_bbox_cm": [
+      3.8,
+      3.4
+    ],
+    "book_textwidth_cm": 16.8,
+    "numeric_coordinates_or_equations_printed": false,
+    "font_or_picture_downscaling": false,
+    "minimum_four_picture_width_with_3mm_gaps_cm": 16.1,
+    "native_column_width_cm": 3.975
+  },
+  "ellipse": {
+    "label": "fig:foundation:ellipse-focal-distances",
+    "caption": "椭圆",
+    "center": [
+      0,
+      0
+    ],
+    "a": 1.6,
+    "b": 1.3,
+    "c": 0.9327379053088817,
+    "exact_c": "sqrt(87)/10",
+    "foci": [
+      [
+        -0.9327379053088817,
+        0
+      ],
+      [
+        0.9327379053088817,
+        0
+      ]
+    ],
+    "P": [
+      0.9177222981616737,
+      1.0648976575756894
+    ],
+    "P_exact": "(8/5*cos55deg,13/10*sin55deg)",
+    "full_closed_ellipse": true,
+    "construction": "(a cos t,b sin t), 0<=t<=2pi; TikZ ellipse radii1.6cm,1.3cm",
+    "parameter_degrees_at_P": 55,
+    "printed_point_labels": [
+      "F_1",
+      "F_2",
+      "P"
+    ],
+    "distance_segments": [
+      [
+        "F_1",
+        "P"
+      ],
+      [
+        "F_2",
+        "P"
+      ]
+    ],
+    "focal_distances_at_P": [
+      2.1349964837766082,
+      1.0650035162233924
+    ],
+    "focal_sum_at_P": 3.2000000000000006,
+    "expected_focal_sum": 3.2,
+    "exact_distance_identities": [
+      "PF1=a+c*cos55deg",
+      "PF2=a-c*cos55deg"
+    ],
+    "nondegenerate_condition": {
+      "a_greater_b_positive": true,
+      "c_positive": true,
+      "two_a_greater_two_c": true
+    },
+    "ellipse_equation_residual_at_P": -1.1102230246251565e-16,
+    "independent_501_point_focal_sum_max_residual": 4.440892098500626e-16
+  },
+  "hyperbola": {
+    "label": "fig:foundation:hyperbola-focal-distances",
+    "caption": "双曲线",
+    "a": 0.7,
+    "b": 0.8,
+    "c": 1.063014581273465,
+    "exact_c": "sqrt(113)/10",
+    "foci": [
+      [
+        -1.063014581273465,
+        0
+      ],
+      [
+        1.063014581273465,
+        0
+      ]
+    ],
+    "P": [
+      0.875,
+      0.6
+    ],
+    "P_exact": [
+      "7/8",
+      "3/5"
+    ],
+    "both_branches_rendered": true,
+    "branches": [
+      {
+        "sign": -1,
+        "exact_parameterization": "(-a cosh t,b sinh t)"
+      },
+      {
+        "sign": 1,
+        "exact_parameterization": "(a cosh t,b sinh t)"
+      }
+    ],
+    "visible_parameter_interval": [
+      -1.35,
+      1.35
+    ],
+    "curve_samples_per_branch": 121,
+    "endpoints_by_branch": {
+      "-1": [
+        [
+          -1.4408330269700032,
+          -1.4392741080204334
+        ],
+        [
+          -1.4408330269700032,
+          1.4392741080204334
+        ]
+      ],
+      "1": [
+        [
+          1.4408330269700032,
+          -1.4392741080204334
+        ],
+        [
+          1.4408330269700032,
+          1.4392741080204334
+        ]
+      ]
+    },
+    "continuation_arrowheads": {
+      "left_branch": 2,
+      "right_branch": 2,
+      "finite_domain_endpoints_claimed": false
+    },
+    "P_parameter": "ln2",
+    "P_parameter_identities": [
+      "cosh(ln2)=5/4",
+      "sinh(ln2)=3/4"
+    ],
+    "P_right_branch": true,
+    "printed_point_labels": [
+      "F_1",
+      "F_2",
+      "P"
+    ],
+    "distance_segments": [
+      [
+        "F_1",
+        "P"
+      ],
+      [
+        "F_2",
+        "P"
+      ]
+    ],
+    "focal_distances_at_P": [
+      2.0287682265918314,
+      0.6287682265918312
+    ],
+    "absolute_focal_distance_difference_at_P": 1.4000000000000004,
+    "expected_difference": 1.4,
+    "exact_distance_identities": [
+      "PF1=sqrt(113)/8+7/10",
+      "PF2=sqrt(113)/8-7/10",
+      "abs(PF1-PF2)=7/5"
+    ],
+    "nondegenerate_condition": {
+      "constant_two_a": 1.4,
+      "focal_separation_two_c": 2.12602916254693,
+      "zero_less_two_a_less_two_c": true
+    },
+    "equation_residual_at_P": 2.220446049250313e-16,
+    "independent_1002_point_abs_distance_difference_max_residual": 4.440892098500626e-16
+  },
+  "parabola": {
+    "label": "fig:foundation:parabola-focus-directrix",
+    "caption": "抛物线",
+    "vertex": [
+      -1.2,
+      0
+    ],
+    "focus": [
+      -1,
+      0
+    ],
+    "directrix": {
+      "normal": [
+        1,
+        0
+      ],
+      "constant": -1.4,
+      "line_endpoints": [
+        [
+          -1.4,
+          -1.52
+        ],
+        [
+          -1.4,
+          1.52
+        ]
+      ],
+      "label_position": [
+        -1.4,
+        1.35
+      ]
+    },
+    "vertex_focus_distance": 0.2,
+    "curve_parameterization": "(-1.2+t^2/.8,t)",
+    "visible_parameter_interval": [
+      -1.5,
+      1.5
+    ],
+    "curve_samples": 121,
+    "curve_endpoints": [
+      [
+        1.6125,
+        -1.5
+      ],
+      [
+        1.6125,
+        1.5
+      ]
+    ],
+    "continuation_arrowheads": 2,
+    "finite_domain_endpoints_claimed": false,
+    "P": [
+      -0.4,
+      0.8
+    ],
+    "H": [
+      -1.4,
+      0.8
+    ],
+    "printed_point_line_labels": [
+      "F",
+      "P",
+      "H",
+      "l"
+    ],
+    "distance_segments": [
+      [
+        "F",
+        "P"
+      ],
+      [
+        "H",
+        "P"
+      ]
+    ],
+    "PF": 1.0,
+    "PH": 0.9999999999999999,
+    "P_to_directrix_distance": 0.9999999999999999,
+    "focus_directrix_distance": 0.4,
+    "focus_not_on_directrix": true,
+    "H_on_directrix": true,
+    "H_is_perpendicular_foot": true,
+    "exact_PF_squared": "(3/5)^2+(4/5)^2=1",
+    "exact_PH_squared": "1^2=1",
+    "right_angle_marker": [
+      [
+        -1.28,
+        0.8
+      ],
+      [
+        -1.28,
+        0.68
+      ],
+      [
+        -1.4,
+        0.68
+      ]
+    ],
+    "equal_length_ticks": {
+      "PF_endpoints": [
+        [
+          -0.748,
+          0.436
+        ],
+        [
+          -0.652,
+          0.364
+        ]
+      ],
+      "PH_endpoints": [
+        [
+          -0.9,
+          0.74
+        ],
+        [
+          -0.9,
+          0.86
+        ]
+      ],
+      "length_each": 0.12,
+      "PF_tick_at_midpoint": true,
+      "PH_tick_at_midpoint": true,
+      "both_ticks_perpendicular_to_respective_segment": true,
+      "exact_squared_tick_length": "9/625"
+    },
+    "independent_501_point_focus_directrix_equidistance_max_residual": 4.440892098500626e-16
+  },
+  "independent_mathematical_review": {
+    "reviewer": "/root/planar_figures/conic_coordinate_check",
+    "status": "PASS for all4 source panels: circle chord/circle membership, unique tangent point and right-angle marker independently confirmed; three previous conic constructions unchanged.",
+    "claims": [
+      "Circle chord endpoints lie on circle; tangent has exactly one circle pointT and is perpendicular toOT",
+      "Ellipse focal-distance sum=2a",
+      "Hyperbola absolute difference=2a and0<2a<2c",
+      "Parabola PF=PH=distance(P,l); F not onl; H foot"
+    ]
+  },
+  "isolated_probe": {
+    "pdf": "/tmp/exercisevii-conic-probe/probe.pdf",
+    "pdf_sha256": "98bbc5d4b4ab45f57aaec85f5cc47ff89b1a98ecb2f4617b9d10a51ccba2e4ca",
+    "pages": 1,
+    "png": "/tmp/exercisevii-conic-probe/page-1.png",
+    "png_sha256": "98f8f66abe65a8bfa410a6027fbb8414078c280633d3851742058b28480c59ec",
+    "dpi": 180,
+    "adapter_sha256_at_probe": "9b3b6f772d301136dbde87f458df28831265fa37be0791baca0460d17e99a66c",
+    "diagnostics": [],
+    "visual_review": "All4 diagrams inspected in freshly recompiled same-PDF180dpi rendering on actual16.8cm textwidth. Native fonts unchanged;3.8cm picture canvases fit the3.975cm native columns. Circle/tangent labels, both hyperbola branches and all conic focus/point/directrix labels legible. Parabola right angle and equal ticks clear. No clipping, intercolumn overlap, squeezed labels or logOverfull. Integrated book pagination/reference acceptance remains root responsibility.",
+    "adapter_sha256_identical_before_and_after_build": true
+  },
+  "all_assertions_passed": true,
+  "circle": {
+    "label": "fig:foundation:circle-chord-tangent",
+    "caption": "圆的弦与切线",
+    "O": [
+      0,
+      0
+    ],
+    "radius": 1.2,
+    "chord": {
+      "A": [
+        -1.1124297730643493,
+        0.45
+      ],
+      "B": [
+        1.1124297730643493,
+        0.45
+      ],
+      "exact_endpoint_x": "+-3sqrt(55)/20",
+      "height": 0.45,
+      "length": 2.2248595461286986,
+      "distinct_endpoints": true,
+      "A_circle_equation_residual": 0.0,
+      "B_circle_equation_residual": 0.0
+    },
+    "tangent": {
+      "normal": [
+        1,
+        0
+      ],
+      "constant": 1.2,
+      "T": [
+        1.2,
+        0
+      ],
+      "line_endpoints": [
+        [
+          1.2,
+          -1.28
+        ],
+        [
+          1.2,
+          1.28
+        ]
+      ],
+      "label_position": [
+        1.2,
+        1.08
+      ],
+      "unique_circle_intersection": "x=6/5 in x^2+y^2=36/25 gives y^2=0, hence T=(6/5,0)",
+      "direction": [
+        0,
+        1
+      ],
+      "radius_direction": [
+        1.2,
+        0
+      ],
+      "radius_dot_tangent": 0
+    },
+    "radius_segment": [
+      [
+        0,
+        0
+      ],
+      [
+        1.2,
+        0
+      ]
+    ],
+    "radius_label_position": [
+      0.504,
+      0
+    ],
+    "right_angle_marker": [
+      [
+        1.05,
+        0
+      ],
+      [
+        1.05,
+        0.15
+      ],
+      [
+        1.2,
+        0.15
+      ]
+    ],
+    "right_angle_marker_touches_radius_and_tangent": true,
+    "printed_labels": [
+      "O",
+      "A",
+      "B",
+      "T",
+      "r",
+      "l"
+    ],
+    "coordinate_unit": "cm, native1:1; no scale=.98 inherited from old compound row",
+    "copied_geometry_from": "former planar.tex circle panel; 1.2 radius and exact chord/tangent data retained, new native3.8x3.4cm canvas"
+  }
+}

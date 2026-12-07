@@ -1,0 +1,47 @@
+% !FRR editorial-standard: 2026-07
+% 示范题配图（2026-12-06，用户：例题都需要精确作图）．坐标由 Python 精确计算（四位小数），函数图象为逐点折线．每幅图一个宏，由 \EVSideFigure 放在示范题干与分析的右侧．
+
+\NewDocumentCommand{\EVFigIExStrings}{}{%
+\centerfigure[fig:ev01:ex-strings]{%
+  \begin{tikzpicture}[scale=.72]
+    \path[use as bounding box] (-2.0,-0.35) rectangle (2.75,3.35);
+    \draw[draw=mmsMuted,line width=.6pt] (0,0.2)--(-1.3,0.8);
+    \draw[draw=mmsMuted,line width=.6pt] (0,0.2)--(0,0.8);
+    \draw[draw=mmsMuted,line width=.6pt] (0,0.2)--(1.3,0.8);
+    \draw[draw=mmsMuted,line width=.6pt] (-1.3,1.2)--(-1.3,1.8);
+    \draw[draw=mmsMuted,line width=.6pt] (-1.3,1.2)--(0,1.8);
+    \draw[draw=mmsMuted,line width=.6pt] (0,1.2)--(-1.3,1.8);
+    \draw[draw=mmsMuted,line width=.6pt] (0,1.2)--(1.3,1.8);
+    \draw[draw=mmsMuted,line width=.6pt] (1.3,1.2)--(0,1.8);
+    \draw[draw=mmsMuted,line width=.6pt] (1.3,1.2)--(1.3,1.8);
+    \draw[draw=mmsMuted,line width=.6pt] (-1.3,2.2)--(0,2.8);
+    \draw[draw=mmsMuted,line width=.6pt] (0,2.2)--(0,2.8);
+    \draw[draw=mmsMuted,line width=.6pt] (1.3,2.2)--(0,2.8);
+    \node[draw=mmsMain,fill=white,rounded corners=1pt,inner sep=1.6pt,font=\scriptsize] at (0,0) {$000$};
+    \node[draw=mmsMain,fill=white,rounded corners=1pt,inner sep=1.6pt,font=\scriptsize] at (-1.3,1) {$100$};
+    \node[draw=mmsMain,fill=white,rounded corners=1pt,inner sep=1.6pt,font=\scriptsize] at (0,1) {$010$};
+    \node[draw=mmsMain,fill=white,rounded corners=1pt,inner sep=1.6pt,font=\scriptsize] at (1.3,1) {$001$};
+    \node[draw=mmsMain,fill=mmsAccent!12,rounded corners=1pt,inner sep=1.6pt,font=\scriptsize] at (-1.3,2) {$110$};
+    \node[draw=mmsMain,fill=mmsAccent!12,rounded corners=1pt,inner sep=1.6pt,font=\scriptsize] at (0,2) {$101$};
+    \node[draw=mmsMain,fill=mmsAccent!12,rounded corners=1pt,inner sep=1.6pt,font=\scriptsize] at (1.3,2) {$011$};
+    \node[draw=mmsMain,fill=white,rounded corners=1pt,inner sep=1.6pt,font=\scriptsize] at (0,3) {$111$};
+    \node[anchor=west,font=\scriptsize] at (1.95,0) {$\mathrm C_3^0=1$};
+    \node[anchor=west,font=\scriptsize] at (1.95,1) {$\mathrm C_3^1=3$};
+    \node[anchor=west,font=\scriptsize] at (1.95,2) {$\mathrm C_3^2=3$};
+    \node[anchor=west,font=\scriptsize] at (1.95,3) {$\mathrm C_3^3=1$};
+  \end{tikzpicture}%
+}{子集与 $0$-$1$ 串一一对应（$n=3$）}%
+}
+
+\NewDocumentCommand{\EVFigIExResidues}{}{%
+\centerfigure[fig:ev01:ex-residues]{%
+  \begin{tikzpicture}
+    \path[use as bounding box] (0,-0.55) rectangle (4.8,2.55);
+    \node[mms/box,font=\footnotesize,minimum width=15mm] (r0) at (2.4,2.1) {余 $0$：$3,6,9$};
+    \node[mms/box,font=\footnotesize,minimum width=15mm] (r1) at (1.2,0.25) {余 $1$：$1,4,7,10$};
+    \node[mms/box2,font=\footnotesize,minimum width=15mm] (r2) at (3.95,0.25) {余 $2$：$2,5,8$};
+    \draw[draw=mmsAccent,line width=.8pt,{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}] (r1)--(r2) node[midway,below=6mm,font=\scriptsize] {不能同取};
+    \node[font=\scriptsize,align=center] at (2.4,1.2) {余 $0$ 的数\\至多取一个};
+  \end{tikzpicture}%
+}{按除以 $3$ 的余数分为三类}%
+}

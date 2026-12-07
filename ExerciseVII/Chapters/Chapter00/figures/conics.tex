@@ -1,0 +1,105 @@
+% !FRR editorial-standard: 2026-07
+% 四类曲线使用等比例平面坐标；解析数据与验证见 conics-geometry.json．
+% 双曲线两支及抛物线的箭头表示曲线继续延伸，不表示有限端点．
+
+\NewDocumentCommand{\EVConicDefinitionFigures}{}{%
+  \begin{figurerow}{4}
+    %
+      \rowfigure[fig:foundation:circle-chord-tangent]{%
+        \begin{tikzpicture}
+          \path[use as bounding box] (-1.85,-1.7) rectangle (1.85,1.7);
+          \pgfmathsetmacro{\EVConicCircleChordX}{sqrt(1.2*1.2-.45*.45)}
+          \coordinate (O) at (0,0);
+          \coordinate (A) at (-\EVConicCircleChordX,.45);
+          \coordinate (B) at (\EVConicCircleChordX,.45);
+          \coordinate (T) at (1.2,0);
+          \draw[draw=mmsMain,line width=.85pt] (O) circle[radius=1.2cm];
+          \draw[draw=mmsMain,line width=.8pt] (A)--(B);
+          \draw[draw=mmsAccent,line width=.8pt] (1.2,-1.28)--(1.2,1.28);
+          \draw[mms/tick] (O)--(T) node[pos=.42,above] {$r$};
+          \draw[mms/tick] (1.05,0)--(1.05,.15)--(1.2,.15);
+          \fill[fill=mmsMain] (O) circle[radius=1.1pt];
+          \fill[fill=mmsMain] (A) circle[radius=1.1pt];
+          \fill[fill=mmsMain] (B) circle[radius=1.1pt];
+          \fill[fill=mmsMain] (T) circle[radius=1.1pt];
+          \node[below left] at (O) {$O$};
+          \node[above left] at (A) {$A$};
+          \node[below left] at (B) {$B$};
+          \node[below right] at (T) {$T$};
+          \node[right] at (1.2,1.08) {$l$};
+        \end{tikzpicture}%
+      }{圆的弦与切线}%%
+    %
+      \rowfigure[fig:foundation:ellipse-focal-distances]{%
+        \begin{tikzpicture}
+          \path[use as bounding box] (-1.85,-1.7) rectangle (1.85,1.7);
+          \pgfmathsetmacro{\EVConicEllipseFocus}{sqrt(1.6*1.6-1.3*1.3)}
+          \coordinate (F1) at (-\EVConicEllipseFocus,0);
+          \coordinate (F2) at (\EVConicEllipseFocus,0);
+          \coordinate (P) at ({1.6*cos(55)},{1.3*sin(55)});
+          \draw[draw=mmsMain,line width=.85pt]
+            (0,0) ellipse[x radius=1.6cm,y radius=1.3cm];
+          \draw[draw=mmsMain,line width=.8pt] (F1)--(P);
+          \draw[draw=mmsAccent,line width=.8pt] (F2)--(P);
+          \fill[fill=mmsMain] (F1) circle[radius=1.1pt];
+          \fill[fill=mmsMain] (F2) circle[radius=1.1pt];
+          \fill[fill=mmsMain] (P) circle[radius=1.1pt];
+          \node[below] at (F1) {$F_1$};
+          \node[below] at (F2) {$F_2$};
+          \node[above] at (P) {$P$};
+        \end{tikzpicture}%
+      }{椭圆}%%
+    %
+      \rowfigure[fig:foundation:hyperbola-focal-distances]{%
+        \begin{tikzpicture}
+          \path[use as bounding box] (-1.85,-1.7) rectangle (1.85,1.7);
+          \pgfmathsetmacro{\EVConicHyperbolaFocus}{sqrt(.7*.7+.8*.8)}
+          \coordinate (F1) at (-\EVConicHyperbolaFocus,0);
+          \coordinate (F2) at (\EVConicHyperbolaFocus,0);
+          \coordinate (P) at (.875,.6);
+          \draw[draw=mmsMain,line width=.85pt,
+            {Stealth[length=1.7mm,width=1.1mm]}-{Stealth[length=1.7mm,width=1.1mm]}]
+            plot[domain=-1.35:1.35,samples=121,smooth,variable=\t]
+              ({-.35*(exp(\t)+exp(-\t))},{.4*(exp(\t)-exp(-\t))});
+          \draw[draw=mmsMain,line width=.85pt,
+            {Stealth[length=1.7mm,width=1.1mm]}-{Stealth[length=1.7mm,width=1.1mm]}]
+            plot[domain=-1.35:1.35,samples=121,smooth,variable=\t]
+              ({.35*(exp(\t)+exp(-\t))},{.4*(exp(\t)-exp(-\t))});
+          \draw[draw=mmsMain,line width=.8pt] (F1)--(P);
+          \draw[draw=mmsAccent,line width=.8pt] (F2)--(P);
+          \fill[fill=mmsMain] (F1) circle[radius=1.1pt];
+          \fill[fill=mmsMain] (F2) circle[radius=1.1pt];
+          \fill[fill=mmsMain] (P) circle[radius=1.1pt];
+          \node[below] at (F1) {$F_1$};
+          \node[below] at (F2) {$F_2$};
+          \node[above left] at (P) {$P$};
+        \end{tikzpicture}%
+      }{双曲线}%%
+    %
+      \rowfigure[fig:foundation:parabola-focus-directrix]{%
+        \begin{tikzpicture}
+          \path[use as bounding box] (-1.85,-1.7) rectangle (1.85,1.7);
+          \coordinate (F) at (-1,0);
+          \coordinate (P) at (-.4,.8);
+          \coordinate (H) at (-1.4,.8);
+          \draw[draw=mmsMuted,line width=.65pt] (-1.4,-1.52)--(-1.4,1.52);
+          \draw[draw=mmsMain,line width=.85pt,
+            {Stealth[length=1.7mm,width=1.1mm]}-{Stealth[length=1.7mm,width=1.1mm]}]
+            plot[domain=-1.5:1.5,samples=121,smooth,variable=\t]
+              ({-1.2+\t*\t/.8},\t);
+          \draw[draw=mmsMain,line width=.8pt] (F)--(P);
+          \draw[draw=mmsAccent,line width=.8pt] (H)--(P);
+          \draw[mms/tick] (-1.28,.8)--(-1.28,.68)--(-1.4,.68);
+          \draw[mms/tick] (-.748,.436)--(-.652,.364);
+          \draw[mms/tick] (-.9,.74)--(-.9,.86);
+          \fill[fill=mmsMain] (F) circle[radius=1.1pt];
+          \fill[fill=mmsMain] (P) circle[radius=1.1pt];
+          \fill[fill=mmsAccent] (H) circle[radius=1.1pt];
+          \node[below right] at (F) {$F$};
+          \node[above left] at (P) {$P$};
+          \node[left] at (H) {$H$};
+          \node[left] at (-1.4,1.35) {$l$};
+        \end{tikzpicture}%
+      }{抛物线}%%
+  \end{figurerow}
+}

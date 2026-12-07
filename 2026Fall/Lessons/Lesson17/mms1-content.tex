@@ -1,0 +1,954 @@
+% 第十七课 导数的运算与运用（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题；
+% 例题前的 \importance{3|2|1} 只在教师版显示为星号（3 必讲，2 重点，1 选讲）。
+% 导数的定义、凹凸性、切线不等式、构造函数与极值点偏移留给第十八课。
+
+\maketitle
+
+\section{导数的运算}
+
+函数 $y=f\left(x\right)$ 在 $x_0$ 处的导数 $f'\left(x_0\right)$ 等于曲线 $y=f\left(x\right)$ 在点 $\left(x_0,f\left(x_0\right)\right)$ 处的切线的斜率．$x$ 取遍可导点时，$f'\left(x\right)$ 是 $x$ 的函数，称为 $f\left(x\right)$ 的\term{导函数}．
+
+\begin{conclusion}[基本初等函数的导数与运算法则]\label{c17:rule}
+\begin{points}
+\item $C'=0$（$C$ 为常数），$\left(x^\alpha\right)'=\alpha x^{\alpha-1}$，$\left(\sin x\right)'=\cos x$，$\left(\cos x\right)'=-\sin x$，$\left(a^x\right)'=a^x\ln a$，$\left(\log_ax\right)'=\dfrac1{x\ln a}$（$a>0$，$a\neq1$），$\left(\mathrm e^x\right)'=\mathrm e^x$，$\left(\ln x\right)'=\dfrac1x$．
+\item $\left[f\left(x\right)\pm g\left(x\right)\right]'=f'\left(x\right)\pm g'\left(x\right)$，$\left[f\left(x\right)g\left(x\right)\right]'=f'\left(x\right)g\left(x\right)+f\left(x\right)g'\left(x\right)$，$\left[\dfrac{f\left(x\right)}{g\left(x\right)}\right]'=\dfrac{f'\left(x\right)g\left(x\right)-f\left(x\right)g'\left(x\right)}{g^2\left(x\right)}$（$g\left(x\right)\neq0$）．
+\item \term{复合函数的求导法则}：$y=f\left(g\left(x\right)\right)$ 由 $y=f\left(u\right)$ 与 $u=g\left(x\right)$ 复合而成，则 $y'_x=y'_u\cdot u'_x$，即 $\left[f\left(g\left(x\right)\right)\right]'=f'\left(g\left(x\right)\right)\,g'\left(x\right)$；特别地，$\left[f\left(ax+b\right)\right]'=af'\left(ax+b\right)$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[导函数的奇偶性与周期性]\label{c17:par}
+设 $f\left(x\right)$ 在 $\R$ 上可导．若 $f\left(x\right)$ 是奇函数，则 $f'\left(x\right)$ 是偶函数；若 $f\left(x\right)$ 是偶函数，则 $f'\left(x\right)$ 是奇函数；若 $T$ 是 $f\left(x\right)$ 的周期，则 $T$ 也是 $f'\left(x\right)$ 的周期．
+\end{conclusion}
+
+\begin{derivation}
+$f\left(x\right)$ 为奇函数时，$f\left(-x\right)=-f\left(x\right)$ 对一切 $x$ 成立．
+
+两边对 $x$ 求导，由复合函数的求导法则，$-f'\left(-x\right)=-f'\left(x\right)$，即 $f'\left(-x\right)=f'\left(x\right)$．
+
+偶函数的情形相同．
+
+由 $f\left(x+T\right)=f\left(x\right)$ 两边求导，得 $f'\left(x+T\right)=f'\left(x\right)$．
+\end{derivation}
+
+\begin{attention}
+导函数相同的两个函数相差一个常数，由 $f'\left(x\right)$ 的奇偶性、周期性不能反推 $f\left(x\right)$ 的奇偶性、周期性（$f\left(x\right)=x^3+1$，$f\left(x\right)=x+\sin x$）；能推出的只是：$f'\left(x\right)$ 为偶函数时 $f\left(x\right)-f\left(0\right)$ 为奇函数，$T$ 是 $f'\left(x\right)$ 的周期时 $f\left(x+T\right)-f\left(x\right)$ 为常数．
+\end{attention}
+
+\importance{3}
+% 题源ID：L17-MMS1-E01；类别：原题；精确路径：素材/2023一模/147-2023闵行一模.pdf；题号：T15；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2023闵行一模·T15][36mm]
+已知函数 $y=f\left(x\right)$ 与它的导函数 $y=f'\left(x\right)$ 的定义域均为 $\R$，现有下述两个命题：
+\begin{statements}
+\item “$y=f\left(x\right)$ 为奇函数”是“$y=f'\left(x\right)$ 为偶函数”的充分非必要条件；
+\item “$y=f\left(x\right)$ 为严格增函数”是“$y=f'\left(x\right)$ 为严格增函数”的必要非充分条件．
+\end{statements}
+则说法正确的选项是\choice{$\mathrm B$}
+\begin{choices}(2)
+\task 命题①和②均为真命题
+\task 命题①为真命题，命题②为假命题
+\task 命题①为假命题，命题②为真命题
+\task 命题①和②均为假命题
+\end{choices}
+\end{example}
+
+\begin{solution}
+\begin{statements}
+\item 充分性：由结论~\ref{c17:par}，$f\left(x\right)$ 为奇函数时，$f'\left(x\right)$ 为偶函数．
+
+非必要性：取 $f\left(x\right)=x^3+1$，$f'\left(x\right)=3x^2$ 为偶函数；而 $f\left(0\right)=1\neq0$，$f\left(x\right)$ 不是奇函数．
+
+所以①为真命题．
+\item 取 $f\left(x\right)=x^2$，则 $f'\left(x\right)=2x$ 在 $\R$ 上严格增，而 $f\left(x\right)$ 在 $\left(-\infty,0\right]$ 上严格减，不是严格增函数．
+
+所以“$f'\left(x\right)$ 严格增”推不出“$f\left(x\right)$ 严格增”，“$f\left(x\right)$ 为严格增函数”不是“$f'\left(x\right)$ 为严格增函数”的必要条件．
+
+所以②为假命题．
+
+另取 $f\left(x\right)=x^3$，$f\left(x\right)$ 在 $\R$ 上严格增，而 $f'\left(x\right)=3x^2$ 在 $\left(-\infty,0\right]$ 上严格减，故二者互不推出．
+\end{statements}
+
+\result{故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+由 $f'\left(x\right)$ 的性质反推 $f\left(x\right)$ 时，$f\left(x\right)$ 只确定到相差一个常数，反例常取“加常数”的函数；单调性与导函数的单调性的反例取 $x^2$、$x^3$ 两类幂函数．
+\end{remark}
+
+\section{切线}
+
+\begin{conclusion}[切线方程与公切线]\label{c17:tan}
+\begin{points}
+\item 曲线 $y=f\left(x\right)$ 在点 $P\left(x_0,f\left(x_0\right)\right)$ 处的\term{切线方程}为 $y-f\left(x_0\right)=f'\left(x_0\right)\left(x-x_0\right)$．
+\item 过点 $Q\left(m,n\right)$ 作曲线 $y=f\left(x\right)$ 的切线（$Q$ 不必在曲线上）：设\term{切点}为 $\left(t,f\left(t\right)\right)$，则 $t$ 满足
+$$
+n-f\left(t\right)=f'\left(t\right)\left(m-t\right) ,
+$$
+每个解 $t$ 对应一条切线．
+\item 直线与曲线 $y=f\left(x\right)$ 相切于点 $\left(s,f\left(s\right)\right)$，且与曲线 $y=g\left(x\right)$ 相切于点 $\left(t,g\left(t\right)\right)$，当且仅当
+$$
+f'\left(s\right)=g'\left(t\right),\qquad f\left(s\right)-sf'\left(s\right)=g\left(t\right)-tg'\left(t\right) .
+$$
+两式依次表示斜率相等与纵截距相等．取 $g=f$，$s\neq t$，即同一曲线在两个不同点处的切线重合．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+曲线在点 $\left(t,f\left(t\right)\right)$ 处的切线为 $y=f'\left(t\right)x+f\left(t\right)-tf'\left(t\right)$．
+
+它过点 $Q$ 当且仅当 $n=f'\left(t\right)m+f\left(t\right)-tf'\left(t\right)$，得（2）；两条直线重合当且仅当斜率与纵截距分别相等，得（3）．
+\end{derivation}
+
+\begin{explanation}
+切线条数问题：设切点，列出切点方程，分离参数，化为直线与函数图像的公共点个数．
+
+切线条数等于切点个数，前提是不同切点对应不同切线：$f'\left(x\right)$ 严格单调时不同切点处的斜率不同；三次函数与直线的方程之差是三次多项式，不能有两个二重根，故三次函数图像在不同点处的切线不重合．
+\end{explanation}
+
+\begin{attention}
+“在点 $P$ 处的切线”以 $P$ 为切点；“过点 $P$ 的切线”切点未知，$P$ 在曲线上时仍须设切点，切线可能不止一条：过 $\left(1,1\right)$ 作 $y=x^3$ 的切线有两条，切点为 $t=1$ 与 $t=-\dfrac12$．
+\end{attention}
+
+\importance{3}
+% 题源ID：L17-MMS1-E02；类别：原创；精确路径：—；题号：—；范围：自编；两条曲线的公切线条数与参数，设两个切点或设一个切点后用判别式，化为方程 a=φ(t) 的解的个数．
+\begin{example}[][40mm]
+若曲线 $y=\mathrm e^x$ 与曲线 $y=ax^2$（$a>0$）恰有两条公切线，则实数 $a$ 的取值范围是\blank{$\left(\dfrac{\mathrm e^2}4,+\infty\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 所求为两条曲线公切线的条数，须化为某个方程的解的个数；$y=\mathrm e^x$ 的切线须借助切点表示．
+\xtry 设公切线 $y=kx+m$，分别写出它与两条曲线相切的条件．
+\xstuck 与抛物线相切可用判别式，与 $y=\mathrm e^x$ 相切仍须设切点，两个条件难以联立．
+\xturn 以 $y=\mathrm e^x$ 上的切点横坐标 $t$ 为参数：设两个切点比较斜率与截距（解法一），或写出切线后与抛物线联立，令判别式为零（解法二），都得 $4a\left(t-1\right)=\mathrm e^t$．
+\xpath \map{$a=\varphi\left(t\right)=\frac{\mathrm e^t}{4\left(t-1\right)}$，$t>1$\so\need{斜率 $\mathrm e^t$ 互异：解数等于切线数\\$\varphi$ 先减后增，最小值 $\varphi\left(2\right)=\frac{\mathrm e^2}4$}}
+\xcheck $t\to1$ 与 $t\to+\infty$ 时 $\varphi\left(t\right)\to+\infty$，故 $a>\dfrac{\mathrm e^2}4$ 时恰有两解；$a=\dfrac{\mathrm e^2}4$ 时只有一条公切线．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（设两个切点）}设公切线与 $y=\mathrm e^x$ 相切于 $\left(t,\mathrm e^t\right)$，与 $y=ax^2$ 相切于 $\left(s,as^2\right)$．
+
+由\mbox{结论~\ref{c17:tan}（3）}，
+$$
+\mathrm e^t=2as,\qquad \mathrm e^t-t\mathrm e^t=as^2-2as^2 .
+$$
+由第一式得 $s=\dfrac{\mathrm e^t}{2a}$，代入第二式得 $\left(1-t\right)\mathrm e^t=-\dfrac{\mathrm e^{2t}}{4a}$，即 $4a\left(t-1\right)=\mathrm e^t$．
+
+\method{解法二（判别式法）}设一个切点．
+
+曲线 $y=\mathrm e^x$ 在 $\left(t,\mathrm e^t\right)$ 处的切线为 $y=\mathrm e^tx+\left(1-t\right)\mathrm e^t$．
+
+它与抛物线 $y=ax^2$ 相切，当且仅当方程 $ax^2-\mathrm e^tx-\left(1-t\right)\mathrm e^t=0$ 的判别式
+$$
+\Delta=\mathrm e^{2t}+4a\left(1-t\right)\mathrm e^t=0 ,
+$$
+即 $4a\left(t-1\right)=\mathrm e^t$，与解法一相同．
+
+由 $a>0$，$\mathrm e^t>0$ 得 $t>1$，方程化为 $a=\varphi\left(t\right)$，其中 $\varphi\left(t\right)=\dfrac{\mathrm e^t}{4\left(t-1\right)}$（$t>1$）．
+
+不同的 $t$ 对应的切线斜率 $\mathrm e^t$ 不同，所以公切线的条数等于方程 $a=\varphi\left(t\right)$ 在 $\left(1,+\infty\right)$ 上的解的个数．
+
+$\varphi'\left(t\right)=\dfrac{\mathrm e^t\left(t-2\right)}{4\left(t-1\right)^2}$．
+
+$\varphi\left(t\right)$ 在 $\left(1,2\right]$ 上严格减，在 $\left[2,+\infty\right)$ 上严格增，最小值为 $\varphi\left(2\right)=\dfrac{\mathrm e^2}4$．
+
+$1<t<2$ 时，$\varphi\left(t\right)>\dfrac{\mathrm e}{4\left(t-1\right)}$，$t\to1$ 时 $\varphi\left(t\right)\to+\infty$．
+
+$t>2$ 时，由 $\mathrm e^x\geq x+1$ 得 $\mathrm e^t=\left(\mathrm e^{\frac t2}\right)^2>\dfrac{t^2}4$，故 $\varphi\left(t\right)>\dfrac{t^2}{16\left(t-1\right)}>\dfrac t{16}$，$t\to+\infty$ 时 $\varphi\left(t\right)\to+\infty$．
+
+所以 $a>\dfrac{\mathrm e^2}4$ 时方程在 $\left(1,2\right)$、$\left(2,+\infty\right)$ 内各有一解，恰有两条公切线；$a=\dfrac{\mathrm e^2}4$ 时只有一条；$0<a<\dfrac{\mathrm e^2}4$ 时没有．
+
+\centerfigure{\FigLxviiPhiCT}{公切线的条数等于直线 $y=a$ 与 $y=\varphi\left(t\right)$（$t>1$）的公共点个数}
+
+\result{故 $a$ 的取值范围是 $\left(\dfrac{\mathrm e^2}4,+\infty\right)$．}
+\end{solution}
+
+\begin{remark}
+设两个切点时，由斜率相等、截距相等两式消去一个切点；切线与抛物线等二次曲线相切时，也可只设一个切点，以判别式为零代替第二个切点．
+
+计数时须说明不同的解对应不同的切线，并由函数的变化趋势说明两侧各有一解．
+\end{remark}
+
+\importance{3}
+% 题源ID：L17-MMS1-E03；类别：原题；精确路径：素材/2025一模/14-2025浦东一模.pdf；题号：T21（2）（3）；范围：保留定义与第（2）（3）问，略去第（1）问；“$y$轴”统一写作“$y$ 轴”．
+\begin{example}[2025浦东一模·T21（2）（3）][90mm]
+过曲线 $y=f\left(x\right)$ 上一点 $P$ 作其切线，若恰有两条，则称 $P$ 为 $f\left(x\right)$ 的“$A$类点”；过曲线 $y=f\left(x\right)$ 外一点 $Q$ 作其切线，若恰有三条，则称 $Q$ 为 $f\left(x\right)$ 的“$B$类点”；若点 $R$ 为 $f\left(x\right)$ 的“$A$类点”或“$B$类点”，且过 $R$ 存在两条相互垂直的切线，则称 $R$ 为 $f\left(x\right)$ 的“$C$类点”．
+\begin{parts}
+\item 设 $f\left(x\right)=x^3-mx$，若点 $Q\left(2,0\right)$ 为 $f\left(x\right)$ 的“$B$类点”，且过点 $Q$ 的三条切线的切点横坐标可构成等差数列，求实数 $m$ 的值；
+\item 设 $f\left(x\right)=\dfrac{x+1}{\mathrm e^x}$，证明：$y$ 轴上不存在 $f\left(x\right)$ 的“$C$类点”．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）\goal{所求 $m$}\from\need{切点方程 $t^3-3t^2+m=0$ 的三个不同根成等差数列\\[2pt]不同切点对应不同切线（纵截距 $-2t^3$ 互异）}}
+
+\map{\goal{三根 $t_1<t_2<t_3$ 成等差}\from\paths{\ok{韦达定理：$t_1+t_2+t_3=3=3t_2$}\so$t_2=1$，$m=2$\\[2pt]\no{求出三根}{含参三次方程无法求根}}}
+
+\begin{explore}
+\xobs （2）要证“不存在”，宜用反证：设过 $R\left(0,n\right)$ 的两条切线互相垂直，切点横坐标为 $t_1$、$t_2$，则 $k\left(t_1\right)k\left(t_2\right)=-1$，$k\left(t\right)=-t\mathrm e^{-t}$．
+\xtry 由切线过 $R$ 求出切点：$n=\varphi\left(t\right)=\left(t^2+t+1\right)\mathrm e^{-t}$．
+\xstuck 超越方程解不出 $t_1$、$t_2$，无法计算斜率之积．
+\xturn 不求切点，只估计斜率的绝对值：由乘积为负设 $t_1<0<t_2$，用 $\varphi\left(t\right)$ 的单调性限定 $t_1$ 的范围，再分别估计两个斜率．
+\xpath \map{\need{$n=\varphi\left(t_2\right)\leq\frac3{\mathrm e}<\varphi\left(-1\right)$\so$-1<t_1<0$\so$\left\lvert k\left(t_1\right)\right\rvert<\mathrm e$\\[3pt]$\left\lvert k\left(t_2\right)\right\rvert\leq\max\limits_{t>0}t\mathrm e^{-t}=\frac1{\mathrm e}$}}
+\xcheck $\left\lvert k\left(t_1\right)k\left(t_2\right)\right\rvert<1$，与乘积为 $-1$ 矛盾．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $f'\left(x\right)=3x^2-m$．
+
+曲线在点 $\left(t,t^3-mt\right)$ 处的切线过 $Q\left(2,0\right)$，由\mbox{结论~\ref{c17:tan}（2）}，
+$$
+-\left(t^3-mt\right)=\left(3t^2-m\right)\left(2-t\right) ,
+$$
+整理得 $t^3-3t^2+m=0$．
+
+切点横坐标为 $t$ 的切线斜率为 $3t^2-m$，纵截距为 $f\left(t\right)-tf'\left(t\right)=-2t^3$．
+
+若 $t_1\neq t_2$ 对应同一条切线，则 $t_1^3=t_2^3$，$t_1=t_2$，矛盾．
+
+所以过 $Q$ 的切线条数等于上述方程的不同实根个数．
+
+设三个不同实根 $t_1<t_2<t_3$ 构成等差数列，$t_1+t_3=2t_2$．
+
+比较 $t^3-3t^2+m=\left(t-t_1\right)\left(t-t_2\right)\left(t-t_3\right)$ 两边 $t^2$ 的系数，得 $t_1+t_2+t_3=3$，故 $t_2=1$．
+
+代入方程得 $1-3+m=0$，$m=2$．
+
+检验：$m=2$ 时 $t^3-3t^2+2=\left(t-1\right)\left(t^2-2t-2\right)$，三根 $1-\sqrt3$、$1$、$1+\sqrt3$ 互不相同且成等差数列；$f\left(2\right)=8-4=4\neq0$，$Q$ 在曲线外，$Q$ 为“$B$类点”．
+
+\result{所以 $m=2$．}
+\item $f'\left(x\right)=\dfrac{\mathrm e^x-\left(x+1\right)\mathrm e^x}{\mathrm e^{2x}}=-\dfrac x{\mathrm e^x}$．
+
+切点横坐标为 $t$ 的切线斜率为 $k\left(t\right)=-t\mathrm e^{-t}$，它过点 $R\left(0,n\right)$ 当且仅当
+$$
+n-\left(t+1\right)\mathrm e^{-t}=-t\mathrm e^{-t}\left(0-t\right) ,\quad\text{即}\quad n=\varphi\left(t\right)=\left(t^2+t+1\right)\mathrm e^{-t} .
+$$
+
+假设 $R\left(0,n\right)$ 是“$C$类点”，过 $R$ 的两条切线相互垂直，切点横坐标为 $t_1$、$t_2$，则 $k\left(t_1\right)k\left(t_2\right)=t_1t_2\mathrm e^{-\left(t_1+t_2\right)}=-1$，$t_1t_2<0$．
+
+设 $t_1<0<t_2$．
+\begin{steps}
+\item $\varphi'\left(t\right)=-t\left(t-1\right)\mathrm e^{-t}$．
+
+$\varphi\left(t\right)$ 在 $\left(-\infty,0\right]$ 上严格减，在 $\left[0,1\right]$ 上严格增，在 $\left[1,+\infty\right)$ 上严格减，在 $\left[0,+\infty\right)$ 上的最大值为 $\varphi\left(1\right)=\dfrac3{\mathrm e}$．
+\item 由 $t_2>0$ 得 $n=\varphi\left(t_2\right)\leq\dfrac3{\mathrm e}<\mathrm e=\varphi\left(-1\right)$．
+
+又 $\varphi\left(t_1\right)=n$，$\varphi\left(t\right)$ 在 $\left(-\infty,0\right]$ 上严格减，故 $-1<t_1<0$．
+\item 估计斜率．
+
+$-1<t_1<0$ 时，$\left\lvert k\left(t_1\right)\right\rvert=\left\lvert t_1\right\rvert\mathrm e^{\left\lvert t_1\right\rvert}<1\cdot\mathrm e^1=\mathrm e$．
+
+记 $v\left(t\right)=t\mathrm e^{-t}$，$v'\left(t\right)=\left(1-t\right)\mathrm e^{-t}$，$v\left(t\right)$ 在 $\left(0,+\infty\right)$ 上的最大值为 $v\left(1\right)=\dfrac1{\mathrm e}$，故 $\left\lvert k\left(t_2\right)\right\rvert\leq\dfrac1{\mathrm e}$．
+\end{steps}
+于是 $\left\lvert k\left(t_1\right)k\left(t_2\right)\right\rvert<\mathrm e\cdot\dfrac1{\mathrm e}=1$，与 $k\left(t_1\right)k\left(t_2\right)=-1$ 矛盾．
+
+\result{所以 $y$ 轴上不存在 $f\left(x\right)$ 的“$C$类点”．}
+\end{parts}
+
+\figurepair{\FigLxviiTangentRoots}{（1）$m=2$：切点横坐标 $1-\sqrt3$、$1$、$1+\sqrt3$ 成等差数列}{\FigLxviiPhiPerp}{（2）$n\leq\frac3{\mathrm e}$ 时负根 $t_1\in\left(-1,0\right)$}
+\end{solution}
+
+\begin{remark}
+第（2）问只用到“过 $R$ 有两条相互垂直的切线”，论证不必区分 $R$ 是“$A$类点”还是“$B$类点”．
+\end{remark}
+
+\importance{1}
+% 题源ID：L17-MMS1-E04；类别：原题；精确路径：素材/2025一模/03-2025奉贤一模.pdf；题号：T21（2）（3）；范围：保留定义与第（2）（3）问，略去第（1）问．
+\begin{example}[2025奉贤一模·T21（2）（3）][85mm]
+若函数 $y=f\left(x\right)$ 的图像上存在 $k$ 个不同点 $P_1$、$P_2$、$\cdots$、$P_k$（$k\geq2$，$k\in\N$）处的切线重合，则称该切线为函数 $y=f\left(x\right)$ 的一条 $k$ 点切线，该函数具有 $k$ 点切线性质．
+\begin{parts}
+\item 设 $f\left(x\right)=\mathrm e^x-\ln x$，判断函数 $y=f\left(x\right)$ 是否具有 $k$ 点切线性质，并说明理由；
+\item 设 $g\left(x\right)=\cos x+2x$，证明：对任意的 $m\geq3$，$m\in\N$，函数 $y=g\left(x\right)$ 具有 $m$ 点切线性质，并求出所有相应的切线方程．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）$m$ 点切线即 $m$ 个不同点处的切线重合：斜率 $2-\sin t$ 与纵截距 $\cos t+t\sin t$ 都相等．
+\xtry 设 $m$ 个切点，列方程组求解．
+\xstuck $m$ 任意，方程组无法直接求解，也不清楚切点应取在何处．
+\xturn 从斜率入手：$\sin t$ 取同一值的点有无穷多个；$\sin t=0$ 时纵截距 $\cos t=\pm1$ 只有两个值，$t=2n\pi$ 与 $t=\left(2n+1\right)\pi$ 各给出无穷多个切点．
+\xpath \map{存在：$t=2n\pi$ 或 $\left(2n+1\right)\pi$\so$y=2x\pm1$}
+\map{唯一：三个切点处 $\sin t_i=s$\so\casesplit{$s$ 是否为 $0$}{\when{$s\neq0$}{$\cos t_i$ 只有两个值，矛盾}\\\when{$s=0$}{纵截距为 $\pm1$}}}
+\xcheck 相应的切线只有 $y=2x+1$ 与 $y=2x-1$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $f'\left(x\right)=\mathrm e^x-\dfrac1x$（$x>0$）．
+
+$y=\mathrm e^x$ 与 $y=-\dfrac1x$ 在 $\left(0,+\infty\right)$ 上均严格增，故 $f'\left(x\right)$ 严格增，不同点处的切线斜率不同，切线不重合．
+
+\result{所以 $y=f\left(x\right)$ 不具有 $k$ 点切线性质．}
+\item $g'\left(x\right)=2-\sin x$．
+
+由\mbox{结论~\ref{c17:tan}（3）}，切点横坐标为 $t$ 的切线斜率为 $2-\sin t$，纵截距为 $g\left(t\right)-tg'\left(t\right)=\cos t+t\sin t$．
+
+存在性：$t=2n\pi$（$n\in\Z$）时，斜率为 $2$，纵截距为 $1$，直线 $y=2x+1$ 在无穷多个点处与图像相切，任取其中 $m$ 个点即得 $m$ 点切线；$t=\left(2n+1\right)\pi$ 时，斜率为 $2$，纵截距为 $-1$，直线 $y=2x-1$ 也是 $m$ 点切线．
+
+唯一性：设某直线在三个不同点 $t_1$、$t_2$、$t_3$ 处与图像相切，则 $\sin t_1=\sin t_2=\sin t_3=s$，且 $\cos t_i+t_is$（$i=1,2,3$）相等．
+
+若 $s\neq0$，$\cos t_i$ 只能取 $\pm\sqrt{1-s^2}$ 两个值，三个数中必有两个相等，设 $\cos t_1=\cos t_2$，由截距相等得 $t_1s=t_2s$，$t_1=t_2$，矛盾．
+
+故 $s=0$，$t_i=n_i\pi$，纵截距为 $\cos\left(n_i\pi\right)=\pm1$．
+
+\centerfigure{\FigLxviiKTangent}{直线 $y=2x+1$ 与 $y=2x-1$ 各在无穷多个点处与曲线 $y=\cos x+2x$ 相切}
+
+\result{所以相应的切线为 $y=2x+1$ 与 $y=2x-1$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$f'\left(x\right)$ 严格单调时同一曲线没有重合的切线；$g'\left(x\right)$ 是周期函数，斜率相同的切点成组出现，再由纵截距相等筛选．
+
+三个切点中两个余弦值相等的论证，避免了对 $\arcsin s$ 的分类．
+\end{remark}
+
+\section{单调性}
+
+\begin{conclusion}[导数与单调性]\label{c17:mono}
+设函数 $f\left(x\right)$ 在区间 $I$ 上可导．
+\begin{points}
+\item 若在 $I$ 上 $f'\left(x\right)>0$，则 $f\left(x\right)$ 在 $I$ 上\term{严格增}；若在 $I$ 上 $f'\left(x\right)<0$，则 $f\left(x\right)$ 在 $I$ 上严格减．
+\item 若 $f\left(x\right)$ 在 $I$ 上严格增，则在 $I$ 上 $f'\left(x\right)\geq0$；反之，若在 $I$ 上 $f'\left(x\right)\geq0$，且使 $f'\left(x\right)=0$ 的点不充满 $I$ 的任何子区间，则 $f\left(x\right)$ 在 $I$ 上严格增．严格减的情形与此相同．
+\item 含参数求\term{单调区间}：写出定义域；求导并因式分解或通分，确定决定 $f'\left(x\right)$ 符号的因式；按该因式零点的存在性、零点是否属于定义域、零点之间的大小分类，在每一类中列出 $f'\left(x\right)$ 在各区间上的符号．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+\mbox{结论~\ref{c17:mono}（1）}用于判定单调性，（2）用于由单调性求参数：“$f\left(x\right)$ 在 $I$ 上严格增”化为“$f'\left(x\right)\geq0$ 在 $I$ 上恒成立”，求出参数后检验使 $f'\left(x\right)=0$ 的点是否充满某个子区间．
+
+二次型导函数依次检查首项系数是否为零、判别式的符号、两根与定义域端点的大小．
+\end{explanation}
+
+\begin{attention}
+由“在区间上严格增”求参数化为 $f'\left(x\right)\geq0$ 恒成立（例~5 中 $a=2$ 时 $f'\left(2\right)=0$，仍严格增）；由“存在区间使 $f\left(x\right)$ 严格增”化为 $f'\left(x\right)>0$ 有解（例~6）．
+
+单调区间写在定义域内，两个单调区间不能用“$\cup$”合并．
+\end{attention}
+
+\importance{3}
+% 题源ID：L17-MMS1-E05；类别：原题；精确路径：素材/2025二模/11-2025松江二模.pdf；题号：T21（1）（2）；范围：保留第（1）（2）问，略去第（3）问（割线斜率，见第十八课）．
+\begin{example}[2025松江二模·T21（1）（2）][85mm]
+已知 $f\left(x\right)=\ln\left(x-1\right)+\dfrac{2a}x-\dfrac43$，$a\in\R$．
+\begin{parts}
+\item 若 $x=4$ 是函数 $y=f\left(x\right)$ 的一个极值点，求曲线 $y=f\left(x\right)$ 在点 $P\left(4,f\left(4\right)\right)$ 处的切线方程；
+\item 讨论函数 $y=f\left(x\right)$ 的单调性．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（2）特征：$f'\left(x\right)$ 与 $q\left(x\right)=x^2-2ax+2a$ 同号，$q\left(1\right)=1>0$}{按判别式与对称轴 $x=a$ 分类（解法一）；或分离参数，$q\left(x\right)\geq0\iff a\leq\dfrac{x^2}{2\left(x-1\right)}$，右边的最小值为 $2$（解法二）．}
+
+\map{\casesplit{$a$ 与 $0$、$2$ 的大小}{\when{$a<0$}{对称轴在 $1$ 左侧，$q\left(x\right)>1$，严格增}\\\when{$0\leq a\leq2$}{判别式 $\leq0$，严格增}\\\when{$a>2$}{两根都大于 $1$，增、减、增}}}
+\end{thinkmap}
+
+\begin{solution}
+定义域为 $\left(1,+\infty\right)$．
+
+求导得
+$$
+f'\left(x\right)=\frac1{x-1}-\frac{2a}{x^2}=\frac{x^2-2ax+2a}{x^2\left(x-1\right)} .
+$$
+$x>1$ 时 $x^2\left(x-1\right)>0$，$f'\left(x\right)$ 与 $q\left(x\right)=x^2-2ax+2a$ 同号．
+\begin{parts}
+\item 由可导函数在极值点处的导数为零，$f'\left(4\right)=0$，即 $16-6a=0$，$a=\dfrac83$．
+
+检验：$q\left(x\right)=x^2-\dfrac{16}3x+\dfrac{16}3=\dfrac13\left(3x-4\right)\left(x-4\right)$，$f'\left(x\right)$ 在 $x=4$ 左侧附近为负、右侧为正，$x=4$ 是极小值点．
+
+$f\left(4\right)=\ln3+\dfrac43-\dfrac43=\ln3$，$f'\left(4\right)=0$．
+
+\result{所以切线方程为 $y=\ln3$．}
+\item \method{解法一（分类讨论）}按判别式与对称轴分类．
+
+$q\left(1\right)=1>0$，判别式 $\Delta=4a^2-8a=4a\left(a-2\right)$，对称轴为 $x=a$．
+\begin{branches}
+\item[$0\leq a\leq2$ 时：]$\Delta\leq0$，$q\left(x\right)\geq0$，且 $q\left(x\right)=0$ 至多在一点成立．
+
+由\mbox{结论~\ref{c17:mono}（2）}，$f\left(x\right)$ 在 $\left(1,+\infty\right)$ 上严格增．
+\item[$a<0$ 时：]对称轴 $x=a<1$，由二次函数的单调性，$q\left(x\right)$ 在 $\left(1,+\infty\right)$ 上严格增，$q\left(x\right)>q\left(1\right)=1>0$，$f\left(x\right)$ 在 $\left(1,+\infty\right)$ 上严格增．
+\item[$a>2$ 时：]$\Delta>0$，对称轴 $x=a>1$，$q\left(1\right)>0$，由一元二次方程根的分布，两根 $x_1=a-\sqrt{a^2-2a}$、$x_2=a+\sqrt{a^2-2a}$ 都大于 $1$．
+
+$f'\left(x\right)$ 在 $\left(1,x_1\right)$、$\left(x_2,+\infty\right)$ 上为正，在 $\left(x_1,x_2\right)$ 上为负．
+\end{branches}
+
+\method{解法二（分离参数）}$x>1$ 时，$q\left(x\right)=x^2-2a\left(x-1\right)$，故 $q\left(x\right)\geq0\iff a\leq r\left(x\right)=\dfrac{x^2}{2\left(x-1\right)}$．
+
+由基本不等式，
+$$
+r\left(x\right)=\frac12\left[\left(x-1\right)+\frac1{x-1}+2\right]\geq2 ,
+$$
+等号当且仅当 $x=2$．
+\begin{branches}
+\item[$a\leq2$ 时：]$q\left(x\right)\geq0$，且 $q\left(x\right)=0$ 至多在 $x=2$ 处成立，$f\left(x\right)$ 严格增；
+\item[$a>2$ 时：]$q\left(x\right)<0\iff r\left(x\right)<a\iff x_1<x<x_2$．
+\end{branches}
+
+\centerfigure{\FigLxviiRx}{$a>2$ 时直线 $y=a$ 与 $y=r\left(x\right)$ 交于 $x_1$、$x_2$，$f\left(x\right)$ 在 $\left[x_1,x_2\right]$ 上严格减}
+
+\result{综上，$a\leq2$ 时，$f\left(x\right)$ 在 $\left(1,+\infty\right)$ 上严格增；$a>2$ 时，$f\left(x\right)$ 在 $\left(1,a-\sqrt{a^2-2a}\,\right]$ 与 $\left[a+\sqrt{a^2-2a},+\infty\right)$ 上严格增，在 $\left[a-\sqrt{a^2-2a},a+\sqrt{a^2-2a}\,\right]$ 上严格减．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+由极值点求参数后须检验 $f'\left(x\right)$ 在该点两侧变号．
+
+解法一按判别式、对称轴与 $q\left(1\right)$ 分类，三类情形须逐一写出，是含参二次型导函数的通用做法；解法二分离参数后分界值 $2$ 是 $r\left(x\right)$ 的最小值，单调区间的端点是直线 $y=a$ 与 $y=r\left(x\right)$ 的交点，分类更少．
+
+$a=2$ 时 $f'\left(2\right)=0$，$f\left(x\right)$ 仍严格增．
+\end{remark}
+
+\importance{2}
+% 题源ID：L17-MMS1-E06；类别：原题；精确路径：素材/2024一模/169-2024静安一模.pdf；题号：T12；范围：保留原题，仅统一符号和排版．
+\begin{example}[2024静安一模·T12][45mm][\aux{\FigLxviiUx}]
+记 $f\left(x\right)=\ln x+x^2-2kx+k^2$，若存在实数 $a$、$b$，满足 $\dfrac12\leq a<b\leq2$，使得函数 $y=f\left(x\right)$ 在区间 $\left[a,b\right]$ 上是严格增函数，则实数 $k$ 的取值范围是\blank{$\left(-\infty,\dfrac94\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{目标：$f'\left(x\right)>0$ 在 $\left[\frac12,2\right]$ 内有解}\from\paths{\ok{分离参数：$2k<u\left(x\right)=\frac1x+2x$ 有解（解法一）}\\[2pt]\ok{端点值：$q\left(x\right)=2x^2-2kx+1$ 开口向上（解法二）}\\[2pt]\no{解不等式 $f'\left(x\right)>0$}{须按判别式与根的位置分类}}}
+
+\map{\goal{解法一}\from$2k<\max u\left(x\right)=u\left(2\right)=\frac92$\qquad\goal{解法二}\from$\max\left\{q\left(\frac12\right),q\left(2\right)\right\}>0$}
+\end{thinkmap}
+
+\begin{solution}
+$f'\left(x\right)=\dfrac1x+2x-2k=\dfrac{2x^2-2kx+1}x$（$x>0$）．
+
+由\mbox{结论~\ref{c17:mono}（2）}，所求条件等价于：$f'\left(x\right)>0$ 在 $\left[\dfrac12,2\right]$ 的某个子区间上成立．
+
+\method{解法一（分离参数）}$f'\left(x\right)=u\left(x\right)-2k$，其中 $u\left(x\right)=\dfrac1x+2x$．
+
+$u'\left(x\right)=2-\dfrac1{x^2}$，$u\left(x\right)$ 在 $\left[\dfrac12,\dfrac{\sqrt2}2\right]$ 上严格减，在 $\left[\dfrac{\sqrt2}2,2\right]$ 上严格增，$u\left(\dfrac12\right)=3$，$u\left(\dfrac{\sqrt2}2\right)=2\sqrt2$，$u\left(2\right)=\dfrac92$，故 $u\left(x\right)$ 在 $\left[\dfrac12,2\right]$ 上的最大值 $\dfrac92$ 只在 $x=2$ 处取到（右图）．
+
+必要性：若 $k\geq\dfrac94$，则对 $x\in\left[\dfrac12,2\right]$，$f'\left(x\right)\leq\dfrac92-2k\leq0$，且 $f'\left(x\right)=0$ 至多在 $x=2$ 处成立．
+
+由\mbox{结论~\ref{c17:mono}（2）}，$f\left(x\right)$ 在 $\left[\dfrac12,2\right]$ 上严格减，不存在满足条件的区间．
+
+故 $k<\dfrac94$．
+
+充分性：设 $k<\dfrac94$．
+\begin{branches}
+\item[$2k<2\sqrt2$ 时：]$f'\left(x\right)>0$ 在 $\left[\dfrac12,2\right]$ 上成立，取 $\left[a,b\right]=\left[\dfrac12,2\right]$．
+\item[$2\sqrt2\leq2k<\dfrac92$ 时：]由 $u\left(x\right)$ 在 $\left[\dfrac{\sqrt2}2,2\right]$ 上严格增且连续，存在唯一的 $x_1\in\left[\dfrac{\sqrt2}2,2\right)$ 使 $u\left(x_1\right)=2k$，在 $\left(x_1,2\right]$ 上 $f'\left(x\right)>0$，取 $\left[a,b\right]=\left[x_1,2\right]$．
+\end{branches}
+
+\method{解法二（二次函数端点值）}$f'\left(x\right)$ 与 $q\left(x\right)=2x^2-2kx+1$ 同号，$q\left(x\right)$ 的图像开口向上，在 $\left[\dfrac12,2\right]$ 上的最大值为
+$$
+\max\left\{q\left(\frac12\right),q\left(2\right)\right\}=\max\left\{\frac32-k,9-4k\right\} .
+$$
+
+\begin{branches}
+\item[$k\geq\dfrac94$ 时：]$q\left(\dfrac12\right)<0$，$q\left(2\right)\leq0$，由二次函数的图像，$q\left(x\right)<0$ 在 $\left[\dfrac12,2\right)$ 上成立，$f\left(x\right)$ 在 $\left[\dfrac12,2\right]$ 上严格减，不合题意．
+\item[$k<\dfrac94$ 时：]$q\left(2\right)>0$．
+
+若判别式 $4k^2-8\leq0$，$q\left(x\right)\geq0$ 且零点至多一个，取 $\left[a,b\right]=\left[\dfrac12,2\right]$；若 $4k^2-8>0$，对称轴 $x=\dfrac k2<2$ 且 $q\left(2\right)>0$，较大的零点 $x_2<2$，$q\left(x\right)>0$ 在 $\left(x_2,2\right]$ 上成立，取 $a=\max\left\{x_2,\dfrac12\right\}$，$b=2$．
+\end{branches}
+
+\result{所以 $k$ 的取值范围是 $\left(-\infty,\dfrac94\right)$．}
+\end{solution}
+
+\begin{remark}
+解法一分离参数后研究的是不含参数的 $u\left(x\right)$，分界值 $\dfrac92$ 是 $u\left(x\right)$ 的最大值，图像直观；解法二不分离参数，利用开口向上的二次函数在闭区间上的最大值在端点取得，适用于导函数分子为二次式的情形．
+
+“存在区间使 $f\left(x\right)$ 严格增”化为 $f'\left(x\right)>0$ 有解，$2k$ 小于 $u\left(x\right)$ 的最大值；若要求 $f\left(x\right)$ 在 $\left[\dfrac12,2\right]$ 上严格增，则化为 $f'\left(x\right)\geq0$ 恒成立，$2k\leq2\sqrt2$．
+
+$k=\dfrac94$ 时 $f'\left(x\right)$ 只在端点 $x=2$ 处为零，$\dfrac94$ 取不到．
+\end{remark}
+
+\section{极值与最值}
+
+若对 $x_0$ 附近的所有点 $x$（$x\neq x_0$），都有 $f\left(x\right)<f\left(x_0\right)$，则称 $f\left(x_0\right)$ 为函数 $y=f\left(x\right)$ 的一个\term{极大值}，$x_0$ 为\term{极大值点}；若都有 $f\left(x\right)>f\left(x_0\right)$，则称 $f\left(x_0\right)$ 为\term{极小值}，$x_0$ 为\term{极小值点}．
+
+\begin{conclusion}[极值与最值]\label{c17:ext}
+\begin{points}
+\item 设 $f\left(x\right)$ 在 $x_0$ 附近可导，$f'\left(x_0\right)=0$．若 $f'\left(x\right)$ 在 $x_0$ 左侧附近为正、右侧附近为负，则 $x_0$ 是极大值点；左负右正，则 $x_0$ 是极小值点；两侧同号，则 $x_0$ 不是极值点．
+\item 若 $f\left(x\right)$ 在 $x_0$ 处可导且 $x_0$ 是极值点，则 $f'\left(x_0\right)=0$．由 $f'\left(x_0\right)=0$ 求出参数后，须检验 $f'\left(x\right)$ 在 $x_0$ 两侧变号．不可导的点也可能是极值点，按定义判断．
+\item 连续函数 $f\left(x\right)$ 在闭区间 $\left[a,b\right]$ 上的最大值、最小值在极值点或端点处取得，比较各极值与 $f\left(a\right)$、$f\left(b\right)$ 即得．
+\item \term{隐零点}：$f'\left(x\right)=0$ 的解不能求出时，由零点存在定理与 $f'\left(x\right)$（或其主要因式）的单调性确定零点 $x_0$ 所在的区间，以 $f'\left(x_0\right)=0$ 化简 $f\left(x_0\right)$．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+含参最值的步骤：求导确定单调区间及极值点随参数的位置；列出全部候选值（端点值与区间内的极值）；按极值点是否属于区间、候选值的大小分类比较．
+
+求 $\left\lvert f\left(x\right)\right\rvert$ 的最大值时，候选值为 $f\left(x\right)$ 的最大值与最小值的绝对值．
+\end{explanation}
+
+\begin{attention}
+回代检验两侧变号时，须排除两个零点重合的参数（例~11（1）中 $a=2$ 时 $f'\left(x\right)\geq0$，没有极值）．
+
+分段函数在分段点处可能不可导，分段点是否为极值点由两侧的单调性按定义判断（例~7）．
+\end{attention}
+
+\importance{2}
+% 题源ID：L17-MMS1-E07；类别：原题；精确路径：素材/2025二模/01-2025崇明二模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2025崇明二模·T10][40mm][\aux{\FigLxviiPiecewise}]
+已知 $f\left(x\right)=\begin{cases}-x^2+ax,&x\leq1,\\ax-1,&x>1,\end{cases}$ 若函数 $y=f\left(x\right)$ 有两个极值点，则实数 $a$ 的取值范围是\blank{$\left(0,2\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：分段函数在 $x=1$ 处连续，左段为二次函数，右段为一次函数}{分三部分考察：$\left(-\infty,1\right)$ 内看对称轴 $x=\dfrac a2$；$\left(1,+\infty\right)$ 内无极值点；$x=1$ 处不可导，由“左减右增”按定义判断．}
+
+\map{\need{$x=\frac a2$ 为极大值点\from$\frac a2<1$\\[3pt]$x=1$ 为极小值点\from{}左段 $a<2$ 且右段 $a>0$}\so{}恰有两个极值点\so$0<a<2$}
+\end{thinkmap}
+
+\begin{solution}
+$f\left(1\right)=a-1$，$x>1$ 时 $ax-1\to a-1$（$x\to1$），$f\left(x\right)$ 在 $x=1$ 处连续．
+
+分三部分考察．
+\begin{branches}
+\item[$\left(-\infty,1\right)$ 内：]$f'\left(x\right)=-2x+a$．
+
+$a<2$ 时 $\dfrac a2<1$，$f'\left(x\right)$ 在 $\dfrac a2$ 左正右负，由\mbox{结论~\ref{c17:ext}（1）}，$x=\dfrac a2$ 是极大值点；$a\geq2$ 时 $f\left(x\right)$ 在 $\left(-\infty,1\right]$ 上严格增，无极值点．
+\item[$\left(1,+\infty\right)$ 内：]$f\left(x\right)=ax-1$．
+
+$a\neq0$ 时严格单调，无极值点；$a=0$ 时 $f\left(x\right)=-1$ 为常数，由极值的定义（不等式为严格不等式），也无极值点．
+\item[$x=1$ 处：]左导数 $a-2$ 与右侧斜率 $a$ 不等时 $f\left(x\right)$ 在 $x=1$ 处不可导，由极值的定义判断．
+
+$0<a<2$ 时，$f\left(x\right)$ 在 $\left[\dfrac a2,1\right]$ 上严格减，在 $\left[1,+\infty\right)$ 上严格增，$x=1$ 是极小值点；$a\leq0$ 时右侧不增，$a\geq2$ 时左侧严格增，$x=1$ 都不是极值点．
+\end{branches}
+
+\result{所以恰有两个极值点当且仅当 $0<a<2$，$a$ 的取值范围是 $\left(0,2\right)$．}
+\end{solution}
+
+\begin{remark}
+分段点处函数可能不可导，须由两侧的单调性按定义判断；右图为 $a=1$ 时的图像，$x=1$ 是不可导的极小值点．
+\end{remark}
+
+\importance{3}
+% 题源ID：L17-MMS1-E08；类别：原题；精确路径：素材/2023一模/140-2023虹口一模.pdf；题号：T21（1）（3）；范围：保留第（1）（3）问，略去第（2）问（三次函数的对称性，见第十八课）；“试求”改为“求”．
+\begin{example}[2023虹口一模·T21（1）（3）][90mm]
+设 $a>0$．已知函数 $f\left(x\right)=\left(x-2\right)^3-ax$．
+\begin{parts}
+\item 求函数 $y=f\left(x\right)$ 的单调区间；
+\item 若函数 $g\left(x\right)=\left\lvert f\left(x\right)\right\rvert$ 在区间 $\left[0,6\right]$ 上的最大值为 $40$，求 $a$ 的取值集合．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs （2）$g=\left\lvert f\right\rvert$ 在 $\left[0,6\right]$ 上的最大值为 $40$，须同时满足“不超过 $40$”与“取到 $40$”；$f$ 的极值点 $2\pm s$（$s=\sqrt{\dfrac a3}$）随 $a$ 移动．
+\xtry 求 $\left\lvert f\left(x\right)\right\rvert$ 的单调区间．
+\xstuck 须先求出 $f\left(x\right)$ 的零点，含参数的三次方程无法求根．
+\xturn $\left\lvert f\right\rvert$ 的最大值只可能在端点与 $f$ 的极值点处取得，比较这些候选值的绝对值（解法一）；或化为 $-40\leq f\left(x\right)\leq40$ 恒成立且等号能取到，分离参数（解法二）．
+\xpath \map{\casesplit{极值点 $2+s$ 的位置}{\when{$0<s\leq2$}{$a=12$（$\left\lvert f\left(2+s\right)\right\rvert=40$）或 $a=4$（$f\left(6\right)=40$）}\\\when{$2<s\leq4$}{$\left\lvert f\left(2+s\right)\right\rvert>40$}\\\when{$s>4$}{$\left\lvert f\left(6\right)\right\rvert>224$}}}
+\xcheck 解法二得 $\left\lvert f\left(x\right)\right\rvert\leq40$ 恒成立当且仅当 $4\leq a\leq12$，等号只在 $a=4$、$a=12$ 时取到，两法一致．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $f'\left(x\right)=3\left(x-2\right)^2-a$．
+
+记 $s=\sqrt{\dfrac a3}>0$，$f'\left(x\right)>0\iff\left\lvert x-2\right\rvert>s$．
+
+\result{由结论~\ref{c17:mono}（1），$f\left(x\right)$ 的严格增区间为 $\left(-\infty,2-s\right]$ 与 $\left[2+s,+\infty\right)$，严格减区间为 $\left[2-s,2+s\right]$．}
+\item \method{解法一（分类讨论）}比较候选值．
+
+以 $a=3s^2$ 代入：
+$$
+f\left(0\right)=-8,\quad f\left(6\right)=64-18s^2,\quad f\left(2-s\right)=2s^3-6s^2,\quad f\left(2+s\right)=-2s^3-6s^2 .
+$$
+\begin{branches}
+\item[$0<s\leq2$ 时：]$2\pm s\in\left[0,4\right]$．
+
+由（1），$g\left(x\right)$ 的最大值在 $x=0$、$2-s$、$2+s$、$6$ 处取得．
+
+$6s^2-2s^3$ 在 $\left(0,2\right]$ 上严格增，$\left\lvert f\left(2-s\right)\right\rvert\leq8$；$\left\lvert f\left(2+s\right)\right\rvert=2s^3+6s^2\leq40$，等号当且仅当 $s=2$．
+
+$\left\lvert f\left(6\right)\right\rvert\leq40\iff\dfrac43\leq s^2\leq\dfrac{52}9$，等号当且仅当 $s^2=\dfrac43$．
+
+所以最大值为 $40$ 当且仅当 $s^2\geq\dfrac43$ 且 $s=2$ 或 $s^2=\dfrac43$，即 $a=12$ 或 $a=4$．
+\item[$2<s\leq4$ 时：]$2+s\in\left(4,6\right]$，$\left\lvert f\left(2+s\right)\right\rvert=2s^3+6s^2>40$，不合题意．
+\item[$s>4$ 时：]$f\left(x\right)$ 在 $\left[0,6\right]$ 上严格减，最大值为 $\left\lvert f\left(6\right)\right\rvert=18s^2-64>224$，不合题意．
+\end{branches}
+
+\method{解法二（分离参数）}$g\left(x\right)$ 的最大值为 $40$，当且仅当 $-40\leq f\left(x\right)\leq40$ 对 $x\in\left[0,6\right]$ 成立，且等号能取到．
+
+$x=0$ 时 $\left\lvert f\left(0\right)\right\rvert=8<40$．
+
+$x\in\left(0,6\right]$ 时，
+$$
+-40\leq\left(x-2\right)^3-ax\leq40\iff L\left(x\right)=\frac{\left(x-2\right)^3-40}x\leq a\leq U\left(x\right)=\frac{\left(x-2\right)^3+40}x .
+$$
+$L'\left(x\right)=\dfrac{\left(x-2\right)^2\left(2x+2\right)+40}{x^2}>0$，$L\left(x\right)$ 在 $\left(0,6\right]$ 上严格增，最大值 $L\left(6\right)=4$；$U'\left(x\right)=\dfrac{\left(x-2\right)^2\left(2x+2\right)-40}{x^2}$，分子在 $\left(0,2\right)$ 上小于 $4\times6-40<0$，在 $\left[2,6\right]$ 上严格增且 $x=4$ 时为零，故 $U\left(x\right)$ 在 $\left(0,4\right]$ 上严格减，在 $\left[4,6\right]$ 上严格增，最小值为 $U\left(4\right)=12$．
+
+所以 $\left\lvert f\left(x\right)\right\rvert\leq40$ 恒成立当且仅当 $4\leq a\leq12$．
+
+$f\left(x\right)=40$ 有解当且仅当 $a$ 属于 $L\left(x\right)$ 的值域 $\left(-\infty,4\right]$，$f\left(x\right)=-40$ 有解当且仅当 $a$ 属于 $U\left(x\right)$ 的值域 $\left[12,+\infty\right)$．
+
+结合 $4\leq a\leq12$，得 $a=4$ 或 $a=12$．
+
+\figurepair{\FigLxviiAbsFour}{$a=4$：最大值 $f\left(6\right)=40$}{\FigLxviiAbsTwelve}{$a=12$：最大值 $\left\lvert f\left(4\right)\right\rvert=40$}
+
+\result{所以 $a$ 的取值集合为 $\left\{4,12\right\}$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+解法一按极值点 $2+s$ 是否属于区间分类，比较端点值与极值的绝对值；解法二将“最大值为 $40$”分解为“$\left\lvert f\left(x\right)\right\rvert\leq40$ 恒成立”与“等号能取到”两个条件，分别对应恒成立与有解，两个端点值 $4$、$12$ 分别来自右端点与极小值点．
+\end{remark}
+
+\importance{3}
+% 题源ID：L17-MMS1-E09；类别：原题；精确路径：素材/2023一模/143-2023普陀一模.pdf；题号：T21（3）；范围：保留第（3）问，略去性质 M 的定义与第（1）（2）问．
+\begin{example}[2023普陀一模·T21（3）][65mm]
+设 $k\in\Z$ 且 $k>0$，对于任意的 $x\in\left(0,+\infty\right)$，不等式 $\dfrac{1+\ln\left(x+1\right)}x>\dfrac k{x+1}$ 成立，求 $k$ 的最大值．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $k$ 为正整数，不等式对一切 $x>0$ 成立；分离参数得 $k<h\left(x\right)=\dfrac{\left(x+1\right)\left[1+\ln\left(x+1\right)\right]}x$，只取特殊值只能得到必要条件．
+\xtry 求 $h\left(x\right)$ 的最小值：$h'\left(x\right)$ 与 $p\left(x\right)=x-1-\ln\left(x+1\right)$ 同号．
+\xstuck $p\left(x\right)=0$ 是超越方程，零点 $x_0$ 无法求出，最小值算不出．
+\xturn 隐零点：只确定 $x_0\in\left(2,3\right)$，并以 $\ln\left(x_0+1\right)=x_0-1$ 代换，最小值化为 $h\left(x_0\right)=x_0+1$（解法一）；也可不分离参数，作差函数的导数零点 $\mathrm e^{k-2}-1$ 可以求出（解法二）．
+\xpath \map{$p\left(2\right)<0<p\left(3\right)$\so$x_0\in\left(2,3\right)$\so$h\left(x_0\right)=x_0+1\in\left(3,4\right)$\so$k\leq3$}
+\xcheck $k=3<h\left(x_0\right)$ 成立；解法二中 $k=3$ 时最小值 $3-\mathrm e>0$，$k=4$ 时 $4-\mathrm e^2<0$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$x>0$ 时，不等式等价于 $k<h\left(x\right)=\dfrac{\left(x+1\right)\left[1+\ln\left(x+1\right)\right]}x$．
+
+\method{解法一（分离参数与隐零点）}求导得
+$$
+h'\left(x\right)=\frac{\left[2+\ln\left(x+1\right)\right]x-\left(x+1\right)\left[1+\ln\left(x+1\right)\right]}{x^2}=\frac{x-1-\ln\left(x+1\right)}{x^2} .
+$$
+记 $p\left(x\right)=x-1-\ln\left(x+1\right)$，$p'\left(x\right)=\dfrac x{x+1}>0$，$p\left(x\right)$ 在 $\left(0,+\infty\right)$ 上严格增．
+
+$p\left(2\right)=1-\ln3<0$，$p\left(3\right)=2-2\ln2>0$，由零点存在定理，$p\left(x\right)$ 有唯一零点 $x_0\in\left(2,3\right)$，且 $\ln\left(x_0+1\right)=x_0-1$．
+
+$h\left(x\right)$ 在 $\left(0,x_0\right]$ 上严格减，在 $\left[x_0,+\infty\right)$ 上严格增，最小值为
+$$
+h\left(x_0\right)=\frac{\left(x_0+1\right)\left(1+x_0-1\right)}{x_0}=x_0+1\in\left(3,4\right) .
+$$
+不等式对一切 $x>0$ 成立当且仅当 $k<x_0+1$，$k$ 为正整数，故 $k\leq3$．
+
+\centerfigure{\FigLxviiHiddenZero}{$h\left(x\right)$ 的最小值 $x_0+1$ 介于 $3$ 与 $4$ 之间}
+
+\method{解法二（不分离参数）}不等式等价于 $\psi\left(x\right)=\left(x+1\right)\left[1+\ln\left(x+1\right)\right]-kx>0$（$x>0$），$\psi'\left(x\right)=2+\ln\left(x+1\right)-k$．
+
+\begin{branches}
+\item[$k\leq2$ 时：]$\psi'\left(x\right)>0$，$\psi\left(x\right)>\psi\left(0\right)=1>0$，成立．
+\item[$k\geq3$ 时：]$\psi'\left(x\right)=0$ 的解为 $x_1=\mathrm e^{k-2}-1>0$，$\psi\left(x\right)$ 在 $\left(0,x_1\right]$ 上严格减，在 $\left[x_1,+\infty\right)$ 上严格增，最小值为
+$$
+\psi\left(x_1\right)=\mathrm e^{k-2}\left(k-1\right)-k\left(\mathrm e^{k-2}-1\right)=k-\mathrm e^{k-2} .
+$$
+$k=3$ 时 $\psi\left(x_1\right)=3-\mathrm e>0$，成立；$k\geq4$ 时，$y=x-\mathrm e^{x-2}$ 在 $\left[2,+\infty\right)$ 上严格减，$k-\mathrm e^{k-2}\leq4-\mathrm e^2<0$，不成立．
+\end{branches}
+
+\result{所以 $k$ 的最大值为 $3$．}
+\end{solution}
+
+\begin{remark}
+解法一的零点 $x_0$ 不能求出，以 $\ln\left(x_0+1\right)=x_0-1$ 代换对数，最小值化为 $x_0+1$，整数答案由 $x_0$ 所在的区间确定；解法二保留参数，导函数的零点 $\mathrm e^{k-2}-1$ 可以求出，最小值 $k-\mathrm e^{k-2}$ 的符号对整数 $k$ 逐个判断．
+\end{remark}
+
+\section{零点与恒成立}
+
+\begin{conclusion}[零点的个数]\label{c17:zero}
+\begin{points}
+\item 函数在严格单调的区间上至多有一个零点；零点的存在性见第五课结论（零点的存在与唯一）．
+\item 求零点个数：求单调区间与极值，在每个单调区间上由端点值或取定的点的函数值的符号判断零点的有无．方程 $f\left(x\right)=m$ 的实根个数等于直线 $y=m$ 与曲线 $y=f\left(x\right)$ 的公共点个数．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[导数的端点判据]\label{c17:ineq}
+（必要性探路的一般做法见第十六课）设 $F\left(x_0\right)=0$，$F'\left(x\right)$ 在 $x_0$ 处连续．若 $F'\left(x_0\right)>0$，则 $F\left(x\right)$ 在 $x_0$ 右侧附近为正、左侧附近为负；若 $F'\left(x_0\right)<0$，则符号相反．由此得到 $F\left(x\right)>0$（或 $F\left(x\right)<0$）在 $x_0$ 一侧恒成立的必要条件：$F'\left(x_0\right)$ 的符号不能与之矛盾．
+\end{conclusion}
+
+\begin{derivation}
+\mbox{结论~\ref{c17:ineq}}：$F'\left(x\right)$ 在 $x_0$ 处连续且 $F'\left(x_0\right)>0$，则存在 $\delta>0$，$F'\left(x\right)>0$ 在 $\left(x_0-\delta,x_0+\delta\right)$ 内成立，$F\left(x\right)$ 在该区间上严格增，故 $x_0<x<x_0+\delta$ 时 $F\left(x\right)>F\left(x_0\right)=0$，$x_0-\delta<x<x_0$ 时 $F\left(x\right)<0$．
+\end{derivation}
+
+\begin{explanation}
+分离参数后最值在端点处取不到、须求极限时，可用放缩夹逼出下确界（例~11 解法二）；洛必达法则不在高中教材内，解答题中不宜作为依据．
+
+$F\left(x\right)$ 在该端点处的值为零时，改用导数的端点判据：由 $F'\left(x_0\right)$ 的符号得到参数的必要条件，再证明充分性．
+\end{explanation}
+
+\begin{attention}
+端点判据给出的临界值，恰是使 $F'\left(x_0\right)=0$ 的参数值（例~11 中 $k=-1$ 时 $G'\left(1\right)=0$），此时判据失效；临界值是否可取，须在充分性的证明中一并说明．
+\end{attention}
+
+\importance{2}
+% 题源ID：L17-MMS1-E10；类别：原题；精确路径：素材/2025一模/15-2025闵行一模.pdf；题号：T21（1）（2）；范围：保留定义与第（1）（2）问，略去第（3）问．
+\begin{example}[2025闵行一模·T21（1）（2）][70mm][\aux{\FigLxviiQuartic}]
+设函数 $y=f\left(x\right)$ 的定义域为 $\R$，集合 $M=\left\{x\mid f\left(x\right)=a,\ x\in\R\right\}$．若 $M$ 中有且仅有一个元素，则称 $a$ 为函数 $y=f\left(x\right)$ 的一个“$S$值”．
+\begin{parts}
+\item 设 $f\left(x\right)=x^2-2x$，求 $y=f\left(x\right)$ 的 $S$ 值；
+\item 设 $g\left(x\right)=3x^4-\left(4k+4\right)x^3+6kx^2+1$，且 $0<k\leq1$，若 $y=g\left(x\right)$ 的函数值中不存在 $S$ 值，求实数 $k$ 取值的集合．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\cue{（2）特征：$S$ 值即直线 $y=a$ 与曲线恰有一个公共点；首项系数为正的四次函数的最小值若只在一点取到，即为 $S$ 值}{求导得 $g'\left(x\right)=12x\left(x-k\right)\left(x-1\right)$，比较两个极小值 $g\left(0\right)=1$ 与 $g\left(1\right)=2k$．}
+
+\map{\casesplit{$k$ 的取值}{\when{$k=1$}{最小值 $1$ 只在 $x=0$ 处取到，不合题意}\\\when{$0<k<1$，$k\neq\frac12$}{较小的极小值只在一点取到，不合题意}\\\when{$k=\frac12$}{$g\left(x\right)=3x^2\left(x-1\right)^2+1$，须证明无 $S$ 值}}}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $x^2-2x=a\iff\left(x-1\right)^2=a+1$，方程有且仅有一个解当且仅当 $a+1=0$．
+
+\result{所以 $S$ 值为 $-1$．}
+\item $a$ 是 $S$ 值当且仅当直线 $y=a$ 与曲线 $y=g\left(x\right)$ 恰有一个公共点．
+
+求导得
+$$
+g'\left(x\right)=12x^3-12\left(k+1\right)x^2+12kx=12x\left(x-k\right)\left(x-1\right) .
+$$
+\begin{branches}
+\item[$k=1$ 时：]$g'\left(x\right)=12x\left(x-1\right)^2$，$g\left(x\right)$ 在 $\left(-\infty,0\right]$ 上严格减，在 $\left[0,+\infty\right)$ 上严格增（$x=1$ 是孤立的零点）．
+
+最小值 $g\left(0\right)=1$ 只在 $x=0$ 处取到，$1$ 是 $S$ 值，不合题意．
+\item[$0<k<1$ 时：]$g\left(x\right)$ 在 $\left(-\infty,0\right]$、$\left[k,1\right]$ 上严格减，在 $\left[0,k\right]$、$\left[1,+\infty\right)$ 上严格增，极小值 $g\left(0\right)=1$，$g\left(1\right)=2k$．
+
+若 $g\left(0\right)\neq g\left(1\right)$，较小的极小值是 $g\left(x\right)$ 的最小值，只在一个点取到，是 $S$ 值，不合题意．
+\item[$g\left(0\right)=g\left(1\right)$ 时：]即 $k=\dfrac12$，$g\left(x\right)=3x^4-6x^3+3x^2+1=3x^2\left(x-1\right)^2+1$．
+\end{branches}
+
+下面说明 $k=\dfrac12$ 时 $g\left(x\right)$ 的函数值中不存在 $S$ 值．
+
+\method{解法一（逐段计数）}$g\left(x\right)$ 在 $\left(-\infty,0\right]$、$\left[\dfrac12,1\right]$ 上严格减，在 $\left[0,\dfrac12\right]$、$\left[1,+\infty\right)$ 上严格增，$g\left(0\right)=g\left(1\right)=1$，$g\left(\dfrac12\right)=\dfrac{19}{16}$，且 $\left\lvert x\right\rvert$ 足够大时 $g\left(x\right)$ 大于任意给定的数．
+
+由\mbox{结论~\ref{c17:zero}（2）}，方程 $g\left(x\right)=a$：$a<1$ 时无解，$a=1$ 时两解，$1<a<\dfrac{19}{16}$ 时四解，$a=\dfrac{19}{16}$ 时三解，$a>\dfrac{19}{16}$ 时两解（右图）．
+
+\method{解法二（对称性）}由 $g\left(1-x\right)=3\left(1-x\right)^2x^2+1=g\left(x\right)$，方程 $g\left(x\right)=a$ 的解关于 $x=\dfrac12$ 成对出现，只有一个解时该解为 $\dfrac12$．
+
+而 $g\left(x\right)=g\left(\dfrac12\right)=\dfrac{19}{16}$ 化为 $x\left(x-1\right)=\pm\dfrac14$，除 $x=\dfrac12$ 外还有解 $x=\dfrac{1\pm\sqrt2}2$．
+
+\result{所以 $k$ 取值的集合为 $\left\{\dfrac12\right\}$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+方程 $g\left(x\right)=a$ 的解的个数由单调区间与极值决定：两个极小值不等时，较小者只取到一次．
+
+$k=\dfrac12$ 时，解法一逐段计数，须写出每个单调区间端点处的函数值，适用于一般情形；解法二利用 $g\left(1-x\right)=g\left(x\right)$，解成对出现，只检验对称轴处的值，计算最少．
+\end{remark}
+
+\importance{3}
+% 题源ID：L17-MMS1-E11；类别：规范化整理；精确路径：素材/函数专题补充/2024届七宝中学高三期末原卷.pdf；题号：T21（2）（3）；范围：略去第（1）问；第（3）问补写“对任意 a∈(1,2)”与“恒成立”，题意与原卷一致（原卷参数只限定 1<a<2）．
+\begin{example}[2023学年七宝中学高三期末·T21（2）（3）][90mm][\aux{\FigLxviiHc}]
+已知函数 $f\left(x\right)=\left(a-1\right)\mathrm e^x-b\mathrm e^{-x}-ax$（$a,b\in\R$）．
+\begin{parts}
+\item 当 $b=1$ 时，$f\left(x\right)$ 既存在极大值，又存在极小值，求 $a$ 的取值范围；
+\item 当 $b=1$ 时，对任意 $a\in\left(1,2\right)$，记 $x_1$、$x_2$ 分别为 $f\left(x\right)$ 的极大值点和极小值点，若不等式 $f\left(x_1\right)+kf\left(x_2\right)>0$ 恒成立，求实数 $k$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）\goal{两个极值点}\from$f'\left(x\right)$ 有两个变号零点\from\paths{\ok{因式分解：零点 $0$、$-\ln\left(a-1\right)$}\from\need{$a>1$\\$a\neq2$}\\[2pt]\no{令 $s=\mathrm e^x$}{须讨论首项系数与两正根}}}
+
+\begin{explore}
+\xobs （2）$x_1=0$，$x_2=-\ln c$（$c=a-1\in\left(0,1\right)$），条件化为 $G\left(c\right)=\left(c-1\right)+kK\left(c\right)>0$ 恒成立，其中 $K\left(c\right)=f\left(x_2\right)<0$．
+\xtry 求 $G\left(c\right)$ 在 $\left(0,1\right)$ 上的最小值．
+\xstuck $G'\left(c\right)=1+k\omega\left(c\right)$ 的零点求不出，且 $G$ 在端点 $c\to1$ 处趋于 $0$，最小值未必存在．
+\xturn $G\left(1\right)=0$，端点处的导数决定附近的符号：$G'\left(1\right)=1+k>0$ 时左侧附近为负，得必要条件 $k\leq-1$，再证充分性（解法一）；或分离参数，夹逼 $h\left(c\right)=\dfrac{1-c}{K\left(c\right)}$ 的下确界（解法二）．
+\xpath \map{必要：$k\leq-1$\so{}充分：$G\left(c\right)\geq2\left(c-1\right)-\left(c+1\right)\ln c>0$}
+\xcheck 解法二：$-1<h\left(c\right)\leq-c$，$-1<k<0$ 时取 $c=-k$ 不成立，同样得 $k\leq-1$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$b=1$ 时，求导得
+$$
+f'\left(x\right)=\left(a-1\right)\mathrm e^x+\mathrm e^{-x}-a=\frac{\left[\left(a-1\right)\mathrm e^x-1\right]\left(\mathrm e^x-1\right)}{\mathrm e^x} .
+$$
+\begin{parts}
+\item \begin{branches}
+\item[$a\leq1$ 时：]$\left(a-1\right)\mathrm e^x-1<0$，$f'\left(x\right)$ 在 $\left(-\infty,0\right)$ 上为正、在 $\left(0,+\infty\right)$ 上为负，只有极大值，不合题意．
+\item[$a>1$ 时：]$f'\left(x\right)$ 的零点为 $0$ 与 $-\ln\left(a-1\right)$．
+
+$a=2$ 时二者重合，$f'\left(x\right)=\dfrac{\left(\mathrm e^x-1\right)^2}{\mathrm e^x}\geq0$，无极值；$a\neq2$ 时两个零点不同，每个因式在其零点两侧变号，由\mbox{结论~\ref{c17:ext}（1）}，$f\left(x\right)$ 有一个极大值点和一个极小值点．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left(1,2\right)\cup\left(2,+\infty\right)$．}
+\item 记 $c=a-1\in\left(0,1\right)$，则 $-\ln c>0$，$f'\left(x\right)$ 在 $\left(-\infty,0\right)$、$\left(-\ln c,+\infty\right)$ 上为正，在 $\left(0,-\ln c\right)$ 上为负，$x_1=0$，$x_2=-\ln c$．
+
+计算得
+$$
+f\left(x_1\right)=c-1,\qquad f\left(x_2\right)=1-c+\left(c+1\right)\ln c .
+$$
+记 $K\left(c\right)=1-c+\left(c+1\right)\ln c$，$G\left(c\right)=\left(c-1\right)+kK\left(c\right)$，条件即 $G\left(c\right)>0$ 对一切 $c\in\left(0,1\right)$ 成立．
+
+$K'\left(c\right)=\ln c+\dfrac1c$，记 $\omega\left(c\right)=\ln c+\dfrac1c$，$\omega'\left(c\right)=\dfrac{c-1}{c^2}<0$，$\omega\left(c\right)$ 在 $\left(0,1\right]$ 上严格减，$\omega\left(c\right)>\omega\left(1\right)=1$．
+
+所以 $K\left(c\right)$ 在 $\left(0,1\right]$ 上严格增，$K\left(c\right)<K\left(1\right)=0$．
+
+\method{解法一（导数的端点判据）}
+\begin{steps}
+\item 必要性．
+
+$k\geq0$ 时 $G\left(c\right)<0$，不合题意．
+
+$-1<k<0$ 时，$G\left(1\right)=0$，$G'\left(c\right)=1+k\omega\left(c\right)$ 在 $c=1$ 处连续，$G'\left(1\right)=1+k>0$．
+
+由\mbox{结论~\ref{c17:ineq}}，$G\left(c\right)$ 在 $c=1$ 左侧附近为负，不合题意．
+
+故 $k\leq-1$．
+\item 充分性．
+
+设 $k\leq-1$，由 $K\left(c\right)<0$ 得 $kK\left(c\right)\geq-K\left(c\right)$，
+$$
+G\left(c\right)\geq\left(c-1\right)-K\left(c\right)=2\left(c-1\right)-\left(c+1\right)\ln c .
+$$
+记 $\mu\left(c\right)=\ln c-\dfrac{2\left(c-1\right)}{c+1}$，$\mu'\left(c\right)=\dfrac1c-\dfrac4{\left(c+1\right)^2}=\dfrac{\left(c-1\right)^2}{c\left(c+1\right)^2}>0$，$\mu\left(c\right)$ 在 $\left(0,1\right]$ 上严格增，$\mu\left(c\right)<\mu\left(1\right)=0$，故 $G\left(c\right)\geq-\left(c+1\right)\mu\left(c\right)>0$．
+\end{steps}
+
+\method{解法二（分离参数）}由 $K\left(c\right)<0$，条件化为 $k<h\left(c\right)=\dfrac{1-c}{K\left(c\right)}$ 对一切 $c\in\left(0,1\right)$ 成立．
+
+下界：由解法一第二步的不等式 $\mu\left(c\right)<0$，即 $\left(c+1\right)\ln c<2\left(c-1\right)$，得 $-K\left(c\right)>1-c$，$h\left(c\right)>-1$．
+
+上界：由 $\ln x\leq x-1$ 得 $\ln\dfrac1c\leq\dfrac1c-1$，即 $\ln c\geq1-\dfrac1c$，于是 $K\left(c\right)\geq1-c+\left(c+1\right)\cdot\dfrac{c-1}c=-\dfrac{1-c}c$，$0<-K\left(c\right)\leq\dfrac{1-c}c$，$h\left(c\right)\leq-c$．
+
+所以 $-1<h\left(c\right)\leq-c$．
+\begin{branches}
+\item[$k\leq-1$ 时：]$k<h\left(c\right)$ 恒成立；
+\item[$-1<k<0$ 时：]取 $c=-k\in\left(0,1\right)$，$h\left(c\right)\leq-c=k$，不成立；
+\item[$k\geq0$ 时：]$h\left(c\right)<0\leq k$，不成立．
+\end{branches}
+
+\result{所以 $k$ 的取值范围是 $\left(-\infty,-1\right]$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$h\left(c\right)$ 的下确界 $-1$ 取不到（右图），由第一课结论（恒成立与存在性的最值转化），$k$ 可取 $-1$．
+
+解法一不求极限，以导数的端点判据，由 $G\left(1\right)=0$ 与 $G'\left(1\right)$ 的符号得到必要条件；解法二分离参数，以 $\ln x\leq x-1$ 放缩得 $-1<h\left(c\right)\leq-c$，夹逼出下确界，并给出反例 $c=-k$．
+
+第（1）问须排除两零点重合的 $a=2$．
+\end{remark}
+
+\section{综合运用}
+
+\importance{3}
+% 题源ID：L17-MMS1-E12；类别：原题；精确路径：素材/2023二模/09-2023金山二模.pdf；题号：T21（2）（3）；范围：保留定义与第（2）（3）问，略去第（1）问．
+\begin{example}[2023金山二模·T21（2）（3）][90mm][\aux{\FigLxviiThreeTangent}]
+若函数 $y=f\left(x\right)$ 在 $x=x_0$ 处取得极值，且 $f\left(x_0\right)=\lambda x_0$（常数 $\lambda\in\R$），则称 $x_0$ 是函数 $y=f\left(x\right)$ 的“$\lambda$相关点”．
+\begin{parts}
+\item 若函数 $y=kx^2-2\ln x$（常数 $k\in\R$）存在“$1$相关点”，求 $k$ 的值；
+\item 设函数 $y=f\left(x\right)$ 的表达式为 $f\left(x\right)=ax^3+bx^2+cx$（常数 $a$、$b$、$c\in\R$ 且 $a\neq0$），若函数 $y=f\left(x\right)$ 有两个不相等且均不为零的“$2$相关点”，过点 $P\left(1,2\right)$ 存在 $3$ 条直线与曲线 $y=f\left(x\right)$ 相切，求实数 $a$ 的取值范围．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\map{（1）\need{$kx_0^2=1$（极值点）\\$kx_0^2-2\ln x_0=x_0$}\so$x_0+2\ln x_0=1$\so\paths{\ok{左边严格增，$x_0=1$ 唯一}\\\no{解方程}{超越方程}}\so$k=1$}
+
+\begin{explore}
+\xobs （2）两个非零“$2$相关点”既是 $f'\left(x\right)$ 的零点，又满足 $f\left(x_i\right)=2x_i$；过 $P$ 的切线条数由切点方程的实根个数决定．
+\xtry 设出 $x_1$、$x_2$，分别列方程组求 $a$、$b$、$c$．
+\xstuck 方程组含 $x_1$、$x_2$ 与三个系数，解出后根式复杂．
+\xturn 不求 $x_1$、$x_2$：$f'\left(x\right)$ 与 $ax^2+bx+c-2$ 有相同的两个根，二者成比例，比较系数得 $b=0$，$c=3$．
+\xpath \map{$f\left(x\right)=ax^3+3x$，$a<0$\so$u\left(t\right)=2at^3-3at^2=1$ 有三个实根\so$u\left(0\right)<1<u\left(1\right)$}
+\xcheck 极大值 $u\left(1\right)=-a>1$，得 $a<-1$；三次曲线不同点处的切线不重合，三个根对应三条切线．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $y'=2kx-\dfrac2x=\dfrac{2\left(kx^2-1\right)}x$（$x>0$）．
+
+$k\leq0$ 时 $y'<0$，无极值点．
+
+$k>0$ 时，$y'$ 在 $x_0=\dfrac1{\sqrt k}$ 左负右正，$x_0$ 是唯一的极值点，且 $kx_0^2=1$．
+
+“$1$相关点”的条件为 $kx_0^2-2\ln x_0=x_0$，即 $x_0+2\ln x_0-1=0$．
+
+函数 $y=x+2\ln x-1$ 在 $\left(0,+\infty\right)$ 上严格增，且 $x=1$ 时为零，故 $x_0=1$．
+
+\result{所以 $k=1$．}
+\item 先确定 $b$、$c$．
+
+$f'\left(x\right)=3ax^2+2bx+c$ 至多有两个零点，故两个“$2$相关点” $x_1$、$x_2$ 恰为 $f'\left(x\right)$ 的两个零点，$f'\left(x\right)=3a\left(x-x_1\right)\left(x-x_2\right)$．
+
+又 $f\left(x_i\right)=2x_i$ 且 $x_i\neq0$，得 $ax_i^2+bx_i+c-2=0$（$i=1,2$），$ax^2+bx+c-2=a\left(x-x_1\right)\left(x-x_2\right)$．
+
+于是
+$$
+3ax^2+2bx+c=3\left(ax^2+bx+c-2\right) .
+$$
+对一切 $x$ 成立，比较系数得 $b=0$，$c=3$．
+
+此时 $f'\left(x\right)=3ax^2+3$ 有两个不同零点当且仅当 $a<0$，零点 $\pm\dfrac1{\sqrt{-a}}$ 非零，两侧变号，满足题设．
+
+再求切线条数．
+
+由\mbox{结论~\ref{c17:tan}（2）}，切点横坐标 $t$ 满足 $2-\left(at^3+3t\right)=\left(3at^2+3\right)\left(1-t\right)$，整理得
+$$
+2at^3-3at^2=1 .
+$$
+三次函数图像在不同点处的切线不重合，过 $P$ 有 $3$ 条切线当且仅当上述方程有三个不同实根．
+
+记 $u\left(t\right)=2at^3-3at^2$，$u'\left(t\right)=6at\left(t-1\right)$．
+
+$a<0$ 时，$u\left(t\right)$ 在 $\left(-\infty,0\right]$ 上严格减，在 $\left[0,1\right]$ 上严格增，在 $\left[1,+\infty\right)$ 上严格减，极小值 $u\left(0\right)=0$，极大值 $u\left(1\right)=-a$；$t\to-\infty$ 时 $u\left(t\right)\to+\infty$，$t\to+\infty$ 时 $u\left(t\right)\to-\infty$．
+
+由\mbox{结论~\ref{c17:zero}（2）}，直线 $y=1$ 与 $y=u\left(t\right)$ 有三个公共点当且仅当 $0<1<-a$，即 $a<-1$（右图为 $a=-2$）．
+
+\result{所以 $a$ 的取值范围是 $\left(-\infty,-1\right)$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+$f\left(1\right)=a+3$，$a<-1$ 时 $P$ 不在曲线上．
+\end{remark}
+
+\importance{2}
+% 题源ID：L17-MMS1-E13；类别：规范化整理；精确路径：素材/2025二模/13-2025ğĈĈÖĥŝÄ£.pdf（2025黄浦二模，文件名乱码，页眉为“上海市黄浦区 2025 届高三二模数学试卷”）；题号：T21（3）；范围：保留性质 H 的定义与第（3）问，略去第（1）（2）问；原卷“f(x)≥b”的不等号字形缺失，据原卷参考答案补写．
+\begin{example}[2025黄浦二模·T21（3）][80mm]
+设 $D$ 是 $\R$ 的一个非空子集，函数 $y=f\left(x\right)$ 的定义域为 $D$．若 $y=f\left(x\right)$ 在 $D$ 上不是单调函数，且存在常数 $b$，使得 $f\left(x\right)\geq b$ 对任意的 $x\in D$ 成立，则称函数 $y=f\left(x\right)$ 具有性质 $\mathrm H$，称 $b$ 为该函数的一个下界．设 $0<a\leq1$，$f\left(x\right)=\ln\left(x+1\right)+ax\left(x-2\right)$，$D=\left(0,1\right)$．若函数 $y=f\left(x\right)$，$x\in D$ 具有性质 $\mathrm H$，求 $a$ 的取值范围；当 $a$ 在上述范围内变化时，若 $b$ 总是该函数的下界，求 $b$ 的取值范围．
+\end{example}
+
+\begin{thinkmap}
+\map{\goal{在 $\left(0,1\right)$ 上不单调}\from\paths{\ok{$f'\left(x\right)$ 在 $\left(0,1\right)$ 内变号}\so$a>\frac12$\\[2pt]\no{按定义取点比较}{须对每个 $a$ 取点}}}
+
+\begin{explore}
+\xobs “$b$ 总是下界”须对一切 $x\in\left(0,1\right)$ 与 $a\in\left(\dfrac12,1\right]$ 成立，$b$ 不大于 $f$ 关于 $x$、$a$ 两个变量的最小值．
+\xtry 对每个 $a$ 求 $f$ 的最小值 $f\left(x_0\right)$，$x_0=\sqrt{\dfrac{2a-1}{2a}}$，再对 $a$ 求最小值．
+\xstuck $x_0$ 含根式，$f\left(x_0\right)$ 作为 $a$ 的函数求导繁琐．
+\xturn 以 $x_0$ 为主元，用 $a=\dfrac1{2\left(1-x_0^2\right)}$ 代换（解法一）；或交换求最小值的次序，$f$ 关于 $a$ 为严格减的一次函数，先取 $a=1$（解法二）．
+\xpath \map{$\min\limits_af=p\left(x\right)=\ln\left(x+1\right)+x^2-2x$\so{}$p\left(x\right)$ 在 $x=\frac{\sqrt2}2$ 处最小\so$b\leq\frac12-\sqrt2+\ln\left(1+\frac{\sqrt2}2\right)$}
+\xcheck 解法一中 $m\left(x_0\right)$ 在 $\left(0,\dfrac{\sqrt2}2\right]$ 上严格减，最小值同在 $x_0=\dfrac{\sqrt2}2$（$a=1$）处取得．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+$f'\left(x\right)=\dfrac1{x+1}+2a\left(x-1\right)=\dfrac{2ax^2+1-2a}{x+1}$．
+
+\begin{branches}
+\item[$0<a\leq\dfrac12$ 时：]$f'\left(x\right)>0$，$f\left(x\right)$ 在 $D$ 上严格增，不具有性质 $\mathrm H$．
+\item[$\dfrac12<a\leq1$ 时：]$f'\left(x\right)$ 的零点 $x_0=\sqrt{\dfrac{2a-1}{2a}}\in\left(0,\dfrac{\sqrt2}2\right]$，$f\left(x\right)$ 在 $\left(0,x_0\right]$ 上严格减，在 $\left[x_0,1\right)$ 上严格增，不单调且有最小值 $f\left(x_0\right)$．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left(\dfrac12,1\right]$．}
+
+$b$ 总是下界，当且仅当 $b\leq f\left(x\right)$ 对一切 $x\in\left(0,1\right)$ 与 $a\in\left(\dfrac12,1\right]$ 成立，即 $b$ 不大于 $f\left(x\right)$ 关于 $x$、$a$ 两个变量的最小值．
+
+\method{解法一（零点代换）}先对 $x$ 求最小值．
+
+由 $f'\left(x_0\right)=0$ 得 $a=\dfrac1{2\left(1-x_0^2\right)}$，$x_0$ 随 $a$ 严格增，取遍 $\left(0,\dfrac{\sqrt2}2\right]$．
+
+最小值
+$$
+f\left(x_0\right)=\ln\left(1+x_0\right)-\frac{x_0\left(2-x_0\right)}{2\left(1-x_0^2\right)}=m\left(x_0\right) .
+$$
+$m'\left(x\right)=\dfrac1{1+x}-\dfrac{1-x+x^2}{\left(1-x^2\right)^2}=\dfrac{x^2\left(x-2\right)}{\left(1-x^2\right)^2}<0$，$m\left(x\right)$ 在 $\left(0,\dfrac{\sqrt2}2\right]$ 上严格减，最小值为 $m\left(\dfrac{\sqrt2}2\right)=\ln\left(1+\dfrac{\sqrt2}2\right)+\dfrac12-\sqrt2$，此时 $a=1$．
+
+\method{解法二（变更主元）}固定 $x\in\left(0,1\right)$，$x\left(x-2\right)<0$，$f\left(x\right)$ 是 $a$ 的严格减的一次函数，在 $a=1$ 处取最小值 $p\left(x\right)=\ln\left(x+1\right)+x^2-2x$．
+
+$p'\left(x\right)=\dfrac{2x^2-1}{x+1}$，$p\left(x\right)$ 在 $\left(0,\dfrac{\sqrt2}2\right]$ 上严格减，在 $\left[\dfrac{\sqrt2}2,1\right)$ 上严格增，最小值为 $p\left(\dfrac{\sqrt2}2\right)=\ln\left(1+\dfrac{\sqrt2}2\right)+\dfrac12-\sqrt2$．
+
+\result{所以 $b$ 的取值范围是 $\left(-\infty,\dfrac12-\sqrt2+\ln\left(1+\dfrac{\sqrt2}2\right)\right]$．}
+\end{solution}
+
+\begin{remark}
+性质 $\mathrm H$ 要求函数不单调，化为 $f'\left(x\right)$ 在 $D$ 内变号．
+
+双变量的最小值可按任一顺序求：解法一以 $f'\left(x_0\right)=0$ 将 $a$ 表示为 $x_0$ 的函数，再对 $x_0$ 求最小值；解法二先对 $a$ 求最小值，$f\left(x\right)$ 关于 $a$ 是一次函数，最小值在端点 $a=1$ 处取得，计算较简．
+\end{remark}

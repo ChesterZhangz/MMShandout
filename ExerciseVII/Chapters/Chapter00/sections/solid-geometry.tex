@@ -1,0 +1,78 @@
+% !FRR editorial-standard: 2026-07
+% 仅收录本册20节所需定义；保留范围及对应Exercise见book/foundations-scope.json．
+% 2026-11-12 第六轮：六条几何公理由原 geometry-axioms.tex 移到平行的定义之后、角的定义之前（角与正射影的定义要用到过一点作平行线、两个平面的交线）；
+% 交线在公理中命名；二面角只用到两条直线垂直，排在直线与平面垂直之前；删去未使用的空间直角坐标系；多边形区域并入棱锥的定义，补入棱锥与二面角的记号及正棱锥．
+\begin{definition}[所属关系与交集]\label{def:foundation:incidence}
+  以 $A,B,P$ 等表示点，$a,b,l$ 等表示直线，$\alpha,\beta$ 等表示平面．$P\in a$、$P\in\alpha$ 分别表示点在线上、点在面内；$a\subseteq\alpha$ 表示直线 $a$ 的每个点都在平面 $\alpha$ 内．$a\cap\alpha=\left\{P\right\}$ 表示二者唯一的公共点为 $P$；$\alpha\cap\beta=l$ 表示二者的公共点恰好组成直线 $l$．直线与平面恰有一个公共点时，称它们相交，该点称为交点．
+\end{definition}
+
+\begin{definition}[共面、相交与异面]\label{def:foundation:coplanarity}
+  若一些点在同一条直线上，称它们共线；若一些点或直线同在一个平面内，称它们共面．两条不同直线有且只有一个公共点时，称为相交直线\mbox{（如图~\ref{fig:foundation:coplanar-lines}）}．若不存在同时包含两条直线的平面，称这两条直线为异面直线\mbox{（如图~\ref{fig:foundation:skew-lines}）}．两个不同平面有公共点时，称为相交平面\mbox{（如图~\ref{fig:foundation:intersecting-planes}）}．
+  \EVSpatialIncidenceFigures
+\end{definition}
+
+\begin{definition}[平行]\label{def:foundation:parallel}
+  同一平面内没有公共点的两条直线称为平行直线，记为 $a\parallel b$\mbox{（如图~\ref{fig:foundation:parallel-lines}）}．直线 $a$ 与平面 $\alpha$ 没有公共点时，称它们平行，记为 $a\parallel\alpha$\mbox{（如图~\ref{fig:foundation:line-plane-parallel}）}；两个没有公共点的平面称为平行平面，记为 $\alpha\parallel\beta$\mbox{（如图~\ref{fig:foundation:parallel-planes}）}．
+  \EVSpatialParallelFigures
+\end{definition}
+
+\begin{axiom}[两点确定直线]\label{ax:foundation:line}
+  经过两个不同点，有且只有一条直线．
+\end{axiom}
+
+\begin{axiom}[直线在平面内]\label{ax:foundation:line-in-plane}
+  若直线上的两个不同点在一个平面内，则这条直线在该平面内．
+\end{axiom}
+
+\begin{axiom}[三点确定平面]\label{ax:foundation:plane}
+  经过三个不共线的点，有且只有一个平面．
+\end{axiom}
+
+\begin{axiom}[平面内的平行线]\label{ax:foundation:planar-parallel}
+  在同一平面内，经过直线外一点，有且只有一条直线与原直线平行．
+\end{axiom}
+
+\begin{axiom}[平行关系的传递性]\label{ax:foundation:parallel-transitivity}
+  两条不同直线若都平行于同一条直线，则它们互相平行．
+\end{axiom}
+
+\begin{definition}[两条直线所成的角与垂直]\label{def:solid:line-angle}
+  对两条相交直线，取它们所成角中不大于 $\dfrac\pi2$ 的角作为它们所成的角；两条平行或重合直线所成的角规定为 $0$．
+
+  对两条异面直线 $a,b$，在两直线外取点 $O$，分别过 $O$ 作 $a,b$ 的平行线，取这两条相交直线所成的角，称为 $a,b$ 所成的角，其范围为 $\left(0,\dfrac\pi2\right]$，由等角定理，它与 $O$ 的选取无关．两条直线所成的角为 $\dfrac\pi2$ 时，称它们互相垂直，记为 $a\perp b$．
+\end{definition}
+
+\begin{definition}[二面角及其平面角]\label{def:solid:dihedral-angle}
+  平面内一条直线将平面分成两侧，每一侧连同这条边界直线称为一个半平面．从一条直线出发的两个不共面的半平面组成的图形称为二面角，公共边界直线称为棱，两个半平面称为面．棱为直线 $AB$、点 $P,Q$ 分别在两个面内且不在棱上的二面角记为 $P$-$AB$-$Q$．
+
+  在棱上取点 $O$，以 $O$ 为端点，在两个半平面内分别作垂直于棱的射线；这两条射线所成的角称为二面角的平面角，其范围为 $\left(0,\pi\right)$，由等角定理，它与 $O$ 的选取无关．二面角的大小以其平面角的大小表示\mbox{（如图~\ref{fig:foundation:dihedral-plane-angle}）}．
+  \EVSpatialDihedralFigures
+\end{definition}
+
+
+\begin{definition}[直线与平面垂直]\label{def:solid:line-plane-perpendicular}
+  若直线 $l$ 与平面 $\alpha$ 相交于 $H$，且与 $\alpha$ 内的每一条直线都垂直，则称 $l$ 与 $\alpha$ 垂直，记为 $l\perp\alpha$．$l$ 称为 $\alpha$ 的垂线，$H$ 称为垂足\mbox{（如图~\ref{fig:foundation:perpendicular-foot}）}．
+\end{definition}
+
+\begin{definition}[正射影]\label{def:solid:orthogonal-projection}
+  若 $P\notin\alpha$，过 $P$ 作平面 $\alpha$ 的垂线（由教材，这样的垂线存在且唯一），垂足 $H$ 称为 $P$ 在 $\alpha$ 上的正射影\mbox{（如图~\ref{fig:foundation:perpendicular-foot}）}；若 $P\in\alpha$，规定其正射影为 $P$．一个图形内各点在 $\alpha$ 上的正射影组成的图形，称为原图形在 $\alpha$ 上的正射影．
+\end{definition}
+
+\begin{definition}[点到平面的距离]\label{def:solid:point-distance}
+  点 $P$ 不在平面 $\alpha$ 内时，设 $H$ 为 $P$ 在 $\alpha$ 上的正射影，$PH$ 称为 $P$ 到 $\alpha$ 的距离\mbox{（如图~\ref{fig:foundation:perpendicular-foot}）}；$P\in\alpha$ 时，距离规定为 $0$．
+\end{definition}
+
+\begin{definition}[直线与平面所成的角]\label{def:solid:line-plane-angle}
+  当直线 $l$ 与平面 $\alpha$ 相交且不垂直时，$l$ 与它在 $\alpha$ 上的正射影所成的锐角，称为 $l$ 与 $\alpha$ 所成的角\mbox{（如图~\ref{fig:foundation:line-plane-angle}）}．
+
+  $l\perp\alpha$ 时，该角规定为 $\dfrac\pi2$；$l\parallel\alpha$ 或 $l\subseteq\alpha$ 时，该角规定为 $0$．直线与平面所成的角的范围为 $\left[0,\dfrac\pi2\right]$．
+  \EVSpatialProjectionFigures
+\end{definition}
+
+\begin{definition}[棱锥与四面体]\label{def:solid:pyramid}
+  多边形及其内部组成的图形称为多边形区域，其中包括边界；三角形情形称为三角形区域．取一个多边形区域及该区域所在平面外一点 $P$，所有连接 $P$ 与该区域中各点的线段组成的几何体称为棱锥．该多边形区域称为底面，$P$ 称为顶点，顶点与底面各边组成的三角形区域称为侧面，顶点与底面各顶点的连线段称为侧棱，侧棱与底面的边统称为棱\mbox{（如图~\ref{fig:foundation:pyramid-faces}）}．
+
+  以 $P$ 为顶点、$\triangle ABC$ 为底面的棱锥记为 $P$-$ABC$，底面为其他多边形时类似．底面为三角形的棱锥称为三棱锥，也称四面体；底面为四边形时称为四棱锥．底面是正多边形，且顶点在底面上的正射影是底面中心的棱锥称为正棱锥．
+  \EVSpatialSectionFigures
+\end{definition}
+

@@ -1,0 +1,872 @@
+% 第十一课 空间中的角、距离与条件反求（MMS2）
+% 一份源码同时生成学生版与教师版；题源清单见 Lessons/Lesson11/SOURCES.md，验算见 checks/verify_mms2.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{异面直线所成的角与线面角}
+
+\term{异面直线所成的角}是在同一点引出与两直线方向相同的两条直线后，所得的锐角或直角．
+
+点 $P$ 在平面 $\alpha$ 内的\term{正射影}是从 $P$ 向 $\alpha$ 所作垂线的垂足 $O$．斜线 $PA$ 与 $\alpha$ 交于 $A$ 时，$AO$ 是 $AP$ 的正射影，锐角 $\angle PAO$ 是\term{斜线与平面所成的角}．
+
+\aux{\figurepair{\FigSkewAngle}{过 $O\in a$ 作 $b'\parallel b$，取 $a$ 与 $b'$ 的锐角}{\FigLinePlaneAngle}{$AO$ 为射影，$\theta=\angle PAO$，$\sin\theta=\dfrac{PO}{PA}$}}
+
+\begin{conclusion}[异面直线所成的角与线面角]\label{c12:line}
+\begin{points}
+\item 异面直线所成角的范围是 $\left(0,\dfrac\pi2\right]$；直线与平面所成角的范围是 $\left[0,\dfrac\pi2\right]$，直线与平面垂直时为 $\dfrac\pi2$，在平面内或与平面平行时为 $0$．
+\item 确定射影的依据：已知的直线与平面垂直；两条平行直线中的一条垂直于一个平面，另一条也垂直于这个平面；两个平面垂直时，一个平面内垂直于交线的直线垂直于另一个平面，因而一个平面内的点在另一个平面内的射影落在交线上．
+\item 斜线 $PA$ 与平面 $\alpha$ 交于 $A$，$P$ 在 $\alpha$ 内的射影为 $O$，则所成的角为 $\angle PAO$，$\sin\angle PAO=\dfrac{PO}{PA}=\dfrac d{PA}$，其中 $d$ 为 $P$ 到 $\alpha$ 的距离．
+\end{points}
+\end{conclusion}
+
+\aux{\centerfigure{\FigPlaneIntersectionFoot}{面面垂直时，从 $P$ 向交线作垂线，$O$ 即 $P$ 在 $\alpha$ 内的射影；$QH\parallel PO$}}
+
+\begin{explanation}
+求异面直线所成的角，可取其中一条直线上的顶点或中点，将另一条直线平移至该点，再选用边长可求的三角形计算．若在三角形中得到钝角，取其补角．
+
+求线面角时，若垂足容易确定，可用射影构成直角三角形；若只易求点到平面的距离，可用距离与斜线段长的比值求正弦．
+\end{explanation}
+
+\importance{2}
+% 题源ID：L11-MMS2-E01；类别：原题；精确路径：素材/2022一模/123-2022虹口一模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2022虹口一模·T10][36mm][\FigCubeCone]
+如图，在棱长为 $1$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，$P$ 为底面 $ABCD$ 内（包括边界）的动点，满足：直线 $D_1P$ 与直线 $CC_1$ 所成角的大小为 $\dfrac\pi6$，则线段 $DP$ 扫过的面积为\blank{$\dfrac\pi{12}$}．
+\end{example}
+
+\begin{thinkmap}
+$CC_1$ 可以平移为经过 $D_1$ 的 $DD_1$．这样给定角就落进直角三角形 $DD_1P$，而 $DD_1$ 不动，因而 $DP$ 为定长．求扫过的面积还需看定圆与正方形的哪些部分相交．
+\end{thinkmap}
+
+\begin{solution}
+$CC_1\parallel DD_1$，由异面直线所成角的定义，直线 $D_1P$ 与 $CC_1$ 所成的角等于 $D_1P$ 与 $DD_1$ 所成的角．
+
+$P=D$ 时两直线所成的角为 $0$，可排除．当 $P\neq D$ 时，$DD_1\perp DP$（直线与平面垂直的性质），故 $\angle DD_1P$ 是直角三角形 $DD_1P$ 的锐角，等于题设的 $\dfrac\pi6$．
+
+在 $\triangle DD_1P$ 中，$\tan\dfrac\pi6=\dfrac{DP}{DD_1}$，得 $DP=1\cdot\dfrac{\sqrt3}3=\dfrac{\sqrt3}3$．
+
+\centerfigure{\FigConeBase}{底面内线段 $DP$ 扫过四分之一圆面}
+
+半径 $\dfrac{\sqrt3}3$ 小于底面边长，圆在正方形内恰好截出 $\angle ADC$ 所夹的四分之一圆弧．反过来，弧上任一点都使 $DP=DD_1\tan\dfrac\pi6$，因而满足给定的角．线段 $DP$ 扫过这个四分之一圆面．
+
+\result{所以线段 $DP$ 扫过的面积为 $\dfrac14\pi\cdot\dfrac13=\dfrac\pi{12}$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L11-MMS2-E02；类别：原题；精确路径：素材/2023二模/06-2023静安二模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2023静安二模·T10][34mm][\FigCubeProjection]
+如图，正方体 $ABCD$-$A_1B_1C_1D_1$ 中，$E$ 为 $AB$ 的中点，$F$ 为正方形 $BCC_1B_1$ 的中心，则直线 $EF$ 与侧面 $BB_1C_1C$ 所成角的正切值是\blank{$\dfrac{\sqrt2}2$}．
+\end{example}
+
+\begin{thinkmap}
+$F$ 已在目标侧面内，射影只缺 $E$ 的垂足．$E$ 在 $AB$ 上，而 $AB$ 同时垂直于侧面内相交的 $BC$、$BB_1$，所以可取 $B$ 为垂足．所求正切来自直角三角形 $EBF$，其中 $BF$ 是面对角线的一半．
+\end{thinkmap}
+
+\begin{solution}
+$AB\perp BC$（正方形的邻边垂直），$AB\perp BB_1$（侧棱垂直于底面）．
+
+$BC$、$BB_1$ 在侧面 $BB_1C_1C$ 内交于 $B$，故 $AB\perp$ 该侧面（直线与平面垂直的判定定理）．
+
+点 $E$ 在 $AB$ 上，点 $F$ 在侧面内，所以 $E$ 的垂足为 $B$，$BF$ 是 $EF$ 在侧面内的射影，所求角为 $\angle EFB$．
+
+设棱长为 $a$．$E$ 为棱的中点，故 $EB=\dfrac a2$；$F$ 为侧面中心，故 $BF=\dfrac12BC_1=\dfrac{\sqrt2 a}2$．
+
+在直角三角形 $EBF$ 中，$\tan\angle EFB=\dfrac{EB}{BF}=\dfrac{a/2}{\sqrt2 a/2}=\dfrac{\sqrt2}2$．
+
+\centerfigure{\FigRightTriangleCut{1.17}{F}{B}{E}{sqrt(2)}{1}}{取棱长为 $2$，在截面 $\triangle EBF$ 中读出线面角 $\angle EFB$}
+
+\result{所以直线 $EF$ 与侧面 $BB_1C_1C$ 所成角的正切值为 $\dfrac{\sqrt2}2$．}
+\end{solution}
+
+\importance{3}
+% 题源ID：L11-MMS2-E03；类别：原题；精确路径：素材/2023一模/151-2023金山一模.pdf；题号：T17；范围：保留原题两问，仅统一符号和排版．
+\begin{example}[2023金山一模·T17][72mm][\FigSquarePyramidPBD]
+如图，在四棱锥 $P$-$ABCD$ 中，$PA\perp$ 底面 $ABCD$，底面 $ABCD$ 是正方形，$PA=AB$．
+\begin{parts}
+\item 证明：直线 $BD\perp$ 平面 $PAC$；
+\item 求直线 $PC$ 与平面 $PBD$ 所成的角的大小．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{parts}
+\item 要证 $BD\perp$ 平面 $PAC$，先找其中相交的 $AC$、$PA$．正方形给出 $BD\perp AC$，底面垂线给出 $BD\perp PA$．
+\item $C$ 在第（1）问的平面 $PAC$ 内，且该平面与平面 $PBD$ 垂直．若分别证明 $CH\perp PB$、$CH\perp PD$，两条垂直关系都待构造；由面面垂直，可在平面 $PAC$ 内只向交线 $PO$ 作垂线．
+
+若只求正弦，求出 $C$ 到平面 $PBD$ 的距离即可．正方形的中心 $O$ 是 $AC$ 的中点，可改求 $A$ 到同一平面的距离，再用四面体 $APBD$ 换底．
+\end{parts}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $BD\perp AC$（正方形的对角线互相垂直）．
+
+因 $PA\perp$ 底面 $ABCD$ 且 $BD$ 在底面内，$BD\perp PA$（直线与平面垂直的性质）．
+
+\result{$AC$、$PA$ 在平面 $PAC$ 内交于 $A$，所以 $BD\perp$ 平面 $PAC$（直线与平面垂直的判定定理）．}
+\item 设 $AC$ 与 $BD$ 交于点 $O$，连接 $PO$．
+
+所求角与整体缩放无关，取 $PA=AB=1$．则 $AC=\sqrt2$，$AO=OC=\dfrac{\sqrt2}2$．
+
+因 $PA\perp AC$，在直角三角形 $PAO$、$PAC$ 中分别得 $PO=\sqrt{1+\dfrac12}=\dfrac{\sqrt6}2$，$PC=\sqrt{1+2}=\sqrt3$．
+
+\method{解法一（几何法）}由（1），$BD\perp$ 平面 $PAC$，$BD\subset$ 平面 $PBD$，由平面与平面垂直的判定定理，平面 $PBD\perp$ 平面 $PAC$，交线为 $PO$．
+
+在平面 $PAC$ 内作 $CH\perp$ 直线 $PO$，垂足为 $H$，由平面与平面垂直的性质定理，$CH\perp$ 平面 $PBD$．
+
+所以 $PH$ 是 $PC$ 在平面 $PBD$ 内的射影，所求角 $\theta=\angle CPH$，有 $\sin\theta=\dfrac{CH}{PC}$．
+
+$PO^2+OC^2=2<PC^2=3$，所以 $\angle POC$ 为钝角（余弦定理），$H$ 在射线 $PO$ 上且在 $O$ 的外侧．
+
+\centerfigure{\FigSectionPAC}{平面 $PAC$ 内 $CH\perp PO$，垂足 $H$ 在 $PO$ 的延长线上}
+
+以 $OC$ 或 $PO$ 为底表示 $\triangle POC$ 的面积，得 $\dfrac12OC\cdot PA=\dfrac12PO\cdot CH$，故
+$$
+CH=\dfrac{OC\cdot PA}{PO}=\frac{\sqrt2/2}{\sqrt6/2}=\frac{\sqrt3}{3},
+\qquad \sin\theta=\dfrac{CH}{PC}=\dfrac13 .
+$$
+
+\result{所以直线 $PC$ 与平面 $PBD$ 所成的角为 $\arcsin\dfrac13$．}
+
+\method{解法二（等体积法）}$O$ 在平面 $PBD$ 内，也是 $AC$ 的中点．以 $O$ 为对称中心，平面 $PBD$ 保持不变，$A$、$C$ 互换，故两点到平面 $PBD$ 的距离相等，记为 $d$．
+
+$PB=PD=BD=\sqrt2$，$S_{\triangle PBD}=\dfrac{\sqrt3}4\cdot2=\dfrac{\sqrt3}2$．
+
+由 $V_{A\text{-}PBD}=V_{P\text{-}ABD}=\dfrac13\cdot\dfrac12\cdot1\cdot1\cdot1=\dfrac16$，得 $d=\dfrac{3\cdot\frac16}{\frac{\sqrt3}2}=\dfrac{\sqrt3}3$．
+
+由\mbox{结论~\ref{c12:line}（3）}，$\sin\theta=\dfrac d{PC}=\dfrac13$．
+
+\result{所以直线 $PC$ 与平面 $PBD$ 所成的角为 $\arcsin\dfrac13$．}
+\end{parts}
+\end{solution}
+
+\section{二面角：平面角的作法与向量求法}
+
+从同一条直线出发的两个半平面组成\term{二面角}，这条直线称为棱．在棱上任取一点，在指定的两个半平面内分别作垂直于棱的射线，所得夹角为二面角的平面角．平面的\term{法向量}是方向垂直于该平面的非零向量．
+
+\ifteacher
+\centerfigure{\scalebox{.85}{\FigPlaneAngle\hspace{.35cm}\FigThreePerp\hspace{.35cm}\FigDihedralProjectionCases\hspace{.35cm}\FigFoldAngle}}{从左至右为平面角的定义、三垂线定理、按垂足位置取角、翻折所成的平面角}
+\else
+\centerfigure{\FigPlaneAngle}{$OA$、$OB$ 都垂直于棱，$\angle AOB$ 为平面角}
+\fi
+
+\begin{conclusion}[平面角的作法]\label{c12:angle}
+\begin{points}
+\item 二面角的范围为 $\left[0,\pi\right]$．用垂直于棱的平面截两个半平面，所得两条射线构成平面角．
+\item 三垂线定理及其逆定理．若 $PA$ 是平面 $\alpha$ 的斜线，$A\in\alpha$，$O$ 是 $P$ 到 $\alpha$ 的垂足，则平面 $\alpha$ 内的直线 $a$ 满足 $a\perp OA\iff a\perp PA$．
+\item 作二面角 $P$-$l$-$Q$ 的平面角时，可将 $P$ 投影到半平面 $l$-$Q$ 所在平面得 $O$，再从 $O$ 向 $l$ 作垂线，垂足为 $B$．若 $O\notin l$，由三垂线定理得 $PB\perp l$，$O$ 与 $Q$ 同侧时取 $\angle PBO$，异侧时取其补角．若 $O\in l$ 且 $P\neq O$，则平面角为 $\dfrac\pi2$．
+\item 翻折时，以折痕为轴转动的一侧保持原有的长度与角．若折痕上的点 $O$ 引出的 $OA$、$OQ$ 分别在折痕两侧且都与其垂直，$A$ 翻折到 $P$ 后，$OP\perp$ 折痕，平面角为 $\angle POQ$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[空间角的向量公式]\label{c12:vec}
+设直线 $l$、$m$ 的方向向量分别为 $\vec u$、$\vec v$，平面的法向量为 $\vec n_1$、$\vec n_2$．
+\begin{points}
+\item 异面直线 $l$、$m$ 所成的角 $\theta$：$\cos\theta=\dfrac{\left\lvert\vec u\cdot\vec v\right\rvert}{\left\lvert\vec u\right\rvert\,\left\lvert\vec v\right\rvert}$．
+\item 直线 $l$ 与法向量为 $\vec n_1$ 的平面所成的角 $\theta$：$\sin\theta=\dfrac{\left\lvert\vec u\cdot\vec n_1\right\rvert}{\left\lvert\vec u\right\rvert\,\left\lvert\vec n_1\right\rvert}$．
+\item 二面角 $P$-$l$-$Q$ 的两个平面不重合时，取棱上一点 $O$，并设 $\vec n_1$、$\vec n_2$ 分别是半平面 $l$-$P$、$l$-$Q$ 所在平面的法向量．$\vec n_1\cdot\overrightarrow{OQ}$ 为正时，$\vec n_1$ 指向二面角内部，为负时指向外部；$\vec n_2$ 的指向以 $\vec n_2\cdot\overrightarrow{OP}$ 判断．两个数量积异号时，平面角等于两法向量的夹角；同号时，平面角为该夹角的补角．
+\end{points}
+\end{conclusion}
+
+\aux{\figurepair{\FigDirectionCos}{方向取反，两个夹角互补，余弦绝对值相同}{\FigLineNormal}{线面角 $\theta$ 与斜线同法线所成的锐角 $\varphi$ 互余}}
+
+\begin{derivation}
+$l$ 与平面的法线所成的角与 $l$ 和平面所成的角互余，得线面角的公式．
+
+二面角的两个法向量都平行于垂直于棱的截面；在这个截面内，设平面角的两边为 $OA$、$OB$，$\angle AOB=\theta$，$\vec n_1$ 指向内部、$\vec n_2$ 指向外部时，$\overrightarrow{OA}$、$\overrightarrow{OB}$ 按同一方向旋转 $\dfrac\pi2$ 后分别与 $\vec n_1$、$\vec n_2$ 同向（下图），所以 $\left\langle\vec n_1,\vec n_2\right\rangle=\theta$；改变其中一个法向量的指向，夹角变为 $\pi-\theta$．
+
+\centerfigure{\FigNormalSection}{$\vec n_1$ 朝内、$\vec n_2$ 朝外时，夹角为 $\theta$}
+\end{derivation}
+
+\begin{explanation}
+棱是两个等腰三角形的公共底边时，在棱的中点可同时作出两条垂线．若已知某点在另一面上的射影，可用三垂线定理．平面已有垂线时，它的方向向量可作法向量．
+\end{explanation}
+
+\importance{2}
+% 题源ID：L11-MMS2-E04；类别：规范化整理；精确路径：素材/2023一模/150-2023奉贤一模.pdf；题号：T18；范围：保留原题两问，“∠BDC=arccos(9/25)”写为“cos∠BDC=9/25”．
+\begin{example}[2023奉贤一模·T18][72mm][\FigIsoscelesTetra]
+如图，在四面体 $ABCD$ 中，已知 $BA=BD=CA=CD$，点 $E$ 是 $AD$ 的中点．
+\begin{parts}
+\item 求证：$AD\perp$ 平面 $BEC$；
+\item 已知 $AB=5$，$\cos\angle BDC=\dfrac9{25}$，$AD=6$，作出二面角 $D$-$BC$-$E$ 的平面角，并求它的正弦值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{parts}
+\item $E$ 平分两组等长边所对的公共底边 $AD$．等腰三角形底边上的中线同时是高，得到平面 $BEC$ 内的两条相交垂线．
+\item 换到棱 $BC$ 后，$\angle BDC$ 以 $D$ 为顶点，不能当作平面角．$DBC$、$EBC$ 都是等腰三角形，在 $BC$ 的中点 $M$ 可同时作出两个半平面内的垂线．第（1）问又给出 $DE\perp EM$，故只要求出 $DE$ 与 $DM$．
+\end{parts}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $BA=BD$，$E$ 为 $AD$ 的中点，故 $BE\perp AD$（等腰三角形底边上的中线）．
+
+由 $CA=CD$，相同地在 $\triangle CAD$ 中得 $CE\perp AD$．
+
+\result{$BE$、$CE$ 在平面 $BEC$ 内交于 $E$，所以 $AD\perp$ 平面 $BEC$（直线与平面垂直的判定定理）．}
+\item 取 $BC$ 的中点 $M$，连接 $EM$、$DM$．
+
+$AE=DE=3$，在直角三角形 $ABE$、$ACE$ 中，$BE^2=CE^2=5^2-3^2=16$．
+
+$BE=CE$、$DB=DC$，而 $M$ 平分 $BC$，故 $EM\perp BC$、$DM\perp BC$（等腰三角形底边上的中线）．
+
+$M$ 在棱 $BC$ 上，射线 $MD$、$ME$ 都垂直于棱，由定义法（\mbox{结论~\ref{c12:angle}（3）}），$\angle DME$ 是二面角 $D$-$BC$-$E$ 的平面角．
+
+在 $\triangle DBC$ 中，由余弦定理得 $BC^2=25+25-2\cdot25\cdot\dfrac9{25}=32$，故 $BC=4\sqrt2$．
+
+$BE^2+CE^2=32=BC^2$，故 $\angle BEC=\dfrac\pi2$（勾股定理的逆定理）．斜边中点 $M$ 满足 $EM=\dfrac12BC=2\sqrt2$．
+
+$AD\perp$ 平面 $BEC$，而 $EM$ 在该平面内，所以 $DE\perp EM$（直线与平面垂直的性质）．
+
+\centerfigure{\FigTriangleDME}{垂直于 $BC$ 的截面内，$\angle DME$ 为平面角}
+
+在直角三角形 $DME$ 中，$DM=\sqrt{DE^2+EM^2}=\sqrt{9+8}=\sqrt{17}$，故
+$$
+\sin\angle DME=\frac{DE}{DM}=\frac{3\sqrt{17}}{17} .
+$$
+也可在直角三角形 $DMB$ 中算得 $DM^2=DB^2-BM^2=25-8=17$，再用同一个正弦比值．
+
+\result{所以二面角 $D$-$BC$-$E$ 的平面角为 $\angle DME$，它的正弦值为 $\dfrac{3\sqrt{17}}{17}$．}
+\end{parts}
+\end{solution}
+
+\importance{3}
+% 题源ID：L11-MMS2-E05；类别：原题；精确路径：素材/2024二模/04-2024闵行二模.pdf；题号：T18；范围：保留原题两问．
+\begin{example}[2024闵行二模·T18][72mm][\FigTrapezoidPyramid]
+如图，已知 $ABCD$ 为等腰梯形，$AD\parallel BC$，$\angle BAD=120^\circ$，$PA\perp$ 平面 $ABCD$，$AB=AD=AP=2$．
+\begin{parts}
+\item 求证：$PC\perp AB$；
+\item 求二面角 $C$-$BP$-$A$ 的大小．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{parts}
+\item $PC$ 在底面的射影是 $AC$，所以先证 $AB\perp AC$．$\angle BAD$ 本身是钝角，关键是确定对角线 $AC$ 的方向．可由等腰梯形的底角和两腰投影求 $BC$，再求 $AC$，用勾股定理的逆定理判断．
+\item $AC$ 同时垂直于 $AB$、$AP$，所以 $A$ 是 $C$ 在平面 $PAB$ 内的垂足．棱为 $PB$，从 $A$ 向 $PB$ 作垂线即可利用三垂线定理得到另一条射线．若用向量，$AC$ 的方向已经给出平面 $PAB$ 的法向量，余下的计算是求另一面的法向量．
+\end{parts}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由 $AD\parallel BC$，$\angle BAD=120^\circ$，得 $\angle ABC=60^\circ$．
+
+作 $AG\perp BC$，$DK\perp BC$，垂足分别为 $G$、$K$．由 $AD\parallel BC$，$AGKD$ 是矩形，$GK=AD=2$．
+
+等腰梯形的两腰和相应底角分别相等，故 $BG=CK=AB\cos60^\circ=1$，得 $BC=BG+GK+KC=4$．
+
+在 $\triangle ABC$ 中，由余弦定理得 $AC^2=4+16-2\cdot2\cdot4\cos60^\circ=12$．
+
+$AB^2+AC^2=16=BC^2$，所以 $AB\perp AC$（勾股定理的逆定理）．
+
+\centerfigure{\FigTrapBase}{底面内 $AB\perp AC$，$BC=BG+GK+KC$}
+
+也可先算角．等腰梯形给出 $CD=AB=2=AD$、$\angle ADC=\angle BAD=120^\circ$，所以 $\triangle ADC$ 的两个底角均为 $30^\circ$，得 $\angle BAC=120^\circ-30^\circ=90^\circ$．
+
+$PA\perp$ 平面 $ABCD$，所以 $AB\perp PA$；$PA$、$AC$ 是平面 $PAC$ 内的两条相交直线，由直线与平面垂直的判定定理，$AB\perp$ 平面 $PAC$．
+
+\result{又 $PC\subset$ 平面 $PAC$，所以 $PC\perp AB$．}
+\item \method{解法一（几何法）}$AC\perp AB$，$AC\perp PA$，$AB$、$PA$ 是平面 $PAB$ 内的两条相交直线，由直线与平面垂直的判定定理，$AC\perp$ 平面 $PAB$．
+
+在平面 $PAB$ 内作 $AH\perp PB$，垂足为 $H$，连接 $CH$．
+
+$AH$ 是 $CH$ 在平面 $PAB$ 内的射影，$PB\perp AH$，由三垂线定理，$PB\perp CH$．
+
+射线 $HC$、$HA$ 都垂直于棱 $PB$，由\mbox{结论~\ref{c12:angle}（3）}，$\angle CHA$ 是二面角 $C$-$BP$-$A$ 的平面角．
+
+$PA=AB=2$，$PA\perp AB$，故 $PB=2\sqrt2$．由 $\triangle PAB$ 的面积，$AH=\dfrac{PA\cdot AB}{PB}=\sqrt2$．
+
+$AC\perp$ 平面 $PAB$，所以 $AC\perp AH$．在 $\triangle CHA$ 中，$\tan\angle CHA=\dfrac{AC}{AH}=\dfrac{2\sqrt3}{\sqrt2}=\sqrt6$．
+
+\centerfigure{\FigRightTriangleCut{.62}{H}{A}{C}{sqrt(2)}{2*sqrt(3)}}{垂直于 $PB$ 的截面内，用 $AC/AH$ 求 $\angle CHA$}
+
+\result{所以二面角 $C$-$BP$-$A$ 的大小为 $\arctan\sqrt6$．}
+
+\method{解法二（向量法）}由（1），$AB\perp AC$；又 $PA\perp AB$，$PA\perp AC$，以 $A$ 为原点，$AB$、$AC$、$AP$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系，则 $B\left(2,0,0\right)$，$C\left(0,2\sqrt3,0\right)$，$P\left(0,0,2\right)$．
+
+平面 $PAB$ 的法向量取 $\vec n_1=\left(0,1,0\right)$；$\overrightarrow{BP}=\left(-2,0,2\right)$，$\overrightarrow{BC}=\left(-2,2\sqrt3,0\right)$，平面 $PBC$ 的法向量 $\vec n_2=\left(x,y,z\right)$ 满足 $-2x+2z=0$，$-2x+2\sqrt3y=0$，取 $\vec n_2=\left(\sqrt3,1,\sqrt3\right)$．
+
+$\cos\left\langle\vec n_1,\vec n_2\right\rangle=\dfrac1{\sqrt7}$．
+
+判定锐钝：$\vec n_2\cdot\overrightarrow{BA}=-2\sqrt3<0$，$\vec n_2$ 指向外部；$\vec n_1\cdot\overrightarrow{BC}=2\sqrt3>0$，$\vec n_1$ 指向内部．
+
+\result{由\mbox{结论~\ref{c12:vec}（3）}，二面角 $C$-$BP$-$A$ 等于 $\left\langle\vec n_1,\vec n_2\right\rangle=\arccos\dfrac{\sqrt7}7$，即 $\arctan\sqrt6$．}
+\end{parts}
+\end{solution}
+
+\importance{3}
+% 题源ID：L11-MMS2-E06；类别：改编；精确路径：素材/2023二模/04-2023闵行二模.pdf；题号：T18；范围：保留原题两问，第（2）问增加二面角 P-CE-B 的余弦值．
+\begin{example}[2023闵行二模·T18][75mm][\FigRectPyramidCE]
+如图，在四棱锥 $P$-$ABCD$ 中，底面 $ABCD$ 为矩形，$PD\perp$ 平面 $ABCD$，$PD=AD=2$，$AB=4$，点 $E$ 在线段 $AB$ 上，且 $BE=\dfrac14AB$．
+\begin{parts}
+\item 求证：$CE\perp$ 平面 $PBD$；
+\item 求二面角 $P$-$CE$-$A$ 的余弦值，并写出二面角 $P$-$CE$-$B$ 的余弦值．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{parts}
+\item 目标面内有相交的 $PD$、$BD$．$CE\perp PD$ 来自 $PD\perp$ 底面；再比较 $\triangle EBC$ 与 $\triangle DAB$ 中的两个锐角，解决底面内的 $CE\perp BD$．
+\item 第（1）问已找到一个垂直于棱 $CE$ 的平面 $PBD$，可用它作截面，平面角的顶点在 $BD$ 和 $CE$ 的交点 $F$．从 $F$ 出发朝 $D$、$B$ 的射线反向；须先判断 $A$ 在哪一侧，才能确定两个余弦的符号．向量法也要计算法向量的指向，余弦绝对值只给出共同的大小．
+\end{parts}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $BE=1$，$BC=AD=2$．
+
+直线 $CE$ 将矩形分为 $\triangle BCE$ 和四边形 $AECD$，$B$、$D$ 在 $CE$ 两侧，记 $BD$ 与 $CE$ 的交点为 $F$．
+
+在直角三角形 $EBC$ 中，$\tan\angle BCE=\dfrac{BE}{BC}=\dfrac12$；在直角三角形 $DAB$ 中，$\tan\angle ABD=\dfrac{AD}{AB}=\dfrac12$，所以 $\angle BCE=\angle ABD$．
+
+又 $\angle ABD+\angle DBC=\dfrac\pi2$，所以 $\angle FCB+\angle FBC=\dfrac\pi2$，故 $\angle BFC=\dfrac\pi2$（三角形内角和定理），即 $CE\perp BD$．
+
+$PD\perp$ 平面 $ABCD$，所以 $CE\perp PD$．
+
+\result{$BD$、$PD$ 是平面 $PBD$ 内的两条相交直线，由直线与平面垂直的判定定理，$CE\perp$ 平面 $PBD$．}
+\item \method{解法一（几何法）}连接 $PF$．
+
+$PF$、$DF\subset$ 平面 $PBD$，由（1），$CE\perp PF$，$CE\perp DF$．
+
+$A$、$D$ 在 $CE$ 的同侧，射线 $FD$ 在半平面 $CE$-$A$ 内，故 $\angle PFD$ 是二面角 $P$-$CE$-$A$ 的平面角．
+
+\figurepair{\FigRectBaseCE}{底面内 $CE\perp BD$ 于 $F$，$A$、$D$ 在 $CE$ 同侧}{\FigPFDSection}{在截面 $PBD$ 内，$\angle PFD$、$\angle PFB$ 互补}
+
+$BD=\sqrt{4^2+2^2}=2\sqrt5$，$CE=\sqrt{1^2+2^2}=\sqrt5$．
+
+在直角三角形 $EBC$ 中，$BF\perp CE$，其面积按两种底边计算得 $BE\cdot BC=CE\cdot BF$．故 $BF=\dfrac2{\sqrt5}$，从而 $DF=BD-BF=\dfrac8{\sqrt5}$．
+
+$PD\perp DF$，在直角三角形 $PDF$ 中，$PF=\sqrt{PD^2+DF^2}=\dfrac{2\sqrt{21}}{\sqrt5}$，所以 $\cos\angle PFD=\dfrac{DF}{PF}=\dfrac{4\sqrt{21}}{21}$．
+
+射线 $FB$、$FD$ 反向，故 $\angle PFB=\pi-\angle PFD$ 为二面角 $P$-$CE$-$B$ 的平面角．
+
+\nopagebreak[4]
+\result{所以二面角 $P$-$CE$-$A$ 的余弦值为 $\dfrac{4\sqrt{21}}{21}$，二面角 $P$-$CE$-$B$ 的余弦值为 $-\dfrac{4\sqrt{21}}{21}$．}
+
+\method{解法二（向量法）}$DA\perp DC$，$PD\perp$ 平面 $ABCD$，所以 $DA$、$DC$、$DP$ 两两垂直．
+
+以 $D$ 为原点，$DA$、$DC$、$DP$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系，则 $A\left(2,0,0\right)$，$C\left(0,4,0\right)$，$E\left(2,3,0\right)$，$P\left(0,0,2\right)$．
+
+$\overrightarrow{EC}=\left(-2,1,0\right)$，$\overrightarrow{CP}=\left(0,-4,2\right)$，平面 $PCE$ 的法向量 $\vec n_1=\left(x,y,z\right)$ 满足 $-2x+y=0$，$-4y+2z=0$，取 $x=1$，得 $\vec n_1=\left(1,2,4\right)$；底面的法向量取 $\vec n_2=\left(0,0,1\right)$．
+
+$\cos\left\langle\vec n_1,\vec n_2\right\rangle=\dfrac4{\sqrt{21}}$．
+
+判定锐钝：$\vec n_1\cdot\overrightarrow{EA}=-6<0$，$\vec n_1$ 指向外部；$\vec n_2\cdot\overrightarrow{EP}=2>0$，$\vec n_2$ 指向内部．\result{由\mbox{结论~\ref{c12:vec}（3）}，二面角 $P$-$CE$-$A$ 等于 $\left\langle\vec n_1,\vec n_2\right\rangle$，余弦值为 $\dfrac{4\sqrt{21}}{21}$；二面角 $P$-$CE$-$B$ 与它互补，余弦值为 $-\dfrac{4\sqrt{21}}{21}$．}
+\end{parts}
+\end{solution}
+
+\section{点到平面的距离}
+
+点 $P$ 到平面 $\alpha$ 的\term{距离}，是 $P$ 与它在 $\alpha$ 内的正射影之间的距离，$P\in\alpha$ 时为 $0$．
+
+\begin{conclusion}[点到平面的距离]\label{c12:dist}
+\begin{points}
+\item 向量法：$d=\dfrac{\left\lvert\overrightarrow{AP}\cdot\vec n\right\rvert}{\left\lvert\vec n\right\rvert}$，其中 $A\in\alpha$，$\vec n$ 为 $\alpha$ 的法向量．
+\item 等体积法．若 $A$、$B$、$C$ 是 $\alpha$ 内不共线的三点，$P$ 在 $\alpha$ 外，则 $d=\dfrac{3V_{P\text{-}ABC}}{S_{\triangle ABC}}$．
+\item 直线 $a\parallel\alpha$ 时，$a$ 上各点到 $\alpha$ 的距离相等；线段 $PQ$ 与 $\alpha$ 交于其中点时，$P$、$Q$ 到 $\alpha$ 的距离相等．
+\end{points}
+\end{conclusion}
+
+\aux{\centerfigure{\FigPointPlane\quad\FigEqualVolume\quad\FigEqualDistances}{从左至右为沿法向投影、同一四面体换底、平行或关于中点对称时得到的等距关系}}
+
+\begin{derivation}
+设 $PH\perp\alpha$ 于 $H$．
+
+由 $\overrightarrow{AP}=\overrightarrow{AH}+\overrightarrow{HP}$，$\overrightarrow{AH}\perp\vec n$，$\overrightarrow{HP}\parallel\vec n$，得 $\left\lvert\overrightarrow{AP}\cdot\vec n\right\rvert=\left\lvert\overrightarrow{HP}\cdot\vec n\right\rvert=PH\cdot\left\lvert\vec n\right\rvert$．
+
+同一个三棱锥以不同的面为底面，体积不变，由棱锥的体积公式得（2）．
+
+\end{derivation}
+
+\begin{explanation}
+过已知点有与目标平面平行的直线时，可沿这条直线换到更便于作垂线的点．若已有一个容易计算体积的三棱锥，可取目标平面内的三角形作底，由体积反求高．垂足即使落在底面三角形外，体积公式仍成立．
+\end{explanation}
+
+\importance{2}
+% 题源ID：L11-MMS2-E07；类别：原题；精确路径：素材/2024二模/06-2024静安二模.pdf；题号：T9；范围：保留原题．
+\begin{example}[2024静安二模·T9][34mm][\aux{\FigRegularPyramidDistance}]
+正四棱锥 $P$-$ABCD$ 底面边长为 $2$，高为 $3$，则点 $A$ 到不经过点 $A$ 的侧面的距离为\blank{$\dfrac{3\sqrt{10}}5$}．
+\end{example}
+
+\begin{thinkmap}
+对称性将两个侧面化为一个．若从 $A$ 出发，垂线不在通过锥高和 $BC$ 中点的截面里；沿与平面 $PBC$ 平行的 $AD$ 移到中点 $M$，距离不变，垂线便可在截面内作出．同一个截面还给出侧面 $PBC$ 的高，可另用等体积法．
+\end{thinkmap}
+
+\begin{solution}
+正四棱锥关于平面 $PAC$ 对称，两个不经过 $A$ 的侧面 $PBC$、$PCD$ 互换，只要算出 $A$ 到平面 $PBC$ 的距离，就可得到另一侧的距离．
+
+\method{解法一（几何法）}$AD\parallel BC$，$AD\not\subset$ 平面 $PBC$，$BC\subset$ 平面 $PBC$，由直线与平面平行的判定定理，$AD\parallel$ 平面 $PBC$，由\mbox{结论~\ref{c12:dist}（3）}，$A$ 到平面 $PBC$ 的距离等于 $AD$ 的中点 $M$ 到平面 $PBC$ 的距离．
+
+设 $BC$ 的中点为 $N$，则 $MN\parallel AB$，故 $BC\perp MN$．
+
+由 $PB=PC$，$BC\perp PN$（等腰三角形底边上的中线）．
+
+$MN$、$PN$ 是平面 $PMN$ 内的两条相交直线，由直线与平面垂直的判定定理，$BC\perp$ 平面 $PMN$．
+
+在平面 $PMN$ 内作 $MH\perp PN$ 于 $H$．由 $BC\perp$ 平面 $PMN$，得 $BC\perp MH$（直线与平面垂直的性质）．
+
+$PN$、$BC$ 在平面 $PBC$ 内交于 $N$，故 $MH\perp$ 平面 $PBC$（直线与平面垂直的判定定理）．
+
+设底面中心为 $O$，则 $O$ 是 $MN$ 的中点，$ON=1$，$PO=3$．在直角三角形 $PON$ 中，$PN=\sqrt{9+1}=\sqrt{10}$．
+
+\centerfigure{\FigPMNSection}{在截面 $PMN$ 内，$MH$ 与 $PO$ 分别是边 $PN$、$MN$ 上的高}
+
+$\triangle PMN$ 以 $MN$、$PN$ 为底时的高分别为 $PO$、$MH$，故 $MH=\dfrac{MN\cdot PO}{PN}=\dfrac{2\cdot3}{\sqrt{10}}=\dfrac{3\sqrt{10}}5$．
+
+\result{所以点 $A$ 到不经过点 $A$ 的侧面的距离为 $\dfrac{3\sqrt{10}}5$．}
+
+\method{解法二（等体积法）}以 $\triangle ABC$ 为底，$V_{P\text{-}ABC}=\dfrac13\cdot\dfrac12\cdot2\cdot2\cdot3=2$．
+
+$PN=\sqrt{10}$ 是 $\triangle PBC$ 的高，故 $S_{\triangle PBC}=\dfrac12 BC\cdot PN=\sqrt{10}$．
+
+\result{由\mbox{结论~\ref{c12:dist}（2）}，所求距离为 $\dfrac{3V_{A\text{-}PBC}}{S_{\triangle PBC}}=\dfrac6{\sqrt{10}}=\dfrac{3\sqrt{10}}5$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L11-MMS2-E08；类别：原题；精确路径：素材/2025二模/11-2025松江二模.pdf；题号：T15；范围：保留原题与四个选项．
+\begin{example}[2025松江二模·T15][34mm][\FigPrismVolume]
+在正三棱柱 $ABC$-$A_1B_1C_1$ 中，$AB=AA_1=1$，动点 $P$ 满足 $\overrightarrow{BP}=\lambda\overrightarrow{BC}+\overrightarrow{BB_1}$，$\lambda\in\left(0,1\right)$，则下列几何体体积为定值的是\choice{$\mathrm D$}
+\begin{choices}(2)
+\task 四棱锥 $P$-$A_1ABB_1$
+\task 四棱锥 $P$-$A_1ACC_1$
+\task 三棱锥 $P$-$A_1BC_1$
+\task 三棱锥 $P$-$A_1BC$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+先将 $\overrightarrow{BP}$ 中的 $\overrightarrow{BB_1}$ 移到左边，找出 $P$ 实际沿哪条棱运动．四个底面都固定，据此判断各自的高是否变化．$BC\parallel B_1C_1$ 提示优先查含 $BC$ 的底面；对其余选项，找运动直线与底面所在平面的交点，即可判断高度是否随 $P$ 改变．
+\end{thinkmap}
+
+\begin{solution}
+$\overrightarrow{B_1P}=\overrightarrow{BP}-\overrightarrow{BB_1}=\lambda\overrightarrow{BC}=\lambda\overrightarrow{B_1C_1}$，所以 $P$ 在线段 $B_1C_1$ 上（不含端点）．
+
+四个几何体的底面面积均为非零定值．若 $B_1C_1$ 与某底面所在平面仅交于 $X$，设所成的角为 $\varphi>0$，则高度为 $PX\sin\varphi$，随 $P$ 到 $X$ 的距离变化．
+\begin{labelled}
+\item[A：]平面 $A_1ABB_1$ 与上底面交于 $A_1B_1$，故 $B_1C_1$ 与它交于 $B_1$．高度随 $PB_1=\lambda$ 变化．
+\item[B：]平面 $A_1ACC_1$ 与上底面交于 $A_1C_1$，故 $B_1C_1$ 与它交于 $C_1$．高度随 $PC_1=1-\lambda$ 变化．
+\item[C：]平面 $A_1BC_1$ 与上底面也交于 $A_1C_1$，高度随 $PC_1$ 变化．
+\item[D：]$BC$ 在平面 $A_1BC$ 内，$B_1C_1$ 与它平行，且 $B_1C_1$ 不在平面 $A_1BC$ 内（平面 $A_1BC$ 与上底面的交线过 $A_1$）．由直线与平面平行的判定定理，$B_1C_1\parallel$ 平面 $A_1BC$，所以 $P$ 到该平面的距离为定值．
+\end{labelled}
+
+\centerfigure{\FigPrismInvariantVolume}{$P_1$、$P_2$ 沿 $B_1C_1$ 运动，到同一底面 $A_1BC$ 的高相等}
+
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\importance{3}
+% 题源ID：L11-MMS2-E09；类别：原题；精确路径：素材/2025二模/01-2025崇明二模.pdf；题号：T17；范围：保留原题两问．
+\begin{example}[2025崇明二模·T17][75mm][\FigMidpointPlane]
+如图，在四棱锥 $P$-$ABCD$ 中，底面 $ABCD$ 是边长为 $2$ 的正方形，且 $CB\perp BP$，$CD\perp DP$，$PA=2$，点 $E$、$F$ 分别为 $PB$、$PD$ 的中点．
+\begin{parts}
+\item 求证：$PA\perp$ 平面 $ABCD$；
+\item 求点 $P$ 到平面 $AEF$ 的距离．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{parts}
+\item
+\begin{explore}
+\xobs 要证 $PA$ 垂直于底面，须找两条底面内的相交直线．题设的垂直关系发生在 $CB$ 与 $BP$、$CD$ 与 $DP$ 之间．
+\xstuck 若在 $\triangle PAB$、$\triangle PAD$ 中用勾股定理的逆定理，$PB$、$PD$ 的长度都未知．
+\xturn 正方形另外给出 $CB\perp AB$、$CD\perp AD$．$CB$ 同时垂直于平面 $PAB$ 内相交的 $AB$、$BP$，于是 $CB\perp PA$；对 $CD$ 使用相同的判定．
+\end{explore}
+\item 第（1）问使三个坐标轴都沿已知棱，且 $E$、$F$ 的坐标可由中点公式求得．若用体积，先在 $\triangle PBD$ 内用中位线求 $\triangle PEF$ 的面积比，再以 $AEF$ 为底来表示同一个三棱锥的体积．垂足即使落在三角形 $AEF$ 外，也能用这两种方法求到平面的距离．
+\end{parts}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item $CB\perp AB$（正方形的邻边垂直），且题设给出 $CB\perp BP$．
+
+$AB$、$BP$ 在平面 $PAB$ 内交于 $B$，故 $CB\perp$ 平面 $PAB$（直线与平面垂直的判定定理）．
+
+因 $PA$ 在平面 $PAB$ 内，故 $CB\perp PA$（直线与平面垂直的性质）．
+
+$CD\perp AD$，$CD\perp DP$，而 $AD$、$DP$ 在平面 $PAD$ 内交于 $D$，故 $CD\perp$ 平面 $PAD$（直线与平面垂直的判定定理）．
+
+因 $PA$ 在平面 $PAD$ 内，得 $CD\perp PA$（直线与平面垂直的性质）．
+
+\result{$CB$、$CD$ 是平面 $ABCD$ 内的两条相交直线，由直线与平面垂直的判定定理，$PA\perp$ 平面 $ABCD$．}
+\item \method{解法一（向量法）}由（1）及 $AB\perp AD$，$AB$、$AD$、$AP$ 两两垂直．
+
+以 $A$ 为原点，$AB$、$AD$、$AP$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系，则 $E\left(1,0,1\right)$，$F\left(0,1,1\right)$，$P\left(0,0,2\right)$．
+
+平面 $AEF$ 的法向量 $\vec n=\left(x,y,z\right)$ 满足 $\vec n\cdot\overrightarrow{AE}=x+z=0$，$\vec n\cdot\overrightarrow{AF}=y+z=0$，取 $z=-1$，得 $\vec n=\left(1,1,-1\right)$．
+
+由\mbox{结论~\ref{c12:dist}（1）}，
+$$
+d=\frac{\left\lvert\overrightarrow{AP}\cdot\vec n\right\rvert}{\left\lvert\vec n\right\rvert}=\frac2{\sqrt3}=\frac{2\sqrt3}3 .
+$$
+\result{所以点 $P$ 到平面 $AEF$ 的距离为 $\dfrac{2\sqrt3}3$．}
+
+设垂足为 $H$．因 $\overrightarrow{PH}$ 平行于 $\vec n$，有 $H\left(s,s,2-s\right)$．平面 $AEF$ 上的点满足 $x+y-z=0$，故 $s+s-\left(2-s\right)=0$，得 $H\left(\dfrac23,\dfrac23,\dfrac43\right)$．
+
+设 $T$ 为 $EF$ 的中点．$T\left(\dfrac12,\dfrac12,1\right)$，且 $\overrightarrow{AH}=\dfrac43\overrightarrow{AT}$，所以 $H$ 在 $AT$ 的延长线上、$\triangle AEF$ 之外．
+
+$EF$ 的方向向量 $\left(-1,1,0\right)$ 同时垂直于 $\overrightarrow{AP}$、$\overrightarrow{AT}$，可在垂直于 $EF$ 的截面 $APT$ 内画出这个垂足．
+
+\centerfigure{\FigDistanceAPT}{垂直于 $EF$ 的截面内，垂足 $H$ 在 $T$ 的外侧}
+
+\method{解法二（等体积法）}$E$、$F$ 为 $PB$、$PD$ 的中点，由三角形中位线定理，$EF\parallel BD$，$EF=\dfrac12BD$，$S_{\triangle PEF}=\dfrac14S_{\triangle PBD}$．
+
+三棱锥 $A$-$PEF$ 与 $A$-$PBD$ 的底面在同一个平面内，顶点同为 $A$，所以体积之比为 $1:4$．由 $S_{\triangle ABD}=2$、$PA=2$，得
+$$
+V_{A\text{-}PEF}=\dfrac14V_{A\text{-}PBD}=\dfrac14V_{P\text{-}ABD}=\dfrac14\cdot\dfrac13\cdot S_{\triangle ABD}\cdot PA=\dfrac13.
+$$
+
+$AE$、$AF$ 分别是直角三角形 $PAB$、$PAD$ 的斜边中线，故 $AE=AF=\dfrac12PB=\sqrt2$．又 $EF=\dfrac12BD=\sqrt2$，所以 $\triangle AEF$ 是等边三角形，$S_{\triangle AEF}=\dfrac{\sqrt3}2$．
+
+\result{由 $V_{P\text{-}AEF}=V_{A\text{-}PEF}$，所求距离为 $\dfrac{3\cdot\frac13}{\frac{\sqrt3}2}=\dfrac{2\sqrt3}3$．}
+\end{parts}
+\end{solution}
+
+\section{由角与距离反求位置}
+
+\begin{conclusion}[条件反求的步骤]\label{c12:inv}
+\begin{points}
+\item 设参数并写出范围：线段 $AB$ 上的动点 $M$ 写成 $\overrightarrow{AM}=\lambda\overrightarrow{AB}$，$\lambda\in\left[0,1\right]$，或设 $BM=t$，$0\leq t\leq AB$；未知的棱长、高设为正数．
+\item 用几何法或向量法将所给的角、距离表示为参数的函数，列方程求解．
+\item 检验解是否在参数范围内，平方所得的根须代回检验；方程在范围内无解时，相应的位置不存在．
+\end{points}
+\end{conclusion}
+
+\aux{\centerfigure{\FigSegmentParameter\qquad\FigInverseAngle}{左图沿线段 $AB$ 取点，右图解 $\dfrac{2}{\sqrt{t^2+5}}=\dfrac45$，实线对应允许的 $0\leq t\leq2$}}
+
+\begin{explanation}
+动点沿与目标平面平行的直线移动时，它到平面的距离为定值，线面角的正弦条件可用来确定斜线段长．若动点所在的是线段，还须用线段的长度限制所得位置．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L11-MMS2-E10；类别：规范化整理；精确路径：素材/2024一模/169-2024静安一模.pdf；题号：T9；范围：“所成的角是 arcsin(√3/6)”写为“所成角的正弦值为 √3/6”．
+\begin{example}[2024静安一模·T9][40mm][\FigMovingPointE]
+如图，在四棱锥 $P$-$ABCD$ 中，$PA\perp$ 平面 $ABCD$，底面 $ABCD$ 是矩形，$AP=AB=2$，$AD=4$，$E$ 是 $BC$ 上的点．若直线 $PB$ 与平面 $PDE$ 所成角的正弦值为 $\dfrac{\sqrt3}6$，则 $BE$ 的长为\blank{$2$}．
+\end{example}
+
+\begin{thinkmap}
+$PB$ 固定，$E$ 只沿 $BC$ 运动，以 $BE=t$ 表示它的位置．若按定义求角，$B$ 在平面 $PDE$ 内的射影随 $t$ 变化，且平面内没有现成的投影方向．向量法可用固定向量 $\overrightarrow{PD}$ 和含 $t$ 的 $\overrightarrow{PE}$ 确定法向量，由正弦条件列一元方程．
+\end{thinkmap}
+
+\begin{solution}
+$AB\perp AD$，$PA\perp$ 平面 $ABCD$，所以 $AB$、$AD$、$AP$ 两两垂直．
+
+以 $A$ 为原点，$AB$、$AD$、$AP$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系，由\mbox{结论~\ref{c12:inv}（1）}，设 $E\left(2,t,0\right)$，$0\leq t\leq4$．
+
+$\overrightarrow{PD}=\left(0,4,-2\right)$，$\overrightarrow{PE}=\left(2,t,-2\right)$，平面 $PDE$ 的法向量 $\vec n=\left(x,y,z\right)$ 满足 $4y-2z=0$，$2x+ty-2z=0$，取 $y=2$，得 $\vec n=\left(4-t,2,4\right)$．
+
+$\overrightarrow{PB}=\left(2,0,-2\right)$，$\left\lvert\overrightarrow{PB}\cdot\vec n\right\rvert=2t$．
+
+由\mbox{结论~\ref{c12:vec}（2）}，
+$$
+\frac{2t}{2\sqrt2\cdot\sqrt{\left(4-t\right)^2+20}}=\frac{\sqrt3}6 ,
+$$
+因 $t\geq0$ 且分母为正，两端平方等价，整理得
+$$
+6t^2=\left(4-t\right)^2+20,\qquad
+5t^2+8t-36=\left(t-2\right)\left(5t+18\right)=0 .
+$$
+$t=2$ 在 $\left[0,4\right]$ 内，满足原方程；负根 $-\dfrac{18}5$ 超出此范围，舍去．
+
+\centerfigure{\FigPDEProjection{E}}{取 $BE=2$ 时，$H$ 为 $B$ 在平面 $PDE$ 上的垂足，线面角为 $\angle BPH$}
+
+\result{所以 $BE$ 的长为 $2$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L11-MMS2-E11；类别：原题；精确路径：素材/2025二模/02-2025浦东二模.pdf；题号：T18；范围：保留原题两问．
+\begin{example}[2025浦东二模·T18][75mm][\FigEdgePointG]
+如图，四边形 $ABCD$ 为长方形，$PA\perp$ 平面 $ABCD$，$AB=AP=2$，$AD=3$．
+\begin{parts}
+\item 若 $E$、$F$ 分别是 $PB$、$CD$ 的中点，求证：$EF\parallel$ 平面 $PAD$；
+\item 边 $BC$ 上是否存在点 $G$，使得直线 $PG$ 与平面 $PAD$ 所成的角的大小为 $30^\circ$？若存在，求 $BG$ 的长；若不存在，说明理由．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{parts}
+\item $F$ 是 $CD$ 的中点，$DF$ 与 $AB$ 平行且长为其一半；$E$ 又是 $PB$ 的中点．在 $\triangle PAB$ 中寻找与 $DF$ 等长且平行的中位线，可补成平行四边形，使 $EF$ 平移到平面 $PAD$ 内．
+\item $G$ 在与 $AD$ 平行的边上，它到平面 $PAD$ 的距离固定．在底面过 $G$ 作 $AB$ 的平行线，可找到垂足 $H$；正弦条件只约束斜边 $PG$．最后须确认由 $PG$ 反求的 $BG$ 落在边 $BC$ 上．
+\end{parts}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 取 $PA$ 的中点 $Q$，连接 $EQ$、$QD$．
+
+由三角形 $PAB$ 的中位线，$EQ\parallel AB$ 且 $EQ=\dfrac12AB$．
+
+矩形中 $DC\parallel AB$ 且 $DC=AB$，又 $F$ 是 $DC$ 的中点，故 $EQ\parallel DF$ 且 $EQ=DF$．
+
+由一组对边平行且相等，$EQDF$ 是平行四边形，得 $EF\parallel QD$．
+
+$QD$ 位于平面 $PAD$ 内，$F$ 在 $CD$ 内部，而直线 $CD$ 与平面 $PAD$ 仅交于 $D$，故 $F$ 不在平面 $PAD$ 内．
+
+\centerfigure{\FigEdgeMidline}{补成平行四边形 $EQDF$，将 $EF$ 的方向移到平面 $PAD$ 内的 $QD$}
+
+\result{由直线与平面平行的判定定理，$EF\parallel$ 平面 $PAD$．}
+\item $AB\perp AD$，$AB\perp PA$，$AD$、$PA$ 是平面 $PAD$ 内的两条相交直线，由直线与平面垂直的判定定理，$AB\perp$ 平面 $PAD$．
+
+设 $BG=t$，$0\leq t\leq3$．
+
+在底面内过 $G$ 作 $AB$ 的平行线，交 $AD$ 于 $H$．当 $G\neq B$ 时，$ABGH$ 是矩形，$GH=AB=2$，$AH=BG=t$；当 $G=B$ 时，$H=A$，这两个长度关系仍成立．
+
+$GH\parallel AB$，所以 $GH\perp$ 平面 $PAD$，$PH$ 是 $PG$ 在平面 $PAD$ 内的射影，所成角为 $\angle GPH$，$\sin\angle GPH=\dfrac{GH}{PG}=\dfrac2{PG}$．
+
+$AB\perp BG$，得 $AG^2=AB^2+BG^2=4+t^2$（$G=B$ 时也成立）．
+
+由 $PA\perp AG$，得 $PG^2=PA^2+AG^2=8+t^2$．
+
+所成角在 $\left[0,\dfrac\pi2\right]$ 内，故为 $30^\circ$ 当且仅当 $\dfrac2{PG}=\dfrac12$．于是 $PG=4$，$t^2=16-8=8$．由 $0\leq t\leq3$，唯一可取 $t=2\sqrt2$．
+
+\centerfigure{\FigRightTriangleCut{.68}{P}{H}{G}{2*sqrt(3)}{2}}{取 $BG=2\sqrt2$ 时，$GH=2$、$PG=4$，$\angle GPH=30^\circ$}
+
+\result{所以存在点 $G$，$BG=2\sqrt2$．}
+\end{parts}
+\end{solution}
+
+\importance{2}
+% 题源ID：L11-MMS2-E12；类别：原题；精确路径：素材/2023二模/01-2023杨浦二模.pdf；题号：T18；范围：保留原题两问．
+\begin{example}[2023杨浦二模·T18][75mm][\FigSquarePyramidHeight]
+如图，四边形 $ABCD$ 是边长为 $1$ 的正方形，$AC$ 与 $BD$ 交于点 $O$，$PA\perp$ 平面 $ABCD$，且二面角 $P$-$BC$-$A$ 的大小为 $45^\circ$．
+\begin{parts}
+\item 求点 $A$ 到平面 $PBD$ 的距离；
+\item 求直线 $AC$ 与平面 $PCD$ 所成的角．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{parts}
+\item 已知的二面角可先定高：$BC\perp AB$，且 $BC\perp PA$，可在平面 $PAB$ 中找到平面角．有了 $PA$，可换底求 $A$ 到平面 $PBD$ 的距离；若用向量，三个直角坐标轴也随之确定．
+\item 所求线面角缺 $A$ 在平面 $PCD$ 上的垂足．$CD\perp$ 平面 $PAD$，故平面 $PAD$ 内的线段自动垂直于 $CD$；再利用 $PA=AD$，在 $PD$ 上找出垂足即可．
+\end{parts}
+\end{thinkmap}
+
+\begin{solution}
+$BC\perp AB$（正方形的邻边垂直），且 $PA\perp$ 平面 $ABCD$，因此 $BC\perp PA$．
+
+$AB$、$PA$ 在平面 $PAB$ 内交于 $A$，故 $BC\perp$ 平面 $PAB$（直线与平面垂直的判定定理）．
+
+因 $PB$ 在平面 $PAB$ 内，$BC\perp PB$（直线与平面垂直的性质）．射线 $BP$、$BA$ 都垂直于棱 $BC$，所以 $\angle PBA=45^\circ$（二面角平面角的定义）．
+
+在直角三角形 $PAB$ 中，$PA=AB\tan45^\circ=1$．
+\begin{parts}
+\item \method{解法一（等体积法）}$V_{P\text{-}ABD}=\dfrac13\cdot\dfrac12\cdot1\cdot1\cdot1=\dfrac16$．
+
+$PB=PD=BD=\sqrt2$，$S_{\triangle PBD}=\dfrac{\sqrt3}4\cdot2=\dfrac{\sqrt3}2$．
+
+\result{由 $V_{A\text{-}PBD}=V_{P\text{-}ABD}$ 及\mbox{结论~\ref{c12:dist}（2）}，所求距离为 $\dfrac{3V}{S_{\triangle PBD}}=\dfrac{\sqrt3}3$．}
+
+\method{解法二（向量法）}$AB\perp AD$，且 $PA$ 垂直于底面内的 $AB$、$AD$．以 $A$ 为原点，$AB$、$AD$、$AP$ 所在直线分别为 $x$、$y$、$z$ 轴．
+
+由 $AB=AD=AP=1$，得 $\overrightarrow{PB}=\left(1,0,-1\right)$、$\overrightarrow{PD}=\left(0,1,-1\right)$．平面 $PBD$ 的法向量 $\vec n=\left(x,y,z\right)$ 满足 $x-z=0$、$y-z=0$，取 $z=1$，得 $\vec n=\left(1,1,1\right)$．
+
+\result{$\overrightarrow{PA}=\left(0,0,-1\right)$，所求距离为 $\dfrac{\left\lvert\overrightarrow{PA}\cdot\vec n\right\rvert}{\left\lvert\vec n\right\rvert}=\dfrac{\sqrt3}3$．}
+
+也可沿用例~3 的截面．$BD$ 同时垂直于相交的 $AC$、$PA$，故 $BD\perp$ 平面 $PAC$．在平面 $PAC$ 内作 $AJ\perp PO$，$AJ$ 同时垂直于平面 $PBD$ 内相交的 $PO$、$BD$，即为所求垂线．由 $\triangle PAO$ 的面积，$AJ=\dfrac{PA\cdot AO}{PO}=\dfrac{\sqrt2/2}{\sqrt6/2}=\dfrac{\sqrt3}{3}$．
+
+\centerfigure{\FigPBDheight}{在截面 $PAC$ 内，$J$ 是 $A$ 在 $PO$ 上的垂足，$AJ$ 为所求距离}
+\item $CD\perp AD$，$CD\perp PA$，$AD$、$PA$ 是平面 $PAD$ 内的两条相交直线，由直线与平面垂直的判定定理，$CD\perp$ 平面 $PAD$．
+
+取 $PD$ 的中点 $K$，连接 $AK$、$CK$．
+
+由 $PA=AD$，$AK\perp PD$；$AK\subset$ 平面 $PAD$，所以 $AK\perp CD$．
+
+$PD$、$CD$ 在平面 $PCD$ 内交于 $D$，故 $AK\perp$ 平面 $PCD$（直线与平面垂直的判定定理）．
+
+$CK$ 是 $CA$ 在平面 $PCD$ 内的射影，所求角为 $\angle ACK$．
+
+在直角三角形 $PAD$ 中，$AK=\dfrac12PD=\dfrac{\sqrt2}2$（斜边上的中线）．$AC=\sqrt2$，故 $\sin\angle ACK=\dfrac{AK}{AC}=\dfrac12$．
+
+\centerfigure{\FigRightTriangleCut{1.23}{C}{K}{A}{sqrt(6)/2}{sqrt(2)/2}}{$K$ 为 $A$ 在平面 $PCD$ 上的垂足，$\angle ACK=\dfrac\pi6$}
+
+\result{所以直线 $AC$ 与平面 $PCD$ 所成的角为 $\dfrac\pi6$．}
+\end{parts}
+\end{solution}
+
+\importance{3}
+% 题源ID：L11-MMS2-E13；类别：原题；精确路径：素材/2025二模/04-2025虹口二模.pdf；题号：T17；范围：保留原题两问，仅统一符号和排版．
+\begin{example}[2025虹口二模·T17][75mm][\FigTrapezoidPyramidPA]
+如图，在四棱锥 $P$-$ABCD$ 中，$PA\perp$ 平面 $ABCD$，$AB\perp AD$，$AD\parallel BC$，$AB=BC=2$，$AD=4$．
+\begin{parts}
+\item 证明：平面 $PAC\perp$ 平面 $PCD$；
+\item 若异面直线 $PB$ 与 $CD$ 所成的角为 $\dfrac\pi3$，求点 $B$ 到平面 $PCD$ 的距离．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{parts}
+\item $CD$ 在平面 $PCD$ 内，且因 $PA$ 是底面垂线而已有 $CD\perp PA$．再从底面的边长证明 $CD\perp AC$．取 $AD$ 的中点，可以将梯形分为矩形和直角三角形．
+\item $CD$ 不经过 $B$．利用梯形内的等长平行线段，可将 $CD$ 的方向移到过 $B$ 的 $BE$ 上．由于 $AB=AE$ 且 $PA$ 垂直底面，$\triangle PBE$ 等腰，给定的 $60^\circ$ 可定出 $PA$．距离随后可用四面体 $PBCD$ 的体积或平面 $PCD$ 的法向量计算．
+\end{parts}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 取 $AD$ 的中点 $E$，连接 $CE$．
+
+$AE\parallel BC$，$AE=BC=2$，$\angle BAE=\dfrac\pi2$，所以 $ABCE$ 是矩形，$CE\perp AD$，$CE=AB=2$．
+
+$AE=ED=CE=2$ 且 $CE\perp AD$．分别在直角三角形 $AEC$、$DEC$ 中算得 $AC^2=CD^2=2^2+2^2=8$．
+
+$AC^2+CD^2=16=AD^2$，故 $AC\perp CD$（勾股定理的逆定理）．
+
+\centerfigure{\FigTrapBaseBE}{底面内 $AC\perp CD$，$BE\parallel CD$}
+
+$PA\perp$ 平面 $ABCD$，所以 $PA\perp CD$；$AC$、$PA$ 是平面 $PAC$ 内的两条相交直线，由直线与平面垂直的判定定理，$CD\perp$ 平面 $PAC$．
+
+\result{$CD\subset$ 平面 $PCD$，由平面与平面垂直的判定定理，平面 $PAC\perp$ 平面 $PCD$．}
+\item \method{解法一（几何法）}连接 $BE$．
+
+$BC\parallel ED$，$BC=ED=2$，四边形 $BCDE$ 是平行四边形，$BE\parallel CD$，$BE=CD=2\sqrt2$，所以异面直线 $PB$ 与 $CD$ 所成的角等于直线 $PB$ 与 $BE$ 所成的角．
+
+设 $PA=h$（$h>0$），$PA\perp AB$，$PA\perp AE$，$PB=PE=\sqrt{h^2+4}$．
+
+等腰三角形 $PBE$ 的底角 $\angle PBE$ 为锐角，所以 $\angle PBE=\dfrac\pi3$，因而 $\triangle PBE$ 是等边三角形．
+
+$PB=BE=2\sqrt2$，即 $h^2=PB^2-AB^2=8-4=4$．由 $h>0$ 得 $PA=2$．
+
+\centerfigure{\FigPBEEquilateral}{平移得到的等腰三角形 $PBE$ 有 $60^\circ$ 底角，因而为等边三角形}
+
+由（1），$CD\perp$ 平面 $PAC$，$PC\subset$ 平面 $PAC$，所以 $CD\perp PC$．
+
+$PC=\sqrt{PA^2+AC^2}=2\sqrt3$，$S_{\triangle PCD}=\dfrac12PC\cdot CD=2\sqrt6$．
+
+$D$ 到直线 $BC$ 的距离等于 $AB=2$，$S_{\triangle BCD}=2$，$V_{P\text{-}BCD}=\dfrac13\cdot2\cdot2=\dfrac43$．
+
+\result{设 $B$ 到平面 $PCD$ 的距离为 $d$，由 $V_{B\text{-}PCD}=V_{P\text{-}BCD}$ 及\mbox{结论~\ref{c12:dist}（2）}，得 $d=\dfrac{3V_{P\text{-}BCD}}{S_{\triangle PCD}}=\dfrac{\sqrt6}3$．}
+
+\method{解法二（向量法）}$AB\perp AD$，$PA\perp AB$，$PA\perp AD$，以 $A$ 为原点，$AB$、$AD$、$AP$ 所在直线分别为 $x$、$y$、$z$ 轴建立空间直角坐标系，设 $P\left(0,0,h\right)$（$h>0$），则 $B\left(2,0,0\right)$，$C\left(2,2,0\right)$，$D\left(0,4,0\right)$，$\overrightarrow{PB}=\left(2,0,-h\right)$，$\overrightarrow{CD}=\left(-2,2,0\right)$．
+
+由\mbox{结论~\ref{c12:vec}（1）}，$\dfrac{4}{\sqrt{4+h^2}\cdot2\sqrt2}=\cos\dfrac\pi3=\dfrac12$，得 $h=2$．
+
+$\overrightarrow{PC}=\left(2,2,-2\right)$，平面 $PCD$ 的法向量 $\vec n=\left(x,y,z\right)$ 满足 $2x+2y-2z=0$，$-2x+2y=0$，取 $\vec n=\left(1,1,2\right)$．
+
+\result{由\mbox{结论~\ref{c12:dist}（1）}，$d=\dfrac{\left\lvert\overrightarrow{PB}\cdot\vec n\right\rvert}{\left\lvert\vec n\right\rvert}=\dfrac{\left\lvert2-4\right\rvert}{\sqrt6}=\dfrac{\sqrt6}3$．}
+
+\centerfigure{\FigPDEProjection{C}}{$H$ 为 $B$ 在平面 $PCD$ 上的垂足，$BH=\dfrac{\sqrt6}{3}$}
+\end{parts}
+\end{solution}
+
+\section{综合运用}
+
+\importance{2}
+% 题源ID：L11-MMS2-E14；类别：规范化整理；精确路径：素材/2023一模/146-2023长宁一模.pdf；题号：T19；范围：取原第（2）（3）问，删去第（1）问及点 E、F．
+\begin{example}[2023长宁一模·T19（2）（3）][72mm][\FigRightTetra]
+如图，在三棱锥 $D$-$ABC$ 中，平面 $ACD\perp$ 平面 $ABC$，$AD\perp AC$，$AB\perp BC$．
+\begin{parts}
+\item 求证：直线 $BC\perp$ 平面 $ABD$；
+\item 若直线 $CD$ 与平面 $ABC$ 所成的角为 $45^\circ$，直线 $CD$ 与平面 $ABD$ 所成的角为 $30^\circ$，求二面角 $B$-$AD$-$C$ 的大小．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{parts}
+\item 平面 $ABD$ 内已有 $AB\perp BC$，缺的是 $AD\perp BC$．题设的面面垂直配合 $AD\perp AC$，可先证 $AD$ 垂直于整个底面．
+\item 由两处线面垂直，斜线 $CD$ 在两个平面内的射影分别是 $CA$、$DB$．它们与 $CD$ 分别给出 $AD/AC$ 和 $BC/CD$．底面上 $AB$、$AC$ 都垂直于棱 $AD$，所求为直角三角形 $ABC$ 中的 $\angle BAC$．
+\end{parts}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 平面 $ACD\perp$ 平面 $ABC$，交线为 $AC$．$AD$ 在平面 $ACD$ 内且垂直于 $AC$，故 $AD\perp$ 平面 $ABC$（平面与平面垂直的性质定理）．
+
+因 $BC$ 在平面 $ABC$ 内，得 $AD\perp BC$（直线与平面垂直的性质）．
+
+\result{又 $AB\perp BC$，$AB$、$AD$ 在平面 $ABD$ 内交于 $A$，故 $BC\perp$ 平面 $ABD$（直线与平面垂直的判定定理）．}
+\item $AD$ 垂直于平面 $ABC$，故 $AC$ 是 $CD$ 在平面 $ABC$ 内的射影，$\angle DCA=45^\circ$（线面角的定义）．
+
+在直角三角形 $ACD$ 中，$AD=AC\tan45^\circ=AC$．所求角与整体缩放无关，取 $AC=AD=1$，则 $CD=\sqrt2$．
+
+由（1），$BC\perp$ 平面 $ABD$，故 $BD$ 是 $CD$ 在该平面内的射影，$\angle CDB=30^\circ$（线面角的定义）．
+
+在直角三角形 $CBD$ 中，$BC=CD\sin30^\circ=\dfrac{\sqrt2}2$．
+
+在直角三角形 $ABC$ 中，$AB=\sqrt{AC^2-BC^2}=\dfrac{\sqrt2}2$．
+
+因 $AD\perp$ 平面 $ABC$，射线 $AB$、$AC$ 都垂直于棱 $AD$，故 $\angle BAC$ 为二面角 $B$-$AD$-$C$ 的平面角．
+
+在直角三角形 $ABC$ 中，$\cos\angle BAC=\dfrac{AB}{AC}=\dfrac{\sqrt2}2$．
+
+\centerfigure{\FigTwoProjections}{从左至右为 $\angle DCA$、$\angle CDB$ 及所求平面角 $\angle BAC$}
+
+\result{所以二面角 $B$-$AD$-$C$ 的大小为 $45^\circ$．}
+\end{parts}
+\end{solution}
+
+\importance{3}
+% 题源ID：L11-MMS2-E15；类别：原题；精确路径：素材/2025二模/11-2025松江二模.pdf；题号：T18；范围：保留原题两问．
+\begin{example}[2025松江二模·T18][75mm][\FigTrapezoidFoldTwo]
+已知梯形 $PBCD$ 中，$PD\parallel BC$，$E$ 为 $PD$ 上的一点且 $BE\perp PD$，$PE=BE=1$，$BC=\dfrac12ED$．将 $\triangle PBE$ 沿 $BE$ 翻折，使得二面角 $P$-$BE$-$C$ 的平面角为 $\theta$，连接 $PC$、$PD$，$F$ 为棱 $PD$ 的中点．
+\begin{parts}
+\item 求证：$FC\parallel$ 平面 $PBE$；
+\item 当 $\theta=\dfrac{2\pi}3$ 时，求直线 $FC$ 和平面 $BCDE$ 所成角的大小．
+\end{parts}
+\end{example}
+
+\begin{thinkmap}
+\begin{parts}
+\item $F$ 在 $PD$ 上，$BC$ 与 $ED$ 平行且长度为其一半．在 $\triangle PED$ 内寻找与 $BC$ 对应的中位线，可补成平行四边形，将 $FC$ 的方向移入平面 $PBE$．
+\item
+\begin{explore}
+\xobs 题设给了平面角和 $PE$、$BE$，没有给 $ED$ 的数值．若在 $\triangle FCD$ 中找所求线面角，会同时遇到未知的底面边长和 $F$ 的射影．
+\xturn 第（1）问给出 $FC\parallel BG$，其中 $G$ 是 $PE$ 的中点．$BG$ 的长度只用 $BE$ 和 $EG$；$G$ 的高度只用 $PE$ 的一半和垂直于折痕的截面内的角．
+\xpath 在平面 $PED$ 内先找 $P$ 的垂足，$120^\circ$ 决定垂足落在 $DE$ 的延长线上．若用坐标，仍可保留 $ED$ 为参数，看看它在 $\overrightarrow{FC}$ 的哪个分量相消．
+\end{explore}
+\end{parts}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 按题图作立体翻折，$P$ 在平面 $BCDE$ 外．取 $PE$ 的中点 $G$，连接 $FG$、$BG$．
+
+由三角形 $PED$ 的中位线，$FG\parallel ED$ 且 $FG=\dfrac12ED$．
+
+又 $BC\parallel ED$ 且 $BC=\dfrac12ED$，所以 $FG\parallel BC$ 且 $FG=BC$，故 $BCFG$ 为平行四边形，$FC\parallel BG$．
+
+平面 $PBE$ 与平面 $BCDE$ 交于 $BE$，而 $C$ 不在 $BE$ 上，故 $C$ 不在平面 $PBE$ 内．
+
+\result{因 $BG$ 在平面 $PBE$ 内，且 $FC$ 不在该平面内，由直线与平面平行的判定定理，$FC\parallel$ 平面 $PBE$．}
+\item 由\mbox{结论~\ref{c12:angle}（4）}，$BE\perp PE$，又 $BE\perp ED$；$C$、$D$ 在 $BE$ 的同侧，射线 $ED$ 在半平面 $BE$-$C$ 内，$\angle PED$ 是二面角 $P$-$BE$-$C$ 的平面角，$\angle PED=\dfrac{2\pi}3$．
+
+$PE$、$ED$ 是平面 $PED$ 内的两条相交直线，由直线与平面垂直的判定定理，$BE\perp$ 平面 $PED$．
+
+\method{解法一（几何法）}$BE\subset$ 平面 $BCDE$，由平面与平面垂直的判定定理，平面 $PED\perp$ 平面 $BCDE$．
+
+在平面 $PED$ 内作 $PH\perp$ 直线 $ED$，垂足为 $H$，由平面与平面垂直的性质定理，$PH\perp$ 平面 $BCDE$．
+
+$\angle PED$ 为钝角，$H$ 在 $DE$ 的延长线上，$\angle PEH=\pi-\dfrac{2\pi}3=\dfrac\pi3$，$PH=PE\sin\dfrac\pi3=\dfrac{\sqrt3}2$．
+
+取 $EH$ 的中点 $H_1$．在 $\triangle PEH$ 中，$GH_1\parallel PH$ 且 $GH_1=\dfrac12PH$（三角形中位线定理）．
+
+$H_1$ 位于平面 $BCDE$ 内，$GH_1\perp$ 平面 $BCDE$，所以 $G$ 到该平面的距离为 $\dfrac{\sqrt3}4$．
+
+\centerfigure{\FigFoldPEDtwo}{平面 $PED$ 内，$H_1$ 为 $EH$ 的中点，$GH_1=\dfrac12PH$}
+
+由（1），$FC\parallel BG$，两条平行直线与同一平面所成的角相等，所求角等于 $BG$ 与平面 $BCDE$ 所成的角．
+
+因 $BE\perp PE$，在直角三角形 $BEG$ 中得 $BG=\sqrt{BE^2+EG^2}=\sqrt{1+\dfrac14}=\dfrac{\sqrt5}2$．
+
+$BG$ 与平面 $BCDE$ 交于 $B$，故所成角的正弦值为 $\dfrac{GH_1}{BG}=\dfrac{\sqrt3/4}{\sqrt5/2}=\dfrac{\sqrt{15}}{10}$．
+
+\result{所以所求角的大小为 $\arcsin\dfrac{\sqrt{15}}{10}$．}
+
+\method{解法二（向量法）}以 $E$ 为原点，$EB$、$ED$ 所在直线分别为 $x$、$y$ 轴，过 $E$ 且垂直于平面 $BCDE$ 的直线为 $z$ 轴建立空间直角坐标系．
+
+设 $ED=2c$（$c>0$），则 $B\left(1,0,0\right)$，$C\left(1,c,0\right)$，$D\left(0,2c,0\right)$．
+
+$BE\perp$ 平面 $PED$，故 $P$ 位于 $yEz$ 平面内．取 $z$ 轴正方向指向 $P$ 所在的一侧．
+
+由 $EP=1$、$\angle PED=\dfrac{2\pi}3$，得 $P\left(0,-\dfrac12,\dfrac{\sqrt3}2\right)$．
+
+由中点坐标公式，$F\left(0,c-\dfrac14,\dfrac{\sqrt3}4\right)$，$\overrightarrow{FC}=\left(1,\dfrac14,-\dfrac{\sqrt3}4\right)$，$\left\lvert\overrightarrow{FC}\right\rvert=\dfrac{\sqrt5}2$．
+
+平面 $BCDE$ 的法向量取 $\vec n=\left(0,0,1\right)$，由\mbox{结论~\ref{c12:vec}（2）}，所成角的正弦值为 $\dfrac{\sqrt3/4}{\sqrt5/2}=\dfrac{\sqrt{15}}{10}$．\result{所以所求角的大小为 $\arcsin\dfrac{\sqrt{15}}{10}$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问以 $P$ 在底面外为前提．若将 $\theta=0$ 或 $\theta=\pi$ 的摊平位置也纳入，平面 $PBE$ 与平面 $BCDE$ 重合，此时 $FC$ 位于平面 $PBE$ 内．
+\end{remark}

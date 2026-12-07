@@ -1,0 +1,659 @@
+% 第一课 计数原理与二项式定理（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{两个计数原理}
+
+\begin{conclusion}[分类加法计数原理与分步乘法计数原理]\label{c19:two}
+\begin{points}
+\item 完成一件事有 $n$ 类办法，第 $i$ 类办法中有 $m_i$ 种不同的方法（$i=1,2,\cdots,n$），不同类中的方法互不相同，则完成这件事共有 $N=m_1+m_2+\cdots+m_n$ 种不同的方法．
+\item 完成一件事须依次完成 $n$ 个步骤，无论前面各步选用哪种方法，第 $i$ 步都有 $m_i$ 种不同的方法（$i=1,2,\cdots,n$），且各步方法的组合不同时结果不同，则完成这件事共有 $N=m_1m_2\cdots m_n$ 种不同的方法．
+\item 分类须不重复、不遗漏；某一步的方法数随前面步骤的选择而变化时，先按前面步骤的结果分类，再在每一类中分步．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+分步的顺序决定各步的方法数是否固定：先排可选范围最小的元素（例~\ref{e19b:course} 中编程只在两天开设），涂色时先涂与其他区域相邻最多的区域（例~\ref{e19b:pyramid} 中的顶点 $S$）．
+
+判断分步计数有无重复：任取一个最终方案，看能否由它唯一地读出每一步的选择；不能唯一读出时，同一方案被计算多次．
+
+$n$ 个区域围成一圈、相邻区域异色，用 $k$ 种颜色涂色的方法数为 $\left(k-1\right)^n+\left(-1\right)^n\left(k-1\right)$，可用于检验答案：例~\ref{e19b:pyramid} 中底面四个顶点用 $3$ 种颜色，有 $2^4+2=18$ 种，再乘 $S$ 的 $4$ 种，得 $72$．
+\end{explanation}
+
+\begin{attention}
+涂色问题中，不相邻的区域可以同色，后涂区域的可选颜色数随前面区域是否同色而变化，须按“同色”与“异色”分类后再分步．
+\end{attention}
+
+\importance{3}
+% 题源ID：L01-MMS2-E01；类别：规范化整理；精确路径：素材/2022一模/129-2022闵行一模.pdf；题号：T10；范围：表格下方的注并入题干，安排表改排为按星期分列的表格；条件与设问不变．
+\begin{example}[2022闵行一模·T10][40mm]
+\label{e19b:course}某学校为落实“双减”政策，在每天放学后开设拓展课程供学生自愿选择，开学第一周的安排见下表：
+\begin{datatable}{*{5}{>{\centering\arraybackslash}p{6.4em}}}
+周一 & 周二 & 周三 & 周四 & 周五\\
+\midrule
+演讲、绘画、舞蹈、足球 & 编程、绘画、舞蹈、足球 & 编程、书法、舞蹈、足球 & 书法、演讲、舞蹈、足球 & 书法、演讲、舞蹈、足球\\
+\end{datatable}
+每位同学每天最多选一门课，每一门课一周内最多选一次．小明同学要在这一周内选择编程、书法、足球三门课，不同的选课方案共\blank{$15$}种．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:two}（两个计数原理）．解法一：分类讨论（按编程的日期分类），每类中分步；解法二：特殊元素优先（先排编程与书法），间接法，再分步．
+\end{approach}
+
+\begin{solution}
+由安排表，编程在周二、周三开设，书法在周三、周四、周五开设，足球每天都开设．
+
+三门课安排在互不相同的三天．
+
+\method{解法一（分类讨论）}
+\begin{branches}
+\item[编程在周二时：]书法可选周三、周四、周五，有 $3$ 种；足球在其余 $3$ 天中选 $1$ 天，有 $3$ 种．
+
+由分步乘法计数原理，有 $3\times3=9$ 种．
+\item[编程在周三时：]书法可选周四、周五，有 $2$ 种；足球有 $3$ 种．
+
+有 $2\times3=6$ 种．
+\end{branches}
+
+\centerfigure{\FigSelectTree}{按编程的日期分类：$3\times3+2\times3=15$}
+
+\result{由分类加法计数原理，共有 $9+6=15$ 种．}
+
+\method{解法二（特殊元素优先）}先排编程与书法：二者的日期有 $2\times3=6$ 种取法，去掉二者同在周三的 $1$ 种，有 $5$ 种．
+
+足球在其余 $3$ 天中任选 $1$ 天，有 $3$ 种．
+
+\result{由分步乘法计数原理，共有 $5\times3=15$ 种．}
+\end{solution}
+
+
+\importance{2}
+% 题源ID：L01-MMS2-E02；类别：原题；精确路径：素材/2025二模/04-2025虹口二模.pdf；题号：T10；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025虹口二模·T10][40mm]
+已知 $9$ 个小球的编号为 $1$、$2$、$\cdots$、$9$，从中有放回地摸取小球三次，并依次记录其编号．若这三个编号成等差数列，则共有\blank{$41$}种不同的摸取方法．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:two}（两个计数原理）；等差中项．解法一：分类讨论（按公差分类）；解法二：分步计数（以首、末两个编号为主元），二者同为奇数或同为偶数，中间的编号唯一确定．
+\end{approach}
+
+\begin{solution}
+设三次的编号依次为 $a$、$b$、$c$，$a,b,c\in\left\{1,2,\cdots,9\right\}$．
+
+由等差中项的定义，三数成等差数列当且仅当 $a+c=2b$．
+
+\method{解法一（分类讨论）}设公差为 $d$．
+\begin{branches}
+\item[$d=0$ 时：]$a=b=c$，有 $9$ 种．
+\item[$\left\lvert d\right\rvert=t$（$t\geq1$）时：]三数中最小的数 $s$ 满足 $s\geq1$ 且 $s+2t\leq9$，有 $9-2t$ 种，$d=t$ 与 $d=-t$ 各对应一个数列，$t$ 可取 $1$、$2$、$3$、$4$．
+\end{branches}
+
+由分类加法计数原理，共有
+$$
+9+2\times\left(7+5+3+1\right)=41
+$$
+种．
+
+\result{所以不同的摸取方法数为 $41$．}
+
+\method{解法二（分步计数）}$a+c=2b$ 当且仅当 $a$、$c$ 同奇偶且 $b=\dfrac{a+c}2$．
+
+$a$、$c$ 同为奇数有 $5\times5=25$ 种，同为偶数有 $4\times4=16$ 种；此时 $b=\dfrac{a+c}2$ 是整数，介于 $a$、$c$ 之间（含端点），属于 $\left\{1,2,\cdots,9\right\}$，且唯一确定．
+
+\result{共有 $25+16=41$ 种．}
+\end{solution}
+
+\begin{remark}
+解法二以 $a$、$c$ 为主元，由等差中项确定 $b$，须说明 $b$ 是整数且在范围内．
+
+“有放回”允许三个编号相同，对应 $d=0$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L01-MMS2-E03；类别：规范化整理；精确路径：素材/2024二模/08-2024徐汇二模.pdf；题号：T10；范围：保留原题文字，补画四棱锥示意图（原题无图）．
+\begin{example}[2024徐汇二模·T10][45mm][\FigPyramid]
+\label{e19b:pyramid}将四棱锥 $S$-$ABCD$ 的每个顶点染上一种颜色，并使同一条棱的两端点异色．如果只有四种颜色可供使用，则不同的染色方法总数为\blank{$72$}．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:two}（两个计数原理）．解法一：分步计数（按顶点顺序分步，按 $A$、$C$ 是否同色分类）；解法二：分类讨论（先染 $S$，再按底面所用颜色数分类）．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$S$ 与底面四个顶点都在同一条棱上，$A$ 与 $C$、$B$ 与 $D$ 不在同一条棱上}{先染 $S$，底面只能用其余 $3$ 种颜色；对角顶点可以同色，后染顶点的选法随之变化，须按是否同色分类．总数减去不合要求的染法时，$8$ 条棱的限制相互交叉，须多次扣除，不宜采用．}
+
+\map{$C$、$D$ 的染法\from\casesplit{$C$ 与 $A$ 是否同色}{\when{同色}{$C$ 有 $1$ 种，$D$ 有 $2$ 种}\\\when{异色}{$C$、$D$ 各 $1$ 种}}\so$4\times3\times2\times\left(2+1\right)=72$}
+\end{thinkmap}
+
+\begin{solution}
+四棱锥的棱为 $SA$、$SB$、$SC$、$SD$、$AB$、$BC$、$CD$、$DA$；$A$ 与 $C$、$B$ 与 $D$ 不在同一条棱上，可以同色．
+
+\method{解法一（分步计数）}依次染 $S$、$A$、$B$：$S$ 有 $4$ 种；$A$ 与 $S$ 异色，有 $3$ 种；$B$ 与 $S$、$A$ 异色，有 $2$ 种．
+
+$C$ 与 $S$、$B$ 异色，可以与 $A$ 同色．
+
+\begin{branches}
+\item[$C$ 与 $A$ 同色时：]$C$ 有 $1$ 种；$D$ 与 $S$、$A$ 异色，有 $2$ 种．
+\item[$C$ 与 $A$ 异色时：]$C$ 只能取第四种颜色，有 $1$ 种；$D$ 与 $S$、$A$、$C$ 都异色，有 $1$ 种．
+\end{branches}
+
+所以 $C$、$D$ 共有 $1\times2+1\times1=3$ 种．
+
+\result{由分步乘法计数原理，共有 $4\times3\times2\times3=72$ 种．}
+
+\method{解法二（分类讨论）}$S$ 与底面四个顶点都在同一条棱上，$S$ 有 $4$ 种，底面四个顶点只能用其余 $3$ 种颜色，且相邻顶点异色，故至少有一组对角顶点同色．
+\begin{branches}
+\item[底面用 $2$ 种颜色时：]$A$、$C$ 同色，$B$、$D$ 同色，有 $\mathrm P_3^2=6$ 种．
+\item[底面用 $3$ 种颜色时：]或者 $A$、$C$ 同色而 $B$、$D$ 异色，或者 $B$、$D$ 同色而 $A$、$C$ 异色．
+
+前者 $A$、$C$ 的颜色有 $3$ 种，$B$、$D$ 用其余两种颜色，有 $\mathrm P_2^2=2$ 种，共 $6$ 种；后者也有 $6$ 种．
+\end{branches}
+
+\result{由分类加法与分步乘法计数原理，共有 $4\times\left(6+6+6\right)=72$ 种．}
+\end{solution}
+
+
+\section{排列与组合}
+
+\begin{conclusion}[排列数与组合数]\label{c19:pc}
+\begin{points}
+\item $\mathrm P_n^m=n\left(n-1\right)\cdots\left(n-m+1\right)=\dfrac{n!}{\left(n-m\right)!}$，$\mathrm C_n^m=\dfrac{\mathrm P_n^m}{\mathrm P_m^m}=\dfrac{n!}{m!\left(n-m\right)!}$，规定 $0!=1$，$\mathrm C_n^0=1$．
+\item $\mathrm C_n^m=\mathrm C_n^{n-m}$；$\mathrm C_{n+1}^m=\mathrm C_n^m+\mathrm C_n^{m-1}$（$1\leq m\leq n$）．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[有限制条件的排列与组合]\label{c19:special}
+\begin{points}
+\item 特殊元素（位置）优先：先安排受限制的元素或位置，再安排其余元素．
+\item \term{间接法}：所求方法数等于不考虑限制条件的方法数减去不满足条件的方法数．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+从 $n+1$ 个不同元素中取 $m$ 个，按某一特定元素是否被取出分类：不取该元素有 $\mathrm C_n^m$ 种，取该元素时再从其余 $n$ 个中取 $m-1$ 个，有 $\mathrm C_n^{m-1}$ 种，由分类加法计数原理得 $\mathrm C_{n+1}^m=\mathrm C_n^m+\mathrm C_n^{m-1}$．
+
+取出 $m$ 个元素的组合与其余 $n-m$ 个元素的组合一一对应，得 $\mathrm C_n^m=\mathrm C_n^{n-m}$．
+\end{derivation}
+
+\begin{explanation}
+受限元素先安排后，其余元素的方法数不再随前一步变化，可以分步相乘；先安排不受限的元素时，受限元素的方法数随之变化，只能再分类．
+
+正面须分多类而反面只有一类时用间接法：例~\ref{e19b:doctor} 中，“至少一名主任医师”正面有三类，反面只有“两名都不参加”一类．
+
+判断排列数、组合数的恒等式时，可取 $m=n=2$ 等小值代入，否定错误的选项；正确的选项须由公式或计数意义证明．
+\end{explanation}
+
+\begin{attention}
+“至少一个”型条件若用“先选一个满足条件的，再任选其余”计数，同一方案被计算多次（例~\ref{e19b:doctor} 的点评中得到错误结果 $120$），须改用间接法或按满足条件的个数分类．
+\end{attention}
+
+\importance{2}
+% 题源ID：L01-MMS2-E04；类别：原题；精确路径：素材/2025二模/09-2025奉贤二模.pdf；题号：T13；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2025奉贤二模·T13][35mm]
+已知 $m$、$n$ 是正整数，且 $m\leq n$，下列有关排列组合数的计算公式，错误的是\choice{$\mathrm A$}
+\begin{choices}(2)
+\task $\mathrm P_n^m+\mathrm P_n^{m-1}=\mathrm P_{n+1}^m$
+\task $\mathrm P_n^m=\mathrm C_n^m\mathrm P_m^m$
+\task $\mathrm P_n^m=n\mathrm P_{n-1}^{m-1}$
+\task $\mathrm C_n^m+\mathrm C_n^{m-1}=\mathrm C_{n+1}^m$
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:pc}（排列数与组合数）．解法一：公式计算（由排列数与组合数公式逐项化简，A 项取特殊值举反例）；解法二：计数意义，按特定元素是否被取出分类，分类加法与分步乘法计数原理．
+\end{approach}
+
+\begin{solution}
+\method{解法一（公式计算）}由排列数与组合数公式：
+\begin{labelled}
+\item[A：]$\mathrm P_n^m+\mathrm P_n^{m-1}=\dfrac{n!}{\left(n-m\right)!}+\dfrac{n!}{\left(n-m+1\right)!}=\dfrac{n!\,\left(n-m+2\right)}{\left(n-m+1\right)!}$，而 $\mathrm P_{n+1}^m=\dfrac{\left(n+1\right)!}{\left(n-m+1\right)!}=\dfrac{n!\,\left(n+1\right)}{\left(n-m+1\right)!}$，二者相等当且仅当 $m=1$．
+
+取 $m=n=2$，左边为 $2+2=4$，右边为 $\mathrm P_3^2=6$，错误．
+\item[B：]$\mathrm C_n^m\mathrm P_m^m=\dfrac{n!}{m!\left(n-m\right)!}\cdot m!=\dfrac{n!}{\left(n-m\right)!}=\mathrm P_n^m$，正确．
+\item[C：]$n\mathrm P_{n-1}^{m-1}=n\cdot\dfrac{\left(n-1\right)!}{\left(n-m\right)!}=\dfrac{n!}{\left(n-m\right)!}=\mathrm P_n^m$，正确．
+\item[D：]$\mathrm C_n^m+\mathrm C_n^{m-1}=\dfrac{n!}{m!\left(n-m\right)!}+\dfrac{n!}{\left(m-1\right)!\left(n-m+1\right)!}=\dfrac{n!\,\left[\left(n-m+1\right)+m\right]}{m!\left(n-m+1\right)!}=\mathrm C_{n+1}^m$，正确．
+\end{labelled}
+
+\result{故选 $\mathrm A$．}
+
+\method{解法二（计数意义）}从 $n+1$ 个不同元素中取 $m$ 个，按某一特定元素 $e$ 是否被取出分类．
+
+组合时，不取 $e$ 有 $\mathrm C_n^m$ 种，取 $e$ 有 $\mathrm C_n^{m-1}$ 种，得 D．
+
+排列时，不取 $e$ 有 $\mathrm P_n^m$ 种；取 $e$ 时，$e$ 的位置有 $m$ 种，其余 $m-1$ 个位置排 $n$ 个元素中的 $m-1$ 个，有 $\mathrm P_n^{m-1}$ 种．
+
+所以 $\mathrm P_{n+1}^m=\mathrm P_n^m+m\mathrm P_n^{m-1}$，A 中缺少因数 $m$．
+
+B 是“先取后排”的分步计数，C 是“先排第一个位置”的分步计数．
+
+\result{故选 $\mathrm A$．}
+\end{solution}
+
+\importance{3}
+% 题源ID：L01-MMS2-E05；类别：规范化整理；精确路径：素材/2021一模/112-2021闵行一模.pdf；题号：T7；范围：删去疫情背景叙述，“A 医院”改为“某医院”，删去“（用数字作答）”；条件与设问不变．
+\begin{example}[2021闵行一模·T7][40mm]
+\label{e19b:doctor}需要从某医院某科室的 $6$ 名男医生（含一名主任医师）、$4$ 名女医生（含一名主任医师）中分别选派 $3$ 名男医生和 $2$ 名女医生，要求至少有一名主任医师参加，则不同的选派方案共有\blank{$90$}种．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:special}（间接法）、结论~\ref{c19:two}（两个计数原理）．解法一：间接法（扣除两名主任医师都不参加的情形）；解法二：分类讨论（按参加的主任医师分类）．
+\end{approach}
+
+\begin{solution}
+\method{解法一（间接法）}不加限制时，由分步乘法计数原理，有 $\mathrm C_6^3\mathrm C_4^2=20\times6=120$ 种．
+
+两名主任医师都不参加时，从其余 $5$ 名男医生中选 $3$ 名、其余 $3$ 名女医生中选 $2$ 名，有 $\mathrm C_5^3\mathrm C_3^2=10\times3=30$ 种．
+
+\result{由间接法，所求方案数为 $120-30=90$．}
+
+\method{解法二（分类讨论）}
+\begin{branches}
+\item[只有男主任医师参加时：]有 $\mathrm C_5^2\mathrm C_3^2=10\times3=30$ 种；
+\item[只有女主任医师参加时：]有 $\mathrm C_5^3\mathrm C_3^1=10\times3=30$ 种；
+\item[两名主任医师都参加时：]有 $\mathrm C_5^2\mathrm C_3^1=10\times3=30$ 种．
+\end{branches}
+
+\result{由分类加法计数原理，共有 $30+30+30=90$ 种．}
+\end{solution}
+
+\begin{remark}
+若先从两名主任医师中选一名，再从其余人员中任选，两名主任医师都参加的 $30$ 种方案各被计算两次，得到错误结果 $120$．
+\end{remark}
+
+\section{相邻与不相邻}
+
+\begin{conclusion}[捆绑法与插空法]\label{c19:gap}
+\begin{points}
+\item \term{捆绑法}：要求某几个元素相邻时，将这几个元素视为一个整体与其余元素排列，再排列整体内部的元素．
+\item \term{插空法}：要求某几个元素两两不相邻时，先排列其余的 $k$ 个元素，形成 $k+1$ 个空位（含两端），再将这几个元素插入其中不同的空位．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigGapRule}{$4$ 个元素排成一列，形成 $5$ 个空位（含两端）}
+
+\begin{explanation}
+相邻、不相邻的要求与位置限制同时出现时，先排受限的位置，再在余下的连续位置中捆绑或插空（例~\ref{e19b:schedule} 先排第 $1$ 节）．
+
+两个元素不相邻，插空法与间接法（总数减去捆绑后的相邻数）都可用；三个以上元素两两不相邻时，相邻的情形须按相邻的对数分类，用插空法．
+
+捆绑后的整体与其余元素占用的位置数可以不同，只要各单元依次排列恰好占满全部位置，排法数仍为单元个数的全排列（例~\ref{e19b:park} 中甲占两个车位）．
+\end{explanation}
+
+\begin{attention}
+插空时须先排其余元素，空位个数含两端；插入的元素互不相同时用 $\mathrm P_{k+1}^m$，相同（如熄灭的路灯、空座位）时用 $\mathrm C_{k+1}^m$．
+
+捆绑后整体内部的顺序不可遗漏．
+\end{attention}
+
+\importance{3}
+% 题源ID：L01-MMS2-E06；类别：原题；精确路径：素材/2024一模/158-2024徐汇一模.pdf；题号：T8；范围：保留原题，仅统一符号和排版．
+\begin{example}[2024徐汇一模·T8][40mm]
+\label{e19b:schedule}要排出高一某班一天上午 $5$ 节课的课表，其中语文、数学、英语、艺术、体育各一节．若要求语文、数学选一门第一节课上，且艺术、体育不相邻上课，则不同的排法种数是\blank{$24$}．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:special}（特殊位置优先、间接法）、结论~\ref{c19:gap}（捆绑法与插空法）．解法一：插空法（先排第 $1$ 节，特殊位置优先）；解法二：间接法（特殊位置优先，相邻的情形用捆绑法）．
+\end{approach}
+
+\begin{solution}
+\method{解法一（插空法）}第 $1$ 节是受限制的位置，先排：从语文、数学中选一门，有 $2$ 种．
+
+艺术、体育只能排在第 $2$～$5$ 节，二者是否相邻只与第 $2$～$5$ 节的排法有关．
+
+先排语文、数学中余下的一门与英语，有 $\mathrm P_2^2=2$ 种，形成 $3$ 个空位；再将艺术、体育插入其中 $2$ 个不同的空位，有 $\mathrm P_3^2=6$ 种．
+
+\centerfigure{\FigScheduleGaps}{第 $1$ 节排定后，第 $2$～$5$ 节中两门课形成 $3$ 个空位}
+
+\result{由分步乘法计数原理，共有 $2\times2\times6=24$ 种．}
+
+\method{解法二（间接法）}第 $1$ 节有 $2$ 种排法．
+
+第 $2$～$5$ 节排其余 $4$ 门课，有 $\mathrm P_4^4=24$ 种；其中艺术、体育相邻的，由捆绑法有 $\mathrm P_3^3\mathrm P_2^2=12$ 种；不相邻的有 $24-12=12$ 种．
+
+\result{由分步乘法计数原理，共有 $2\times12=24$ 种．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L01-MMS2-E07；类别：原题；精确路径：素材/2025二模/11-2025松江二模.pdf；题号：T7；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025松江二模·T7][40mm]
+\label{e19b:park}有 $4$ 辆车停放在 $5$ 个并排车位上，客车甲车体较宽，停放时需要占两个车位，并且乙车与客车甲相邻停放，则共有\blank{$12$}种不同的停放方法．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:gap}（捆绑法）、结论~\ref{c19:two}（两个计数原理）．解法一：捆绑法；解法二：分类讨论（按甲的位置分类），再分步．
+\end{approach}
+
+\begin{solution}
+甲占 $2$ 个车位，其余 $3$ 辆车各占 $1$ 个，$5$ 个车位全部停满．
+
+\method{解法一（捆绑法）}甲与乙相邻，视为一个占 $3$ 个车位的整体，整体内甲、乙的左右顺序有 $\mathrm P_2^2=2$ 种．
+
+整体与另两辆车共 $3$ 个单元，排成一列恰占 $5$ 个车位，有 $\mathrm P_3^3=6$ 种．
+
+\result{由分步乘法计数原理，共有 $2\times6=12$ 种．}
+
+\method{解法二（分类讨论）}
+\begin{branches}
+\item[甲占第 $1$、$2$ 车位或第 $4$、$5$ 车位时：]乙只能在第 $3$ 车位；
+\item[甲占第 $2$、$3$ 车位时：]乙在第 $1$ 或第 $4$ 车位；
+\item[甲占第 $3$、$4$ 车位时：]乙在第 $2$ 或第 $5$ 车位．
+\end{branches}
+
+甲、乙的停法共 $1+2+2+1=6$ 种．
+
+\centerfigure{\FigParking}{甲的四种位置与乙的可停车位}
+
+另两辆车停入余下的 $2$ 个车位，有 $\mathrm P_2^2=2$ 种．
+
+\result{由分步乘法计数原理，共有 $6\times2=12$ 种．}
+\end{solution}
+
+\section{分组与分配}
+
+\begin{conclusion}[分组与分配]\label{c19:group}
+\begin{points}
+\item 不同元素分给不同对象且每个对象至少一个：先分组，再将各组分配给各对象；分组时若有 $r$ 个组的元素个数相同，按组合数之积计数后除以 $\mathrm P_r^r$．
+\item \term{隔板法}：将 $n$ 个相同元素分给 $k$ 个不同对象，每个对象至少一个元素的方法数为 $\mathrm C_{n-1}^{k-1}$（$n\geq k$）．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigStarsBars}{$7$ 个相同元素的 $6$ 个间隙中放入 $2$ 块隔板，分为 $2$、$3$、$2$ 个}
+
+\begin{derivation}
+$n$ 个相同元素排成一列，相邻两元素之间有 $n-1$ 个间隙．
+
+在其中 $k-1$ 个间隙各放一块隔板，元素被分为依次对应 $k$ 个对象的 $k$ 段，每段至少一个；反之每种分法对应唯一的放隔板方式，故方法数为 $\mathrm C_{n-1}^{k-1}$．
+\end{derivation}
+
+\begin{explanation}
+按元素是否相同、对象能否为空选择方法：
+\begin{points}
+\item 不同元素分给 $k$ 个不同对象、允许为空：每个元素独立选择对象，方法数为 $k^n$；
+\item 不同元素、每个对象至少一个：先由 $n$ 与 $k$ 定出各组的元素个数（如 $4$ 个球放入 $3$ 个盒子只能是 $2,1,1$），再分组、分配；
+\item 相同元素：只由各对象分得的个数决定，用隔板法；某对象至少 $s$ 个时先分给它 $s-1$ 个，允许为空时先给每个对象补一个元素，方法数为 $\mathrm C_{n+k-1}^{k-1}$．
+\end{points}
+
+连续的日期或座位分给几个人、每人所得须连续时，先将位置依次分段，再将各段分给各人（例~\ref{e19b:duty} 的解法二）．
+\end{explanation}
+
+\begin{attention}
+分组时按 $\mathrm C_4^2\mathrm C_2^1\mathrm C_1^1$ 计数（分为 $2,1,1$ 三组），两个单元素组的先后被计入，须除以 $\mathrm P_2^2$；只选出含 $2$ 个元素的一组时，其余元素各成一组，分组已唯一确定，不再相除（例~\ref{e19b:balls}）．
+\end{attention}
+
+\importance{3}
+% 题源ID：L01-MMS2-E08；类别：规范化整理；精确路径：素材/2024一模/156-2024闵行一模.pdf；题号：T9；范围：“今年中秋和国庆共有连续 8 天小长假”改述为“中秋和国庆共有连续 8 天假期”，“剩下的一名员工”改为“另一名员工”；条件与设问不变．
+\begin{example}[2024闵行一模·T9][40mm]
+\label{e19b:duty}中秋和国庆共有连续 $8$ 天假期，某单位安排甲、乙、丙三名员工值班，每天都需要有人值班，任选两名员工各值 $3$ 天班，另一名员工值 $2$ 天班，且每名员工值班的日期都是连续的，则不同的安排方法数为\blank{$18$}．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:group}（分组与分配）、结论~\ref{c19:two}（分步乘法计数原理）．解法一：先分组再排列（选出值 $2$ 天班的员工，再排三人的先后顺序）；解法二：先分段再分配．
+\end{approach}
+
+\begin{solution}
+三人共值 $3+3+2=8$ 天班，每天都有人值班，故每天恰有一人值班．
+
+每人值班的日期连续，$8$ 天依次分为三段，各段由不同的人值班．
+
+\method{解法一（先分组再排列）}选出值 $2$ 天班的员工，有 $\mathrm C_3^1=3$ 种；三人值班的先后顺序有 $\mathrm P_3^3=6$ 种，顺序确定后各段的天数随之确定．\result{由分步乘法计数原理，共有 $3\times6=18$ 种．}
+
+\method{解法二（先分段再分配）}三段的天数依次为 $2,3,3$ 或 $3,2,3$ 或 $3,3,2$，有 $3$ 种分段方式；三人分配到三段，有 $\mathrm P_3^3=6$ 种．\result{由分步乘法计数原理，共有 $3\times6=18$ 种．}
+
+\centerfigure{\FigDutyBlocks}{$8$ 天分为三段的三种方式}
+\end{solution}
+
+
+\importance{2}
+% 题源ID：L01-MMS2-E09；类别：原题；精确路径：素材/2022二模/1438-长宁区高三二模（2022.06）.pdf；题号：T8；范围：保留原题，仅统一符号和排版．
+\begin{example}[2022长宁二模·T8][40mm]
+\label{e19b:balls}将编号为 $1$，$2$，$3$，$4$ 的 $4$ 个小球放入 $3$ 个不同的盒子中，每个盒子不空．若放在同一盒子里的 $2$ 个小球编号不相邻，则共有\blank{$18$}种不同的放法．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:group}（先分组再分配）、结论~\ref{c19:special}（间接法）．解法一：先分组再分配；解法二：间接法（扣除同盒两球编号相邻的情形）．
+\end{approach}
+
+\begin{solution}
+$4$ 个球放入 $3$ 个盒子且每盒不空，各盒的球数为 $2,1,1$．
+
+\method{解法一（先分组再分配）}同盒的 $2$ 个球编号不相邻，只能是 $\left\{1,3\right\}$、$\left\{1,4\right\}$、$\left\{2,4\right\}$，有 $3$ 种分组；三组放入 $3$ 个不同的盒子，有 $\mathrm P_3^3=6$ 种．
+
+\result{由分步乘法计数原理，共有 $3\times6=18$ 种．}
+
+\method{解法二（间接法）}不加限制时，选同盒的 $2$ 个球有 $\mathrm C_4^2=6$ 种，分配有 $\mathrm P_3^3=6$ 种，共 $36$ 种．
+
+同盒两球编号相邻的分组为 $\left\{1,2\right\}$、$\left\{2,3\right\}$、$\left\{3,4\right\}$，共 $3\times6=18$ 种．
+
+\result{由间接法，所求为 $36-18=18$ 种．}
+\end{solution}
+
+\begin{remark}
+选出两球的一组后，其余两球各成一组，分组唯一确定，不除以 $\mathrm P_2^2$．
+
+若 $4$ 个球平均分为两组，则有 $\dfrac{\mathrm C_4^2}{\mathrm P_2^2}=3$ 种分组．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS2-E10；类别：原创；精确路径：—；题号：—；范围：隔板法与“先补足下限再分配”，按一个对象的个数分类验证．
+\begin{example}[][45mm]
+将 $10$ 个相同的志愿者名额全部分给高三年级的 $1$ 班、$2$ 班、$3$ 班、$4$ 班，每班至少 $1$ 个名额，且 $1$ 班至少 $3$ 个名额，则不同的分配方法共有\blank{$35$}种．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c19:group}（2）}．解法一：隔板法（先补足下限）；解法二：分类讨论（按 $1$ 班的名额数分类），每类用隔板法．
+\end{approach}
+
+\begin{solution}
+设 $1$ 班、$2$ 班、$3$ 班、$4$ 班分得的名额数依次为 $x_1$、$x_2$、$x_3$、$x_4$，则 $x_1+x_2+x_3+x_4=10$，$x_1\geq3$，$x_2,x_3,x_4\geq1$，所求为满足条件的整数解的个数．
+
+\method{解法一（隔板法）}先给 $1$ 班 $2$ 个名额，令 $y_1=x_1-2$，则 $y_1\geq1$，$y_1+x_2+x_3+x_4=8$．
+
+\result{由隔板法，在 $8$ 个名额的 $7$ 个间隙中放入 $3$ 块隔板，有 $\mathrm C_7^3=35$ 种．}
+
+\method{解法二（分类讨论）}$x_1=s$（$3\leq s\leq7$）时，其余 $10-s$ 个名额分给 $3$ 个班且每班至少 $1$ 个，由隔板法有 $\mathrm C_{9-s}^2$ 种．
+
+由分类加法计数原理，共有
+$$
+\mathrm C_6^2+\mathrm C_5^2+\mathrm C_4^2+\mathrm C_3^2+\mathrm C_2^2=15+10+6+3+1=35
+$$
+种．
+
+\result{所以不同的分配方法数为 $35$．}
+\end{solution}
+
+\begin{remark}
+两种解法的结果相等，即 $\mathrm C_2^2+\mathrm C_3^2+\cdots+\mathrm C_6^2=\mathrm C_7^3$．
+\end{remark}
+
+\section{二项展开式的通项}
+
+\begin{conclusion}[二项式定理]\label{c19:bin}
+对正整数 $n$，
+$$
+\left(a+b\right)^n=\mathrm C_n^0a^n+\mathrm C_n^1a^{n-1}b+\cdots+\mathrm C_n^ra^{n-r}b^r+\cdots+\mathrm C_n^nb^n .
+$$
+\term{通项} $T_{r+1}=\mathrm C_n^ra^{n-r}b^r$（$r=0,1,\cdots,n$）是展开式的第 $r+1$ 项，$\mathrm C_n^r$ 是该项的\term{二项式系数}．
+\end{conclusion}
+
+\begin{conclusion}[求展开式中的特定项]\label{c19:term}
+\begin{points}
+\item 写出通项并化简字母的指数，由指数满足的条件列方程求 $r$，$r$ 须为 $0,1,\cdots,n$ 中的整数．
+\item 两个多项式之积：从每个因式中各取一项相乘，按第一个因式所取的项分类，再求和．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+$\left(a+b\right)^n$ 是 $n$ 个因式 $a+b$ 之积，展开时从每个因式中取 $a$ 或 $b$ 相乘．
+
+得到 $a^{n-r}b^r$ 须在 $n$ 个因式中选 $r$ 个取 $b$，其余取 $a$，有 $\mathrm C_n^r$ 种取法．
+
+由分类加法计数原理合并同类项，$a^{n-r}b^r$ 的系数为 $\mathrm C_n^r$．
+\end{derivation}
+
+\begin{attention}
+二项式系数 $\mathrm C_n^r$ 与项的系数不同，后者含 $a$、$b$ 中的常数因数与符号；题目问“第几项”时答 $r+1$．
+
+由条件解出的 $n$ 须使所涉及的项存在：例~\ref{e19b:arith} 中“前三项”要求 $n\geq2$，舍去 $n=1$．
+
+两个多项式之积求某项系数时，第一个因式的每一项都可能有贡献，须逐项列出，不能只取其中一项．
+\end{attention}
+
+\importance{3}
+% 题源ID：L01-MMS2-E11；类别：原题；精确路径：素材/2022一模/130-2022奉贤一模.pdf；题号：T14；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2022奉贤一模·T14][40mm]
+\label{e19b:arith}已知 $\left(\sqrt x+\dfrac1{2\sqrt[4]x}\right)^n$ 的二项展开式中，前三项系数成等差数列，则 $n$ 的值为\choice{$\mathrm B$}
+\begin{choices}(4)
+\task $7$
+\task $8$
+\task $9$
+\task $10$
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:bin}（通项公式）；由通项写出前三项的系数，由等差中项列方程求 $n$，并检验 $n\geq2$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：前三项的系数成等差数列，项的系数含因数 $\frac1{2^r}$}{由通项 $T_{r+1}=\frac{\mathrm C_n^r}{2^r}x^{\frac{2n-3r}4}$ 写出系数 $1$、$\frac n2$、$\frac{n\left(n-1\right)}8$，由等差中项列方程；代入选项须对四个 $n$ 各算三个系数，计算量较大．}
+
+\map{$n^2-9n+8=0$\so$n=1$ 或 $n=8$\so{}检验 $n\geq2$（展开式至少有三项）\so$n=8$}
+\end{thinkmap}
+
+\begin{solution}
+由二项式定理，
+$$
+T_{r+1}=\mathrm C_n^r\left(\sqrt x\right)^{n-r}\left(\frac1{2\sqrt[4]x}\right)^r=\frac{\mathrm C_n^r}{2^r}x^{\frac{2n-3r}4} ,
+$$
+前三项的系数依次为 $1$、$\dfrac n2$、$\dfrac{n\left(n-1\right)}8$．
+
+由等差中项的定义，$2\times\dfrac n2=1+\dfrac{n\left(n-1\right)}8$，即 $n^2-9n+8=0$，得 $n=1$ 或 $n=8$．
+
+\result{展开式至少有三项，$n\geq2$，故 $n=8$，故选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+项的系数含因数 $\dfrac1{2^r}$，与二项式系数不同；若误用二项式系数 $1$、$n$、$\dfrac{n\left(n-1\right)}2$，所得方程 $n^2-5n+2=0$ 没有正整数解．
+
+$n=8$ 时，由 $\dfrac{16-3r}4$ 为整数得 $r=0,4,8$，有理项为第 $1$、$5$、$9$ 项．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS2-E12；类别：原题；精确路径：素材/2025一模/13-2025青浦一模.pdf；题号：T9；范围：保留原题，仅统一符号和排版．
+\begin{example}[2025青浦一模·T9][40mm]
+$\left(x+y\right)\left(x-y\right)^6$ 的展开式中，$x^4y^3$ 项的系数为\blank{$-5$}．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:bin}（通项公式）、\mbox{结论~\ref{c19:term}（2）}．解法一：分类讨论（按第一个因式所取的项分类）；解法二：先化简再展开（由平方差公式化简为 $\left(x^2-y^2\right)\left(x-y\right)^5$，再按第一个因式所取的项分类）．
+\end{approach}
+
+\begin{solution}
+$\left(x-y\right)^6$ 的通项为 $T_{r+1}=\mathrm C_6^rx^{6-r}\left(-y\right)^r=\left(-1\right)^r\mathrm C_6^rx^{6-r}y^r$．
+
+\method{解法一（分类讨论）}
+\begin{branches}
+\item[取 $x$ 时：]须 $\left(x-y\right)^6$ 中的 $x^3y^3$ 项，$r=3$，系数为 $-\mathrm C_6^3=-20$；
+\item[取 $y$ 时：]须 $x^4y^2$ 项，$r=2$，系数为 $\mathrm C_6^2=15$．
+\end{branches}
+
+\result{由分类加法计数原理，所求系数为 $-20+15=-5$．}
+
+\method{解法二（先化简再展开）}$\left(x+y\right)\left(x-y\right)^6=\left(x^2-y^2\right)\left(x-y\right)^5$，$\left(x-y\right)^5$ 的通项为 $\left(-1\right)^k\mathrm C_5^kx^{5-k}y^k$．
+\begin{branches}
+\item[取 $x^2$ 时：]须 $x^2y^3$ 项，$k=3$，系数为 $-\mathrm C_5^3=-10$；
+\item[取 $-y^2$ 时：]须 $x^4y$ 项，$k=1$，系数为 $-\mathrm C_5^1=-5$，与 $-1$ 相乘得 $5$．
+\end{branches}
+
+\result{所求系数为 $-10+5=-5$．}
+\end{solution}
+
+\section{二项式系数的性质与赋值法}
+
+\begin{conclusion}[二项式系数的性质]\label{c19:prop}
+\begin{points}
+\item $\mathrm C_n^r=\mathrm C_n^{n-r}$；$n$ 为偶数时，中间一项的二项式系数 $\mathrm C_n^{n/2}$ 最大；$n$ 为奇数时，中间两项的二项式系数 $\mathrm C_n^{\left(n-1\right)/2}=\mathrm C_n^{\left(n+1\right)/2}$ 最大．
+\item $\mathrm C_n^0+\mathrm C_n^1+\cdots+\mathrm C_n^n=2^n$；$\mathrm C_n^0+\mathrm C_n^2+\mathrm C_n^4+\cdots=\mathrm C_n^1+\mathrm C_n^3+\mathrm C_n^5+\cdots=2^{n-1}$．
+\end{points}
+\end{conclusion}
+
+\begin{conclusion}[赋值法与系数最大项]\label{c19:value}
+\begin{points}
+\item 若 $f\left(x\right)=a_0+a_1x+\cdots+a_nx^n$，则 $a_0=f\left(0\right)$，$a_0+a_1+\cdots+a_n=f\left(1\right)$，$a_0+a_2+a_4+\cdots=\dfrac{f\left(1\right)+f\left(-1\right)}2$，$a_1+a_3+a_5+\cdots=\dfrac{f\left(1\right)-f\left(-1\right)}2$．
+\item 设展开式第 $r+1$ 项的系数为 $c_r$，各 $c_r$ 均为正数时，由 $c_r\geq c_{r-1}$ 且 $c_r\geq c_{r+1}$ 求系数最大的项．
+\end{points}
+\end{conclusion}
+
+\begin{derivation}
+在 $\left(1+x\right)^n=\mathrm C_n^0+\mathrm C_n^1x+\cdots+\mathrm C_n^nx^n$ 中分别令 $x=1$、$x=-1$，得 $\sum\limits_{r=0}^n\mathrm C_n^r=2^n$，$\sum\limits_{r=0}^n\left(-1\right)^r\mathrm C_n^r=0$，两式相加、相减得（2）．
+
+由 $\dfrac{\mathrm C_n^{r+1}}{\mathrm C_n^r}=\dfrac{n-r}{r+1}>1\iff r<\dfrac{n-1}2$，二项式系数先增后减，得（1）．
+\end{derivation}
+
+\begin{explanation}
+赋值时取使各幂的值为 $0$、$1$、$-1$ 的 $x$：展开式按 $x-1$ 的幂写成 $a_0+a_1\left(x-1\right)+\cdots+a_n\left(x-1\right)^n$ 时，令 $x=1$ 得 $a_0$，令 $x=2$ 得各系数之和，令 $x=0$ 得 $a_0-a_1+a_2-\cdots$．
+
+求 $\left\lvert a_0\right\rvert+\left\lvert a_1\right\rvert+\cdots+\left\lvert a_n\right\rvert$ 时，先确定各系数的符号：$\left(1-x\right)^n$ 的系数正负相间，令 $x=-1$ 得 $2^n$．
+
+系数最大的项与二项式系数最大的项一般不同：项的系数含 $a$、$b$ 中的常数因数，最大项随之偏移（例~\ref{e19b:max} 中前者为第 $5$ 项，后者为第 $4$ 项）．
+\end{explanation}
+
+\importance{3}
+% 题源ID：L01-MMS2-E13；类别：原题；精确路径：素材/2024一模/167-2024嘉定一模.pdf；题号：T8；范围：保留原题，仅统一符号和排版．
+\begin{example}[2024嘉定一模·T8][40mm]
+\label{e19b:max}$\left(1+2x\right)^6$ 的二项展开式中系数最大的项为\blank{$240x^4$}．
+\end{example}
+
+\begin{approach}
+结论~\ref{c19:bin}（通项公式）、\mbox{结论~\ref{c19:value}（2）}（系数最大项）．解法一：不等式组（由 $c_r\geq c_{r-1}$ 且 $c_r\geq c_{r+1}$ 列出）；解法二：相邻系数之比（与 $1$ 比较大小）．
+\end{approach}
+
+\begin{thinkmap}
+\map{\goal{目标：系数 $c_r=\mathrm C_6^r2^r$ 最大}\from\paths{\ok{不等式组：$c_r\geq c_{r-1}$ 且 $c_r\geq c_{r+1}$}（解法一）\\[2pt]\ok{相邻系数之比 $\frac{c_{r+1}}{c_r}$ 与 $1$ 比较}（解法二）\\[2pt]\no{取二项式系数最大的中间项}{系数含因子 $2^r$，最大项不在 $r=3$}}}
+\end{thinkmap}
+
+\begin{solution}
+由二项式定理，$T_{r+1}=\mathrm C_6^r\left(2x\right)^r=\mathrm C_6^r2^rx^r$，第 $r+1$ 项的系数 $c_r=\mathrm C_6^r2^r>0$．
+
+\method{解法一（不等式组）}设 $c_r$ 最大，则
+$$
+\begin{cases}\mathrm C_6^r2^r\geq\mathrm C_6^{r-1}2^{r-1},\\\mathrm C_6^r2^r\geq\mathrm C_6^{r+1}2^{r+1},\end{cases}
+$$
+由组合数公式化为 $\begin{cases}2\left(7-r\right)\geq r,\\r+1\geq2\left(6-r\right),\end{cases}$ 解得 $\dfrac{11}3\leq r\leq\dfrac{14}3$，故 $r=4$．
+
+\result{系数最大的项为 $T_5=\mathrm C_6^42^4x^4=240x^4$．}
+
+\method{解法二（相邻系数之比）}$\dfrac{c_{r+1}}{c_r}=\dfrac{2\left(6-r\right)}{r+1}$，$\dfrac{c_{r+1}}{c_r}>1\iff r<\dfrac{11}3$．
+
+\result{故 $c_0<c_1<\cdots<c_4$，$c_4>c_5>c_6$，最大系数为 $c_4=240$，对应的项为 $240x^4$．}
+\end{solution}
+
+\begin{remark}
+二项式系数最大的项是中间项 $T_4=\mathrm C_6^3\left(2x\right)^3=160x^3$，与系数最大的项不同．
+
+各项系数依次为 $1$、$12$、$60$、$160$、$240$、$192$、$64$，可列举检验．
+\end{remark}
+
+\importance{2}
+% 题源ID：L01-MMS2-E14；类别：原题；精确路径：素材/2024一模/158-2024徐汇一模.pdf；题号：T7；范围：保留原题，仅统一符号和排版．
+\begin{example}[2024徐汇一模·T7][40mm]
+已知 $\left(1-x\right)^{10}=a_0+a_1x+a_2x^2+\cdots+a_{10}x^{10}$，则 $a_1+a_3+a_5+a_7+a_9=$\blank{$-512$}．
+\end{example}
+
+\begin{approach}
+\mbox{结论~\ref{c19:value}（1）}（赋值法）、\mbox{结论~\ref{c19:prop}（2）}．解法一：赋值法（令 $x=1$ 与 $x=-1$）；解法二：二项式系数的性质，通项公式．
+\end{approach}
+
+\begin{solution}
+\method{解法一（赋值法）}记 $f\left(x\right)=\left(1-x\right)^{10}$．
+
+令 $x=1$，得 $a_0+a_1+\cdots+a_{10}=f\left(1\right)=0$；令 $x=-1$，得 $a_0-a_1+a_2-\cdots+a_{10}=f\left(-1\right)=2^{10}$．
+
+\result{两式相减，$2\left(a_1+a_3+\cdots+a_9\right)=0-2^{10}$，所以 $a_1+a_3+a_5+a_7+a_9=-512$．}
+
+\method{解法二（二项式系数的性质）}由二项式定理，$a_k=\left(-1\right)^k\mathrm C_{10}^k$，$k$ 为奇数时 $a_k=-\mathrm C_{10}^k$．
+
+\result{由\mbox{结论~\ref{c19:prop}（2）}，$a_1+a_3+\cdots+a_9=-\left(\mathrm C_{10}^1+\mathrm C_{10}^3+\cdots+\mathrm C_{10}^9\right)=-2^9=-512$．}
+\end{solution}

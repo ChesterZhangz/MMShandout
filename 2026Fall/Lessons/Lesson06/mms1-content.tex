@@ -1,0 +1,786 @@
+% 第六课 三角函数：图像、方程与最值（MMS1）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md，验算见 checks/verify_mms1.py。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{辅助角公式与图像的对称性}
+
+设 $f\left(x\right)=A\sin\left(\omega x+\varphi\right)$，$A>0$，$\omega>0$．令 $u=\omega x+\varphi$（称为\term{相位}），则 $f\left(x\right)=A\sin u$，最小正周期 $T=\dfrac{2\pi}\omega$．
+
+\begin{conclusion}[辅助角公式]\label{c6:id}
+$a$、$b$ 不同时为零时，
+$$
+a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin\left(x+\varphi\right),\qquad\cos\varphi=\frac a{\sqrt{a^2+b^2}},\quad\sin\varphi=\frac b{\sqrt{a^2+b^2}},
+$$
+称为\term{辅助角公式}；$a\sin x+b\cos x$ 的最大值为 $\sqrt{a^2+b^2}$，最小值为 $-\sqrt{a^2+b^2}$．
+\end{conclusion}
+
+\begin{conclusion}[正弦型函数的性质]\label{c6:prop}
+设 $k\in\Z$．
+\begin{points}
+\item 最大值点（$f=A$）：$u=\dfrac\pi2+2k\pi$；最小值点（$f=-A$）：$u=-\dfrac\pi2+2k\pi$．
+\item 零点与\term{对称中心} $\left(x,0\right)$：$u=k\pi$；\term{对称轴}：$u=\dfrac\pi2+k\pi$．相邻两条对称轴、相邻两个对称中心之间的距离均为 $\dfrac T2$，对称轴与相邻对称中心之间的距离为 $\dfrac T4$．
+\item 单调递增区间：$-\dfrac\pi2+2k\pi\leq u\leq\dfrac\pi2+2k\pi$；单调递减区间：$\dfrac\pi2+2k\pi\leq u\leq\dfrac{3\pi}2+2k\pi$．
+\item $g\left(x\right)=f\left(x+a\right)$ 为偶函数当且仅当直线 $x=a$ 是 $y=f\left(x\right)$ 图像的对称轴；$g\left(x\right)$ 为奇函数当且仅当点 $\left(a,0\right)$ 是图像的对称中心．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigSineProps}{对称轴与对称中心相距 $\tfrac T4$，两对称轴相距 $\tfrac T2$}
+
+\begin{derivation}
+设 $R=\sqrt{a^2+b^2}$．
+
+点 $\left(\dfrac aR,\dfrac bR\right)$ 在单位圆上，故存在角 $\varphi$ 使 $\cos\varphi=\dfrac aR$，$\sin\varphi=\dfrac bR$．
+
+由两角和的正弦公式，
+$$
+a\sin x+b\cos x=R\left(\sin x\cos\varphi+\cos x\sin\varphi\right)=R\sin\left(x+\varphi\right) .
+$$
+
+$g\left(x\right)=f\left(x+a\right)$ 为偶函数，当且仅当 $f\left(a+x\right)=f\left(a-x\right)$ 对一切 $x$ 成立；为奇函数，当且仅当 $f\left(a+x\right)=-f\left(a-x\right)$ 对一切 $x$ 成立．
+\end{derivation}
+
+\begin{explanation}
+由性质确定参数时，$A$ 由最大值确定，$\omega$ 由周期确定；$\varphi$ 宜由最大值点或最小值点代入确定，如 $x_0$ 为最大值点时 $\omega x_0+\varphi=\dfrac\pi2+2k\pi$．
+
+由零点代入确定 $\varphi$ 时，须再判断该零点处函数是递增还是递减，否则 $\varphi$ 相差 $\pi$．
+
+仅由 $\tan\varphi=\dfrac ba$ 确定 $\varphi$ 会丢失象限（$a<0$ 时相差 $\pi$），须由 $\cos\varphi$、$\sin\varphi$ 的符号共同确定．
+
+已知 $x=x_0$ 是 $a\sin x+b\cos x$ 的对称轴（如“$f\left(x\right)\leq f\left(x_0\right)$ 对一切 $x$ 成立”）求参数时，取关于 $x_0$ 对称的两个特殊点赋值，得到一次方程，比由最大值 $\sqrt{a^2+b^2}$ 列无理方程简单；所得参数须检验 $x_0$ 是最大值点而非最小值点（例~3 解法二）．
+\end{explanation}
+
+\begin{attention}
+对称性恒等式对一切 $x$ 成立，取特殊的 $x$ 代入只得到参数的必要条件，须代回恒等式验证充分性．
+\end{attention}
+
+\importance{2}
+% 题源ID：L06-MMS1-E01；类别：原题；精确路径：素材/函数专题补充/2024年延安中学高三9月原卷.pdf；题号：T15；范围：保留原题与四个选项．
+\begin{example}[2024学年延安中学高三9月月考·T15][36mm]
+已知 $f\left(x\right)=\left(x-2\right)^2\sin\omega x$．若存在常数 $a\in\R$，使 $f\left(x+a\right)$ 为偶函数，则 $\omega$ 的值可能为\choice{$\mathrm B$}
+\begin{choices}
+\task $\dfrac\pi6$
+\task $\dfrac\pi4$
+\task $\dfrac\pi3$
+\task $\dfrac\pi2$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\left(x-2\right)^2$ 的图像以 $x=2$ 为对称轴}{猜想 $a=2$，须 $\sin\omega x$ 的图像也以 $x=2$ 为对称轴；求全部 $\omega$ 时先由赋值得必要条件，再代回恒等式验证（解法一），选择题也可只验证选项（解法二）．}
+
+\map{\goal{必要}\from{}$f\left(a+x\right)-f\left(a-x\right)\equiv0$\so\need{取 $\omega x=\frac\pi2$：$\cos c=0$\\取 $\omega x=\pi$：$b=0$，$a=2$}\so$\cos2\omega=0$}
+
+\map{\goal{充分}\from{}$\omega=\frac\pi4+\frac{k\pi}2$，$a=2$\so$f\left(x+2\right)=\left(-1\right)^kx^2\cos\omega x$ 为偶函数}
+
+其中 $b=a-2$，$c=\omega a$．
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（赋值法）}四个选项均有 $\omega\neq0$．
+
+记 $b=a-2$，$c=\omega a$，则 $f\left(a+x\right)=\left(x+b\right)^2\sin\left(\omega x+c\right)$，$f\left(a-x\right)=\left(x-b\right)^2\sin\left(c-\omega x\right)$．
+
+由两角和与差的正弦公式，
+$$
+\begin{aligned}
+f\left(a+x\right)-f\left(a-x\right)&=\cos c\sin\omega x\left[\left(x+b\right)^2+\left(x-b\right)^2\right]+\sin c\cos\omega x\left[\left(x+b\right)^2-\left(x-b\right)^2\right]\\
+&=2\left(x^2+b^2\right)\cos c\sin\omega x+4bx\sin c\cos\omega x .
+\end{aligned}
+$$
+
+$f\left(x+a\right)$ 为偶函数，当且仅当上式对一切实数 $x$ 为零．
+
+取 $x=\dfrac\pi{2\omega}$，$\sin\omega x=1$，$\cos\omega x=0$，得 $2\left(\dfrac{\pi^2}{4\omega^2}+b^2\right)\cos c=0$，故 $\cos c=0$，$\sin c=\pm1$．
+
+取 $x=\dfrac\pi\omega$，$\sin\omega x=0$，$\cos\omega x=-1$，得 $-\dfrac{4\pi b}\omega\sin c=0$，故 $b=0$，即 $a=2$．
+
+于是 $\cos2\omega=0$，$\omega=\dfrac\pi4+\dfrac{k\pi}2$（$k\in\Z$）．
+
+反之，若 $\omega=\dfrac\pi4+\dfrac{k\pi}2$，取 $a=2$，由诱导公式，$f\left(x+2\right)=x^2\sin\left(\omega x+\dfrac\pi2+k\pi\right)=\left(-1\right)^kx^2\cos\omega x$，为偶函数．
+
+\result{四个选项中只有 $\dfrac\pi4$ 具有 $\dfrac\pi4+\dfrac{k\pi}2$ 的形式，选 $\mathrm B$．}
+
+\method{解法二（特殊值检验）}$\left(x-2\right)^2$ 的图像以 $x=2$ 为对称轴，取 $a=2$，须 $\sin\omega x$ 的图像也以 $x=2$ 为对称轴．
+
+$\omega=\dfrac\pi4$ 时，$2\omega=\dfrac\pi2$，由诱导公式，
+$$
+f\left(x+2\right)=x^2\sin\left(\frac\pi4x+\frac\pi2\right)=x^2\cos\frac\pi4x ,
+$$
+为偶函数．
+
+\result{故选 $\mathrm B$．}
+
+\centerfigure{\FigEvenShift}{$\omega=\tfrac\pi4$ 时 $y=\left(x-2\right)^2\sin\omega x$ 的图像关于直线 $x=2$ 对称}
+\end{solution}
+
+\begin{remark}
+解法一选取使 $\sin\omega x$ 或 $\cos\omega x$ 为零的 $x$，将恒等式中的两项分离，求出全部 $\omega$，所得条件须代回验证充分性；解法二由 $\left(x-2\right)^2$ 的对称轴 $x=2$ 构造验证，只能用于选择题．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS1-E02；类别：规范化整理；精确路径：素材/2024二模/16-2024奉贤二模.pdf；题号：T12；范围：将“直线BC与曲线F交于点M”写明为除B、C外的另一个交点，重绘题图，其余条件不变．
+\begin{example}[2024奉贤二模·T12][40mm][\FigFengxianSlopes]
+函数 $y=\sin\left(\omega x+\varphi\right)$（$\omega>0$，$\left\lvert\varphi\right\rvert<\dfrac\pi2$）的图像记为曲线 $F$．如图，$A$、$B$、$C$ 是曲线 $F$ 与坐标轴的三个交点，直线 $BC$ 与曲线 $F$ 除 $B$、$C$ 外的另一个交点为 $M$．若直线 $AM$ 的斜率为 $k_1$，直线 $BM$ 的斜率为 $k_2$，且 $k_2\neq2k_1$，则直线 $AB$ 的斜率为\blank{$\dfrac{k_1k_2}{2k_1-k_2}$}（用 $k_1$、$k_2$ 表示）．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs 只给出两条直线的斜率，$\omega$、$\varphi$ 都未知；$A$、$C$ 在 $x$ 轴上，$B$ 在 $y$ 轴上，所求斜率只依赖三点的坐标．
+\xtry 联立直线 $BC$ 与曲线 $F$，求出交点 $M$．
+\xstuck 所得方程含正弦与一次式，不能求解；$\omega$、$\varphi$ 也不能由两个斜率确定．
+\xturn $C$ 是曲线的零点，由结论~\ref{c6:prop}（2），它是对称中心，过 $C$ 的直线与曲线的交点关于 $C$ 成对出现，$M$ 是 $B$ 关于 $C$ 的对称点 $\left(2c,-b\right)$．
+\xpath \map{$k_{AB}=-\frac ba$\from\need{$c=-\frac b{k_2}$\\$a=2c+\frac b{k_1}$}\from$M\left(2c,-b\right)$}
+\xcheck 其中 $A\left(a,0\right)$，$B\left(0,b\right)$，$C\left(c,0\right)$；结果与 $\omega$、$\varphi$ 无关，$k_2\neq2k_1$ 保证 $a\neq0$．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由图，设 $C\left(c,0\right)$，$B\left(0,b\right)$，$A\left(a,0\right)$，其中 $c<0$，$b>0$，$a>0$．
+
+点 $C$ 是曲线 $F$ 与 $x$ 轴的交点，由\mbox{结论~\ref{c6:prop}（2）}，点 $C$ 是曲线 $F$ 的对称中心，故 $B$ 关于 $C$ 的对称点 $B'\left(2c,-b\right)$ 在 $F$ 上．
+
+$C$ 是线段 $BB'$ 的中点，所以 $B'$ 在直线 $BC$ 上，且 $B'$ 异于 $B$、$C$．
+
+因此 $M=B'=\left(2c,-b\right)$．
+
+由斜率公式，
+$$
+k_2=\frac{b-\left(-b\right)}{0-2c}=-\frac bc,\qquad k_1=\frac{0-\left(-b\right)}{a-2c}=\frac b{a-2c} .
+$$
+
+于是 $c=-\dfrac b{k_2}$，$a=2c+\dfrac b{k_1}=\dfrac{b\left(k_2-2k_1\right)}{k_1k_2}$，直线 $AB$ 的斜率为
+$$
+-\frac ba=\frac{k_1k_2}{2k_1-k_2} .
+$$
+
+\result{所以直线 $AB$ 的斜率为 $\dfrac{k_1k_2}{2k_1-k_2}$．}
+\end{solution}
+
+\begin{remark}
+正弦型曲线关于每个零点中心对称，过对称中心的直线与曲线的交点关于该中心成对出现．
+
+结果与 $\omega$、$\varphi$ 无关，三个斜率只由 $a$、$b$、$c$ 三个量决定．
+\end{remark}
+
+\importance{3}
+% 题源ID：L06-MMS1-E03；类别：原题；精确路径：素材/2022二模/1438-长宁区高三二模（2022.06）.pdf；题号：T16；范围：保留原题与四个选项．
+\begin{example}[2022长宁二模·T16][36mm]
+已知函数 $f\left(x\right)=\sin x+a\cos x$ 满足：$f\left(x\right)\leq f\left(\dfrac\pi6\right)$．若函数 $f\left(x\right)$ 在区间 $\left[x_1,x_2\right]$ 上单调，且满足 $f\left(x_1\right)+f\left(x_2\right)=0$，则 $\left\lvert x_1+x_2\right\rvert$ 的最小值为\choice{$\mathrm C$}
+\begin{choices}
+\task $\dfrac\pi6$
+\task $\dfrac\pi3$
+\task $\dfrac{2\pi}3$
+\task $\dfrac{4\pi}3$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $f\left(x\right)\leq f\left(\frac\pi6\right)$ 表明 $x=\frac\pi6$ 是最大值点；$x_1$、$x_2$ 在同一单调区间内，函数值互为相反数．
+\xtry 先求 $a$，再由 $\sin\left(x_1+\frac\pi3\right)=-\sin\left(x_2+\frac\pi3\right)$ 解出 $x_1$、$x_2$ 的关系．
+\xstuck 解出的关系有两族，须再用单调性逐一筛选，$x_1+x_2$ 的取值不易整理．
+\xturn 一个单调区间内含有一个零点，函数值互为相反数的两点关于这个对称中心对称，$x_1+x_2$ 等于该零点的 $2$ 倍．
+\xpath \map{$a=\sqrt3$\from\paths{\ok{辅助角公式：$f\left(\frac\pi6\right)=\sqrt{1+a^2}$（解法一）}\\\ok{对称轴：$f\left(0\right)=f\left(\frac\pi3\right)$（解法二）}}}
+
+于是 $x_1+x_2=2c_k=2k\pi-\frac{2\pi}3$（$c_k$ 为零点），$k=0$ 时 $\left\lvert x_1+x_2\right\rvert$ 最小．
+\xcheck 取 $x_1=-\frac\pi2$，$x_2=-\frac\pi6$，最小值 $\frac{2\pi}3$ 可以取到；由对称轴赋值求出的 $a$ 须验证 $x=\frac\pi6$ 是最大值点．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+条件表明 $x=\dfrac\pi6$ 是 $f$ 的最大值点．
+
+先求 $a$．
+
+\method{解法一（辅助角公式）}由\mbox{结论~\ref{c6:id}}，$f\left(x\right)$ 的最大值为 $\sqrt{1+a^2}$，故 $\dfrac12+\dfrac{\sqrt3}2a=\sqrt{1+a^2}$．
+
+两边平方，整理得 $\dfrac14\left(a-\sqrt3\right)^2=0$，故 $a=\sqrt3$，代回原式两边均为 $2$．
+
+\method{解法二（赋值法）}最大值点 $x=\dfrac\pi6$ 处的直线是图像的对称轴，故 $f\left(0\right)=f\left(\dfrac\pi3\right)$，即 $a=\dfrac{\sqrt3}2+\dfrac a2$，得 $a=\sqrt3$．
+
+此时 $f\left(x\right)=2\sin\left(x+\dfrac\pi3\right)$，$f\left(\dfrac\pi6\right)=2$ 为最大值，符合题意．
+
+所以 $f\left(x\right)=2\sin\left(x+\dfrac\pi3\right)$．
+
+$f$ 的零点为 $c_k=k\pi-\dfrac\pi3$，最值点为 $c_k\pm\dfrac\pi2$（$k\in\Z$）．
+
+$f$ 在 $\left[x_1,x_2\right]$ 上单调，区间内部不含最值点，故存在 $k$ 使 $\left[x_1,x_2\right]\subseteq\left[c_k-\dfrac\pi2,c_k+\dfrac\pi2\right]$．
+
+设 $x_1=c_k+u$，$x_2=c_k+v$，$u,v\in\left[-\dfrac\pi2,\dfrac\pi2\right]$．
+
+由诱导公式，$f\left(c_k+s\right)=2\sin\left(k\pi+s\right)=2\left(-1\right)^k\sin s$，条件化为 $\sin u=\sin\left(-v\right)$．
+
+正弦函数在 $\left[-\dfrac\pi2,\dfrac\pi2\right]$ 上严格递增，$u$、$-v$ 均属于该区间，故 $u=-v$，
+$$
+x_1+x_2=2c_k=2k\pi-\frac{2\pi}3 .
+$$
+
+\centerfigure{\FigMonoCenter}{单调区间 $\left[-\tfrac{5\pi}6,\tfrac\pi6\right]$ 内函数值互为相反数的两点关于对称中心 $\left(-\tfrac\pi3,0\right)$ 对称}
+
+$k=0$ 时 $\left\lvert x_1+x_2\right\rvert=\dfrac{2\pi}3$，$k=1$ 时为 $\dfrac{4\pi}3$，其余 $k$ 对应的值大于 $2\pi$．
+
+取 $x_1=-\dfrac\pi2$，$x_2=-\dfrac\pi6$，$f$ 在 $\left[-\dfrac\pi2,-\dfrac\pi6\right]$ 上递增，$f\left(x_1\right)=-1$，$f\left(x_2\right)=1$，满足条件．
+
+\result{所以最小值为 $\dfrac{2\pi}3$，选 $\mathrm C$．}
+\end{solution}
+
+\begin{remark}
+在一个单调区间内，函数值互为相反数的两点关于该区间中的对称中心对称．
+
+求 $a$ 时，解法一须解无理方程；解法二由对称轴赋值得到一次方程，求出后须检验 $x=\dfrac\pi6$ 是最大值点而非最小值点．
+\end{remark}
+
+\section{整体代换：由相位区间确定参数}
+
+若 $x$ 取遍区间 $I$，则相位 $u=\omega x+\varphi$ 取遍区间 $J$；$\omega>0$ 时 $J$ 的端点开闭与 $I$ 相同．
+
+\begin{conclusion}[整体代换]\label{c6:phase}
+\begin{points}
+\item 方法步骤：写出 $x\in I$ 时相位的区间 $J$；在 $u$ 轴上列出 $\sin u$ 的零点 $k\pi$、最大值点 $\dfrac\pi2+2k\pi$、最小值点 $-\dfrac\pi2+2k\pi$；按题意确定 $J$ 必须含有与不得含有的特殊点，列出关于 $J$ 端点的不等式；解出参数，并与 $\omega>0$ 及其他条件取交集．
+\item 若 $I=\left[0,m\right]$，则 $J=\left[\varphi,\omega m+\varphi\right]$．$\sin u$ 在 $J$ 上恰有 $n$ 个零点，当且仅当 $J$ 含有 $\varphi$ 右侧（含 $\varphi$）的第 $n$ 个零点而不含第 $n+1$ 个零点．
+\item 若 $\varphi$ 可以任取，则 $J$ 的长度等于 $\omega$ 与 $I$ 的长度之积，位置可以任意选取．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigPhaseWindow}{右端点落在第 $3$ 个零点（含）与第 $4$ 个零点（不含）之间时恰有 $3$ 个零点}
+
+\begin{explanation}
+$\varphi$ 已知、$I=\left[0,m\right]$ 时，“恰有 $n$ 个零点”即 $\varphi$ 右侧第 $n$ 个零点 $\leq\omega m+\varphi<$ 第 $n+1$ 个零点，可一步写出 $\omega$ 的范围；$I$ 为开区间时端点上的零点不计入，不等式中等号的位置随之改变（例~5 中 $I=\left(0,\dfrac{3\pi}8\right)$）．
+
+$\varphi$ 由最大值点给出时，以最大值点为新原点换元（例~5 解法一），零点关于原点对称分布，计数时分类较少．
+
+$\varphi$ 可以任取时，问题化为长度一定的区间能否恰含指定个数的特殊点，只须比较特殊点之间的间距；间距不等时（如 $\cos u=\dfrac12$ 的解的间距 $\dfrac{2\pi}3$、$\dfrac{4\pi}3$ 交替出现），须对所含各点的每种排列分别求长度范围，再取并集（例~6）．
+\end{explanation}
+
+\begin{attention}
+令参数取所得范围的端点，检查 $J$ 的端点是否落在特殊点上：闭端点上的零点、最值点计入，开端点上的不计入；单调性问题中 $J$ 的端点可以与单调区间的端点重合．
+
+题目同时限制 $\varphi$ 时，须核对所得 $\omega$ 对应的 $\varphi$ 是否存在：例~5 中零点计数给出 $6<\omega\leq10$，而 $\omega=10$ 时 $\varphi=2k\pi\notin\left(0,\pi\right)$，须排除．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS1-E04；类别：原题；精确路径：素材/2023一模/147-2023闵行一模.pdf；题号：T11；范围：保留原题．
+\begin{example}[2023闵行一模·T11][40mm]
+已知函数 $f\left(x\right)=2\sin\left(\omega x+\dfrac\pi4\right)$（$\omega>0$）在区间 $\left[-1,1\right]$ 上的值域为 $\left[m,n\right]$，且 $n-m=3$，则 $\omega$ 的值为\blank{$\dfrac{5\pi}{12}$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$n-m=3$ 介于 $2$ 与 $4$ 之间}{相位区间 $\left[\frac\pi4-\omega,\frac\pi4+\omega\right]$ 所含的最值点决定 $n-m$ 的范围．}
+
+\map{\casesplit{相位区间所含的最值点}{\when{$0<\omega\leq\frac\pi4$}{不含最值点，$n-m\leq2$}\\\when{$\omega\geq\frac{3\pi}4$}{含 $\pm\frac\pi2$，$n-m=4$}\\\when{$\frac\pi4<\omega<\frac{3\pi}4$}{只含 $\frac\pi2$，$n=2$，$m=2\sin\left(\frac\pi4-\omega\right)$}}}
+
+由 $m=-1$ 得 $\omega=\frac{5\pi}{12}$．
+\end{thinkmap}
+
+\begin{solution}
+$x\in\left[-1,1\right]$ 时，相位 $u=\omega x+\dfrac\pi4\in\left[\dfrac\pi4-\omega,\dfrac\pi4+\omega\right]$．
+
+由两角和与差的正弦公式，
+$$
+\sin\left(\frac\pi4+\omega\right)-\sin\left(\frac\pi4-\omega\right)=2\cos\frac\pi4\sin\omega=\sqrt2\sin\omega .
+$$
+
+\begin{branches}
+\item[$0<\omega\leq\dfrac\pi4$ 时：]相位区间含于 $\left[0,\dfrac\pi2\right]$，正弦函数在其上递增，$n-m=2\sqrt2\sin\omega\leq2\sqrt2\sin\dfrac\pi4=2<3$，不合题意；
+\item[$\omega\geq\dfrac{3\pi}4$ 时：]相位区间含有 $\dfrac\pi2$ 与 $-\dfrac\pi2$，$n=2$，$m=-2$，$n-m=4$，不合题意；
+\item[$\dfrac\pi4<\omega<\dfrac{3\pi}4$ 时：]相位区间含有 $\dfrac\pi2$，不含 $-\dfrac\pi2$，$n=2$．
+
+正弦函数在 $\left[\dfrac\pi4-\omega,\dfrac\pi2\right]$ 上递增，在 $\left[\dfrac\pi2,\dfrac\pi4+\omega\right]$ 上递减，最小值在端点取得；又 $\sqrt2\sin\omega>0$，故 $m=2\sin\left(\dfrac\pi4-\omega\right)$．
+
+由 $n-m=3$，得 $\sin\left(\dfrac\pi4-\omega\right)=-\dfrac12$，而 $\dfrac\pi4-\omega\in\left(-\dfrac\pi2,0\right)$，故 $\dfrac\pi4-\omega=-\dfrac\pi6$，$\omega=\dfrac{5\pi}{12}$．
+\end{branches}
+
+此时相位区间为 $\left[-\dfrac\pi6,\dfrac{2\pi}3\right]$，$n=2$，$m=-1$，符合题意．
+
+\result{所以 $\omega=\dfrac{5\pi}{12}$．}
+
+\centerfigure{\FigMinhangWindow}{$\omega=\tfrac{5\pi}{12}$：相位区间 $\left[-\tfrac\pi6,\tfrac{2\pi}3\right]$ 含最大值点 $\tfrac\pi2$，$n-m=2-\left(-1\right)=3$}
+\end{solution}
+
+\begin{remark}
+相位区间关于 $\dfrac\pi4$ 对称，左端点比右端点更靠近最小值点 $-\dfrac\pi2$，故含最大值点后，最小值在左端点取得．
+
+$n-m=3$ 介于 $2$ 与 $4$ 之间，排除了“不含最值点”与“同时含最大值点、最小值点”两种情形．
+\end{remark}
+
+\importance{3}
+% 题源ID：L06-MMS1-E05；类别：原题；精确路径：素材/2022二模/1439-嘉定区高三二模（2022.06）.pdf；题号：T12；范围：保留原题．
+\begin{example}[2022嘉定二模·T12][44mm]
+已知函数 $f\left(x\right)=\sin\left(\omega x+\varphi\right)$，其中 $\omega>0$，$0<\varphi<\pi$，$f\left(x\right)\leq f\left(\dfrac\pi4\right)$ 恒成立，且 $y=f\left(x\right)$ 在区间 $\left(0,\dfrac{3\pi}8\right)$ 上恰有 $3$ 个零点，则 $\omega$ 的取值范围是\blank{$\left(6,10\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\begin{explore}
+\xobs $f\left(x\right)\leq f\left(\frac\pi4\right)$ 给出最大值点，即 $\frac{\omega\pi}4+\varphi=\frac\pi2+2k\pi$；零点个数限制相位区间的右端点．
+\xtry 取 $k=0$，得 $\varphi=\frac\pi2-\frac{\omega\pi}4$．
+\xstuck 由 $0<\varphi<\pi$ 得 $\omega<2$，相位区间长 $\frac{3\omega\pi}8<\frac{3\pi}4$，不可能含 $3$ 个零点，$k$ 不能只取 $0$．
+\xturn 保留 $k$：由 $0<\varphi<\pi$ 得 $8k-2<\omega<8k+2$；相位区间 $\left(\varphi,\varphi+\frac{3\omega\pi}8\right)$ 的左端点在 $\left(0,\pi\right)$ 内，右侧的零点依次为 $\pi,2\pi,3\pi,4\pi$．
+\xpath \map{$3\pi<\varphi+\frac{3\omega\pi}8\leq4\pi$\so$20-16k<\omega\leq28-16k$\so{}与 $8k-2<\omega<8k+2$ 取交集，$k=1$}
+\xcheck $\omega=10$ 时 $\varphi=2k\pi$，不属于 $\left(0,\pi\right)$，右端为开；以最大值点为原点换元为 $\cos t$，可按两侧零点个数分类（解法一）．
+\end{explore}
+\end{thinkmap}
+
+\begin{solution}
+由正弦函数的值域，$f$ 的最大值为 $1$，条件表明 $f\left(\dfrac\pi4\right)=1$，故
+$$
+\frac{\omega\pi}4+\varphi=\frac\pi2+2k\pi\quad\left(k\in\Z\right) .
+$$
+由 $\varphi=\dfrac\pi2+2k\pi-\dfrac{\omega\pi}4\in\left(0,\pi\right)$，得 $8k-2<\omega<8k+2$．
+
+\method{解法一（换元法）}令 $t=\omega\left(x-\dfrac\pi4\right)$，由诱导公式，$f\left(x\right)=\sin\left(t+\dfrac\pi2+2k\pi\right)=\cos t$．
+
+$x\in\left(0,\dfrac{3\pi}8\right)$ 时，$t\in\left(-\dfrac{\omega\pi}4,\dfrac{\omega\pi}8\right)$．
+
+$\cos t$ 的零点为 $\pm\dfrac\pi2,\pm\dfrac{3\pi}2,\pm\dfrac{5\pi}2,\cdots$，关于 $t=0$ 对称．
+
+设区间内 $t>0$ 的零点有 $p$ 个，$t<0$ 的零点有 $q$ 个，由 $\dfrac{\omega\pi}8<\dfrac{\omega\pi}4$ 知 $p\leq q$，又 $p+q=3$，故 $\left(p,q\right)=\left(0,3\right)$ 或 $\left(1,2\right)$．
+
+\begin{branches}
+\item[$\left(p,q\right)=\left(0,3\right)$ 时：]$\dfrac{\omega\pi}8\leq\dfrac\pi2$ 且 $\dfrac{\omega\pi}4>\dfrac{5\pi}2$，即 $\omega\leq4$ 且 $\omega>10$，矛盾；
+\item[$\left(p,q\right)=\left(1,2\right)$ 时：] $\dfrac\pi2<\dfrac{\omega\pi}8\leq\dfrac{3\pi}2$ 且 $\dfrac{3\pi}2<\dfrac{\omega\pi}4\leq\dfrac{5\pi}2$，即 $4<\omega\leq12$ 且 $6<\omega\leq10$，得 $6<\omega\leq10$．
+\end{branches}
+
+\centerfigure{\FigJiadingWindow}{$\omega=8$ 时 $t$ 取遍 $\left(-2\pi,\pi\right)$，区间内恰有 $3$ 个零点}
+
+与 $8k-2<\omega<8k+2$ 取交集，只能 $k=1$，得 $6<\omega<10$．
+
+\result{所以 $\omega$ 的取值范围是 $\left(6,10\right)$．}
+
+\method{解法二（整体代换）}$x\in\left(0,\dfrac{3\pi}8\right)$ 时，相位 $u\in\left(\varphi,\varphi+\dfrac{3\omega\pi}8\right)$．
+
+由 $0<\varphi<\pi$，$\varphi$ 右侧的零点依次为 $\pi,2\pi,3\pi,4\pi,\cdots$，由\mbox{结论~\ref{c6:phase}（2）}，恰有 $3$ 个零点当且仅当
+$$
+3\pi<\varphi+\frac{3\omega\pi}8\leq4\pi .
+$$
+
+代入 $\varphi=\dfrac\pi2+2k\pi-\dfrac{\omega\pi}4$，得 $3\pi<\dfrac\pi2+2k\pi+\dfrac{\omega\pi}8\leq4\pi$，即 $20-16k<\omega\leq28-16k$．
+
+与 $8k-2<\omega<8k+2$ 取交集：
+\begin{branches}
+\item[$k=1$ 时：]得 $6<\omega<10$；
+\item[$k\leq0$ 时：]$\omega<2<20-16k$，无解；
+\item[$k\geq2$ 时：]$28-16k<0$，无解．
+\end{branches}
+
+\result{所以 $\omega$ 的取值范围是 $\left(6,10\right)$．}
+\end{solution}
+
+\begin{remark}
+零点计数给出 $6<\omega\leq10$，右端点 $\omega=10$ 由 $0<\varphi<\pi$ 排除：此时 $\varphi=2k\pi$，不属于 $\left(0,\pi\right)$．
+
+解法一以最大值点为原点，利用 $\cos t$ 零点的对称性，分类简单；解法二由 $\varphi$ 的范围确定相位区间左端点的位置，再按\mbox{结论~\ref{c6:phase}（2）}列不等式，步骤固定．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS1-E06；类别：原题；精确路径：素材/2023二模/01-2023杨浦二模.pdf；题号：T11；范围：保留原题．原卷参考答案为[1/3,4/3)，经独立推导与数值验算（如ω=3/2、φ=-3π时恰有2个零点），正确答案为[1/3,5/3)．
+\begin{example}[2023杨浦二模·T11][44mm]
+若存在实数 $\varphi$，使函数 $f\left(x\right)=\cos\left(\omega x+\varphi\right)-\dfrac12$（$\omega>0$）在 $x\in\left[\pi,3\pi\right]$ 上有且仅有 $2$ 个零点，则 $\omega$ 的取值范围为\blank{$\left[\dfrac13,\dfrac53\right)$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\varphi$ 可以任取}{相位区间的位置任意，只看长度 $L=2\pi\omega$：存在长为 $L$ 的闭区间恰含 $\cos u=\frac12$ 的两个解（结论~\ref{c6:phase}（3））；两个解必相邻，相邻解的间距 $\frac{2\pi}3$、$\frac{4\pi}3$ 交替出现．}
+
+\map{\casesplit{所含两解的间距}{\when{间距 $\frac{2\pi}3$}{$\frac{2\pi}3\leq L<\frac{10\pi}3$}\\\when{间距 $\frac{4\pi}3$}{$\frac{4\pi}3\leq L<\frac{8\pi}3$}}}
+
+两种情形取并集，$\frac{2\pi}3\leq L<\frac{10\pi}3$．
+\end{thinkmap}
+
+\begin{solution}
+$x\in\left[\pi,3\pi\right]$ 时，相位 $u=\omega x+\varphi\in\left[s,s+L\right]$，其中 $s=\pi\omega+\varphi$，$L=2\pi\omega$．
+
+$\varphi$ 取遍实数时 $s$ 取遍实数，由\mbox{结论~\ref{c6:phase}（3）}，条件等价于：存在长为 $L$ 的闭区间恰含方程 $\cos u=\dfrac12$ 的两个解．
+
+该方程的解为 $u=\pm\dfrac\pi3+2k\pi$（$k\in\Z$），从小到大排列时，相邻两解的间距 $\dfrac{2\pi}3$ 与 $\dfrac{4\pi}3$ 交替出现．
+
+必要性：设 $\left[s,s+L\right]$ 恰含两个解．
+
+位于这两个解之间的解也属于该区间，所以这两个解相邻，记为 $z_2<z_3$，$z_1$、$z_4$ 为它们两侧相邻的解，则 $z_1<s\leq z_2$，$z_3\leq s+L<z_4$，所以 $L\geq z_3-z_2\geq\dfrac{2\pi}3$，$L<z_4-z_1$．
+
+\begin{branches}
+\item[$z_3-z_2=\dfrac{2\pi}3$ 时：]$z_4-z_1=\dfrac{4\pi}3+\dfrac{2\pi}3+\dfrac{4\pi}3=\dfrac{10\pi}3$；
+\item[$z_3-z_2=\dfrac{4\pi}3$ 时：]$z_4-z_1=\dfrac{8\pi}3$．
+\end{branches}
+故 $\dfrac{2\pi}3\leq L<\dfrac{10\pi}3$．
+
+充分性：若 $\dfrac{2\pi}3\leq L<\dfrac{10\pi}3$，取 $s=-\dfrac L2$，即 $\varphi=-2\pi\omega$．
+
+区间 $\left[-\dfrac L2,\dfrac L2\right]$ 含 $\pm\dfrac\pi3$，不含 $\pm\dfrac{5\pi}3$ 及其外侧的解，恰含两个解．
+
+\centerfigure{\FigYangpuWindow}{以 $0$ 为中心、长度小于 $\tfrac{10\pi}3$ 的闭区间只含 $\pm\tfrac\pi3$ 两个解}
+
+\result{由 $\dfrac{2\pi}3\leq2\pi\omega<\dfrac{10\pi}3$，得 $\omega$ 的取值范围为 $\left[\dfrac13,\dfrac53\right)$．}
+\end{solution}
+
+\begin{remark}
+若只考虑两解相距 $\dfrac{4\pi}3$ 的情形，会得到 $L<\dfrac{8\pi}3$，即 $\omega<\dfrac43$，遗漏了含间距 $\dfrac{2\pi}3$ 的两解的区间．
+
+例如 $\omega=\dfrac32$，$\varphi=-3\pi$ 时，相位区间为 $\left[-\dfrac{3\pi}2,\dfrac{3\pi}2\right]$，恰含 $\pm\dfrac\pi3$ 两个解．
+\end{remark}
+
+\section{等值点与方程的根}
+
+\begin{conclusion}[等值点]\label{c6:eq}
+设 $0<\left\lvert c\right\rvert<A$，$\alpha=\arcsin\dfrac cA\in\left(-\dfrac\pi2,\dfrac\pi2\right)$．
+\begin{points}
+\item $\sin u=\dfrac cA$ 的解 $\alpha+2k\pi$ 与 $\pi-\alpha+2k\pi$ 从小到大交替排列，相邻两解的间距交替为 $\pi-2\alpha$ 与 $\pi+2\alpha$．
+\item 方程 $f\left(x\right)=c$ 的相邻两根关于其间的对称轴对称；任意三个相邻的根中，第 $1$ 个与第 $3$ 个相距 $T$；$c>0$ 时较短的间距位于最大值点两侧，$c<0$ 时较短的间距位于最小值点两侧．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigEqualValues}{相邻交点关于其间的对称轴对称，$P_1P_3=2\pi$}
+
+\begin{derivation}
+$\alpha$ 与 $\pi-\alpha$ 关于 $\dfrac\pi2$ 对称，$\pi-\alpha$ 与 $2\pi+\alpha$ 关于 $\dfrac{3\pi}2$ 对称，相邻两解的间距之和为 $2\pi$．
+
+$c>0$ 时 $\alpha>0$，最大值点 $\dfrac\pi2$ 两侧的间距 $\pi-2\alpha$ 较短．
+\end{derivation}
+
+\begin{explanation}
+已知函数值求另一区间上的原像：先求已知函数值的取值集合 $S$，再判断 $f$ 在指定区间上取 $S$ 中每个值的次数；$f$ 在区间上严格单调时，每个值至多取一次．
+
+由相邻交点间距之比求 $c$：先由“第 $1$ 个与第 $3$ 个交点相距 $T$”求出两个间距，较短间距的中点是最大值点（$c>0$）或最小值点（$c<0$），再代入求 $c$（例~9）．
+
+含 $\left\lvert u+v\right\rvert+\left\lvert u-v\right\rvert$ 的函数，由 $\left\lvert u+v\right\rvert+\left\lvert u-v\right\rvert=2\max\left\{\left\lvert u\right\rvert,\left\lvert v\right\rvert\right\}$ 化为分段函数，图像由截去一部分得到（例~7）．
+\end{explanation}
+
+\begin{attention}
+$\left\lvert c\right\rvert=A$ 或 $c=0$ 时，相邻交点的间距相等（分别为 $T$ 与 $\dfrac T2$），不适用交替间距的结论，须单独讨论．
+\end{attention}
+
+\importance{2}
+% 题源ID：L06-MMS1-E07；类别：原题；精确路径：素材/2025二模/13-2025ğĈĈÖĥŝÄ£.pdf（2025黄浦二模）；题号：T12；范围：保留原题．
+\begin{example}[2025黄浦二模·T12][44mm]
+设 $a$、$b$ 为常数，$f\left(x\right)=\left\lvert a+\sin x\right\rvert+\left\lvert a-\sin x\right\rvert$．若对任意的 $b\in\left(1,2\right)$，函数 $y=f\left(x\right)-b$ 在区间 $\left[0,2\pi\right]$ 上恰有 $4$ 个零点，则 $a$ 的取值范围是\blank{$\left[-\dfrac12,\dfrac12\right]$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\left\lvert a+\sin x\right\rvert+\left\lvert a-\sin x\right\rvert$}{平方后化为 $2\max\left\{\left\lvert a\right\rvert,\left\lvert\sin x\right\rvert\right\}$，图像由 $y=2\left\lvert\sin x\right\rvert$ 截去低于 $2\left\lvert a\right\rvert$ 的部分得到．}
+
+\map{\casesplit{ $2\left\lvert a\right\rvert$ 与 $b$ 的大小}{\when{$2\left\lvert a\right\rvert>b$}{没有零点}\\\when{$2\left\lvert a\right\rvert=b$}{零点构成区间，无穷多个}\\\when{$2\left\lvert a\right\rvert<b$}{$\left\lvert\sin x\right\rvert=\frac b2$，恰有 $4$ 个}}}
+
+对一切 $b\in\left(1,2\right)$ 均有 $b>2\left\lvert a\right\rvert$，即 $2\left\lvert a\right\rvert\leq1$．
+\end{thinkmap}
+
+\begin{solution}
+对实数 $p$、$s$，$\left(\left\lvert p+s\right\rvert+\left\lvert p-s\right\rvert\right)^2=2p^2+2s^2+2\left\lvert p^2-s^2\right\rvert=4\max\left\{p^2,s^2\right\}$，故
+$$
+\left\lvert p+s\right\rvert+\left\lvert p-s\right\rvert=2\max\left\{\left\lvert p\right\rvert,\left\lvert s\right\rvert\right\} ,\qquad f\left(x\right)=2\max\left\{\left\lvert a\right\rvert,\left\lvert\sin x\right\rvert\right\} .
+$$
+
+固定 $b\in\left(1,2\right)$，按 $2\left\lvert a\right\rvert$ 与 $b$ 的大小分类．
+
+\begin{branches}
+\item[$2\left\lvert a\right\rvert>b$ 时：]$f\left(x\right)\geq2\left\lvert a\right\rvert>b$，没有零点；
+\item[$2\left\lvert a\right\rvert=b$ 时：]满足 $\left\lvert\sin x\right\rvert\leq\left\lvert a\right\rvert$ 的 $x$ 都是零点；$\left\lvert a\right\rvert=\dfrac b2>\dfrac12$，区间 $\left[0,\dfrac\pi6\right]$ 上 $\left\lvert\sin x\right\rvert\leq\dfrac12<\left\lvert a\right\rvert$，零点有无穷多个；
+\item[$2\left\lvert a\right\rvert<b$ 时：]$\left\lvert\sin x\right\rvert\leq\left\lvert a\right\rvert$ 时 $f\left(x\right)=2\left\lvert a\right\rvert<b$，故 $f\left(x\right)=b$ 当且仅当 $\left\lvert\sin x\right\rvert=\dfrac b2$；$\dfrac b2\in\left(\dfrac12,1\right)$，$\sin x=\dfrac b2$ 与 $\sin x=-\dfrac b2$ 在 $\left[0,2\pi\right]$ 上各有两个解，且 $0$、$2\pi$ 不是解，共 $4$ 个零点．
+\end{branches}
+
+\centerfigure{\FigHuangpuMax}{$2\left\lvert a\right\rvert<b<2$ 时直线 $y=b$ 与 $y=f\left(x\right)$ 恰有 $4$ 个交点}
+
+因此对任意 $b\in\left(1,2\right)$ 恰有 $4$ 个零点，当且仅当对任意 $b\in\left(1,2\right)$ 均有 $b>2\left\lvert a\right\rvert$．
+
+\begin{branches}
+\item[$2\left\lvert a\right\rvert>1$ 时：]取 $b\in\left(1,\min\left\{2,2\left\lvert a\right\rvert\right\}\right)$，则 $b<2\left\lvert a\right\rvert$，没有零点；
+\item[$2\left\lvert a\right\rvert\leq1$ 时：]$b>1\geq2\left\lvert a\right\rvert$ 恒成立．
+\end{branches}
+
+\result{所以 $a$ 的取值范围是 $\left[-\dfrac12,\dfrac12\right]$．}
+\end{solution}
+
+\begin{remark}
+$y=2\max\left\{\left\lvert a\right\rvert,\left\lvert\sin x\right\rvert\right\}$ 的图像由 $y=2\left\lvert\sin x\right\rvert$ 截去低于 $2\left\lvert a\right\rvert$ 的部分得到．
+
+水平线与图像的常值部分重合时，零点构成区间，不能按孤立交点计数．
+\end{remark}
+
+\importance{3}
+% 题源ID：L06-MMS1-E08；类别：原题；精确路径：素材/2024二模/13-2024崇明二模.pdf；题号：T15；范围：保留原题与四个选项．
+\begin{example}[2024崇明二模·T15][36mm]
+设函数 $f\left(x\right)=\sin\left(x-\dfrac\pi6\right)$，若对于任意 $\alpha\in\left[-\dfrac{5\pi}6,-\dfrac\pi2\right]$，在区间 $\left[0,m\right]$ 上总存在唯一确定的 $\beta$，使得 $f\left(\alpha\right)+f\left(\beta\right)=0$，则 $m$ 的最小值为\choice{$\mathrm B$}
+\begin{choices}
+\task $\dfrac\pi6$
+\task $\dfrac\pi2$
+\task $\dfrac{7\pi}6$
+\task $\pi$
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：“对任意 $\alpha$，在 $\left[0,m\right]$ 上存在唯一 $\beta$”}{$f\left(\alpha\right)$ 取遍 $\left[-\frac{\sqrt3}2,0\right]$，条件化为 $f$ 在 $\left[0,m\right]$ 上取 $\left[0,\frac{\sqrt3}2\right]$ 中每个值恰好一次．}
+
+\map{\goal{必要}\from{}值 $\frac{\sqrt3}2$ 须在 $\left[0,m\right]$ 上取得\so$m\geq\frac\pi2$}
+
+\map{\goal{充分}\from{}$m=\frac\pi2$ 时 $f$ 在 $\left[0,\frac\pi2\right]$ 上严格增，值域 $\left[-\frac12,\frac{\sqrt3}2\right]$\so{}每个值恰有一个原像}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（值域与原像）}$\alpha\in\left[-\dfrac{5\pi}6,-\dfrac\pi2\right]$ 时，$\alpha-\dfrac\pi6\in\left[-\pi,-\dfrac{2\pi}3\right]$，正弦函数在其上递减，$f\left(\alpha\right)$ 取遍 $\left[-\dfrac{\sqrt3}2,0\right]$．
+
+所以条件等价于：$f$ 在 $\left[0,m\right]$ 上取 $\left[0,\dfrac{\sqrt3}2\right]$ 中的每个值各一次．
+
+必要性：值 $\dfrac{\sqrt3}2$ 须在 $\left[0,m\right]$ 上取得．
+
+$\beta\geq0$ 时 $\beta-\dfrac\pi6\geq-\dfrac\pi6$，满足 $\sin\left(\beta-\dfrac\pi6\right)=\dfrac{\sqrt3}2$ 的最小 $\beta$ 满足 $\beta-\dfrac\pi6=\dfrac\pi3$，即 $\beta=\dfrac\pi2$，故 $m\geq\dfrac\pi2$．
+
+充分性：$m=\dfrac\pi2$ 时，$\beta-\dfrac\pi6\in\left[-\dfrac\pi6,\dfrac\pi3\right]$，正弦函数在其上严格递增，$f$ 在 $\left[0,\dfrac\pi2\right]$ 上的值域为 $\left[-\dfrac12,\dfrac{\sqrt3}2\right]$，$\left[0,\dfrac{\sqrt3}2\right]$ 中每个值各取一次．
+
+\centerfigure{\FigChongmingUnique}{$f$ 在 $\left[0,\tfrac\pi2\right]$ 上严格递增，带形内每个值恰有一个原像}
+
+\result{所以 $m$ 的最小值为 $\dfrac\pi2$，选 $\mathrm B$．}
+
+\method{解法二（解三角方程）}$f\left(\alpha\right)+f\left(\beta\right)=0$ 即 $\sin\left(\beta-\dfrac\pi6\right)=\sin\left(\dfrac\pi6-\alpha\right)$，故
+$$
+\beta=\frac\pi3-\alpha+2k\pi\quad\text{或}\quad\beta=\pi+\alpha+2k\pi\quad\left(k\in\Z\right) .
+$$
+
+$\alpha\in\left[-\dfrac{5\pi}6,-\dfrac\pi2\right]$ 时，第一族中 $k=0$ 的解属于 $\left[\dfrac{5\pi}6,\dfrac{7\pi}6\right]$，第二族中 $k=0$ 的解属于 $\left[\dfrac\pi6,\dfrac\pi2\right]$，其余 $k$ 对应的解为负数或大于 $\dfrac{3\pi}2$．
+
+存在性要求 $\left[0,m\right]$ 含每个 $\alpha$ 对应的较小解 $\pi+\alpha$，其最大值为 $\dfrac\pi2$，故 $m\geq\dfrac\pi2$．
+
+$m=\dfrac\pi2$ 时第一族的解都不属于 $\left[0,m\right]$，唯一性成立．
+
+\result{所以 $m$ 的最小值为 $\dfrac\pi2$，选 $\mathrm B$．}
+\end{solution}
+
+\begin{remark}
+$m\in\left[\dfrac\pi2,\dfrac{5\pi}6\right)$ 时条件仍成立；$m\geq\dfrac{5\pi}6$ 时，$\alpha=-\dfrac\pi2$ 对应 $\dfrac\pi2$、$\dfrac{5\pi}6$ 两个 $\beta$，唯一性不成立．
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS1-E09；类别：改编；精确路径：素材/2024一模/164-2024普陀一模.pdf；题号：T10；范围：原题设问为“则正实数 t 的值为”，原卷答案 1/2 与原题一致；本讲义删去“正”字，改为求实数 t，使 t<0 的情形进入讨论，答案为 ±1/2；其余条件不变．
+\begin{example}[2024普陀一模·T10][40mm]
+设函数 $y=\sin\left(2x+\varphi\right)$（$0<\varphi<\dfrac\pi2$）的图像与直线 $y=t$ 相交的连续的三个公共点从左到右依次记为 $A$、$B$、$C$．若 $\left\lvert BC\right\rvert=2\left\lvert AB\right\rvert$，则实数 $t$ 的值为\blank{$\pm\dfrac12$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：连续三个公共点，$\left\lvert BC\right\rvert=2\left\lvert AB\right\rvert$}{由结论~\ref{c6:eq}，相邻公共点的间距只在 $0<\left\lvert t\right\rvert<1$ 时交替为两个值，$t>0$、$t<0$ 时较短间距分别位于最高点、最低点两侧．}
+
+\map{\casesplit{ $\left\lvert t\right\rvert$ 与 $0$、$1$ 的关系}{\when{$\left\lvert t\right\rvert>1$}{没有公共点}\\\when{$t=0$ 或 $\left\lvert t\right\rvert=1$}{间距相等，不合题意}\\\when{$0<\left\lvert t\right\rvert<1$}{$\pi+2\alpha=2\left(\pi-2\alpha\right)$ 或反之，$\alpha=\pm\frac\pi6$}}}
+
+其中 $\alpha=\arcsin t$；也可由 $\left\lvert AC\right\rvert=T=\pi$ 先得 $\left\lvert AB\right\rvert=\frac\pi3$（解法二）．
+\end{thinkmap}
+
+\begin{solution}
+令 $u=2x+\varphi$，$x$ 轴上的距离等于 $u$ 轴上相应距离的 $\dfrac12$，周期 $T=\pi$．
+
+\begin{branches}
+\item[$\left\lvert t\right\rvert>1$ 时：]没有公共点；
+\item[$\left\lvert t\right\rvert=1$ 时：]相邻公共点在 $u$ 轴上均相距 $2\pi$；
+\item[$t=0$ 时：]相邻公共点在 $u$ 轴上均相距 $\pi$．
+\end{branches}
+这三种情形都不满足 $\left\lvert BC\right\rvert=2\left\lvert AB\right\rvert$．
+
+以下设 $0<\left\lvert t\right\rvert<1$．
+
+\method{解法一（交替间距）}记 $\alpha=\arcsin t$，$\alpha\in\left(-\dfrac\pi2,0\right)\cup\left(0,\dfrac\pi2\right)$．
+
+由\mbox{结论~\ref{c6:eq}（1）}，连续三个公共点之间的两个间距为 $\pi-2\alpha$ 与 $\pi+2\alpha$，且两种次序都可以出现．
+
+所以 $\left\lvert BC\right\rvert=2\left\lvert AB\right\rvert$ 当且仅当 $\pi+2\alpha=2\left(\pi-2\alpha\right)$ 或 $\pi-2\alpha=2\left(\pi+2\alpha\right)$，即 $\alpha=\dfrac\pi6$ 或 $\alpha=-\dfrac\pi6$．
+
+\result{所以 $t=\pm\dfrac12$．}
+
+\method{解法二（周期与对称轴）}由\mbox{结论~\ref{c6:eq}（2）}，$\left\lvert AC\right\rvert=T=\pi$．
+
+又 $\left\lvert AC\right\rvert=\left\lvert AB\right\rvert+\left\lvert BC\right\rvert=3\left\lvert AB\right\rvert$，故 $\left\lvert AB\right\rvert=\dfrac\pi3$．
+
+$A$、$B$ 关于其间的对称轴对称，该对称轴对应相位 $\dfrac\pi2+k\pi$；$\left\lvert AB\right\rvert=\dfrac\pi3$ 对应相位差 $\dfrac{2\pi}3$，故 $A$ 的相位为 $\dfrac\pi2+k\pi-\dfrac\pi3$．
+
+\begin{branches}
+\item[$k$ 为偶数时：]对称轴过最高点，$t=\sin\dfrac\pi6=\dfrac12$；
+\item[$k$ 为奇数时：]对称轴过最低点，$t=\sin\dfrac{7\pi}6=-\dfrac12$．
+\end{branches}
+
+\figurepair{\FigPutuoPlus}{$t=\tfrac12$：$A$、$B$ 关于最高点所在的对称轴对称}{\FigPutuoMinus}{$t=-\tfrac12$：$A$、$B$ 关于最低点所在的对称轴对称}
+
+两个值都能取得：$\varphi=\dfrac\pi4$ 时，$t=\dfrac12$ 对应 $A\left(-\dfrac\pi{24},\dfrac12\right)$、$B\left(\dfrac{7\pi}{24},\dfrac12\right)$、$C\left(\dfrac{23\pi}{24},\dfrac12\right)$；$t=-\dfrac12$ 对应 $A\left(-\dfrac{13\pi}{24},-\dfrac12\right)$、$B\left(-\dfrac{5\pi}{24},-\dfrac12\right)$、$C\left(\dfrac{11\pi}{24},-\dfrac12\right)$，均有 $\left\lvert AB\right\rvert=\dfrac\pi3$，$\left\lvert BC\right\rvert=\dfrac{2\pi}3$．
+
+\result{所以 $t=\pm\dfrac12$．}
+\end{solution}
+
+\begin{remark}
+由\mbox{结论~\ref{c6:eq}（2）}，$t>0$ 时较短间距位于最高点两侧，$t<0$ 时位于最低点两侧，只讨论 $t>0$ 会遗漏 $t=-\dfrac12$．
+
+解法一由两个间距列方程；解法二先由“第 $1$ 个与第 $3$ 个交点相距一个周期”求出 $\left\lvert AB\right\rvert$，再由对称轴求 $t$，不需要反三角函数．
+
+连续三个公共点的位置不受 $\varphi$ 影响，$\varphi$ 的范围对结果没有限制．
+\end{remark}
+
+\section{换元求最值}
+
+函数可写成某个三角式 $t$ 的简单函数时，以 $t$ 换元，在 $t$ 的取值集合上求最值．
+
+\begin{conclusion}[换元求最值]\label{c6:sub}
+\begin{points}
+\item 方法步骤：选取 $t$，将函数写成 $g\left(t\right)$；由 $x$ 的取值范围求出 $t$ 的取值集合 $D$；求 $g$ 在 $D$ 上的最值；求出取得最值的 $t$ 所对应的 $x$．
+\item $\sin x+\cos x$ 型：令 $t=\sin x+\cos x=\sqrt2\sin\left(x+\dfrac\pi4\right)$，则 $\sin x\cos x=\dfrac{t^2-1}2$．
+\item \term{三角换元}：$\left\lvert x\right\rvert\leq r$ 时设 $x=r\sin\theta$，$\theta\in\left[-\dfrac\pi2,\dfrac\pi2\right]$，则 $\sqrt{r^2-x^2}=r\cos\theta$．
+\item 两角的最值：已知 $a=\sin\alpha$、$b=\sin\beta$ 时，由 $\alpha$、$\beta$ 所在象限确定 $\cos\alpha$、$\cos\beta$ 的符号，将关于角的条件化为 $a$、$b$ 的代数条件；或以 $\dfrac{\alpha+\beta}2$、$\dfrac{\alpha-\beta}2$ 为新变量，由\term{和差化积}公式 $\sin\alpha+\sin\beta=2\sin\dfrac{\alpha+\beta}2\cos\dfrac{\alpha-\beta}2$ 化为两个因式之积．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+新元的选取：式中同时出现 $\sin x\pm\cos x$ 与 $\sin x\cos x$（含 $\dfrac1{\sin x}+\dfrac1{\cos x}$ 通分后的形式）时用（2）；出现 $\sqrt{r^2-x^2}$ 时用（3）；两个根式 $\sqrt{a^2-x^2}$、$\sqrt{1-x^2}$ 同时出现时，也可将 $x\sqrt{a^2-x^2}+x\sqrt{1-x^2}$ 看作两个向量的数量积，由 $\left\lvert\vec m\cdot\vec n\right\rvert\leq\left\lvert\vec m\right\rvert\left\lvert\vec n\right\rvert$ 一步得到上界（例~11 解法二）．
+
+和差化积公式的依据：将 $\alpha=\dfrac{\alpha+\beta}2+\dfrac{\alpha-\beta}2$，$\beta=\dfrac{\alpha+\beta}2-\dfrac{\alpha-\beta}2$ 代入两角和与差的正弦公式，两式相加即得．
+\end{explanation}
+
+\begin{attention}
+$D$ 须由 $x$ 的区间实际求出，如 $x\in\left(0,\dfrac\pi2\right)$ 时 $\sin x+\cos x\in\left(1,\sqrt2\right]$；取等的 $t$ 须属于 $D$；两步放缩的等号须在同一个 $x$ 处成立．
+\end{attention}
+
+\importance{3}
+% 题源ID：L06-MMS1-E10；类别：原题；精确路径：素材/2024二模/02-2024嘉定二模.pdf；题号：T10；范围：保留原题．
+\begin{example}[2024嘉定二模·T10][36mm]
+已知 $f\left(x\right)=\dfrac2{\sin x}+\dfrac2{\cos x}$，$x\in\left(0,\dfrac\pi2\right)$，则函数 $y=f\left(x\right)$ 的最小值为\blank{$4\sqrt2$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\frac1{\sin x}+\frac1{\cos x}=\frac{\sin x+\cos x}{\sin x\cos x}$，和与积同时出现}{令 $t=\sin x+\cos x\in\left(1,\sqrt2\right]$，$f=\frac4{t-\frac1t}$，由单调性求最小值（解法一）；用两次基本不等式时须检验两个等号在同一个 $x$ 处成立（解法二）．}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（换元法）}由\mbox{结论~\ref{c6:sub}（2）}，$t=\sqrt2\sin\left(x+\dfrac\pi4\right)$；$x\in\left(0,\dfrac\pi2\right)$ 时 $x+\dfrac\pi4\in\left(\dfrac\pi4,\dfrac{3\pi}4\right)$，故 $t\in\left(1,\sqrt2\right]$．
+
+由 $\sin x\cos x=\dfrac{t^2-1}2$，
+$$
+f\left(x\right)=\frac{2\left(\sin x+\cos x\right)}{\sin x\cos x}=\frac{4t}{t^2-1}=\frac4{t-\frac1t} .
+$$
+
+由一次函数与反比例函数的单调性，$t-\dfrac1t$ 在 $\left(1,\sqrt2\right]$ 上严格递增且为正，最大值为 $\sqrt2-\dfrac{\sqrt2}2=\dfrac{\sqrt2}2$，所以 $f\left(x\right)\geq4\sqrt2$，当且仅当 $t=\sqrt2$，即 $x=\dfrac\pi4$ 时取等号．
+
+\result{所以最小值为 $4\sqrt2$．}
+
+\method{解法二（基本不等式）}$x\in\left(0,\dfrac\pi2\right)$ 时 $\sin x>0$，$\cos x>0$．
+
+由基本不等式，
+$$
+f\left(x\right)\geq2\sqrt{\frac4{\sin x\cos x}}=\frac{4\sqrt2}{\sqrt{\sin2x}}\geq4\sqrt2 ,
+$$
+第一个等号当且仅当 $\sin x=\cos x$，第二个等号当且仅当 $\sin2x=1$，二者在 $x=\dfrac\pi4$ 时同时成立．
+
+\result{所以最小值为 $4\sqrt2$．}
+\end{solution}
+
+\begin{remark}
+解法一将函数化为 $t$ 的单调函数，取值范围一并求出；解法二两步放缩，须检验两个等号在同一个 $x$ 处成立，否则只得到下界而非最小值．
+\end{remark}
+
+\importance{1}
+% 题源ID：L06-MMS1-E11；类别：原题；精确路径：素材/2022二模/1440-浦东新区高三二模（2022.06）.pdf；题号：T12；范围：保留原题．
+\begin{example}[2022浦东二模·T12][44mm]
+若函数 $f\left(x\right)=x\left(\sqrt{a^2-x^2}+\sqrt{1-x^2}\right)$ 的最大值为 $2$，则由满足条件的实数 $a$ 的值组成的集合是\blank{$\left\{-2,2\right\}$}．
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$\sqrt{1-x^2}$、$\sqrt{a^2-x^2}$ 与 $x$ 交叉相乘后相加}{三角换元 $x=\sin\theta=r\sin\beta$，化为 $r\sin\left(\theta+\beta\right)\leq r$（解法一）；或看作单位向量与长为 $r$ 的向量的数量积，$f\leq r$，等号在两向量同向时成立（解法二）．最大值为 $\left\lvert a\right\rvert$．}
+\end{thinkmap}
+
+\begin{solution}
+$a=0$ 时定义域为 $\left\{0\right\}$，$f\left(0\right)=0$，不合题意．
+
+设 $a\neq0$，记 $r=\left\lvert a\right\rvert$，定义域为 $\left[-m,m\right]$，$m=\min\left\{r,1\right\}$．
+
+$x\leq0$ 时 $f\left(x\right)\leq0$，故最大值在 $\left[0,m\right]$ 上取得．
+
+\method{解法一（三角换元）}对 $x\in\left[0,m\right]$，由 $x\leq1$、$x\leq r$，可设 $x=\sin\theta=r\sin\beta$，$\theta,\beta\in\left[0,\dfrac\pi2\right]$，则 $\sqrt{1-x^2}=\cos\theta$，$\sqrt{a^2-x^2}=r\cos\beta$．
+
+由两角和的正弦公式，
+$$
+f\left(x\right)=\sin\theta\cdot r\cos\beta+r\sin\beta\cdot\cos\theta=r\sin\left(\theta+\beta\right)\leq r .
+$$
+
+取 $\beta\in\left(0,\dfrac\pi2\right)$ 满足 $\tan\beta=\dfrac1r$，则 $\sin\beta=\dfrac1{\sqrt{1+r^2}}$，$\cos\beta=\dfrac r{\sqrt{1+r^2}}$．
+
+令 $x=r\sin\beta=\dfrac r{\sqrt{1+r^2}}$，则 $0<x<\min\left\{r,1\right\}$，且 $\sin\theta=x=\cos\beta$，$\theta=\dfrac\pi2-\beta$，$f\left(x\right)=r$．
+
+\method{解法二（向量法）}对 $x\in\left[0,m\right]$，记 $\vec p=\left(x,\sqrt{1-x^2}\right)$，$\vec q=\left(\sqrt{a^2-x^2},x\right)$，则 $\left\lvert\vec p\right\rvert=1$，$\left\lvert\vec q\right\rvert=r$，由数量积的性质，
+$$
+f\left(x\right)=\vec p\cdot\vec q\leq\left\lvert\vec p\right\rvert\,\left\lvert\vec q\right\rvert=r ,
+$$
+等号当且仅当 $\vec p$、$\vec q$ 同向，即 $x^2=\sqrt{\left(1-x^2\right)\left(a^2-x^2\right)}$，解得 $x^2=\dfrac{r^2}{1+r^2}$，此时 $x=\dfrac r{\sqrt{1+r^2}}\in\left[0,m\right]$，等号可取．
+
+两种解法均得 $f$ 的最大值为 $\left\lvert a\right\rvert$．
+
+由 $\left\lvert a\right\rvert=2$，得 $a=\pm2$．
+
+\result{所以所求集合为 $\left\{-2,2\right\}$．}
+\end{solution}
+
+\begin{remark}
+解法二由数量积不等式一步得到上界，取等条件即两向量同向，较解法一的双角换元简短．
+
+$f\left(x\right)$ 的几何意义：以 $x$ 为高、两侧边分别为 $1$ 与 $r$ 的三角形，面积为 $\dfrac12x\left(\sqrt{r^2-x^2}+\sqrt{1-x^2}\right)=\dfrac12r\sin\left(\theta+\beta\right)$，两边的夹角为直角时面积最大．
+
+\centerfigure{\FigHeightTriangle}{$r=2$，$x=\tfrac2{\sqrt5}$ 时两边 $1$、$r$ 的夹角为直角，面积最大}
+\end{remark}
+
+\importance{2}
+% 题源ID：L06-MMS1-E12；类别：原题；精确路径：素材/2021一模/120-2021静安一模.pdf；题号：T11（第2页）；范围：保留原题与四个选项．
+\begin{example}[2021静安一模·T11][44mm]
+在平面直角坐标系 $xOy$ 中，$\alpha$、$\beta$ 是位于不同象限的任意角，它们的终边交单位圆（圆心在坐标原点 $O$）于 $A$、$B$ 两点．若 $A$、$B$ 两点的纵坐标分别为正数 $a$、$b$，且 $\cos\left(\alpha-\beta\right)\leq0$，则 $a+b$ 的最大值为\choice{$\mathrm B$}
+\begin{choices}
+\task $1$
+\task $\sqrt2$
+\task $2$
+\task 不存在
+\end{choices}
+\end{example}
+
+\begin{thinkmap}
+\cue{特征：$a=\sin\alpha$，$b=\sin\beta$，条件为 $\cos\left(\alpha-\beta\right)\leq0$；$\sin\alpha+\sin\beta$ 含两个不同的角，不能用辅助角公式}{消去角，化为 $a$、$b$ 的代数条件（解法一）；或以 $\frac{\alpha+\beta}2$、$\frac{\beta-\alpha}2$ 为新变量，和差化积（解法二）．}
+
+\map{\goal{解法一：$a^2+b^2\leq1$}\from\need{$\cos\alpha=\sqrt{1-a^2}$，$\cos\beta=-\sqrt{1-b^2}$\\[2pt]$ab-\sqrt{\left(1-a^2\right)\left(1-b^2\right)}\leq0$}}
+
+其中余弦的符号由 $\alpha$、$\beta$ 分属第一、二象限确定；再由 $\left(a+b\right)^2\leq2\left(a^2+b^2\right)$ 得 $a+b\leq\sqrt2$．
+\end{thinkmap}
+
+\begin{solution}
+$A$、$B$ 的纵坐标为正，故 $\alpha$、$\beta$ 的终边都在第一或第二象限；二者位于不同象限，故一个在第一象限，另一个在第二象限．
+
+$a+b$ 与条件 $\cos\left(\alpha-\beta\right)\leq0$ 关于 $\alpha$、$\beta$ 对称，设 $\alpha$ 在第一象限、$\beta$ 在第二象限．
+
+由任意角的三角函数的定义，$a=\sin\alpha$，$b=\sin\beta$，$a,b\in\left(0,1\right)$．
+
+\method{解法一（消元法）}按\mbox{结论~\ref{c6:sub}（4）}消去角．
+
+由同角三角函数的关系及 $\alpha$、$\beta$ 所在象限，$\cos\alpha=\sqrt{1-a^2}$，$\cos\beta=-\sqrt{1-b^2}$．
+
+由两角差的余弦公式，
+$$
+\cos\left(\alpha-\beta\right)=\cos\alpha\cos\beta+\sin\alpha\sin\beta=ab-\sqrt{\left(1-a^2\right)\left(1-b^2\right)} .
+$$
+
+条件 $\cos\left(\alpha-\beta\right)\leq0$ 即 $ab\leq\sqrt{\left(1-a^2\right)\left(1-b^2\right)}$，两边均为正数，平方得 $a^2b^2\leq1-a^2-b^2+a^2b^2$，即
+$$
+a^2+b^2\leq1 .
+$$
+
+由 $2\left(a^2+b^2\right)-\left(a+b\right)^2=\left(a-b\right)^2\geq0$，得 $\left(a+b\right)^2\leq2\left(a^2+b^2\right)\leq2$，故 $a+b\leq\sqrt2$．
+
+等号当且仅当 $a=b$ 且 $a^2+b^2=1$，即 $a=b=\dfrac{\sqrt2}2$，此时可取 $\alpha=\dfrac\pi4$，$\beta=\dfrac{3\pi}4$，$\cos\left(\alpha-\beta\right)=0$，满足条件．
+
+\result{所以 $a+b$ 的最大值为 $\sqrt2$，选 $\mathrm B$．}
+
+\method{解法二（和差化积）}终边相同的角的正弦值相同，两角之差改变 $2\pi$ 的整数倍时余弦值不变，故可设 $\alpha\in\left(0,\dfrac\pi2\right)$，$\beta\in\left(\dfrac\pi2,\pi\right)$．
+
+于是 $\beta-\alpha\in\left(0,\pi\right)$，由 $\cos\left(\beta-\alpha\right)\leq0$ 及余弦函数在 $\left(0,\pi\right)$ 上递减，得 $\dfrac\pi2\leq\beta-\alpha<\pi$，故 $0<\cos\dfrac{\beta-\alpha}2\leq\dfrac{\sqrt2}2$．
+
+由\mbox{结论~\ref{c6:sub}（4）}中的和差化积公式，
+$$
+a+b=\sin\alpha+\sin\beta=2\sin\frac{\alpha+\beta}2\cos\frac{\beta-\alpha}2\leq2\times1\times\frac{\sqrt2}2=\sqrt2 ,
+$$
+等号当且仅当 $\alpha+\beta=\pi$ 且 $\beta-\alpha=\dfrac\pi2$，即 $\alpha=\dfrac\pi4$，$\beta=\dfrac{3\pi}4$．
+
+\result{所以 $a+b$ 的最大值为 $\sqrt2$，选 $\mathrm B$．}
+
+\centerfigure{\FigMmsOneJinganMid}{$\angle AOB=\tfrac\pi2$ 且 $AB$ 与 $x$ 轴平行时，$AB$ 的中点 $M$ 的纵坐标最大，$a+b=\sqrt2$}
+\end{solution}
+
+\begin{remark}
+解法一由两角差的余弦公式消去角，将条件化为点 $\left(a,b\right)$ 满足 $a^2+b^2\leq1$，再由 $\left(a+b\right)^2\leq2\left(a^2+b^2\right)$ 求最值；解法二以 $\dfrac{\alpha+\beta}2$、$\dfrac{\beta-\alpha}2$ 为新变量，两个因式分别求上界，二者的等号可同时成立．
+
+$a+b$ 等于 $AB$ 的中点 $M$ 的纵坐标的 $2$ 倍，$\left\lvert OM\right\rvert=\cos\dfrac{\angle AOB}2$；条件即 $\angle AOB\geq\dfrac\pi2$，此时 $\left\lvert OM\right\rvert\leq\dfrac{\sqrt2}2$，故 $a+b\leq\sqrt2$．
+\end{remark}

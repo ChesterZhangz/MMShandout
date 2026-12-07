@@ -1,0 +1,87 @@
+\unit{0402}
+
+\begin{exercise}[2018年北京十一学校1月高二期末·T1改编]
+极限 $\displaystyle\lim_{h\to0}\dfrac{\sqrt{1+h}-1}{h}$ 为\blank{$\dfrac12$}．据此用 $x=1$ 处的切线估算 $\sqrt{1.02}$，近似值为\blank{$1.01$}．
+\end{exercise}
+\begin{solution}
+当 $h\ne0$ 且 $1+h>0$ 时，分子分母同乘 $\sqrt{1+h}+1$，差商等于 $\dfrac{1}{\sqrt{1+h}+1}$．所求极限为 $\dfrac12$．切线给出 $\sqrt{1.02}\approx 1+\dfrac12\left(0.02\right)=1.01$．
+\end{solution}
+
+\begin{exercise}[2024年建平中学3月高二质量监测·T5]
+函数 $f$ 在 $x_0$ 处可导，且 $f'\left(x_0\right)=a$，则 $\displaystyle\lim_{h\to0}\dfrac{f\left(x_0+2h\right)-f\left(x_0\right)}{h}$ 为\blank{$2a$}．
+\label{task:0402-2}
+\end{exercise}
+\begin{solution}
+令 $u=2h$．分母 $h=\dfrac{u}{2}$，故所求极限为 $2f'\left(x_0\right)=2a$．
+\end{solution}
+
+\begin{exercise}[2023届建平中学高三三模·T4]
+函数 $y=\dfrac{\cos x}{2x}$ 的导函数为\blank[8em]{$\dfrac{-x\sin x-\cos x}{2x^2}$}，导函数的定义域为\blank[8em]{$\left(-\infty,0\right)\cup\left(0,+\infty\right)$}．
+\end{exercise}
+\begin{solution}
+由商的求导法则，$y'=\dfrac{-x\sin x-\cos x}{2x^2}$，定义域为 $\left(-\infty,0\right)\cup\left(0,+\infty\right)$．
+\end{solution}
+
+\begin{exercise}[2017北京四中高二下期中·T22]
+设 $n$ 为正整数，曲线 $y=x^n$ 在 $x=2$ 处的切线斜率为 $12$，则 $n$ 为\blank{$3$}．
+\end{exercise}
+\begin{solution}
+由幂函数求导得 $n2^{n-1}=12$．左边随正整数 $n$ 严格递增，代入 $n=3$ 符合，故唯一解为 $3$．
+\end{solution}
+
+\begin{exercise}[2017北京四中高二下期中·T8]
+设 $n$ 为正整数，$f\left(x\right)=1+\left(1+x\right)+\left(1+x\right)^2+\cdots+\left(1+x\right)^n$，则 $f'\left(0\right)$ 为\blank[5em]{$\dfrac{n\left(n+1\right)}2$}．
+\end{exercise}
+\begin{solution}
+第 $j$ 次幂项在 $x=0$ 处的导数为 $j$，常数项的导数为零．因此 $f'\left(0\right)=1+2+\cdots+n=\dfrac{n\left(n+1\right)}2$．
+\end{solution}
+
+\begin{exercise}[2024届交大附中高三上期中·T6]
+已知 $f\left(x\right)=2f'\left(3\right)x-2x^2+3\ln x$，则 $f\left(1\right)$ 为\blank{$20$}．
+\end{exercise}
+\begin{solution}
+设 $c=f'\left(3\right)$，则 $f'\left(x\right)=2c-4x+\dfrac{3}{x}$．代入 $x=3$ 得 $c=2c-11$，故 $c=11$．
+
+代回原式得 $f\left(1\right)=22-2=20$．
+\end{solution}
+
+\begin{exercise}[2017北京四中高二下期中·T3改编]
+质点作直线运动，$t$ 秒时的位置为 $s\left(t\right)=te^t$ 米．
+\begin{parts}
+\item 求从 $t=0$ 到 $t=1$ 的平均速度．\answerspace{7}
+\item 求 $t=1$ 时的瞬时速度和加速度，写出单位．\answerspace{7}
+\end{parts}
+\label{task:0402-7}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 平均速度为 $\dfrac{s\left(1\right)-s\left(0\right)}{1-0}=e$ 米/秒．
+
+\item $v\left(t\right)=s'\left(t\right)=\left(1+t\right)e^t$，所以 $v\left(1\right)=2e$ 米/秒．再求导得 $a\left(t\right)=\left(2+t\right)e^t$，故 $a\left(1\right)=3e$ 米/秒$^2$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024年上海数学模拟（馆藏归建平三模）·T21（1）（2）]
+设 $S\left(x\right)=\dfrac{e^x-e^{-x}}2$，$C\left(x\right)=\dfrac{e^x+e^{-x}}2$．
+\begin{parts}
+\item 用 $S\left(x\right)$、$C\left(x\right)$ 分别表示 $S'\left(x\right)$、$C'\left(x\right)$．\answerspace{7}
+\item 若对每个 $x>0$ 都有 $S\left(x\right)>kx$，求实数 $k$ 的取值范围．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 逐项求导得 $S'\left(x\right)=\dfrac{e^x+e^{-x}}2=C\left(x\right)$，$C'\left(x\right)=\dfrac{e^x-e^{-x}}2=S\left(x\right)$．
+
+\item 设 $F\left(x\right)=S\left(x\right)-kx$，则 $F\left(0\right)=0$，$F'\left(x\right)=C\left(x\right)-k$．当 $x>0$ 时，由 $e^x e^{-x}=1$ 且 $e^x\ne e^{-x}$，得 $C\left(x\right)>1$．
+
+若 $k\leq1$，则 $F'\left(x\right)>0$ 对 $x>0$ 成立，故 $F\left(x\right)>F\left(0\right)=0$．
+
+若 $k>1$，则 $F'\left(0\right)=1-k<0$，所以差商 $\dfrac{F\left(x\right)-F\left(0\right)}{x}$ 在充分小的正 $x$ 处为负，故 $F\left(x\right)<0$．
+
+综上，$k\in\left(-\infty,1\right]$．
+
+\end{parts}
+\end{solution}
+
+\answertable

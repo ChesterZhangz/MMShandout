@@ -1,0 +1,223 @@
+\unit{0205}
+
+\begin{exercise}[2024届格致中学高三上期中·T5]
+一列正方体的棱长依次为 $1,\dfrac12,\dfrac14,\ldots$，相邻两项的比恒为 $\dfrac12$．这些正方体的体积之和为\blank{$\dfrac87$}．
+\end{exercise}
+\begin{solution}
+体积等于棱长的三次方，所以体积数列的首项为 $1$、公比为 $\dfrac18$．
+
+因 $0<\dfrac18<1$，所求和为 $\dfrac{1}{1-\dfrac18}=\dfrac87$．
+\end{solution}
+
+\begin{exercise}[2025届华东师大二附中高三9月月考·T12]
+给定公差为 $d$ 的无穷等差数列 $\left\{a_n\right\}$．若存在无穷数列 $\left\{b_n\right\}$，使得对每个 $n\in\mathbb{N}^*$ 都有 $|b_n-a_n|\leq1$，且 $b_{n+1}-b_n$ 在 $n=1,2,\ldots,2024$ 时至少有 $1012$ 次为正，则 $d$ 的取值范围为\blank[5em]{$\left(-2,+\infty\right)$}．
+\end{exercise}
+\begin{solution}
+令 $e_n=b_n-a_n$，则 $e_n\in\left[-1,1\right]$，从而 $b_{n+1}-b_n=d+e_{n+1}-e_n\leq d+2$．
+
+有正增量必须有 $d+2>0$．
+
+若 $d>-2$，取 $e_n=\left(-1\right)^n$，令 $b_n=a_n+e_n$，则 $n=1,3,\ldots,2023$ 时均有 $b_{n+1}-b_n=d+2>0$，恰能保证所需的 $1012$ 次正增量．
+
+所以 $d\in\left(-2,+\infty\right)$．
+\end{solution}
+
+\begin{exercise}[2024届南洋模范高三上期中·T9]
+有穷数列 $a_1,a_2,\ldots,a_n$ 的各项均为整数，且严格递增．若 $a_1\geq3$，且 $a_1+a_2+\cdots+a_n=2023$，则项数 $n$ 最大时所有可能的末项值构成的集合为\blank[7em]{$\left\{64,65,\ldots,73\right\}$}．
+\end{exercise}
+\begin{solution}
+由 $a_i\geq i+2$ 得 $2023\geq\dfrac{n\left(n+5\right)}2$，而 $\dfrac{62\cdot67}2=2077>2023$，所以 $n\leq61$．
+
+当 $n=61$ 时，最小的各项依次为 $3,4,\ldots,63$，共计 $2013$；将最后一项增加 $10$ 可达到 $2023$，故项数最大为 $61$．
+
+设 $x_i=a_i-\left(i+2\right)$，则 $x_1\leq x_2\leq\cdots\leq x_{61}$，各项为非负整数且总和为 $10$，故 $1\leq x_{61}\leq10$．
+
+对每个 $k\in\left\{1,2,\ldots,10\right\}$，取 $x_{61}=k$，紧邻其前的 $10-k$ 项取 $1$，其余取 $0$，即可得到符合条件的数列．
+
+所求集合为 $\left\{64,65,\ldots,73\right\}$．
+\end{solution}
+
+\begin{exercise}[2023届七宝中学高三5月二模·T12]
+设有穷正整数数列 $a_1,a_2,\ldots,a_m$ 的各项之和为 $100$，则满足 $i<j$ 且 $a_i>a_j$ 的数对 $\left(i,j\right)$ 的个数的最大值为\blank{$1250$}．
+\end{exercise}
+\begin{solution}
+若相邻两项从小到大排列，交换它们使符合条件的数对增加一个，且它们与其余项形成的数对总数不变．因此同一组数按从大到小排列时，数对最多．
+
+设大于 $1$ 的项有 $r$ 个，它们的和为 $2r+e$，则等于 $1$ 的项有 $100-2r-e$ 个，且大于 $2$ 的项至多有 $e$ 个．
+
+对于两个均大于 $1$ 且不相等的项，较大者一定大于 $2$，故它们形成的数对至多有 $re$ 个．两项中只有一项为 $1$ 的数对至多有 $r\left(100-2r-e\right)$ 个．
+
+因此数对总数不超过 $r\left(100-2r\right)=1250-2\left(r-25\right)^2\leq1250$．
+
+将 $25$ 个 $2$ 排在 $50$ 个 $1$ 之前，恰好得到 $25\cdot50=1250$ 个数对．所以最大值为 $1250$．
+\end{solution}
+
+\begin{exercise}[2025届交大附中高三9月月考·T19]
+两家公司给小李的工资方案如下．甲公司第一年的年薪为 $4.2$ 万元，此后每年比上一年增加 $0.6$ 万元．乙公司第一年的年薪为 $4.8$ 万元，此后每年比上一年增长 $8\%$．
+\begin{parts}
+\item 若小李到乙公司工作，求他第 $5$ 年的年薪．\answerspace{7}
+\item 若乙公司在原年薪之外每年发放 $0.72$ 万元交通补贴，小李在甲公司至少连续工作多少年，总收入才能达到他在乙公司工作 $10$ 年的总收入？\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 乙公司第 $n$ 年的年薪为 $4.8\times 1.08^{n-1}$ 万元，第 $5$ 年的年薪为 $4.8\times 1.08^4$ 万元，约为 $6.53$ 万元．
+
+\item 在乙公司工作 $10$ 年的总收入为 $4.8\dfrac{1.08^{10}-1}{1.08-1}+10\times0.72$ 万元，约为 $76.74$ 万元．
+
+甲公司的年薪逐年增加，且均为正数，故总收入随工作年数严格递增．
+
+在甲公司工作 $10$ 年的总收入为 $10\times4.2+\dfrac{10\times9}{2}\times0.6=69$ 万元，工作 $11$ 年的总收入为 $79.2$ 万元．
+
+由于 $69<76.74<79.2$，且乙公司的总收入在这两值之间，故至少需要连续工作 $11$ 年．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024届七宝中学高三上期末·T19]
+甲、乙两个容器各盛有 $500\,\mathrm{mL}$ 同种溶液，浓度分别为 $10\%$ 和 $20\%$．每次分别从甲、乙中取出 $100\,\mathrm{mL}$ 溶液，同时倒入对方的容器并搅匀，称为一次调和．调和 $n-1$ 次后，甲、乙中溶液的浓度分别记为 $a_n$、$b_n$．
+\begin{parts}
+\item 当 $n\geq 2$ 时，用 $a_{n-1}$、$b_{n-1}$ 表示 $a_n$、$b_n$．\answerspace{7}
+\item 证明 $\left\{a_n-b_n\right\}$ 为等比数列，并求 $a_n$、$b_n$．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 调和后每个容器都盛有 $500\,\mathrm{mL}$ 溶液．其中 $400\,\mathrm{mL}$ 来自本容器，$100\,\mathrm{mL}$ 来自对方容器．
+
+从而 $a_n=\dfrac45 a_{n-1}+\dfrac15 b_{n-1}$，$b_n=\dfrac15 a_{n-1}+\dfrac45 b_{n-1}$．
+
+\item 两式相减得 $a_n-b_n=\dfrac35\left(a_{n-1}-b_{n-1}\right)$．由于 $a_1-b_1=-\dfrac1{10}\ne0$，差数列为公比 $\dfrac35$ 的等比数列．
+
+两式相加得 $a_n+b_n=a_{n-1}+b_{n-1}$，故 $a_n+b_n=\dfrac3{10}$，$a_n-b_n=-\dfrac1{10}\left(\tfrac35\right)^{n-1}$．
+
+所以 $a_n=\dfrac3{20}-\dfrac1{20}\left(\tfrac35\right)^{n-1}$，$b_n=\dfrac3{20}+\dfrac1{20}\left(\tfrac35\right)^{n-1}$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024年上海高三模拟（馆藏归七宝三模）·T19]
+某工厂第一年年初有资金 $5000$ 万元．每一年的经营使资金在当年年初的基础上增长 $50\%$．每年年末需上缴 $m$ 万元（$m>0$），并将余款作为下一年的年初资金．为预测何时可能出现缺口，以 $a_n$ 记按这一规则计算的第 $n$ 年年初余额，出现缺口后也可继续进行形式计算．
+\begin{parts}
+\item 写出 $a_{n+1}$ 与 $a_n$ 的递推关系，并判断 $\left\{a_n-2m\right\}$ 是否为等比数列．\answerspace{7}
+\item 若 $m=2600$，求工厂第一次无法足额缴纳的年份（以第一年为第 $1$ 年）．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 由余额计算规则得 $a_{n+1}=\dfrac32a_n-m$，故 $a_{n+1}-2m=\dfrac32\left(a_n-2m\right)$．
+
+当 $m=2500$ 时，$a_1-2m=0$，各项均为 $0$，不构成等比数列．当 $m\ne2500$ 时，首项非零，是公比为 $\dfrac32$ 的等比数列．
+
+\item 代入 $m=2600$，得第 $n$ 年年末扣款后的计算余额 $a_{n+1}=5200-200\left(\dfrac32\right)^n$．
+
+第 $n$ 年缴纳前的资金少于 $2600$ 万元，当且仅当该余额小于 $0$，即 $\left(\dfrac32\right)^n>26$．
+
+由 $\left(\dfrac32\right)^8=\dfrac{6561}{256}<26<\dfrac{19683}{512}=\left(\dfrac32\right)^9$，且这些幂严格递增，故第 $9$ 年首次无法足额缴纳．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024届交大附中高三10月月考·T19]
+某人调整岗位前的年收入为 $a$ 元（$a>0$）．调整后，他在原单位第一年领取 $a$ 元，此后每年领取额为上年的 $\dfrac23$．他从新岗位第一年无收入，第二年获得 $b$ 元（$b>0$），此后每年比上年增加 $50\%$．记调整后第 $n$ 年两部分收入之和为 $u_n$ 元．
+\begin{parts}
+\item 求 $u_n$．\answerspace{6}
+\item 若 $b=\dfrac{8a}{27}$，求收入最低的年份及该年收入．\answerspace{6}
+\item 若 $b\geq\dfrac{3a}{8}$，从第二年起每年的收入是否一定超过 $a$ 元？说明理由．\answerspace{6}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 两部分按公比 $\dfrac23$、$\dfrac32$ 变化，第二部分从第二年开始．因此 $u_1=a$，当 $n\geq2$ 时，$u_n=a\left(\dfrac23\right)^{n-1}+b\left(\dfrac32\right)^{n-2}$．
+
+\item 当 $n\geq2$ 时，$u_{n+1}-u_n=\dfrac b2\left(\dfrac32\right)^{n-2}-\dfrac a3\left(\dfrac23\right)^{n-1}$ 随 $n$ 严格增大．
+
+代入 $b=\dfrac{8a}{27}$ 得 $u_2=\dfrac{26a}{27}<u_1$，$u_3-u_2=-\dfrac{2a}{27}<0$，$u_4-u_3=\dfrac{2a}{27}>0$．因此第三年收入最低，为 $u_3=\dfrac89a$ 元．
+
+\item 由 $b\geq\dfrac{3a}8$ 得 $u_2\geq\dfrac{25a}{24}>a$，$u_3\geq\dfrac{145a}{144}>a$，且 $u_4-u_3\geq\left(\dfrac9{32}-\dfrac4{27}\right)a>0$．
+
+由于 $u_{n+1}-u_n$ 随 $n$ 严格增大，第三年及以后收入严格递增，所以从第二年起每年的收入均超过 $a$ 元．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2024年上海高三模拟（馆藏归七宝三模）·T12]
+有穷数列 $a_1,a_2,\ldots,a_n$ 的首项为 $1$，末项为 $12$，且相邻两项之差 $a_{i+1}-a_i\in\left\{1,2\right\}$（$1\leq i<n$）．
+\begin{parts}
+\item 求 $n$ 的最小值，并写出一个取到最小值的数列．\answerspace{7}
+\item 求满足条件的不同数列的个数．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 相邻两项之差的总和为 $12-1=11$．每一步至多增加 $2$，故至少需要 $6$ 步，即 $n\geq7$．
+
+连续五次增加 $2$，最后增加 $1$，可得 $1,3,5,7,9,11,12$，故最小值为 $7$．
+
+\item 设差值之和为 $j$ 的不同差值序列有 $F_j$ 种，空序列计作一种，故 $F_0=F_1=1$．
+
+按第一步增加 $1$ 或 $2$ 分类，有 $F_j=F_{j-1}+F_{j-2}$（$j\geq2$）．由此得到 $F_{10}=89$，$F_{11}=144$．
+
+每种差值序列从首项 $1$ 出发唯一确定原数列，故共有 $144$ 个数列．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2025届东北三省三校高三二模·T19（2）（3）]
+设 $F_0$ 为抛物线 $y^2=4x$ 的焦点，$P_1$ 为抛物线上横坐标为 $m>1$、纵坐标为正的点．直线 $F_0P_1$ 与抛物线的另一交点为 $P_0$．对 $k=1,2,\ldots$，依次进行以下构造．
+
+过 $P_{2k-1}$ 作 $x$ 轴的垂线，垂足为 $F_{2k-1}$，与抛物线的另一交点为 $P_{2k}$．直线 $P_{2k-2}F_{2k-1}$ 与抛物线除 $P_{2k-2}$ 外的交点为 $P_{2k+1}$，直线 $P_{2k}P_{2k+1}$ 与 $x$ 轴交于 $F_{2k}$．记 $F_n$ 的横坐标为 $m_n$．
+\begin{parts}
+\item 证明 $m_0,m_1,m_2,\ldots$ 成等比数列，并用 $m$ 表示 $m_n$．\answerspace{7}
+\item 证明 $\triangle P_{2k-2}P_{2k-1}F_{2k-1}$ 与 $\triangle F_{2k-1}P_{2k}P_{2k+1}$ 的面积之比为定值，并求此值．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 将 $P_i$ 表示为 $\left(t_i^2,2t_i\right)$．抛物线上两点 $\left(s^2,2s\right)$、$\left(t^2,2t\right)$ 所在直线的方程为 $x=\dfrac{s+t}{2}y-st$（$s\ne t$），故它与 $x$ 轴交于 $\left(-st,0\right)$．
+
+直线 $x=\lambda y+M$（$M>0$）与抛物线交点的参数满足 $u^2-2\lambda u-M=0$，其判别式为正，两根异号．
+
+设 $r=\sqrt m>1$，则 $t_1=r$．因直线 $F_0P_1$ 的横截距为 $1$，由两根之积为 $-1$ 得 $t_0=-r^{-1}$．
+
+若 $t_{2k-2}=-r^{2k-3}$ 且 $t_{2k-1}=r^{2k-1}$，则 $t_{2k}=-r^{2k-1}$，$m_{2k-1}=r^{4k-2}$．
+
+将一般点 $\left(u^2,2u\right)$ 代入直线 $P_{2k-2}F_{2k-1}$ 的方程，关于 $u$ 的二次方程两根之积为 $-m_{2k-1}<0$．
+
+已知根是 $t_{2k-2}<0$，另一根 $t_{2k+1}>0$，对应新交点．由根的乘积得 $t_{2k+1}=r^{2k+1}$，归纳完成．
+
+因此 $m_{2k}=-t_{2k}t_{2k+1}=r^{4k}$．结合 $m_0=1$，得 $m_n=r^{2n}=m^n$（$n\geq0$），公比为 $m$．
+
+\item 取 $P_{2k-1}F_{2k-1}$、$F_{2k-1}P_{2k}$ 分别为两个三角形的底．两底位于同一竖直直线上，且关于 $x$ 轴对称，长度相等．因此，面积之比等于两顶点到该竖直直线的距离之比．
+
+两顶点的横坐标分别是 $r^{4k-6}$ 与 $r^{4k+2}$，底所在直线的横坐标是 $r^{4k-2}$，故面积比为 $\dfrac{r^{4k-2}-r^{4k-6}}{r^{4k+2}-r^{4k-2}}=r^{-4}=m^{-2}$．
+
+\end{parts}
+\end{solution}
+
+\begin{exercise}[2027届天域联考高三10月第一次联考·T19]
+设 $m\geq2$，$A=\left(a_1,a_2,\ldots,a_m\right)$ 是 $1,2,\ldots,m$ 的一个排列．对 $A$ 作一次变换 $F$．将小于 $a_1$ 的各项放在 $a_1$ 左边，将大于 $a_1$ 的各项放在 $a_1$ 右边，每组内保持原来的先后顺序，得到排列 $F\left(A\right)$．记 $F^0\left(A\right)=A$，对正整数 $n$，令 $F^n\left(A\right)=F\left(F^{n-1}\left(A\right)\right)$．设 $\tau\left(A\right)$ 为使 $F^n\left(A\right)=F^{n-1}\left(A\right)$ 成立的最小正整数 $n$．
+\begin{parts}
+\item 若 $A=\left(4,2,3,1\right)$，写出 $F\left(A\right)$ 和 $F^2\left(A\right)$，并求 $\tau\left(A\right)$．\answerspace{6}
+\item 证明 $\tau\left(A\right)$ 对任意排列 $A$ 都存在，求 $\tau\left(A\right)$ 的最大值及使其达到最大值的所有排列．\answerspace{6}
+\item 若 $A$ 中有相邻的两项 $x,y$，$x<y$，且排在 $x$ 之前的各项均大于 $y$，证明交换这两项恰使 $\tau\left(A\right)$ 增加 $1$．\answerspace{6}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item $F\left(A\right)=\left(2,3,1,4\right)$，$F^2\left(A\right)=\left(1,2,3,4\right)$，而 $F^3\left(A\right)=F^2\left(A\right)$．因此 $\tau\left(A\right)=3$．
+
+\item 当首项大于 $1$ 时，至少有一项被移到首项之前，下一个排列的首项严格减小．当首项为 $1$ 时，各项的顺序不再改变．因此 $\tau\left(A\right)$ 存在，等于变换过程中出现过的不同首项的个数．
+
+每次变换保持小于当前首项的各项的相对次序．之前用过的首项都较大，所以小于当前首项的各项之间的相对次序与初始排列中相同．因此下一首项即为初始排列从左到右第一个小于当前首项的数．
+
+于是 $\tau\left(A\right)$ 等于原排列中从左到右每次出现新最小值的项数，首项也计入．这至多为 $m$，且仅当每一项都小于前面所有项时取到．故最大值为 $m$，此时排列唯一，为 $\left(m,m-1,\ldots,1\right)$．
+
+\item 交换前，$x$ 小于它前面的各项，是一次新最小值，而 $y>x$，没有刷新最小值．交换后 $y$ 小于原先在这两项之前的各项，接着 $x<y$，两项各刷新一次．
+
+在这两项之前的项完全不变，而其后各项之前出现过的数的集合不变，所以其他项的判定均不变．故 $\tau\left(A\right)$ 恰增加 $1$．
+
+\end{parts}
+\end{solution}
+
+\answertable

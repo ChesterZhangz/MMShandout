@@ -1,0 +1,34 @@
+% Spring emblem (replaces the fall ellipse; same position and scale).
+% The derivative as the limit of secant slopes.  The curve is y = e^x for
+% x in [-2.3, 1.6]; P = (0, 1).  Four secants PQ with Q = (h, e^h),
+% h = 1.6, 1.2, 0.8, 0.4, have slopes (e^h - 1)/h = 2.471, 1.933, 1.532,
+% 1.230; they are drawn fainter the farther Q is from P.  The tangent at P,
+% y = x + 1 with slope 1, is the accent line; it lies under the curve.
+% All lines end on the x-axis (the bottom line) or at the right edge.
+% Uniform scale 19 mm per unit: X = 19 (x + 0.35), Y = 19 y - 48, so the
+% x-axis is Y = -48, the y-axis is X = 6.65 and P = (6.65, -29).
+% Spring lessons 7, 8 and 10 (导数).
+\renewcommand{\coveremblem}{%
+  \begin{scope}[shift={(152,126)}]
+    % Axes.
+    \draw[mmsMain,opacity=.22,line width=.46pt]
+      (-46,-48)--(46,-48) (6.65,-50)--(6.65,48);
+    % Secants through P, from the x-axis to Q and on to the frame.
+    \draw[mmsMain,opacity=.2,line width=.5pt] (-1.04,-48)--(37.81,48);
+    \draw[mmsMain,opacity=.3,line width=.5pt] (-3.18,-48)--(44,43.20);
+    \draw[mmsMain,opacity=.42,line width=.5pt] (-5.75,-48)--(44,28.22);
+    \draw[mmsMain,opacity=.56,line width=.5pt] (-8.80,-48)--(44,16.93);
+    % The curve y = e^x.
+    \draw[mmsMain,line width=1.05pt,variable=\x,samples=100,domain=-2.3:1.6,smooth]
+      plot ({19*(\x+0.35)},{19*exp(\x)-48});
+    % Q points, fading with their secants.
+    \fill[mmsMain,opacity=.3] (37.05,46.11) circle[radius=.95];
+    \fill[mmsMain,opacity=.42] (29.45,15.08) circle[radius=.95];
+    \fill[mmsMain,opacity=.56] (21.85,-5.72) circle[radius=.95];
+    \fill[mmsMain,opacity=.72] (14.25,-19.66) circle[radius=.95];
+    % The tangent y = x + 1 at P, from its x-intercept (-1, 0) to the frame.
+    \draw[mmsAccent,line width=1pt] (-12.35,-48)--(44,8.35);
+    \draw[mmsAccent,opacity=.5,line width=.55pt] (6.65,-29) circle[radius=4.6];
+    \fill[mmsAccent] (6.65,-29) circle[radius=1.6];
+  \end{scope}
+}

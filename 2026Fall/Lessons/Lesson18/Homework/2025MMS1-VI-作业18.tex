@@ -1,0 +1,286 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第十八课《导数的本质与凹凸性》（MMS1）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-1, class=MMS1, series=课后作业, number=作业 18, title=导数的本质与凹凸性, short title=导数的本质与凹凸性}
+\input{figures-hw18}
+\begin{document}
+\maketitle
+
+\section{导数的定义与切线}
+
+% 题源ID：HW18-MMS1-P01；类别：规范化整理；
+% 精确路径：素材/2024一模/164-2024普陀一模.pdf；题号：T11；原PDF页码：1；
+% 范围：将原题中的极限记作 L(x0)，条件“皆有该极限大于 0”改述为“皆有 L(x0)>0”，其余不变；原卷 PDF 无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：导数的定义与切线．
+\difficulty{2}
+\begin{exercise}[2023普陀一模·T11]
+设函数 $f\left(x\right)=a\mathrm e^x-2x^2$，记 $L\left(x_0\right)=\lim\limits_{x\to x_0}\dfrac{f\left(x\right)-f\left(x_0\right)-x+x_0}{x-x_0}$．若对任意 $x_0\in\left(0,1\right)$，皆有 $L\left(x_0\right)>0$ 成立，则实数 $a$ 的取值范围是\blank[7em]{$\left(4\mathrm e^{-\frac34},+\infty\right)$}．
+\end{exercise}
+\begin{solution}
+由于 $\dfrac{f\left(x\right)-f\left(x_0\right)-x+x_0}{x-x_0}=\dfrac{f\left(x\right)-f\left(x_0\right)}{x-x_0}-1$，由导数的定义，得 $L\left(x_0\right)=f'\left(x_0\right)-1$．
+
+求导，得 $f'\left(x\right)=a\mathrm e^x-4x$．
+
+所给条件等价于：对任意 $x_0\in\left(0,1\right)$，$a\mathrm e^{x_0}-4x_0-1>0$．
+
+由 $\mathrm e^{x_0}>0$，该条件即 $a>h\left(x_0\right)$ 对一切 $x_0\in\left(0,1\right)$ 成立，其中 $h\left(x\right)=\dfrac{4x+1}{\mathrm e^x}$．
+
+求导，得
+$$
+h'\left(x\right)=\frac{3-4x}{\mathrm e^x} .
+$$
+
+当 $0<x<\dfrac34$ 时 $h'\left(x\right)>0$，当 $\dfrac34<x<1$ 时 $h'\left(x\right)<0$，故 $h\left(x\right)$ 在 $\left(0,\dfrac34\right]$ 上严格增，在 $\left[\dfrac34,1\right)$ 上严格减．
+
+所以 $h\left(x\right)$ 在 $\left(0,1\right)$ 上的最大值为 $h\left(\dfrac34\right)=4\mathrm e^{-\frac34}$．
+
+\centerfigure{\FigHwxviiiaA}{函数 $h\left(x\right)$ 的最大值与直线 $y=a$}
+
+该最大值在 $\left(0,1\right)$ 内取到，故 $a>h\left(x_0\right)$ 对一切 $x_0\in\left(0,1\right)$ 成立，当且仅当直线 $y=a$ 位于曲线 $y=h\left(x\right)$ 最高点的上方，即 $a>4\mathrm e^{-\frac34}$．
+
+因此，$a$ 的取值范围是 $\left(4\mathrm e^{-\frac34},+\infty\right)$．
+\end{solution}
+
+% 题源ID：HW18-MMS1-P02；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学崇明区一模卷20251212.pdf；题号：T21（1）（3）；原PDF页码：6；
+% 范围：保留集合 M(f,t) 的定义与第（1）（3）问，删去第（2）问；原卷 PDF 无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：导数的定义与切线（凹凸性：切线、弦与中点）．
+\difficulty{2}
+\begin{exercise}[2025崇明一模·T21（1）（3）]
+已知函数 $y=f\left(x\right)$，$x\in D$，其导函数是 $y=f'\left(x\right)$．对于任意 $t\in D$，记曲线 $y=f\left(x\right)$ 在点 $P\left(t,f\left(t\right)\right)$ 处的切线方程为 $y=l_t\left(x\right)$．定义集合 $M\left(f,t\right)=\left\{x\in D\mid f\left(x\right)\leq l_t\left(x\right)\right\}$．
+  \begin{parts}
+\item 若 $f\left(x\right)=x^3-2x^2+x$，求集合 $M\left(f,1\right)$；\answerspace{5}
+\item 设 $f\left(x\right)=a\ln x+\dfrac12x^2$（$a<1$），若集合 $M\left(f,1\right)=\left\{1\right\}$，求实数 $a$ 的取值范围．\answerspace{20}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 定义域 $D=\R$，$f\left(1\right)=0$．
+
+求导，得 $f'\left(x\right)=3x^2-4x+1$，故 $f'\left(1\right)=0$，切线方程为 $l_1\left(x\right)=0$．
+
+由 $f\left(x\right)\leq l_1\left(x\right)$，得 $x\left(x-1\right)^2\leq0$，当且仅当 $x\leq0$ 或 $x=1$．
+
+\centerfigure{\FigHwxviiiaB}{曲线 $y=f\left(x\right)$ 与切线 $y=0$}
+
+因此，$M\left(f,1\right)=\left(-\infty,0\right]\cup\left\{1\right\}$．
+
+\item 定义域 $D=\left(0,+\infty\right)$，$f\left(1\right)=\dfrac12$．
+
+求导，得 $f'\left(x\right)=\dfrac ax+x$，故 $f'\left(1\right)=a+1$，切线方程为 $l_1\left(x\right)=\left(a+1\right)\left(x-1\right)+\dfrac12$．
+
+记 $\varphi\left(x\right)=f\left(x\right)-l_1\left(x\right)$，则 $\varphi\left(1\right)=0$，$M\left(f,1\right)=\left\{x>0\mid\varphi\left(x\right)\leq0\right\}$．
+
+由 $\varphi\left(x\right)=a\ln x+\dfrac12x^2-\left(a+1\right)\left(x-1\right)-\dfrac12$，求导，得
+$$
+\varphi'\left(x\right)=\frac ax+x-\left(a+1\right)=\frac{\left(x-1\right)\left(x-a\right)}x .
+$$
+
+当 $a\leq0$ 时，$x-a>0$，故 $\varphi'\left(x\right)$ 在 $\left(0,1\right)$ 上为负，在 $\left(1,+\infty\right)$ 上为正．
+
+于是 $\varphi\left(x\right)$ 在 $\left(0,1\right]$ 上严格减，在 $\left[1,+\infty\right)$ 上严格增，$x\neq1$ 时 $\varphi\left(x\right)>\varphi\left(1\right)=0$，故 $M\left(f,1\right)=\left\{1\right\}$．
+
+此时 $f''\left(x\right)=1-\dfrac a{x^2}>0$，$f\left(x\right)$ 为下凸函数，曲线在切线 $y=l_1\left(x\right)$ 的上方，与上述结论一致．
+
+当 $0<a<1$ 时，取 $x_0=\mathrm e^{-\frac2a}\in\left(0,1\right)$，则 $a\ln x_0=-2$．
+
+又 $\dfrac12x_0^2<\dfrac12$，$\left(a+1\right)\left(1-x_0\right)<a+1$，由以上三式，得
+$$
+\varphi\left(x_0\right)<-2+\frac12-\frac12+a+1=a-1<0 .
+$$
+
+于是 $x_0\in M\left(f,1\right)$，且 $x_0\neq1$，条件不成立．
+
+下图为 $a=-1$ 与 $a=\dfrac13$ 时 $y=\varphi\left(x\right)$ 的图像．
+
+\centerfigure{\FigHwxviiiaC}{$a=-1$ 与 $a=\dfrac13$ 时 $y=\varphi\left(x\right)$ 的图像}
+
+因此，$a$ 的取值范围是 $\left(-\infty,0\right]$．
+\end{parts}
+\end{solution}
+
+\section{凹凸性、割线斜率与切线不等式}
+
+% 题源ID：HW18-MMS1-P03；类别：改编；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学金山区一模卷--20251216.pdf；题号：T21（2）；原PDF页码：6；
+% 范围：仅取“U函数”的定义与第（2）问，删去所附 n 元性质及第（1）（3）问；求取值范围的解答题改为填空题；原卷“(0+∞)”的逗号缺失，补写为 (0,+∞)；原卷 PDF 无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：凹凸性：切线、弦与中点．
+\difficulty{2}
+\begin{exercise}[2025金山一模·T21（2）]
+若函数 $y=f\left(x\right)$ 在区间 $D$ 上连续，且对于区间 $D$ 内任意两数 $x_1$、$x_2$，都有 $f\left(\dfrac{x_1+x_2}2\right)\leq\dfrac{f\left(x_1\right)+f\left(x_2\right)}2$ 成立，则称函数 $y=f\left(x\right)$ 为区间 $D$ 上的“$U$ 函数”．若函数 $y=x-\dfrac ax$ 为区间 $\left(0,+\infty\right)$ 上的“$U$ 函数”，则实数 $a$ 的取值范围是\blank[7em]{$\left(-\infty,0\right]$}．
+\end{exercise}
+\begin{solution}
+记 $f\left(x\right)=x-\dfrac ax$，$x>0$，它在 $\left(0,+\infty\right)$ 上连续．
+
+求导，得 $f'\left(x\right)=1+\dfrac a{x^2}$，$f''\left(x\right)=-\dfrac{2a}{x^3}$．
+
+当 $a<0$ 时，$f''\left(x\right)>0$，$f'\left(x\right)$ 在 $\left(0,+\infty\right)$ 上严格增，$f\left(x\right)$ 为下凸函数．
+
+由下凸函数的中点不等式，$x_1\neq x_2$ 时 $f\left(\dfrac{x_1+x_2}2\right)<\dfrac{f\left(x_1\right)+f\left(x_2\right)}2$，$x_1=x_2$ 时两边相等，条件成立．
+
+当 $a=0$ 时，$f\left(x\right)=x$，两边恒相等，条件成立．
+
+当 $a>0$ 时，$f''\left(x\right)<0$，$f\left(x\right)$ 为上凸函数，中点不等式反向．
+
+取 $x_1=1$，$x_2=3$，得 $\dfrac{f\left(1\right)+f\left(3\right)}2-f\left(2\right)=-\dfrac a6<0$，条件不成立．
+
+下图中，$a=-1$ 时弦的中点（空心点）在曲线上方，$a=1$ 时弦的中点在曲线下方．
+
+\centerfigure{\FigHwxviiiaD}{$a=\pm1$ 时弦的中点与曲线的位置}
+
+一般地，通分整理，得
+$$
+\frac{f\left(x_1\right)+f\left(x_2\right)}2-f\left(\frac{x_1+x_2}2\right)=-\frac{a\left(x_1-x_2\right)^2}{2x_1x_2\left(x_1+x_2\right)} .
+$$
+
+当 $x_1\neq x_2$ 时，该式的符号与 $-a$ 相同，与上述分类的结论一致．
+
+因此，$a$ 的取值范围是 $\left(-\infty,0\right]$．
+\end{solution}
+
+% 题源ID：HW18-MMS1-P04；类别：原题；
+% 精确路径：素材/2022二模/1430-徐汇区高三二模（2022.06）.pdf；题号：T16；原PDF页码：2；
+% 范围：保留原题与四个选项，仅统一符号与排版；原卷 PDF 无参考答案，答案由 checks/verify_hw.py 独立验算；对应讲义板块：割线斜率与极值点偏移．
+\difficulty{3}
+\begin{exercise}[2022徐汇二模·T16]
+已知函数 $f\left(x\right)=2^x$，$g\left(x\right)=x^2+ax$．对于不相等的实数 $x_1$、$x_2$，设 $m=\dfrac{f\left(x_1\right)-f\left(x_2\right)}{x_1-x_2}$，$n=\dfrac{g\left(x_1\right)-g\left(x_2\right)}{x_1-x_2}$．现有如下命题：①对于任意的实数 $a$，存在不相等的实数 $x_1$、$x_2$，使得 $m=n$；②对于任意的实数 $a$，存在不相等的实数 $x_1$、$x_2$，使得 $m=-n$．下列判断正确的是\choice{$\mathrm D$}
+\begin{choices}(2)
+\task ①和②均为真命题
+\task ①和②均为假命题
+\task ①为真命题，②为假命题
+\task ①为假命题，②为真命题
+\end{choices}
+\end{exercise}
+\begin{solution}
+记 $h\left(x\right)=f\left(x\right)-g\left(x\right)$，$F\left(x\right)=f\left(x\right)+g\left(x\right)$．
+
+对不相等的实数 $x_1$、$x_2$，$m=n$ 当且仅当 $h\left(x_1\right)=h\left(x_2\right)$；$m=-n$ 当且仅当 $F\left(x_1\right)=F\left(x_2\right)$．
+
+对于①，求导，得 $h'\left(x\right)=2^x\ln2-2x-a$．
+
+记 $\varphi\left(x\right)=2^x\ln2-2x$，则 $\varphi'\left(x\right)=2^x\left(\ln2\right)^2-2$ 在 $\R$ 上严格增，且有唯一零点 $x^*=\log_2\dfrac2{\left(\ln2\right)^2}$，故 $\varphi\left(x\right)$ 在 $x=x^*$ 处取得最小值 $\varphi\left(x^*\right)$．
+
+取 $a=\varphi\left(x^*\right)-1$，则 $h'\left(x\right)=\varphi\left(x\right)-a\geq1>0$，$h\left(x\right)$ 在 $\R$ 上严格增．
+
+于是对不相等的 $x_1$、$x_2$ 都有 $h\left(x_1\right)\neq h\left(x_2\right)$，即 $m\neq n$，所以①为假命题．
+
+对于②，求导，得 $F'\left(x\right)=2^x\ln2+2x+a$，$F''\left(x\right)=2^x\left(\ln2\right)^2+2>0$，故 $F'\left(x\right)$ 在 $\R$ 上严格增．
+
+当 $x\leq-\left\lvert a\right\rvert-1$ 时，$2^x\ln2<1$，$2x+a\leq-\left\lvert a\right\rvert-2$，故 $F'\left(x\right)<0$．
+
+当 $x\geq\left\lvert a\right\rvert$ 时，$2x+a\geq0$，故 $F'\left(x\right)>0$．
+
+由零点存在定理与单调性，$F'\left(x\right)$ 有唯一零点 $x_0$，$F\left(x\right)$ 在 $\left(-\infty,x_0\right]$ 上严格减，在 $\left[x_0,+\infty\right)$ 上严格增．
+
+取 $x_1=x_0-1$，则 $F\left(x_1\right)>F\left(x_0\right)$．
+
+又 $F\left(x\right)>x^2+ax$，取 $X>x_0$ 使 $X^2+aX>F\left(x_1\right)$，则 $F\left(X\right)>F\left(x_1\right)$．
+
+由零点存在定理，存在 $x_2\in\left(x_0,X\right)$ 使 $F\left(x_2\right)=F\left(x_1\right)$，且 $x_2\neq x_1$，此时 $m=-n$．
+
+下图为 $a=0$ 时的情形，水平直线 $y=F\left(x_1\right)$ 与曲线 $y=F\left(x\right)$ 交于 $x_1$、$x_2$ 两处．
+
+\centerfigure{\FigHwxviiiaE}{曲线 $y=F\left(x\right)$ 与水平直线 $y=F\left(x_1\right)$}
+
+所以②为真命题．
+
+因此，答案为 $\mathrm D$．
+\end{solution}
+
+% 题源ID：HW18-MMS1-P05；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学徐汇区一模卷20251210.pdf；题号：T21（2）（3）；原PDF页码：6；
+% 范围：保留“S函数”的定义与第（2）（3）问，删去第（1）问；“求证”统一为“证明”；原卷 PDF 无参考答案，证明独立给出，关键步骤由 checks/verify_hw.py 数值检验；对应讲义板块：凹凸性：切线、弦与中点．
+\difficulty{3}
+\begin{exercise}[2025徐汇一模·T21（2）（3）]
+已知函数 $y=f\left(x\right)$ 的定义域为 $D$，若其导函数 $y=f'\left(x\right)$ 在 $D$ 上是严格减函数，则称 $f\left(x\right)$ 是一个“$S$ 函数”．
+  \begin{parts}
+\item 已知数列 $\left\{b_n\right\}$ 是公差为 $d$（$d>0$）的等差数列，且 $\left\{b_n\right\}$ 的各项都为正数．若定义在 $\left(0,+\infty\right)$ 上的函数 $y=g\left(x\right)$ 是“$S$ 函数”，证明：$g\left(b_{n+3}\right)-g\left(b_{n+2}\right)<g\left(b_{n+1}\right)-g\left(b_n\right)$；\answerspace{5}
+\item 已知“$S$ 函数”$y=F\left(x\right)$ 的定义域为 $\R$，不等式 $F\left(x\right)>0$ 的解集为 $\left(-\infty,0\right)$．证明：函数 $y=F\left(x\right)$ 在 $\R$ 上是严格减函数．\answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 记 $u\left(x\right)=g\left(x+d\right)-g\left(x\right)$，$x>0$，由复合函数的求导法则，得 $u'\left(x\right)=g'\left(x+d\right)-g'\left(x\right)$．
+
+由 $x+d>x$ 及 $g'\left(x\right)$ 严格减，得 $u'\left(x\right)<0$，故 $u\left(x\right)$ 在 $\left(0,+\infty\right)$ 上严格减．
+
+由等差数列的定义，$b_{n+2}=b_n+2d>b_n>0$，故 $u\left(b_{n+2}\right)<u\left(b_n\right)$．
+
+又 $b_{n+2}+d=b_{n+3}$，$b_n+d=b_{n+1}$，所以 $g\left(b_{n+3}\right)-g\left(b_{n+2}\right)<g\left(b_{n+1}\right)-g\left(b_n\right)$．
+
+\item $F\left(x\right)$ 在 $\R$ 上可导，从而连续．
+
+由解集为 $\left(-\infty,0\right)$，得 $F\left(0\right)\leq0$．
+
+又 $x<0$ 时 $F\left(x\right)>0$，由连续性，$F\left(0\right)=\lim\limits_{x\to0^-}F\left(x\right)\geq0$，故 $F\left(0\right)=0$．
+
+当 $h<0$ 时，$F\left(h\right)>0$，故 $\dfrac{F\left(h\right)-F\left(0\right)}h<0$．
+
+由导数的定义，$F'\left(0\right)=\lim\limits_{h\to0^-}\dfrac{F\left(h\right)-F\left(0\right)}h\leq0$．
+
+由 $F'\left(x\right)$ 严格减，$x>0$ 时 $F'\left(x\right)<F'\left(0\right)\leq0$．
+
+下面用反证法证明：$x<0$ 时 $F'\left(x\right)<0$．
+
+设存在 $x_1<0$ 使 $F'\left(x_1\right)\geq0$．
+
+取 $x_2=x_1-1$，由 $F'\left(x\right)$ 严格减，$k=F'\left(x_2\right)>F'\left(x_1\right)\geq0$．
+
+由上凸函数的切线不等式，对一切 $x\in\R$，
+$$
+F\left(x\right)\leq F\left(x_2\right)+k\left(x-x_2\right) .
+$$
+
+取 $x_3=x_2-\dfrac{F\left(x_2\right)+1}k$，则 $x_3<x_2<0$，且 $F\left(x_3\right)\leq F\left(x_2\right)-F\left(x_2\right)-1=-1<0$，与 $x_3<0$ 时 $F\left(x_3\right)>0$ 矛盾．
+
+所以 $F'\left(x\right)<0$ 对一切 $x\neq0$ 成立，又 $F'\left(0\right)\leq0$，故 $F\left(x\right)$ 在 $\left(-\infty,0\right]$ 与 $\left[0,+\infty\right)$ 上都严格减．
+
+因此，$y=F\left(x\right)$ 在 $\R$ 上是严格减函数．
+\end{parts}
+\end{solution}
+
+% 题源ID：HW18-MMS1-P06；类别：规范化整理；
+% 精确路径：素材/2024二模/10-2024松江二模.pdf；题号：T21（2）（3）；原PDF页码：4；
+% 范围：保留题设与第（2）（3）问，删去第（1）问；原卷第（2）问不等号字形缺失，据原卷参考答案（第8页）补写为“≥”，并补写 x 的范围 0<x<t；“求证”统一为“证明”；对应讲义板块：切线不等式与放缩．
+\difficulty{3}
+\begin{exercise}[2024松江二模·T21（2）（3）]
+已知函数 $f\left(x\right)=x\ln x+a$（$a$ 为常数），记 $f\left(x\right)=x\cdot g\left(x\right)$．
+  \begin{parts}
+\item 对于正实数 $t$ 及 $x\in\left(0,t\right)$，证明：$f\left(x\right)+f\left(t-x\right)\geq f\left(t\right)-t\ln2+a$；\answerspace{7}
+\item 当 $a=1$ 时，证明：$g\left(x\right)+\cos x<\dfrac{\mathrm e^x}x$．\answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+\item 记 $\varphi\left(x\right)=f\left(x\right)+f\left(t-x\right)=x\ln x+\left(t-x\right)\ln\left(t-x\right)+2a$，$0<x<t$．
+
+求导，得 $\varphi'\left(x\right)=\ln x-\ln\left(t-x\right)=\ln\dfrac x{t-x}$．
+
+当 $0<x<\dfrac t2$ 时 $\varphi'\left(x\right)<0$，当 $\dfrac t2<x<t$ 时 $\varphi'\left(x\right)>0$，故 $\varphi\left(x\right)$ 的最小值为
+$$
+\varphi\left(\frac t2\right)=t\ln\frac t2+2a=t\ln t-t\ln2+2a=f\left(t\right)-t\ln2+a .
+$$
+
+所证不等式即 $\dfrac{f\left(x\right)+f\left(t-x\right)}2\geq f\left(\dfrac t2\right)$；由 $f'\left(x\right)=\ln x+1$ 严格增，$f\left(x\right)$ 为下凸函数，所证结论为下凸函数的中点不等式．
+
+所以，$f\left(x\right)+f\left(t-x\right)\geq f\left(t\right)-t\ln2+a$，等号当且仅当 $x=\dfrac t2$．
+
+\item 当 $a=1$ 时，$g\left(x\right)=\ln x+\dfrac1x$，$x>0$．
+
+所证不等式两边乘以 $x>0$，等价于 $x\ln x+1+x\cos x<\mathrm e^x$．
+
+由切线不等式 $\ln x\leq x-1$，得 $x\ln x\leq x^2-x$．
+
+由 $\cos x\leq1$，得 $x\cos x\leq x$．
+
+两式相加，得 $x\ln x+1+x\cos x\leq x^2+1$．
+
+记 $\psi\left(x\right)=\dfrac{x^2+1}{\mathrm e^x}$，$x\geq0$，求导，得 $\psi'\left(x\right)=-\dfrac{\left(x-1\right)^2}{\mathrm e^x}\leq0$，且只在 $x=1$ 处为零．
+
+故 $\psi\left(x\right)$ 在 $\left[0,+\infty\right)$ 上严格减，$x>0$ 时 $\psi\left(x\right)<\psi\left(0\right)=1$，即 $x^2+1<\mathrm e^x$．
+
+所以，$x\ln x+1+x\cos x<\mathrm e^x$，即 $g\left(x\right)+\cos x<\dfrac{\mathrm e^x}x$．
+\end{parts}
+\end{solution}
+
+\end{document}

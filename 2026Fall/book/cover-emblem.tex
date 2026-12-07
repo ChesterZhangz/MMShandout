@@ -1,0 +1,22 @@
+% Fall emblem: an ellipse with its auxiliary circle, both foci, the two focal
+% radii to a point P and the tangent at P, which bisects the exterior angle
+% between the focal radii.  Semi-axes 40 and 26, so c = sqrt(924).
+\renewcommand{\coveremblem}{%
+  \begin{scope}[shift={(152,126)}]
+    \draw[mmsMain,opacity=.22,line width=.46pt]
+      (-46,0)--(46,0) (0,-50)--(0,50);
+    \draw[mmsMain,opacity=.3,line width=.5pt] (0,0) circle[radius=40];
+    \coordinate (F1) at (-30.397,0);
+    \coordinate (F2) at (30.397,0);
+    \coordinate (P) at (25.712,19.917);
+    \draw[mmsMain,opacity=.42,line width=.46pt,dash pattern=on 1.1mm off .9mm]
+      (F1)--(P)--(F2);
+    \draw[mmsMain,line width=1.05pt] (0,0) ellipse[x radius=40,y radius=26];
+    \draw[mmsMain,opacity=.78,line width=.7pt]
+      ($(P)!-.62!(25.712-30.642,19.917+16.713)$)--($(P)!.95!(25.712-30.642,19.917+16.713)$);
+    \foreach \p in {F1,F2}{
+      \draw[mmsMain,line width=.62pt,fill=mmsPaper] (\p) circle[radius=1.75];
+    }
+    \draw[mmsAccent,opacity=.5,line width=.55pt] (P) circle[radius=6.4];
+    \fill[mmsAccent] (P) circle[radius=1.6];
+  \end{scope}}

@@ -1,0 +1,17 @@
+% Figures set beside a task: moved out of the task text (2026-12-06 migration to the mms style).
+
+\NewDocumentCommand{\EVFigMTwoIVHistogram}{}{%
+\begin{tikzpicture}[x=.038cm,y=82cm]
+          \foreach \a/\h in {20/.005,40/.010,60/.020,80/.015}
+            \draw[fill=mmsSoft,draw=mmsMain,line width=.6pt] (\a,0) rectangle (\a+20,\h);
+          \draw[mms/axis] (0,0)--(112,0) node[right] {分数};
+          \draw[mms/axis] (0,0)--(0,.025) node[above] {频率/组距};
+          \foreach \h/\e in {.005/20,.010/40,.015/80,.020/60} \draw[mms/guide] (0,\h)--(\e,\h);
+          \node[left] at (0,.005) {$0.005$};
+          \node[left] at (0,.010) {$b$};
+          \node[left] at (0,.015) {$0.015$};
+          \node[left] at (0,.020) {$0.020$};
+          \foreach \s in {20,40,60,80,100} \node[below] at (\s,0) {$\s$};
+          \node[below left] at (0,0) {$O$};
+        \end{tikzpicture}%
+}

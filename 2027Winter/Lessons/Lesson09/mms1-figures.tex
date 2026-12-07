@@ -1,0 +1,68 @@
+% 第九课（MMS1）图形。坐标由所注方程算出，横纵单位一致；命令名以 \FigA 开头。
+% 切比雪夫多项式的图像用参数形式 x=cos t，y=cos nt（t 为角度，0°≤t≤180°）绘出，
+% 与 y=T_n(x)（-1≤x≤1）的图像相同。
+
+% 板块一：y=T_3(x)=4x^3-3x。交错点 η_k=cos(kπ/3)：(1,1)、(1/2,-1)、(-1/2,1)、(-1,-1)；
+% 零点 cos(π/6)≈0.8660、0、-0.8660。
+\newcommand{\FigAThree}{%
+\begin{tikzpicture}[x=1.35cm,y=1.35cm]
+\draw[mms/guide] (-1,-1)--(1,-1); \draw[mms/guide] (-1,1)--(1,1);
+\draw[mms/guide] (-1,-1)--(-1,1); \draw[mms/guide] (1,-1)--(1,1);
+\draw[mms/axis] (-1.3,0)--(1.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.45) node[above] {$y$};
+\draw[mms/curve,domain=0:180,samples=120] plot ({cos(\x)},{cos(3*\x)});
+\foreach \p in {(1,1),(.5,-1),(-.5,1),(-1,-1)} \node[mms/point] at \p {};
+\foreach \z in {.8660,0,-.8660} \node[mms/open point] at (\z,0) {};
+\node[above right] at (1,1) {$\eta_0$}; \node[below] at (.5,-1) {$\eta_1$};
+\node[above] at (-.5,1) {$\eta_2$}; \node[below left] at (-1,-1) {$\eta_3$};
+\node[below left,inner sep=1pt] at (-1,0) {$-1$}; \node[below right,inner sep=1pt] at (1,0) {$1$};
+\end{tikzpicture}}
+
+% 板块一：y=T_4(x)=8x^4-8x^2+1。交错点 η_k=cos(kπ/4)：(1,1)、(0.7071,-1)、(0,1)、(-0.7071,-1)、(-1,1)；
+% 零点 ±cos(π/8)≈±0.9239、±cos(3π/8)≈±0.3827。
+\newcommand{\FigAFour}{%
+\begin{tikzpicture}[x=1.35cm,y=1.35cm]
+\draw[mms/guide] (-1,-1)--(1,-1); \draw[mms/guide] (-1,1)--(1,1);
+\draw[mms/guide] (-1,-1)--(-1,1); \draw[mms/guide] (1,-1)--(1,1);
+\draw[mms/axis] (-1.3,0)--(1.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.45) node[above] {$y$};
+\draw[mms/curve,domain=0:180,samples=160] plot ({cos(\x)},{cos(4*\x)});
+\foreach \p in {(1,1),(.7071,-1),(0,1),(-.7071,-1),(-1,1)} \node[mms/point] at \p {};
+\foreach \z in {.9239,.3827,-.3827,-.9239} \node[mms/open point] at (\z,0) {};
+\node[above right] at (1,1) {$\eta_0$}; \node[below] at (.7071,-1) {$\eta_1$};
+\node[above right] at (0,1) {$\eta_2$}; \node[below] at (-.7071,-1) {$\eta_3$};
+\node[above left] at (-1,1) {$\eta_4$};
+\node[below left,inner sep=1pt] at (-1,0) {$-1$}; \node[below right,inner sep=1pt] at (1,0) {$1$};
+\end{tikzpicture}}
+
+% 例 1：x=sin3θ，y=sin2θ，-90°≤θ≤90°（即 t=sinθ）。
+% θ=0：O；θ=30°：A(1,0.8660)；θ=45°：B(0.7071,1)；θ=60°：C(0,0.8660)；θ=90°：D(-1,0)；
+% θ=-90°：E(1,0)；关于原点的对称点 (-1,-0.8660)、(-0.7071,-1)、(0,-0.8660)。
+\newcommand{\FigALissajous}{%
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+\draw[mms/guide] (-1,-1) rectangle (1,1);
+\draw[mms/axis] (-1.3,0)--(1.4,0) node[right] {$x$};
+\draw[mms/axis] (0,-1.3)--(0,1.4) node[above] {$y$};
+\draw[mms/curve,domain=-90:90,samples=240] plot ({sin(3*\x)},{sin(2*\x)});
+\foreach \p in {(0,0),(1,.8660),(.7071,1),(0,.8660),(-1,0),(1,0),(-1,-.8660),(-.7071,-1),(0,-.8660)}
+  \node[mms/point] at \p {};
+\node[right] at (1,.8660) {$A$}; \node[above] at (.7071,1) {$B$};
+\node[below right,inner sep=1.5pt] at (0,.8660) {$C$}; \node[above left] at (-1,0) {$D$};
+\node[below right] at (1,0) {$E$}; \node[below right,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}
+
+% 例 10：a=0 时 f(x)=x^3+3|x|，f(-1)=2，f(0)=0，f(1)=4；a=1 时 f(x)=x^3-3x+3，f(-1)=5，f(1)=1（单调递减）。
+% 虚线 y=4、y=5、y=1 标出两种情形的最大值与最小值。
+\newcommand{\FigAWindow}{%
+\begin{tikzpicture}[x=.85cm,y=.85cm]
+\draw[mms/axis] (-1.6,0)--(1.9,0) node[right] {$x$};
+\draw[mms/axis] (0,-.3)--(0,5.6) node[above] {$y$};
+\foreach \h in {1,4,5} \draw[mms/guide] (-1.25,\h)--(1.25,\h);
+\draw[mms/guide] (-1,0)--(-1,5); \draw[mms/guide] (1,0)--(1,4);
+\draw[mms/curve,domain=-1:1,samples=80] plot (\x,{\x*\x*\x+3*abs(\x)});
+\draw[mms/curve2,domain=-1:1,samples=80] plot (\x,{\x*\x*\x-3*\x+3});
+\foreach \p in {(-1,2),(0,0),(1,4),(-1,5),(1,1)} \node[mms/point] at \p {};
+\node[right] at (1.25,4) {$a=0$}; \node[right] at (1.25,1) {$a=1$};
+\node[left] at (-1.25,5) {$5$}; \node[left] at (-1.25,4) {$4$}; \node[left] at (-1.25,1) {$1$};
+\node[below] at (-1,0) {$-1$}; \node[below] at (1,0) {$1$}; \node[below left,inner sep=1pt] at (0,0) {$O$};
+\end{tikzpicture}}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "source": "Exercises/Exercise08/figures.tex",
+  "source_sha256": "1c11bbdd1f1f393d55e7e296e4d48af3fec9b0ccdffab3e2ed980aae05423845",
+  "labels_in_print_order": [
+    "fig:ev05:box"
+  ],
+  "coordinate_unit": "TikZ cm before the per-figure scale",
+  "layout": {
+    "macros": {
+      "EVFigVBox": {
+        "placement": "task",
+        "labels": [
+          "fig:ev05:box"
+        ],
+        "canvas_width_cm": 2.72,
+        "canvas_height_cm": 2.635
+      }
+    },
+    "numeric_coordinates_or_equations_printed": false,
+    "font_or_picture_downscaling": false
+  },
+  "figures": {
+    "box": {
+      "label": "fig:ev05:box",
+      "side": 2.6,
+      "cut": 0.55
+    }
+  }
+}

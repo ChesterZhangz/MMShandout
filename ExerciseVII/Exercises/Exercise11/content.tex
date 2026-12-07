@@ -1,0 +1,275 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 11：实数的完备性与区间套（对应 2027Winter 第五课）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+\unit{11}
+\label{ex:11}
+
+判断数列有没有最大项与最小项，要确定各项组成的集合的上确界与下确界，并判断它们是不是数列中的项；内容对应寒假讲义第五课．核心方法分两步，例1示范单调数列，例2示范奇数项与偶数项分别单调的数列：
+\begin{steps}
+  \item 用数学归纳法得到单调性与一个界；
+  \item 估计各项与这个界之差，由阿基米德性质说明比它更紧的数都不是界．
+\end{steps}
+第二步用到的阿基米德性质由下面的公理推出，在示范之前给出．对应寒假讲义第五课第一节“实数与确界”．
+
+\begin{definition}[上界与上确界]\label{def:ev11:bounds}%
+  设 $S$ 为非空数集，$L\in\R$．若对任意 $s\in S$ 都有 $s\leq L$，则称 $L$ 为 $S$ 的一个上界．$S$ 至少有一个上界时，称 $S$ 有上界；同样，$S$ 至少有一个下界（定义~\ref{def:ev09:infimum}）时，称 $S$ 有下界．若 $M$ 是 $S$ 的上界，且对任意 $\varepsilon>0$，存在 $s\in S$ 使 $s>M-\varepsilon$，则称 $M$ 为 $S$ 的上确界．
+\end{definition}
+
+\begin{axiom}[实数的完备性（确界原理）]\label{ax:ev11:completeness}%
+  每个非空且有下界的数集都有下确界（定义~\ref{def:ev09:infimum}）．
+\end{axiom}
+
+\begin{theorem}[阿基米德性质]\label{thm:ev11:archimedes}%
+  对任意实数 $c$，存在正整数 $N>c$．
+\end{theorem}
+
+前面各节将这一事实作为已知使用，它由公理~\ref{ax:ev11:completeness}推出（完整证明见书末）：若每个正整数都不超过 $c$，则数集 $\left\{-n\mid n\in\N^*\right\}$ 以 $-c$ 为下界，设其下确界为 $m$；在定义~\ref{def:ev09:infimum}中取 $\varepsilon=1$，得正整数 $n$ 使 $-n<m+1$，于是 $-\left(n+1\right)<m$，与 $m$ 是下界矛盾．
+
+% 题源ID：EVII-11-E01；类别：原创；精确路径：Exercises/Exercise11/content.tex；题号：例1；范围：单调递增的迭代数列以不动点1为上确界而取不到：归纳得单调与上界，取倒数估计1−a_n≤2/(n+1)，由阿基米德性质说明小于1的数都不是上界，第六轮题面中的集合S改写为{a_n | n∈N*}；教学功能：上确界的确定与最大项不存在的论证，支撑第1、2题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigXIExUp\end{minipage}}]
+%
+数列 $\left\{a_n\right\}$ 满足 $a_1=0$，$a_{n+1}=\dfrac{a_n^2+1}2$（$n\in\N^*$）．证明：$\left\{a_n\right\}$ 严格递增，集合 $\left\{a_n\mid n\in\N^*\right\}$ 的上确界为 $1$，$\left\{a_n\right\}$ 没有最大项．
+\end{example}
+\begin{analysis}
+$a_{n+1}-a_n=\dfrac{\left(a_n-1\right)^2}2\geq0$，$f\left(x\right)=\dfrac{x^2+1}2$ 的不动点 $1$（定义~\ref{def:ev10:fixed-point}）是上界的候选．
+
+要证上确界为 $1$，须对每个 $\varepsilon>0$ 找出大于 $1-\varepsilon$ 的项，这需要估计误差 $e_n=1-a_n$．由 $e_{n+1}=e_n-\dfrac{e_n^2}2$，误差每步缩小的比例接近 $1$，仿照\ref{ex:10}节例2，取倒数后累加．
+
+只写出 $a_n<1$ 且递增，不能推出上确界为 $1$．
+\end{analysis}
+\begin{proof}
+由数学归纳法，$0\leq a_n<1$：$a_1=0$；若 $0\leq a_k<1$，则 $\dfrac12\leq a_{k+1}<1$．于是 $a_{n+1}-a_n=\dfrac{\left(a_n-1\right)^2}2>0$，数列严格递增，$1$ 是集合 $\left\{a_n\mid n\in\N^*\right\}$ 的上界．
+
+记 $e_n=1-a_n\in\left(0,1\right]$，则 $e_{n+1}=\dfrac{1-a_n^2}2=e_n-\dfrac{e_n^2}2\leq e_n$，故
+$$
+  \dfrac1{e_{n+1}}-\dfrac1{e_n}=\dfrac{e_n-e_{n+1}}{e_ne_{n+1}}=\dfrac{e_n}{2e_{n+1}}\geq\dfrac12 .
+$$
+累加得 $\dfrac1{e_n}\geq1+\dfrac{n-1}2$，即 $1-a_n\leq\dfrac2{n+1}$．
+
+任取 $\varepsilon>0$，由定理~\ref{thm:ev11:archimedes}，取正整数 $n>\dfrac2\varepsilon$，则 $1-a_n\leq\dfrac2{n+1}<\varepsilon$，$a_n>1-\varepsilon$．所以 $1$ 是这个集合的上确界（定义~\ref{def:ev11:bounds}）．
+
+若 $a_m$ 是最大项，则 $a_m\geq a_{m+1}$，与数列严格递增矛盾．所以没有最大项；上确界 $1$ 不是数列中的项．
+\end{proof}
+
+% 题源ID：EVII-11-E02；类别：原创；精确路径：Exercises/Exercise11/content.tex；题号：例2；范围：单调递减函数的迭代，以不动点为中心变量，误差符号交错且绝对值按7/8的比例缩小，奇数项递增、偶数项递减，由此确定最大项、最小项与奇数项的上确界；教学功能：交错逼近的数列中确界与最值的判定，支撑第1、2题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigXIExSpiral\end{minipage}}]
+%
+数列 $\left\{a_n\right\}$ 满足 $a_1=0$，$a_{n+1}=1-\dfrac{a_n^2}2$（$n\in\N^*$），记 $\lambda=\sqrt3-1$．证明：$\left\{a_n\right\}$ 有最大项 $a_2$ 与最小项 $a_1$；奇数项组成的集合以 $\lambda$ 为上确界，且 $\lambda$ 不是其中的项．
+\end{example}
+\begin{analysis}
+$\lambda$ 满足 $\lambda=1-\dfrac{\lambda^2}2$，是 $f\left(x\right)=1-\dfrac{x^2}2$ 的不动点，以它为中心考察 $a_n-\lambda$ 的符号与大小．
+
+误差每步变号，绝对值按小于 $1$ 的比例缩小．各项交替地落在 $\lambda$ 两侧，整个数列不单调，奇数项与偶数项分别单调．
+\end{analysis}
+\begin{proof}
+由数学归纳法，$0\leq a_n\leq1$（$0\leq a_k\leq1$ 时 $\dfrac12\leq a_{k+1}\leq1$）．又 $0<\lambda<\dfrac34$（$3<\dfrac{49}{16}$）．
+
+由 $\lambda=1-\dfrac{\lambda^2}2$，$a_{n+1}-\lambda=-\dfrac{a_n+\lambda}2\left(a_n-\lambda\right)$，其中 $0<\dfrac{a_n+\lambda}2<\dfrac78$．所以若 $a_n\neq\lambda$，则 $a_{n+1}-\lambda$ 与 $a_n-\lambda$ 异号，且 $\left\lvert a_{n+1}-\lambda\right\rvert\leq\dfrac78\left\lvert a_n-\lambda\right\rvert<\left\lvert a_n-\lambda\right\rvert$．又 $a_1-\lambda=-\lambda<0$，由数学归纳法，各项都不等于 $\lambda$，奇数项小于 $\lambda$，偶数项大于 $\lambda$．
+
+奇数项 $a_{2k+1}=\lambda-\left\lvert a_{2k+1}-\lambda\right\rvert$ 严格递增，偶数项 $a_{2k}=\lambda+\left\lvert a_{2k}-\lambda\right\rvert$ 严格递减，所以每一项都介于 $a_1=0$ 与 $a_2=1$ 之间，最小项为 $a_1$，最大项为 $a_2$．
+
+$\lambda$ 是奇数项的上界，且 $\left\lvert a_n-\lambda\right\rvert\leq\left(\dfrac78\right)^{n-1}\lambda<\left(\dfrac78\right)^{n-1}$．由定理~\ref{thm:ev10:bernoulli}（$n=1$ 时两边相等），$\left(\dfrac87\right)^{n-1}\geq1+\dfrac{n-1}7$，故 $\left\lvert a_n-\lambda\right\rvert<\dfrac7{n+6}$．
+
+任取 $\varepsilon>0$，由定理~\ref{thm:ev11:archimedes}取正整数 $N>\dfrac7\varepsilon$，令 $n=2N-1$，则 $n$ 是奇数，$n+6>N>\dfrac7\varepsilon$，故 $a_n>\lambda-\dfrac7{n+6}>\lambda-\varepsilon$，所以 $\lambda$ 是上确界；奇数项都小于 $\lambda$，$\lambda$ 不是其中的项．
+\end{proof}
+% 题源ID：EVII-11-P02；类别：原题；精确路径：MMSHandout/2027Winter/references/2023北京.pdf（第1页，非官方排版）；题号：T10；范围：保留原题与选项，统一符号与排版；原卷无答案，独立验算；教学功能：迭代数列的单调性与有界性；单调递减且以不动点为下确界的数列，大于不动点的常数都不是它的下界（讲义板块四、五）．
+\difficulty{2}
+\begin{exercise}[2023北京卷·T10]
+\label{task:ev11:beijing}%
+已知数列 $\left\{a_n\right\}$ 满足 $a_{n+1}=\dfrac14\left(a_n-6\right)^3+6$（$n=1,2,3,\cdots$），则\choice{$\mathrm B$}
+\begin{choices}(1)
+  \task 当 $a_1=3$ 时，$\left\{a_n\right\}$ 为递减数列，且存在常数 $M\leq0$，使得 $a_n>M$ 恒成立
+  \task 当 $a_1=5$ 时，$\left\{a_n\right\}$ 为递增数列，且存在常数 $M\leq6$，使得 $a_n<M$ 恒成立
+  \task 当 $a_1=7$ 时，$\left\{a_n\right\}$ 为递减数列，且存在常数 $M>6$，使得 $a_n>M$ 恒成立
+  \task 当 $a_1=9$ 时，$\left\{a_n\right\}$ 为递增数列，且存在常数 $M>0$，使得 $a_n<M$ 恒成立
+\end{choices}
+\end{exercise}
+\begin{hint}
+令 $b_n=a_n-6$，则 $b_{n+1}=b_n\cdot\dfrac{b_n^2}4$；比较 $\left\lvert b_1\right\rvert$ 与 $2$ 的大小，判断 $\left\lvert b_n\right\rvert$ 是变大还是变小；仿照例1、例2，将 $\left\lvert b_n\right\rvert$ 与一个等比数列比较，判断所给的常数能否作为界．
+\end{hint}
+\begin{solution}
+选 $\mathrm B$．令 $b_n=a_n-6$，则 $b_{n+1}=b_n\cdot\dfrac{b_n^2}4$．下面逐项判断，各项中的结论都对 $n$ 归纳得到．
+\begin{labelled}
+  \item[A：]$b_1=-3$．若 $b_n\leq-3$，则 $\dfrac{b_n^2}4\geq\dfrac94$，$b_{n+1}\leq\dfrac94b_n<b_n$．所以 $\left\{a_n\right\}$ 严格递减，且 $b_n\leq-3\left(\dfrac94\right)^{n-1}$．
+
+  由定理~\ref{thm:ev10:bernoulli}（$n=1$ 时两边相等），$\left(\dfrac94\right)^{n-1}\geq1+\dfrac54\left(n-1\right)\geq n$，故 $a_n\leq6-3n$．对任意常数 $M$，由定理~\ref{thm:ev11:archimedes}取 $n>\dfrac{6-M}3$，则 $a_n<M$．所以不存在满足要求的 $M$，$\mathrm A$ 错误．
+  \item[B：]$b_1=-1$．若 $-1\leq b_n<0$，则 $0<\dfrac{b_n^2}4\leq\dfrac14$，故 $b_n<b_{n+1}<0$．所以 $\left\{b_n\right\}$ 严格递增且各项为负，$\left\{a_n\right\}$ 严格递增，$a_n<6$，取 $M=6$ 即可．$\mathrm B$ 正确．
+  \item[C：]$b_1=1$．若 $0<b_n\leq1$，则 $0<\dfrac{b_n^2}4\leq\dfrac14$，$0<b_{n+1}\leq\dfrac{b_n}4$．所以 $\left\{a_n\right\}$ 严格递减，$a_n>6$，且 $0<b_n\leq\dfrac1{4^{n-1}}$．
+
+  由定理~\ref{thm:ev10:bernoulli}，$4^{n-1}\geq1+3\left(n-1\right)\geq n$，故 $a_n-6\leq\dfrac1n$．任取常数 $M>6$，由定理~\ref{thm:ev11:archimedes}取 $n>\dfrac1{M-6}$，则 $a_n<M$．所以不存在满足要求的 $M$，$\mathrm C$ 错误．
+  \item[D：]$b_1=3$，将 $\mathrm A$ 中的不等号反向，同理 $\left\{a_n\right\}$ 严格递增，$a_n\geq6+3n$，对任意常数 $M$ 都有 $a_n>M$ 的项，$\mathrm D$ 错误．
+\end{labelled}
+\end{solution}
+\begin{remark}
+$6$ 是 $f\left(x\right)=\dfrac14\left(x-6\right)^3+6$ 的不动点，$\left\lvert b_{n+1}\right\rvert<\left\lvert b_n\right\rvert$ 当且仅当 $0<\left\lvert b_n\right\rvert<2$．$\mathrm C$ 中数列严格递减，$6$ 是它的下界，比 $6$ 大的数都不是下界，即 $6$ 是各项组成的集合的下确界（定义~\ref{def:ev09:infimum}），而不是其中的项．
+\end{remark}
+
+% 题源ID：EVII-11-P03；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise11/content.tex；题号：第3题；范围：由原08节第1题改写：阿基米德性质移至示范之前的正文（K，书末证明），本题改为引导式三问：(a) 给出取整的构造（加上正整数M后在最小数原理下取最小者），(b) 给出分母N的取法，证明有理数的稠密性，(c) 恢复无理数的稠密性作为开放一问；教学功能：由阿基米德性质与最小数原理选出所需的有理数，再平移得到无理数（讲义板块四）．
+\needlines{11}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev11:archimedes}%
+设实数 $a<b$．
+
+\begin{parts}
+  \item
+  设 $x$ 为实数．由定理~\ref{thm:ev11:archimedes}取正整数 $M>\left\lvert x\right\rvert$，再由公理~\ref{ax:ev07:well-order}，在满足 $j>x+M$ 的正整数 $j$ 中取最小者 $j_0$，令 $k=j_0-M$．证明 $k$ 是整数，且 $k-1\leq x<k$．
+  \answerspace{9}
+
+  \needlines{9}
+  \item
+  由定理~\ref{thm:ev11:archimedes}取正整数 $N>\dfrac1{b-a}$，对 $x=Na$ 应用第（1）问，证明 $a<\dfrac kN<b$，从而 $a$、$b$ 之间存在有理数．
+  \answerspace{9}
+
+  \needlines{7}
+  \item
+  证明：$a$、$b$ 之间存在无理数．
+  \answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 先说明这样的 $j$ 存在；由 $j_0>x+M$ 比较 $k$ 与 $x$，再按 $j_0\geq2$ 与 $j_0=1$ 两种情形，利用 $j_0$ 的最小性估计 $j_0-1$．
+  \item 由 $N\left(b-a\right)>1$ 比较 $k$ 与 $Nb$．
+  \item 先在适当平移后的区间中取有理数，再加上一个已知的无理数，利用定理~\ref{thm:ev07:sqrt-irrational}．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由定理~\ref{thm:ev11:archimedes}，存在正整数大于 $x+M$，所以满足 $j>x+M$ 的正整数组成非空集合，由公理~\ref{ax:ev07:well-order}，最小者 $j_0$ 存在．$k=j_0-M$ 是整数，且由 $j_0>x+M$ 得 $k>x$．
+
+  若 $j_0\geq2$，则 $j_0-1$ 是正整数，由 $j_0$ 的最小性，$j_0-1\leq x+M$；若 $j_0=1$，则由 $M>\left\lvert x\right\rvert\geq-x$，$j_0-1=0<x+M$．两种情形下都有 $j_0-1\leq x+M$，即 $k-1\leq x$．
+  \item 由 $N>\dfrac1{b-a}$，$N\left(b-a\right)>1$．对 $x=Na$ 应用第（1）问，得整数 $k$ 使 $k-1\leq Na<k$，于是
+  $$
+    Na<k\leq Na+1<Na+N\left(b-a\right)=Nb .
+  $$
+  两边除以 $N$，得 $a<\dfrac kN<b$，而 $\dfrac kN$ 是有理数．
+  \item 由 $a-\sqrt2<b-\sqrt2$ 及第（2）问，存在有理数 $r$ 使 $a-\sqrt2<r<b-\sqrt2$，于是 $a<r+\sqrt2<b$．
+
+  若 $r+\sqrt2$ 是有理数 $s$，则 $\sqrt2=s-r$ 是有理数；但 $2$ 不是完全平方数，由定理~\ref{thm:ev07:sqrt-irrational}，$\sqrt2$ 是无理数，矛盾．所以 $r+\sqrt2$ 是 $a$、$b$ 之间的无理数．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（1）问中的 $k-1$ 即 $x$ 的整数部分，加上 $M$ 是为了在正整数中使用最小数原理．第（2）问中分母 $N$ 取得足够大，使相邻两个分数 $\dfrac{k-1}N$、$\dfrac kN$ 的距离小于 $b-a$，从而必有一个落入 $\left(a,b\right)$．第（3）问说明无理数同样处处稠密．
+\end{remark}
+
+% 题源ID：EVII-11-P04；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise11/content.tex；题号：第4题；范围：由原08节第2题改写；第五轮改为引导式三问：(a) 端点的单调性与任一左端点不超过任一右端点，(b) 给出右端点集合的下确界β与取ε=a_m−β的反证，得到公共点，(c) 由长度趋于0证明唯一；开区间列没有公共点的反例移入点评，难度由 \mi 调为 \st，第六轮区间套定义改写为数列{a_n}、{b_n}给出的一列闭区间，定理条目改用numproblemblock；教学功能：由完备性公理证明区间套定理（讲义板块四）．
+\needlines{20}
+\begin{definition}[区间套]\label{def:ev11:nested}%
+  设 $\left\{a_n\right\}$、$\left\{b_n\right\}$ 为数列，且对每个 $n\in\N^*$，$a_n<b_n$，$\left[a_{n+1},b_{n+1}\right]\subseteq\left[a_n,b_n\right]$，则称以 $\left[a_n,b_n\right]$ 为第 $n$ 个区间的这列闭区间（定义~\ref{def:foundation:intervals}）为区间套，记为 $\left[a_n,b_n\right]$（$n\in\N^*$）．属于其中每个区间的实数，称为这列区间的公共点．若对任意 $\varepsilon>0$，存在 $n\in\N^*$ 使 $b_n-a_n<\varepsilon$，则称区间套的长度趋于 $0$．
+\end{definition}
+\begin{theorem}[区间套定理]\label{thm:ev11:nested}%
+  对区间套（定义~\ref{def:ev11:nested}），下列结论成立：
+  \begin{points}
+    \item 区间套至少有一个公共点；
+    \item 若区间套的长度趋于 $0$，则它恰有一个公共点．
+  \end{points}
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev11:nested}%
+设 $\left[a_n,b_n\right]$（$n\in\N^*$）是区间套（定义~\ref{def:ev11:nested}）．
+
+\begin{parts}
+  \item
+  证明：对任意 $n\in\N^*$，$a_n\leq a_{n+1}\leq b_{n+1}\leq b_n$；并由此证明对任意 $m,n\in\N^*$，$a_m\leq b_n$（分 $m\leq n$ 与 $m>n$ 两种情形）．
+  \answerspace{8}
+
+  \needlines{11}
+  \item
+  记 $B=\left\{b_n\mid n\in\N^*\right\}$．说明 $B$ 有下确界 $\beta$；若某个 $a_m>\beta$，在下确界的定义中取 $\varepsilon=a_m-\beta$，利用第（1）问导出矛盾．由此证明 $\beta$ 是这列区间的公共点，即定理~\ref{thm:ev11:nested}中的（1）．
+  \answerspace{10}
+
+  \needlines{8}
+  \item
+  设区间套的长度趋于 $0$．若 $u<v$ 都是公共点，比较 $b_n-a_n$ 与 $v-u$，证明定理~\ref{thm:ev11:nested}中的（2）．
+  \answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 区间的包含关系给出两端点的大小关系；$m\leq n$ 时将 $a_m$ 与 $a_n$ 比较，$m>n$ 时将 $b_m$ 与 $b_n$ 比较，都可对下标归纳．
+  \item 下确界的存在利用公理~\ref{ax:ev11:completeness}；由第（1）问，每个 $a_m$ 都是 $B$ 的下界．
+  \item 两个公共点都夹在 $a_n$ 与 $b_n$ 之间；在长度趋于 $0$ 的定义中取 $\varepsilon=v-u$．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 由 $\left[a_{n+1},b_{n+1}\right]\subseteq\left[a_n,b_n\right]$，$a_{n+1}$、$b_{n+1}$ 都属于 $\left[a_n,b_n\right]$，又 $a_{n+1}<b_{n+1}$，故 $a_n\leq a_{n+1}\leq b_{n+1}\leq b_n$．
+
+  由定理~\ref{thm:ev10:induction}，$m\leq n$ 时 $a_m\leq a_n$，且 $b_n\leq b_m$．于是对任意 $m,n$：若 $m\leq n$，则 $a_m\leq a_n\leq b_n$；若 $m>n$，则 $a_m\leq b_m\leq b_n$．
+  \item $B$ 非空，由第（1）问，$a_1$ 是 $B$ 的下界．由公理~\ref{ax:ev11:completeness}，$B$ 有下确界 $\beta$，每个 $b_n\geq\beta$．
+
+  任取 $m$，由第（1）问，$a_m$ 也是 $B$ 的下界．若 $a_m>\beta$，取 $\varepsilon=a_m-\beta$，由下确界的定义，存在 $b_n<\beta+\varepsilon=a_m$，与 $a_m\leq b_n$ 矛盾，故 $a_m\leq\beta$．
+
+  所以对每个 $n$，$a_n\leq\beta\leq b_n$，$\beta$ 是公共点，定理~\ref{thm:ev11:nested}中的（1）成立．
+  \item 由（1），公共点存在．若有两个公共点 $u<v$，则对每个 $n$，$a_n\leq u<v\leq b_n$，故 $b_n-a_n\geq v-u$．
+
+  取 $\varepsilon=v-u$，由长度趋于 $0$，存在 $n$ 使 $b_n-a_n<v-u$，矛盾．所以公共点存在且唯一（定义~\ref{def:foundation:unique}），（2）成立．
+\end{parts}
+\end{proof}
+\begin{remark}
+公理~\ref{ax:ev11:completeness}只保证下确界存在，第（2）问由它得到公共点．定义中闭区间的要求不能删去：开区间 $\left(0,\dfrac1n\right)$（$n\in\N^*$）中每个区间都包含后一个区间，但 $x\leq0$ 不属于 $\left(0,1\right)$；对任意 $x>0$，由定理~\ref{thm:ev11:archimedes}取正整数 $N>\dfrac1x$，则 $x\notin\left(0,\dfrac1N\right)$，所以这列区间没有公共点；此时右端点的下确界 $0$ 不属于任何一个区间，第（2）问的论证失效．
+\end{remark}
+
+% 题源ID：EVII-11-P05；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise11/content.tex；题号：第5题；范围：给定区间宽度的目标误差，选取能控制所有后续区间的项数。由原08节第4题改写；第五轮改为引导式三问：(a) 归纳证明区间的包含、长度与端点平方的不变量，(b) 由2^(n−1)≥n得到长度趋于0，并给出公共点的误差估计式，(c) 证明平方根的存在与唯一；难度由 \di 调为 \mi；教学功能：用同一个项数界控制二分区间的整个尾段。用二分区间套证明正数的平方根存在且唯一．
+\needlines{19}
+\begin{theorem}[平方根的存在与唯一]\label{thm:ev11:sqrt}%
+  对任意 $A>0$，存在唯一的正数 $x$，使 $x^2=A$．
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev11:sqrt}%
+设 $A>0$．令 $a_1=0$，$b_1=A+1$；对每个 $n\in\N^*$，记 $m_n=\dfrac{a_n+b_n}2$．若 $m_n^2\leq A$，令 $a_{n+1}=m_n$，$b_{n+1}=b_n$；否则令 $a_{n+1}=a_n$，$b_{n+1}=m_n$．
+
+\begin{parts}
+  \item
+  用数学归纳法证明：对每个 $n\in\N^*$，$\left[a_{n+1},b_{n+1}\right]\subseteq\left[a_n,b_n\right]$，$b_n-a_n=\dfrac{A+1}{2^{n-1}}$，且 $a_n^2\leq A<b_n^2$（归纳步骤按 $m_n^2\leq A$ 与 $m_n^2>A$ 两种情形）．
+  \answerspace{14}
+
+  \needlines{17}
+  \item
+  任给 $\varepsilon>0$，利用 $2^{n-1}\geq n$（定理~\ref{thm:ev10:bernoulli}）给出一个正整数 $N$，使所有 $n\geq N$ 的区间长度都小于 $\varepsilon$．设 $c$ 为这列区间的公共点，证明对每个 $n\in\N^*$，
+  $$
+    \left\lvert c^2-A\right\rvert\leq b_n^2-a_n^2\leq2\left(A+1\right)\left(b_n-a_n\right) .
+  $$
+  \answerspace{16}
+
+  \needlines{8}
+  \item
+  证明定理~\ref{thm:ev11:sqrt}．
+  \answerspace{8}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item $m_n$ 属于 $\left[a_n,b_n\right]$，两种情形下新区间都是原区间的一半；再分别比较 $a_{n+1}^2$、$b_{n+1}^2$ 与 $A$．
+  \item 由第（1）问估计区间长度，再由指定的误差反求项数．估计平方的误差时，先将 $c^2$ 与 $A$ 置于同一个区间内．
+  \item 存在性：若 $c^2\neq A$，取 $n$ 使第（2）问的右边小于 $\left\lvert c^2-A\right\rvert$；唯一性利用定理~\ref{thm:ev01:square-order}．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 对 $n$ 归纳证明：$b_n-a_n=\dfrac{A+1}{2^{n-1}}$，$a_n^2\leq A<b_n^2$．$n=1$ 时，$a_1^2=0\leq A$，$b_1^2=A^2+2A+1>A$，$b_1-a_1=A+1$．
+
+  设对 $n=k$ 结论成立．$m_k\in\left[a_k,b_k\right]$，两种情形下 $\left[a_{k+1},b_{k+1}\right]$ 都是 $\left[a_k,b_k\right]$ 的一半，故 $\left[a_{k+1},b_{k+1}\right]\subseteq\left[a_k,b_k\right]$，长度为 $\dfrac{b_k-a_k}2=\dfrac{A+1}{2^k}$；对平方的大小关系分两种情形：
+  \begin{branches}
+    \item[$m_k^2\leq A$ 时：]$a_{k+1}^2=m_k^2\leq A<b_k^2=b_{k+1}^2$；
+    \item[$m_k^2>A$ 时：]$a_{k+1}^2=a_k^2\leq A<m_k^2=b_{k+1}^2$．
+  \end{branches}
+  由定理~\ref{thm:ev10:induction}，结论对一切 $n\in\N^*$ 成立．
+  \item 由第（1）问，区间逐个包含．给定 $\varepsilon>0$，由定理~\ref{thm:ev11:archimedes}取正整数 $N>\dfrac{A+1}{\varepsilon}$．对所有 $n\geq N$，有 $b_n-a_n=\dfrac{A+1}{2^{n-1}}\leq\dfrac{A+1}{n}\leq\dfrac{A+1}{N}<\varepsilon$．因此这是长度趋于 $0$ 的区间套，由定理~\ref{thm:ev11:nested}可取其唯一公共点 $c$．
+
+  由第~\ref{task:ev11:nested}~题（1），$a_1\leq a_n$，$b_n\leq b_1$，故 $0\leq a_n\leq c\leq b_n\leq A+1$．由定理~\ref{thm:ev01:square-order}，$a_n^2\leq c^2\leq b_n^2$；又 $a_n^2\leq A<b_n^2$，$c^2$ 与 $A$ 都属于 $\left[a_n^2,b_n^2\right]$，故
+  $$
+    \left\lvert c^2-A\right\rvert\leq b_n^2-a_n^2=\left(b_n-a_n\right)\left(b_n+a_n\right)\leq2\left(A+1\right)\left(b_n-a_n\right) .
+  $$
+  \item 由定理~\ref{thm:ev11:nested}，第（2）问中的区间套有公共点 $c$，且 $c\geq a_1=0$．若 $c^2\neq A$，记 $d=\left\lvert c^2-A\right\rvert>0$，由长度趋于 $0$，取 $n$ 使 $b_n-a_n<\dfrac d{2\left(A+1\right)}$，由第（2）问得 $d<d$，矛盾．所以 $c^2=A$，又由 $A>0$ 与 $c\geq0$ 得 $c>0$．
+
+  唯一性：设正数 $x,y$ 满足 $x^2=y^2=A$．由定理~\ref{thm:ev01:square-order}，$x\leq y$ 且 $y\leq x$，故 $x=y$．
+\end{parts}
+\end{proof}
+\begin{remark}
+本题由二分区间套得到 $\sqrt A$，也可以取集合 $\left\{x>0\mid x^2>A\right\}$ 的下确界，两种方法都依赖公理~\ref{ax:ev11:completeness}；第0章的算术平方根（定义~\ref{def:foundation:nth-root}）由此得到存在性．二分区间套同时给出 $\sqrt A$ 的近似值，第（2）问的估计说明第 $n$ 步的误差不超过 $2\left(A+1\right)\left(b_n-a_n\right)$．
+\end{remark}
+
+\answertable

@@ -1,0 +1,81 @@
+% Cover emblems, in millimetres on the cover (origin lower left).
+% MMS1 emblem.  An equilateral triangle with its three medians and incircle
+% has seven points and seven lines, every line through three of the points:
+% the Fano configuration, seven for VII.  The compression y -> 3y/5 turns the
+% circle into an ellipse with b/a = 3/5, the circle remaining as its auxiliary
+% circle; it keeps every midpoint, every median and the common centre.
+% MMS2 emblem.  The folium of Descartes x^3+y^3=3axy, drawn from its
+% parametrization x=3at/(1+t^3), y=3at^2/(1+t^3), with its asymptote
+% x+y+a=0 and the axis of symmetry y=x; the loop meets the axis at
+% (3a/2,3a/2).  A curve given by an equation and read as a figure: the
+% method of the Discours.  Here a = 18 (mm).
+\renewcommand{\coveremblem}{%
+  \ifclass{MMS2}{%
+  \begin{scope}[shift={(146,112)}]
+    \clip (-44,-44) rectangle (50,58);
+    \draw[mmsMain,opacity=.22,line width=.46pt]
+      (-44,0)--(50,0) (0,-44)--(0,58);
+    % The axis of symmetry and the asymptote.
+    \draw[mmsMain,opacity=.3,line width=.5pt] (-40,-40)--(50,50);
+    \draw[mmsMain,opacity=.42,line width=.46pt,dash pattern=on 1.1mm off .9mm]
+      (-44,26)--(26,-44);
+    % The curve is symmetric in y = x (t -> 1/t swaps x and y), so the loop
+    % (0 <= t <= 1) and the branch (-0.8 <= t <= 0) are drawn with their
+    % mirror images.
+    \foreach \sw in {0,1}{
+      \begin{scope}[cm={1-\sw,\sw,\sw,1-\sw,(0,0)}]
+        \draw[mmsMain,line width=1.05pt,variable=\t,samples=80,domain=0:1,smooth]
+          plot ({54*\t/(1+\t^3)},{54*\t*\t/(1+\t^3)});
+        \draw[mmsMain,line width=1.05pt,variable=\t,samples=80,domain=-.8:0,smooth]
+          plot ({54*\t/(1+\t*\t*\t)},{54*\t*\t/(1+\t*\t*\t)});
+      \end{scope}
+    }
+    % Coordinates of the vertex of the loop, read off on the axes.
+    \draw[mmsMain,opacity=.42,line width=.46pt,dash pattern=on 1.1mm off .9mm]
+      (27,0)--(27,27)--(0,27);
+    \foreach \p in {(27,0),(0,27)}{
+      \draw[mmsMain,line width=.62pt,fill=mmsPaper] \p circle[radius=1.75];
+    }
+    \draw[mmsAccent,opacity=.5,line width=.55pt] (27,27) circle[radius=6.4];
+    \fill[mmsAccent] (27,27) circle[radius=1.6];
+  \end{scope}%
+  }{%
+  \begin{scope}[shift={(152,124)}]
+    \begin{scope}
+      \coordinate (A0) at (105:48);
+      \coordinate (B0) at (225:48);
+      \coordinate (C0) at (345:48);
+    \end{scope}
+    \begin{scope}[yscale=.6]
+      \coordinate (A) at (105:48);
+      \coordinate (B) at (225:48);
+      \coordinate (C) at (345:48);
+    \end{scope}
+    \coordinate (MA0) at ($(B0)!.5!(C0)$);
+    \coordinate (MB0) at ($(C0)!.5!(A0)$);
+    \coordinate (MC0) at ($(A0)!.5!(B0)$);
+    \coordinate (MA) at ($(B)!.5!(C)$);
+    \coordinate (MB) at ($(C)!.5!(A)$);
+    \coordinate (MC) at ($(A)!.5!(B)$);
+    \draw[mmsMain,opacity=.22,line width=.46pt]
+      (-50,0)--(50,0) (0,-52)--(0,52);
+    \draw[mmsMain,opacity=.3,line width=.5pt] (A0)--(B0)--(C0)--cycle;
+    \draw[mmsMain,opacity=.36,line width=.55pt] (0,0) circle[radius=24];
+    \foreach \p in {A,B,C,MA,MB,MC}{
+      \draw[mmsMain,opacity=.42,line width=.46pt,dash pattern=on 1.1mm off .9mm]
+        (\p0)--(\p);
+      \fill[mmsMain,opacity=.42] (\p0) circle[radius=.7];
+    }
+    \begin{scope}[yscale=.6]
+      \draw[mmsMain,line width=1.05pt] (0,0) circle[radius=24];
+    \end{scope}
+    \draw[mmsMain,line width=1.05pt] (A)--(B)--(C)--cycle;
+    \draw[mmsMain,opacity=.78,line width=.7pt]
+      (A)--(MA) (B)--(MB) (C)--(MC);
+    \foreach \p in {A,B,C,MA,MB,MC}{
+      \draw[mmsMain,line width=.62pt,fill=mmsPaper] (\p) circle[radius=1.75];
+    }
+    \draw[mmsAccent,opacity=.5,line width=.55pt] (0,0) circle[radius=6.4];
+    \fill[mmsAccent] (0,0) circle[radius=1.6];
+  \end{scope}%
+  }}

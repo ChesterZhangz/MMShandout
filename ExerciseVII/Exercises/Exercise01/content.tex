@@ -1,0 +1,231 @@
+% !FRR editorial-standard: 2026-07
+% MMS1 课后作业 01：计数原理与二项式定理（对应 2027Winter 第一课）．题源见本目录 SOURCES.md，答案由 checks/verify.py 验算．
+% 2026-11-12第六轮修订：映射、一一对应、有序数组与元素个数改引第0章定义；阶乘、排列、排列数、组合、组合数在第一次使用前正式定义；“双射”改为“一一对应”．审查记录见 planning/audit/Exercise01.md．
+\unit{01}
+\label{ex:01}
+
+对应寒假讲义第一课．计数的难点在于将条件化为可以逐类、逐步计数的结构，并保证不重不漏．示范一一对应与双重计数（例1），以及由条件确定结构后分类计数、证明最值（例2）．
+
+\begin{axiom}[计数原理]\label{ax:ev01:counting}%
+  以下各集合均为有限集，$\left\lvert A\right\rvert$ 表示有限集 $A$ 的元素个数（定义~\ref{def:foundation:cardinality}）．
+  \begin{points}
+    \item 若 $A_1,A_2,\ldots,A_m$ 两两不相交（定义~\ref{def:foundation:set-operations}），则 $\left\lvert A_1\cup A_2\cup\cdots\cup A_m\right\rvert=\left\lvert A_1\right\rvert+\left\lvert A_2\right\rvert+\cdots+\left\lvert A_m\right\rvert$（分类加法计数原理）；
+    \item 设集合 $T$ 由 $m$ 元有序数组（定义~\ref{def:foundation:tuples}）组成，按事先取定的次序分 $m$ 步依次确定其元素的各个分量．若第 $1$ 步恰有 $n_1$ 种取法，且对 $j=2,\ldots,m$，无论前 $j-1$ 步怎样取，第 $j$ 步都恰有 $n_j$ 种取法，则 $\left\lvert T\right\rvert=n_1n_2\cdots n_m$（分步乘法计数原理）；
+    \item 若存在从 $A$ 到 $B$ 的一一对应（定义~\ref{def:foundation:maps}），则 $\left\lvert A\right\rvert=\left\lvert B\right\rvert$．
+  \end{points}
+\end{axiom}
+
+\begin{definition}[组合与组合数]\label{def:ev01:combination}%
+  设 $S$ 为 $n$ 元集（$n\in\N$），$k\in\N$．$S$ 的 $k$ 元子集称为从 $S$ 中取出 $k$ 个元素的一个组合，这样的组合的个数记为 $\mathrm C_n^k$，称为组合数．两个 $n$ 元集的元素可以逐个对应，从而它们的 $k$ 元子集也一一对应，由公理~\ref{ax:ev01:counting}（3），$\mathrm C_n^k$ 只与 $n,k$ 有关．$k>n$ 时 $S$ 没有 $k$ 元子集，$\mathrm C_n^k=0$．
+\end{definition}
+
+% 题源ID：EVII-01-E01；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise01/content.tex；题号：例1；范围：2026-11-11第三轮修订：（1）保留原例1中子集与0-1串的一一对应及恰含k个1的串的个数（第4题、\ref{ex:02}节定义“独立重复试验”与\ref{ex:03}节第4题引用）；（2）新增满足A⊆B⊆S的有序对按元素状态化为三值串的一一对应，并按|B|分类双重计数证明恒等式∑C_n^k·2^k=3^n；2026-11-12第五轮修订：三值串的个数3^n由乘法原理得到，不用数学归纳法；2026-11-12第六轮修订：S改为任意n元集，补“S共有2^n个子集”（例2与本例后半引用），0-1串改用第0章的有序数组与A^n记号，B\A改为补集记号；教学功能：示范逐元素记录状态建立一一对应、同一集合按两种方式计数，支撑第4、5、6题．
+\begin{example}[][0pt][{\begin{minipage}[t]{4.4cm}\EVFigIExStrings\end{minipage}}]
+%
+设 $n\in\N^*$，$S=\left\{s_1,s_2,\ldots,s_n\right\}$ 为 $n$ 元集．各分量为 $0$ 或 $1$ 的 $n$ 元有序数组称为 $n$ 位 $0$-$1$ 串，其全体即 $\left\{0,1\right\}^n$（定义~\ref{def:foundation:tuples}）．证明：$S$ 共有 $2^n$ 个子集，$\left\{0,1\right\}^n$ 中恰含 $k$ 个 $1$ 的串有 $\mathrm C_n^k$ 个（$0\leq k\leq n$）；满足 $A\subseteq B\subseteq S$ 的有序对 $\left(A,B\right)$ 有 $3^n$ 个，从而 $\displaystyle\sum_{k=0}^n\mathrm C_n^k2^k=3^n$．
+\end{example}
+\begin{analysis}
+逐个元素记录状态即得一一对应：子集中 $s_i$ 入选记 $1$，否则记 $0$；有序对中 $s_i\in A$ 记 $2$，$s_i\in\complement_BA$ 记 $1$，$s_i\notin B$ 记 $0$．
+
+恒等式左边按 $\left\lvert B\right\rvert$ 分类，右边逐元素计数，两边计数的是同一个集合，这种方法称为双重计数．令 $A$、$B$ 各取 $2^n$ 种得 $4^n$，是忽略了条件 $A\subseteq B$ 的常见错误．
+\end{analysis}
+\begin{proof}
+对 $S$ 的子集 $X$，令 $f\left(X\right)=\left(\varepsilon_1,\ldots,\varepsilon_n\right)$，其中 $s_i\in X$ 时 $\varepsilon_i=1$，否则 $\varepsilon_i=0$．不同子集的像不同，且每个串 $\left(\varepsilon_1,\ldots,\varepsilon_n\right)$ 是子集 $\left\{s_i\mid\varepsilon_i=1\right\}$ 的像，所以 $f$ 是 $S$ 的子集全体到 $\left\{0,1\right\}^n$ 的一一对应，且 $\left\lvert X\right\rvert$ 等于 $f\left(X\right)$ 中 $1$ 的个数．
+
+串的每一位有 $2$ 种取法，由公理~\ref{ax:ev01:counting}（2）（3），$S$ 有 $2^n$ 个子集．$f$ 将 $S$ 的 $k$ 元子集一一对应到恰含 $k$ 个 $1$ 的串，由公理~\ref{ax:ev01:counting}（3），这样的串有 $\mathrm C_n^k$ 个．
+
+同样，将满足 $A\subseteq B\subseteq S$ 的有序对 $\left(A,B\right)$ 按分析中的方式记录为 $\left\{0,1,2\right\}^n$ 中的串．每个这样的串恰由一个有序对得到：$A$ 由第 $i$ 位为 $2$ 的 $s_i$ 组成，$B$ 由第 $i$ 位为 $1$ 或 $2$ 的 $s_i$ 组成．所以这是一一对应，由公理~\ref{ax:ev01:counting}（2）（3），这样的有序对有 $3^n$ 个．
+
+另一方面，按 $\left\lvert B\right\rvert=k$ 分类，先取 $B$，有 $\mathrm C_n^k$ 种；再取 $B$ 的子集 $A$，由上面所证（$k=0$ 时只有 $A=\varnothing$），有 $2^k$ 种．由公理~\ref{ax:ev01:counting}（1）（2），这样的有序对共有 $\displaystyle\sum_{k=0}^n\mathrm C_n^k2^k$ 个，即得恒等式．
+\end{proof}
+
+% 题源ID：EVII-01-E02；类别：原创；数学来源：自编；精确路径：Exercises/Exercise01/content.tex；题号：例2；范围：2026-11-11第三轮修订新编，替换原例2（帕斯卡公式）；从{1,…,10}中取任意两数之和不是3的倍数的子集：按除以3的余数分类，把两两条件化为各类取法的限制（必要与充分），乘法原理计数并订正空集的重复计数，最大值须证上界并构造、再求取到最大值的集合个数；2026-11-12第六轮修订：写出A↦(A∩R_0,A∩(R_1∪R_2))的一一对应，2^4+2^3−1改为三个互不相交的类1+15+7（原写法用到未给出的两集合容斥公式）；教学功能：示范由条件确定结构、再分类计数与求最值，支撑第1、2、3题．
+\begin{example}[][0pt][{\begin{minipage}[t]{5.0cm}\EVFigIExResidues\end{minipage}}]
+%
+从 $S=\left\{1,2,\ldots,10\right\}$ 中取出若干个数组成集合 $A$（可以是空集），使 $A$ 中任意两个不同元素之和都不是 $3$ 的倍数．求这样的 $A$ 的个数，以及 $A$ 的元素个数的最大值和取到最大值的 $A$ 的个数．
+\end{example}
+\begin{analysis}
+条件涉及每两个元素，逐一列举难以不重不漏．两数之和是否为 $3$ 的倍数只取决于两数除以 $3$ 的余数，因此按余数将 $S$ 分为三类，将两两之间的条件化为对每一类取法的限制，再用乘法原理．
+
+常见的错误有两种：将由余 $1$ 的数组成的子集个数与由余 $2$ 的数组成的子集个数相加，空集被计算两次；求最大值时只举出一个集合，没有证明元素个数不能更多．
+\end{analysis}
+\begin{solution}
+记 $R_0=\left\{3,6,9\right\}$，$R_1=\left\{1,4,7,10\right\}$，$R_2=\left\{2,5,8\right\}$．$R_0$ 中两个不同的数之和、$R_1$ 中一数与 $R_2$ 中一数之和都是 $3$ 的倍数；其余情形中两数之和除以 $3$ 余 $1$（$R_0$ 与 $R_1$，$R_2$ 与 $R_2$）或余 $2$（$R_0$ 与 $R_2$，$R_1$ 与 $R_1$）．所以 $A$ 满足条件，当且仅当 $A\cap R_0$ 至多含一个元素，且 $A\cap R_1$ 与 $A\cap R_2$ 中至少有一个是空集．
+
+于是 $A\mapsto\left(A\cap R_0,A\cap\left(R_1\cup R_2\right)\right)$ 是满足条件的 $A$ 的全体到有序对 $\left(U,V\right)$ 的全体的一一对应，逆映射为 $\left(U,V\right)\mapsto U\cup V$，其中 $U$ 是 $R_0$ 的至多含一个元素的子集，$V$ 是 $R_1$ 或 $R_2$ 的子集．
+
+$U$ 有 $4$ 种取法．$V$ 为空集，或为 $R_1$ 的非空子集，或为 $R_2$ 的非空子集，这三类两两不相交；由例1与公理~\ref{ax:ev01:counting}（1），后两类分别有 $2^4-1=15$、$2^3-1=7$ 个，$V$ 共有 $1+15+7=23$ 种取法．由公理~\ref{ax:ev01:counting}（2）（3），这样的 $A$ 有 $4\times23=92$ 个．
+
+由 $U,V$ 的取法，$\left\lvert A\right\rvert=\left\lvert U\right\rvert+\left\lvert V\right\rvert\leq1+4=5$，且 $R_1\cup\left\{3\right\}$ 满足条件，所以元素个数的最大值为 $5$．$\left\lvert A\right\rvert=5$ 时，$\left\lvert U\right\rvert=1$，$\left\lvert V\right\rvert=4$，$V$ 只能是 $R_1$；反之这样的集合都满足条件．所以取到最大值的 $A$ 有 $3$ 个．
+\end{solution}
+% 题源ID：EVII-01-P01；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2024上海高考数学.pdf（第1页）；题号：T10；范围：保留原题，统一符号与排版；教学功能：先由两个奇数之积为奇数确定集合的结构，再按个位数字分类计数，最大值须同时说明不能更多与可以取到（讲义板块一、二）．
+\difficulty{2}
+\begin{exercise}[2024上海高考·T10]
+\label{task:ev01:even-products}%
+某集合中的元素为不重复的数字组成的三位正整数，若该集合中任意两个数的积均为偶数，则该集合中元素数量的最大值为\blank[3em]{$329$}．
+\end{exercise}
+\begin{hint}
+仿照例2，先由条件确定集合的结构：两个奇数之积的奇偶性如何？集合中至多含几个奇数？所求最大值须说明不能更多且可以取到；再按个位数字是 $0$ 还是 $2,4,6,8$ 之一，计数各位数字互不相同的三位偶数．
+\end{hint}
+\begin{solution}
+两个奇数之积为奇数，故满足条件的集合中至多含一个奇数，其元素个数不超过各位数字互不相同的三位偶数的个数加 $1$．偶数与任何整数之积为偶数，故全部这样的三位偶数再添入一个各位数字互不相同的奇数（如 $135$），所得集合满足条件．所以所求最大值等于这样的三位偶数的个数加 $1$．
+
+按个位、百位、十位的次序取数字，由公理~\ref{ax:ev01:counting}（2）：
+\begin{branches}
+  \item[个位为 $0$ 时：]百位有 $9$ 种取法，十位有 $8$ 种取法，共 $72$ 个．
+  \item[个位为 $2,4,6,8$ 之一时：]百位不能为 $0$ 与个位数字，百位与十位各有 $8$ 种取法，共 $4\times8\times8=256$ 个．
+\end{branches}
+
+由公理~\ref{ax:ev01:counting}（1），三位偶数共 $72+256=328$ 个，所以集合中元素数量的最大值为 $328+1=329$．
+\end{solution}
+
+% 题源ID：EVII-01-P02；类别：原题；精确路径：课程LaTeX/上海高考数学合集/原卷/2023年秋季高考数学试题(1).pdf（第1页）；题号：T10；范围：保留原题，统一符号与排版；2026-11-12第六轮修订：教师解答注明二项式定理为教材结论（本节第4题给出证明）；教学功能：由二项式定理写出系数的一般表达式，按指标的奇偶分类判断符号，比较两项的大小（讲义板块四、五）．
+\difficulty{2}
+\begin{exercise}[2023上海高考·T10]
+\label{task:ev01:sign}%
+已知 $\left(1+2023x\right)^{100}+\left(2023-x\right)^{100}=a_0+a_1x+a_2x^2+\cdots+a_{100}x^{100}$（$a_0,a_1,a_2,\ldots,a_{100}\in\R$），若 $k\in\left\{0,1,2,\ldots,100\right\}$，且 $a_k<0$，则 $k$ 的最大值为\blank[3em]{$49$}．
+\end{exercise}
+\begin{hint}
+由二项式定理分别写出两个展开式中 $x^k$ 的系数；$a_k$ 中哪一项可能为负？按 $k$ 的奇偶分类，比较 $2023^k$ 与 $2023^{100-k}$．
+\end{hint}
+\begin{solution}
+由教材中的二项式定理（第~\ref{task:ev01:binomial}~题给出证明），$\left(1+2023x\right)^{100}$ 中 $x^k$ 的系数为 $\mathrm C_{100}^k2023^k$，$\left(2023-x\right)^{100}$ 中 $x^k$ 的系数为 $\mathrm C_{100}^k2023^{100-k}\left(-1\right)^k$，故
+$$
+  a_k=\mathrm C_{100}^k\left(2023^k+\left(-1\right)^k2023^{100-k}\right) .
+$$
+\begin{branches}
+  \item[$k$ 为偶数时：]$a_k>0$．
+  \item[$k$ 为奇数时：]$a_k=\mathrm C_{100}^k\left(2023^k-2023^{100-k}\right)$，$a_k<0$ 当且仅当 $k<100-k$，即 $k<50$．
+\end{branches}
+
+所以使 $a_k<0$ 的 $k$ 为小于 $50$ 的正奇数，$k$ 的最大值为 $49$．
+\end{solution}
+
+% 题源ID：EVII-01-P04；类别：原创；数学来源：经典结论；精确路径：Exercises/Exercise01/content.tex；题号：第4题；范围：由原第29节第1题精简（2026-11-10第二轮修订删去最大二项式系数一问）；2026-11-12第五轮修订改为引导式三问，不用数学归纳法：(a)由乘法原理数出从n元集中取k个元素的排列数，并由给出的对应得到定理(2)，(b)把排列对应到其元素组成的子集，按子集分类对排列计数两次得到组合数公式，(c)题干给出分配律展开为2^n个乘积之和，由例1证明二项式定理；奇偶子集一样多移入点评；2026-11-12第六轮修订：题前新增定义“阶乘、排列与排列数”（排列为由不同元素组成的有序数组，P_n^0=1），定理中的阶乘移入该定义，定理(2)改为“S到自身的一一对应共有n!个”，(b)注明k=0直接验证；教学功能：在引导下由两个计数原理推导课本中的排列数、组合数公式与二项式定理，示范同一集合按两种方式计数（讲义板块四、五）．
+\needlines{30}
+\begin{definition}[阶乘、排列与排列数]\label{def:ev01:permutation}%
+  对 $n\in\N^*$，称 $n!=1\times2\times\cdots\times n$ 为 $n$ 的阶乘，并规定 $0!=1$．
+
+  设 $S$ 为 $n$ 元集（$n\in\N^*$），整数 $1\leq k\leq n$．各分量都属于 $S$ 且两两不同的 $k$ 元有序数组 $\left(t_1,t_2,\ldots,t_k\right)$ 称为从 $S$ 中取出 $k$ 个元素的一个排列，$k=n$ 时也称为 $S$ 的一个全排列．这样的排列的个数只与 $n,k$ 有关（依据与定义~\ref{def:ev01:combination}中的组合数相同），记为 $\mathrm P_n^k$，称为排列数；规定 $\mathrm P_n^0=1$．
+\end{definition}
+\begin{theorem}[组合数公式]\label{thm:ev01:formula}%
+  设 $n\in\N^*$，$S$ 为 $n$ 元集．
+  \begin{points}
+    \item 对整数 $0\leq k\leq n$，$\mathrm C_n^k=\dfrac{n!}{k!\left(n-k\right)!}$，从而 $\mathrm C_n^k=\mathrm C_n^{n-k}$；
+    \item $S$ 到自身的一一对应共有 $n!$ 个．
+  \end{points}
+\end{theorem}
+\begin{theorem}[二项式定理]\label{thm:ev01:binomial}%
+  设 $n\in\N^*$，$a,b\in\R$，则 $\left(a+b\right)^n=\displaystyle\sum_{k=0}^n\mathrm C_n^ka^{n-k}b^k$（其中 $a^0=b^0=1$）．
+\end{theorem}
+\difficulty{2}
+\begin{exercise}
+\label{task:ev01:binomial}%
+设 $n\in\N^*$，$S=\left\{s_1,s_2,\ldots,s_n\right\}$ 为 $n$ 元集．
+
+\begin{parts}
+  \item
+  设整数 $1\leq k\leq n$．由公理~\ref{ax:ev01:counting}（2），证明 $\mathrm P_n^k=\dfrac{n!}{\left(n-k\right)!}$；再证明映射 $f\mapsto\left(f\left(s_1\right),f\left(s_2\right),\ldots,f\left(s_n\right)\right)$ 是 $S$ 到自身的一一对应全体到 $S$ 的全排列全体的一一对应，从而定理~\ref{thm:ev01:formula}（2）成立．
+  \answerspace{18}
+
+  \needlines{15}
+  \item
+  设整数 $1\leq k\leq n$，将每个排列 $\left(t_1,\ldots,t_k\right)$ 对应到 $k$ 元子集 $\left\{t_1,\ldots,t_k\right\}$．由（1）证明 $S$ 的每个 $k$ 元子集恰对应 $k!$ 个排列；再将全部排列按所对应的子集分类计数，证明定理~\ref{thm:ev01:formula}（1）（$k=0$ 时单独验证）．
+  \answerspace{17}
+
+  \needlines{14}
+  \item
+  由乘法对加法的分配律，$\left(a+b\right)^n$ 展开后等于从 $n$ 个因式 $a+b$ 中各取一项相乘所得的 $2^n$ 个乘积之和；第 $i$ 个因式取 $a$ 或 $b$ 时，分别记 $\varepsilon_i=0$ 或 $\varepsilon_i=1$．利用例1证明定理~\ref{thm:ev01:binomial}．
+  \answerspace{15}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 逐个确定 $t_1,t_2,\ldots,t_k$：$t_1,\ldots,t_{j-1}$ 取定后，$t_j$ 有几种取法？一一对应 $f$ 的值 $f\left(s_1\right),\ldots,f\left(s_n\right)$ 是否两两不同？反之，由一个全排列 $\left(t_1,\ldots,t_n\right)$ 怎样确定 $f$？
+  \item 对应到 $k$ 元子集 $X$ 的排列，恰是 $X$ 的全排列，对 $k$ 元集 $X$ 应用（1）；全部排列按所对应的子集分为 $\mathrm C_n^k$ 类，利用公理~\ref{ax:ev01:counting}（1）．
+  \item 每个乘积对应 $\left\{0,1\right\}^n$ 中的一个串 $\left(\varepsilon_1,\ldots,\varepsilon_n\right)$；串中恰含 $k$ 个 $1$ 时乘积等于什么？这样的串的个数由例1给出，再按 $k$ 分组求和．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 逐个确定 $t_1,t_2,\ldots,t_k$：$t_1$ 有 $n$ 种取法；对 $j=2,\ldots,k$，无论两两不同的 $t_1,\ldots,t_{j-1}$ 怎样取，$t_j$ 都可取 $S$ 中其余 $n-j+1$ 个元素中的任一个．由公理~\ref{ax:ev01:counting}（2），$\mathrm P_n^k=n\left(n-1\right)\cdots\left(n-k+1\right)=\dfrac{n!}{\left(n-k\right)!}$．
+
+  若 $f$ 是 $S$ 到自身的一一对应，则 $f\left(s_1\right),\ldots,f\left(s_n\right)$ 两两不同，$\left(f\left(s_1\right),\ldots,f\left(s_n\right)\right)$ 是 $S$ 的一个全排列；不同的 $f$ 至少在某个 $s_i$ 处的像不同，对应的全排列也不同．
+
+  反之，对 $S$ 的全排列 $\left(t_1,\ldots,t_n\right)$，$t_1,\ldots,t_n$ 是 $S$ 的 $n$ 个不同元素，即 $S$ 的全部元素；令 $f\left(s_i\right)=t_i$，则不同元素的像不同，且 $S$ 的每个元素都有原像，$f$ 是一一对应，它对应到这个全排列．所以所给映射是一一对应．由公理~\ref{ax:ev01:counting}（3），$S$ 到自身的一一对应有 $\mathrm P_n^n=n!$ 个，即定理~\ref{thm:ev01:formula}（2）成立．
+  \item 设 $X$ 是 $S$ 的 $k$ 元子集．对应到 $X$ 的排列，恰是由 $X$ 的 $k$ 个元素组成的排列，即 $X$ 的全排列；对 $k$ 元集 $X$ 应用（1），这样的排列有 $\mathrm P_k^k=k!$ 个．
+
+  全部排列按所对应的 $k$ 元子集分为 $\mathrm C_n^k$ 个两两不相交的类，每类有 $k!$ 个．由公理~\ref{ax:ev01:counting}（1），$\mathrm P_n^k=k!\,\mathrm C_n^k$，再由（1），
+  $$
+    \mathrm C_n^k=\dfrac{\mathrm P_n^k}{k!}=\dfrac{n!}{k!\left(n-k\right)!} .
+  $$
+
+  $k=0$ 时，$S$ 的 $0$ 元子集只有 $\varnothing$，$\mathrm C_n^0=1=\dfrac{n!}{0!\,n!}$．将 $k$ 换为 $n-k$，右边不变，故 $\mathrm C_n^k=\mathrm C_n^{n-k}$．
+  \item 对 $\omega=\left(\varepsilon_1,\ldots,\varepsilon_n\right)\in\left\{0,1\right\}^n$，记 $T\left(\omega\right)$ 为第 $i$ 个因式在 $\varepsilon_i=0$ 时取 $a$、在 $\varepsilon_i=1$ 时取 $b$（$i=1,\ldots,n$）所得的乘积．由题设，
+  $$
+    \left(a+b\right)^n=\displaystyle\sum_{\omega\in\left\{0,1\right\}^n}T\left(\omega\right) .
+  $$
+
+  若 $\omega$ 恰含 $k$ 个 $1$，则 $T\left(\omega\right)$ 中有 $k$ 个因子为 $b$、$n-k$ 个因子为 $a$，$T\left(\omega\right)=a^{n-k}b^k$；由例1，这样的串有 $\mathrm C_n^k$ 个．将上式右边按 $k=0,1,\ldots,n$ 分组求和，即得定理~\ref{thm:ev01:binomial}．
+\end{parts}
+\end{proof}
+\begin{remark}
+第（1）（2）问将同一组排列按两种方式计数：逐个选取得 $\mathrm P_n^k$，先取子集再排列得 $k!\,\mathrm C_n^k$．第（3）问中二项式系数 $\mathrm C_n^k$ 即例1中恰含 $k$ 个 $1$ 的串的个数．在定理~\ref{thm:ev01:binomial}中取 $a=1$，$b=-1$，得 $\displaystyle\sum_{k=0}^n\left(-1\right)^k\mathrm C_n^k=0$，即 $S$ 的元素个数为偶数的子集与元素个数为奇数的子集一样多；取 $a=1$，$b=2$，即得例1中的恒等式．
+\end{remark}
+
+% 题源ID：EVII-01-P06；类别：原创；数学来源：经典结论（范德蒙德恒等式）；精确路径：Exercises/Exercise01/content.tex；题号：第6题；范围：由原第29节第2题精简：保留范德蒙德恒等式的分类证明与平方和，双重计数证明加权组合恒等式；删去格路计数一问；2026-11-12第五轮修订改为引导式三问：(a)题干给出X到(X∩M,X∩N)的对应，先数每一类再按类求和，(b)题干给出有序对(A,a)的两种计数顺序，(c)由(a)(b)推出平方和与加权平方和（少给提示）；2026-11-12第六轮修订：(a)限定0≤i≤m、0≤k−i≤n使两个集合非空，空类单独说明；A\{a}、N\{a}改为补集记号；“数对”改为“有序对”；教学功能：分类计数与双重计数证明组合恒等式（讲义板块五）．
+\needlines{20}
+\begin{theorem}[范德蒙德恒等式]\label{thm:ev01:vandermonde}%
+  设 $m,n,k\in\N$，$k\leq m+n$，则 $\displaystyle\sum_{i=0}^k\mathrm C_m^i\mathrm C_n^{k-i}=\mathrm C_{m+n}^k$．
+\end{theorem}
+\difficulty{3}
+\begin{exercise}
+\label{task:ev01:vandermonde}%
+设 $m,n\in\N$，集合 $M,N$ 不相交，$\left\lvert M\right\rvert=m$，$\left\lvert N\right\rvert=n$．
+
+\begin{parts}
+  \item
+  设整数 $i,k$ 满足 $0\leq i\leq m$，$0\leq k-i\leq n$．证明映射 $X\mapsto\left(X\cap M,X\cap N\right)$ 是 $M\cup N$ 中满足 $\left\lvert X\cap M\right\rvert=i$ 的 $k$ 元子集 $X$ 的全体到有序对 $\left(Y,Z\right)$（$Y$ 为 $M$ 的 $i$ 元子集，$Z$ 为 $N$ 的 $k-i$ 元子集）的全体的一一对应；再按 $i$ 分类，证明定理~\ref{thm:ev01:vandermonde}．
+  \answerspace{17}
+
+  \needlines{11}
+  \item
+  设 $1\leq k\leq n$，$T$ 为有序对 $\left(A,a\right)$ 的全体，其中 $A$ 是 $N$ 的 $k$ 元子集，$a\in A$．按先取 $A$ 再取 $a$、先取 $a$ 再取 $A$ 两种次序计算 $\left\lvert T\right\rvert$（取定 $a$ 后考虑 $A\mapsto\complement_A\left\{a\right\}$），证明 $k\mathrm C_n^k=n\mathrm C_{n-1}^{k-1}$．
+  \answerspace{10}
+
+  \needlines{12}
+  \item
+  设 $n\in\N^*$．证明 $\displaystyle\sum_{k=0}^n\left(\mathrm C_n^k\right)^2=\mathrm C_{2n}^n$，并证明 $\displaystyle\sum_{k=1}^nk\left(\mathrm C_n^k\right)^2=n\mathrm C_{2n-1}^{n-1}$．
+  \answerspace{13}
+\end{parts}
+\end{exercise}
+\begin{hint}
+\begin{parts}
+  \item 逆映射为 $\left(Y,Z\right)\mapsto Y\cup Z$；第 $i$ 类的元素个数由公理~\ref{ax:ev01:counting}（2）（3）得到，再对 $i=0,1,\ldots,k$ 求和，并说明不满足所设条件的 $i$ 对应的类与 $\mathrm C_m^i\mathrm C_n^{k-i}$ 都为 $0$．
+  \item 先取 $a$ 时，$\complement_A\left\{a\right\}$ 可以是 $\complement_N\left\{a\right\}$ 的哪些子集？
+  \item 在定理~\ref{thm:ev01:vandermonde}中取 $m=n$，并利用定理~\ref{thm:ev01:formula}（1）；加权的和先用（2）将 $k\mathrm C_n^k$ 化为 $n\mathrm C_{n-1}^{k-1}$．
+\end{parts}
+\end{hint}
+\begin{proof}
+\begin{parts}
+  \item 若 $X\subseteq M\cup N$，$\left\lvert X\right\rvert=k$，$\left\lvert X\cap M\right\rvert=i$，则由 $M\cap N=\varnothing$，$X$ 是不相交的 $X\cap M$ 与 $X\cap N$ 之并，由公理~\ref{ax:ev01:counting}（1），$X\cap N$ 是 $N$ 的 $k-i$ 元子集．反之，对这样的 $\left(Y,Z\right)$，由 $M\cap N=\varnothing$ 及公理~\ref{ax:ev01:counting}（1），$X=Y\cup Z$ 是 $k$ 元子集，且 $X\cap M=Y$，$X\cap N=Z$．两个映射互为逆映射，由定义~\ref{def:foundation:maps}，所给映射是一一对应．
+
+  由公理~\ref{ax:ev01:counting}（2）（3），第 $i$ 类有 $\mathrm C_m^i\mathrm C_n^{k-i}$ 个元素．对 $0\leq i\leq k$，若 $i>m$ 或 $k-i>n$，则 $X\cap M\subseteq M$、$X\cap N\subseteq N$ 的元素个数不能分别为 $i$、$k-i$，第 $i$ 类为空集，而 $\mathrm C_m^i\mathrm C_n^{k-i}=0$．$M\cup N$ 的 $k$ 元子集按 $i=0,1,\ldots,k$ 分为两两不相交的 $k+1$ 类，由公理~\ref{ax:ev01:counting}（1），各类之和为 $\mathrm C_{m+n}^k$，即定理~\ref{thm:ev01:vandermonde}．
+  \item 先取 $A$ 再取 $a$，由公理~\ref{ax:ev01:counting}（2），$\left\lvert T\right\rvert=k\mathrm C_n^k$．
+
+  先取 $a$，有 $n$ 种取法；$a$ 取定后，$A\mapsto\complement_A\left\{a\right\}$ 是 $N$ 的含 $a$ 的 $k$ 元子集全体到 $n-1$ 元集 $\complement_N\left\{a\right\}$ 的 $k-1$ 元子集全体的一一对应，逆映射为 $B\mapsto B\cup\left\{a\right\}$，故 $A$ 有 $\mathrm C_{n-1}^{k-1}$ 种取法．由公理~\ref{ax:ev01:counting}（2），$\left\lvert T\right\rvert=n\mathrm C_{n-1}^{k-1}$，所以 $k\mathrm C_n^k=n\mathrm C_{n-1}^{k-1}$．
+  \item 在定理~\ref{thm:ev01:vandermonde}中取 $m=n$，$k=n$，由定理~\ref{thm:ev01:formula}（1），$\mathrm C_n^{n-i}=\mathrm C_n^i$，得 $\displaystyle\sum_{i=0}^n\left(\mathrm C_n^i\right)^2=\mathrm C_{2n}^n$．
+
+  由（2）与 $\mathrm C_n^k=\mathrm C_n^{n-k}$，
+  $$
+    \displaystyle\sum_{k=1}^nk\left(\mathrm C_n^k\right)^2=n\displaystyle\sum_{k=1}^n\mathrm C_{n-1}^{k-1}\mathrm C_n^{n-k}=n\displaystyle\sum_{i=0}^{n-1}\mathrm C_{n-1}^i\mathrm C_n^{n-1-i} .
+  $$
+
+  由定理~\ref{thm:ev01:vandermonde}（将 $m$ 换为 $n-1$，$k=n-1$），右边的和为 $\mathrm C_{2n-1}^{n-1}$，即得所证等式．
+\end{parts}
+\end{proof}
+\begin{remark}
+两个等式都是将同一个集合按两种方式计数：第（1）问按 $X$ 中属于 $M$ 的元素个数分类，第（2）问对选出的 $k$ 个元素中指定一个．比较 $\left(1+x\right)^m\left(1+x\right)^n=\left(1+x\right)^{m+n}$ 两边 $x^k$ 的系数，也得到定理~\ref{thm:ev01:vandermonde}，这是讲义中比较系数法的一个应用．
+\end{remark}
+
+\answertable

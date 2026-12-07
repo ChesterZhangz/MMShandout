@@ -1,0 +1,309 @@
+% !TeX program = xelatex
+% 对应讲义：2026Fall 第13课《韦达定理：非对称结构、三点共线与数列综合》（MMS2）．
+% 题源与改动见各题前的注释及 SOURCES.md；答案版以 \def\MMSTeacher{} 编译，每题的解析紧随其后，学生版只有题干与留白．
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage{mms}
+\input{book/lesson}
+\MMSSetup{palette=fall-3, class=MMS2, series=课后作业, number=作业 13, title=韦达定理：非对称结构、三点共线与数列综合, short title=非对称韦达与三点共线}
+\input{figures-hw13}
+\begin{document}
+\maketitle
+
+\section{对称结构与非对称结构}
+
+% 题源ID：HW13-MMS2-P01；类别：规范化整理；
+% 精确路径：高中数学试卷/高三下学期/一二三模/上海市南洋模范中学2023届高三三模数学试题（含解析）/上海市南洋模范中学2023届高三三模数学试题（原卷版）.docx；题号：T15；原PDF页码：—；
+% 范围：保留原题条件与四个选项，原题“椭圆 y²/8+x²/4=1”补写“椭圆”二字，仅统一符号与排版；答案与解析版答案 A 一致；对应讲义板块：对称结构与非对称结构．
+\difficulty{2}
+\begin{exercise}[2023南洋模范中学高三三模·T15]
+已知抛物线 $C\colon x^2=-2py$（$p>0$）的焦点 $F$ 与椭圆 $\dfrac{y^2}8+\dfrac{x^2}4=1$ 的一个焦点重合，过焦点 $F$ 的直线与 $C$ 交于 $A$、$B$ 两个不同的点，抛物线 $C$ 在 $A$、$B$ 两点处的切线相交于点 $M$，且 $M$ 的横坐标为 $4$，则弦长 $\left\lvert AB\right\rvert=$\choice{$\mathrm A$}
+\begin{choices}(4)
+\task $16$
+\task $26$
+\task $14$
+\task $24$
+\end{choices}
+\end{exercise}
+\begin{solution}
+椭圆的焦点在 $y$ 轴上，由 $c^2=8-4=4$，得焦点为 $\left(0,\pm2\right)$．
+
+抛物线 $C$ 的焦点 $F\left(0,-\dfrac p2\right)$ 在 $y$ 轴负半轴上，所以 $\dfrac p2=2$，即 $p=4$，$C\colon x^2=-8y$，$F\left(0,-2\right)$．
+
+直线 $x=0$ 与 $C$ 只有一个公共点，所以过 $F$ 的直线可设为 $y=kx-2$．
+
+代入 $x^2=-8y$，消去 $y$，得
+$$
+x^2+8kx-16=0 .
+$$
+
+该方程的判别式 $\Delta=64k^2+64>0$．
+
+设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$，由韦达定理，
+$$
+x_1+x_2=-8k,\qquad x_1x_2=-16 .
+$$
+
+由 $y=-\dfrac{x^2}8$，得 $y'=-\dfrac x4$，所以 $C$ 在 $A$、$B$ 处的切线分别为
+$$
+y=-\frac{x_1}4x+\frac{x_1^2}8,\qquad y=-\frac{x_2}4x+\frac{x_2^2}8 .
+$$
+
+两式相减，由 $x_1\neq x_2$，得 $x_M=\dfrac{x_1+x_2}2=-4k$．
+
+由 $-4k=4$，得 $k=-1$．
+
+\centerfigure{\FigHwxiiibA}{$k=-1$ 时的弦 $AB$ 与两条切线}
+
+于是 $y_1+y_2=k\left(x_1+x_2\right)-4=-12$．
+
+由抛物线的定义，$\left\lvert AF\right\rvert=2-y_1$，$\left\lvert BF\right\rvert=2-y_2$，所以 $\left\lvert AB\right\rvert=4-\left(y_1+y_2\right)=16$．
+
+因此，答案为 $\mathrm A$．
+\end{solution}
+
+% 题源ID：HW13-MMS2-P02；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学奉贤区一模卷20251211.pdf；题号：T20（3）；原PDF页码：7；
+% 范围：仅取原第（3）问，将原第（1）问求得的椭圆方程 x^2/4+y^2=1 写入题干，删去仅用于第（1）（2）问的 A1、B1、作图要求与原题图；“连结 PM 与椭圆交于点 A”写为“直线 PM 与 Γ 的另一个公共点为 A”，并约定直线与椭圆相切时该公共点为 P（t>2 时可能出现）；问句改为“判断……并说明理由”；原卷无参考答案，答案独立求解；对应讲义板块：对称结构与非对称结构．
+\difficulty{2}
+\begin{exercise}[2025奉贤一模·T20（3）]
+已知椭圆 $\Gamma\colon\dfrac{x^2}4+y^2=1$，点 $P\left(x_0,y_0\right)$ 是 $\Gamma$ 上位于第一象限的点，$M\left(-t,0\right)$，$N\left(t,0\right)$，其中 $t>0$ 且 $t\neq2$．直线 $PM$、$PN$ 与 $\Gamma$ 的另一个公共点分别为 $A$、$B$（直线与 $\Gamma$ 相切时，该公共点即为 $P$）．判断 $\dfrac{\left\lvert PM\right\rvert}{\left\lvert MA\right\rvert}+\dfrac{\left\lvert PN\right\rvert}{\left\lvert NB\right\rvert}$ 是否为定值，并说明理由．\answerspace{24}
+\end{exercise}
+\begin{solution}
+由 $y_0>0$，直线 $PM$ 不与 $x$ 轴重合，设 $PM\colon x=sy-t$，其中 $s=\dfrac{x_0+t}{y_0}$，并设 $A\left(x_A,y_A\right)$．
+
+\centerfigure{\FigHwxiiibB}{$t=1$ 时的直线 $PM$、$PN$ 与点 $A$、$B$}
+
+将 $PM$ 的方程代入 $x^2+4y^2=4$，消去 $x$，得
+$$
+\left(s^2+4\right)y^2-2sty+t^2-4=0 .
+$$
+
+$y_0$、$y_A$ 是该方程的两根（相切时为二重根），由韦达定理，
+$$
+y_0y_A=\frac{t^2-4}{s^2+4} .
+$$
+
+由 $t\neq2$，得 $y_A\neq0$．
+
+$P$、$M$、$A$ 共线且 $M$ 在 $x$ 轴上，由比值关系，$\dfrac{\left\lvert PM\right\rvert}{\left\lvert MA\right\rvert}=\dfrac{\left\lvert y_0\right\rvert}{\left\lvert y_A\right\rvert}$．
+
+于是，由 $x_0^2+4y_0^2=4$，得
+$$
+\begin{aligned}
+\frac{\left\lvert PM\right\rvert}{\left\lvert MA\right\rvert}&=\frac{y_0^2}{\left\lvert y_0y_A\right\rvert}=\frac{y_0^2\left(s^2+4\right)}{\left\lvert t^2-4\right\rvert}\\
+&=\frac{\left(x_0+t\right)^2+4y_0^2}{\left\lvert t^2-4\right\rvert}=\frac{t^2+2tx_0+4}{\left\lvert t^2-4\right\rvert} .
+\end{aligned}
+$$
+
+以 $-t$ 代换 $t$，$M$ 变为 $N$，而上述推导中 $t$ 只以 $t^2$、$2tx_0$ 的形式出现，同理可得
+$$
+\frac{\left\lvert PN\right\rvert}{\left\lvert NB\right\rvert}=\frac{t^2-2tx_0+4}{\left\lvert t^2-4\right\rvert} .
+$$
+
+两式相加，得
+$$
+\frac{\left\lvert PM\right\rvert}{\left\lvert MA\right\rvert}+\frac{\left\lvert PN\right\rvert}{\left\lvert NB\right\rvert}=\frac{2\left(t^2+4\right)}{\left\lvert t^2-4\right\rvert} .
+$$
+
+因此，该式为与点 $P$ 的位置无关的定值：当 $0<t<2$ 时，定值为 $\dfrac{2\left(t^2+4\right)}{4-t^2}$；当 $t>2$ 时，定值为 $\dfrac{2\left(t^2+4\right)}{t^2-4}$．
+\end{solution}
+
+\section{定点与定值}
+
+% 题源ID：HW13-MMS2-P03；类别：改编；
+% 精确路径：素材/2021一模/121-2021黄浦一模.pdf；题号：T20（2）；原PDF页码：4；
+% 范围：仅取原第（2）问，删去“协同圆”的定义与第（1）（3）问，直接给出协同圆的方程 x^2+y^2=4/3；求值的解答题改为填空题；答案与原卷参考答案一致；对应讲义板块：定点与定值．
+\difficulty{2}
+\begin{exercise}[2020黄浦一模·T20（2）]
+已知椭圆 $C\colon\dfrac{x^2}4+\dfrac{y^2}2=1$ 与圆 $O\colon x^2+y^2=\dfrac43$，$O$ 为坐标原点．若直线 $l$ 是圆 $O$ 的任意一条切线，且 $l$ 交椭圆 $C$ 于 $A$、$B$ 两点，则 $\overrightarrow{OA}\cdot\overrightarrow{OB}$ 的值为\blank[7em]{$0$}．
+\end{exercise}
+\begin{solution}
+当 $l$ 垂直于 $x$ 轴时，$l\colon x=\pm\dfrac{2\sqrt3}3$，代入椭圆方程，得 $y^2=\dfrac43$．
+
+$A$、$B$ 关于 $x$ 轴对称，所以 $\overrightarrow{OA}\cdot\overrightarrow{OB}=\dfrac43-\dfrac43=0$．
+
+当 $l$ 不垂直于 $x$ 轴时，设 $l\colon y=kx+m$．
+
+由 $l$ 与圆 $O$ 相切及点到直线的距离公式，得 $\dfrac{\left\lvert m\right\rvert}{\sqrt{1+k^2}}=\dfrac2{\sqrt3}$，即 $3m^2=4\left(1+k^2\right)$．
+
+\centerfigure{\FigHwxiiibC}{圆 $O$ 的切线 $l$ 与椭圆 $C$}
+
+将 $l$ 的方程代入 $x^2+2y^2=4$，消去 $y$，得
+$$
+\left(1+2k^2\right)x^2+4kmx+2m^2-4=0 .
+$$
+
+由 $3m^2=4\left(1+k^2\right)$，该方程的判别式
+$$
+\Delta=8\left(4k^2+2-m^2\right)=\frac83\left(8k^2+2\right)>0 .
+$$
+
+设 $A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$，由韦达定理，
+$$
+x_1+x_2=-\frac{4km}{1+2k^2},\qquad x_1x_2=\frac{2m^2-4}{1+2k^2} .
+$$
+
+由 $y_1=kx_1+m$、$y_2=kx_2+m$，得
+$$
+y_1y_2=k^2x_1x_2+km\left(x_1+x_2\right)+m^2=\frac{m^2-4k^2}{1+2k^2} .
+$$
+
+由数量积的坐标运算及 $3m^2=4\left(1+k^2\right)$，得
+$$
+\overrightarrow{OA}\cdot\overrightarrow{OB}=x_1x_2+y_1y_2=\frac{3m^2-4-4k^2}{1+2k^2}=0 .
+$$
+
+因此，$\overrightarrow{OA}\cdot\overrightarrow{OB}$ 的值为 $0$．
+\end{solution}
+
+% 题源ID：HW13-MMS2-P04；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学长宁区一模卷20251216.pdf；题号：T20（3）；原PDF页码：5；
+% 范围：仅取原第（3）问，保留公共题干，删去第（1）（2）问，仅统一符号与排版；原卷无参考答案，答案独立求解；对应讲义板块：定点与定值（以线段为直径的圆过定点的条件）．
+\difficulty{3}
+\begin{exercise}[2025长宁一模·T20（3）]
+已知抛物线 $\Gamma\colon y^2=4x$ 的焦点为 $F$，经过点 $F$ 的直线 $l$ 与 $\Gamma$ 交于 $A$、$B$ 两点．设线段 $AB$ 的垂直平分线与 $\Gamma$ 交于点 $M$、$N$，若以线段 $MN$ 为直径的圆经过点 $A$、$B$，求直线 $l$ 的方程．\answerspace{29}
+\end{exercise}
+\begin{solution}
+由抛物线方程，得 $F\left(1,0\right)$；$l$ 与 $\Gamma$ 有两个交点，所以 $l$ 不与 $x$ 轴平行．
+
+当 $l$ 垂直于 $x$ 轴时，$AB$ 的垂直平分线为 $x$ 轴，与 $\Gamma$ 只有一个公共点，不合题意．
+
+当 $l$ 不垂直于 $x$ 轴时，设 $l\colon x=my+1$（$m\neq0$），$A\left(x_1,y_1\right)$，$B\left(x_2,y_2\right)$．
+
+将 $l$ 的方程代入 $y^2=4x$，消去 $x$，得
+$$
+y^2-4my-4=0 .
+$$
+
+由韦达定理，
+$$
+y_1+y_2=4m,\qquad y_1y_2=-4 .
+$$
+
+由中点坐标公式，线段 $AB$ 的中点为 $D\left(2m^2+1,2m\right)$．
+
+由抛物线焦点弦的长度公式，$\left\lvert AB\right\rvert=x_1+x_2+2=m\left(y_1+y_2\right)+4=4\left(m^2+1\right)$．
+
+$AB$ 的垂直平分线为 $x=-\dfrac1m\left(y-2m\right)+2m^2+1$，即 $x=-\dfrac ym+2m^2+3$．
+
+代入 $y^2=4x$，消去 $x$，得
+$$
+y^2+\frac4my-4\left(2m^2+3\right)=0 .
+$$
+
+该方程的常数项为负，所以判别式大于零．
+
+设 $M\left(x_3,y_3\right)$，$N\left(x_4,y_4\right)$，由韦达定理，
+$$
+y_3+y_4=-\frac4m,\qquad y_3y_4=-4\left(2m^2+3\right) .
+$$
+
+\centerfigure{\FigHwxiiibD}{弦 $AB$、垂直平分线 $MN$ 与抛物线}
+
+由中点坐标公式，线段 $MN$ 的中点为 $E\left(\dfrac2{m^2}+2m^2+3,-\dfrac2m\right)$．
+
+由弦长公式，
+$$
+\left\lvert MN\right\rvert^2=\left(1+\frac1{m^2}\right)\left[\left(y_3+y_4\right)^2-4y_3y_4\right]=\frac{16\left(m^2+1\right)^2\left(2m^2+1\right)}{m^4} .
+$$
+
+以 $MN$ 为直径的圆的圆心为 $E$，半径为 $\dfrac{\left\lvert MN\right\rvert}2$．
+
+$A$、$B$ 关于直线 $MN$ 对称，所以圆过点 $A$ 当且仅当圆过点 $B$．
+
+由 $ED\perp DA$ 及勾股定理，$\left\lvert EA\right\rvert^2=\left\lvert ED\right\rvert^2+\left\lvert DA\right\rvert^2$．
+
+由两点间距离公式，得
+$$
+\left\lvert DA\right\rvert^2=\frac{\left\lvert AB\right\rvert^2}4=4\left(m^2+1\right)^2,\qquad\left\lvert ED\right\rvert^2=\left(\frac2{m^2}+2\right)^2+\left(\frac2m+2m\right)^2=\frac{4\left(m^2+1\right)^3}{m^4} .
+$$
+
+圆过点 $A$ 当且仅当 $\left\lvert EA\right\rvert^2=\dfrac{\left\lvert MN\right\rvert^2}4$，即
+$$
+4\left(m^2+1\right)^2+\frac{4\left(m^2+1\right)^3}{m^4}=\frac{4\left(m^2+1\right)^2\left(2m^2+1\right)}{m^4} .
+$$
+
+两边除以 $\dfrac{4\left(m^2+1\right)^2}{m^4}$，得 $m^4+m^2+1=2m^2+1$，即 $m^4=m^2$．
+
+由 $m\neq0$，得 $m=\pm1$．
+
+因此，直线 $l$ 的方程为 $x-y-1=0$ 或 $x+y-1=0$．
+\end{solution}
+
+\section{面积、范围与数列综合}
+
+% 题源ID：HW13-MMS2-P05；类别：规范化整理；
+% 精确路径：素材/2021二模/087-2021ÇàĈÖĥŝÄ£.pdf（卷头：青浦区 2021 届高三二模）；题号：T11；原PDF页码：1；
+% 范围：原题“从而得到个直角三角形”漏写个数，补为“n-1 个”，并补明 O 为坐标原点、n≥2；其余条件与设问不变；答案与原卷参考答案一致；对应讲义板块：与数列结合的解析几何问题．
+\difficulty{1}
+\begin{exercise}[2021青浦二模·T11]
+已知直线 $l\colon y=-x+1$ 与 $x$ 轴交于点 $A$，$O$ 为坐标原点．将线段 $OA$ 的 $n$ 等分点（$n\geq2$）从左到右依次记为 $P_1$、$P_2$、$\cdots$、$P_{n-1}$，过这些分点分别作 $x$ 轴的垂线，与直线 $l$ 的交点依次为 $Q_1$、$Q_2$、$\cdots$、$Q_{n-1}$，从而得到 $n-1$ 个直角三角形 $\triangle Q_1OP_1$、$\triangle Q_2P_1P_2$、$\cdots$、$\triangle Q_{n-1}P_{n-2}P_{n-1}$．若这些三角形的面积之和为 $S_n$，则 $\lim\limits_{n\to\infty}S_n=$\blank[7em]{$\dfrac14$}．
+\end{exercise}
+\begin{solution}
+令 $y=0$，得 $A\left(1,0\right)$；记 $P_0=O$，则 $P_k\left(\dfrac kn,0\right)$，$Q_k\left(\dfrac kn,1-\dfrac kn\right)$（$k=1,2,\cdots,n-1$）．
+
+直角三角形 $Q_kP_{k-1}P_k$ 的两条直角边长为 $\left\lvert P_{k-1}P_k\right\rvert=\dfrac1n$，$\left\lvert Q_kP_k\right\rvert=1-\dfrac kn$．
+
+所以其面积为 $\dfrac1{2n}\left(1-\dfrac kn\right)$．
+
+由等差数列的前 $n$ 项和公式，
+$$
+S_n=\frac1{2n}\sum_{k=1}^{n-1}\left(1-\frac kn\right)=\frac1{2n}\left[\left(n-1\right)-\frac{n-1}2\right]=\frac{n-1}{4n} .
+$$
+
+因此，$\lim\limits_{n\to\infty}S_n=\lim\limits_{n\to\infty}\dfrac14\left(1-\dfrac1n\right)=\dfrac14$．
+\end{solution}
+
+% 题源ID：HW13-MMS2-P06；类别：规范化整理；
+% 精确路径：高中数学一模、二模/2026一模/伸优培训学校2026届高三数学浦东新区一模卷20251215.pdf；题号：T20（3）；原PDF页码：5；
+% 范围：仅取原第（3）问，保留椭圆方程、坐标原点与左焦点 F1，删去右顶点 A、动点 E 及第（1）（2）问；原卷无参考答案，答案独立求解；对应讲义板块：面积与范围．
+\difficulty{3}
+\begin{exercise}[2025浦东一模·T20（3）]
+已知椭圆 $C\colon\dfrac{x^2}9+\dfrac{y^2}8=1$ 的左焦点为 $F_1$，$O$ 为坐标原点．过点 $F_1$ 作斜率为 $k$ 的直线 $l$ 交 $y$ 轴正半轴于点 $P$，点 $P$ 位于椭圆内．直线 $l$ 与椭圆 $C$ 交于 $G$、$H$ 两点，记 $\triangle OGH$、$\triangle OF_1P$ 的面积分别为 $S_1$、$S_2$，求 $\dfrac{S_1}{S_2}$ 的取值范围．\answerspace{29}
+\end{exercise}
+\begin{solution}
+由 $c^2=9-8=1$，得 $F_1\left(-1,0\right)$，直线 $l\colon y=k\left(x+1\right)$ 与 $y$ 轴交于 $P\left(0,k\right)$．
+
+由 $P$ 在 $y$ 轴正半轴上且在椭圆内，得 $k>0$ 且 $\dfrac{k^2}8<1$，所以 $0<k<2\sqrt2$．
+
+由三角形面积公式，$S_2=\dfrac12\left\lvert OF_1\right\rvert\cdot\left\lvert OP\right\rvert=\dfrac k2$．
+
+记 $m=\dfrac1k$，则 $m>\dfrac{\sqrt2}4$，$l\colon x=my-1$．
+
+将 $l$ 的方程代入 $8x^2+9y^2=72$，消去 $x$，得
+$$
+\left(8m^2+9\right)y^2-16my-64=0 .
+$$
+
+$F_1$ 在椭圆内部，所以该方程的判别式 $\Delta>0$．
+
+设 $G\left(x_1,y_1\right)$，$H\left(x_2,y_2\right)$，由韦达定理，
+$$
+y_1+y_2=\frac{16m}{8m^2+9},\qquad y_1y_2=-\frac{64}{8m^2+9} .
+$$
+
+\centerfigure{\FigHwxiiibE}{$k=1$ 时的直线 $l$ 与椭圆 $C$}
+
+直线 $l$ 过 $x$ 轴上的点 $F_1$，以 $OF_1$ 为公共底边分割 $\triangle OGH$，得
+$$
+S_1=\frac12\left\lvert OF_1\right\rvert\cdot\left\lvert y_1-y_2\right\rvert=\frac12\sqrt{\left(y_1+y_2\right)^2-4y_1y_2}=\frac{24\sqrt{m^2+1}}{8m^2+9} .
+$$
+
+由 $S_2=\dfrac k2=\dfrac1{2m}$，得
+$$
+\frac{S_1}{S_2}=2mS_1=\frac{48m\sqrt{m^2+1}}{8m^2+9} .
+$$
+
+令 $u=8m^2+9$，则 $u>10$，且 $m^2\left(m^2+1\right)=\dfrac{\left(u-9\right)\left(u-1\right)}{64}$，所以
+$$
+\left(\frac{S_1}{S_2}\right)^2=\frac{36\left(u-9\right)\left(u-1\right)}{u^2}=36\left(\frac9{u^2}-\frac{10}u+1\right) .
+$$
+
+令 $w=\dfrac1u\in\left(0,\dfrac1{10}\right)$，$g\left(w\right)=9w^2-10w+1$ 的图像的对称轴为 $w=\dfrac59$，所以 $g\left(w\right)$ 在 $\left(0,\dfrac1{10}\right)$ 上严格减，取遍 $\left(\dfrac9{100},1\right)$．
+
+于是 $\left(\dfrac{S_1}{S_2}\right)^2$ 取遍 $\left(\dfrac{81}{25},36\right)$．
+
+因此，$\dfrac{S_1}{S_2}$ 的取值范围是 $\left(\dfrac95,6\right)$．
+\end{solution}
+
+\end{document}

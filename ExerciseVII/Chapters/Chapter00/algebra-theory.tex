@@ -1,0 +1,25 @@
+% !FRR editorial-standard: 2026-07
+% 2026-11-12 第六轮：两条实数公理移至 sections/algebra.tex（数集与区间之前）；算术平方根的定义置于定理~0.4 之后，其唯一性由定理~0.4 得到．
+\begin{theorem}[平方非负]\label{thm:ev01:square}
+  对任意 $t\in\R$，$t^2\geq0$，且 $t^2=0$ 当且仅当 $t=0$．
+\end{theorem}
+
+\begin{theorem}[不等式同除以正数]\label{thm:ev01:division}
+  设 $a,b\in\R$，$d>0$．若 $a\geq b$，则 $\dfrac a d\geq\dfrac b d$；若 $a>b$，则 $\dfrac a d>\dfrac b d$．
+\end{theorem}
+
+\begin{theorem}[绝对值的基本性质]\label{thm:ev01:absolute}
+  对任意 $c\in\R$，$\left\lvert c\right\rvert\geq c$ 且 $\left\lvert c\right\rvert\geq0$．
+\end{theorem}
+
+\begin{theorem}[非负数的平方比较]\label{thm:ev01:square-order}
+  设 $u,v\geq0$，则 $u\leq v$ 当且仅当 $u^2\leq v^2$．
+\end{theorem}
+
+\begin{definition}[算术平方根]\label{def:foundation:nth-root}
+  设 $a\geq0$．满足 $b\geq0$ 且 $b^2=a$ 的数 $b$ 称为 $a$ 的算术平方根，记为 $\sqrt a$．由定理~\ref{thm:ev01:square-order}，这样的 $b$ 至多有一个；它的存在在\ref{ex:11}节定理~\ref{thm:ev11:sqrt}中证明，此前作为已知事实使用．
+\end{definition}
+
+\begin{theorem}[算术平方根的乘法]\label{thm:ev01:sqrt-product}
+  对任意 $u,v\geq0$，$\sqrt u\sqrt v=\sqrt{uv}$．
+\end{theorem}

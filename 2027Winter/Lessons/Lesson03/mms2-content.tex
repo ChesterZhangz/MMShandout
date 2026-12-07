@@ -1,0 +1,699 @@
+% 第三课 统计与成对数据（MMS2）
+% 一份源码同时生成学生版与教师版；题源记录见本目录 SOURCES.md。
+% 每个板块：要点（学生版可见）→ 推导、说明、注意（仅教师版）→ 本板块例题。
+
+\maketitle
+
+\section{百分位数与频率分布直方图}
+
+\begin{conclusion}[百分位数]\label{c2:pct}
+将 $n$ 个数据按从小到大的顺序排列为 $x_{\left(1\right)}\leq x_{\left(2\right)}\leq\cdots\leq x_{\left(n\right)}$，计算 $i=n\times p\%$（$0<p<100$）．若 $i$ 不是整数，记大于 $i$ 的最小整数为 $j$，则第 $p$ \term{百分位数}为 $x_{\left(j\right)}$；若 $i$ 是整数，则第 $p$ 百分位数为 $\dfrac{x_{\left(i\right)}+x_{\left(i+1\right)}}2$．第 $50$ 百分位数即\term{中位数}．
+\end{conclusion}
+
+\begin{conclusion}[频率分布直方图]\label{c2:hist}
+\begin{points}
+\item 各小矩形的面积等于相应组的频率（面积 $=$ 组距 $\times\dfrac{\text{频率}}{\text{组距}}$），各小矩形的面积之和为 $1$．
+\item 平均数的估计值为 $\sum\left(\text{各组的组中值}\times\text{该组的频率}\right)$．
+\item 若第 $p$ 百分位数所在的组为 $\left[a,b\right)$，该组以前各组的频率之和为 $F$，该组的频率为 $f$，则第 $p$ 百分位数的估计值为 $a+\dfrac{p\%-F}f\,\left(b-a\right)$．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigHistPercentile}{第 $60$ 百分位数左侧各小矩形的面积之和为 $0.6$}
+
+\begin{derivation}
+\mbox{结论~\ref{c2:hist}（2）}：以组中值代表该组的每个数据，平均数为
+$$
+\sum\left(\text{组中值}\times\text{频数}\right)\div n=\sum\left(\text{组中值}\times\text{频率}\right).
+$$
+
+\mbox{结论~\ref{c2:hist}（3）}：假定组内数据均匀分布，$\left[a,x\right)$ 上的频率为 $f\cdot\dfrac{x-a}{b-a}$，由 $F+f\cdot\dfrac{x-a}{b-a}=p\%$ 解出 $x$．
+\end{derivation}
+
+\begin{attention}
+求百分位数须先排序；$i=np\%$ 为整数时取第 $i$ 项与第 $i+1$ 项的平均数，不能只取第 $i$ 项（例~\ref{e2:range} 中 $i=40$，误取第 $40$ 个数据得 $8$）．
+
+直方图的纵坐标是“频率/组距”，频率是小矩形的面积，求频率须乘组距．
+
+给出原始数据时，百分位数须按定义求出；由直方图求出的平均数、百分位数是以组中值或组内均匀分布为前提的估计值，与原始数据的结果一般不相等．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS2-E01；类别：原题；精确路径：素材/2024二模/03-2024长宁二模.pdf；题号：T15；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2024长宁二模·T15][36mm]
+某运动员 $8$ 次射击比赛的成绩为 $9.6,9.7,9.5,9.9,9.4,9.8,9.3,10.0$．已知这组数据的第 $x$ 百分位数为 $m$，若从这组数据中任取一个数，这个数比 $m$ 大的概率为 $0.25$，则 $x$ 的取值不可能是\choice{$\mathrm D$}
+\begin{choices}(4)
+\task $65$
+\task $70$
+\task $75$
+\task $80$
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:pct}（百分位数）；由古典概型确定 $m$ 的范围，再按百分位数的定义逐项计算检验．
+\end{approach}
+
+\begin{solution}
+将数据从小到大排列：$9.3,9.4,9.5,9.6,9.7,9.8,9.9,10.0$．
+
+由古典概型，任取一个数比 $m$ 大的概率为 $0.25$，即恰有 $8\times0.25=2$ 个数据大于 $m$，故 $9.8\leq m<9.9$．
+
+由百分位数的定义（结论~\ref{c2:pct}），逐项计算 $i=8\times x\%$：
+\begin{labelled}
+\item[A：]$i=5.2$，取第 $6$ 个数据，$m=9.8$，大于 $m$ 的有 $9.9$、$10.0$，符合；
+\item[B：]$i=5.6$，取第 $6$ 个数据，$m=9.8$，符合；
+\item[C：]$i=6$ 是整数，$m=\dfrac{9.8+9.9}2=9.85$，大于 $m$ 的有 $2$ 个，符合；
+\item[D：]$i=6.4$，取第 $7$ 个数据，$m=9.9$，大于 $m$ 的只有 $10.0$，概率为 $\dfrac18$，不符合．
+\end{labelled}
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+C 项中 $i$ 为整数，须取两数的平均数．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS2-E02；类别：规范化整理；精确路径：素材/2025一模/09-2025杨浦一模.pdf；题号：T19（2）；范围：保留题首的抽样背景（共抽取 100 名学生）与第（2）问，删去第（1）（3）问，其余不变．
+\begin{example}[2025杨浦一模·T19（2）][50mm]
+\label{e2:range}学校采用分层随机抽样的方法，从高中三个年级中共抽取 $100$ 名学生的日均睡眠时间作为样本．若样本的极差为 $2$，数据如下表所示（其中 $x<10$，$n$ 是正整数），求该样本的第 $40$ 百分位数．
+\begin{datatable}{cccccc}
+日均睡眠时间（小时） & $x$ & $8.5$ & $9$ & $9.5$ & $10$\\
+\midrule
+学生数量 & $n$ & $32$ & $13$ & $11$ & $4$\\
+\end{datatable}
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:pct}（百分位数）；由样本量求 $n$，由极差的定义分类讨论求 $x$，再由百分位数的定义计算．
+\end{approach}
+
+\begin{thinkmap}
+\map{$n=40$，$x$ 的值\from\casesplit{$x$ 与 $8.5$ 的大小}{\when{$x\geq8.5$}{极差为 $1.5\neq2$，舍去}\\\when{$x<8.5$}{$10-x=2$，$x=8$}}}
+
+\map{第 $40$ 百分位数\from{}第 $40$、$41$ 个数据的平均数\from$100\times40\%=40$ 为整数}
+\end{thinkmap}
+
+\begin{solution}
+由样本量为 $100$，得 $n=100-32-13-11-4=40$．
+
+由 $x<10$，最大值为 $10$．
+\begin{branches}
+\item[$x\geq8.5$ 时：]最小值为 $8.5$，极差为 $1.5\neq2$，不合题意；
+\item[$x<8.5$ 时：]最小值为 $x$，由极差的定义，$10-x=2$，$x=8$．
+\end{branches}
+
+$100\times40\%=40$ 是整数，由百分位数的定义（结论~\ref{c2:pct}），第 $40$ 百分位数是第 $40$ 个与第 $41$ 个数据的平均数．
+
+\result{前 $40$ 个数据都是 $8$，第 $41$ 个数据为 $8.5$，所以第 $40$ 百分位数为 $\dfrac{8+8.5}2=8.25$．}
+\end{solution}
+
+\begin{remark}
+$i=40$ 恰为整数，且第 $40$、$41$ 个数据分属两组，答案为 $8.25$；误取第 $40$ 个数据得 $8$．
+\end{remark}
+
+\importance{3}
+% 题源ID：L03-MMS2-E03；类别：原题；精确路径：素材/2025二模/11-2025松江二模.pdf；题号：T19（1）；范围：保留题首与第（1）问，删去第（2）问（二项分布），频率分布直方图按原图重绘．
+\begin{example}[2025松江二模·T19（1）][55mm][\FigSongjiangHist]
+某校组织学生在周末利用人工智能平台进行线上学习，要求学生学习时间不超过 $4$ 小时．现从该校高三学生某周末的线上学习时间统计数据中，随机抽取 $100$ 个学生的学习时间进行分析，绘制成如右频率分布直方图．以抽取的 $100$ 个学生的学习时间作为样本，估计该校高三学生周末线上学习时间的平均数 $\bar x$ 及中位数 $x_0$（同一组中的数据用该组区间的中点值代替）．
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:hist}（频率分布直方图）；样本估计总体，由频率分布直方图估计平均数与中位数．
+\end{approach}
+
+\begin{solution}
+由\mbox{结论~\ref{c2:hist}（1）}，各组的频率依次为
+$$
+0.04\times0.5=0.02,\ 0.06,\ 0.12,\ 0.20,\ 0.40,\ 0.20 ,
+$$
+其和为 $1$．
+
+由\mbox{结论~\ref{c2:hist}（2）}，平均数的估计值为
+$$
+\bar x=1.25\times0.02+1.75\times0.06+2.25\times0.12+2.75\times0.20+3.25\times0.40+3.75\times0.20=3 .
+$$
+
+前四组的频率之和为 $0.4<0.5$，前五组的频率之和为 $0.8>0.5$，中位数在 $\left[3,3.5\right)$ 内．
+
+由\mbox{结论~\ref{c2:hist}（3）}，
+$$
+x_0=3+\frac{0.5-0.4}{0.40}\times0.5=3.125 .
+$$
+
+\result{所以平均数约为 $3$ 小时，中位数约为 $3.125$ 小时．}
+\end{solution}
+
+\begin{remark}
+直方图左侧较平缓、右侧较高时，平均数小于中位数．
+\end{remark}
+
+\section{平均数、方差与分层抽样}
+
+中位数、百分位数与众数只由数据的排序与频数决定，不受极端值的影响；平均数、方差受每个数据的影响．
+
+\begin{conclusion}[方差的计算]\label{c2:var}
+$s^2=\dfrac1n\sum\limits_{i=1}^nx_i^2-\bar x^2$，即 $\sum\limits_{i=1}^nx_i^2=n\left(s^2+\bar x^2\right)$．
+\end{conclusion}
+
+\begin{conclusion}[分层抽样的平均数与方差]\label{c2:strat}
+样本分为两层，样本量分别为 $m$、$n$，平均数分别为 $\bar x$、$\bar y$，方差分别为 $s_1^2$、$s_2^2$．总样本的平均数与方差分别为
+$$
+\bar w=\frac{m\bar x+n\bar y}{m+n} ,
+$$
+$$
+s^2=\frac m{m+n}\left[s_1^2+\left(\bar x-\bar w\right)^2\right]+\frac n{m+n}\left[s_2^2+\left(\bar y-\bar w\right)^2\right] .
+$$
+\end{conclusion}
+
+\begin{derivation}
+展开 $\left(x_i-\bar x\right)^2=x_i^2-2\bar xx_i+\bar x^2$，求和得 $\sum\left(x_i-\bar x\right)^2=\sum x_i^2-n\bar x^2$，即结论~\ref{c2:var}．
+
+对第一层，同样展开得 $\sum\left(x_i-\bar w\right)^2=m\left[s_1^2+\left(\bar x-\bar w\right)^2\right]$，第二层同样处理，两层相加后除以 $m+n$，得结论~\ref{c2:strat}．
+\end{derivation}
+
+\begin{explanation}
+数据被删除或合并时，由结论~\ref{c2:var} 求出各部分的平方和 $\sum x_i^2$，与总和 $\sum x_i$、样本量 $n$ 一起更新，再求平均数与方差．
+
+去掉最小数与最大数后，中位数不变；平均数、方差一般改变，极差变小（例~\ref{e2:trim}）．
+
+增加一个等于平均数的数据，平均数不变，方差变为原来的 $\dfrac n{n+1}$．
+\end{explanation}
+
+\begin{attention}
+合并后的方差不等于两层方差的加权平均，须加上各层平均数与总平均数之差的平方项．
+\end{attention}
+
+\importance{1}
+% 题源ID：L03-MMS2-E04；类别：原题；精确路径：素材/2024一模/166-2024浦东一模.pdf；题号：T14；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2024浦东一模·T14][36mm]
+\label{e2:trim}某组样本数据由 $10$ 个互不相同的数组成，去掉其中的最小数和最大数后，得到一组新的样本数据，则下列选项一定成立的是\choice{$\mathrm C$}
+\begin{choices}(2)
+\task 两组样本数据的平均数相同
+\task 两组样本数据的方差相同
+\task 两组样本数据的中位数相同
+\task 两组样本数据的极差相同
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:pct}（百分位数）；由中位数的定义判断 C，举反例排除 A、B、D．
+\end{approach}
+
+\begin{solution}
+将原数据从小到大排列为 $x_{\left(1\right)}<x_{\left(2\right)}<\cdots<x_{\left(10\right)}$．
+
+由中位数的定义，原数据的中位数为 $\dfrac{x_{\left(5\right)}+x_{\left(6\right)}}2$；新数据为 $x_{\left(2\right)},x_{\left(3\right)},\cdots,x_{\left(9\right)}$，共 $8$ 个，中位数为第 $4$ 个与第 $5$ 个数据的平均数，即 $\dfrac{x_{\left(5\right)}+x_{\left(6\right)}}2$，C 正确．
+
+取原数据 $1,2,\cdots,9,100$，去掉 $1$ 与 $100$ 后为 $2,3,\cdots,9$：平均数由 $14.5$ 变为 $5.5$，极差由 $99$ 变为 $7$，方差由 $818.25$ 变为 $5.25$，A、B、D 都不一定成立．
+
+\result{故选 $\mathrm C$．}
+\end{solution}
+
+\importance{2}
+% 题源ID：L03-MMS2-E05；类别：原题；精确路径：素材/2025一模/11-2025金山一模.pdf；题号：T19（3）；范围：保留第（3）问，仅统一符号和排版．
+\begin{example}[2025金山一模·T19（3）][50mm]
+某老师在某次竞赛成绩中抽取了 $10$ 名学生的分数 $x_1,x_2,\cdots,x_{10}$，已知这 $10$ 个分数的平均数 $\bar x=88$，方差 $s^2=25$．若剔除其中的 $95$ 和 $81$ 两个分数，求剩余 $8$ 个分数的平均数与方差．
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:var}（方差的计算）；解法一：同步更新样本量、总和与平方和；解法二：剔除的两数关于平均数对称，平均数不变，由方差的定义从离差平方和中扣除二者的贡献．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：剔除的两个分数之和 $95+81=176=2\times88$}{剔除后平均数不变，从离差平方和 $10\times25$ 中扣除 $7^2+7^2$（解法二）；一般情形同步更新总和 $\sum x_i=10\times88$ 与平方和 $\sum x_i^2=10\times\left(25+88^2\right)$（解法一）．}
+\end{thinkmap}
+
+\begin{solution}
+\method{解法一（同步更新）}由平均数的定义，$\sum x_i=10\times88=880$；由结论~\ref{c2:var}，$\sum x_i^2=10\times\left(25+88^2\right)=77690$．
+
+剔除两个分数后，总和为 $880-95-81=704$，平方和为 $77690-95^2-81^2=62104$．
+
+\result{所以剩余 $8$ 个分数的平均数为 $\dfrac{704}8=88$，由结论~\ref{c2:var}，方差为 $\dfrac{62104}8-88^2=7763-7744=19$．}
+
+\method{解法二（离差平方和）}由方差的定义，$\sum\left(x_i-88\right)^2=10\times25=250$．
+
+$95$ 与 $81$ 的和为 $176=2\times88$，剔除后平均数仍为 $88$；二者对 $\sum\left(x_i-88\right)^2$ 的贡献为 $7^2+7^2=98$．
+
+\result{所以剩余 $8$ 个分数的方差为 $\dfrac{250-98}8=19$．}
+\end{solution}
+
+\begin{remark}
+剔除的两个数关于原平均数对称时平均数不变，解法二可用；一般情形下平均数改变，用解法一同步更新总和与平方和．
+\end{remark}
+
+\importance{3}
+% 题源ID：L03-MMS2-E06；类别：原题；精确路径：素材/2025一模/12-2025崇明一模.pdf；题号：T19（1）（3）；范围：保留第（1）（3）问，删去第（2）问（概率），频率分布直方图按原图重绘．
+\begin{example}[2025崇明一模·T19（1）（3）][80mm][\FigChongmingHist]
+王老师将全班 $40$ 名学生的高一数学期中考试（满分 $100$ 分）成绩分成 $5$ 组，绘制成如右频率分布直方图，现将 $\left[50,60\right)$ 记作第一组，$\left[60,70\right)$、$\left[70,80\right)$、$\left[80,90\right)$、$\left[90,100\right]$ 分别记作第二、三、四、五组．已知第一组、第二组的频率之和为 $0.3$，第一组和第五组的频率相同．
+\begin{parts}
+\item 估计此次考试成绩的平均值（同一组数据用该组数据的中点值代替）；
+\item 已知第二组考生成绩的平均数和方差分别为 $65$ 和 $40$，第四组考生成绩的平均数和方差分别为 $83$ 和 $70$，据此计算第二组和第四组所有学生成绩的方差．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:hist}（频率分布直方图）、结论~\ref{c2:strat}（分层抽样的平均数与方差）；第（1）问：由各小矩形面积之和为 $1$ 求 $a$、$b$，再由频率分布直方图估计平均数；第（2）问：分层抽样的合并公式．
+\end{approach}
+
+\begin{solution}
+\begin{parts}
+\item 由\mbox{结论~\ref{c2:hist}（1）}，第一组、第二组的频率之和为 $10\left(a+b\right)=0.3$，各组频率之和为
+$$
+10\left(a+b+0.045+0.020+a\right)=1 ,
+$$
+解得 $a=0.005$，$b=0.025$．
+
+各组的频率依次为 $0.05,0.25,0.45,0.20,0.05$．
+
+由\mbox{结论~\ref{c2:hist}（2）}，平均值的估计值为
+$$
+55\times0.05+65\times0.25+75\times0.45+85\times0.20+95\times0.05=74.5 .
+$$
+
+\result{所以此次考试成绩的平均值约为 $74.5$ 分．}
+\item 第二组有 $40\times0.25=10$ 人，第四组有 $40\times0.20=8$ 人．
+
+由结论~\ref{c2:strat}，合并后的平均数为
+$$
+\bar w=\frac{10\times65+8\times83}{18}=73 ,
+$$
+方差为
+$$
+s^2=\frac{10}{18}\left[40+\left(65-73\right)^2\right]+\frac8{18}\left[70+\left(83-73\right)^2\right]=\frac{1040+1360}{18}=\frac{400}3 .
+$$
+
+\result{所以第二组和第四组所有学生成绩的方差为 $\dfrac{400}3$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+合并方差 $\dfrac{400}3\approx133.3$ 远大于两组方差 $40$ 与 $70$，原因是两组平均数相差 $18$．
+
+只取两组方差的加权平均会得到 $\dfrac{10\times40+8\times70}{18}\approx53.3$，是错误的．
+\end{remark}
+
+\section{成对数据的相关性}
+
+两个变量的取值成对出现时，以样本点 $\left(x_i,y_i\right)$（$i=1,2,\cdots,n$）作出\term{散点图}．样本点分布在一条直线附近时，称两个变量\term{线性相关}．记
+$$
+l_{xy}=\sum_{i=1}^n\left(x_i-\bar x\right)\left(y_i-\bar y\right),\quad l_{xx}=\sum_{i=1}^n\left(x_i-\bar x\right)^2,\quad l_{yy}=\sum_{i=1}^n\left(y_i-\bar y\right)^2 .
+$$
+
+\begin{conclusion}[样本相关系数]\label{c2:r}
+\begin{points}
+\item 两列数据各自都不全相等时，$l_{xx}>0$ 且 $l_{yy}>0$，\term{样本相关系数}为 $r=\dfrac{l_{xy}}{\sqrt{l_{xx}l_{yy}}}$．若其中一列全相等，分母为零，$r$ 无定义．
+\item $\left\lvert r\right\rvert\leq1$；$r>0$ 时正相关，$r<0$ 时负相关；$\left\lvert r\right\rvert$ 越接近 $1$，线性相关程度越强；$\left\lvert r\right\rvert=1$ 当且仅当全部样本点在一条斜率不为 $0$ 的直线上．
+\end{points}
+\end{conclusion}
+
+\begin{explanation}
+样本点在直线 $y-\bar y=k\left(x-\bar x\right)$（$k\neq0$）上时，$l_{xy}=kl_{xx}$，$l_{yy}=k^2l_{xx}$，$r=\dfrac{k}{\left\lvert k\right\rvert}=\pm1$．
+
+$r$ 的符号与 $k$ 相同，$r$ 的值与 $k$ 的大小无关．
+\end{explanation}
+
+\begin{attention}
+\begin{points}
+\item 相关系数为 $-1$ 与斜率为 $-1$ 是两回事．
+\item 判断远点的影响要看它相对原有趋势的位置．在 $\left(0,0\right),\left(1,1\right)$ 中加入 $\left(100,100\right)$，三个点仍在同一直线上，$r$ 仍为 $1$；若改加 $\left(100,0\right)$，三点不共线，$\left\lvert r\right\rvert<1$．
+\item “相关系数变大”指 $r$ 的值变大，负相关时 $\left\lvert r\right\rvert$ 增大意味着 $r$ 变小．
+\end{points}
+\end{attention}
+
+\importance{2}
+% 题源ID：L03-MMS2-E07；类别：原题；精确路径：素材/2025二模/07-2025徐汇二模.pdf；题号：T14；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2025徐汇二模·T14][36mm]
+在研究线性回归模型时，若样本数据 $\left(x_i,y_i\right)$（$i=1,2,3,\cdots,n$）所对应的点都在直线 $y=-\dfrac13x+2$ 上，则两组数据 $x_i$ 和 $y_i$（$i=1,2,3,\cdots,n$）的线性相关系数为\choice{$\mathrm A$}
+\begin{choices}(4)
+\task $-1$
+\task $1$
+\task $-\dfrac13$
+\task $2$
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:r}（样本相关系数）；由样本点满足的线性关系得 $l_{xy}$、$l_{yy}$ 与 $l_{xx}$ 的关系，再由相关系数的定义计算．
+\end{approach}
+
+\begin{solution}
+由 $y_i=-\dfrac13x_i+2$，得 $\bar y=-\dfrac13\bar x+2$，$y_i-\bar y=-\dfrac13\left(x_i-\bar x\right)$．
+
+于是 $l_{xy}=-\dfrac13l_{xx}$，$l_{yy}=\dfrac19l_{xx}$．
+
+由样本相关系数的定义（\mbox{结论~\ref{c2:r}（1）}），$r=\dfrac{-\frac13l_{xx}}{\sqrt{l_{xx}\cdot\frac19l_{xx}}}=-1$．
+
+\result{故选 $\mathrm A$．}
+\end{solution}
+
+\begin{remark}
+样本点都在斜率为负的直线上，由\mbox{结论~\ref{c2:r}（2）}可得 $r=-1$．
+
+直线的斜率 $-\dfrac13$ 不是相关系数．
+\end{remark}
+
+\importance{3}
+% 题源ID：L03-MMS2-E08；类别：规范化整理；精确路径：素材/2024二模/01-2024浦东二模.pdf；题号：T15；范围：删去“我们”；散点图按原图重绘，各点坐标取自同一组数据在 2025奉贤二模T9 中给出的数据表（与原图一致）．
+\begin{example}[2024浦东二模·T15][40mm][\FigPriceDemand]
+通过随机抽样，绘制了如右图所示的某种商品每千克价格（单位：百元）与该商品消费者年需求量（单位：千克）的散点图．若去掉图中右下方的点 $A$，则下列说法正确的是\choice{$\mathrm D$}
+\begin{choices}(1)
+\task “每千克价格”与“年需求量”这两个变量由负相关变为正相关
+\task “每千克价格”与“年需求量”这两个变量的线性相关程度不变
+\task “每千克价格”与“年需求量”这两个变量的线性相关系数变大
+\task “每千克价格”与“年需求量”这两个变量的线性相关系数变小
+\end{choices}
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:r}（样本相关系数）；解法一：数形结合，由散点图判断线性相关程度的变化与 $r$ 的符号；解法二：由各点坐标计算去掉 $A$ 前后的相关系数．
+\end{approach}
+
+\begin{solution}
+\method{解法一（数形结合）}由散点图，年需求量随价格的增大而减小，两变量负相关，$r<0$．
+
+点 $A\left(10,1\right)$ 远离其余各点所在的直线，去掉 $A$ 后，其余各点更集中地分布在一条斜率为负的直线附近，线性相关程度增强，$\left\lvert r\right\rvert$ 变大．
+
+由 $r<0$，$r$ 变小，A、B、C 错误，D 正确．
+
+\result{故选 $\mathrm D$．}
+
+\method{解法二（坐标计算）}以图中各点的坐标计算．
+
+$10$ 个点的 $\bar x=5.8$，$\bar y=2.1$，$l_{xy}=-11.86$，$l_{xx}=28.72$，$l_{yy}=6.58$，由\mbox{结论~\ref{c2:r}（1）}，$r\approx-0.863$；去掉 $A$ 后，$l_{xy}\approx-6.727$，$l_{xx}=9.12$，$l_{yy}\approx5.236$，$r\approx-0.973$．
+
+\result{$r$ 变小，故选 $\mathrm D$．}
+
+\centerfigure{\FigPriceDemandLines}{$l_1$、$l_2$ 分别为含 $A$、去掉 $A$ 时的经验回归直线}
+\end{solution}
+
+\begin{remark}
+负相关时，“线性相关程度增强”对应 $\left\lvert r\right\rvert$ 增大、$r$ 减小；判断“变大”“变小”须考虑 $r$ 的符号．
+\end{remark}
+
+\section{一元线性回归模型}
+
+两个变量线性相关时，以\term{经验回归方程} $\hat y=\hat bx+\hat a$ 刻画 $y$ 随 $x$ 变化的规律，并对 $y$ 作出预测．
+
+\begin{conclusion}[最小二乘法与残差]\label{c2:ls}
+\begin{points}
+\item 使 $Q\left(a,b\right)=\sum\limits_{i=1}^n\left(y_i-bx_i-a\right)^2$ 取最小值的 $\hat b=\dfrac{l_{xy}}{l_{xx}}=\dfrac{\sum x_iy_i-n\bar x\bar y}{\sum x_i^2-n\bar x^2}$，$\hat a=\bar y-\hat b\bar x$；经验回归直线过\term{样本中心} $\left(\bar x,\bar y\right)$．
+\item \term{残差}（离差）$\hat e_i=y_i-\hat y_i$；残差平方和 $\sum\hat e_i^2$ 称为\term{拟合误差}，越小则拟合效果越好．
+\item 非线性关系经变换化为线性关系：$y=c\,\mathrm e^{dx}$（$c>0$）两边取自然对数得 $\ln y=\ln c+dx$，$\ln y$ 与 $x$ 线性相关；再对新变量求经验回归方程．
+\end{points}
+\end{conclusion}
+
+\centerfigure{\FigResidualLine}{残差为样本点与经验回归直线的纵向差，残差之和为 $0$}
+
+\begin{explanation}
+已知斜率求截距或未知数据时，由经验回归直线过样本中心列方程．
+\end{explanation}
+
+\begin{attention}
+\begin{points}
+\item 预测值是 $y$ 的平均水平的估计，不是确定值．
+\item 自变量超出样本范围的预测不可靠．
+\item 非线性模型求出线性方程后，须还原为原变量的关系．
+\end{points}
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS2-E09；类别：原题；精确路径：素材/2024二模/08-2024徐汇二模.pdf；题号：T14；范围：保留原题与选项，仅统一符号和排版．
+\begin{example}[2024徐汇二模·T14][40mm][\aux{\FigXuhuiReg}]
+为了研究 $y$ 关于 $x$ 的线性相关关系，收集了 $5$ 组样本数据（见下表），若已求得一元线性回归方程为 $\hat y=ax+0.34$，则下列选项中正确的是\choice{$\mathrm D$}
+\begin{datatable}{cccccc}
+$x$ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$y$ & 0.5 & 0.9 & 1 & 1.1 & 1.5\\
+\end{datatable}
+\begin{choices}(1)
+\task $a=0.21$
+\task 当 $x=8$ 时，$y$ 的预测值为 $2.2$
+\task 样本数据 $y$ 的第 $40$ 百分位数为 $1$
+\task 去掉样本点 $\left(3,1\right)$ 后，$x$ 与 $y$ 的样本相关系数 $r$ 不会改变
+\end{choices}
+\end{example}
+
+\begin{approach}
+A、B 项：结论~\ref{c2:ls}，回归直线过样本中心；C 项：结论~\ref{c2:pct}（百分位数）；D 项：结论~\ref{c2:r}，比较去掉样本中心前后的 $l_{xy}$、$l_{xx}$、$l_{yy}$．
+\end{approach}
+
+\begin{thinkmap}
+\cue{特征：$\bar x=3$，$\bar y=1$，选项 D 中去掉的点 $\left(3,1\right)$ 是样本中心}{A、B 项由经验回归直线过样本中心求 $a$；D 项中去掉样本中心后平均数不变，该点在 $l_{xy}$、$l_{xx}$、$l_{yy}$ 中对应的项都为 $0$，$r$ 不变．}
+\end{thinkmap}
+
+\begin{solution}
+$\bar x=3$，$\bar y=\dfrac{5}5=1$，样本中心为 $\left(3,1\right)$．
+\begin{labelled}
+\item[A：]由经验回归直线过样本中心（\mbox{结论~\ref{c2:ls}（1）}），$1=3a+0.34$，$a=0.22$，A 错误．
+\item[B：]$\hat y=0.22\times8+0.34=2.1$，B 错误．
+\item[C：]$5\times40\%=2$ 是整数，由百分位数的定义，第 $40$ 百分位数为 $\dfrac{0.9+1}2=0.95$，C 错误．
+\item[D：]$\left(3,1\right)$ 是样本中心（右图）．
+
+去掉后，剩余 $4$ 个点的平均数仍为 $\dfrac{15-3}4=3$、$\dfrac{5-1}4=1$；该点在 $l_{xy}$、$l_{xx}$、$l_{yy}$ 中对应的项都为 $0$，三者不变．
+
+由\mbox{结论~\ref{c2:r}（1）}，$r$ 不变，D 正确．
+\end{labelled}
+\result{故选 $\mathrm D$．}
+\end{solution}
+
+\begin{remark}
+去掉（或增加）样本中心这一点，平均数与 $l_{xy}$、$l_{xx}$、$l_{yy}$ 都不变，故经验回归方程与相关系数都不变．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS2-E10；类别：规范化整理；精确路径：素材/2023二模/11-2023长宁二模.pdf；题号：T19；范围：“近 6 年”与表中 5 年数据不一致，改为“2018 年至 2022 年”；第（2）问回归方程的记号统一为 û=b̂t+â，删去附录公式（见结论），其余不变．
+\begin{example}[2023长宁二模·T19][85mm]
+某地新能源汽车保有量符合阻滞型增长模型 $x\left(t\right)=\dfrac M{1+\lambda\mathrm e^{-rt}}$，其中 $x\left(t\right)$ 为自统计之日起，经过 $t$ 年后该地新能源汽车保有量，$\lambda$ 和 $r$ 为增长系数，$M$ 为饱和量．下表是该地 2018 年至 2022 年年底的新能源汽车保有量（单位：万辆）．
+\begin{datatable}{cccccc}
+年份 & 2018 & 2019 & 2020 & 2021 & 2022\\
+\midrule
+$t$ & 0 & 1 & 2 & 3 & 4\\
+保有量 $x\left(t\right)$ & 9.6 & 12.9 & 17.1 & 23.2 & 31.4\\
+\end{datatable}
+假设该地新能源汽车饱和量 $M=290$ 万辆．
+\begin{parts}
+\item 若 $r=0.31$，假定 2018 年数据满足公式 $x\left(t\right)=\dfrac M{1+\lambda\mathrm e^{-rt}}$，计算 $\lambda$ 的值（精确到 $0.01$），并估算 2023 年年底该地新能源汽车保有量（精确到 $0.1$ 万辆）；
+\item 设 $y=\dfrac M{x\left(t\right)}-1$，已知 $\ln y$ 与 $t$ 线性相关，依据表中数据，利用线性回归分析确定 $\lambda$ 和 $r$ 的值（精确到 $0.01$）．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:ls}（最小二乘法与残差）；第（1）问：代入 $t=0$ 的数据求 $\lambda$，再代入 $t=5$ 预测；第（2）问：两边取自然对数化为线性关系，由最小二乘法求经验回归方程，再还原为 $\lambda$、$r$．
+\end{approach}
+
+\begin{thinkmap}
+（2）\cue{特征：$y=\frac M{x\left(t\right)}-1=\lambda\mathrm e^{-rt}$ 是指数型关系}{两边取自然对数化为线性关系 $\ln y=\ln\lambda-rt$，对 $\left(t,\ln y\right)$ 用最小二乘法；$y$ 与 $t$ 不是线性关系，对 $\left(t,y\right)$ 求线性回归不符合模型．}
+
+\map{$\lambda=\mathrm e^{\hat a}$，$r=-\hat b$\from$\hat u=\hat a+\hat bt$\from{}对 $\left(t,u\right)$ 用最小二乘法（$u=\ln y$）}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 2018 年对应 $t=0$，由 $x\left(0\right)=\dfrac{290}{1+\lambda}=9.6$，得 $\lambda=\dfrac{290}{9.6}-1\approx29.21$．
+
+2023 年对应 $t=5$，$x\left(5\right)=\dfrac{290}{1+29.21\,\mathrm e^{-0.31\times5}}=\dfrac{290}{1+29.21\,\mathrm e^{-1.55}}\approx40.3$．
+
+\result{所以 2023 年年底保有量约为 $40.3$ 万辆．}
+\item 由 $x\left(t\right)=\dfrac M{1+\lambda\mathrm e^{-rt}}$，得 $y=\dfrac M{x\left(t\right)}-1=\lambda\mathrm e^{-rt}$．
+
+由\mbox{结论~\ref{c2:ls}（3）}，两边取自然对数，$\ln y=\ln\lambda-rt$，记 $u=\ln y$，则 $u$ 与 $t$ 线性相关．
+
+由表中数据，$u$ 的值依次约为 $3.3745,3.0672,2.7700,2.4423,2.1085$，$\bar t=2$，$\bar u\approx2.7525$，$l_{tu}\approx-3.1568$，$l_{tt}=10$．
+
+由\mbox{结论~\ref{c2:ls}（1）}，
+$$
+\hat b=\frac{l_{tu}}{l_{tt}}\approx-0.3157,\quad\hat a=\bar u-\hat b\bar t\approx2.7525+0.6314=3.3838 ,
+$$
+经验回归方程为 $\hat u=3.3838-0.3157t$，散点与经验回归直线如下图．
+\centerfigure{\FigLogLinear}{$u=\ln y$ 的五个散点贴近经验回归直线 $\hat u=3.3838-0.3157t$}
+
+\result{比较 $u=\ln\lambda-rt$，得 $\ln\lambda=3.3838$，$\lambda=\mathrm e^{3.3838}\approx29.48$，$r\approx0.32$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+第（1）问只用 2018 年一组数据确定 $\lambda$，第（2）问用五组数据由最小二乘法确定 $\lambda$、$r$，后者利用了全部数据．
+
+取对数后 $\ln\lambda$ 是截距、$-r$ 是斜率，须还原为原参数．
+\end{remark}
+
+\section{列联表与独立性检验}
+
+\begin{conclusion}[独立性检验]\label{c2:chi}
+\begin{points}
+\item 两个分类变量的 $2\times2$ \term{列联表}中四个频数为 $a,b$（第一行）与 $c,d$（第二行），$n=a+b+c+d$，则 $\chi^2=\dfrac{n\left(ad-bc\right)^2}{\left(a+b\right)\left(c+d\right)\left(a+c\right)\left(b+d\right)}$．
+\item \term{零假设} $H_0$：两个分类变量没有关联．$\chi^2\geq x_\alpha$ 时，依据\term{显著性水平} $\alpha$ 的\term{独立性检验}推断 $H_0$ 不成立，认为两个变量有关联，犯错误的概率不超过 $\alpha$；$\chi^2<x_\alpha$ 时，没有充分证据推断 $H_0$ 不成立．
+\item 教材给出的临界值（$P\left(\chi^2\geq x_\alpha\right)\approx\alpha$）：
+\end{points}
+\begin{datatable}{ccccccc}
+$\alpha$ & $0.10$ & $0.05$ & $0.025$ & $0.01$ & $0.005$ & $0.001$\\
+\midrule
+$x_\alpha$ & $2.706$ & $3.841$ & $5.024$ & $6.635$ & $7.879$ & $10.828$\\
+\end{datatable}
+\end{conclusion}
+
+\begin{explanation}
+$H_0$ 成立时，各行的比例应接近，$ad-bc$ 接近 $0$，$\chi^2$ 较小．
+
+各频数有公因数 $k$ 时，先约去 $k$ 计算 $\chi^2$，再乘 $k$：各频数同乘 $k$ 时 $\chi^2$ 变为原来的 $k$ 倍，同样的比例差异在样本量较大时才能推断有关联．
+\end{explanation}
+
+\begin{attention}
+同一 $\chi^2$ 依据不同的显著性水平，结论可能不同：$\chi^2=5$ 时，依据 $\alpha=0.05$ 的独立性检验能认为有关联，依据 $\alpha=0.01$ 则不能．
+
+$\chi^2<x_\alpha$ 时的结论是“没有充分证据认为有关联”，不能写成“两变量无关”．
+\end{attention}
+
+\importance{3}
+% 题源ID：L03-MMS2-E11；类别：原题；精确路径：素材/2025二模/14-2025ÇàĈÖĥŝÄ£.pdf（2025青浦二模）；题号：T19（1）；范围：保留题首、列联表与第（1）问，删去第（2）（3）问，临界值见结论．
+\begin{example}[2025青浦二模·T19（1）][55mm][{\begin{datatable}{cccc}
+产品 & 合格 & 不合格 & 合计\\
+\midrule
+调试前 & $45$ & $15$ & $60$\\
+调试后 & $35$ & $5$ & $40$\\
+\midrule
+合计 & $80$ & $20$ & $100$\\
+\end{datatable}}]
+某工厂生产某款电池，在满电状态下能够持续放电时间不低于 $10$ 小时的为合格品．工程师选择某台生产电池的机器进行参数调试，在调试前后，分别在其产品中随机抽取样本数据进行统计，制作了如右的 $2\times2$ 列联表．根据表中数据，依据显著性水平 $\alpha=0.01$ 的独立性检验，能否认为参数调试与产品质量有关联．
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:chi}（独立性检验）；独立性检验（$\chi^2$），与临界值 $x_{0.01}=6.635$ 比较．
+\end{approach}
+
+\begin{solution}
+零假设 $H_0$：参数调试与产品质量无关联．
+
+由\mbox{结论~\ref{c2:chi}（1）}，
+$$
+\chi^2=\frac{100\times\left(45\times5-15\times35\right)^2}{60\times40\times80\times20}=\frac{100\times300^2}{3840000}\approx2.344 .
+$$
+
+由临界值表，$x_{0.01}=6.635$，$\chi^2\approx2.344<6.635$．\result{由\mbox{结论~\ref{c2:chi}（2）}，依据 $\alpha=0.01$ 的独立性检验，没有充分证据推断 $H_0$ 不成立，即不能认为参数调试与产品质量有关联．}
+\end{solution}
+
+\begin{remark}
+调试前、后的合格率分别为 $75\%$ 与 $87.5\%$，样本中有差异，但 $\chi^2$ 未达到临界值，这一差异不足以推断两变量有关联．
+\end{remark}
+
+\section{综合运用}
+
+\importance{2}
+% 题源ID：L03-MMS2-E12；类别：规范化整理；精确路径：素材/2023二模/08-2023ğĈĈÖĥŝÄ£.pdf（2023黄浦二模）；题号：T19；范围：“请列出”改为“列出”，“试估计”改为“估计”，“判断能否有 95% 的把握认为”改述为“依据显著性水平 α=0.05 的独立性检验，判断能否认为”；两幅频率分布直方图按原图重绘，临界值见结论．
+\begin{example}[2023黄浦二模·T19][85mm]
+将某工厂的工人按年龄分成两组：“35 周岁及以上”“35 周岁以下”，从每组中随机抽取 $80$ 人，将他们的绩效分数分成 $5$ 组：$\left[50,60\right)$、$\left[60,70\right)$、$\left[70,80\right)$、$\left[80,90\right)$、$\left[90,100\right]$，分别加以统计，得到下列频率分布直方图．该工厂规定绩效分数不少于 $80$ 者为生产标兵．
+\centerfigure{\FigTwoAgeHist}{}
+\begin{parts}
+\item 列出 $2\times2$ 列联表，并依据显著性水平 $\alpha=0.05$ 的独立性检验，判断能否认为是否为生产标兵与工人所在的年龄组有关；
+\item 若已知该工厂工人中生产标兵的占比为 $30\%$，估计该厂 35 周岁以下的工人所占的百分比以及生产标兵中 35 周岁以下的工人所占的百分比．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:hist}（频率分布直方图）、结论~\ref{c2:chi}（独立性检验）；第（1）问：由直方图求各组生产标兵的人数，再作独立性检验（$\chi^2$）；第（2）问：以频率估计概率，由全概率公式与贝叶斯公式求解．
+\end{approach}
+
+\begin{thinkmap}
+（2）\cue{题设：已知全厂标兵占比 $30\%$ 与两组的标兵率；两组各抽 $80$ 人由抽样设计决定}{全厂年龄构成 $p$ 由全概率公式反求，标兵中的占比由贝叶斯公式求出；样本比例 $\frac{80}{160}$ 不反映全厂的年龄构成．}
+
+\map{$0.25\left(1-p\right)+0.375p=0.3$\so$p=0.4$\so{}贝叶斯公式\so$\frac{0.4\times0.375}{0.3}=0.5$}
+\end{thinkmap}
+
+\begin{solution}
+\begin{parts}
+\item 由\mbox{结论~\ref{c2:hist}（1）}，35 周岁及以上组中生产标兵的频率为 $\left(0.020+0.005\right)\times10=0.25$，人数为 $80\times0.25=20$；35 周岁以下组为 $\left(0.0325+0.005\right)\times10=0.375$，人数为 $30$．
+
+列联表如下：
+\begin{datatable}{cccc}
+& 35 周岁及以上 & 35 周岁以下 & 合计\\
+\midrule
+生产标兵 & $20$ & $30$ & $50$\\
+非生产标兵 & $60$ & $50$ & $110$\\
+\midrule
+合计 & $80$ & $80$ & $160$\\
+\end{datatable}
+零假设 $H_0$：是否为生产标兵与年龄组无关．
+
+由\mbox{结论~\ref{c2:chi}（1）}，
+$$
+\chi^2=\frac{160\times\left(20\times50-30\times60\right)^2}{50\times110\times80\times80}=\frac{32}{11}\approx2.909<3.841 .
+$$
+\result{由\mbox{结论~\ref{c2:chi}（2）}，依据 $\alpha=0.05$ 的独立性检验，不能认为是否为生产标兵与年龄组有关．}
+\item 以频率估计概率，35 周岁及以上、35 周岁以下的工人为生产标兵的概率分别为 $0.25$、$0.375$．
+
+设 35 周岁以下的工人占比为 $p$，由全概率公式，
+$$
+0.25\left(1-p\right)+0.375p=0.3 ,
+$$
+解得 $p=0.4$，即 35 周岁以下的工人约占 $40\%$．
+
+由条件概率公式（贝叶斯公式），生产标兵中 35 周岁以下的工人所占比例为 $\dfrac{0.4\times0.375}{0.3}=0.5$，即约占 $50\%$．
+
+\result{所以该厂 35 周岁以下的工人约占 $40\%$，生产标兵中 35 周岁以下的工人约占 $50\%$．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+两组各抽 $80$ 人，样本中两组人数相同，不能代表全厂的年龄构成．
+\end{remark}
+
+\importance{2}
+% 题源ID：L03-MMS2-E13；类别：规范化整理；精确路径：素材/2023二模/03-2023嘉定二模.pdf；题号：T19；范围：“请问……是否有显著差异”改为“判断……是否有显著差异”，补充显著性水平 α=0.05（原卷附 P(χ²≥3.841)≈0.05）；茎叶图改为表格．
+\begin{example}[2023嘉定二模·T19][85mm]
+李先生为了比较上下班的通勤时间，记录了 $20$ 个工作日内，家里到单位的上班时间以及同路线返程的下班时间（单位：分钟），如下茎叶图显示两类时间的共 $40$ 个记录：
+\begin{stemleaf}{r|c|l}
+上班时间 & & 下班时间\\
+\hline
+9\enspace8\enspace8\enspace7 & 3 & 6\enspace7\enspace8\enspace8\enspace8\enspace9\\
+6\enspace5\enspace4\enspace4\enspace3\enspace3\enspace2\enspace2\enspace2\enspace1\enspace1\enspace0 & 4 & 0\enspace0\enspace1\enspace3\enspace3\enspace3\enspace3\enspace4\enspace4\enspace5\enspace5\\
+4\enspace2\enspace2\enspace1 & 5 & 1\enspace7\\
+& 6 & 4\\
+\end{stemleaf}
+\begin{parts}
+\item 求出这 $40$ 个通勤记录的中位数 $M$，并完成下列 $2\times2$ 列联表；
+\begin{datatable}{ccc}
+& 超过 $M$ & 不超过 $M$\\
+\midrule
+上班时间 & &\\
+下班时间 & &\\
+\end{datatable}
+\item 根据列联表中的数据，判断上下班的通勤时间是否有显著差异（显著性水平 $\alpha=0.05$），并说明理由．
+\end{parts}
+\end{example}
+
+\begin{approach}
+结论~\ref{c2:pct}（百分位数）、结论~\ref{c2:chi}（独立性检验）；第（1）问：由百分位数的定义求中位数，以中位数为界将数据分为两类；第（2）问：独立性检验（$\chi^2$）．
+\end{approach}
+
+\begin{solution}
+\begin{parts}
+\item 将 $40$ 个记录从小到大排列：不超过 $39$ 的有 $4+6=10$ 个，等于 $40$ 的有 $3$ 个，等于 $41$ 的有 $3$ 个，等于 $42$ 的有 $3$ 个，累计 $19$ 个；等于 $43$ 的有 $2+4=6$ 个，故第 $20$、$21$ 个数据都是 $43$．
+
+$40\times50\%=20$ 是整数，由结论~\ref{c2:pct}，$M=\dfrac{43+43}2=43$．
+
+上班时间中超过 $43$ 的记录为 $44$、$44$、$45$、$46$、$51$、$52$、$52$、$54$，共 $8$ 个；下班时间中超过 $43$ 的记录为 $44$、$44$、$45$、$45$、$51$、$57$、$64$，共 $7$ 个．
+
+列联表如下：
+\begin{datatable}{cccc}
+& 超过 $M$ & 不超过 $M$ & 合计\\
+\midrule
+上班时间 & $8$ & $12$ & $20$\\
+下班时间 & $7$ & $13$ & $20$\\
+\midrule
+合计 & $15$ & $25$ & $40$\\
+\end{datatable}
+
+\result{所以 $M=43$，列联表如上．}
+\item 零假设 $H_0$：通勤时间是否超过 $M$ 与上班、下班无关．
+
+由\mbox{结论~\ref{c2:chi}（1）}，
+$$
+\chi^2=\frac{40\times\left(8\times13-12\times7\right)^2}{20\times20\times15\times25}=\frac8{75}\approx0.107<3.841 .
+$$
+\result{由\mbox{结论~\ref{c2:chi}（2）}，依据 $\alpha=0.05$ 的独立性检验，没有充分证据推断 $H_0$ 不成立，故不能认为上下班的通勤时间有显著差异．}
+\end{parts}
+\end{solution}
+
+\begin{remark}
+中位数须按全部 $40$ 个数据计算．
+\end{remark}

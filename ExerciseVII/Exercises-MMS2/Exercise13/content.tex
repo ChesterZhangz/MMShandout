@@ -1,0 +1,246 @@
+% !FRR editorial-standard: 2026-07
+\unit{13}
+\label{m2:ex:13}
+
+对应寒假讲义第七课的前两个板块：空间问题平面化，几何条件代数化．展开与翻折时，保持不变的长度与角将空间问题化为平面问题；线面平行将直线到平面的距离化为点到平面的距离；建立坐标系后，垂直、夹角、体积与点在曲线上等几何条件都化为数量积与方程．
+
+% 题源ID：EVII-M2-13-P01；类别：规范化整理；精确路径：素材/2025一模/07-2025徐汇一模.pdf（第1页，答案第5页）；题号：T11；范围：删去题首背景“徐汇滨江作为……拍照留念”与原题照片，保留数据与设问；答案与原卷 5√17 一致．
+\difficulty{1}
+\begin{exercise}[2025徐汇一模·T11]
+一个花盆可视作两个圆台的组合体，上面圆台的上、下底面直径分别为 $30\ \mathrm{cm}$ 和 $26\ \mathrm{cm}$，下面圆台的上、下底面直径分别为 $24\ \mathrm{cm}$ 和 $18\ \mathrm{cm}$，且两个圆台侧面展开图的圆弧所对的圆心角相等．若上面圆台的高为 $8\ \mathrm{cm}$，则该花盆上、下两部分母线长的总和为\blank[4em]{$5\sqrt{17}$}$\ \mathrm{cm}$．
+\end{exercise}
+\begin{solution}
+设圆台上、下底面半径分别为 $r$、$R$（$r<R$），母线长为 $l$，将圆台补成圆锥，设大圆锥的母线长为 $L$．由相似，$\dfrac rR=\dfrac{L-l}L$，得 $L=\dfrac{Rl}{R-r}$．侧面展开图是扇环，圆心角为 $\theta=\dfrac{2\pi R}L=\dfrac{2\pi\left(R-r\right)}l$．
+
+上面圆台的两底面半径为 $15$、$13$，高为 $8$，母线长 $l_1=\sqrt{8^2+\left(15-13\right)^2}=2\sqrt{17}$．下面圆台的两底面半径为 $12$、$9$．由圆心角相等，$\dfrac{15-13}{l_1}=\dfrac{12-9}{l_2}$，得 $l_2=3\sqrt{17}$．
+
+因此，母线长的总和为 $5\sqrt{17}\ \mathrm{cm}$．
+\end{solution}
+\begin{remark}
+展开图的圆心角由补成的圆锥决定，化为两底面半径之差与母线长之比；圆心角相等即两个圆台的母线与轴所成的角相等．
+\end{remark}
+
+% 题源ID：EVII-M2-13-P02；类别：规范化整理；精确路径：素材/2025一模/10-2025静安一模.pdf（第2页，答案第5页）；题号：T15；范围：“如图是一个水平放置的△ABC”改述为“在水平放置的 △ABC 中”，并写明垂足 D 在边 AB 上；题图按题设数据重画；选项不变；答案与原卷 D 一致．
+\difficulty{2}
+\begin{exercise}[2025静安一模·T15]
+我国古代数学著作《九章算术》中将四个面都是直角三角形的四面体叫做鳖臑．在水平放置的 $\triangle ABC$ 中，$CD\perp AB$，垂足 $D$ 在边 $AB$ 上，$\angle A=30^\circ$，$\angle B=45^\circ$（如图~\ref{fig:m2-13:fold-triangle}）．现将 $\mathrm{Rt}\triangle ACD$ 沿 $CD$ 折起，使点 $A$ 移动到点 $A'$，使得四面体 $A'BCD$ 恰好是一个鳖臑，则二面角 $A'-CD-B$ 的大小为\choice{$\mathrm D$}
+\begin{choices}(4)
+  \task $60^\circ$
+  \task $90^\circ$
+  \task $\arctan2$
+  \task $\arccos\dfrac{\sqrt3}3$
+\end{choices}
+% !FRR necessary-exercise-figure: 原卷附图给出 D 在 B、A 之间及翻折前的平面位置，读图确定翻折对象．
+\centerfigure[fig:m2-13:fold-triangle]{%
+  \begin{tikzpicture}[scale=1.25]
+    \draw[line width=.7pt,draw=mmsInk] (-1,0)--(1.7321,0)--(0,-1)--cycle;
+    \draw[line width=.8pt,draw=mmsMain] (0,0)--(0,-1);
+    \draw[draw=mmsMuted,line width=.45pt] (0,-0.14)--(0.14,-0.14)--(0.14,0);
+    \node[left] at (-1,0) {$B$};
+    \node[right] at (1.7321,0) {$A$};
+    \node[above] at (0,0) {$D$};
+    \node[below] at (0,-1) {$C$};
+  \end{tikzpicture}%
+}{翻折前的 $\triangle ABC$，$CD\perp AB$}
+\end{exercise}
+\begin{solution}
+选 $\mathrm D$．设 $CD=1$，则 $BD=1$，$AD=\sqrt3$．翻折后 $A'D\perp CD$，$BD\perp CD$，故 $CD\perp$ 平面 $A'DB$，$\angle A'DB=\theta$ 是二面角 $A'-CD-B$ 的平面角，且 $CD\perp A'B$．$\triangle A'DC$、$\triangle BDC$ 都是直角三角形，只须 $\triangle A'DB$、$\triangle A'BC$ 也是直角三角形．
+
+$\triangle A'DB$ 中 $A'D=\sqrt3>DB=1$，直角不在 $A'$ 处．
+\begin{branches}
+  \item[直角在 $D$ 处时：] $\theta=90^\circ$，$A'B=2$，又 $BC=\sqrt2$，$A'C=2$，$\triangle A'BC$ 不是直角三角形；
+  \item[直角在 $B$ 处时：] $A'B\perp BD$，又 $A'B\perp CD$，故 $A'B\perp$ 平面 $BCD$，$A'B\perp BC$，四个面都是直角三角形，此时 $\cos\theta=\dfrac{DB}{A'D}=\dfrac{\sqrt3}3$．
+\end{branches}
+因此 $\theta=\arccos\dfrac{\sqrt3}3$；$\tan\theta=\sqrt2\neq2$，$\mathrm A$、$\mathrm B$、$\mathrm C$ 均错误．
+\end{solution}
+\begin{remark}
+翻折中 $A'D$、$CD$ 的长度与 $A'D\perp CD$ 保持不变，二面角的平面角为 $\angle A'DB$；再按 $\triangle A'DB$ 的直角顶点分类，在平面三角形中求角．
+\end{remark}
+
+% 题源ID：EVII-M2-13-P07；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/04-2025长宁一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T2；范围：保留原题，仅统一符号和排版．教学功能：圆锥的高由轴截面中的直角三角形确定．
+\difficulty{1}
+\begin{exercise}[2025长宁一模·T2]
+已知圆锥的底面半径为 $1$，母线长为 $2$，则该圆锥的体积是\blank[4em]{$\dfrac{\sqrt3\pi}3$}（结果保留 $\pi$）．
+\end{exercise}
+\begin{solution}
+圆锥的高 $h=\sqrt{2^2-1^2}=\sqrt3$，故体积 $V=\dfrac13\pi\times1^2\times\sqrt3=\dfrac{\sqrt3\pi}3$．
+\end{solution}
+
+% 题源ID：EVII-M2-13-P08；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/11-2025松江二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T4；范围：保留原题，仅统一向量符号和排版．教学功能：空间垂直条件化为数量积方程．
+\difficulty{1}
+\begin{exercise}[2025松江二模·T4]
+已知空间向量 $\overrightarrow a=\left(2,\lambda,3\right)$，$\overrightarrow b=\left(-4,2,2\right)$，若 $\overrightarrow a\perp\overrightarrow b$，则 $\lambda=$\blank[3em]{$1$}．
+\end{exercise}
+\begin{solution}
+由 $\overrightarrow a\cdot\overrightarrow b=0$，得 $2\times\left(-4\right)+2\lambda+3\times2=0$，即 $2\lambda-2=0$，故 $\lambda=1$．
+\end{solution}
+
+% 题源ID：EVII-M2-13-P09；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025一模/06-2025嘉定一模.pdf（题面物理第1页，参考答案物理第5页）；题号：T5；范围：保留原题，仅统一符号和排版．教学功能：由双曲线标准方程确定几何参数．
+\difficulty{1}
+\begin{exercise}[2025嘉定一模·T5]
+已知双曲线 $C\colon\dfrac{x^2}3-\dfrac{y^2}2=1$，则双曲线 $C$ 的离心率为\blank[4em]{$\dfrac{\sqrt{15}}3$}．
+\end{exercise}
+\begin{solution}
+由标准方程，$a^2=3$，$b^2=2$，故 $c^2=a^2+b^2=5$，离心率 $e=\dfrac ca=\dfrac{\sqrt5}{\sqrt3}=\dfrac{\sqrt{15}}3$．
+\end{solution}
+
+% 题源ID：EVII-M2-13-P10；类别：原题；精确路径：课程LaTeX/FirstRoundReview/素材/2025二模/05-2025闵行二模.pdf（题面物理第1页，参考答案物理第5页）；题号：T6；范围：保留原题，仅统一符号和排版．教学功能：平面平行条件化为坐标行列式方程．
+\difficulty{1}
+\begin{exercise}[2025闵行二模·T6]
+已知 $\overrightarrow a=\left(3,4\right)$，$\overrightarrow b=\left(\cos\alpha,\sin\alpha\right)$，且 $\overrightarrow a$ 与 $\overrightarrow b$ 平行，则 $\tan\alpha=$\blank[4em]{$\dfrac43$}．
+\end{exercise}
+\begin{solution}
+由平行条件，$3\sin\alpha-4\cos\alpha=0$．若 $\cos\alpha=0$，则 $\sin\alpha=0$，与 $\sin^2\alpha+\cos^2\alpha=1$ 矛盾，故 $\cos\alpha\neq0$，$\tan\alpha=\dfrac43$．
+\end{solution}
+
+% 题源ID：EVII-M2-13-P03；类别：原题；精确路径：2027Winter/references/2026全国一卷.pdf（第2页；网上取得的非官方排版，https://gaokao-math.pages.dev/普通高考/2026/2026全国1(山东,广东,湖南,湖北,河北,江苏,福建,浙江,河南,江西,安徽).pdf）；题号：T15；范围：保留原题，仅统一符号和排版；题图按题设数据重画；原卷无答案，答案自解并经 checks/verify.py 坐标验算．
+\difficulty{2}
+\begin{exercise}[2026全国一卷·T15][][{\begin{minipage}[t]{4.2cm}\EVFigMTwoXIIIPrism\end{minipage}}]
+如图~\ref{fig:m2-13:prism}，在直三棱柱 $ABC-A_1B_1C_1$ 中，$\angle ACB=90^\circ$，$AC=BC$，$D$、$E$ 分别为 $AB$、$AC_1$ 的中点．
+
+\begin{parts}
+  \item
+  证明：$DE\parallel$ 平面 $BCC_1B_1$；
+  % !FRR necessary-exercise-figure: 原卷附图，标明 D、E 的位置与棱柱的放置方式．
+
+  \answerspace{8}
+
+  \item
+  设 $CC_1=2$，直线 $DE$ 与平面 $ACC_1A_1$ 所成的角为 $45^\circ$，求直线 $DE$ 到平面 $BCC_1B_1$ 的距离．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 在 $\triangle ABC_1$ 中，$D$、$E$ 分别为 $AB$、$AC_1$ 的中点，故 $DE\parallel BC_1$．$BC_1\subset$ 平面 $BCC_1B_1$，$DE\not\subset$ 平面 $BCC_1B_1$，故 $DE\parallel$ 平面 $BCC_1B_1$．
+  \item $BC\perp AC$，$BC\perp CC_1$，$AC\cap CC_1=C$，故 $BC\perp$ 平面 $ACC_1A_1$，$C_1C$ 是 $BC_1$ 在该平面上的射影，$BC_1$ 与平面 $ACC_1A_1$ 所成的角为 $\angle BC_1C$．由 $DE\parallel BC_1$，$\angle BC_1C=45^\circ$，$BC=CC_1=2$，$AC=2$．
+
+  由第（1）问，$DE\parallel$ 平面 $BCC_1B_1$，直线 $DE$ 到该平面的距离等于点 $D$ 到该平面的距离．由 $AC\perp BC$，$AC\perp CC_1$ 得 $AC\perp$ 平面 $BCC_1B_1$，点 $A$ 到该平面的距离为 $AC=2$，$D$ 为 $AB$ 的中点，$B$ 在平面内，故点 $D$ 到平面的距离为 $\dfrac12AC=1$．
+
+  因此，直线 $DE$ 到平面 $BCC_1B_1$ 的距离为 $1$．
+\end{parts}
+\end{solution}
+\begin{remark}
+线面平行将直线与平面所成的角转移到 $BC_1$，将直线到平面的距离化为点 $D$ 到平面的距离，再由中点化为点 $A$ 到平面的距离，全部在三角形中计算．
+\end{remark}
+
+% 题源ID：EVII-M2-13-P04；类别：原题；精确路径：2027Winter/references/2025全国二卷.pdf（第2页；网上取得的非官方排版，https://gaokao-math.pages.dev/普通高考/2025/）；题号：T17；范围：保留原题，仅统一符号和排版；题图按题设数据重画（取 AD=1）；原卷无答案，答案自解并经 checks/verify.py 坐标验算．
+\difficulty{2}
+\begin{exercise}[2025全国二卷·T17][][{\begin{minipage}[t]{5.6cm}\EVFigMTwoXIIIFoldQuad\end{minipage}}]
+如图~\ref{fig:m2-13:fold-quad}，在四边形 $ABCD$ 中，$AB\parallel CD$，$\angle DAB=90^\circ$，$F$ 为 $CD$ 的中点，点 $E$ 在 $AB$ 上，$EF\parallel AD$，$AB=3AD$，$CD=2AD$．将四边形 $EFDA$ 沿 $EF$ 翻折至四边形 $EFD'A'$，使得面 $EFD'A'$ 与面 $EFCB$ 所成的二面角为 $60^\circ$．
+
+\begin{parts}
+  \item
+  证明：$A'B\parallel$ 平面 $CD'F$；
+  % !FRR necessary-exercise-figure: 原卷附图，给出翻折前后各点的对应位置．
+
+  \answerspace{8}
+
+  \item
+  求面 $BCD'$ 与面 $EFD'A'$ 所成的二面角的正弦值．
+  \answerspace{12}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 翻折前 $AEFD$ 是矩形，翻折后 $A'E\parallel D'F$，$A'E\not\subset$ 平面 $CD'F$，故 $A'E\parallel$ 平面 $CD'F$．又 $EB\parallel FC$，同样 $EB\parallel$ 平面 $CD'F$．$A'E$、$EB$ 是平面 $A'EB$ 内的两条相交直线，故平面 $A'EB\parallel$ 平面 $CD'F$，$A'B\subset$ 平面 $A'EB$，所以 $A'B\parallel$ 平面 $CD'F$．
+  \item 设 $AD=1$，则 $AE=DF=1$，$EB=2$，$FC=1$．$EF\perp A'E$，$EF\perp EB$，故 $EF\perp$ 平面 $A'EB$，$\angle A'EB$ 是面 $EFD'A'$ 与面 $EFCB$ 所成二面角的平面角，$\angle A'EB=60^\circ$．
+
+  以 $E$ 为原点，$\overrightarrow{FE}$、$\overrightarrow{EB}$ 的方向分别为 $x$ 轴、$y$ 轴的正方向，垂直于平面 $EFCB$ 向上为 $z$ 轴的正方向建立空间直角坐标系，则 $B\left(0,2,0\right)$，$C\left(-1,1,0\right)$，$F\left(-1,0,0\right)$，$A'\left(0,\dfrac12,\dfrac{\sqrt3}2\right)$，$D'\left(-1,\dfrac12,\dfrac{\sqrt3}2\right)$．
+
+  $\overrightarrow{BC}=\left(-1,-1,0\right)$，$\overrightarrow{BD'}=\left(-1,-\dfrac32,\dfrac{\sqrt3}2\right)$，平面 $BCD'$ 的一个法向量为 $\overrightarrow{n_1}=\left(-\sqrt3,\sqrt3,1\right)$；$\overrightarrow{EF}=\left(-1,0,0\right)$，$\overrightarrow{EA'}=\left(0,\dfrac12,\dfrac{\sqrt3}2\right)$，平面 $EFD'A'$ 的一个法向量为 $\overrightarrow{n_2}=\left(0,\sqrt3,-1\right)$．
+
+  $\cos\left\langle\overrightarrow{n_1},\overrightarrow{n_2}\right\rangle=\dfrac{3-1}{\sqrt7\times2}=\dfrac{\sqrt7}7$，故所求二面角的正弦值为 $\sqrt{1-\dfrac17}=\dfrac{\sqrt{42}}7$．
+\end{parts}
+\end{solution}
+\begin{remark}
+翻折前后 $EF$ 与 $A'E$、$EB$ 的垂直关系不变，由此确定二面角的平面角并建立坐标系；两个平面所成二面角的正弦值与法向量夹角的正弦值相等，不必区分锐角与钝角．
+\end{remark}
+
+% 题源ID：EVII-M2-13-P05；类别：原题；精确路径：2027Winter/references/2025天津.pdf（第1页；网上取得的非官方排版，https://gaokao-math.pages.dev/普通高考/2025/2025天津.pdf）；题号：T17；范围：保留原题，仅统一符号和排版；题图按题设数据重画；原卷无答案，答案自解并经 checks/verify.py 坐标验算．
+\difficulty{2}
+\begin{exercise}[2025天津卷·T17][][{\begin{minipage}[t]{5.7cm}\EVFigMTwoXIIICube\end{minipage}}]
+已知正方体 $ABCD-A_1B_1C_1D_1$ 的棱长为 $4$，$E$、$F$ 分别为 $A_1D_1$ 和 $B_1C_1$ 的中点，$G$ 在线段 $CC_1$ 上，且 $CG=3GC_1$（如图~\ref{fig:m2-13:cube}）．
+
+\begin{parts}
+  \item
+  求证：$GF\perp$ 平面 $EBF$；
+  % !FRR necessary-exercise-figure: 原卷附图，标明正方体顶点的字母顺序与 E、F、G 的位置．
+
+  \answerspace{9}
+
+  \item
+  求平面 $EBF$ 和平面 $EBG$ 夹角的余弦值；
+  \answerspace{7}
+
+  \item
+  求三棱锥 $D-EBF$ 的体积．
+  \answerspace{7}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item 以 $D$ 为原点，$\overrightarrow{DA}$、$\overrightarrow{DC}$、$\overrightarrow{DD_1}$ 的方向分别为 $x$ 轴、$y$ 轴、$z$ 轴的正方向建立空间直角坐标系，则 $B\left(4,4,0\right)$，$E\left(2,0,4\right)$，$F\left(2,4,4\right)$，$G\left(0,4,3\right)$．
+
+  $\overrightarrow{GF}=\left(2,0,1\right)$，$\overrightarrow{EF}=\left(0,4,0\right)$，$\overrightarrow{BF}=\left(-2,0,4\right)$，$\overrightarrow{GF}\cdot\overrightarrow{EF}=0$，$\overrightarrow{GF}\cdot\overrightarrow{BF}=-4+4=0$．$EF$、$BF$ 是平面 $EBF$ 内的两条相交直线，故 $GF\perp$ 平面 $EBF$．
+  \item 由第（1）问，平面 $EBF$ 的一个法向量为 $\overrightarrow{n_1}=\overrightarrow{GF}=\left(2,0,1\right)$．$\overrightarrow{EB}=\left(2,4,-4\right)$，$\overrightarrow{EG}=\left(-2,4,-1\right)$，设平面 $EBG$ 的法向量 $\overrightarrow{n_2}=\left(x,y,z\right)$，由 $2x+4y-4z=0$，$-2x+4y-z=0$，取 $\overrightarrow{n_2}=\left(6,5,8\right)$．
+
+  夹角的余弦值为 $\dfrac{\left\lvert\overrightarrow{n_1}\cdot\overrightarrow{n_2}\right\rvert}{\left\lvert\overrightarrow{n_1}\right\rvert\left\lvert\overrightarrow{n_2}\right\rvert}=\dfrac{20}{\sqrt5\times5\sqrt5}=\dfrac45$．
+  \item $EF\perp BF$，$EF=4$，$BF=2\sqrt5$，$S_{\triangle EBF}=4\sqrt5$．$\overrightarrow{DF}=\left(2,4,4\right)$，点 $D$ 到平面 $EBF$ 的距离 $h=\dfrac{\left\lvert\overrightarrow{DF}\cdot\overrightarrow{n_1}\right\rvert}{\left\lvert\overrightarrow{n_1}\right\rvert}=\dfrac8{\sqrt5}$．
+
+  $V_{D-EBF}=\dfrac13S_{\triangle EBF}\cdot h=\dfrac13\times4\sqrt5\times\dfrac8{\sqrt5}=\dfrac{32}3$．
+\end{parts}
+\end{solution}
+\begin{remark}
+线面垂直化为与平面内两条相交直线的数量积为零；第（3）问以 $\triangle EBF$ 为底面，高等于点 $D$ 到平面 $EBF$ 的距离，第（1）问已给出该平面的法向量．
+\end{remark}
+
+% 题源ID：EVII-M2-13-P06；类别：原题；精确路径：素材/2024二模/01-2024浦东二模.pdf（第4页，答案第5页）；题号：T20；范围：保留原题，仅统一符号和排版；原卷所附答案第（1）问为 √2，有误，按题设订正为 3√2/2（PF2 ⊥ F1F2 时 |PF2|=√2/2，|PF1|=2√2-√2/2），第（2）（3）问答案与原卷一致．
+\difficulty{3}
+\begin{exercise}[2024浦东二模·T20]
+已知椭圆 $C\colon\dfrac{x^2}2+y^2=1$，点 $F_1$、$F_2$ 分别为椭圆的左、右焦点．
+
+\begin{parts}
+  \item
+  若椭圆上点 $P$ 满足 $PF_2\perp F_1F_2$，求 $\left\lvert PF_1\right\rvert$ 的值；
+  \answerspace{6}
+
+  \item
+  点 $A$ 为椭圆的右顶点，定点 $T\left(t,0\right)$ 在 $x$ 轴上，若点 $S$ 为椭圆上一动点，当 $\left\lvert ST\right\rvert$ 取得最小值时点 $S$ 恰与点 $A$ 重合，求实数 $t$ 的取值范围；
+  \answerspace{7}
+
+  \item
+  已知 $m$ 为常数，过点 $F_2$ 且法向量为 $\left(1,-m\right)$ 的直线 $l$ 交椭圆 $C$ 于 $M$、$N$ 两点，若椭圆 $C$ 上存在点 $R$ 满足 $\overrightarrow{OR}=\lambda\overrightarrow{OM}+\mu\overrightarrow{ON}$（$\lambda$、$\mu\in\R$），求 $\lambda\mu$ 的最大值．
+  \answerspace{10}
+\end{parts}
+\end{exercise}
+\begin{solution}
+\begin{parts}
+  \item $a=\sqrt2$，$b=1$，$c=1$，$F_2\left(1,0\right)$．$PF_2\perp F_1F_2$ 时 $P\left(1,\pm\dfrac{\sqrt2}2\right)$，$\left\lvert PF_2\right\rvert=\dfrac{\sqrt2}2$，$\left\lvert PF_1\right\rvert=2a-\left\lvert PF_2\right\rvert=\dfrac{3\sqrt2}2$．
+  \item 设 $S\left(x,y\right)$，$-\sqrt2\leq x\leq\sqrt2$，$y^2=1-\dfrac{x^2}2$，$\left\lvert ST\right\rvert^2=\left(x-t\right)^2+1-\dfrac{x^2}2=\dfrac12x^2-2tx+t^2+1$，图像的对称轴为 $x=2t$．
+  \begin{branches}
+    \item[$2t\geq\sqrt2$ 时：] $\left\lvert ST\right\rvert^2$ 在 $\left[-\sqrt2,\sqrt2\right]$ 上是严格减函数，最小值只在 $x=\sqrt2$，即 $S$ 与 $A$ 重合时取得；
+    \item[$2t<\sqrt2$ 时：] 在 $x=\max\left\{2t,-\sqrt2\right\}<\sqrt2$ 处的函数值小于 $x=\sqrt2$ 处的函数值，最小值不在点 $A$ 处取得．
+  \end{branches}
+  因此，$t$ 的取值范围是 $\left[\dfrac{\sqrt2}2,+\infty\right)$．
+  \item $l\colon x-my-1=0$，即 $x=my+1$，不经过原点，故 $\overrightarrow{OM}$、$\overrightarrow{ON}$ 不共线．代入椭圆方程得 $\left(m^2+2\right)y^2+2my-1=0$，设 $M\left(x_1,y_1\right)$，$N\left(x_2,y_2\right)$，则 $y_1+y_2=-\dfrac{2m}{m^2+2}$，$y_1y_2=-\dfrac1{m^2+2}$，$x_1x_2=m^2y_1y_2+m\left(y_1+y_2\right)+1=\dfrac{2-2m^2}{m^2+2}$．
+
+  点 $R\left(\lambda x_1+\mu x_2,\lambda y_1+\mu y_2\right)$ 在椭圆上，结合 $\dfrac{x_i^2}2+y_i^2=1$（$i=1,2$），得
+  $$
+    \lambda^2+\mu^2+2\lambda\mu\left(\dfrac{x_1x_2}2+y_1y_2\right)=1 ,
+  $$
+  其中 $\dfrac{x_1x_2}2+y_1y_2=-\dfrac{m^2}{m^2+2}$，即
+  $$
+    \lambda^2+\mu^2-\dfrac{2m^2}{m^2+2}\lambda\mu=1 .
+  $$
+
+  由 $\lambda^2+\mu^2\geq2\lambda\mu$，$1\geq2\lambda\mu-\dfrac{2m^2}{m^2+2}\lambda\mu=\dfrac{4\lambda\mu}{m^2+2}$，故 $\lambda\mu\leq\dfrac{m^2+2}4$．当 $\lambda=\mu=\dfrac{\sqrt{m^2+2}}2$ 时等号成立，对应的点 $R$ 在椭圆上．
+
+  因此，$\lambda\mu$ 的最大值为 $\dfrac{m^2+2}4$．
+\end{parts}
+\end{solution}
+\begin{remark}
+第（2）问将距离的最小值化为闭区间上二次函数的最小值，按对称轴与区间端点的位置分类．第（3）问将点 $R$ 在椭圆上的条件化为关于 $\lambda$、$\mu$ 的方程，交叉项的系数由韦达定理求出，再用基本不等式．
+\end{remark}
+
+\answertable
